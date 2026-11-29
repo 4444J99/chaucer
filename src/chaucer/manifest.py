@@ -22,26 +22,33 @@ class ManifestError(ValueError):
 
 @dataclass(frozen=True)
 class Manifest:
+    """A validated manifest: the parsed JSON mapping plus id accessors."""
+
     data: dict[str, Any]
 
     @property
     def space_id(self) -> str:
+        """The Perplexity space id."""
         return str(self.data["space"]["id"])
 
     @property
     def thread_ids(self) -> list[str]:
+        """The ids of the source threads."""
         return [t["id"] for t in self.data["threads"]]
 
     @property
     def followup_ids(self) -> list[str]:
+        """The ids of the computer follow-ups."""
         return [t["id"] for t in self.data["computer_followups"]]
 
     @property
     def lineage_ids(self) -> list[str]:
+        """The ids of the lineage entries."""
         return [t["id"] for t in self.data["lineage"]]
 
     @property
     def all_source_ids(self) -> list[str]:
+        """Every source id: space, threads, follow-ups and lineage, in that order."""
         return [self.space_id, *self.thread_ids, *self.followup_ids, *self.lineage_ids]
 
 

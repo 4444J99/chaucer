@@ -78,6 +78,8 @@ def begins_with_elidable(word: str, lexicon: Lexicon | None = None) -> str | Non
 
 @dataclass(frozen=True)
 class WordScan:
+    """One scanned word: its spelling, IPA, final -e status and syllable count."""
+
     word: str
     ipa: str
     final_e: str  # one of PRONOUNCED, ELIDED_VOWEL, ELIDED_H, LINE_END, ABSENT
@@ -86,6 +88,8 @@ class WordScan:
 
 @dataclass(frozen=True)
 class Scansion:
+    """The scansion of one line: its words, total syllables and feminine-ending flag."""
+
     line: str
     words: tuple[WordScan, ...]
     syllables: int
@@ -98,6 +102,8 @@ class Scansion:
 
 @dataclass(frozen=True)
 class Validation:
+    """The verdict for a scanned line: pass flag, syllable count, kind and failure reasons."""
+
     ok: bool
     syllables: int
     kind: str | None  # "masculine", "feminine" or None when the line fails

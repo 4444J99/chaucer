@@ -30,6 +30,8 @@ class CorpusError(ValueError):
 
 @dataclass(frozen=True)
 class CorpusLine:
+    """One corpus row: a reference label and its verse text."""
+
     ref: str
     text: str
 
