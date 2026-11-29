@@ -171,6 +171,7 @@ def _cmd_manifest(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the argument parser for the ``chaucer`` command."""
     parser = argparse.ArgumentParser(prog="chaucer", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -247,6 +248,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the command line and return the process exit code.
+
+    ``argv`` defaults to ``sys.argv``; the chosen subcommand's handler returns the code.
+    """
     args = build_parser().parse_args(argv)
     return args.func(args)
 

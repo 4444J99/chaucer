@@ -143,6 +143,8 @@ class Unit:
 
 @dataclass
 class Syllable:
+    """One syllable: onset and coda units around a vowel nucleus, with stress/schwa flags."""
+
     onset: list[Unit] = field(default_factory=list)
     nucleus: Unit | None = None
     coda: list[Unit] = field(default_factory=list)
@@ -151,11 +153,13 @@ class Syllable:
 
     @property
     def spelling(self) -> str:
+        """The syllable's spelling: its onset, nucleus and coda letters concatenated."""
         parts = self.onset + ([self.nucleus] if self.nucleus else []) + self.coda
         return "".join(u.text for u in parts)
 
     @property
     def is_open(self) -> bool:
+        """True when the syllable has no coda (it ends in its nucleus)."""
         return not self.coda
 
 
@@ -326,6 +330,7 @@ class WordPhonology:
 
     @property
     def syllables(self) -> int:
+        """Total syllable count: ``core`` plus one when the word carries a final -e."""
         return self.core + (1 if self.final_e else 0)
 
 
