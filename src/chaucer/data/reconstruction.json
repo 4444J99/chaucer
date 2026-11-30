@@ -1,0 +1,158 @@
+{
+  "schema": "chaucer.reconstruction/1",
+  "description": "Step 1 of the reconstruction pipeline: which tales the Host's plan calls for and Chaucer did not write, a fixed one-slot-per-day schedule over them, and the label every machine reconstruction must carry. No reconstructed text is stored here.",
+  "corpus_id": "chaucer-gp-skeat",
+  "start_date": "2026-12-01",
+  "default_order": "ellesmere",
+  "host_gp_order": 32,
+  "placement_rule": "Missing slots run leg by leg (outbound, then homeward) and, within a leg, round by round (first tale, then second). Within a round, tellers who have a surviving tale come in the order their first tale stands in the chosen scholarly order; tellers with no surviving tale follow in General Prologue order. One slot per day; after the last slot the schedule starts its next cycle at slot 1.",
+  "label": "machine reconstruction",
+  "label_notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
+  "evidence": [
+    {
+      "id": "company-nine-and-twenty",
+      "refs": ["GP.24"],
+      "text": ["Wel nyne and twenty in a companye,"],
+      "in_corpus": true,
+      "source_id": "skeat-1900",
+      "locator": "Group A (Prologue), l. 24",
+      "note": "The narrator's count of the company at the Tabard, before he joins it (GP.31-32)."
+    },
+    {
+      "id": "preestes-three",
+      "refs": ["GP.163", "GP.164"],
+      "text": ["Another NONNE with hir hadde she,", "That was hir chapeleyne, and PREESTES three."],
+      "in_corpus": true,
+      "source_id": "skeat-1900",
+      "locator": "Group A (Prologue), ll. 163-164",
+      "note": "Counting the three priests as three gives thirty portraits, one more than GP.24; reading one priest gives twenty-eight."
+    },
+    {
+      "id": "narrator-joins",
+      "refs": ["GP.544"],
+      "text": ["A Maunciple, and my-self; ther were namo."],
+      "in_corpus": true,
+      "source_id": "skeat-1900",
+      "locator": "Group A (Prologue), l. 544",
+      "note": "The narrator counts himself among the pilgrims; as Chaucer the pilgrim he tells Sir Thopas and Melibee."
+    },
+    {
+      "id": "host-plan-four-tales",
+      "refs": ["GP.791", "GP.792", "GP.793", "GP.794"],
+      "text": [
+        "That ech of yow, to shorte with your weye,",
+        "In this viage, shal telle tales tweye,",
+        "To Caunterbury-ward, I mene it so,",
+        "And hom-ward he shal tellen othere two,"
+      ],
+      "in_corpus": true,
+      "source_id": "skeat-1900",
+      "locator": "Group A (Prologue), ll. 791-794",
+      "note": "The Host's plan: two tales each on the way to Canterbury and two on the way home."
+    },
+    {
+      "id": "host-is-judge",
+      "refs": ["GP.813", "GP.814"],
+      "text": ["And that he wolde been our governour,", "And of our tales Iuge and reportour,"],
+      "in_corpus": true,
+      "source_id": "skeat-1900",
+      "locator": "Group A (Prologue), ll. 813-814",
+      "note": "The Host governs and judges the contest; he is not counted as a teller."
+    },
+    {
+      "id": "canons-yeoman-joins",
+      "refs": ["G.556"],
+      "text": ["At Boghton under Blee us gan atake"],
+      "in_corpus": false,
+      "source_id": "skeat-1900",
+      "locator": "Group G, Canon's Yeoman's Prologue, l. 556 (Project Gutenberg #22120, file 22120-8.txt, SHA-256 2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db)",
+      "note": "The Canon and his Yeoman overtake the company on the road; they were not at the Tabard when the plan was agreed."
+    },
+    {
+      "id": "parson-one-tale-left",
+      "refs": ["I.16"],
+      "text": ["Now lakketh us no tales mo than oon."],
+      "in_corpus": false,
+      "source_id": "skeat-1900",
+      "locator": "Group I, Parson's Prologue, l. 16 (Project Gutenberg #22120, file 22120-8.txt, SHA-256 2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db)",
+      "note": "Before the Parson's Tale the Host says only one tale is lacking, which fits a plan of one tale each on the outward journey."
+    }
+  ],
+  "plans": [
+    {
+      "id": "four-tales",
+      "name": "The Host's plan in the General Prologue",
+      "slots": [
+        {"leg": "outbound", "round": 1},
+        {"leg": "outbound", "round": 2},
+        {"leg": "homeward", "round": 1},
+        {"leg": "homeward", "round": 2}
+      ],
+      "evidence": ["host-plan-four-tales", "host-is-judge"]
+    },
+    {
+      "id": "one-tale",
+      "name": "One tale each, as the Parson's Prologue implies",
+      "slots": [
+        {"leg": "outbound", "round": 1}
+      ],
+      "evidence": ["parson-one-tale-left", "host-is-judge"]
+    }
+  ],
+  "counting_rules": [
+    {
+      "id": "portraits",
+      "name": "Every pilgrim the Prologue introduces, three priests counted as three, plus the narrator",
+      "exclude_gp_orders": [],
+      "include_late_joiners": false,
+      "evidence": ["preestes-three", "narrator-joins"]
+    },
+    {
+      "id": "one-priest",
+      "name": "As portraits, but GP.164 read as the Nun's Priest alone",
+      "exclude_gp_orders": [7, 8],
+      "include_late_joiners": false,
+      "evidence": ["company-nine-and-twenty", "preestes-three", "narrator-joins"]
+    },
+    {
+      "id": "portraits-and-canons-yeoman",
+      "name": "As portraits, with the Canon's Yeoman, who joins on the road, given a full share",
+      "exclude_gp_orders": [],
+      "include_late_joiners": true,
+      "evidence": ["preestes-three", "narrator-joins", "canons-yeoman-joins"]
+    }
+  ],
+  "portraits": [
+    {"gp_order": 1, "start": "GP.43", "end": "GP.78", "keyword": "KNIGHT"},
+    {"gp_order": 2, "start": "GP.79", "end": "GP.100", "keyword": "SQUYER"},
+    {"gp_order": 3, "start": "GP.101", "end": "GP.117", "keyword": "YEMAN"},
+    {"gp_order": 4, "start": "GP.118", "end": "GP.162", "keyword": "PRIORESSE"},
+    {"gp_order": 5, "start": "GP.163", "end": "GP.164", "keyword": "NONNE"},
+    {"gp_order": 6, "start": "GP.164", "end": "GP.164", "keyword": "PREESTES"},
+    {"gp_order": 7, "start": "GP.164", "end": "GP.164", "keyword": "PREESTES"},
+    {"gp_order": 8, "start": "GP.164", "end": "GP.164", "keyword": "PREESTES"},
+    {"gp_order": 9, "start": "GP.165", "end": "GP.207", "keyword": "MONK"},
+    {"gp_order": 10, "start": "GP.208", "end": "GP.269", "keyword": "FRERE"},
+    {"gp_order": 11, "start": "GP.270", "end": "GP.284", "keyword": "MARCHANT"},
+    {"gp_order": 12, "start": "GP.285", "end": "GP.308", "keyword": "CLERK"},
+    {"gp_order": 13, "start": "GP.309", "end": "GP.330", "keyword": "SERGEANT OF THE LAWE"},
+    {"gp_order": 14, "start": "GP.331", "end": "GP.360", "keyword": "FRANKELEYN"},
+    {"gp_order": 15, "start": "GP.361", "end": "GP.378", "keyword": "HABERDASSHER"},
+    {"gp_order": 16, "start": "GP.361", "end": "GP.378", "keyword": "CARPENTER"},
+    {"gp_order": 17, "start": "GP.361", "end": "GP.378", "keyword": "WEBBE"},
+    {"gp_order": 18, "start": "GP.361", "end": "GP.378", "keyword": "DYERE"},
+    {"gp_order": 19, "start": "GP.361", "end": "GP.378", "keyword": "TAPICER"},
+    {"gp_order": 20, "start": "GP.379", "end": "GP.387", "keyword": "COOK"},
+    {"gp_order": 21, "start": "GP.388", "end": "GP.410", "keyword": "SHIPMAN"},
+    {"gp_order": 22, "start": "GP.411", "end": "GP.444", "keyword": "DOCTOUR OF PHISYK"},
+    {"gp_order": 23, "start": "GP.445", "end": "GP.476", "keyword": "WYF"},
+    {"gp_order": 24, "start": "GP.477", "end": "GP.528", "keyword": "PERSOUN"},
+    {"gp_order": 25, "start": "GP.529", "end": "GP.541", "keyword": "PLOWMAN"},
+    {"gp_order": 26, "start": "GP.587", "end": "GP.622", "keyword": "REVE"},
+    {"gp_order": 27, "start": "GP.545", "end": "GP.566", "keyword": "MILLER"},
+    {"gp_order": 28, "start": "GP.623", "end": "GP.668", "keyword": "SOMNOUR"},
+    {"gp_order": 29, "start": "GP.669", "end": "GP.714", "keyword": "PARDONER"},
+    {"gp_order": 30, "start": "GP.567", "end": "GP.586", "keyword": "MAUNCIPLE"},
+    {"gp_order": 31, "start": "GP.19", "end": "GP.34", "keyword": "pilgrimage"}
+  ]
+}

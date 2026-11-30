@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing tales ledger</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf7f0;--fg:#2a2520;--muted:#6f665b;--rule:#ddd5c6;--accent:#7a4a1e}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--fg:#ebe4d6;--muted:#a39a8b;--rule:#3b362e;--accent:#d9a872}}
+body{margin:0;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,"Iowan Old Style",serif}
+main{max-width:900px;margin:0 auto}h1,h2{color:var(--accent)}
+.muted{color:var(--muted);font-size:.9rem}
+.notice{padding:8px 14px;border-left:3px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:5px 8px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+</style></head><body><main>
+<h1>The missing Canterbury tales</h1>
+<p class="notice">Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner&#x27;s writing. Every claim it makes about the poem must cite the sources listed in its header.</p>
+<p>Plan: <b>The Host&#x27;s plan in the General Prologue</b>. Counting: <b>Every pilgrim the Prologue introduces, three priests counted as three, plus the narrator</b>. Order: <b>ellesmere</b>.</p>
+<p>31 tellers, 124 slots, 23 filled by a surviving tale, <b>101 missing</b>.</p>
+<h2>How the total depends on the reading</h2>
+<div class="scroll"><table><thead><tr><th>Plan</th><th>Counting</th><th>Tellers</th><th>Slots</th><th>Filled</th><th>Missing</th></tr></thead><tbody>
+<tr><td>four-tales</td><td>portraits</td><td>31</td><td>124</td><td>23</td><td>101</td></tr>
+<tr><td>four-tales</td><td>one-priest</td><td>29</td><td>116</td><td>23</td><td>93</td></tr>
+<tr><td>four-tales</td><td>portraits-and-canons-yeoman</td><td>32</td><td>128</td><td>24</td><td>104</td></tr>
+<tr><td>one-tale</td><td>portraits</td><td>31</td><td>31</td><td>22</td><td>9</td></tr>
+<tr><td>one-tale</td><td>one-priest</td><td>29</td><td>29</td><td>22</td><td>7</td></tr>
+<tr><td>one-tale</td><td>portraits-and-canons-yeoman</td><td>32</td><td>32</td><td>23</td><td>9</td></tr>
+</tbody></table></div><h2>Evidence</h2>
+<p><b>GP.24</b> Wel nyne and twenty in a companye,<br><span class="muted">The narrator&#x27;s count of the company at the Tabard, before he joins it (GP.31-32). Group A (Prologue), l. 24.</span></p>
+<p><b>GP.163</b> Another NONNE with hir hadde she,<br><b>GP.164</b> That was hir chapeleyne, and PREESTES three.<br><span class="muted">Counting the three priests as three gives thirty portraits, one more than GP.24; reading one priest gives twenty-eight. Group A (Prologue), ll. 163-164.</span></p>
+<p><b>GP.544</b> A Maunciple, and my-self; ther were namo.<br><span class="muted">The narrator counts himself among the pilgrims; as Chaucer the pilgrim he tells Sir Thopas and Melibee. Group A (Prologue), l. 544.</span></p>
+<p><b>GP.791</b> That ech of yow, to shorte with your weye,<br><b>GP.792</b> In this viage, shal telle tales tweye,<br><b>GP.793</b> To Caunterbury-ward, I mene it so,<br><b>GP.794</b> And hom-ward he shal tellen othere two,<br><span class="muted">The Host&#x27;s plan: two tales each on the way to Canterbury and two on the way home. Group A (Prologue), ll. 791-794.</span></p>
+<p><b>GP.813</b> And that he wolde been our governour,<br><b>GP.814</b> And of our tales Iuge and reportour,<br><span class="muted">The Host governs and judges the contest; he is not counted as a teller. Group A (Prologue), ll. 813-814.</span></p>
+<p><b>G.556</b> At Boghton under Blee us gan atake<br><span class="muted">The Canon and his Yeoman overtake the company on the road; they were not at the Tabard when the plan was agreed. Group G, Canon&#x27;s Yeoman&#x27;s Prologue, l. 556 (Project Gutenberg #22120, file 22120-8.txt, SHA-256 2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db).</span></p>
+<p><b>I.16</b> Now lakketh us no tales mo than oon.<br><span class="muted">Before the Parson&#x27;s Tale the Host says only one tale is lacking, which fits a plan of one tale each on the outward journey. Group I, Parson&#x27;s Prologue, l. 16 (Project Gutenberg #22120, file 22120-8.txt, SHA-256 2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db).</span></p>
+<h2>Schedule</h2>
+<p class="muted">Missing slots run leg by leg (outbound, then homeward) and, within a leg, round by round (first tale, then second). Within a round, tellers who have a surviving tale come in the order their first tale stands in the chosen scholarly order; tellers with no surviving tale follow in General Prologue order. One slot per day; after the last slot the schedule starts its next cycle at slot 1.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>First date</th><th>Slot</th><th>Teller</th></tr></thead><tbody>
+<tr><td>1</td><td>2026-12-01</td><td>yeoman-knights-servant.outbound-1</td><td>Yeoman (Knight&#x27;s servant)</td></tr>
+<tr><td>2</td><td>2026-12-02</td><td>second-priest-with-prioress.outbound-1</td><td>Second Priest (with Prioress)</td></tr>
+<tr><td>3</td><td>2026-12-03</td><td>third-priest-with-prioress.outbound-1</td><td>Third Priest (with Prioress)</td></tr>
+<tr><td>4</td><td>2026-12-04</td><td>haberdasher.outbound-1</td><td>Haberdasher</td></tr>
+<tr><td>5</td><td>2026-12-05</td><td>carpenter.outbound-1</td><td>Carpenter</td></tr>
+<tr><td>6</td><td>2026-12-06</td><td>weaver.outbound-1</td><td>Weaver</td></tr>
+<tr><td>7</td><td>2026-12-07</td><td>dyer.outbound-1</td><td>Dyer</td></tr>
+<tr><td>8</td><td>2026-12-08</td><td>tapestry-maker.outbound-1</td><td>Tapestry-Maker</td></tr>
+<tr><td>9</td><td>2026-12-09</td><td>plowman.outbound-1</td><td>Plowman</td></tr>
+<tr><td>10</td><td>2026-12-10</td><td>knight.outbound-2</td><td>Knight</td></tr>
+<tr><td>11</td><td>2026-12-11</td><td>miller.outbound-2</td><td>Miller</td></tr>
+<tr><td>12</td><td>2026-12-12</td><td>reeve.outbound-2</td><td>Reeve</td></tr>
+<tr><td>13</td><td>2026-12-13</td><td>cook.outbound-2</td><td>Cook</td></tr>
+<tr><td>14</td><td>2026-12-14</td><td>man-of-law.outbound-2</td><td>Man of Law</td></tr>
+<tr><td>15</td><td>2026-12-15</td><td>wife-of-bath.outbound-2</td><td>Wife of Bath</td></tr>
+<tr><td>16</td><td>2026-12-16</td><td>friar.outbound-2</td><td>Friar</td></tr>
+<tr><td>17</td><td>2026-12-17</td><td>summoner.outbound-2</td><td>Summoner</td></tr>
+<tr><td>18</td><td>2026-12-18</td><td>clerk.outbound-2</td><td>Clerk</td></tr>
+<tr><td>19</td><td>2026-12-19</td><td>merchant.outbound-2</td><td>Merchant</td></tr>
+<tr><td>20</td><td>2026-12-20</td><td>squire.outbound-2</td><td>Squire</td></tr>
+<tr><td>21</td><td>2026-12-21</td><td>franklin.outbound-2</td><td>Franklin</td></tr>
+<tr><td>22</td><td>2026-12-22</td><td>physician.outbound-2</td><td>Physician</td></tr>
+<tr><td>23</td><td>2026-12-23</td><td>pardoner.outbound-2</td><td>Pardoner</td></tr>
+<tr><td>24</td><td>2026-12-24</td><td>shipman.outbound-2</td><td>Shipman</td></tr>
+<tr><td>25</td><td>2026-12-25</td><td>prioress.outbound-2</td><td>Prioress</td></tr>
+<tr><td>26</td><td>2026-12-26</td><td>monk.outbound-2</td><td>Monk</td></tr>
+<tr><td>27</td><td>2026-12-27</td><td>nuns-priest.outbound-2</td><td>Nun&#x27;s Priest</td></tr>
+<tr><td>28</td><td>2026-12-28</td><td>second-nun.outbound-2</td><td>Second Nun</td></tr>
+<tr><td>29</td><td>2026-12-29</td><td>manciple.outbound-2</td><td>Manciple</td></tr>
+<tr><td>30</td><td>2026-12-30</td><td>parson.outbound-2</td><td>Parson</td></tr>
+<tr><td>31</td><td>2026-12-31</td><td>yeoman-knights-servant.outbound-2</td><td>Yeoman (Knight&#x27;s servant)</td></tr>
+<tr><td>32</td><td>2027-01-01</td><td>second-priest-with-prioress.outbound-2</td><td>Second Priest (with Prioress)</td></tr>
+<tr><td>33</td><td>2027-01-02</td><td>third-priest-with-prioress.outbound-2</td><td>Third Priest (with Prioress)</td></tr>
+<tr><td>34</td><td>2027-01-03</td><td>haberdasher.outbound-2</td><td>Haberdasher</td></tr>
+<tr><td>35</td><td>2027-01-04</td><td>carpenter.outbound-2</td><td>Carpenter</td></tr>
+<tr><td>36</td><td>2027-01-05</td><td>weaver.outbound-2</td><td>Weaver</td></tr>
+<tr><td>37</td><td>2027-01-06</td><td>dyer.outbound-2</td><td>Dyer</td></tr>
+<tr><td>38</td><td>2027-01-07</td><td>tapestry-maker.outbound-2</td><td>Tapestry-Maker</td></tr>
+<tr><td>39</td><td>2027-01-08</td><td>plowman.outbound-2</td><td>Plowman</td></tr>
+<tr><td>40</td><td>2027-01-09</td><td>knight.homeward-1</td><td>Knight</td></tr>
+<tr><td>41</td><td>2027-01-10</td><td>miller.homeward-1</td><td>Miller</td></tr>
+<tr><td>42</td><td>2027-01-11</td><td>reeve.homeward-1</td><td>Reeve</td></tr>
+<tr><td>43</td><td>2027-01-12</td><td>cook.homeward-1</td><td>Cook</td></tr>
+<tr><td>44</td><td>2027-01-13</td><td>man-of-law.homeward-1</td><td>Man of Law</td></tr>
+<tr><td>45</td><td>2027-01-14</td><td>wife-of-bath.homeward-1</td><td>Wife of Bath</td></tr>
+<tr><td>46</td><td>2027-01-15</td><td>friar.homeward-1</td><td>Friar</td></tr>
+<tr><td>47</td><td>2027-01-16</td><td>summoner.homeward-1</td><td>Summoner</td></tr>
+<tr><td>48</td><td>2027-01-17</td><td>clerk.homeward-1</td><td>Clerk</td></tr>
+<tr><td>49</td><td>2027-01-18</td><td>merchant.homeward-1</td><td>Merchant</td></tr>
+<tr><td>50</td><td>2027-01-19</td><td>squire.homeward-1</td><td>Squire</td></tr>
+<tr><td>51</td><td>2027-01-20</td><td>franklin.homeward-1</td><td>Franklin</td></tr>
+<tr><td>52</td><td>2027-01-21</td><td>physician.homeward-1</td><td>Physician</td></tr>
+<tr><td>53</td><td>2027-01-22</td><td>pardoner.homeward-1</td><td>Pardoner</td></tr>
+<tr><td>54</td><td>2027-01-23</td><td>shipman.homeward-1</td><td>Shipman</td></tr>
+<tr><td>55</td><td>2027-01-24</td><td>prioress.homeward-1</td><td>Prioress</td></tr>
+<tr><td>56</td><td>2027-01-25</td><td>chaucer-pilgrim.homeward-1</td><td>Chaucer (pilgrim)</td></tr>
+<tr><td>57</td><td>2027-01-26</td><td>monk.homeward-1</td><td>Monk</td></tr>
+<tr><td>58</td><td>2027-01-27</td><td>nuns-priest.homeward-1</td><td>Nun&#x27;s Priest</td></tr>
+<tr><td>59</td><td>2027-01-28</td><td>second-nun.homeward-1</td><td>Second Nun</td></tr>
+<tr><td>60</td><td>2027-01-29</td><td>manciple.homeward-1</td><td>Manciple</td></tr>
+<tr><td>61</td><td>2027-01-30</td><td>parson.homeward-1</td><td>Parson</td></tr>
+<tr><td>62</td><td>2027-01-31</td><td>yeoman-knights-servant.homeward-1</td><td>Yeoman (Knight&#x27;s servant)</td></tr>
+<tr><td>63</td><td>2027-02-01</td><td>second-priest-with-prioress.homeward-1</td><td>Second Priest (with Prioress)</td></tr>
+<tr><td>64</td><td>2027-02-02</td><td>third-priest-with-prioress.homeward-1</td><td>Third Priest (with Prioress)</td></tr>
+<tr><td>65</td><td>2027-02-03</td><td>haberdasher.homeward-1</td><td>Haberdasher</td></tr>
+<tr><td>66</td><td>2027-02-04</td><td>carpenter.homeward-1</td><td>Carpenter</td></tr>
+<tr><td>67</td><td>2027-02-05</td><td>weaver.homeward-1</td><td>Weaver</td></tr>
+<tr><td>68</td><td>2027-02-06</td><td>dyer.homeward-1</td><td>Dyer</td></tr>
+<tr><td>69</td><td>2027-02-07</td><td>tapestry-maker.homeward-1</td><td>Tapestry-Maker</td></tr>
+<tr><td>70</td><td>2027-02-08</td><td>plowman.homeward-1</td><td>Plowman</td></tr>
+<tr><td>71</td><td>2027-02-09</td><td>knight.homeward-2</td><td>Knight</td></tr>
+<tr><td>72</td><td>2027-02-10</td><td>miller.homeward-2</td><td>Miller</td></tr>
+<tr><td>73</td><td>2027-02-11</td><td>reeve.homeward-2</td><td>Reeve</td></tr>
+<tr><td>74</td><td>2027-02-12</td><td>cook.homeward-2</td><td>Cook</td></tr>
+<tr><td>75</td><td>2027-02-13</td><td>man-of-law.homeward-2</td><td>Man of Law</td></tr>
+<tr><td>76</td><td>2027-02-14</td><td>wife-of-bath.homeward-2</td><td>Wife of Bath</td></tr>
+<tr><td>77</td><td>2027-02-15</td><td>friar.homeward-2</td><td>Friar</td></tr>
+<tr><td>78</td><td>2027-02-16</td><td>summoner.homeward-2</td><td>Summoner</td></tr>
+<tr><td>79</td><td>2027-02-17</td><td>clerk.homeward-2</td><td>Clerk</td></tr>
+<tr><td>80</td><td>2027-02-18</td><td>merchant.homeward-2</td><td>Merchant</td></tr>
+<tr><td>81</td><td>2027-02-19</td><td>squire.homeward-2</td><td>Squire</td></tr>
+<tr><td>82</td><td>2027-02-20</td><td>franklin.homeward-2</td><td>Franklin</td></tr>
+<tr><td>83</td><td>2027-02-21</td><td>physician.homeward-2</td><td>Physician</td></tr>
+<tr><td>84</td><td>2027-02-22</td><td>pardoner.homeward-2</td><td>Pardoner</td></tr>
+<tr><td>85</td><td>2027-02-23</td><td>shipman.homeward-2</td><td>Shipman</td></tr>
+<tr><td>86</td><td>2027-02-24</td><td>prioress.homeward-2</td><td>Prioress</td></tr>
+<tr><td>87</td><td>2027-02-25</td><td>chaucer-pilgrim.homeward-2</td><td>Chaucer (pilgrim)</td></tr>
+<tr><td>88</td><td>2027-02-26</td><td>monk.homeward-2</td><td>Monk</td></tr>
+<tr><td>89</td><td>2027-02-27</td><td>nuns-priest.homeward-2</td><td>Nun&#x27;s Priest</td></tr>
+<tr><td>90</td><td>2027-02-28</td><td>second-nun.homeward-2</td><td>Second Nun</td></tr>
+<tr><td>91</td><td>2027-03-01</td><td>manciple.homeward-2</td><td>Manciple</td></tr>
+<tr><td>92</td><td>2027-03-02</td><td>parson.homeward-2</td><td>Parson</td></tr>
+<tr><td>93</td><td>2027-03-03</td><td>yeoman-knights-servant.homeward-2</td><td>Yeoman (Knight&#x27;s servant)</td></tr>
+<tr><td>94</td><td>2027-03-04</td><td>second-priest-with-prioress.homeward-2</td><td>Second Priest (with Prioress)</td></tr>
+<tr><td>95</td><td>2027-03-05</td><td>third-priest-with-prioress.homeward-2</td><td>Third Priest (with Prioress)</td></tr>
+<tr><td>96</td><td>2027-03-06</td><td>haberdasher.homeward-2</td><td>Haberdasher</td></tr>
+<tr><td>97</td><td>2027-03-07</td><td>carpenter.homeward-2</td><td>Carpenter</td></tr>
+<tr><td>98</td><td>2027-03-08</td><td>weaver.homeward-2</td><td>Weaver</td></tr>
+<tr><td>99</td><td>2027-03-09</td><td>dyer.homeward-2</td><td>Dyer</td></tr>
+<tr><td>100</td><td>2027-03-10</td><td>tapestry-maker.homeward-2</td><td>Tapestry-Maker</td></tr>
+<tr><td>101</td><td>2027-03-11</td><td>plowman.homeward-2</td><td>Plowman</td></tr>
+</tbody></table></div><h2>Slots filled by surviving tales</h2><div class="scroll"><table><thead><tr><th>Slot</th><th>Teller</th><th>Work</th></tr></thead><tbody>
+<tr><td>knight.outbound-1</td><td>Knight</td><td>knight</td></tr>
+<tr><td>squire.outbound-1</td><td>Squire</td><td>squire</td></tr>
+<tr><td>prioress.outbound-1</td><td>Prioress</td><td>prioress</td></tr>
+<tr><td>second-nun.outbound-1</td><td>Second Nun</td><td>second-nun</td></tr>
+<tr><td>nuns-priest.outbound-1</td><td>Nun&#x27;s Priest</td><td>nuns-priest</td></tr>
+<tr><td>monk.outbound-1</td><td>Monk</td><td>monk</td></tr>
+<tr><td>friar.outbound-1</td><td>Friar</td><td>friar</td></tr>
+<tr><td>merchant.outbound-1</td><td>Merchant</td><td>merchant</td></tr>
+<tr><td>clerk.outbound-1</td><td>Clerk</td><td>clerk</td></tr>
+<tr><td>man-of-law.outbound-1</td><td>Man of Law</td><td>man-of-law</td></tr>
+<tr><td>franklin.outbound-1</td><td>Franklin</td><td>franklin</td></tr>
+<tr><td>cook.outbound-1</td><td>Cook</td><td>cook</td></tr>
+<tr><td>shipman.outbound-1</td><td>Shipman</td><td>shipman</td></tr>
+<tr><td>physician.outbound-1</td><td>Physician</td><td>physician</td></tr>
+<tr><td>wife-of-bath.outbound-1</td><td>Wife of Bath</td><td>wife-of-bath</td></tr>
+<tr><td>parson.outbound-1</td><td>Parson</td><td>parson</td></tr>
+<tr><td>reeve.outbound-1</td><td>Reeve</td><td>reeve</td></tr>
+<tr><td>miller.outbound-1</td><td>Miller</td><td>miller</td></tr>
+<tr><td>summoner.outbound-1</td><td>Summoner</td><td>summoner</td></tr>
+<tr><td>pardoner.outbound-1</td><td>Pardoner</td><td>pardoner</td></tr>
+<tr><td>manciple.outbound-1</td><td>Manciple</td><td>manciple</td></tr>
+<tr><td>chaucer-pilgrim.outbound-1</td><td>Chaucer (pilgrim)</td><td>sir-thopas</td></tr>
+<tr><td>chaucer-pilgrim.outbound-2</td><td>Chaucer (pilgrim)</td><td>melibee</td></tr>
+</tbody></table></div><h2>Sources</h2><ul class="muted">
+<li>W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #22120; Groups A-I).</li>
+</ul></main></body></html>

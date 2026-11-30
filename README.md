@@ -2,7 +2,9 @@
 
 **Scope.** Middle English scansion, transcription and reading of Chaucer's Canterbury Tales: a
 phonological transcriber, a final -e scansion validator, corpus ingestion of Skeat's General
-Prologue, lexicon triage over failing lines, and HTML report and practice-sheet renderers. It is
+Prologue, lexicon triage over failing lines, HTML report and practice-sheet renderers, sourced
+tale orders, an edition-linked apparatus, and the first step of a pipeline for reconstructing the
+tales Chaucer planned and did not write (no generated text is presented as his). It is
 not the owner's handwriting and script-learning project (that is `4444J99/hand-script`) and not
 vers.forms, the owner's poetry studio (`4444J99/journal-handwritten-web`, `4444J99/versforms`).
 Private.
@@ -25,7 +27,8 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
 | Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (one entry: GP.252b/c) |
-| Generation pipeline | | not started |
+| Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
+| Reconstruction pipeline, text generation | | not started |
 
 ### Transcriber
 
@@ -73,6 +76,9 @@ chaucer practice-sheet corpus/chaucer_gp_skeat.txt --start GP.1 --count 12 -o co
 chaucer compare-orders --orders ellesmere bradshaw-skeat hengwrt
 chaucer compare-orders --theme marriage-group --format json
 chaucer compare-orders --format html -o corpus/canterbury_tale_orders.html
+chaucer reconstruct-plan --format html -o corpus/missing_tales_ledger.html
+chaucer reconstruct-brief --date 2026-12-01
+chaucer check-reconstruction my_reconstruction.txt --min-pass-rate 0.8
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -162,6 +168,34 @@ narrative filter-sets (`--kind`, `--genre`, `--completion`, `--theme`, `--roadsi
 `corpus/canterbury_tale_orders.html` is the self-contained comparison page for all five orders; a
 test verifies it matches a fresh render.
 
+### Missing tales: ledger, daily brief and reconstruction check
+
+The Host's plan (GP.791-794) gives each pilgrim two tales on the way to Canterbury and two on the
+way home. `chaucer reconstruct-plan` works out which of those slots have no surviving tale, from
+the tale-order catalogue and the lines quoted in `src/chaucer/data/reconstruction.json`. It does
+not assert one number. Counting every pilgrim the Prologue introduces (three priests as three)
+plus the narrator, and leaving out the Host (GP.814, judge, not teller), gives 31 tellers, 124
+slots, 23 filled and **101 missing**. Reading GP.164 as one priest gives 93; giving the Canon's
+Yeoman, who joins at G.556, a full share gives 104; the one-tale-each plan the Parson's Prologue
+implies (I.16) leaves 9. Every General Prologue quotation is checked against the corpus in the
+tests. G.556 and I.16 are cited by group and line in Skeat 1900 (PG #22120, checksum in the data).
+
+The missing slots run one a day from 2026-12-01: outbound before homeward, first tale before
+second, tellers with a surviving tale in the chosen manuscript order (`--order`, default
+`ellesmere`), the rest in General Prologue order; after slot 101 the cycle starts again.
+`chaucer reconstruct-brief --date YYYY-MM-DD` prints that day's slot with the teller's portrait
+quoted from the corpus, their surviving tales, the verse form to follow, the evidence, and the
+header a reconstruction must begin with.
+
+No text is generated here, and none is committed. `chaucer check-reconstruction FILE` is the gate
+for text made elsewhere: it refuses a file that is not labelled `machine reconstruction`, names a
+slot that is filled or unknown, names Chaucer or a placeholder as its generator, has an `author`
+line, cites a source that does not resolve to a catalogue source id or corpus line, or copies a
+corpus line verbatim. Files that pass are scanned line by line with the final -e validator
+(`--min-pass-rate` sets a floor). `corpus/missing_tales_ledger.html` is the ledger page; a test
+verifies it matches a fresh render. Still open: generating the text, and validating a
+reconstruction against manuscript and editorial evidence beyond meter.
+
 ## corpus/
 
 Committed General Prologue artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
@@ -176,6 +210,7 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 | `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of five sourced scholarly tale orders |
+| `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
 
 ## scripts/
 
@@ -206,8 +241,8 @@ refreshing.
 
 On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11, 3.12
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
-Both Ruff checks and all 251 tests also passed locally on Python 3.15.2 with
-`PYTHONPATH=src python3 -m pytest -q`.
+On 2026-11-30 the reconstruction pipeline's first step passed both Ruff checks and all 286 tests
+locally on Python 3.15.2 with `PYTHONPATH=src python3 -m pytest -q`.
 
 ## Owner decisions open
 
