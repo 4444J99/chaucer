@@ -176,11 +176,11 @@ def test_manifest_rejects_non_object_corpus_entry():
 
 
 def test_min_pass_rate_compares_unrounded_rate(tmp_path, capsys):
-    # 631/860 = 0.733720..., reported as 0.7337; 0.73371 is below the true rate
+    # 643/860 = 0.747674..., reported as 0.7477; 0.74767 is below the true rate
     assert main(["ingest-corpus", str(CORPUS), "-o", str(tmp_path / "r.json"),
-                 "--min-pass-rate", "0.73371"]) == 0  # fmt: skip
+                 "--min-pass-rate", "0.74767"]) == 0  # fmt: skip
     assert main(["ingest-corpus", str(CORPUS), "-o", str(tmp_path / "r.json"),
-                 "--min-pass-rate", "0.73373"]) == 1  # fmt: skip
+                 "--min-pass-rate", "0.74769"]) == 1  # fmt: skip
     capsys.readouterr()
 
 

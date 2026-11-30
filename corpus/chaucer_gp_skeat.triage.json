@@ -1,25 +1,10 @@
 {
   "baseline": {
-    "failed": 229,
-    "passed": 631,
+    "failed": 217,
+    "passed": 643,
     "total": 860
   },
   "candidates": [
-    {
-      "broken": 0,
-      "fixed": 12,
-      "fixed_refs": [
-        "GP.145",
-        "GP.18",
-        "GP.257",
-        "GP.26",
-        "GP.544"
-      ],
-      "gain": 12,
-      "in_failing_lines": 20,
-      "variant": "no_final_e",
-      "word": "were"
-    },
     {
       "broken": 2,
       "fixed": 8,
@@ -76,19 +61,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "lordinges"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "GP.544",
-        "GP.567",
-        "GP.586"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "maunciple"
     },
     {
       "broken": 0,
@@ -272,18 +244,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "GP.567",
-        "GP.586"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "maunciple"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "GP.449",
         "GP.494"
       ],
@@ -328,18 +288,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "yeve"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.341",
-        "GP.667"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "ale"
     },
     {
       "broken": 0,
@@ -441,6 +389,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "GP.567",
+        "GP.586"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "maunciple"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "GP.123",
         "GP.152"
       ],
@@ -508,9 +468,45 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "sleves"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.260",
+        "GP.290"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "thredbar"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.77",
+        "GP.792"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "viage"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.762",
+        "GP.854"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "welcome"
     }
   ],
-  "candidates_considered": 586,
+  "candidates_considered": 566,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_gp_skeat.txt"

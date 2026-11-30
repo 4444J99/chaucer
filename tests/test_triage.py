@@ -7,6 +7,7 @@ from pathlib import Path
 
 from chaucer import corpus, triage
 from chaucer.cli import main
+from chaucer.middle_english.lexicon import LexEntry
 
 ROOT = Path(__file__).parent.parent
 CORPUS = ROOT / "corpus" / "chaucer_gp_skeat.txt"
@@ -15,10 +16,12 @@ REPORT = ROOT / "corpus" / "chaucer_gp_skeat.report.json"
 
 # "were" counted with a pronounced final -e makes this line 11 syllables ending on "See"
 WERE_LINE = b"G.1\tWhan they were wonne; and in the Grete See\n"
+# The default lexicon now has "were" without its final -e; this puts the rule-derived reading back.
+RULE_WERE = {"were": LexEntry(final_e=True)}
 
 
 def test_no_final_e_for_were_fixes_the_line_and_breaks_nothing():
-    result = triage.triage(WERE_LINE, "x.txt", "x")
+    result = triage.triage(WERE_LINE, "x.txt", "x", RULE_WERE)
     were = next(c for c in result["candidates"] if c["word"] == "were")
     assert (were["variant"], were["fixed"], were["broken"], were["gain"]) == ("no_final_e", 1, 0, 1)
     assert were["fixed_refs"] == ["G.1"]
@@ -70,7 +73,11 @@ def test_cli_writes_triage_and_reports_counts(tmp_path, capsys):
     src = tmp_path / "v.txt"
     src.write_bytes(WERE_LINE)
     out = tmp_path / "t.json"
-    assert main(["triage-corpus", str(src), "-o", str(out), "--top", "3"]) == 0
+    lex = tmp_path / "lex.json"
+    lex.write_text('{"were": {"final_e": true}}', "utf-8")
+    assert (
+        main(["triage-corpus", str(src), "-o", str(out), "--top", "3", "--lexicon", str(lex)]) == 0
+    )
     assert "1 failing lines" in capsys.readouterr().err
     assert json.loads(out.read_text("utf-8"))["schema"] == triage.SCHEMA
 
