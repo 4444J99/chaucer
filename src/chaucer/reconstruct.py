@@ -39,8 +39,12 @@ BRIEF_SCHEMA = "chaucer.reconstruction-brief/1"
 CHECK_SCHEMA = "chaucer.reconstruction-check/1"
 
 LEGS = ("outbound", "homeward")
+PENTAMETER_FORMS = frozenset({"heroic_couplet", "rhyme_royal", "monk_stanza"})
+_PLACEHOLDERS = frozenset({"tbd", "todo", "unknown", "none", "n/a", "?", "-"})
+_ISO_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 HEADER_KEYS = frozenset({"label", "slot", "plan", "counting", "generator", "sources"})
-REQUIRED_HEADER_KEYS = ("label", "slot", "generator", "sources")
+REQUIRED_HEADER_KEYS = ("label", "slot", "plan", "counting", "generator", "sources")
+FORBIDDEN_HEADER_KEYS = frozenset({"author", "by", "poet"})
 
 
 class ReconstructionError(ValueError):
@@ -159,6 +163,14 @@ def _list(obj: Any, key: str, where: str) -> list[Any]:
     return value
 
 
+def _rows(obj: Any, key: str, where: str) -> list[dict[str, Any]]:
+    rows = _list(obj, key, where)
+    for n, row in enumerate(rows):
+        if not isinstance(row, dict):
+            raise ReconstructionError(f"{where}.{key}[{n}] must be an object")
+    return rows
+
+
 def _int(value: Any, where: str) -> int:
     if not isinstance(value, int) or isinstance(value, bool):
         raise ReconstructionError(f"{where} must be an integer")
@@ -178,7 +190,7 @@ def validate_data(data: Any, catalogue: TaleOrderCatalogue) -> ReconstructionDat
         raise ReconstructionError(f"default_order {default_order!r} is not a catalogue order")
 
     evidence: dict[str, Evidence] = {}
-    for n, raw in enumerate(_list(data, "evidence", "data")):
+    for n, raw in enumerate(_rows(data, "evidence", "data")):
         where = f"evidence[{n}]"
         eid = _str(raw, "id", where)
         refs = tuple(_list(raw, "refs", where))
@@ -205,15 +217,15 @@ def validate_data(data: Any, catalogue: TaleOrderCatalogue) -> ReconstructionDat
     def _evidence_ids(raw: Any, where: str) -> tuple[str, ...]:
         ids = tuple(_list(raw, "evidence", where))
         for eid in ids:
-            if eid not in evidence:
+            if not isinstance(eid, str) or eid not in evidence:
                 raise ReconstructionError(f"{where}: unknown evidence id {eid!r}")
         return ids
 
     plans: dict[str, Plan] = {}
-    for n, raw in enumerate(_list(data, "plans", "data")):
+    for n, raw in enumerate(_rows(data, "plans", "data")):
         where = f"plans[{n}]"
         slots: list[tuple[str, int]] = []
-        for k, s in enumerate(_list(raw, "slots", where)):
+        for k, s in enumerate(_rows(raw, "slots", where)):
             leg = _str(s, "leg", f"{where}.slots[{k}]")
             if leg not in LEGS:
                 raise ReconstructionError(f"{where}.slots[{k}].leg must be one of {LEGS}")
@@ -229,17 +241,19 @@ def validate_data(data: Any, catalogue: TaleOrderCatalogue) -> ReconstructionDat
             tuple(slots),
             _evidence_ids(raw, where),
         )
+        if plan.id in plans:
+            raise ReconstructionError(f"{where}: duplicate plan id {plan.id!r}")
         plans[plan.id] = plan
 
     known_orders = {p.gp_order for p in catalogue.unassigned_pilgrims} | {
         w.gp_order for w in catalogue.works.values() if w.gp_order is not None
     }
     rules: dict[str, CountingRule] = {}
-    for n, raw in enumerate(_list(data, "counting_rules", "data")):
+    for n, raw in enumerate(_rows(data, "counting_rules", "data")):
         where = f"counting_rules[{n}]"
         excluded = raw.get("exclude_gp_orders")
         if not isinstance(excluded, list) or not all(
-            isinstance(x, int) and x in known_orders for x in excluded
+            isinstance(x, int) and not isinstance(x, bool) and x in known_orders for x in excluded
         ):
             raise ReconstructionError(f"{where}.exclude_gp_orders must list catalogue gp_orders")
         if not isinstance(raw.get("include_late_joiners"), bool):
@@ -251,10 +265,12 @@ def validate_data(data: Any, catalogue: TaleOrderCatalogue) -> ReconstructionDat
             raw["include_late_joiners"],
             _evidence_ids(raw, where),
         )
+        if rule.id in rules:
+            raise ReconstructionError(f"{where}: duplicate counting rule id {rule.id!r}")
         rules[rule.id] = rule
 
     portraits: dict[int, Portrait] = {}
-    for n, raw in enumerate(_list(data, "portraits", "data")):
+    for n, raw in enumerate(_rows(data, "portraits", "data")):
         where = f"portraits[{n}]"
         order = _int(raw.get("gp_order"), f"{where}.gp_order")
         if order in portraits:
@@ -358,6 +374,9 @@ def tellers(
     if rule.include_late_joiners:
         for name in sorted(late):
             company.append(Teller(_slug(name), name, None, tuple(late[name])))
+    keys = Counter(t.key for t in company)
+    if clashes := sorted(k for k, n in keys.items() if n > 1):
+        raise ReconstructionError(f"teller names give the same slot key: {clashes}")
     return company
 
 
@@ -402,7 +421,8 @@ def build_ledger(
         placed = [position[w.id] for w in teller.tales if w.id in position]
         if placed:
             return (0, min(placed))
-        return (1, teller.gp_order if teller.gp_order is not None else len(company) + 100)
+        gp = teller.gp_order if teller.gp_order is not None else len(company) + 100
+        return (1 if teller.tales else 2, gp)
 
     rank = {t.key: teller_rank(t) for t in company}
     missing = sorted(
@@ -450,7 +470,20 @@ def day_index(data: ReconstructionData, ledger: Ledger, date: dt.date) -> tuple[
 
 def _common_verse_form(catalogue: TaleOrderCatalogue) -> str:
     counts = Counter(w.verse_form for w in catalogue.works.values() if w.kind == "tale")
+    if not counts:
+        raise ReconstructionError("the catalogue has no surviving tales to take a verse form from")
     return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+
+
+def slot_form(catalogue: TaleOrderCatalogue, teller: Teller) -> tuple[str, str]:
+    """The verse form a reconstruction for ``teller`` should follow, and why."""
+    if teller.tales:
+        model = teller.tales[0]
+        return model.verse_form, f"the verse form of {model.title}"
+    return (
+        _common_verse_form(catalogue),
+        "the most common verse form among the surviving tales",
+    )
 
 
 def _work_dict(work: Work) -> dict[str, Any]:
@@ -508,20 +541,14 @@ def brief(
             "refs": f"{portrait.start}-{portrait.end}",
             "lines": [{"ref": line.ref, "text": line.text} for line in quoted],
         }
-        cite = [portrait_ref, "skeat-1900"]
+        cite = [portrait_ref, data.evidence[ledger.plan.evidence[0]].source_id]
     else:
         portrait_dict = {"refs": None, "lines": []}
-        cite = ["skeat-1900"]
+        cite = [data.evidence[ledger.plan.evidence[0]].source_id]
     plan_evidence = list(dict.fromkeys(ledger.plan.evidence + ledger.rule.evidence))
     if teller.gp_order is None:
         plan_evidence.extend(e for e in ("canons-yeoman-joins",) if e not in plan_evidence)
-    model = teller.tales[0] if teller.tales else None
-    form = model.verse_form if model else _common_verse_form(catalogue)
-    form_reason = (
-        f"the verse form of {model.title}"
-        if model
-        else "the most common verse form among the surviving tales"
-    )
+    form, form_reason = slot_form(catalogue, teller)
     return {
         "schema": BRIEF_SCHEMA,
         "date": date.isoformat(),
@@ -539,7 +566,11 @@ def brief(
         "constraints": {
             "verse_form": form,
             "verse_form_reason": form_reason,
-            "meter_gate": "chaucer check-reconstruction runs the final -e scansion validator",
+            "meter_gate": (
+                "chaucer check-reconstruction runs the final -e scansion validator"
+                if form in PENTAMETER_FORMS
+                else f"none: the validator scans pentameter and {form} is not"
+            ),
             "no_verbatim_corpus_lines": True,
         },
         "evidence": [_evidence_dict(data.evidence[e], sources) for e in plan_evidence],
@@ -557,20 +588,20 @@ def _parse_header(text: str) -> tuple[dict[str, str], str]:
     in_header = True
     for number, row in enumerate(text.splitlines(), start=1):
         stripped = row.strip()
-        if in_header and stripped.startswith("#"):
+        if stripped.startswith("#"):
             key, sep, value = stripped.lstrip("#").partition(":")
             key = key.strip().lower()
-            if not sep or key not in HEADER_KEYS:
-                if key in {"author", "by", "poet"}:
-                    raise ReconstructionError(
-                        f"row {number}: a reconstruction names no author; use 'generator'"
-                    )
+            if sep and key in FORBIDDEN_HEADER_KEYS:
+                raise ReconstructionError(
+                    f"row {number}: a reconstruction names no author; use 'generator'"
+                )
+            if in_header and sep and key in HEADER_KEYS:
+                if key in header:
+                    raise ReconstructionError(f"row {number}: header key {key!r} given twice")
+                header[key] = value.strip()
+                body.append("")  # keep file row numbers for unreferenced lines
                 continue
-            if key in header:
-                raise ReconstructionError(f"row {number}: header key {key!r} given twice")
-            header[key] = value.strip()
-            continue
-        if stripped:
+        elif stripped:
             in_header = False
         body.append(row)
     return header, "\n".join(body)
@@ -594,14 +625,18 @@ def check_reconstruction(
     if header["label"].lower() != data.label:
         raise ReconstructionError(f"label must be {data.label!r}, not {header['label']!r}")
     generator = header["generator"]
-    if generator.startswith("<") or "chaucer" in generator.lower():
+    named = _normalise(generator)
+    if (
+        generator.startswith("<")
+        or named in _PLACEHOLDERS
+        or generator.strip().lower() in _PLACEHOLDERS
+        or named.startswith(("chaucer", "geoffrey chaucer"))
+    ):
         raise ReconstructionError("generator must name what made the text and when, not Chaucer")
-    ledger = build_ledger(
-        catalogue,
-        data,
-        header.get("plan") or "four-tales",
-        header.get("counting") or "portraits",
-    )
+    if not _ISO_DATE.search(generator):
+        raise ReconstructionError("generator must include the date the text was made (YYYY-MM-DD)")
+    verify_against_corpus(data, corpus_lines)  # the corpus must be the one the data quotes
+    ledger = build_ledger(catalogue, data, header["plan"], header["counting"])
     by_id = {s.id: s for s in ledger.slots}
     slot = by_id.get(header["slot"])
     if slot is None:
@@ -624,6 +659,8 @@ def check_reconstruction(
         for ref in ends:
             if ref not in refs:
                 raise ReconstructionError(f"source {source!r}: {ref} is not in the corpus")
+        if len(ends) == 2 and refs.index(ends[1]) < refs.index(ends[0]):
+            raise ReconstructionError(f"source {source!r}: the range ends before it starts")
         resolved.append(source)
 
     known = {_normalise(line.text): line.ref for line in corpus_lines}
@@ -633,10 +670,14 @@ def check_reconstruction(
         raise ReconstructionError(str(exc)) from exc
     if not verse:
         raise ReconstructionError("no verse lines after the header")
+    form, _ = slot_form(catalogue, slot.teller)
+    scanned = form in PENTAMETER_FORMS
     results = []
     for line in verse:
         if (ref := known.get(_normalise(line.text))) is not None:
             raise ReconstructionError(f"{line.ref} copies {ref} verbatim")
+        if not scanned:
+            continue
         scan = scan_line(line.text, lexicon)
         result = validate(scan)
         results.append(
@@ -650,6 +691,16 @@ def check_reconstruction(
             }
         )
     passed = sum(1 for r in results if r["ok"])
+    meter = (
+        {
+            "total": len(results),
+            "passed": passed,
+            "failed": len(results) - passed,
+            "pass_rate": round(passed / len(results), 4),
+        }
+        if scanned
+        else None
+    )
     return {
         "schema": CHECK_SCHEMA,
         "label": data.label,
@@ -659,12 +710,9 @@ def check_reconstruction(
         "counting": ledger.rule.id,
         "generator": header["generator"],
         "sources": resolved,
-        "summary": {
-            "total": len(results),
-            "passed": passed,
-            "failed": len(results) - passed,
-            "pass_rate": round(passed / len(results), 4),
-        },
+        "form": form,
+        "lines_checked": len(verse),
+        "summary": meter,
         "lines": results,
     }
 

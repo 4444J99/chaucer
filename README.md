@@ -182,17 +182,20 @@ tests. G.556 and I.16 are cited by group and line in Skeat 1900 (PG #22120, chec
 
 The missing slots run one a day from 2026-12-01: outbound before homeward, first tale before
 second, tellers with a surviving tale in the chosen manuscript order (`--order`, default
-`ellesmere`), the rest in General Prologue order; after slot 101 the cycle starts again.
+`ellesmere`), the rest in General Prologue order. After the last missing slot (101 under the
+default reading; each `--plan` / `--counting` choice has its own count) the cycle starts again.
 `chaucer reconstruct-brief --date YYYY-MM-DD` prints that day's slot with the teller's portrait
 quoted from the corpus, their surviving tales, the verse form to follow, the evidence, and the
 header a reconstruction must begin with.
 
 No text is generated here, and none is committed. `chaucer check-reconstruction FILE` is the gate
-for text made elsewhere: it refuses a file that is not labelled `machine reconstruction`, names a
-slot that is filled or unknown, names Chaucer or a placeholder as its generator, has an `author`
-line, cites a source that does not resolve to a catalogue source id or corpus line, or copies a
-corpus line verbatim. Files that pass are scanned line by line with the final -e validator
-(`--min-pass-rate` sets a floor). `corpus/missing_tales_ledger.html` is the ledger page; a test
+for text made elsewhere: it refuses a file that is not labelled `machine reconstruction`, omits
+its slot, plan or counting rule, names a slot that is filled or unknown, gives Chaucer or a
+placeholder as its generator or no date for it, has an `author` line anywhere, cites a source
+that does not resolve to a catalogue source id or a forward corpus range, is checked against a
+corpus other than the one the data quotes, or copies a corpus line verbatim. Files that pass are
+scanned line by line with the final -e validator (`--min-pass-rate` sets a floor) when the slot's
+form is pentameter; prose and tail-rhyme slots are accepted without a meter gate. `corpus/missing_tales_ledger.html` is the ledger page; a test
 verifies it matches a fresh render. Still open: generating the text; the owner's ask that each
 original pass through all ten filters at least once (one filter per cycle of the schedule; the
 brief already reports the cycle, but the ten filters are not yet defined); and validating a
@@ -243,7 +246,7 @@ refreshing.
 
 On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11, 3.12
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
-On 2026-11-30 the reconstruction pipeline's first step passed both Ruff checks and all 286 tests
+On 2026-11-30 the reconstruction pipeline's first step passed both Ruff checks and all 301 tests
 locally on Python 3.15.2 with `PYTHONPATH=src python3 -m pytest -q`.
 
 ## Owner decisions open

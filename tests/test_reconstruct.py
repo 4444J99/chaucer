@@ -98,6 +98,14 @@ def test_a_portrait_without_its_pilgrim_is_refused():
         (lambda d: d["plans"][0]["slots"][0].update(leg="sideways"), "leg"),
         (lambda d: d["counting_rules"][0].update(exclude_gp_orders=[99]), "gp_orders"),
         (lambda d: d["portraits"].pop(), "no portrait"),
+        (lambda d: d["plans"].append(copy.deepcopy(d["plans"][0])), "duplicate plan id"),
+        (
+            lambda d: d["counting_rules"].append(copy.deepcopy(d["counting_rules"][0])),
+            "duplicate counting rule id",
+        ),
+        (lambda d: d["counting_rules"][0].update(exclude_gp_orders=[True]), "gp_orders"),
+        (lambda d: d["portraits"].append(None), "must be an object"),
+        (lambda d: d["plans"][0].update(evidence=[[]]), "unknown evidence id"),
     ],
 )
 def test_invalid_data_is_rejected(mutate, message):
@@ -199,12 +207,50 @@ def test_checker_accepts_a_labelled_sourced_file_and_scans_it():
         (_header(slot="knight.outbound-1"), "filled by The Knight's Tale"),
         (_header(slot="host.outbound-1"), "not in plan"),
         (_header(plan="seven-tales"), "unknown plan"),
+        (_header(plan=None), "missing '# plan"),
+        (_header(counting=None), "missing '# counting"),
+        (_header(generator="TBD"), "generator must"),
+        (_header(generator="a language model"), "the date"),
+        (_header(sources="chaucer-gp-skeat:GP.117-GP.101"), "ends before it starts"),
         (_header() + "# author: Geoffrey Chaucer\n", "names no author"),
     ],
 )
 def test_checker_refuses_unlabelled_or_unsourced_files(header, message):
     with pytest.raises(reconstruct.ReconstructionError, match=message):
         _check(header + FIXTURE_BODY)
+
+
+def test_checker_refuses_an_author_line_anywhere_in_the_file():
+    with pytest.raises(reconstruct.ReconstructionError, match="names no author"):
+        _check(_header() + FIXTURE_BODY + "# author: Geoffrey Chaucer\n")
+
+
+def test_generator_may_say_what_it_imitates():
+    report = _check(
+        _header(generator="a language model imitating Chaucer, 2026-11-30") + FIXTURE_BODY
+    )
+    assert report["generator"].startswith("a language model")
+
+
+def test_prose_slots_are_not_scanned_as_pentameter():
+    header = _header(slot="parson.outbound-2", sources="chaucer-gp-skeat:GP.477-GP.528, skeat-1900")
+    report = _check(header + "P.1\tA fixture paragraph of prose for the test.\n")
+    assert report["form"] == "prose"
+    assert report["summary"] is None and report["lines"] == [] and report["lines_checked"] == 1
+
+
+def test_unreferenced_lines_keep_their_file_row_numbers():
+    report = _check(_header() + "\nThis fixture line is here to test the gate\n")
+    assert report["lines"][0]["ref"] == "reconstruction:8"  # six header rows, a blank, then it
+
+
+def test_checker_refuses_a_corpus_that_is_not_the_quoted_one():
+    cat = _cat()
+    fake = parse_corpus(b"GP.101\tA line that is not Skeat's\n", "fake")
+    with pytest.raises(reconstruct.ReconstructionError, match="reads"):
+        reconstruct.check_reconstruction(
+            _header() + FIXTURE_BODY, cat, reconstruct.load_data(cat), fake
+        )
 
 
 def test_checker_refuses_chaucers_own_lines_passed_off_as_reconstruction():
@@ -243,8 +289,13 @@ def test_cli_plan_brief_and_check(tmp_path, capsys, monkeypatch):
     good.write_text(_header() + FIXTURE_BODY, "utf-8")
     assert main(["check-reconstruction", str(good)]) == 0
     assert "machine reconstruction: yeoman-knights-servant.outbound-1" in capsys.readouterr().out
-    assert main(["check-reconstruction", str(good), "--min-pass-rate", "1.01"]) == 1
-    capsys.readouterr()
+    assert main(["check-reconstruction", str(good), "--min-pass-rate", "0.5"]) == 1
+    assert "below --min-pass-rate" in capsys.readouterr().err
+    for floor in ("1.01", "nan"):
+        assert main(["check-reconstruction", str(good), "--min-pass-rate", floor]) == 2
+        assert "between 0 and 1" in capsys.readouterr().err
+    assert main(["check-reconstruction", str(good), "-o", str(tmp_path)]) == 2
+    assert "cannot write output" in capsys.readouterr().err
 
     bad = tmp_path / "bad.txt"
     bad.write_text(_header(label=None) + FIXTURE_BODY, "utf-8")

@@ -260,7 +260,7 @@ def _cmd_reconstruct_plan(args: argparse.Namespace) -> int:
         else:
             rendered = reconstruct_mod.format_ledger_text(as_dict)
         _write(rendered, args.output)
-    except (OSError, ValueError) as exc:  # ReconstructionError, OrderError, JSON errors
+    except (OSError, ValueError, OverflowError) as exc:
         print(f"reconstruct-plan: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     return 0
@@ -279,35 +279,55 @@ def _cmd_reconstruct_brief(args: argparse.Namespace) -> int:
         else:
             rendered = reconstruct_mod.format_brief_text(result)
         _write(rendered, args.output)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, OverflowError) as exc:
         print(f"reconstruct-brief: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     return 0
 
 
 def _cmd_check_reconstruction(args: argparse.Namespace) -> int:
+    if args.min_pass_rate is not None and not 0 <= args.min_pass_rate <= 1:
+        print("check-reconstruction: --min-pass-rate must be between 0 and 1", file=sys.stderr)
+        return 2
     try:
         catalogue, data = _reconstruct_inputs(args)
         lines = _corpus_lines(args.corpus)
+        lexicon = _load_lexicon(args.lexicon)
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        print(f"check-reconstruction: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    try:
         report = reconstruct_mod.check_reconstruction(
-            Path(args.path).read_text("utf-8"), catalogue, data, lines, _load_lexicon(args.lexicon)
+            Path(args.path).read_text("utf-8"), catalogue, data, lines, lexicon
         )
     except (OSError, ValueError) as exc:
         print(f"check-reconstruction: refused: {exc}", file=sys.stderr)
         return 2
     if args.format == "json":
-        _write(reconstruct_mod.dumps(report), args.output)
+        rendered = reconstruct_mod.dumps(report)
     else:
         out = [f"{report['label']}: {report['slot']} ({report['teller']})"]
         out.append(f"generator: {report['generator']}")
         out.append(f"sources: {', '.join(report['sources'])}")
+        out.append(f"form: {report['form']}")
         for line in report["lines"]:
             verdict = (
                 f"ok ({line['kind']})" if line["ok"] else "FAIL: " + "; ".join(line["reasons"])
             )
             out.append(f"{line['syllables']:>2}  {verdict}  | {line['text']}")
-        _write("\n".join(out) + "\n", args.output)
+        rendered = "\n".join(out) + "\n"
+    try:
+        _write(rendered, args.output)
+    except OSError as exc:
+        print(f"check-reconstruction: cannot write output: {exc}", file=sys.stderr)
+        return 2
     summary = report["summary"]
+    if summary is None:
+        print(
+            f"{report['lines_checked']} lines accepted; no meter gate for {report['form']}",
+            file=sys.stderr,
+        )
+        return 0
     print(
         f"{summary['passed']}/{summary['total']} lines pass ({summary['pass_rate']:.2%})",
         file=sys.stderr,
