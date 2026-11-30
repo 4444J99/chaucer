@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import apparatus as apparatus_mod
 from . import corpus as corpus_mod
 from . import manifest as manifest_mod
 from . import orders as orders_mod
@@ -202,6 +203,30 @@ def _cmd_compare_orders(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_apparatus(args: argparse.Namespace) -> int:
+    try:
+        app = apparatus_mod.load_apparatus(Path(args.data) if args.data else None)
+        entries = apparatus_mod.select(app, args.entry, args.ref)
+        if args.corpus:
+            lines = corpus_mod.parse_corpus(Path(args.corpus).read_bytes(), Path(args.corpus).stem)
+            for entry in entries:
+                apparatus_mod.verify_against_corpus(entry, lines)
+        if args.format == "json":
+            rendered = apparatus_mod.dumps(app, entries)
+        elif args.format == "html":
+            rendered = apparatus_mod.render_html(app, entries)
+        else:
+            rendered = apparatus_mod.format_text(app, entries)
+        if args.output:
+            Path(args.output).write_text(rendered, "utf-8")
+        else:
+            sys.stdout.write(rendered)
+    except (OSError, ValueError) as exc:  # ApparatusError, CorpusError, JSON errors
+        print(f"apparatus: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the ``chaucer`` command."""
     parser = argparse.ArgumentParser(prog="chaucer", description=__doc__)
@@ -303,6 +328,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     co.add_argument("--output", "-o", help="write output here instead of stdout")
     co.set_defaults(func=_cmd_compare_orders)
+
+    ap = sub.add_parser(
+        "apparatus",
+        help="witnesses and editorial decisions for a disputed reading, checked against a corpus",
+    )
+    ap.add_argument("--entry", help="apparatus entry id (default: all entries)")
+    ap.add_argument("--ref", help="select entries covering this corpus ref, e.g. GP.252b")
+    ap.add_argument("--data", help="apparatus JSON file (default: packaged)")
+    ap.add_argument("--corpus", help="corpus file; the disputed lines must match it exactly")
+    ap.add_argument("--format", choices=["text", "json", "html"], default="text")
+    ap.add_argument("--output", "-o", help="write output here instead of stdout")
+    ap.set_defaults(func=_cmd_apparatus)
     return parser
 
 

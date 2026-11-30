@@ -24,6 +24,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Corpus report as HTML (verdicts and final -e marked per word) | `chaucer.render` | implemented |
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
+| Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (one entry: GP.252b/c) |
 | Generation pipeline | | not started |
 
 ### Transcriber
@@ -134,6 +135,17 @@ Skeat describes this contraction in his [note on B.277](https://www.gutenberg.or
 The first candidate in the refreshed triage is `many` (8 fixed, 2 broken). The first that
 breaks nothing is `loved` (syncope, 4 fixed).
 
+### Edition-linked apparatus
+
+`chaucer apparatus` shows, for a disputed reading, which witnesses attest or omit it, what each
+editor did, and where each statement comes from. The first entry covers the Friar's two lines
+`GP.252b` / `GP.252c` (Hengwrt has them; Skeat reports the other manuscripts omit them; the
+black-letter editions and Tyrwhitt carry them; the Six-Text edition prints them uncounted). Every
+report is Skeat's own wording from the *Notes* volume, with a locator; no manuscript image or later
+edition has been collated, and the entry says so. `--corpus corpus/chaucer_gp_skeat.txt` fails if a
+disputed line is missing or reads differently. `corpus/chaucer_apparatus_gp252.html` is the page; a
+test verifies it matches a fresh render. Add witnesses only with a source and locator.
+
 ### Scholarly tale orders and filters
 
 `src/chaucer/data/tale_orders.json` catalogues all 26 surviving *Canterbury Tales* works (General
@@ -162,6 +174,7 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 | `chaucer_gp_skeat.report.html` | `render-report` page for the committed report |
 | `chaucer_gp_skeat.triage.json` | Deterministic `triage-corpus` ranking for that file |
 | `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
+| `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of five sourced scholarly tale orders |
 
 ## scripts/
@@ -193,7 +206,7 @@ refreshing.
 
 On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11, 3.12
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
-Both Ruff checks and all 221 tests also passed locally on Python 3.15.2 with
+Both Ruff checks and all 251 tests also passed locally on Python 3.15.2 with
 `PYTHONPATH=src python3 -m pytest -q`.
 
 ## Owner decisions open
