@@ -2,9 +2,10 @@
 
 **Scope.** Middle English scansion, transcription and reading of Chaucer's Canterbury Tales: a
 phonological transcriber, a final -e scansion validator, corpus ingestion of Skeat's General
-Prologue, and HTML report and practice-sheet renderers. It is not the owner's handwriting and
-script-learning project (that is `4444J99/hand-script`) and not vers.forms, the owner's poetry
-studio (`4444J99/journal-handwritten-web`, `4444J99/versforms`). Private.
+Prologue, lexicon triage over failing lines, and HTML report and practice-sheet renderers. It is
+not the owner's handwriting and script-learning project (that is `4444J99/hand-script`) and not
+vers.forms, the owner's poetry studio (`4444J99/journal-handwritten-web`, `4444J99/versforms`).
+Private.
 
 History: this repository was `hand-script` until 2026-11-15, when the Chaucer work and the
 handwriting project were separated; its commits and PRs 1-8 are the Chaucer work and keep their
@@ -19,6 +20,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Final -e scansion validator | `chaucer.middle_english.scansion` | implemented |
 | Source-thread manifest | `chaucer.manifest`, `src/chaucer/data/project_manifest.json` | implemented |
 | Corpus ingestion (validator over a verse file, JSON report) | `chaucer.corpus` | implemented |
+| Lexicon triage (rank syncope / no-final-e candidates) | `chaucer.triage` | implemented |
 | Corpus report as HTML (verdicts and final -e marked per word) | `chaucer.render` | implemented |
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
 | Generation pipeline | | not started |
@@ -46,10 +48,19 @@ It validates syllable count and final -e behaviour. It does not verify the stres
 Only plain -e is elided; `-es -ed -en -eth` always count. Lines needing syncope or a homograph
 choice take a lexicon entry (the General Prologue fixture does this for `ye`, "eye").
 
-## Use
+## Install
+
+Requires Python 3.11+. From the repository root:
 
 ```sh
 uv venv && uv pip install -e ".[dev]"
+```
+
+That installs the `chaucer` console script (see `pyproject.toml` `[project.scripts]`).
+
+## Use
+
+```sh
 chaucer scan "Whan that Aprille with his shoures soote"
 chaucer transcribe "nyght sweete"
 chaucer manifest --check
@@ -73,22 +84,9 @@ and `reasons`, plus `summary` (`total`, `passed`, `failed`, `pass_rate`) and the
 input. Output is deterministic (no timestamps) and needs no network. Failures do not change the
 exit code unless `--min-pass-rate` is given. `--lexicon` supplies extra lexicon entries.
 
-`corpus/chaucer_gp_skeat.txt` is the General Prologue from Skeat's 1900 Oxford text (Project
-Gutenberg #22120, via the GITenberg mirror); `corpus/chaucer_gp_skeat.report.json` is its run
-report. Source, commit, checksum and retrieval date are in the manifest under `corpora`;
-`scripts/extract_skeat_gp.py` regenerates the corpus file from the upstream text. A test checks
-that the committed report equals a fresh run. Failing lines are data: the pass rate measures the
-validator's rules against Skeat's spelling, not the quality of the verse, and the validator was
-not tuned to this corpus.
-
-## Verification status
-
-Hosted `ci` runs on this repository die in about 3 seconds with zero steps (for example run 43604399103 on `c28b15e`): nothing executes, so a red hosted check means only that hosted checks cannot start. It is not a code result, and a dead check is not a pass.
-
-The `.github/workflows/ci.yml` commands are run locally from a fresh clone. Local-green record, base `c28b15ed1c76f3f783ba9409ee2e9a2c3379b632` (2026-11-14), each in a fresh venv with `pip install -e ".[dev]"` (ruff 0.17.5):
-
-- Python 3.11 and 3.13: `ruff check .` pass; `ruff format --check .` pass (14 files); `pytest` pass, 111 tests each
-- Python 3.12, the third matrix entry, is not installed on this machine and was not run
+Failing lines are data: the pass rate measures the validator's rules against Skeat's spelling,
+not the quality of the verse, and the validator was not tuned to this corpus. A test checks that
+the committed report equals a fresh run.
 
 ### Report page
 
@@ -98,8 +96,8 @@ verdict. In each line a final -e is marked by what the validator did with it: co
 before a vowel or weak h (struck through), or kept at the line end. The report supplies the
 verdicts; each line is re-scanned only for the per-word -e behaviour and must reproduce the
 report's syllable count, so a report made with `--lexicon` needs the same `--lexicon` here.
-`corpus/chaucer_gp_skeat.report.html` is the page for the committed report (open it in a browser;
-the pass/fail filter is CSS only); a test checks it equals a fresh render.
+Open `corpus/chaucer_gp_skeat.report.html` in a browser (the pass/fail filter is CSS only); a
+test checks it equals a fresh render.
 
 ### Practice sheet
 
@@ -126,7 +124,55 @@ reason because their bodies are not locally recoverable, so there is no per-thre
 lexicon dropped its final -e or one syllable (net of lines it would break). It ranks evidence for
 the next lexicon entries; the validator is the oracle, so a candidate still needs checking
 against the edition before it is added. The first candidate in the committed triage is `were`
-as one syllable (12 lines fixed, 0 broken).
+with no final -e (12 lines fixed, 0 broken).
+
+## corpus/
+
+Committed General Prologue artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
+Source URL, commit, checksum and retrieval date are in the packaged manifest under `corpora`.
+
+| File | Role |
+|------|------|
+| `chaucer_gp_skeat.txt` | Verse corpus: comment header, then `ref<TAB>text` rows (858 numbered lines plus Skeat's bracketed `GP.252b` / `GP.252c`) |
+| `chaucer_gp_skeat.report.json` | Deterministic `ingest-corpus` report for that file |
+| `chaucer_gp_skeat.report.html` | `render-report` page for the committed report |
+| `chaucer_gp_skeat.triage.json` | Deterministic `triage-corpus` ranking for that file |
+| `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
+
+## scripts/
+
+One maintenance script lives here.
+
+### `scripts/extract_skeat_gp.py`
+
+Rebuilds the General Prologue verse rows from Skeat's Project Gutenberg plain text
+(`22120-8.txt`, ISO-8859-1). It copies verse unchanged apart from stripping leading indent and
+the right-margin line number; apparatus is dropped. Printed numbers are checked against a
+sequential count (disagreement aborts). Bracketed spurious lines keep refs like `GP.252b` and
+sit outside the count. Output is `ref<TAB>text` lines on stdout (no comment header).
+
+Obtain the upstream file at the commit recorded in the manifest, then extract:
+
+```sh
+curl -fsSL -o 22120-8.txt \
+  "https://raw.githubusercontent.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120/1e7f4c2ef672531d0676159202f2f9e2520e174c/22120-8.txt"
+python scripts/extract_skeat_gp.py 22120-8.txt > /tmp/chaucer_gp_skeat.verse.txt
+```
+
+The committed `corpus/chaucer_gp_skeat.txt` is those verse rows with a provenance comment
+header above them. Replacing the committed file with the script output alone would drop that
+header and change the corpus SHA-256 recorded in the ingest report; keep the header when
+refreshing.
+
+## Verification status
+
+Hosted `ci` runs on this repository die in about 3 seconds with zero steps (for example run 43604399103 on `c28b15e`): nothing executes, so a red hosted check means only that hosted checks cannot start. It is not a code result, and a dead check is not a pass.
+
+The `.github/workflows/ci.yml` commands are run locally from this tree. Local-green record,
+2026-11-30, each in a fresh venv with `uv pip install -e ".[dev]"` (ruff 0.17.6):
+
+- Python 3.11 and 3.13: `ruff check .` pass; `ruff format --check .` pass (25 files); `pytest` pass, 220 tests each
+- Python 3.12 is available via uv on this machine but was not run for this record
 
 ## Owner decisions open
 
