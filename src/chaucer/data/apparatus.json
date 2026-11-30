@@ -1,0 +1,98 @@
+{
+  "schema": "chaucer.apparatus/1",
+  "sources": [
+    {
+      "id": "skeat-1900-text",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #22120; the base text of corpus/chaucer_gp_skeat.txt)."
+    },
+    {
+      "id": "skeat-1900-notes",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900, note to A. 252, 253 (Project Gutenberg #43016, GITenberg commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, file 43016-8.txt, retrieved 2026-11-30)."
+    }
+  ],
+  "entries": [
+    {
+      "id": "gp-252b-c-friar-ferme",
+      "title": "The Friar's two lines on the 'ferme' (GP.252b, GP.252c)",
+      "corpus_id": "chaucer-gp-skeat",
+      "context_refs": ["GP.252", "GP.253"],
+      "disputed_lines": [
+        {"ref": "GP.252b", "text": "[And yaf a certeyn ferme for the graunt;"},
+        {"ref": "GP.252c", "text": "Noon of his bretheren cam ther in his haunt;]"}
+      ],
+      "question": "Are these two lines, which sit between lines 252 and 253 of the General Prologue, Chaucer's, and should they be counted in the line numbering?",
+      "witnesses": [
+        {
+          "id": "hengwrt",
+          "label": "Hengwrt MS.",
+          "kind": "manuscript",
+          "attests": true,
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-notes",
+          "locator": "note to A. 252, 253",
+          "report": "Skeat: 'Between these two lines the Hengwrt MS. inserts the two lines marked 252 b and 252 c.'"
+        },
+        {
+          "id": "other-mss",
+          "label": "The other manuscripts (not named in Skeat's note)",
+          "kind": "manuscript-group",
+          "attests": false,
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-notes",
+          "locator": "note to A. 252, 253",
+          "report": "Skeat: the two lines 'are omitted in the other MSS.' The note does not name each manuscript."
+        },
+        {
+          "id": "thynne-black-letter",
+          "label": "The black-letter editions, which follow Thynne",
+          "kind": "print-edition",
+          "attests": true,
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-notes",
+          "locator": "note to A. 252, 253",
+          "report": "Skeat: the lines 'are found in all the black-letter editions, which follow Thynne.'"
+        },
+        {
+          "id": "tyrwhitt",
+          "label": "Tyrwhitt's edition",
+          "kind": "critical-edition",
+          "attests": true,
+          "counted_in_numbering": true,
+          "source_id": "skeat-1900-notes",
+          "locator": "note to A. 252, 253",
+          "report": "Skeat: 'Tyrwhitt both inserts and numbers them; hence a slight difference in the methods of numbering the lines after this line.'"
+        },
+        {
+          "id": "six-text",
+          "label": "The Six-Text edition, which Skeat follows for the text",
+          "kind": "critical-edition",
+          "attests": true,
+          "counted_in_numbering": false,
+          "source_id": "skeat-1900-notes",
+          "locator": "note to A. 252, 253",
+          "report": "Skeat: 'In the Six-text edition, which is here followed, they are not counted in.' That the Six-Text edition prints the lines at all is inferred from 'not counted in', not stated."
+        }
+      ],
+      "editorial_decisions": [
+        {
+          "editor": "Skeat (1900)",
+          "treatment": "printed in square brackets, outside the line count (GP.252b, GP.252c)",
+          "judgement": "Skeat says the lines 'certainly appear to be genuine' and that the Six-Text edition, 'which is here followed', does not count them in. He gives no further reason.",
+          "source_id": "skeat-1900-notes"
+        },
+        {
+          "editor": "Tyrwhitt",
+          "treatment": "inserted and numbered; Skeat gives Tyrwhitt's numbering in parentheses at every tenth line for cross-reference",
+          "judgement": "Skeat reports only that Tyrwhitt inserts and numbers the lines.",
+          "source_id": "skeat-1900-notes"
+        }
+      ],
+      "meter": {
+        "note": "Both lines are copied verbatim from the corpus and are scanned like any other row; their pass or fail in the ingest report is a property of the lexicon, not evidence for or against authenticity.",
+        "ingest_refs": ["GP.252b", "GP.252c"]
+      },
+      "gloss": "Skeat's gloss: 'And gave a certain annual payment for the grant (to be licensed to beg; in consequence of which) none of his brethren came with his limit.'",
+      "verification": "Every witness report here is Skeat's statement, except where a report marks an inference; manuscript names and shelfmarks beyond Skeat's wording are not given. No manuscript image, facsimile or later edition (Manly-Rickert, Riverside) has been consulted; add witnesses only with a source and locator."
+    }
+  ]
+}
