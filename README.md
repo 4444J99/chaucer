@@ -141,7 +141,7 @@ breaks nothing is `loved` (syncope, 4 fixed).
 editor did, and where each statement comes from. The first entry covers the Friar's two lines
 `GP.252b` / `GP.252c` (Hengwrt has them; Skeat reports the other manuscripts omit them; the
 black-letter editions and Tyrwhitt carry them; the Six-Text edition prints them uncounted). Every
-report is Skeat's own wording from the *Notes* volume, with a locator; no manuscript image or later
+report is Skeat's wording from the *Notes* volume, with a locator (the one inference is marked); no manuscript image or later
 edition has been collated, and the entry says so. `--corpus corpus/chaucer_gp_skeat.txt` fails if a
 disputed line is missing or reads differently. `corpus/chaucer_apparatus_gp252.html` is the page; a
 test verifies it matches a fresh render. Add witnesses only with a source and locator.

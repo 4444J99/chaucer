@@ -38,7 +38,7 @@ def test_packaged_entry_is_sourced_and_matches_the_corpus():
 def test_witness_tally_reflects_skeats_report():
     app = apparatus.load_apparatus()
     data = apparatus.entry_to_dict(app.entries["gp-252b-c-friar-ferme"], app.sources)
-    assert data["tally"]["omitting"] == ["other-mss-collated-by-skeat"]
+    assert data["tally"]["omitting"] == ["other-mss"]
     assert "hengwrt" in data["tally"]["attesting"]
     numbered = {w["id"]: w["counted_in_numbering"] for w in data["witnesses"]}
     assert numbered["tyrwhitt"] is True and numbered["six-text"] is False

@@ -24,7 +24,7 @@
       "witnesses": [
         {
           "id": "hengwrt",
-          "label": "Hengwrt MS. (Aberystwyth, NLW Peniarth 392D)",
+          "label": "Hengwrt MS.",
           "kind": "manuscript",
           "attests": true,
           "counted_in_numbering": null,
@@ -33,7 +33,7 @@
           "report": "Skeat: 'Between these two lines the Hengwrt MS. inserts the two lines marked 252 b and 252 c.'"
         },
         {
-          "id": "other-mss-collated-by-skeat",
+          "id": "other-mss",
           "label": "The other manuscripts (not named in Skeat's note)",
           "kind": "manuscript-group",
           "attests": false,
@@ -64,26 +64,26 @@
         },
         {
           "id": "six-text",
-          "label": "The Six-Text edition (Chaucer Society), which Skeat follows for the text",
+          "label": "The Six-Text edition, which Skeat follows for the text",
           "kind": "critical-edition",
           "attests": true,
           "counted_in_numbering": false,
           "source_id": "skeat-1900-notes",
           "locator": "note to A. 252, 253",
-          "report": "Skeat: 'In the Six-text edition, which is here followed, they are not counted in.' Skeat prints the lines in brackets and labels them 252 b and 252 c."
+          "report": "Skeat: 'In the Six-text edition, which is here followed, they are not counted in.' That the Six-Text edition prints the lines at all is inferred from 'not counted in', not stated."
         }
       ],
       "editorial_decisions": [
         {
           "editor": "Skeat (1900)",
           "treatment": "printed in square brackets, outside the line count (GP.252b, GP.252c)",
-          "judgement": "Skeat holds that the lines 'certainly appear to be genuine' (Hengwrt witness plus the black-letter tradition), yet leaves them uncounted so that his numbering agrees with the Six-Text edition.",
+          "judgement": "Skeat says the lines 'certainly appear to be genuine' and that the Six-Text edition, 'which is here followed', does not count them in. He gives no further reason.",
           "source_id": "skeat-1900-notes"
         },
         {
           "editor": "Tyrwhitt",
           "treatment": "inserted and numbered; Skeat gives Tyrwhitt's numbering in parentheses at every tenth line for cross-reference",
-          "judgement": "accepted as part of the text",
+          "judgement": "Skeat reports only that Tyrwhitt inserts and numbers the lines.",
           "source_id": "skeat-1900-notes"
         }
       ],
@@ -91,8 +91,8 @@
         "note": "Both lines are copied verbatim from the corpus and are scanned like any other row; their pass or fail in the ingest report is a property of the lexicon, not evidence for or against authenticity.",
         "ingest_refs": ["GP.252b", "GP.252c"]
       },
-      "gloss": "Skeat's gloss: 'And gave a certain annual payment for the grant (to be licensed to beg; in consequence of which) none of his brethren came with his limit [sic].' The friar pays a rent (ferme) for the exclusive right to beg in his district.",
-      "verification": "Every witness report here is Skeat's own statement. No manuscript image, facsimile or later edition (Manly-Rickert, Riverside) has been consulted; add witnesses only with a source and locator."
+      "gloss": "Skeat's gloss: 'And gave a certain annual payment for the grant (to be licensed to beg; in consequence of which) none of his brethren came with his limit.'",
+      "verification": "Every witness report here is Skeat's statement, except where a report marks an inference; manuscript names and shelfmarks beyond Skeat's wording are not given. No manuscript image, facsimile or later edition (Manly-Rickert, Riverside) has been consulted; add witnesses only with a source and locator."
     }
   ]
 }

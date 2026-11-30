@@ -171,6 +171,9 @@ def validate_apparatus(data: Any) -> Apparatus:
         if not isinstance(meter, dict):
             raise ApparatusError(f"{where}: 'meter' must be an object")
         meter_refs = tuple(_list(meter, "ingest_refs", where))
+        context = _list(raw, "context_refs", where)
+        if not all(isinstance(r, str) for r in (*meter_refs, *context)):
+            raise ApparatusError(f"{where}: refs must be strings")
         known = {line.ref for line in lines}
         if not set(meter_refs) <= known:
             raise ApparatusError(f"{where}: meter ingest_refs must be disputed lines")
