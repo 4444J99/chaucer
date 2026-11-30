@@ -23,6 +23,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Lexicon triage (rank syncope / no-final-e candidates) | `chaucer.triage` | implemented |
 | Corpus report as HTML (verdicts and final -e marked per word) | `chaucer.render` | implemented |
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
+| Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
 | Generation pipeline | | not started |
 
 ### Transcriber
@@ -68,6 +69,9 @@ chaucer ingest-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.rep
 chaucer triage-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.triage.json
 chaucer render-report corpus/chaucer_gp_skeat.report.json -o corpus/chaucer_gp_skeat.report.html
 chaucer practice-sheet corpus/chaucer_gp_skeat.txt --start GP.1 --count 12 -o corpus/chaucer_gp_skeat.practice.html
+chaucer compare-orders --orders ellesmere bradshaw-skeat hengwrt
+chaucer compare-orders --theme marriage-group --format json
+chaucer compare-orders --format html -o corpus/canterbury_tale_orders.html
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -130,6 +134,22 @@ Skeat describes this contraction in his [note on B.277](https://www.gutenberg.or
 The first candidate in the refreshed triage is `many` (8 fixed, 2 broken). The first that
 breaks nothing is `loved` (syncope, 4 fixed).
 
+### Scholarly tale orders and filters
+
+`src/chaucer/data/tale_orders.json` catalogues all 26 surviving *Canterbury Tales* works (General
+Prologue, 24 tales, and Retraction), 10 unassigned General Prologue pilgrims, and 5 sourced
+witness/editorial orders: Ellesmere / Tyrwhitt / Riverside (`ellesmere`), Bradshaw / Chaucer Society
+/ Skeat (`bradshaw-skeat`), Hengwrt as bound (`hengwrt`), Manly & Rickert's reconstructed Hengwrt
+(`hengwrt-reconstructed`), and Harley MS 7334 (`harley-7334`).
+
+`chaucer compare-orders` runs those orders in parallel, checks Kent roadside references
+(`Southwark` → `Deptford / Greenwich` → `Rochester` → `Sittingbourne` → `Boughton-under-Blee` →
+`Bobbe-up-and-doun`) for geographic monotonicity, computes Kendall tau and rank shifts between
+every pair, and supports both linguistic filter-sets (`--form`, `--verse-form`, `--linguistic`) and
+narrative filter-sets (`--kind`, `--genre`, `--completion`, `--theme`, `--roadside-only`).
+`corpus/canterbury_tale_orders.html` is the self-contained comparison page for all five orders; a
+test verifies it matches a fresh render.
+
 ## corpus/
 
 Committed General Prologue artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
@@ -142,6 +162,7 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 | `chaucer_gp_skeat.report.html` | `render-report` page for the committed report |
 | `chaucer_gp_skeat.triage.json` | Deterministic `triage-corpus` ranking for that file |
 | `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
+| `canterbury_tale_orders.html` | Self-contained parallel comparison of five sourced scholarly tale orders |
 
 ## scripts/
 

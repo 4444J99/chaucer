@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import corpus as corpus_mod
 from . import manifest as manifest_mod
+from . import orders as orders_mod
 from . import practice as practice_mod
 from . import render as render_mod
 from . import triage as triage_mod
@@ -170,6 +171,37 @@ def _cmd_manifest(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_compare_orders(args: argparse.Namespace) -> int:
+    try:
+        cat_path = Path(args.catalogue) if args.catalogue else None
+        catalogue = orders_mod.load_catalogue(cat_path)
+        filters = orders_mod.OrderFilter(
+            form=args.form,
+            verse_form=args.verse_form,
+            linguistic_feature=args.linguistic,
+            kind=args.kind,
+            genre=args.genre,
+            completion=args.completion,
+            narrative_theme=args.theme,
+            roadside_only=args.roadside_only,
+        )
+        comparison = orders_mod.compare_orders(catalogue, args.orders, filters)
+        if args.format == "json":
+            rendered = orders_mod.dumps(comparison)
+        elif args.format == "html":
+            rendered = orders_mod.render_comparison_html(comparison)
+        else:
+            rendered = orders_mod.format_comparison_text(comparison)
+        if args.output:
+            Path(args.output).write_text(rendered, "utf-8")
+        else:
+            sys.stdout.write(rendered)
+    except (OSError, orders_mod.OrderError, json.JSONDecodeError) as exc:
+        print(f"compare-orders: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the ``chaucer`` command."""
     parser = argparse.ArgumentParser(prog="chaucer", description=__doc__)
@@ -244,6 +276,33 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--path", help="manifest file (default: the packaged manifest)")
     m.add_argument("--check", action="store_true", help="validate only")
     m.set_defaults(func=_cmd_manifest)
+
+    co = sub.add_parser(
+        "compare-orders",
+        help="compare scholarly Canterbury Tales orders with linguistic and narrative filters",
+    )
+    co.add_argument("--orders", nargs="+", help="two or more order ids to compare")
+    co.add_argument("--catalogue", help="custom tale-orders JSON file")
+    co.add_argument("--form", help="linguistic filter: verse or prose")
+    co.add_argument("--verse-form", help="linguistic filter: heroic_couplet, rhyme_royal, etc.")
+    co.add_argument("--linguistic", help="linguistic filter: dialect or register feature tag")
+    co.add_argument("--kind", help="narrative filter: frame or tale")
+    co.add_argument("--genre", help="narrative filter: romance, fabliau, hagiography, etc.")
+    co.add_argument("--completion", help="narrative filter: complete, unfinished, or interrupted")
+    co.add_argument("--theme", help="narrative filter: marriage-group, quitting, etc.")
+    co.add_argument(
+        "--roadside-only",
+        action="store_true",
+        help="narrative filter: keep only works with a Kentish roadside marker",
+    )
+    co.add_argument(
+        "--format",
+        choices=["text", "json", "html"],
+        default="text",
+        help="output format (default: text)",
+    )
+    co.add_argument("--output", "-o", help="write output here instead of stdout")
+    co.set_defaults(func=_cmd_compare_orders)
     return parser
 
 
