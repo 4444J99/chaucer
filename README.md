@@ -193,7 +193,9 @@ slot that is filled or unknown, names Chaucer or a placeholder as its generator,
 line, cites a source that does not resolve to a catalogue source id or corpus line, or copies a
 corpus line verbatim. Files that pass are scanned line by line with the final -e validator
 (`--min-pass-rate` sets a floor). `corpus/missing_tales_ledger.html` is the ledger page; a test
-verifies it matches a fresh render. Still open: generating the text, and validating a
+verifies it matches a fresh render. Still open: generating the text; the owner's ask that each
+original pass through all ten filters at least once (one filter per cycle of the schedule; the
+brief already reports the cycle, but the ten filters are not yet defined); and validating a
 reconstruction against manuscript and editorial evidence beyond meter.
 
 ## corpus/
