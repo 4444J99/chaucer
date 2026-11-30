@@ -116,15 +116,16 @@ a non-positive count exits 2.
 ### Corpus pass rate and triage
 
 `corpus/chaucer_gp_skeat.txt` is Skeat's General Prologue (860 lines). The committed report
-records the validator's verdict per line (631/860 pass, 73.37%) and the manifest carries the
+records the validator's verdict per line (643/860 pass, 74.77%) and the manifest carries the
 same totals; tests fail if either drifts. Source threads record `ingest` with 0 lines and a
 reason because their bodies are not locally recoverable, so there is no per-thread pass rate.
 
 `triage-corpus` asks, for each word in a failing line, how many corpus lines would flip if the
 lexicon dropped its final -e or one syllable (net of lines it would break). It ranks evidence for
 the next lexicon entries; the validator is the oracle, so a candidate still needs checking
-against the edition before it is added. The first candidate in the committed triage is `were`
-with no final -e (12 lines fixed, 0 broken).
+against the edition before it is added. `were` with no final -e was the first
+candidate and is now a lexicon entry (631 -> 643 lines). The first candidate in the committed
+triage is `many` (8 fixed, 2 broken); the first that breaks nothing is `ever` (syncope, 5 fixed).
 
 ## corpus/
 

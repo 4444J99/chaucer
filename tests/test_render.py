@@ -218,7 +218,7 @@ def test_cli_reports_bad_json_and_bad_schema(tmp_path, capsys):
 
 def test_cli_needs_the_lexicon_the_report_was_made_with(tmp_path, capsys):
     lex = tmp_path / "lex.json"
-    lex.write_text(json.dumps({"were": {"ipa": "ˈwɛr", "final_e": False}}), "utf-8")
+    lex.write_text(json.dumps({"ever": {"ipa": "ˈɛvr", "core": 1, "final_e": False}}), "utf-8")
     report = corpus.ingest_file(CORPUS, entries_from_json(json.loads(lex.read_text("utf-8"))))
     rpath = tmp_path / "report.json"
     rpath.write_text(corpus.dumps(report), "utf-8")

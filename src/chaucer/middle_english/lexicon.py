@@ -46,6 +46,9 @@ DEFAULT_LEXICON: Lexicon = {
     # Syncope: an unstressed medial vowel that the spelling keeps but the
     # verse does not count.
     "every": LexEntry(ipa="ˈɛv.rɪ", core=2, final_e=False),
+    # Skeat's "were" scans as one syllable in 12 General Prologue lines (plural
+    # and subjunctive; the plural "weren" is a separate spelling).
+    "were": LexEntry(ipa="ˈwɛːr", core=1, final_e=False),
     "foweles": LexEntry(ipa="ˈfuː.ləs", core=2, final_e=False),
     # French loans with final stress, or clusters the rules would misread.
     "aprille": LexEntry(ipa="a.ˈprɪl.lə", core=2, final_e=True),
