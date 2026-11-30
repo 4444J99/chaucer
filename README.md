@@ -116,7 +116,7 @@ a non-positive count exits 2.
 ### Corpus pass rate and triage
 
 `corpus/chaucer_gp_skeat.txt` is Skeat's General Prologue (860 lines). The committed report
-records the validator's verdict per line (643/860 pass, 74.77%) and the manifest carries the
+records the validator's verdict per line (648/860 pass, 75.35%) and the manifest carries the
 same totals; tests fail if either drifts. Source threads record `ingest` with 0 lines and a
 reason because their bodies are not locally recoverable, so there is no per-thread pass rate.
 
@@ -124,8 +124,11 @@ reason because their bodies are not locally recoverable, so there is no per-thre
 lexicon dropped its final -e or one syllable (net of lines it would break). It ranks evidence for
 the next lexicon entries; the validator is the oracle, so a candidate still needs checking
 against the edition before it is added. `were` with no final -e was the first
-candidate and is now a lexicon entry (631 -> 643 lines). The first candidate in the committed
-triage is `many` (8 fixed, 2 broken); the first that breaks nothing is `ever` (syncope, 5 fixed).
+candidate and is now a lexicon entry (631 -> 643 lines). Counting `ever` as one syllable adds
+five more passing lines (GP.50, 335, 588, 622 and 732). GP.832 passes with either reading.
+Skeat describes this contraction in his [note on B.277](https://www.gutenberg.org/files/43016/43016-h/43016-h.htm).
+The first candidate in the refreshed triage is `many` (8 fixed, 2 broken). The first that
+breaks nothing is `loved` (syncope, 4 fixed).
 
 ## corpus/
 
@@ -167,13 +170,10 @@ refreshing.
 
 ## Verification status
 
-Hosted `ci` runs on this repository die in about 3 seconds with zero steps (for example run 43604399103 on `c28b15e`): nothing executes, so a red hosted check means only that hosted checks cannot start. It is not a code result, and a dead check is not a pass.
-
-The `.github/workflows/ci.yml` commands are run locally from this tree. Local-green record,
-2026-11-30, each in a fresh venv with `uv pip install -e ".[dev]"` (ruff 0.17.6):
-
-- Python 3.11 and 3.13: `ruff check .` pass; `ruff format --check .` pass (25 files); `pytest` pass, 220 tests each
-- Python 3.12 is available via uv on this machine but was not run for this record
+On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11, 3.12
+and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
+Both Ruff checks and all 221 tests also passed locally on Python 3.15.2 with
+`PYTHONPATH=src python3 -m pytest -q`.
 
 ## Owner decisions open
 

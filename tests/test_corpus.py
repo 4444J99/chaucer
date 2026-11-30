@@ -175,13 +175,15 @@ def test_manifest_rejects_non_object_corpus_entry():
         manifest.validate(data)
 
 
-def test_min_pass_rate_compares_unrounded_rate(tmp_path, capsys):
-    # 643/860 = 0.747674..., reported as 0.7477; 0.74767 is below the true rate
-    assert main(["ingest-corpus", str(CORPUS), "-o", str(tmp_path / "r.json"),
-                 "--min-pass-rate", "0.74767"]) == 0  # fmt: skip
-    assert main(["ingest-corpus", str(CORPUS), "-o", str(tmp_path / "r.json"),
-                 "--min-pass-rate", "0.74769"]) == 1  # fmt: skip
-    capsys.readouterr()
+def test_min_pass_rate_compares_unrounded_rate(tmp_path):
+    # Two passing fixture lines and one fragment give 2/3, reported as 0.6667.
+    src = tmp_path / "verse.txt"
+    lines = _fixture_corpus().splitlines()[:2]
+    lines.append(b"GP.3\tAnd bathed")
+    src.write_bytes(b"\n".join(lines))
+    args = ["ingest-corpus", str(src), "-o", str(tmp_path / "r.json"), "--min-pass-rate"]
+    assert main([*args, "0.66666"]) == 0
+    assert main([*args, "0.66668"]) == 1
 
 
 def test_manifest_corpus_result_equals_the_committed_report():

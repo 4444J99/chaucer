@@ -28,6 +28,7 @@ from chaucer.middle_english.phonology import normalize, syllabify, tokenize
         ("yronne", "ɪ.ˈrʊn.nə"),  # y- prefix is a vowel, stress shifts off it
         ("whan", "hwan"),
         ("knyght", "knɪçt"),
+        ("ever", "ˈɛvr"),
     ],
 )
 def test_transcription(word, ipa):
