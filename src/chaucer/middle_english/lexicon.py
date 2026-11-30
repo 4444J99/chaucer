@@ -46,6 +46,8 @@ DEFAULT_LEXICON: Lexicon = {
     # Syncope: an unstressed medial vowel that the spelling keeps but the
     # verse does not count.
     "every": LexEntry(ipa="ˈɛv.rɪ", core=2, final_e=False),
+    # Skeat, Notes to the Canterbury Tales, B.277: "ever" is usually monosyllabic.
+    "ever": LexEntry(ipa="ˈɛvr", core=1, final_e=False),
     # Skeat's "were" scans as one syllable in 12 General Prologue lines (plural
     # and subjunctive; the plural "weren" is a separate spelling).
     "were": LexEntry(ipa="ˈwɛːr", core=1, final_e=False),
