@@ -170,16 +170,10 @@ refreshing.
 
 ## Verification status
 
-Hosted `ci` runs on this repository die in about 3 seconds with zero steps (for example run 43604399103 on `c28b15e`): nothing executes, so a red hosted check means only that hosted checks cannot start. It is not a code result, and a dead check is not a pass.
-
-The `.github/workflows/ci.yml` commands are run locally from this tree. Local-green record,
-2026-11-30, each in a fresh venv with `uv pip install -e ".[dev]"` (ruff 0.17.6):
-
-- Python 3.11 and 3.13: `ruff check .` pass; `ruff format --check .` pass (25 files); `pytest` pass, 220 tests each
-- Python 3.12 is available via uv on this machine but was not run for this record
-
-After the `ever` entry, both Ruff checks and all 221 tests passed locally on Python 3.15.2
-with `PYTHONPATH=src python3 -m pytest -q`.
+On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11, 3.12
+and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
+Both Ruff checks and all 221 tests also passed locally on Python 3.15.2 with
+`PYTHONPATH=src python3 -m pytest -q`.
 
 ## Owner decisions open
 
