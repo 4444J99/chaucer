@@ -1940,7 +1940,7 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ## Verification status
 
 On 2026-12-01 the Knight's Tale course (`chaucer course --text knt`) passed `ruff check .`,
-`ruff format --check .` and all 1269 tests with `PYTHONPATH=src python3 -m pytest -q` (Python
+`ruff format --check .` and all 1312 tests (after merging main) with `PYTHONPATH=src python3 -m pytest -q` (Python
 3.11). The 90 lessons cover all 2,250 lines once, in order, within Skeat's four parts, whose
 boundaries (A 1355, 1881, 2483) were read from the part rubrics in the pinned Project Gutenberg
 #22120 file (SHA-256 matched). `chaucer course` rewrote the General Prologue course byte for byte.
