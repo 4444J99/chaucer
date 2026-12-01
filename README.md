@@ -477,9 +477,9 @@ note must be found verbatim (whitespace squashed) or the script aborts.
 ## Verification status
 
 On 2026-12-01 the General Prologue lexicon pass (twelve entries, 652 -> 674 lines) passed
-`ruff check .`, `ruff format --check .` and all 428 tests locally on Python 3.11.18 with
+`ruff check .`, `ruff format --check .` and all 439 tests locally on Python 3.11.18 with
 `PYTHONPATH=src python3 -m pytest -q`, after every committed report, triage file, report page and
-the reconstruction sample were regenerated. The Skeat quotations in the lexicon comments were read
+both reconstruction samples (`plowman.outbound-1`, `daily/2026-12-01`) were regenerated. The Skeat quotations in the lexicon comments were read
 from the pinned volumes 4 and 5 (SHA-256 matching the checksums in `variants.json`).
 
 On 2026-12-01 the Knight's Tale and Miller's Prologue and Tale corpora passed `ruff check .`,

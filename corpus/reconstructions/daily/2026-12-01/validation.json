@@ -155,7 +155,7 @@
         "reasons": [],
         "ref": "MR.19",
         "syllables": 10,
-        "text": "Lo, lordinges, by this tale ye see"
+        "text": "Lo, lordinges, by this tale may ye see"
       },
       {
         "kind": "masculine",
@@ -201,7 +201,7 @@
     "teller": "Yeoman (Knight's servant)"
   },
   "date": "2026-12-01",
-  "draft_sha256": "7caf8b9a56df9099ad7f51debd2975cbeffbf9f222a3ccdf2f7796b7af6fb660",
+  "draft_sha256": "2cef96876525f816f2d37b107a5a310885458141d9986981c67e619059842391",
   "label": "machine reconstruction",
   "limits": "The scansion validator checks syllable count and final -e only, not stress; rhyme and vocabulary scores measure attestation in the reference corpus, not quality, and no criterion measures authorship.",
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
@@ -216,9 +216,9 @@
     "criteria": [
       {
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
-        "cannot_show": "It does not check stress or the iambic pattern, caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. About a quarter of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
+        "cannot_show": "It does not check stress or the iambic pattern, caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.7581
+          "pass_rate": 0.7837
         },
         "id": "metre",
         "measured": {
@@ -389,7 +389,7 @@
         "can_show": "How the validator treats each final -e (sounded, elided before a vowel, elided before weak h, kept at line end), how often a sounded -e occurs per line against the corpus rate, and which words are spelt with an -e the corpus never gives them, or without one the corpus always gives them.",
         "cannot_show": "It does not check the grammar of -e (weak and plural adjectives, the dative, infinitives, the preterite of weak verbs): it compares spellings, not functions, and Skeat's spelling largely follows one manuscript (Ellesmere). A word that takes -e in one grammatical position and not in another is accepted with either spelling if the corpus has both. Words absent from the corpus give no evidence.",
         "corpus_baseline": {
-          "sounded_e_per_line": 0.3628
+          "sounded_e_per_line": 0.3488
         },
         "id": "final_e",
         "measured": {
@@ -686,9 +686,9 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 159,
-          "tokens": 177,
-          "types": 104,
+          "attested_tokens": 160,
+          "tokens": 178,
+          "types": 105,
           "unattested_types": [
             {
               "count": 1,
@@ -764,7 +764,7 @@
             }
           ]
         },
-        "score": 0.8983,
+        "score": 0.8989,
         "score_definition": "share of word tokens whose spelling occurs in the corpus",
         "title": "Vocabulary attestation against the corpus"
       },
@@ -773,10 +773,10 @@
         "cannot_show": "It is a coarse shape statistic: short passages give noisy distributions, it shares every limit of the validator's syllable count, and a passage can match the distribution with no other resemblance to the corpus.",
         "corpus_baseline": {
           "syllables": {
-            "10": 0.35,
-            "11": 0.4919,
-            "12": 0.1372,
-            "13": 0.014,
+            "10": 0.3628,
+            "11": 0.4965,
+            "12": 0.1233,
+            "13": 0.0105,
             "9": 0.007
           },
           "words_per_line_mean": 7.8698,
@@ -788,17 +788,17 @@
             "10": 0.7273,
             "11": 0.2727
           },
-          "total_variation_distance": 0.3773,
-          "words_per_line_mean": 8.0455
+          "total_variation_distance": 0.3645,
+          "words_per_line_mean": 8.0909
         },
-        "score": 0.6227,
+        "score": 0.6355,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       }
     ],
     "passage": {
       "lines": 22,
-      "sha256": "44d3ed2beea629baa8c96849c930a4132efcd9aea8fbc24e70e9efe63c609aaa"
+      "sha256": "0c762d4b75b663dc06488eb6f42f085554a7818d5b775630f71a70e6fce727c0"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []
