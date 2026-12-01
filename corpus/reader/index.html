@@ -17,7 +17,8 @@ a{color:var(--accent)}.muted{color:var(--muted);font-size:.9rem}
 border-top:1px solid var(--rule);align-items:baseline}
 .ref{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
 .line.st{border-top:3px double var(--rule);margin-top:10px}
-.text{font-size:1.05rem}.ipa,.pat,.why{grid-column:3;font-size:.9rem}
+.text{font-size:1.05rem}.mgloss,.ipa,.pat,.why{grid-column:3;font-size:.9rem}
+.mgloss{font-size:.92rem;font-style:italic;color:var(--muted)}
 .ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Noto Serif",serif}
 .pat{color:var(--muted);letter-spacing:.15em;font-family:ui-monospace,Menlo,monospace}
 .v{font-size:.8rem;font-weight:bold;white-space:nowrap}.ok .v{color:var(--ok)}
@@ -31,42 +32,47 @@ button.play:hover{border-color:var(--accent)}
 .w{cursor:help}.w:hover{text-decoration:underline dotted}
 #gloss{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 16px;
 background:var(--accent);color:var(--bg);font-size:.95rem;z-index:2}
+#show-gloss{margin:0 6px 12px 0;vertical-align:middle;cursor:pointer}
+label[for="show-gloss"]{display:inline-block;margin:0 0 12px;font-size:.92rem;cursor:pointer}
+#show-gloss:not(:checked) ~ .line .mgloss{display:none}
 .e-elided,.w-elided,.ipa s{text-decoration:line-through;color:var(--muted)}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{padding:4px 8px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
 .scroll{overflow-x:auto}
 @media (max-width:520px){.line{grid-template-columns:2.2em 1fr}
-.text,.ipa,.pat,.why{grid-column:2}.v{grid-column:2}}
+.text,.mgloss,.ipa,.pat,.why{grid-column:2}.v{grid-column:2}}
 </style></head><body><main>
 <h1>Read Chaucer aloud</h1>
-<p>Each page shows every line of one text with its IPA, its final -e decisions, its syllable pattern and its metrical verdict, and plays the line on request.</p>
+<p>Each page shows every line of one text with its IPA, its final -e decisions, its syllable pattern, its metrical verdict and an optional literal word-by-word gloss (only where every word is certain), and plays the line on request.</p>
 <p class="notice">Mechanical approximation: a fixed-rule formant synthesiser reading the transcriber&#x27;s IPA. It is not a recording, not a reconstruction of any speaker, and makes no claim about intonation; it lets you hear syllable count, vowel length and final -e.</p>
-<div class="scroll"><table><thead><tr><th>Text</th><th>Lines</th><th>Pass the validator</th></tr></thead><tbody>
-<tr><td><a href="gp.html">The General Prologue</a></td><td>860</td><td>674 (78.37%)</td></tr>
-<tr><td><a href="knt.html">The Knight&#x27;s Tale</a></td><td>2250</td><td>1643 (73.02%)</td></tr>
-<tr><td><a href="mil.html">The Miller&#x27;s Prologue and Tale</a></td><td>746</td><td>577 (77.35%)</td></tr>
-<tr><td><a href="rv.html">The Reeve&#x27;s Prologue and Tale</a></td><td>470</td><td>351 (74.68%)</td></tr>
-<tr><td><a href="ck.html">The Cook&#x27;s Prologue and Tale</a></td><td>98</td><td>71 (72.45%)</td></tr>
-<tr><td><a href="ml.html">The Man of Law&#x27;s Introduction, Prologue, Tale and Epilogue</a></td><td>1190</td><td>841 (70.67%)</td></tr>
-<tr><td><a href="wb.html">The Wife of Bath&#x27;s Prologue and Tale</a></td><td>1264</td><td>849 (67.17%)</td></tr>
-<tr><td><a href="fr.html">The Friar&#x27;s Prologue and Tale</a></td><td>400</td><td>276 (69.00%)</td></tr>
-<tr><td><a href="sum.html">The Summoner&#x27;s Prologue and Tale</a></td><td>630</td><td>456 (72.38%)</td></tr>
-<tr><td><a href="cl.html">The Clerk&#x27;s Prologue, Tale and Envoy</a></td><td>1212</td><td>985 (81.27%)</td></tr>
-<tr><td><a href="mer.html">The Merchant&#x27;s Prologue, Tale and Epilogue</a></td><td>1228</td><td>843 (68.65%)</td></tr>
-<tr><td><a href="sq.html">The Squire&#x27;s Prologue and Tale</a></td><td>672</td><td>494 (73.51%)</td></tr>
-<tr><td><a href="fkl.html">The Franklin&#x27;s Prologue and Tale</a></td><td>952</td><td>622 (65.34%)</td></tr>
-<tr><td><a href="phy.html">The Physician&#x27;s Tale</a></td><td>286</td><td>222 (77.62%)</td></tr>
-<tr><td><a href="pard.html">The Pardoner&#x27;s Introduction, Prologue and Tale</a></td><td>682</td><td>480 (70.38%)</td></tr>
-<tr><td><a href="shp.html">The Shipman&#x27;s Tale</a></td><td>434</td><td>323 (74.42%)</td></tr>
-<tr><td><a href="pri.html">The Prioress&#x27;s Prologue and Tale</a></td><td>256</td><td>206 (80.47%)</td></tr>
-<tr><td><a href="th.html">The Prologue to Sir Thopas and Sir Thopas</a></td><td>228</td><td>188 (82.46%)</td></tr>
-<tr><td><a href="mel.html">The Prologue to Melibee and the Tale of Melibee</a></td><td>48</td><td>41 (85.42%)</td></tr>
-<tr><td><a href="mk.html">The Monk&#x27;s Prologue and Tale</a></td><td>878</td><td>658 (74.94%)</td></tr>
-<tr><td><a href="npt.html">The Nun&#x27;s Priest&#x27;s Prologue, Tale and Epilogue</a></td><td>696</td><td>492 (70.69%)</td></tr>
-<tr><td><a href="sn.html">The Second Nun&#x27;s Prologue and Tale</a></td><td>553</td><td>398 (71.97%)</td></tr>
-<tr><td><a href="cy.html">The Canon&#x27;s Yeoman&#x27;s Prologue and Tale</a></td><td>928</td><td>692 (74.57%)</td></tr>
-<tr><td><a href="mcp.html">The Manciple&#x27;s Prologue and Tale</a></td><td>362</td><td>258 (71.27%)</td></tr>
-<tr><td><a href="pars.html">The Parson&#x27;s Prologue and Tale and the Retraction</a></td><td>74</td><td>59 (79.73%)</td></tr>
+<p class="notice">Literal word-by-word gloss: assembled mechanically from the glossary only for lines where every word has a certain gloss; lines with any uncertain word show no gloss line. This is not a free translation and is not presented as a published translation.</p>
+<div class="scroll"><table><thead><tr><th>Text</th><th>Lines</th><th>Pass the validator</th><th>Literal gloss lines</th><th>No gloss (uncertain word)</th></tr></thead><tbody>
+<tr><td><a href="gp.html">The General Prologue</a></td><td>860</td><td>674 (78.37%)</td><td>51 (5.93%)</td><td>809</td></tr>
+<tr><td><a href="knt.html">The Knight&#x27;s Tale</a></td><td>2250</td><td>1643 (73.02%)</td><td>270 (12.00%)</td><td>1980</td></tr>
+<tr><td><a href="mil.html">The Miller&#x27;s Prologue and Tale</a></td><td>746</td><td>577 (77.35%)</td><td>76 (10.19%)</td><td>670</td></tr>
+<tr><td><a href="rv.html">The Reeve&#x27;s Prologue and Tale</a></td><td>470</td><td>351 (74.68%)</td><td>19 (4.04%)</td><td>451</td></tr>
+<tr><td><a href="ck.html">The Cook&#x27;s Prologue and Tale</a></td><td>98</td><td>71 (72.45%)</td><td>5 (5.10%)</td><td>93</td></tr>
+<tr><td><a href="ml.html">The Man of Law&#x27;s Introduction, Prologue, Tale and Epilogue</a></td><td>1190</td><td>841 (70.67%)</td><td>48 (4.03%)</td><td>1142</td></tr>
+<tr><td><a href="wb.html">The Wife of Bath&#x27;s Prologue and Tale</a></td><td>1264</td><td>849 (67.17%)</td><td>97 (7.67%)</td><td>1167</td></tr>
+<tr><td><a href="fr.html">The Friar&#x27;s Prologue and Tale</a></td><td>400</td><td>276 (69.00%)</td><td>17 (4.25%)</td><td>383</td></tr>
+<tr><td><a href="sum.html">The Summoner&#x27;s Prologue and Tale</a></td><td>630</td><td>456 (72.38%)</td><td>35 (5.56%)</td><td>595</td></tr>
+<tr><td><a href="cl.html">The Clerk&#x27;s Prologue, Tale and Envoy</a></td><td>1212</td><td>985 (81.27%)</td><td>85 (7.01%)</td><td>1127</td></tr>
+<tr><td><a href="mer.html">The Merchant&#x27;s Prologue, Tale and Epilogue</a></td><td>1228</td><td>843 (68.65%)</td><td>87 (7.08%)</td><td>1141</td></tr>
+<tr><td><a href="sq.html">The Squire&#x27;s Prologue and Tale</a></td><td>672</td><td>494 (73.51%)</td><td>36 (5.36%)</td><td>636</td></tr>
+<tr><td><a href="fkl.html">The Franklin&#x27;s Prologue and Tale</a></td><td>952</td><td>622 (65.34%)</td><td>64 (6.72%)</td><td>888</td></tr>
+<tr><td><a href="phy.html">The Physician&#x27;s Tale</a></td><td>286</td><td>222 (77.62%)</td><td>12 (4.20%)</td><td>274</td></tr>
+<tr><td><a href="pard.html">The Pardoner&#x27;s Introduction, Prologue and Tale</a></td><td>682</td><td>480 (70.38%)</td><td>41 (6.01%)</td><td>641</td></tr>
+<tr><td><a href="shp.html">The Shipman&#x27;s Tale</a></td><td>434</td><td>323 (74.42%)</td><td>38 (8.76%)</td><td>396</td></tr>
+<tr><td><a href="pri.html">The Prioress&#x27;s Prologue and Tale</a></td><td>256</td><td>206 (80.47%)</td><td>12 (4.69%)</td><td>244</td></tr>
+<tr><td><a href="th.html">The Prologue to Sir Thopas and Sir Thopas</a></td><td>228</td><td>188 (82.46%)</td><td>13 (5.70%)</td><td>215</td></tr>
+<tr><td><a href="mel.html">The Prologue to Melibee and the Tale of Melibee</a></td><td>48</td><td>41 (85.42%)</td><td>3 (6.25%)</td><td>45</td></tr>
+<tr><td><a href="mk.html">The Monk&#x27;s Prologue and Tale</a></td><td>878</td><td>658 (74.94%)</td><td>38 (4.33%)</td><td>840</td></tr>
+<tr><td><a href="npt.html">The Nun&#x27;s Priest&#x27;s Prologue, Tale and Epilogue</a></td><td>696</td><td>492 (70.69%)</td><td>27 (3.88%)</td><td>669</td></tr>
+<tr><td><a href="sn.html">The Second Nun&#x27;s Prologue and Tale</a></td><td>553</td><td>398 (71.97%)</td><td>27 (4.88%)</td><td>526</td></tr>
+<tr><td><a href="cy.html">The Canon&#x27;s Yeoman&#x27;s Prologue and Tale</a></td><td>928</td><td>692 (74.57%)</td><td>43 (4.63%)</td><td>885</td></tr>
+<tr><td><a href="mcp.html">The Manciple&#x27;s Prologue and Tale</a></td><td>362</td><td>258 (71.27%)</td><td>17 (4.70%)</td><td>345</td></tr>
+<tr><td><a href="pars.html">The Parson&#x27;s Prologue and Tale and the Retraction</a></td><td>74</td><td>59 (79.73%)</td><td>9 (12.16%)</td><td>65</td></tr>
 </tbody></table></div>
+<p class="muted">Literal gloss coverage across all listed texts: 1170 of 17397 lines (6.73%) have every word glossed; 16227 lines have at least one uncertain word and show no gloss line.</p>
 <p class="muted">Text: W. W. Skeat (ed.), 1900, via Project Gutenberg #22120. IPA and scansion: this project's rule-based transcriber and final -e validator.</p>
 </main></body></html>

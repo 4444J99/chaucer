@@ -4,6 +4,9 @@
 
 * the text, with each final -e marked by what the scansion validator did with it (counted,
   elided, kept at the line end), as in the report page;
+* an optional literal word-by-word modern English gloss assembled from the glossary when every
+  word of the line has a certain gloss (lines with any uncertain word show no gloss line and are
+  counted; toggled on and off offline without network or script);
 * the syllabified IPA from the transcriber, as spoken in the line (an elided -e is struck out);
 * the syllable pattern: per counted syllable, ``/`` for the lexically stressed syllable of a
   word of more than one syllable, ``x`` for its other syllables, ``·`` for a monosyllable, whose
@@ -23,6 +26,7 @@ import html
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 from urllib.parse import quote
 
 from . import glossary as glossary_mod
@@ -103,7 +107,8 @@ a{color:var(--accent)}.muted{color:var(--muted);font-size:.9rem}
 border-top:1px solid var(--rule);align-items:baseline}
 .ref{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
 .line.st{border-top:3px double var(--rule);margin-top:10px}
-.text{font-size:1.05rem}.ipa,.pat,.why{grid-column:3;font-size:.9rem}
+.text{font-size:1.05rem}.mgloss,.ipa,.pat,.why{grid-column:3;font-size:.9rem}
+.mgloss{font-size:.92rem;font-style:italic;color:var(--muted)}
 .ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Noto Serif",serif}
 .pat{color:var(--muted);letter-spacing:.15em;font-family:ui-monospace,Menlo,monospace}
 .v{font-size:.8rem;font-weight:bold;white-space:nowrap}.ok .v{color:var(--ok)}
@@ -117,12 +122,15 @@ button.play:hover{border-color:var(--accent)}
 .w{cursor:help}.w:hover{text-decoration:underline dotted}
 #gloss{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 16px;
 background:var(--accent);color:var(--bg);font-size:.95rem;z-index:2}
+#show-gloss{margin:0 6px 12px 0;vertical-align:middle;cursor:pointer}
+label[for="show-gloss"]{display:inline-block;margin:0 0 12px;font-size:.92rem;cursor:pointer}
+#show-gloss:not(:checked) ~ .line .mgloss{display:none}
 .e-elided,.w-elided,.ipa s{text-decoration:line-through;color:var(--muted)}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{padding:4px 8px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
 .scroll{overflow-x:auto}
 @media (max-width:520px){.line{grid-template-columns:2.2em 1fr}
-.text,.ipa,.pat,.why{grid-column:2}.v{grid-column:2}}
+.text,.mgloss,.ipa,.pat,.why{grid-column:2}.v{grid-column:2}}
 """
 
 _SCRIPT = """
@@ -244,6 +252,35 @@ def _head(title: str) -> list[str]:
     ]
 
 
+GLOSS_NOTICE = (
+    "Literal word-by-word gloss: assembled mechanically from the glossary only for lines where "
+    "every word has a certain gloss; lines with any uncertain word show no gloss line. "
+    "This is not a free translation and is not presented as a published translation."
+)
+
+
+def literal_line_gloss(text: str, word_glosses: dict[str, str]) -> str | None:
+    """Assemble a word-by-word modern English gloss when every word in ``text`` is glossed."""
+    matches = list(WORD_RE.finditer(text))
+    if not matches:
+        return None
+    if any(normalize(m.group(0)) not in word_glosses for m in matches):
+        return None
+    return WORD_RE.sub(lambda m: word_glosses[normalize(m.group(0))], text)
+
+
+def gloss_coverage(lines: list[CorpusLine], word_glosses: dict[str, str]) -> dict[str, Any]:
+    """Count lines with a complete literal gloss and lines omitted for uncertain words."""
+    total = len(lines)
+    glossed = sum(1 for line in lines if literal_line_gloss(line.text, word_glosses) is not None)
+    return {
+        "total_lines": total,
+        "glossed_lines": glossed,
+        "omitted_lines": total - glossed,
+        "line_share": round(glossed / total, 4) if total else None,
+    }
+
+
 def glossed_line_html(text: str, scan: Scansion) -> str:
     """``text`` with each final -e marked (as in the report page) and each word in a gloss span."""
     matches = list(WORD_RE.finditer(text))
@@ -268,20 +305,30 @@ def render_text(
     lexicon: Lexicon | None = None,
     glosses: dict[str, str] | None = None,
     glossary_href: str | None = None,
+    line_glosses: dict[str, str] | None = None,
 ) -> str:
     """One self-contained reader page for a corpus text.
 
     ``glosses`` maps normalised forms to their gloss text; a word shows its gloss on hover, or in a
     bar at the foot of the page when tapped. A form without one says it needs verification.
+    ``line_glosses`` maps normalised forms to short literal glosses; lines where every word is
+    glossed carry a parallel literal gloss line below the Middle English text.
     """
     esc = html.escape
     read = [read_line(line, lexicon) for line in lines]
     passed = sum(1 for r in read if r.ok)
     glosses = glosses or {}
+    line_glosses = line_glosses or {}
     forms = {normalize(w) for line in lines for w in WORD_RE.findall(line.text)}
     page_glosses = {f: glosses[f] for f in sorted(forms) if f in glosses}
     tokens = [normalize(w) for line in lines for w in WORD_RE.findall(line.text)]
     glossed = sum(1 for t in tokens if t in page_glosses)
+    per_line_gloss = [literal_line_gloss(r.text, line_glosses) for r in read]
+    glossed_lines = sum(1 for g in per_line_gloss if g is not None)
+    omitted_lines = len(read) - glossed_lines
+    pass_rate = f"{passed / len(read):.2%}" if read else "0.00%"
+    token_share = f"{glossed / len(tokens):.2%}" if tokens else "0.00%"
+    line_share = f"{glossed_lines / len(read):.2%}" if read else "0.00%"
     gloss_link = (
         f' · <a href="{esc(glossary_href, quote=True)}">Printable glossary</a>'
         if glossary_href
@@ -291,27 +338,34 @@ def render_text(
     parts += [
         f"<h1>{esc(title)}</h1>",
         f'<p class="muted">{esc(source)}: {len(read)} lines, {passed} pass the final -e '
-        f"scansion validator ({passed / len(read):.2%}). "
+        f"scansion validator ({pass_rate}). "
         '<a href="index.html">All texts</a> · <a href="#key">Phoneme key</a>'
         f"{gloss_link}</p>",
         f'<p class="muted">Glosses: hover over a word, or tap it. {glossed} of {len(tokens)} '
-        f"word tokens ({glossed / len(tokens):.2%}) have a gloss; the rest are marked as needing "
+        f"word tokens ({token_share}) have a gloss; the rest are marked as needing "
         "verification, and none is guessed.</p>",
+        f'<p class="muted">Literal gloss lines: {glossed_lines} of {len(read)} lines '
+        f"({line_share}) have every word glossed; {omitted_lines} lines with an uncertain word "
+        "show no gloss line.</p>",
         f'<p class="notice">{esc(speech.NOTICE)}</p>',
+        f'<p class="notice">{esc(GLOSS_NOTICE)}</p>',
         '<p class="muted">Final -e: <span class="e-sounded">e</span> counted, '
         '<span class="e-elided">e</span> elided, <span class="e-lineend">e</span> kept at the '
         "line end. Pattern: <b>/</b> stressed and <b>x</b> unstressed syllable of a longer "
         "word (lexical stress from the transcriber), <b>·</b> a monosyllable (its stress depends "
         "on its place in the line and is not checked). The validator counts syllables; it does "
         "not check stress.</p>",
+        '<input id="show-gloss" type="checkbox" checked>'
+        '<label for="show-gloss">Show literal word-by-word gloss line</label>',
     ]
-    for line, r in zip(lines, read, strict=True):
+    for line, r, mgloss in zip(lines, read, per_line_gloss, strict=True):
         cls = "ok" if r.ok else "fail"
         if line.stanza_line == 1:
             # the first line of a stanza (rhyme royal or sixain): a heavier rule marks the break
             cls += " st"
         verdict = f"{r.scan.syllables} ✓" if r.ok else f"{r.scan.syllables} ✗"
         title_attr = esc(r.kind or "; ".join(r.reasons), quote=True)
+        gloss_span = f'<span class="mgloss">{esc(mgloss)}</span>' if mgloss is not None else ""
         parts.append(
             f'<div class="line {cls}" id="{esc(r.ref, quote=True)}">'
             f'<button class="play" type="button" aria-label="play {esc(r.ref, quote=True)}" '
@@ -319,6 +373,7 @@ def render_text(
             f'<span class="ref">{esc(r.ref)} <span class="v" title="{title_attr}">'
             f"{verdict}</span></span>"
             f'<span class="text">{glossed_line_html(r.text, r.scan)}</span>'
+            f"{gloss_span}"
             f'<span class="ipa">{spoken_ipa_html(r.scan)}</span>'
             f'<span class="pat">{esc(syllable_pattern(r.scan))}</span>'
             + (f'<span class="why">{esc("; ".join(r.reasons))}</span>' if r.reasons else "")
@@ -356,22 +411,39 @@ def render_text(
 def render_index(entries: list[dict[str, object]]) -> str:
     """Index page linking each text's reader page."""
     esc = html.escape
+    total_lines = sum(int(e["lines"]) for e in entries)
+    total_glossed = sum(int(e.get("glossed_lines", 0)) for e in entries)
+    total_omitted = sum(int(e.get("omitted_lines", 0)) for e in entries)
     parts = _head("Read Chaucer aloud")
     parts += [
         "<h1>Read Chaucer aloud</h1>",
         "<p>Each page shows every line of one text with its IPA, its final -e decisions, its "
-        "syllable pattern and its metrical verdict, and plays the line on request.</p>",
+        "syllable pattern, its metrical verdict and an optional literal word-by-word gloss "
+        "(only where every word is certain), and plays the line on request.</p>",
         f'<p class="notice">{esc(speech.NOTICE)}</p>',
+        f'<p class="notice">{esc(GLOSS_NOTICE)}</p>',
         '<div class="scroll"><table><thead><tr><th>Text</th><th>Lines</th>'
-        "<th>Pass the validator</th></tr></thead><tbody>",
+        "<th>Pass the validator</th><th>Literal gloss lines</th>"
+        "<th>No gloss (uncertain word)</th></tr></thead><tbody>",
     ]
     for e in entries:
+        glossed_lines = int(e.get("glossed_lines", 0))
+        omitted_lines = int(e.get("omitted_lines", 0))
+        gloss_rate = str(e.get("gloss_rate", "0.00%"))
         parts.append(
             f'<tr><td><a href="{esc(quote(str(e["href"])), quote=True)}">{esc(str(e["title"]))}</a>'
-            f"</td><td>{e['lines']}</td><td>{e['passed']} ({e['rate']})</td></tr>"
+            f"</td><td>{e['lines']}</td><td>{e['passed']} ({e['rate']})</td>"
+            f"<td>{glossed_lines} ({gloss_rate})</td><td>{omitted_lines}</td></tr>"
+        )
+    parts.append("</tbody></table></div>")
+    if total_lines:
+        parts.append(
+            f'<p class="muted">Literal gloss coverage across all listed texts: '
+            f"{total_glossed} of {total_lines} lines ({total_glossed / total_lines:.2%}) "
+            f"have every word glossed; {total_omitted} lines have at least one uncertain word and "
+            "show no gloss line.</p>"
         )
     parts += [
-        "</tbody></table></div>",
         '<p class="muted">Text: W. W. Skeat (ed.), 1900, via Project Gutenberg #22120. '
         "IPA and scansion: this project's rule-based transcriber and final -e validator.</p>",
         "</main></body></html>",
@@ -403,15 +475,22 @@ def build(
         (n.removesuffix(".html"), parse_corpus(p.read_bytes(), p.stem))
         for p, n in zip(paths, names, strict=True)
     ]
-    glosses = glossary_mod.gloss_map(
-        glossary_mod.build(texts, glossary_mod.load_seed() if seed is None else seed)
-    )
+    built_glossary = glossary_mod.build(texts, glossary_mod.load_seed() if seed is None else seed)
+    glosses = glossary_mod.gloss_map(built_glossary)
+    line_glosses = glossary_mod.literal_gloss_map(built_glossary)
     for (path, name), (_, lines) in zip(zip(paths, names, strict=True), texts, strict=True):
         title = TITLES.get(path.stem, path.stem)
         pages[name] = render_text(
-            lines, title, path.name, lexicon, glosses, f"../glossary/{quote(name)}"
+            lines,
+            title,
+            path.name,
+            lexicon,
+            glosses,
+            f"../glossary/{quote(name)}",
+            line_glosses,
         )
         passed = sum(1 for line in lines if validate(scan_line(line.text, lexicon), line.feet).ok)
+        cov = gloss_coverage(lines, line_glosses)
         entries.append(
             {
                 "href": name,
@@ -419,6 +498,9 @@ def build(
                 "lines": len(lines),
                 "passed": passed,
                 "rate": f"{passed / len(lines):.2%}",
+                "glossed_lines": cov["glossed_lines"],
+                "omitted_lines": cov["omitted_lines"],
+                "gloss_rate": f"{cov['glossed_lines'] / len(lines):.2%}" if lines else "0.00%",
             }
         )
     pages["index.html"] = render_index(entries)

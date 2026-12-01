@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from chaucer import reader, speech
+from chaucer import glossary, reader, speech
 from chaucer.cli import main
 from chaucer.corpus import parse_corpus
 from chaucer.middle_english import scan_line, transcribe_text
@@ -242,3 +242,76 @@ def test_cli_read_aloud_and_speak(tmp_path, capsys):
     assert "Mechanical approximation" in capsys.readouterr().err
     assert main(["read-aloud", str(tmp_path / "missing.txt"), "-o", str(tmp_path)]) == 2
     assert main(["speak", GP1, "-o", str(tmp_path)]) == 2
+
+
+def test_literal_line_gloss_and_coverage():
+    word_glosses = glossary.literal_gloss_map(
+        glossary.build(
+            [("gp", _lines(TEXTS[0])), ("knt", _lines(TEXTS[1]))],
+            glossary.load_seed(),
+        )
+    )
+    assert reader.literal_line_gloss(GP1, word_glosses) is None  # 'shoures', 'soote' uncertain
+    assert (
+        reader.literal_line_gloss("To take our wey, ther as I yow devyse.", word_glosses)
+        == "to take our way, there/where as/like I you devise/describe."
+    )
+    assert (
+        reader.literal_line_gloss("Hir mouth ful smal, and ther-to softe and reed;", word_glosses)
+        == "her/their mouth very/full small, and/if there/where-to soft and/if red/counsel;"
+    )
+    assert reader.literal_line_gloss("...", word_glosses) is None
+    cov = reader.gloss_coverage(_lines(TEXTS[0]), word_glosses)
+    assert cov == {
+        "total_lines": 860,
+        "glossed_lines": 51,
+        "omitted_lines": 809,
+        "line_share": 0.0593,
+    }
+
+
+def test_reader_pages_carry_literal_gloss_toggle_notice_and_coverage():
+    expected_glossed = {"gp": 51, "knt": 270, "mil": 76, "rv": 19, "ck": 5, "ml": 48}
+    gp = (PAGES / "gp.html").read_text("utf-8")
+    assert '<input id="show-gloss" type="checkbox" checked>' in gp
+    assert '<label for="show-gloss">' in gp
+    assert "#show-gloss:not(:checked) ~ .line .mgloss{display:none}" in gp
+    assert html.escape(reader.GLOSS_NOTICE) in gp
+    assert "51 of 860 lines (5.93%) have every word glossed; 809 lines with an uncertain word" in gp
+    assert '<div class="line ok" id="GP.1">' in gp
+    gp1_block = gp.split('id="GP.1"')[1].split("</div>")[0]
+    assert 'class="mgloss"' not in gp1_block
+    gp34_block = gp.split('id="GP.34"')[1].split("</div>")[0]
+    assert (
+        '</span><span class="mgloss">to take our way, there/where as/like I you devise/describe.'
+        '</span><span class="ipa">'
+    ) in gp34_block
+    for stem, count in expected_glossed.items():
+        page = (PAGES / f"{stem}.html").read_text("utf-8")
+        assert page.count('<span class="mgloss">') == count, stem
+    index = (PAGES / "index.html").read_text("utf-8")
+    assert html.escape(reader.GLOSS_NOTICE) in index
+    assert "<th>Literal gloss lines</th><th>No gloss (uncertain word)</th>" in index
+    assert "<td>51 (5.93%)</td><td>809</td>" in index
+    assert "1170 of 17397 lines (6.73%)" in index
+
+
+def test_render_text_escapes_literal_gloss_and_handles_custom_seed(tmp_path, capsys):
+    corpus_file = tmp_path / "sample.txt"
+    corpus_file.write_text(
+        "S.1\tWhan that Aprille\nS.2\tWhan that ye\n",
+        "utf-8",
+    )
+    seed_file = tmp_path / "seed.tsv"
+    seed_file.write_text(
+        "whan\twhan\tconj\twhen\nthat\tthat\tconj\tthat & <which>\nye\tye\tpron\tyou\n",
+        "utf-8",
+    )
+    assert (
+        main(["read-aloud", str(corpus_file), "-o", str(tmp_path), "--seed", str(seed_file)]) == 0
+    )
+    err = capsys.readouterr().err
+    assert "sample: 1/2 lines (50.00%) with literal gloss, 1 omitted (uncertain word)" in err
+    page = (tmp_path / "sample.html").read_text("utf-8")
+    assert page.count('<span class="mgloss">') == 1
+    assert '<span class="mgloss">when that &amp; &lt;which&gt; you</span>' in page

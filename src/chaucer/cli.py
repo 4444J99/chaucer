@@ -728,12 +728,31 @@ def _cmd_validate_passage(args: argparse.Namespace) -> int:
 
 def _cmd_read_aloud(args: argparse.Namespace) -> int:
     try:
-        pages = reader_mod.build(
-            [Path(p) for p in args.paths], Path(args.output), _load_lexicon(args.lexicon)
+        seed = glossary_mod.load_seed(Path(args.seed)) if args.seed else None
+        paths = [Path(p) for p in args.paths]
+        pages = reader_mod.build(paths, Path(args.output), _load_lexicon(args.lexicon), seed=seed)
+        texts = [
+            (
+                reader_mod.STEMS.get(p.stem, p.stem),
+                corpus_mod.parse_corpus(p.read_bytes(), p.stem),
+            )
+            for p in paths
+        ]
+        line_glosses = glossary_mod.literal_gloss_map(
+            glossary_mod.build(texts, glossary_mod.load_seed() if seed is None else seed)
         )
     except (OSError, ValueError, AttributeError, TypeError) as exc:
         print(f"read-aloud: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
+    for stem, lines in texts:
+        cov = reader_mod.gloss_coverage(lines, line_glosses)
+        total = cov["total_lines"]
+        share = f"{cov['glossed_lines'] / total:.2%}" if total else "0.00%"
+        print(
+            f"{stem}: {cov['glossed_lines']}/{total} lines ({share}) with literal gloss, "
+            f"{cov['omitted_lines']} omitted (uncertain word)",
+            file=sys.stderr,
+        )
     for name in pages:
         print(Path(args.output) / name)
     return 0
@@ -1274,11 +1293,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     ra = sub.add_parser(
         "read-aloud",
-        help="static reader pages: IPA, final -e, syllable pattern, verdict and playback per line",
+        help=(
+            "static reader pages: IPA, final -e, syllable pattern, verdict, literal gloss "
+            "and playback"
+        ),
     )
     ra.add_argument("paths", nargs="+", help="corpus files (ref<TAB>text rows)")
     ra.add_argument("--output", "-o", default="corpus/reader", help="output directory")
     ra.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    ra.add_argument("--seed", help="seed glossary TSV (default: packaged)")
     ra.set_defaults(func=_cmd_read_aloud)
 
     corpora = [f"corpus/{stem}.txt" for stem in reader_mod.STEMS]
