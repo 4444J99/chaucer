@@ -1,7 +1,7 @@
 """Command line: transcribe, scan, corpus ingest/failure causes/triage/render, practice-sheet,
 manifest, tale orders, apparatus, variant readings, passage validation, reconstruction,
-glossary, sources and analogues of the tales, rhyme index, metrical profile, and the status of
-the whole project."""
+glossary, sources and analogues of the tales, rhyme index, metrical profile, the cited IPA line
+for every corpus line, and the status of the whole project."""
 
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ from . import metrics as metrics_mod
 from . import order_filters as filters_mod
 from . import orders as orders_mod
 from . import practice as practice_mod
+from . import pronunciation as pronunciation_mod
 from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import render as render_mod
@@ -965,6 +966,61 @@ def _cmd_metrical_profile(args: argparse.Namespace) -> int:
     return 0
 
 
+def _pronunciation(paths: list[str], lexicon: str | None) -> dict:
+    texts = []
+    for p in paths:
+        path = Path(p)
+        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        data = path.read_bytes()
+        verse = corpus_mod.parse_corpus(data, path.stem)
+        prose = corpus_mod.parse_prose(data, path.stem)
+        texts.append((stem, reader_mod.TITLES.get(path.stem, path.stem), verse, prose, data))
+    return pronunciation_mod.build(texts, _load_lexicon(lexicon))
+
+
+def _print_line(li: pronunciation_mod.LineIPA) -> None:
+    print(f"{li.ipa}  [{li.metre}, {li.status}]")
+    for w in li.words:
+        print(f"  {w.word}\t{w.ipa}\t{', '.join(w.rules) or '-'}")
+    for kind, detail in li.conflicts:
+        print(f"  conflict {kind}: {detail}")
+
+
+def _cmd_pronounce(args: argparse.Namespace) -> int:
+    try:
+        if args.line is not None:
+            lexicon = _load_lexicon(args.lexicon)
+            for text in args.line:
+                _print_line(pronunciation_mod.transcribe_line(text, lexicon, feet=args.feet))
+            return 0
+        built = _pronunciation(args.paths, args.lexicon)
+        report = built["report"]
+        if args.format == "json":
+            sys.stdout.write(pronunciation_mod.dumps(report))
+            return 0
+        if args.format == "text":
+            sys.stdout.write(pronunciation_mod.render_markdown(report))
+            return 0
+        out = Path(args.output)
+        out.mkdir(parents=True, exist_ok=True)
+        for text_id, lines in built["lines"].items():
+            (out / f"{text_id}.tsv").write_text(pronunciation_mod.text_tsv(text_id, lines), "utf-8")
+        (out / "conflicts.tsv").write_text(pronunciation_mod.conflicts_tsv(built["lines"]), "utf-8")
+        (out / "pronunciation_report.json").write_text(pronunciation_mod.dumps(report), "utf-8")
+        (out / "report.md").write_text(pronunciation_mod.render_markdown(report), "utf-8")
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"pronounce: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    c = report["corpus"]
+    print(
+        f"{len(report['texts'])} texts, {c['lines']} lines: {c['covered']} covered "
+        f"({100 * c['covered_share']:.2f}%); conflicts "
+        + ", ".join(f"{k} {v}" for k, v in c["conflicts"].items()),
+        file=sys.stderr,
+    )
+    return 0
+
+
 def _cmd_rhymes(args: argparse.Namespace) -> int:
     try:
         index = _rhyme_index(args.corpus, args.lexicon)
@@ -1447,6 +1503,28 @@ def build_parser() -> argparse.ArgumentParser:
     )
     mp.add_argument("--lexicon", help="JSON file of extra lexicon entries (as the reports used)")
     mp.set_defaults(func=_cmd_metrical_profile)
+
+    pr = sub.add_parser(
+        "pronounce",
+        help="a cited, rule-traced IPA line for every corpus line, with conflicts and coverage",
+    )
+    pr.add_argument(
+        "paths", nargs="*", default=corpora, help="corpus files (default: every committed text)"
+    )
+    pr.add_argument("--output", "-o", default="corpus/ipa", help="output directory")
+    pr.add_argument(
+        "--format",
+        choices=["files", "text", "json"],
+        default="files",
+        help="files (default): write TSVs, JSON and report.md to --output; text or json: print "
+        "the report instead",
+    )
+    pr.add_argument(
+        "--line", nargs="+", help="transcribe these lines instead, with each word's rules"
+    )
+    pr.add_argument("--feet", type=int, default=5, help="metre of --line (default 5)")
+    pr.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    pr.set_defaults(func=_cmd_pronounce)
 
     rw = sub.add_parser("rhymes", help="look up words: rhyme sound, pairs and final -e evidence")
     rw.add_argument("words", nargs="+")
