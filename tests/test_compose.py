@@ -1,0 +1,277 @@
+"""Reconstruction pipeline step 2: evidence, plan, composed draft, score, sample and CLI."""
+
+from __future__ import annotations
+
+import copy
+import datetime as dt
+import json
+from pathlib import Path
+
+import pytest
+
+from chaucer import compose, orders, reconstruct
+from chaucer.cli import main
+from chaucer.corpus import parse_corpus
+
+ROOT = Path(__file__).parent.parent
+CORPUS = ROOT / "corpus" / "chaucer_gp_skeat.txt"
+SAMPLE = ROOT / "corpus" / "reconstructions" / "plowman.outbound-1.txt"
+SAMPLE_JSON = ROOT / "corpus" / "reconstructions" / "plowman.outbound-1.json"
+COMPOSITION = Path(compose.__file__).parent / "data" / "composition.json"
+TALELESS = {
+    "yeoman-knights-servant",
+    "second-priest-with-prioress",
+    "third-priest-with-prioress",
+    "haberdasher",
+    "carpenter",
+    "weaver",
+    "dyer",
+    "tapestry-maker",
+    "plowman",
+}
+
+
+def _inputs():
+    cat = orders.load_catalogue()
+    data = reconstruct.load_data(cat)
+    return cat, data, compose.load_composition(cat, data)
+
+
+def _lines():
+    return parse_corpus(CORPUS.read_bytes(), CORPUS.stem)
+
+
+def _raw() -> dict:
+    return json.loads(COMPOSITION.read_text("utf-8"))
+
+
+def _tale(pilgrim: str = "plowman", slot: str | None = None, **ledger_args):
+    cat, data, comp = _inputs()
+    ledger = reconstruct.build_ledger(cat, data, **ledger_args)
+    return compose.reconstruct_tale(cat, data, comp, ledger, _lines(), pilgrim, slot)
+
+
+def test_every_pilgrim_without_a_tale_has_a_profile_and_its_traits_are_in_the_corpus():
+    cat, data, comp = _inputs()
+    ledger = reconstruct.build_ledger(cat, data)
+    assert compose._taleless_keys(ledger, comp) == TALELESS
+    compose.verify_traits(comp, _lines())
+
+
+def test_every_missing_slot_of_every_taleless_pilgrim_composes_and_passes_the_gate():
+    cat, data, comp = _inputs()
+    ledger = reconstruct.build_ledger(cat, data)
+    corpus = {compose._normalise(line.text) for line in _lines()}
+    slots = [s for s in ledger.missing if s.teller.key in TALELESS]
+    assert len(slots) == 36  # nine pilgrims, four slots each
+    for slot in slots:
+        result = compose.reconstruct_tale(
+            cat, data, comp, ledger, _lines(), slot.teller.key, slot.id
+        )
+        meter = result["score"]["meter"]
+        assert meter["passed"] == meter["total"] == len(result["lines"]) >= 16, slot.id
+        for line in result["lines"]:
+            assert line["label"] == "machine reconstruction"
+            assert line["sources"] and line["scansion"]["ok"]
+            assert compose._normalise(line["text"]) not in corpus
+        assert result["score"]["accepted"]
+
+
+def test_the_four_slots_of_a_pilgrim_alternate_their_analogues():
+    analogues = [
+        _tale("plowman", f"plowman.{slot}")["tale_plan"]["analogue"]
+        for slot in ("outbound-1", "outbound-2", "homeward-1", "homeward-2")
+    ]
+    assert analogues == ["piers-plowman-b", "crede", "piers-plowman-b", "crede"]
+
+
+def test_evidence_quotes_the_portrait_and_cites_public_domain_analogues():
+    ev = _tale()["evidence"]
+    assert ev["portrait"]["source"] == "chaucer-gp-skeat:GP.529-GP.541"
+    assert ev["portrait"]["lines"][0]["text"].startswith("With him ther was a PLOWMAN")
+    assert {t["ref"] for t in ev["traits"]} == {"GP.529", "GP.531", "GP.532"}
+    assert ev["mentions_outside_portrait"] == []
+    assert "not computed" in ev["links_scope"]
+    for a in ev["analogues"]:
+        assert a["edition"] and a["public_domain"] and a["uncertain"]
+    assert ev["analogue_for_slot"] == "piers-plowman-b"
+
+
+def test_mentions_outside_the_portrait_are_found_in_the_corpus():
+    ev = _tale("second-priest-with-prioress")["evidence"]
+    assert ev["portrait"]["source"] == "chaucer-gp-skeat:GP.164"
+    assert ev["mentions_outside_portrait"] == []
+    ev = _tale("haberdasher")["evidence"]
+    assert ev["portrait"]["source"] == "chaucer-gp-skeat:GP.361-GP.378"
+
+
+def test_plan_frames_the_analogue_beats_with_a_prologue_and_a_close():
+    plan = _tale()["tale_plan"]
+    functions = [b["function"] for b in plan["beats"]]
+    assert functions[0] == "prologue" and functions[-1] == "close"
+    assert functions[1:-1] == [
+        "opening",
+        "hero",
+        "foe",
+        "helper",
+        "trouble",
+        "turn",
+        "reward",
+        "moral",
+    ]
+    assert plan["beats"][0]["sources"][0].startswith("chaucer-gp-skeat:GP.5")
+    assert all(b["sources"] == ["analogue:piers-plowman-b"] for b in plan["beats"][1:-1])
+
+
+def test_the_draft_is_deterministic_and_the_committed_sample_matches():
+    first, second = _tale(), _tale()
+    assert first == second
+    assert SAMPLE.read_text("utf-8") == first["file"]
+    assert json.loads(SAMPLE_JSON.read_text("utf-8")) == first
+
+
+def test_the_file_carries_the_label_on_every_beat_and_names_no_author():
+    text = _tale()["file"]
+    assert text.startswith("# label: machine reconstruction\n# slot: plowman.outbound-1\n")
+    assert "# generator: template composer chaucer.compose/1" in text
+    assert "not by Geoffrey Chaucer" in text and "not the project owner's writing" in text
+    beats = [row for row in text.splitlines() if row.startswith("# beat ")]
+    assert len(beats) == 10 and all("[machine reconstruction]" in b for b in beats)
+    assert "author" not in text.lower()
+
+
+def test_the_checker_resolves_analogue_sources_only_when_told_them():
+    cat, data, comp = _inputs()
+    text = _tale()["file"]
+    with pytest.raises(reconstruct.ReconstructionError, match="analogue:piers-plowman-b"):
+        reconstruct.check_reconstruction(text, cat, data, _lines())
+    report = reconstruct.check_reconstruction(
+        text, cat, data, _lines(), extra_sources=compose.analogue_sources(comp)
+    )
+    assert "analogue:piers-plowman-b" in report["sources"]
+
+
+def test_the_draft_is_also_scored_by_passage_validation():
+    pv = _tale()["score"]["passage_validation"]
+    assert [c["id"] for c in pv["criteria"]] == [
+        "metre", "final_e", "rhyme", "vocabulary", "line_length"
+    ]  # fmt: skip
+    assert pv["combined_score"] is None and pv["verbatim_corpus_lines"] == []
+    assert next(c for c in pv["criteria"] if c["id"] == "metre")["score"] == 1.0
+
+
+def test_made_on_defaults_to_the_schedule_date():
+    result = _tale()
+    assert result["made_on"] == "2026-12-09"
+    assert result["file"].splitlines()[4].endswith(", 2026-12-09")
+
+
+@pytest.mark.parametrize(
+    ("pilgrim", "slot", "message"),
+    [
+        ("knight", None, "not a teller without a tale"),
+        ("plowman", "plowman.outbound-9", "not a missing slot"),
+        ("plowman", "dyer.outbound-1", "not a missing slot"),
+    ],
+)
+def test_the_composer_refuses_what_it_cannot_serve(pilgrim, slot, message):
+    with pytest.raises(compose.CompositionError, match=message):
+        _tale(pilgrim, slot)
+
+
+def test_one_priest_counting_drops_the_second_and_third_priests():
+    with pytest.raises(compose.CompositionError, match="not a teller without a tale"):
+        _tale("second-priest-with-prioress", rule_id="one-priest")
+    assert _tale("plowman", rule_id="one-priest")["counting"] == "one-priest"
+
+
+def test_one_tale_plan_composes_the_single_slot():
+    result = _tale("dyer", plan_id="one-tale")
+    assert result["slot"]["id"] == "dyer.outbound-1" and result["plan_id"] == "one-tale"
+
+
+def test_a_trait_that_misquotes_the_corpus_is_refused():
+    raw = _raw()
+    raw["pilgrims"][-1]["traits"][0]["quote"] = "swynker"
+    cat = orders.load_catalogue()
+    data = reconstruct.load_data(cat)
+    comp = compose.validate_composition(raw, cat, data)
+    with pytest.raises(compose.CompositionError, match=r"GP\.531"):
+        compose.verify_traits(comp, _lines())
+
+
+@pytest.mark.parametrize(
+    ("mutate", "message"),
+    [
+        (lambda d: d.update(schema="x"), "schema"),
+        (lambda d: d["analogues"].append(copy.deepcopy(d["analogues"][0])), "duplicate"),
+        (lambda d: d["analogues"][0].update(id="skeat-1900"), "duplicate source id"),
+        (lambda d: d["analogues"][0].update(edition=""), "edition"),
+        (lambda d: d["pilgrims"][0].update(gp_order=1), "no surviving tale"),
+        (lambda d: d["pilgrims"][0].update(gp_order=32), "no surviving tale"),
+        (lambda d: d["pilgrims"].pop(), "no pilgrim profile"),
+        (lambda d: d["pilgrims"][0].update(analogues=["nowhere"]), "unknown analogue"),
+        (lambda d: d["templates"][0].update(lines=["one line"]), "one couplet"),
+        (lambda d: d["templates"][0].update(function="epilogue"), "function"),
+        (lambda d: d["templates"][3]["lines"].__setitem__(0, "{villain} cam"), "unknown fields"),
+        (lambda d: d["templates"][3]["lines"].__setitem__(0, "a [b [c] d"), "unbalanced"),
+        (lambda d: d["templates"].append(copy.deepcopy(d["templates"][0])), "duplicate template"),
+        (
+            lambda d: d.update(templates=[t for t in d["templates"] if t["function"] != "close"]),
+            "no template",
+        ),
+        (lambda d: d["adaptations"][0]["fillers"].pop("hero"), "fillers"),
+        (lambda d: d["adaptations"][0]["beats"][0].update(function="prologue"), "no template"),
+        (lambda d: d["adaptations"].pop(), "has no adaptation"),
+        (lambda d: d["adaptations"][0].update(analogue="nowhere"), "unknown or repeated"),
+    ],
+)
+def test_invalid_composition_data_is_rejected(mutate, message):
+    raw = copy.deepcopy(_raw())
+    mutate(raw)
+    cat = orders.load_catalogue()
+    with pytest.raises(compose.CompositionError, match=message):
+        compose.validate_composition(raw, cat, reconstruct.load_data(cat))
+
+
+def test_choices_expand_first_options_first():
+    assert compose._choices("a [b|c] d [e|]") == ["a b d e", "a b d ", "a c d e", "a c d "]
+    assert compose._tidy(' "lo , here  it is"') == '"Lo, here it is"'
+
+
+def test_cli_reconstruct_tale(tmp_path, capsys, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    out = tmp_path / "draft.txt"
+    assert main(["reconstruct-tale", "--pilgrim", "plowman", "-o", str(out)]) == 0
+    assert "20/20 lines scan" in capsys.readouterr().err
+    assert out.read_text("utf-8") == SAMPLE.read_text("utf-8")
+
+    assert main(["check-reconstruction", str(out), "--min-pass-rate", "1"]) == 0
+    assert "machine reconstruction: plowman.outbound-1" in capsys.readouterr().out
+
+    assert main(["reconstruct-tale", "--date", "2026-12-09", "--format", "json"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["slot"]["id"] == "plowman.outbound-1" and result["made_on"] == "2026-12-09"
+
+    assert main(["reconstruct-tale", "--pilgrim", "plowman", "--format", "text"]) == 0
+    text = capsys.readouterr().out
+    assert "[machine reconstruction; chaucer-gp-skeat:GP." in text and "Score: accepted" in text
+
+    for argv, message in (
+        (["reconstruct-tale"], "give --pilgrim or --date"),
+        (["reconstruct-tale", "--pilgrim", "knight"], "not a teller without a tale"),
+        (["reconstruct-tale", "--date", "2026-12-09", "--pilgrim", "dyer"], "not a slot of"),
+        (["reconstruct-tale", "--date", "2025-01-01"], "before the schedule"),
+        (["reconstruct-tale", "--date", "soon"], "Invalid isoformat"),
+    ):
+        assert main(argv) == 2, argv
+        assert message in capsys.readouterr().err
+
+    # A date whose slot belongs to a teller with a surviving tale is refused, not composed.
+    cat, data, _ = _inputs()
+    ledger = reconstruct.build_ledger(cat, data)
+    n = next(i for i, s in enumerate(ledger.missing) if s.teller.key not in TALELESS)
+    day = data.start_date.toordinal() + n
+
+    assert main(["reconstruct-tale", "--date", dt.date.fromordinal(day).isoformat()]) == 2
+    assert "not a teller without a tale" in capsys.readouterr().err
