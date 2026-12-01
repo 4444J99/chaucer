@@ -1,0 +1,1770 @@
+{
+  "schema": "chaucer.variants/1",
+  "corpus_id": "chaucer-gp-skeat",
+  "corpus_edition": "Skeat",
+  "confidence_levels": {
+    "high": "Every reading, witness and edition line is quoted verbatim from a pinned, checksummed copy of the cited source, and the footnote's scope in the line is unambiguous.",
+    "medium": "Every reading is quoted verbatim, but tying the footnote to one word or phrase of the line takes an inference, which the entry's note states.",
+    "low": "The report rests on a secondary statement or on an inference about what a witness reads. No packaged entry is low; the level exists so contributed entries can be marked honestly."
+  },
+  "sources": [
+    {
+      "id": "skeat-1900-text",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900: text, textual footnotes, and Introduction § 4. Read from Project Gutenberg #22120 via GITenberg, file 22120-8.txt (ISO-8859-1) at commit 1e7f4c2ef672531d0676159202f2f9e2520e174c, retrieved 2026-12-01. Quotes keep the transcription's markup: _x_ is italic.",
+      "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120",
+      "sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db"
+    },
+    {
+      "id": "skeat-1900-notes",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900. Read from Project Gutenberg #43016 via GITenberg, file 43016-8.txt (ISO-8859-1) at commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, retrieved 2026-12-01. Quotes keep the transcription's markup.",
+      "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-5--of-7----Notes-to-the-Canterbury-Tales_43016",
+      "sha256": "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab"
+    },
+    {
+      "id": "riverside-1987-via-harvard",
+      "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue (Fragment I). Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which states 'The Middle English text is from Larry D. Benson., Gen. ed., The Riverside Chaucer, Houghton-Mifflin Company'; Internet Archive capture 20241231204147, retrieved 2026-12-01. Not collated against the printed volume.",
+      "url": "https://web.archive.org/web/20241231204147/https://chaucer.fas.harvard.edu/pages/general-prologue-0",
+      "sha256": "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774"
+    }
+  ],
+  "witnesses": [
+    {
+      "siglum": "E",
+      "aliases": [
+        "El"
+      ],
+      "kind": "manuscript",
+      "label": "Ellesmere MS. (Skeat's no. 40; the base of his text)",
+      "source_id": "skeat-1900-text",
+      "locator": "Introduction, list of MSS. no. 40, and § 4"
+    },
+    {
+      "siglum": "Hn",
+      "aliases": [
+        "Hg"
+      ],
+      "kind": "manuscript",
+      "label": "Hengwrt MS. no. 154 (Skeat's no. 41)",
+      "source_id": "skeat-1900-text",
+      "locator": "Introduction, list of MSS. no. 41, and § 4"
+    },
+    {
+      "siglum": "Cm",
+      "kind": "manuscript",
+      "label": "Cambridge University Library MS. Gg. 4. 27 (Skeat's no. 28)",
+      "source_id": "skeat-1900-text",
+      "locator": "Introduction, list of MSS. no. 28, and § 4"
+    },
+    {
+      "siglum": "Cp",
+      "kind": "manuscript",
+      "label": "Corpus Christi College, Oxford, MS. 198 (Skeat's no. 24)",
+      "source_id": "skeat-1900-text",
+      "locator": "Introduction, list of MSS. no. 24, and § 4"
+    },
+    {
+      "siglum": "Pt",
+      "kind": "manuscript",
+      "label": "Petworth MS. (Skeat's no. 42)",
+      "source_id": "skeat-1900-text",
+      "locator": "Introduction, list of MSS. no. 42, and § 4"
+    },
+    {
+      "siglum": "Ln",
+      "kind": "manuscript",
+      "label": "Lansdowne MS. 851 (Skeat's no. 10)",
+      "source_id": "skeat-1900-text",
+      "locator": "Introduction, list of MSS. no. 10, and § 4"
+    },
+    {
+      "siglum": "Hl",
+      "kind": "manuscript",
+      "label": "Harleian MS. 7334 (Skeat's no. 1)",
+      "source_id": "skeat-1900-text",
+      "locator": "Introduction, list of MSS. no. 1, and § 4"
+    },
+    {
+      "siglum": "rest",
+      "kind": "manuscript-group",
+      "label": "Skeat's 'rest': the other manuscripts he collated for the line, which he does not name (not always all seven, since some have gaps)",
+      "source_id": "skeat-1900-text",
+      "locator": "Introduction, § 4"
+    },
+    {
+      "siglum": "Skeat",
+      "kind": "edition",
+      "label": "Skeat's text (1900), the committed corpus",
+      "source_id": "skeat-1900-text",
+      "locator": "text"
+    },
+    {
+      "siglum": "Riverside",
+      "kind": "edition",
+      "label": "The Riverside Chaucer (Benson, 1987)",
+      "source_id": "riverside-1987-via-harvard",
+      "locator": "Fragment I"
+    }
+  ],
+  "entries": [
+    {
+      "id": "GP.1-his",
+      "ref": "GP.1",
+      "lemma": "his",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "hise",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "his",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "his",
+          "line": "Whan that Aprille with his shoures sote",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 1"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "his",
+          "line": "Whan that Aprill with his shoures soote",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 1"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 1",
+          "quote": "1. E. hise; _rest_ his."
+        }
+      ],
+      "confidence": "high",
+      "note": "Inflexional spelling only: Ellesmere writes hise; Skeat prints his with the other manuscripts."
+    },
+    {
+      "id": "GP.8-halfe",
+      "ref": "GP.8",
+      "lemma": "halfe",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "halfe",
+          "witnesses": [
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "half",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "halfe",
+          "line": "Hath in the Ram his halfe cours y-ronne,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 8"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "half",
+          "line": "Hath in the Ram his half cours yronne,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 8"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 8",
+          "quote": "8. Hl. halfe; _rest_ half."
+        },
+        {
+          "source_id": "skeat-1900-notes",
+          "locator": "note to A. 8",
+          "quote": "The difficulty here really resides in the expression 'his halfe cours,' which means what it says, viz. 'his half-course,' and not, as Tyrwhitt unfortunately supposed, 'half his course.'"
+        },
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "Introduction, § 4, p. xviii",
+          "quote": "Thus, in A 8, the grammar and scansion require _half-e_, not _half_; though, curiously enough, this correct form appears in Hl. only, among all the seven MSS."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat departs from Ellesmere for grammar and metre; his Introduction says the form appears in Hl. only among the seven MSS. Riverside prints half."
+    },
+    {
+      "id": "GP.23-was",
+      "ref": "GP.23",
+      "lemma": "was",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "were",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "was",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "was",
+          "line": "At night was come in-to that hostelrye",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 23"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "was",
+          "line": "At nyght was come into that hostelrye",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 23"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 23",
+          "quote": "23. E. were; _rest_ was."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside both print was against Ellesmere's were."
+    },
+    {
+      "id": "GP.49-as-hethenesse",
+      "ref": "GP.49",
+      "lemma": "as hethenesse",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "as",
+          "witnesses": [
+            "Hn",
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "as in",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "as hethenesse",
+          "line": "As wel in Cristendom as hethenesse,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 49"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "as in hethenesse",
+          "line": "As wel in cristendom as in hethenesse,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 49"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 49",
+          "quote": "49. Hn. Hl. as; _rest_ as in."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat follows Hengwrt and Harley 7334; Riverside prints as in with the rest."
+    },
+    {
+      "id": "GP.60-aryve",
+      "ref": "GP.60",
+      "lemma": "aryve",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "ariue",
+          "witnesses": [
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "aryue",
+          "witnesses": [
+            "Cm"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "armee",
+          "witnesses": [
+            "E",
+            "Hn"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "arme",
+          "witnesses": [
+            "Cp",
+            "Ln"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "aryve",
+          "line": "At many a noble aryve hadde he be.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 60"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "armee",
+          "line": "At many a noble armee hadde he be.",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 60"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 60",
+          "quote": "60. Hl. ariue; Cm. aryue; E. Hn. armee; Cp. Ln. arme."
+        },
+        {
+          "source_id": "skeat-1900-notes",
+          "locator": "note to A. 60",
+          "quote": "_aryve_, arrival or disembarkation of troops, as in the Harleian and Cambridge MSS. Many MSS. have _armee_, army, which gives no good sense, and probably arose from misreading the spelling _ariue_ as _arme_."
+        }
+      ],
+      "confidence": "high",
+      "note": "A substantive crux: Skeat prints aryve ('arrival, disembarkation') with Harley 7334 and Cambridge Gg. 4. 27; Riverside prints armee with Ellesmere and Hengwrt."
+    },
+    {
+      "id": "GP.68-were",
+      "ref": "GP.68",
+      "lemma": "were",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "were",
+          "witnesses": [
+            "E",
+            "Hn",
+            "Cm"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "was",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "were",
+          "line": "And though that he were worthy, he was wys,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 68"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "were",
+          "line": "And though that he were worthy, he was wys,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 68"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 68",
+          "quote": "68. E. Hn. Cm. were; _rest_ was."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside both print were."
+    },
+    {
+      "id": "GP.84-greet-of-strengthe",
+      "ref": "GP.84",
+      "lemma": "greet of strengthe",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "of greet",
+          "witnesses": [
+            "E",
+            "Hn"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "of gret",
+          "witnesses": [
+            "Cm"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "gret of",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "greet of strengthe",
+          "line": "And wonderly deliver, and greet of strengthe.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 84"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "of greet strengthe",
+          "line": "And wonderly delyvere, and of greet strengthe.",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 84"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 84",
+          "quote": "E. Hn. of greet; Cm. of gret; _rest_ gret of."
+        }
+      ],
+      "confidence": "medium",
+      "note": "Word-order variant. The footnote gives only the two words in question; that the phrase reads 'of greet strengthe' in E. Hn. is read off Riverside's line and Skeat's lemma, not quoted from the footnote."
+    },
+    {
+      "id": "GP.92-is",
+      "ref": "GP.92",
+      "lemma": "is",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "in",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "is",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "is",
+          "line": "He was as fresh as is the month of May.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 92"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "is",
+          "line": "He was as fressh as is the month of May.",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 92"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 92",
+          "quote": "E. in; _rest_ is."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print as is the month against Ellesmere's as in the month."
+    },
+    {
+      "id": "GP.98-sleep",
+      "ref": "GP.98",
+      "lemma": "sleep",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "sleep",
+          "witnesses": [
+            "Hl",
+            "Cp"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "slepte",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "sleep",
+          "line": "He sleep namore than dooth a nightingale.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 98"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "sleep",
+          "line": "He sleep namoore than dooth a nyghtyngale.",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 98"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 98",
+          "quote": "98. Hl. Cp. sleep; _rest_ slepte."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print the strong preterite sleep, which Skeat reports from Harley 7334 and Corpus only."
+    },
+    {
+      "id": "GP.134-was",
+      "ref": "GP.134",
+      "lemma": "was",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "was",
+          "witnesses": [
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "ther was",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "was",
+          "line": "That in hir coppe was no ferthing sene",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 134"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "ther was",
+          "line": "That in hir coppe ther was no ferthyng sene",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 134"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 134",
+          "quote": "134. Hl. was; _rest_ ther was."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat follows Harley 7334 alone; Riverside prints ther was with the rest."
+    },
+    {
+      "id": "GP.148-weep",
+      "ref": "GP.148",
+      "lemma": "weep",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "wepped",
+          "witnesses": [
+            "Ln"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "wepte",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "weep",
+          "line": "But sore weep she if oon of hem were deed,",
+          "emendation": true,
+          "source_id": "skeat-1900-text",
+          "locator": "A 148"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "wepte",
+          "line": "But soore wepte she if oon of hem were deed,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 148"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 148",
+          "quote": "148. Ln. wepped; _rest_ wepte; _read_ weep; _cf_. l. 2878."
+        },
+        {
+          "source_id": "skeat-1900-notes",
+          "locator": "note to A. 148",
+          "quote": "_weep_, wept; A. S. _w[=e]op_."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat emends against every collated manuscript to the strong preterite weep, citing A 2878; Riverside prints wepte."
+    },
+    {
+      "id": "GP.148-oon",
+      "ref": "GP.148",
+      "lemma": "oon",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "any",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "oon",
+          "witnesses": [
+            "rest"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "on",
+          "witnesses": [
+            "rest"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "one",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "oon",
+          "line": "But sore weep she if oon of hem were deed,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 148"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "oon",
+          "line": "But soore wepte she if oon of hem were deed,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 148"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 148",
+          "quote": "E. any; _rest_ oon, on, one."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print oon against Ellesmere's any; the footnote lists three spellings for the rest without assigning them."
+    },
+    {
+      "id": "GP.179-cloisterlees",
+      "ref": "GP.179",
+      "lemma": "cloisterlees",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "cloysterles",
+          "witnesses": [
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "recchelees",
+          "witnesses": [
+            "E",
+            "Hn"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "recheles",
+          "witnesses": [
+            "Cp",
+            "Pt",
+            "Ln"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "rekeles",
+          "witnesses": [
+            "Cm"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "cloisterlees",
+          "line": "Ne that a monk, whan he is cloisterlees,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 179"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "recchelees",
+          "line": "Ne that a monk, whan he is recchelees,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 179"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 179",
+          "quote": "179. Hl. cloysterles; E. Hn. recchelees; Cp. Pt. Ln. recheles; Cm. rekeles (Ten Brink _proposes_ recetlees)."
+        },
+        {
+          "source_id": "skeat-1900-notes",
+          "locator": "note to A. 179",
+          "quote": "_recchelees_ (in MS. E.) means careless, regardless of rule; but 'a careless monk' is not necessarily 'a monk out of his cloister.' But the reading _cloisterless_ (in MS. Harl.) solves the difficulty;"
+        }
+      ],
+      "confidence": "high",
+      "note": "A substantive crux: Skeat prints cloisterlees from Harley 7334 alone; Riverside prints recchelees with Ellesmere and Hengwrt. Ten Brink's recetlees, reported in the same footnote, is a conjecture, not a manuscript reading, and is not recorded as one."
+    },
+    {
+      "id": "GP.188-his-swink",
+      "ref": "GP.188",
+      "lemma": "his swink",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "his owene",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "omission",
+          "text": "owene",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "his swink",
+          "line": "Lat Austin have his swink to him reserved.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 188"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "his swynk",
+          "line": "Lat Austyn have his swynk to hym reserved!",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 188"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 188",
+          "quote": "188. E. his owene; _rest om._ owene."
+        }
+      ],
+      "confidence": "high",
+      "note": "Ellesmere alone adds owene; Skeat and Riverside omit it."
+    },
+    {
+      "id": "GP.199-he",
+      "ref": "GP.199",
+      "lemma": "he",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "it",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "he",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "he",
+          "line": "And eek his face, as he had been anoint.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 199"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "he",
+          "line": "And eek his face, as he hadde been enoynt.",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 199"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 199",
+          "quote": "199. E. it; _rest_ he."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print as he against Ellesmere's as it."
+    },
+    {
+      "id": "GP.215-ful",
+      "ref": "GP.215",
+      "lemma": "Ful",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "And",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "Ful",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "Ful",
+          "line": "Ful wel biloved and famulier was he",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 215"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "Ful",
+          "line": "Ful wel biloved and famulier was he",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 215"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 215",
+          "quote": "215. E. And; _rest_ Ful."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print Ful against Ellesmere."
+    },
+    {
+      "id": "GP.234-faire",
+      "ref": "GP.234",
+      "lemma": "faire",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "yonge",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "faire",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "faire",
+          "line": "And pinnes, for to yeven faire wyves.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 234"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "faire",
+          "line": "And pynnes, for to yeven faire wyves.",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 234"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 234",
+          "quote": "234. E. yonge; _rest_ faire."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print faire wyves against Ellesmere's yonge."
+    },
+    {
+      "id": "GP.240-every",
+      "ref": "GP.240",
+      "lemma": "every",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "al the",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "euery",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "every",
+          "line": "He knew the tavernes wel in every toun,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 240"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "every",
+          "line": "He knew the tavernes wel in every toun",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 240"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 240",
+          "quote": "240. E. al the; _rest_ euery."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print every against Ellesmere's al the."
+    },
+    {
+      "id": "GP.287-as",
+      "ref": "GP.287",
+      "lemma": "As",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "And",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "Al so",
+          "witnesses": [
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "As",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "As",
+          "line": "As lene was his hors as is a rake,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 287"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "As",
+          "line": "As leene was his hors as is a rake,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 287"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 287",
+          "quote": "287. E. And; Hl. Al so; _rest_ As."
+        }
+      ],
+      "confidence": "medium",
+      "note": "Skeat and Riverside print As. The line has two instances of as; the footnote means the first, which is inferred from its capital in the footnote and from sense."
+    },
+    {
+      "id": "GP.300-on",
+      "ref": "GP.300",
+      "lemma": "On",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "his",
+          "witnesses": [
+            "E",
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "on",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "On",
+          "line": "On bokes and on lerninge he it spente,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 300"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "On",
+          "line": "On bookes and on lernynge he it spente,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 300"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 300",
+          "quote": "300. E. Hl. his; _rest_ on."
+        }
+      ],
+      "confidence": "medium",
+      "note": "Skeat and Riverside print On bokes. The line has two instances of on; that the footnote means the first (E. Hl. 'his bokes') is inferred from sense."
+    },
+    {
+      "id": "GP.332-berd",
+      "ref": "GP.332",
+      "lemma": "berd",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "heed",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "berd",
+          "witnesses": [
+            "rest"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "berde",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "berd",
+          "line": "Whyt was his berd, as is the dayesye.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 332"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "berd",
+          "line": "Whit was his berd as is the dayesye;",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 332"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 332",
+          "quote": "332. E. heed; _ rest_ berd, berde."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print berd against Ellesmere's heed."
+    },
+    {
+      "id": "GP.332-the-dayesye",
+      "ref": "GP.332",
+      "lemma": "the dayesye",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "a",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "the",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "the dayesye",
+          "line": "Whyt was his berd, as is the dayesye.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 332"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "the dayesye",
+          "line": "Whit was his berd as is the dayesye;",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 332"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 332",
+          "quote": "E. a; _rest_ the."
+        }
+      ],
+      "confidence": "high",
+      "note": "The line has one the; Skeat and Riverside print it against Ellesmere's a."
+    },
+    {
+      "id": "GP.340-he-was",
+      "ref": "GP.340",
+      "lemma": "he was",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "was he",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "he was",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "he was",
+          "line": "Seint Iulian he was in his contree.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 340"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "he was",
+          "line": "Seint Julian he was in his contree.",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 340"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 340",
+          "quote": "340. E. was he; _rest_ he was."
+        }
+      ],
+      "confidence": "high",
+      "note": "Word order; Skeat and Riverside print he was."
+    },
+    {
+      "id": "GP.342-no-wher",
+      "ref": "GP.342",
+      "lemma": "no-wher",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "nowher",
+          "witnesses": [
+            "Hl",
+            "Pt"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "nower",
+          "witnesses": [
+            "Cm"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "neuere",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "no-wher",
+          "line": "A bettre envyned man was no-wher noon.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 342"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "nowher",
+          "line": "A bettre envyned man was nowher noon.",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 342"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 342",
+          "quote": "342. Hl. Pt. nowher; Cm. nower: _rest_ neuere; _cf_. l. 360."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print nowher with Harley 7334, Petworth and Cambridge Gg. 4. 27 against the rest."
+    },
+    {
+      "id": "GP.363-were-with-us-eek-clothed-in-o-liveree",
+      "ref": "GP.363",
+      "lemma": "Were with us eek, clothed in o liveree",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "Were with us eek, clothed",
+          "witnesses": [
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "And they were clothed alle",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "Were with us eek, clothed in o liveree",
+          "line": "Were with us eek, clothed in o liveree,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 363"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "And they were clothed alle in o lyveree",
+          "line": "And they were clothed alle in o lyveree",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 363"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 363",
+          "quote": "363. _So_ Hl.; _rest_ And they were clothed alle."
+        }
+      ],
+      "confidence": "medium",
+      "note": "Skeat prints the line as in Harley 7334; Riverside prints the reading of the rest. The footnote quotes only the opening words of the rest's line; the Harley reading here is Skeat's printed text, not Harley's own spelling."
+    },
+    {
+      "id": "GP.415-a-ful-greet-del",
+      "ref": "GP.415",
+      "lemma": "a ful greet del",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "wondurly wel",
+          "witnesses": [
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "a ful greet deel",
+          "witnesses": [
+            "rest"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "a ful greet del",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "a ful greet del",
+          "line": "He kepte his pacient a ful greet del",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 415"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "a ful greet deel",
+          "line": "He kepte his pacient a ful greet deel",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 415"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 415",
+          "quote": "415. Hl. wondurly wel; _rest_ a ful greet deel (del)."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print the reading of the rest against Harley 7334."
+    },
+    {
+      "id": "GP.612-cote",
+      "ref": "GP.612",
+      "lemma": "cote",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "gowne",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "cote",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "cote",
+          "line": "And have a thank, and yet a cote and hood.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 612"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "cote",
+          "line": "And have a thank, and yet a cote and hood.",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 612"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 612",
+          "quote": "E. gowne; _rest_ cote."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print cote against Ellesmere's gowne. The same footnote's 'E. _om._ and.' is not recorded, because the line has three instances of and."
+    },
+    {
+      "id": "GP.613-lerned-hadde",
+      "ref": "GP.613",
+      "lemma": "lerned hadde",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "lerned hadde",
+          "witnesses": [
+            "Hn",
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "hadde lerned",
+          "witnesses": [
+            "E",
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "lerned hadde",
+          "line": "In youthe he lerned hadde a good mister;",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 613"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "hadde lerned",
+          "line": "In youthe he hadde lerned a good myster:",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 613"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 613",
+          "quote": "613. _So_ Hn. Hl.; E. _and rest_ hadde lerned."
+        }
+      ],
+      "confidence": "high",
+      "note": "Word order: Skeat follows Hengwrt and Harley 7334; Riverside prints hadde lerned with Ellesmere."
+    },
+    {
+      "id": "GP.669-rood",
+      "ref": "GP.669",
+      "lemma": "rood",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "was",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "rood",
+          "witnesses": [
+            "rest"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "rode",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "rood",
+          "line": "With him ther rood a gentil PARDONER",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 669"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "rood",
+          "line": "With hym ther rood a gentil PARDONER",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 669"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 669",
+          "quote": "669. E. was; _rest_ rood, rode."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print rood against Ellesmere's was."
+    },
+    {
+      "id": "GP.715-shortly",
+      "ref": "GP.715",
+      "lemma": "shortly",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "shortly",
+          "witnesses": [
+            "E",
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "soothly",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "shortly",
+          "line": "Now have I told you shortly, in a clause,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 715"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "soothly",
+          "line": "Now have I toold you soothly, in a clause,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 715"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 715",
+          "quote": "715. E. Hl. shortly; _rest_ soothly."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat prints shortly with Ellesmere and Harley 7334; Riverside prints soothly with the rest."
+    },
+    {
+      "id": "GP.782-but",
+      "ref": "GP.782",
+      "lemma": "But",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "But if",
+          "witnesses": [
+            "E"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "But",
+          "witnesses": [
+            "rest"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "But",
+          "line": "But ye be merye, I wol yeve yow myn heed.",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 782"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "But",
+          "line": "But ye be myrie, I wol yeve yow myn heed!",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 782"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 782",
+          "quote": "782. E. But if; _rest_ But."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat and Riverside print But against Ellesmere's But if."
+    },
+    {
+      "id": "GP.803-my-selven-gladly",
+      "ref": "GP.803",
+      "lemma": "my-selven gladly",
+      "readings": [
+        {
+          "kind": "reading",
+          "text": "my seluen gladly",
+          "witnesses": [
+            "Hl"
+          ]
+        },
+        {
+          "kind": "reading",
+          "text": "my self goodly",
+          "witnesses": [
+            "E"
+          ]
+        }
+      ],
+      "editions": [
+        {
+          "witness": "Skeat",
+          "reading": "my-selven gladly",
+          "line": "I wol my-selven gladly with yow ryde,",
+          "emendation": false,
+          "source_id": "skeat-1900-text",
+          "locator": "A 803"
+        },
+        {
+          "witness": "Riverside",
+          "reading": "myselven goodly",
+          "line": "I wol myselven goodly with yow ryde,",
+          "emendation": false,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 803"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 803",
+          "quote": "803. Hl. my seluen gladly; E. my self goodly."
+        }
+      ],
+      "confidence": "high",
+      "note": "Skeat prints Harley 7334's gladly; Riverside prints goodly with Ellesmere. Skeat does not report the other manuscripts here."
+    }
+  ]
+}

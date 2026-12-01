@@ -151,6 +151,15 @@ def test_the_checker_resolves_analogue_sources_only_when_told_them():
     assert "analogue:piers-plowman-b" in report["sources"]
 
 
+def test_the_draft_is_also_scored_by_passage_validation():
+    pv = _tale()["score"]["passage_validation"]
+    assert [c["id"] for c in pv["criteria"]] == [
+        "metre", "final_e", "rhyme", "vocabulary", "line_length"
+    ]  # fmt: skip
+    assert pv["combined_score"] is None and pv["verbatim_corpus_lines"] == []
+    assert next(c for c in pv["criteria"] if c["id"] == "metre")["score"] == 1.0
+
+
 def test_made_on_defaults_to_the_schedule_date():
     result = _tale()
     assert result["made_on"] == "2026-12-09"

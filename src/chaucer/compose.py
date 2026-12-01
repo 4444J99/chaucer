@@ -12,7 +12,9 @@ For one missing slot of a pilgrim with no surviving tale, :func:`reconstruct_tal
    ``data/composition.json`` and chosen, deterministically, as the first combination whose two
    lines both pass the final -e scansion validator;
 4. writes the draft as a reconstruction file and scores it with
-   :func:`chaucer.reconstruct.check_reconstruction`, the same gate any reconstruction must pass.
+   :func:`chaucer.reconstruct.check_reconstruction`, the same gate any reconstruction must pass,
+   and with :func:`chaucer.validation.validate_passage` (metre, final -e, rhyme, vocabulary and
+   line length against the corpus, each reported on its own).
 
 Nothing is random: the same slot, data and corpus give the same draft byte for byte. Every line
 carries the label ``machine reconstruction`` and the sources of its beat. The composer is a
@@ -32,6 +34,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
+from . import validation
 from .corpus import CorpusLine
 from .middle_english import Lexicon, scan_line, validate
 from .orders import TaleOrderCatalogue
@@ -646,6 +649,12 @@ def reconstruct_tale(
     check = check_reconstruction(
         text, catalogue, data, corpus_lines, lexicon, extra_sources=analogue_sources(comp)
     )
+    passage = validation.validate_passage(
+        [CorpusLine(x["ref"], x["text"]) for x in lines],
+        validation.profile_corpus(corpus_lines, lexicon),
+        lexicon,
+        data.corpus_id,
+    )
     return {
         "schema": DRAFT_SCHEMA,
         "label": data.label,
@@ -665,6 +674,7 @@ def reconstruct_tale(
             "accepted": True,
             "sources_resolved": check["sources"],
             "meter": check["summary"],
+            "passage_validation": passage,
             "limits": (
                 "The validator checks syllable count and final -e only, not stress; "
                 "a line that passes is metrically countable, not good verse."
@@ -705,5 +715,9 @@ def format_draft_text(result: dict[str, Any]) -> str:
         f"Score: accepted by check-reconstruction; {meter['passed']}/{meter['total']} lines "
         f"scan ({meter['pass_rate']:.2%}).",
         result["score"]["limits"],
+        "Passage validation against the corpus (separate criteria, no combined score):",
     ]
+    for c in result["score"]["passage_validation"]["criteria"]:
+        score = "n/a" if c["score"] is None else f"{c['score']:.2%}"
+        out.append(f"  {c['id']:<12} {score}")
     return "\n".join(out) + "\n"

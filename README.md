@@ -2,10 +2,11 @@
 
 **Scope.** Middle English scansion, transcription and reading of Chaucer's Canterbury Tales: a
 phonological transcriber, a final -e scansion validator, corpus ingestion of Skeat's General
-Prologue, lexicon triage over failing lines, HTML report and practice-sheet renderers, sourced
-tale orders, an edition-linked apparatus, and a pipeline that plans, drafts and scores labelled
-machine reconstructions of the tales Chaucer planned and did not write (no generated text is
-presented as his or as the owner's). It is
+Prologue, Knight's Tale and Miller's Prologue and Tale, lexicon triage over failing lines, HTML
+report and practice-sheet renderers, sourced tale orders, an edition-linked apparatus, variant
+readings and passage validation, and a pipeline that plans, drafts and scores labelled machine
+reconstructions of the tales Chaucer planned and did not write (no generated text is presented as
+his or as the owner's). It is
 not the owner's handwriting and script-learning project (that is `4444J99/hand-script`) and not
 vers.forms, the owner's poetry studio (`4444J99/journal-handwritten-web`, `4444J99/versforms`).
 Private.
@@ -28,6 +29,8 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
 | Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (one entry: GP.252b/c) |
+| Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (32 General Prologue units) |
+| Passage validation (five separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
 | Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 
@@ -74,6 +77,7 @@ chaucer ingest-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.rep
 chaucer triage-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.triage.json
 chaucer render-report corpus/chaucer_gp_skeat.report.json -o corpus/chaucer_gp_skeat.report.html
 chaucer practice-sheet corpus/chaucer_gp_skeat.txt --start GP.1 --count 12 -o corpus/chaucer_gp_skeat.practice.html
+chaucer ingest-corpus corpus/chaucer_knt_skeat.txt -o corpus/chaucer_knt_skeat.report.json   # likewise for chaucer_mil_skeat
 chaucer compare-orders --orders ellesmere bradshaw-skeat hengwrt
 chaucer compare-orders --theme marriage-group --format json
 chaucer compare-orders --format html -o corpus/canterbury_tale_orders.html
@@ -83,6 +87,9 @@ chaucer reconstruct-brief --date 2026-12-01
 chaucer check-reconstruction my_reconstruction.txt --min-pass-rate 0.8
 chaucer reconstruct-tale --pilgrim plowman -o corpus/reconstructions/plowman.outbound-1.txt
 chaucer reconstruct-tale --date 2026-12-09 --format text
+chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
+chaucer variants --witness Hl --editions-differ --format json
+chaucer validate-passage passage.txt                      # or - for stdin
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -130,6 +137,19 @@ a non-positive count exits 2.
 
 ### Corpus pass rate and triage
 
+Three texts from Skeat's Group A are committed, each with its report, triage, report page and
+practice sheet. Pass rates, with the validator and lexicon unchanged across all three:
+
+| Text | Corpus | Refs | Lines | Pass | Rate |
+|------|--------|------|-------|------|------|
+| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 652 | 75.81% |
+| Knight's Tale | `chaucer_knt_skeat.txt` | `KnT.859`-`KnT.3108` | 2250 | 1626 | 72.27% |
+| Miller's Prologue and Tale | `chaucer_mil_skeat.txt` | `MilP.3109`-`MilP.3186`, `MilT.3187`-`MilT.3854` | 746 | 571 | 76.54% |
+
+Refs carry Skeat's continuous Group A line numbers. The Miller's Prologue passes 58 of 78 lines
+and the Tale 513 of 668. The lexicon was built against the General Prologue only; the two tales
+were added without tuning it, and their triage files rank the next candidates for them.
+
 `corpus/chaucer_gp_skeat.txt` is Skeat's General Prologue (860 lines). The committed report
 records the validator's verdict per line (652/860 pass, 75.81%) and the manifest carries the
 same totals; tests fail if either drifts. Source threads record `ingest` with 0 lines and a
@@ -157,6 +177,37 @@ report is Skeat's wording from the *Notes* volume, with a locator (the one infer
 edition has been collated, and the entry says so. `--corpus corpus/chaucer_gp_skeat.txt` fails if a
 disputed line is missing or reads differently. `corpus/chaucer_apparatus_gp252.html` is the page; a
 test verifies it matches a fresh render. Add witnesses only with a source and locator.
+
+### Variant readings and passage validation
+
+Methods, references, and what is and is not implemented: [`docs/validation-methods.md`](docs/validation-methods.md).
+
+`chaucer variants` prints the variant readings recorded in `src/chaucer/data/variants.json`
+(schema `chaucer.variants/1`): for 32 variation units in 30 General Prologue lines, the reading of
+each manuscript as Skeat's textual footnote reports it (sigla `E`, `Hn` (alias `Hg`), `Cm`, `Cp`,
+`Pt`, `Ln`, `Hl`, and Skeat's group `rest`), what Skeat and the Riverside print, whether Skeat
+emends, a verbatim quote and locator for every claim, and a confidence level (28 `high`, 4
+`medium`; each level is defined in the file). Filters: `--ref`, `--witness` (siglum or alias),
+`--min-confidence`, `--editions-differ`. `--corpus FILE` fails (exit 2) if any entry's Skeat line
+no longer equals the corpus line. `scripts/build_gp_variants.py` rebuilds the file from the pinned,
+checksummed sources and aborts if any quote is not found verbatim. Manuscript readings are
+Skeat's reports; no manuscript was consulted directly.
+
+`chaucer validate-passage FILE` scores a Middle English verse passage (plain lines, or
+`ref<TAB>text` rows; `-` reads stdin) against a reference corpus (default
+`corpus/chaucer_gp_skeat.txt`, `--corpus` to change) on five criteria, each reported separately
+with its score, counts, the same measurement on the corpus, and what it can and cannot show:
+
+| Criterion | Score | Corpus baseline |
+|-----------|-------|-----------------|
+| `metre` | share of lines the existing scansion validator accepts | 0.7581 |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.3628 sounded -e per line |
+| `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
+| `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
+| `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 35%, 11: 49%, 12: 14% |
+
+There is no combined score, and lines identical to corpus lines are flagged first. None of the
+criteria measures authorship or quality; `--format json` gives the full report.
 
 ### Scholarly tale orders and filters
 
@@ -253,6 +304,8 @@ surviving tale) runs four steps:
    slot, data and corpus give the same draft byte for byte.
 4. **Score.** The draft is written as a reconstruction file and put through
    `check-reconstruction`; the result is reported with every line's syllable count and verdict.
+   It is also run through `validate-passage` against the General Prologue (metre, final -e,
+   rhyme, vocabulary, line length, each scored on its own, no combined score).
 
 Every line is labelled `machine reconstruction` with the sources of its beat: in the file, each
 couplet sits under a `# beat N ... [machine reconstruction] after <sources>` row and the header
@@ -273,8 +326,9 @@ reconstruction against manuscript and editorial evidence beyond meter.
 
 ## corpus/
 
-Committed General Prologue artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
-Source URL, commit, checksum and retrieval date are in the packaged manifest under `corpora`.
+Committed Group A artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
+Source URL, commit, checksum and retrieval date are in the packaged manifest under `corpora`, one
+entry per text, with the pass totals of its report.
 
 | File | Role |
 |------|------|
@@ -283,6 +337,12 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 | `chaucer_gp_skeat.report.html` | `render-report` page for the committed report |
 | `chaucer_gp_skeat.triage.json` | Deterministic `triage-corpus` ranking for that file |
 | `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
+| `chaucer_knt_skeat.txt` | Knight's Tale verse corpus (2250 lines, KnT.859–KnT.3108), same header and format |
+| `chaucer_knt_skeat.report.json` / `.report.html` / `.triage.json` | Its report, report page and triage |
+| `chaucer_knt_skeat.practice.html` | `practice-sheet` for KnT.859–KnT.870 |
+| `chaucer_mil_skeat.txt` | Miller's Prologue and Tale verse corpus (746 lines, MilP.3109–MilT.3854) |
+| `chaucer_mil_skeat.report.json` / `.report.html` / `.triage.json` | Its report, report page and triage |
+| `chaucer_mil_skeat.practice.html` | `practice-sheet` for MilP.3109–MilP.3120 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
@@ -291,14 +351,19 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 
 ## scripts/
 
-One maintenance script lives here.
+Two maintenance scripts live here.
 
 ### `scripts/extract_skeat_gp.py`
 
-Rebuilds the General Prologue verse rows from Skeat's Project Gutenberg plain text
-(`22120-8.txt`, ISO-8859-1). It copies verse unchanged apart from stripping leading indent and
-the right-margin line number; apparatus is dropped. Printed numbers are checked against a
-sequential count (disagreement aborts). Bracketed spurious lines keep refs like `GP.252b` and
+Rebuilds the verse rows of a Group A section from Skeat's Project Gutenberg plain text
+(`22120-8.txt`, ISO-8859-1): `gp` (General Prologue, the default), `knt` (Knight's Tale) or
+`mil` (Miller's Prologue and Tale). It copies verse unchanged apart from stripping leading indent
+and the right-margin line number; apparatus, rubrics, colophons and the Knight's Tale's Statius
+epigraph are dropped. Printed numbers are checked against a sequential count (disagreement
+aborts). Four margin numbers in the transcription disagree with the count and are recorded in the
+script as (printed, actual) pairs, each accepted only on its own line: bare `690` and `700` in the
+Knight's Tale (Tyrwhitt's numbers without brackets, lines 1548 and 1558) and `3353` and `3835` in
+the Miller's Tale (for 3355 and 3825). Bracketed spurious lines keep refs like `GP.252b` and
 sit outside the count. Output is `ref<TAB>text` lines on stdout (no comment header).
 
 Obtain the upstream file at the commit recorded in the manifest, then extract:
@@ -307,19 +372,41 @@ Obtain the upstream file at the commit recorded in the manifest, then extract:
 curl -fsSL -o 22120-8.txt \
   "https://raw.githubusercontent.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120/1e7f4c2ef672531d0676159202f2f9e2520e174c/22120-8.txt"
 python scripts/extract_skeat_gp.py 22120-8.txt > /tmp/chaucer_gp_skeat.verse.txt
+python scripts/extract_skeat_gp.py 22120-8.txt knt > /tmp/chaucer_knt_skeat.verse.txt
+python scripts/extract_skeat_gp.py 22120-8.txt mil > /tmp/chaucer_mil_skeat.verse.txt
 ```
 
-The committed `corpus/chaucer_gp_skeat.txt` is those verse rows with a provenance comment
+Each committed corpus file is those verse rows with a provenance comment
 header above them. Replacing the committed file with the script output alone would drop that
 header and change the corpus SHA-256 recorded in the ingest report; keep the header when
-refreshing.
+refreshing. `tests/test_group_a_corpora.py` checks every text's refs, header, manifest totals and
+committed artefacts against fresh runs.
+
+### `scripts/build_gp_variants.py`
+
+Rebuilds `src/chaucer/data/variants.json` from the hand-chosen variation units it lists. It takes
+Skeat's volumes 4 and 5 (Project Gutenberg #22120 and #43016, converted to UTF-8), a plain-text
+rendering of the archived Harvard Riverside page (`<line number>  <text>` rows), the corpus and an
+output path; the pinned URLs and checksums are in its `sources` block. Every quoted footnote and
+note must be found verbatim (whitespace squashed) or the script aborts.
 
 ## Verification status
+
+On 2026-12-01 the Knight's Tale and Miller's Prologue and Tale corpora passed `ruff check .`,
+`ruff format --check .` and all 294 tests locally on Python 3.11 with
+`PYTHONPATH=src python3 -m pytest -q`. Both extractions reproduce the committed verse rows from
+`22120-8.txt` (SHA-256 `2506000b…0db`), and re-running the General Prologue extraction gives the
+committed rows unchanged.
 
 On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11, 3.12
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
 On 2026-12-01 the reconstruction pipeline with its second step (`reconstruct-tale`) passed both
-Ruff checks and all 357 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`.
+Ruff checks and all 428 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`.
+
+On 2026-12-01 the variants apparatus and passage validation passed both Ruff checks and all 312
+tests locally on Python 3.11.18. The rebuild script reproduced `variants.json` byte for byte from
+Skeat's volumes 4 and 5 (SHA-256 matching the recorded checksums); the Riverside page could not be
+re-fetched that day, so the Riverside lines were checked only for internal consistency.
 
 ## Owner decisions open
 
