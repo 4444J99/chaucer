@@ -46,6 +46,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
 | Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
+| Reconstruction scoreboard (every reconstructed line in the repository re-scored by the validation instrument; per pilgrim: lines, passing, failing by named reason; the ten weakest lines with their reasons; every line labelled a modern machine reconstruction) | `chaucer.scoreboard`, `docs/RECONSTRUCTION_SCOREBOARD.md` | implemented (page generated; a test keeps it current) |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key; a word panel with gloss, part of speech, senses, other lines, rhyme and scansion in the line, by mouse, touch or keyboard; report of unglossed words) | `chaucer.reader`, `chaucer.speech`, `corpus/reader/unglossed.tsv` | implemented (mechanical approximation) |
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.18% of tokens) |
 | Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (70 entries over 24 tales; 10 pilgrims) |
@@ -136,6 +137,7 @@ chaucer reconstruct --daily --date 2026-12-01   # writes corpus/reconstructions/
 chaucer reconstruct-full                         # writes corpus/reconstructions/full/2026-12-01/
 chaucer reconstruct-full --tale plowman.outbound-1.full     # writes .../full/2026-12-01-plowman/
 chaucer reconstruct-full --tale carpenter.outbound-1.full   # writes .../full/2026-12-01-carpenter/
+chaucer scoreboard -o docs/RECONSTRUCTION_SCOREBOARD.md   # every reconstructed line re-scored, one page
 chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
 chaucer variants --witness Hl --editions-differ --format json
 chaucer collate                              # Hengwrt against Ellesmere: every substantive variant
@@ -1406,6 +1408,25 @@ already exists, it opens nothing. Two repository settings matter: *Settings → 
 Allow GitHub Actions to create and approve pull requests* must be on for `gh pr create` to work
 with the workflow token, and pull requests opened with that token do not trigger the `ci`
 workflow (GitHub's rule), which is why the run executes the gate itself before opening one.
+
+### Reconstruction scoreboard
+
+Every reconstruction in the repository is a modern machine reconstruction, not Chaucer's text
+and not the owner's writing. `chaucer scoreboard -o docs/RECONSTRUCTION_SCOREBOARD.md`
+(`chaucer.scoreboard`) finds every reconstruction file under `corpus/reconstructions/` (the
+sample, the daily runs and the full-length tales) and re-runs the validation instrument on each
+as written, with one corpus for all: `check-reconstruction` (a refused file has every line
+failing as `refused`), a verbatim check against every committed text (`verbatim`), and
+`validate-passage` against the 25 Canterbury texts with the full-tale line failures (`metre`,
+`final_e`, `rhyme`, `vocabulary`, `line_length`). A line passes when it fails none of them.
+[`docs/RECONSTRUCTION_SCOREBOARD.md`](docs/RECONSTRUCTION_SCOREBOARD.md) is one page: per
+pilgrim the lines in all, passing and failing by reason (a line failing two reasons counts under
+both), the same per file, and the ten weakest lines (most distinct reasons first, then file and
+line order) with their reasons, each quoted under the label `[modern machine reconstruction]`.
+Plain `chaucer scoreboard` prints a summary; `--format json` gives every line with its reasons.
+The same files, data and corpus give the same bytes. `tests/test_scoreboard.py` checks the
+committed page against a fresh render, that the counts add up, that each full tale's re-score
+equals its committed `failures.json`, and that refused and copied files get their reasons.
 
 ### Consistency: corpus, glossary, rhyme index and scansion agree
 
