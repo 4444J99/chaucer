@@ -49,6 +49,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (70 entries over 24 tales; 10 pilgrims) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
+| Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
 
 ### Transcriber
 
@@ -133,6 +134,8 @@ chaucer gloss Whan droghte                   # gloss (if sure) and every line a 
 chaucer rhyme-index -o corpus/rhyme         # every rhyme pair by sound, with final -e evidence
 chaucer rhymes were nose                     # a word's rhyme sound, pairs and -e evidence
 chaucer rhyme-evidence                       # the lexicon's final -e decisions against the rhymes
+chaucer metrical-profile                     # writes corpus/metre/: the same measurements per text
+chaucer metrical-profile --format text       # the comparison table in the terminal
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -271,6 +274,30 @@ in these texts, and thirteen entries (`every`, `loved`, `lordinges`...) concern 
 final -e in the spelling, which rhyme cannot test. Tests pin every number here and check the
 committed JSON and page against a fresh build. `chaucer rhymes WORD...` looks up a word's rhyme
 sound, its pairs and its -e evidence (`--format json`).
+
+### Metrical profile
+
+`chaucer metrical-profile` (by default over the 25 committed texts, each read with its committed
+report) takes the same measurements of every text and sets each against the others. It writes
+`corpus/metre/metrical_profile.json` and `corpus/metre/index.html` (self-contained, no scripts,
+printable); `--format text` prints the table. Each metric is a count over a stated count, with a
+95% Wilson interval, and is defined with its limits in
+[`docs/metrical-profile-methods.md`](docs/metrical-profile-methods.md): the share of regular
+lines (the validator's pass), headless and broken-backed lines (the failure diagnosis), feminine
+endings (as transcribed), enjambment (no mark at the line end in Skeat's punctuation), elision of
+medial final -e, sounded final -e as a share of syllables, rhyme-word repetition (plain, and over
+windows of 40 rhyme positions so that length does not drive it) and identical rhymes. For each
+text and metric it gives the difference from the pooled corpus value and a z-score among the 25
+texts, and names each text's three largest deviations. Measurements only: the page does not say
+why a text differs. Over the whole corpus (17,397 verse lines):
+
+| Regular | Headless | Broken-backed | Feminine | Enjambment | Elision | Final -e | Rhyme repetition | Per 40 | Identical rhymes |
+|---------|----------|---------------|----------|------------|---------|----------|------------------|--------|------------------|
+| 73.00% | 0.06% | 0.03% | 55.81% | 15.49% | 53.31% | 8.38% | 36.61% | 4.57% | 0.60% |
+
+The texts range from 65.34% regular (Franklin) to 85.42% (the Prologue to Melibee, 48 lines),
+from 40.82% feminine endings (Cook) to 68.56% (Clerk), and from 8.55% enjambment (Reeve) to
+24.73% (Clerk). A test checks the committed files against a fresh build and pins these figures.
 
 ### Corpus ingestion
 

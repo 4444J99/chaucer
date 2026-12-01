@@ -1,7 +1,7 @@
 """Command line: transcribe, scan, corpus ingest/failure causes/triage/render, practice-sheet,
 manifest, tale orders, apparatus, variant readings, passage validation, reconstruction,
-glossary, sources and analogues of the tales, rhyme index, and the status of the whole
-project."""
+glossary, sources and analogues of the tales, rhyme index, metrical profile, and the status of
+the whole project."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from . import failures as failures_mod
 from . import fulltale as fulltale_mod
 from . import glossary as glossary_mod
 from . import manifest as manifest_mod
+from . import metrics as metrics_mod
 from . import order_filters as filters_mod
 from . import orders as orders_mod
 from . import practice as practice_mod
@@ -906,6 +907,45 @@ def _cmd_rhyme_index(args: argparse.Namespace) -> int:
     return 0
 
 
+def _metrical_profile(paths: list[str], lexicon: str | None) -> tuple[dict, dict[str, str]]:
+    texts = []
+    titles = {}
+    for p in paths:
+        path = Path(p)
+        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        data = path.read_bytes()
+        report_path = path.with_name(f"{path.stem}.report.json")
+        report = json.loads(report_path.read_text("utf-8"))
+        texts.append((stem, corpus_mod.parse_corpus(data, path.stem), report, data))
+        titles[stem] = reader_mod.TITLES.get(path.stem, path.stem)
+    return metrics_mod.build(texts, _load_lexicon(lexicon)), titles
+
+
+def _cmd_metrical_profile(args: argparse.Namespace) -> int:
+    try:
+        profile, titles = _metrical_profile(args.paths, args.lexicon)
+        if args.format == "text":
+            sys.stdout.write(metrics_mod.format_text(profile, titles))
+            return 0
+        if args.format == "json":
+            sys.stdout.write(metrics_mod.dumps(profile))
+            return 0
+        out = Path(args.output)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "metrical_profile.json").write_text(metrics_mod.dumps(profile), "utf-8")
+        (out / "index.html").write_text(metrics_mod.render_html(profile, titles), "utf-8")
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"metrical-profile: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    m = profile["corpus"]["metrics"]
+    print(
+        f"{len(profile['texts'])} texts, {profile['corpus']['verse_lines']} verse lines: "
+        + ", ".join(f"{k} {100 * m[k]['value']:.2f}%" for k in metrics_mod.KEYS),
+        file=sys.stderr,
+    )
+    return 0
+
+
 def _cmd_rhymes(args: argparse.Namespace) -> int:
     try:
         index = _rhyme_index(args.corpus, args.lexicon)
@@ -1364,6 +1404,26 @@ def build_parser() -> argparse.ArgumentParser:
     ri.add_argument("--output", "-o", default="corpus/rhyme", help="output directory")
     ri.add_argument("--lexicon", help="JSON file of extra lexicon entries")
     ri.set_defaults(func=_cmd_rhyme_index)
+
+    mp = sub.add_parser(
+        "metrical-profile",
+        help="the same metrical measurements for every text, and how each differs: JSON and HTML",
+    )
+    mp.add_argument(
+        "paths",
+        nargs="*",
+        default=corpora,
+        help="corpus files, each with its .report.json beside it (default: every committed text)",
+    )
+    mp.add_argument("--output", "-o", default="corpus/metre", help="output directory")
+    mp.add_argument(
+        "--format",
+        choices=["files", "text", "json"],
+        default="files",
+        help="files (default): write JSON and HTML to --output; text or json: print instead",
+    )
+    mp.add_argument("--lexicon", help="JSON file of extra lexicon entries (as the reports used)")
+    mp.set_defaults(func=_cmd_metrical_profile)
 
     rw = sub.add_parser("rhymes", help="look up words: rhyme sound, pairs and final -e evidence")
     rw.add_argument("words", nargs="+")
