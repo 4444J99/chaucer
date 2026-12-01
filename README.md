@@ -34,6 +34,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
 | Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
+| Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, synthesised playback, phoneme key) | `chaucer.reader`, `chaucer.speech` | implemented (mechanical approximation) |
 
 ### Transcriber
 
@@ -92,12 +93,44 @@ chaucer reconstruct --daily --date 2026-12-01   # writes corpus/reconstructions/
 chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
 chaucer variants --witness Hl --editions-differ --format json
 chaucer validate-passage passage.txt                      # or - for stdin
+chaucer read-aloud corpus/chaucer_gp_skeat.txt corpus/chaucer_knt_skeat.txt corpus/chaucer_mil_skeat.txt -o corpus/reader
+chaucer speak "Whan that Aprille with his shoures soote" -o gp1.wav
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
 
 Tests in `tests/` scan General Prologue lines 1-11 (`tests/fixtures/gp_opening.json`),
 whose expected counts and final -e statuses were derived by hand before the engine ran.
+
+### Reading aloud
+
+`chaucer read-aloud FILE... -o corpus/reader` writes one self-contained page per corpus text plus
+`index.html`. Open `corpus/reader/index.html` in a browser: it works offline and loads nothing.
+Each verse line shows:
+
+- the text, with each final -e marked as in the report page (counted, elided, kept at the line end);
+- the syllabified IPA from the transcriber, as spoken in the line, with an elided -e struck out;
+- a syllable pattern with one mark per counted syllable: `/` for the lexically stressed syllable
+  of a longer word, `x` for its other syllables, and `·` for a monosyllable. Lexical stress comes
+  from the transcriber. A monosyllable's stress depends on its place in the line, and the
+  validator does not check stress;
+- the metrical verdict (10, or 11 with a feminine ending), with the reason when a line fails;
+- a play button.
+
+A phoneme key at the foot of each page lists every sound the page uses, with an articulatory
+description, the first word in the text that uses it, and a button that plays that word. The page
+can be read without sound.
+
+The sound comes from `chaucer.speech`, a fixed-rule additive formant synthesiser written with the
+standard library only (`math`, `wave`). Every phone has a textbook formant target or a noise band.
+Vowel length, stress, punctuation pauses and a falling pitch set durations and pitch. Noise is a
+fixed xorshift sequence, so the same line always gives the same samples. The page carries the same
+renderer in JavaScript and generates each line on click from a small plan of integers, so no audio
+files are stored. A test runs both renderers on one plan and checks that they agree. `chaucer speak
+LINE -o FILE.wav` writes the Python rendering as 16-bit mono WAV at 11,025 Hz. **It is a mechanical
+approximation**: not a recording or a reconstruction of any speaker, and it makes no claim about
+intonation. It lets you hear syllable count, vowel length and what happens to final -e. A test
+checks that the committed pages equal a fresh build.
 
 ### Corpus ingestion
 
@@ -432,6 +465,7 @@ entry per text, with the pass totals of its report.
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
 | `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |
 | `reconstructions/daily/2026-12-01/` | `reconstruct --daily --date 2026-12-01`: draft, evidence, validation and summary for that day (machine reconstruction); daily pull requests add one folder each |
+| `reader/index.html`, `reader/gp.html`, `reader/knt.html`, `reader/mil.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, playback, phoneme key |
 
 ## scripts/
 
@@ -492,6 +526,9 @@ On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11,
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
 On 2026-12-01 the reconstruction pipeline with its second step (`reconstruct-tale`) passed both
 Ruff checks and all 428 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`.
+On 2026-12-01 the read-aloud reader passed both Ruff checks and all 448 tests locally on Python
+3.11.18. Its JavaScript player matched the Python renderer under Node 22, and in headless Chromium
+the GP page played line GP.1 with no script errors and no network requests.
 
 On 2026-12-01 the variants apparatus and passage validation passed both Ruff checks and all 312
 tests locally on Python 3.11.18. The rebuild script reproduced `variants.json` byte for byte from

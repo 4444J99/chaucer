@@ -17,8 +17,10 @@ from . import daily as daily_mod
 from . import manifest as manifest_mod
 from . import orders as orders_mod
 from . import practice as practice_mod
+from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import render as render_mod
+from . import speech as speech_mod
 from . import triage as triage_mod
 from . import validation as validation_mod
 from . import variants as variants_mod
@@ -543,6 +545,29 @@ def _cmd_validate_passage(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_read_aloud(args: argparse.Namespace) -> int:
+    try:
+        pages = reader_mod.build(
+            [Path(p) for p in args.paths], Path(args.output), _load_lexicon(args.lexicon)
+        )
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        print(f"read-aloud: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    for name in pages:
+        print(Path(args.output) / name)
+    return 0
+
+
+def _cmd_speak(args: argparse.Namespace) -> int:
+    try:
+        Path(args.output).write_bytes(speech_mod.speak(args.text, _load_lexicon(args.lexicon)))
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        print(f"speak: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    print(speech_mod.NOTICE, file=sys.stderr)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the ``chaucer`` command."""
     parser = argparse.ArgumentParser(prog="chaucer", description=__doc__)
@@ -805,6 +830,23 @@ def build_parser() -> argparse.ArgumentParser:
     vp.add_argument("--format", choices=["text", "json"], default="text")
     vp.add_argument("--output", "-o", help="write output here instead of stdout")
     vp.set_defaults(func=_cmd_validate_passage)
+
+    ra = sub.add_parser(
+        "read-aloud",
+        help="static reader pages: IPA, final -e, syllable pattern, verdict and playback per line",
+    )
+    ra.add_argument("paths", nargs="+", help="corpus files (ref<TAB>text rows)")
+    ra.add_argument("--output", "-o", default="corpus/reader", help="output directory")
+    ra.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    ra.set_defaults(func=_cmd_read_aloud)
+
+    sp = sub.add_parser(
+        "speak", help="render one line to a WAV file (mechanical formant approximation)"
+    )
+    sp.add_argument("text")
+    sp.add_argument("--output", "-o", required=True, help="WAV file to write")
+    sp.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    sp.set_defaults(func=_cmd_speak)
     return parser
 
 
