@@ -41,6 +41,9 @@ jobs:
         env:
           DAY: ${{ steps.day.outputs.date }}
         run: chaucer reconstruct --daily --date "$DAY" --min-pass-rate 1.0
+      - name: Regenerate the status page
+        # docs/STATUS.md counts the reconstruction runs; a test keeps it in step with the data.
+        run: chaucer status -o docs/STATUS.md
       - name: Gate
         run: |
           ruff check .
@@ -64,7 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add -- "$folder"
+          git add -- "$folder" docs/STATUS.md
           git commit -m "Daily machine reconstruction for $DAY"
           git push -u origin "$branch"
           {
