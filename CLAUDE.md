@@ -49,7 +49,9 @@ When integrating pull requests that conflict only in generated files, resolve th
 sources, then run `chaucer regenerate` and commit the result rather than hand-merging artefacts.
 
 Every committed file under `corpus/` and `docs/` is either a source (the extracted texts
-`corpus/chaucer_*_skeat.txt` and the hand-written `docs/metrical-profile-methods.md`,
+`corpus/chaucer_*_skeat.txt`, the printed-volume excerpts `corpus/printed/*.txt`, which
+`scripts/check_printed_sources.py --write` rebuilds from the pinned volumes over the network, and the
+hand-written `docs/metrical-profile-methods.md`,
 `docs/validation-methods.md`, `docs/RELEASING.md`) or one of the artefacts below;
 `tests/test_regenerate.py` fails on a committed file that is neither, and on a file a test reads
 that is not regenerated. A new artefact needs a step in `chaucer.regenerate.steps` (and this table

@@ -31,6 +31,7 @@ from . import metrics as metrics_mod
 from . import order_filters as filters_mod
 from . import orders as orders_mod
 from . import practice as practice_mod
+from . import printed as printed_mod
 from . import pronunciation as pronunciation_mod
 from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
@@ -921,10 +922,25 @@ def _cmd_sources(args: argparse.Namespace) -> int:
                 + sources_mod.check_link_silence(data, lines)
                 + sources_mod.check_portraits(data, lines)
             )
+            checks = printed_mod.load_checks()
+            raw = (
+                json.loads(Path(args.data).read_text("utf-8"))
+                if args.data
+                else printed_mod.load_data_file("sources_analogues")
+            )
+            problems += printed_mod.check_excerpts(checks, args.printed_root)
+            problems += printed_mod.check_targets(
+                checks, printed_mod.load_data_file("tale_orders"), raw
+            )
             for problem in problems:
                 print(problem, file=sys.stderr)
             n = sum(1 for _ in data.quotations())
-            print(f"{n} corpus quotations, {len(problems)} problem(s)", file=sys.stderr)
+            s = printed_mod.summary(checks)
+            print(
+                f"{n} corpus quotations, {s['quotations']} printed-volume quotations in "
+                f"{s['checks']} checks, {len(problems)} problem(s)",
+                file=sys.stderr,
+            )
             return 1 if problems else 0
         view = sources_mod.select(
             data,
@@ -1713,10 +1729,16 @@ def build_parser() -> argparse.ArgumentParser:
     so.add_argument(
         "--check",
         action="store_true",
-        help="check every corpus quotation (and the pilgrims' absence from the links) instead",
+        help="check every corpus quotation, the pilgrims' absence from the links, and every "
+        "printed-volume check (quotes against corpus/printed/, outcomes against the data) instead",
     )
     so.add_argument(
         "--corpus", nargs="+", default=corpora, help="corpus files for --check (default: all)"
+    )
+    so.add_argument(
+        "--printed-root",
+        default=".",
+        help="folder holding corpus/printed/, the printed-volume excerpts, for --check",
     )
     so.add_argument("--data", help="sources JSON file (default: packaged)")
     so.add_argument("--format", choices=["text", "json"], default="text")

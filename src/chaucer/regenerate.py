@@ -32,10 +32,12 @@ OTHERS = list(reader_mod.OTHER_STEMS)  # Troilus Book I and the short poems
 DAILY_DIR = "corpus/reconstructions/daily"
 FULL_TALES_DATA = "src/chaucer/data/full_tales.json"
 
-# Committed files under corpus/ and docs/ that are inputs, not generated: the extracted texts
-# and the hand-written notes. Every other committed file there must be an artefact below.
+# Committed files under corpus/ and docs/ that are inputs, not generated: the extracted texts,
+# the printed-volume excerpts (scripts/check_printed_sources.py --write needs the network) and the
+# hand-written notes. Every other committed file there must be an artefact below.
 SOURCE_PATTERNS = (
     "corpus/chaucer_*_skeat.txt",
+    "corpus/printed/*.txt",  # excerpts of pinned volumes, rebuilt from the network by a script
     "docs/metrical-profile-methods.md",
     "docs/validation-methods.md",
     "docs/RELEASING.md",

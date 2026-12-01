@@ -55,6 +55,18 @@
       "uncertain": [
         "No page numbers are given: the claims attributed to this work were not checked page by page against the printed volume when this file was compiled."
       ]
+    },
+    {
+      "id": "skeat-1900-vol3",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 3, The House of Fame; The Legend of Good Women; The Treatise on the Astrolabe; with an Account of the Sources of the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900. Read from Project Gutenberg #45027 via GITenberg, file 45027-8.txt (ISO-8859-1) at commit 9ead5bfaf5c9ccd615f8cf221a30362a13824b05, retrieved 2026-12-01. Quotes keep the transcription's markup: _x_ is italic."
+    },
+    {
+      "id": "skeat-1900-vol5",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900. Read from Project Gutenberg #43016 via GITenberg, file 43016-8.txt (ISO-8859-1) at commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, retrieved 2026-12-01 (the file scripts/build_gp_variants.py already pins)."
+    },
+    {
+      "id": "macaulay-1900",
+      "citation": "G. C. Macaulay (ed.), The English Works of John Gower, vol. I, Early English Text Society, extra series 81, London: Kegan Paul, Trench, Trübner, 1900: Introduction. Read from the Internet Archive's OCR text of the Harvard copy (item englishworksjoh02macagoog, file englishworksjoh02macagoog_djvu.txt, UTF-8), retrieved 2026-12-01. Quotes are the OCR text with whitespace squashed."
     }
   ],
   "tales": {
@@ -202,9 +214,15 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Miller's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 24"
             }
           ],
-          "uncertain": []
+          "uncertain": [
+            "The novella's number was not checked: Skeat (1900, vol. 3, § 24), after Köhler, gives it as no. 49, against no. 29 here."
+          ]
         }
       ]
     },
@@ -248,9 +266,15 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Reeve's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 26"
             }
           ],
-          "uncertain": []
+          "uncertain": [
+            "The attribution was not checked: Skeat (1900, vol. 3, § 26) names the author as Jean de Boves, against Jean Bodel here."
+          ]
         },
         {
           "id": "decameron-9-6",
@@ -303,7 +327,7 @@
     "cook": {
       "notes": [
         {
-          "text": "The tale breaks off after 58 lines and no source or analogue is known for what survives.",
+          "text": "The tale breaks off after 58 lines and no source or analogue is known for its story; the one entry below bears only on the master's proverb of the rotten apple (CkT.4406-4407).",
           "citations": [
             {
               "source_id": "benson-1987",
@@ -312,6 +336,10 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Cook's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 28"
             }
           ]
         },
@@ -332,7 +360,37 @@
           ]
         }
       ],
-      "entries": []
+      "entries": [
+        {
+          "id": "ayenbite-rotten-apple",
+          "author": "Dan Michel of Northgate",
+          "work": "Ayenbite of Inwyt (the rotten apple that rots the sound ones)",
+          "language": "Middle English (Kentish)",
+          "date": "1340",
+          "relationship": "analogue",
+          "part": "tale",
+          "locator": "CkT.4406-4407, the proverb of the rotten apple",
+          "note": "Skeat's note to A 4406 sets the Cook's proverb beside the Ayenbite's warning against bad company, 'because a rotten apple rots the sound ones, if left among them' (ed. Morris, p. 205), and the proverb as Hazlitt and Düringsfeld record it. It is an earlier English use of the proverb, not a source shown to be Chaucer's, and it bears on these two lines only.",
+          "citations": [
+            {
+              "source_id": "skeat-1900-vol5",
+              "locator": "note to A 4406"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 77 (the author), and Notes to the Legend of Good Women, Prologue, note to l. 69 (the date)"
+            }
+          ],
+          "corpus_evidence": [
+            {
+              "ref": "CkT.4406",
+              "quote": "Wel bet is roten appel out of hord",
+              "note": "The master's proverb as he dismisses Perkin."
+            }
+          ],
+          "uncertain": []
+        }
+      ]
     },
     "man-of-law": {
       "entries": [
@@ -353,11 +411,13 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Man of Law's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 37"
             }
           ],
-          "uncertain": [
-            "The chronicle's date of completion is given as an approximation."
-          ]
+          "uncertain": []
         },
         {
           "id": "gower-constance",
@@ -376,19 +436,24 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Man of Law's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 38"
+            },
+            {
+              "source_id": "macaulay-1900",
+              "locator": "Introduction, ii. Date and Circumstances, pp. xxi-xxii"
             }
           ],
           "corpus_evidence": [
             {
               "ref": "MLI.78",
               "quote": "Of thilke wikke ensample of Canacee,",
-              "note": "Canace and Apollonius (MLI.77-85) are both stories Gower tells in the Confessio; the passage is often read as a jibe at Gower."
+              "note": "Canace and Apollonius (MLI.77-85) are both stories Gower tells in the Confessio; Skeat (1900, vol. 3, § 38) reads the passage (his B 77-89) as aimed at Gower."
             }
           ],
-          "uncertain": [
-            "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension.",
-            "Reading MLI.77-85 as aimed at Gower is a scholarly interpretation, not something the text states."
-          ]
+          "uncertain": []
         },
         {
           "id": "de-miseria-ml",
@@ -398,7 +463,7 @@
           "date": "c. 1195",
           "relationship": "direct-source",
           "part": "prologue",
-          "locator": "the Prologue's stanzas on poverty, and several moralising stanzas in the Tale",
+          "locator": "the Prologue's stanzas on poverty, and the four stanzas of the Tale that Skeat lists: B 421-7, 771-7, 925-31 and 1135-41 (Skeat's Group B line numbers)",
           "note": "Chaucer says elsewhere (Legend of Good Women, Prologue G) that he translated this work as 'Of the Wreched Engendrynge of Mankynde'.",
           "citations": [
             {
@@ -408,6 +473,10 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Man of Law's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 36 and footnote 107"
             }
           ],
           "corpus_evidence": [
@@ -417,9 +486,7 @@
               "note": "The Prologue's complaint on poverty begins."
             }
           ],
-          "uncertain": [
-            "Which stanzas of the Tale draw on the De miseria was not checked line by line and none are listed."
-          ]
+          "uncertain": []
         }
       ]
     },
@@ -509,11 +576,13 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Wife of Bath's Prologue and Tale"
+            },
+            {
+              "source_id": "macaulay-1900",
+              "locator": "Introduction, ii. Date and Circumstances, pp. xxi-xxii"
             }
           ],
-          "uncertain": [
-            "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension."
-          ]
+          "uncertain": []
         },
         {
           "id": "ragnelle",
@@ -608,7 +677,7 @@
           "date": "13th-15th centuries",
           "relationship": "analogue",
           "part": "tale",
-          "note": "An official (an advocate, bailiff or steward) travels with a devil, who refuses what is cursed in anger and takes the official when he is cursed in earnest.",
+          "note": "An official (an advocate, bailiff or steward) travels with a devil, who refuses what is cursed in anger and takes the official when he is cursed in earnest. Skeat names two versions: a Latin narratio in MS. Cotton Cleopatra D. viii, and 'De Aduocato et Diabolo' from Herolt's Promptuarium Exemplorum, compiled early in the fifteenth century.",
           "citations": [
             {
               "source_id": "benson-1987",
@@ -617,10 +686,14 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Friar's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 60"
             }
           ],
           "uncertain": [
-            "Individual versions, their authors and their dates were not checked; the entry records the tale type, not a single text."
+            "The dates of the two versions Skeat names were not checked beyond his statement that the Promptuarium was compiled early in the fifteenth century; the entry still records the tale type, not a single text."
           ]
         }
       ]
@@ -801,10 +874,14 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Merchant's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 66"
             }
           ],
           "uncertain": [
-            "The attribution and date were not checked."
+            "The attribution and date were not checked: Skeat (1900, vol. 3, § 66) gives the poem to Matthew of Vendôme, against the attribution to Arnulf of Orléans here."
           ]
         },
         {
@@ -913,9 +990,15 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Squire's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 68"
             }
           ],
-          "uncertain": []
+          "uncertain": [
+            "The date was not checked: Skeat (1900, vol. 3, § 68), after Keightley, dates the poem between 1275 and 1283, against c. 1285 here."
+          ]
         },
         {
           "id": "meliacin",
@@ -976,10 +1059,14 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Franklin's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 71 and footnote 160"
             }
           ],
           "uncertain": [
-            "That Chaucer used the Filocolo rather than a lost intermediary is the majority view, not a certainty."
+            "That Chaucer used the Filocolo rather than a lost intermediary is the majority view, not a certainty: Skeat (1900, vol. 3, § 71) held that Chaucer took the story from a Breton lay and not from the Italian, and placed it in the fifth book of the Philocopo."
           ]
         },
         {
@@ -1094,11 +1181,13 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Physician's Tale"
+            },
+            {
+              "source_id": "macaulay-1900",
+              "locator": "Introduction, ii. Date and Circumstances, pp. xxi-xxii"
             }
           ],
-          "uncertain": [
-            "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension."
-          ]
+          "uncertain": []
         }
       ]
     },
@@ -1130,7 +1219,7 @@
         {
           "id": "novellino-treasure",
           "author": "anonymous",
-          "work": "Il Novellino (Le ciento novelle antike), the tale of the treasure and the death of its finders",
+          "work": "Il Novellino, the tale of the treasure and the death of its finders (Nov. lxxxiii in Le Ciento Novelle Antike, 1525; Nov. lxxxii in the Libro di Novelle, et di bel Parlar Gentile, 1572)",
           "language": "Italian",
           "date": "late 13th century",
           "relationship": "analogue",
@@ -1144,11 +1233,13 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Pardoner's Prologue and Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 56"
             }
           ],
-          "uncertain": [
-            "The novella's number differs between editions and is not given."
-          ]
+          "uncertain": []
         },
         {
           "id": "de-miseria-pardoner",
@@ -1423,10 +1514,14 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Tale of Melibee"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 46"
             }
           ],
           "uncertain": [
-            "Renaud's date is given only as after 1336."
+            "Renaud's date is given only as after 1336. Skeat (1900, vol. 3, § 46) attributes the French version to Jean de Meun ('probably'); the attribution to Renaud de Louens is the cited modern notes'."
           ]
         },
         {
@@ -1704,10 +1799,14 @@
             {
               "source_id": "reames-1978",
               "locator": "the whole article"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 72"
             }
           ],
           "uncertain": [
-            "The dating of the Passio and the identity of the abridgement were not checked."
+            "The dating of the Passio and the identity of the abridgement were not checked: Skeat (1900, vol. 3, § 72), after Kölbing, identifies Chaucer's second Latin source as a life of St Cecilia derived from Simeon Metaphrastes."
           ]
         },
         {
@@ -1864,11 +1963,17 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Manciple's Tale"
+            },
+            {
+              "source_id": "macaulay-1900",
+              "locator": "Introduction, ii. Date and Circumstances, pp. xxi-xxii"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 75"
             }
           ],
-          "uncertain": [
-            "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension."
-          ]
+          "uncertain": []
         },
         {
           "id": "voir-dit",
@@ -1911,7 +2016,14 @@
             {
               "source_id": "petersen-1901",
               "locator": "the whole study"
+            },
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 77"
             }
+          ],
+          "uncertain": [
+            "Skeat (1900, vol. 3, § 77), before Petersen's study, took the tale to be an adaptation of Frère Lorens's Somme des Vices et des Vertus (1279); the compilation view here is Petersen's and the cited notes'."
           ]
         }
       ],

@@ -26,6 +26,7 @@ from . import compose as compose_mod
 from . import glossary as glossary_mod
 from . import order_filters as filters_mod
 from . import orders as orders_mod
+from . import printed as printed_mod
 from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import sources as sources_mod
@@ -259,6 +260,7 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
             "uncertain_entries": sum(1 for e in entries if not e.certain),
             "tales_without_entries": [t.work_id for t in sources.tales.values() if not t.entries],
             "pilgrims_with_evidence": len(sources.pilgrims),
+            "printed_checks": printed_mod.summary(printed_mod.load_checks()),
         },
         "reconstruction": {
             "plan": ledger.plan.id,
@@ -314,6 +316,7 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
     rec = s["reconstruction"]
     runs = rec["runs"]
     src = s["sources"]
+    pc = src["printed_checks"]
 
     read_aloud = {
         "ask": "Read aloud in the original",
@@ -350,10 +353,14 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             + ", ".join(f"{k} ({n} values)" for k, n in s["orders"]["filter_dimensions"].items())
             + f", and {s['orders']['links']} link passages.",
             f"Sources and analogues for all {src['tales']} tales: {src['entries']} cited entries.",
+            f"{pc['checks']} recorded uncertainties and claims checked against "
+            f"{pc['volumes']} pinned public-domain printed volumes ({pc['quotations']} verbatim "
+            "quotations): " + ", ".join(f"{n} {o}" for o, n in pc["outcomes"].items()) + ".",
         ],
         "lacks": [
             f"{s['orders']['uncertain_notes']} recorded uncertainties in the orders and their "
-            "sources (claims not checked against the printed volumes).",
+            "sources that no pinned public-domain volume settles (each check names the volume "
+            "that would).",
             f"{src['uncertain_entries']} of {src['entries']} source and analogue entries are "
             "marked uncertain.",
         ],
@@ -546,6 +553,12 @@ def render_markdown(s: dict[str, Any]) -> str:
         + ".",
         "- Pilgrims who tell no tale, with quoted corpus evidence: "
         f"{so['pilgrims_with_evidence']}.",
+        f"- Checked against pinned public-domain printed volumes "
+        f"(`src/chaucer/data/printed_checks.json`): {so['printed_checks']['checks']} checks, "
+        f"{so['printed_checks']['quotations']} quotations from "
+        f"{so['printed_checks']['volumes']} volumes; "
+        + ", ".join(f"{o} {n}" for o, n in so["printed_checks"]["outcomes"].items())
+        + ".",
         "",
         "## Reconstruction",
         "",

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from chaucer import orders
+from chaucer import orders, printed
 from chaucer import sources as src
 from chaucer.cli import main
 from chaucer.corpus import part_of
@@ -17,6 +17,7 @@ from chaucer.orders import OrderError
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(src.__file__).parent / "data" / "sources_analogues.json"
 CORPORA = sorted((ROOT / "corpus").glob("chaucer_*_skeat.txt"))
+CORPUS_ARGS = [str(p) for p in CORPORA]
 
 
 @pytest.fixture(scope="module")
@@ -78,9 +79,14 @@ def test_every_claim_cites_a_scholarly_source(data):
 
 
 def test_unverified_scholarly_sources_say_so(data):
+    # the printed volumes were read at a pinned URL and checksum; every other source was not
+    pinned = set(printed.load_checks().volumes)
     for sid, s in data.sources.items():
-        if sid != src.CORPUS_SOURCE:
+        if sid in pinned:
+            assert not s.uncertain, sid
+        elif sid != src.CORPUS_SOURCE:
             assert s.uncertain, sid
+    assert {"skeat-1900-vol3", "skeat-1900-vol5", "macaulay-1900"} <= set(data.sources)
 
 
 def test_uncertain_entries_are_marked_and_certain_only_drops_them(data):
@@ -107,7 +113,10 @@ def test_well_established_sources(data):
     assert _entry(data, "melibee", "livre-de-mellibee").relationship == "direct-source"
     assert _entry(data, "manciple", "metamorphoses-2").author == "Ovid"
     assert _entry(data, "man-of-law", "gower-constance").relationship == "disputed"
-    assert data.tales["cook"].entries == ()
+    (proverb,) = data.tales["cook"].entries
+    assert proverb.id == "ayenbite-rotten-apple" and proverb.relationship == "analogue"
+    assert proverb.certain and proverb.date == "1340"
+    assert {c.source_id for c in proverb.citations} == {"skeat-1900-vol5", "skeat-1900-vol3"}
 
 
 # --- corpus quotations ---------------------------------------------------------------------------
@@ -231,7 +240,10 @@ def _broken(mutate) -> dict:
             lambda r: r["tales"]["knight"]["entries"][0].pop("language"),
             "missing \\['language'\\]",
         ),
-        (lambda r: r["tales"]["cook"].pop("notes"), "needs entries or a cited note"),
+        (
+            lambda r: (r["tales"]["cook"].pop("notes"), r["tales"]["cook"].update(entries=[])),
+            "needs entries or a cited note",
+        ),
         (lambda r: r["tales"]["cook"].__setitem__("notes", None), "notes must be an array"),
         (lambda r: r["pilgrims"].pop(), "unassigned pilgrims"),
         (
@@ -260,7 +272,7 @@ def test_select_filters(data):
     for _, es in view:
         assert all(e.relationship == "disputed" and "French" in e.language for e in es)
     # a tale named explicitly is kept even with nothing left
-    assert src.select(data, ["cook"], relationships=["analogue"])[0][1] == ()
+    assert src.select(data, ["cook"], relationships=["disputed"])[0][1] == ()
     with pytest.raises(OrderError, match="unknown tale"):
         src.select(data, ["gamelyn"])
     with pytest.raises(OrderError, match="unknown relationship"):
@@ -271,8 +283,9 @@ def test_select_filters(data):
 
 
 def test_cli_check_passes_on_the_committed_corpus(capsys):
-    assert main(["sources", "--check", "--corpus", *map(str, CORPORA)]) == 0
-    assert "0 problem(s)" in capsys.readouterr().err
+    assert main(["sources", "--check", "--printed-root", str(ROOT), "--corpus", *CORPUS_ARGS]) == 0
+    err = capsys.readouterr().err
+    assert "0 problem(s)" in err and "printed-volume quotations" in err
 
 
 def test_cli_check_fails_on_a_misquote(tmp_path, capsys):
@@ -280,7 +293,8 @@ def test_cli_check_fails_on_a_misquote(tmp_path, capsys):
     raw["pilgrims"][0]["general_prologue"][0]["quote"] = "A KNYGHT ther was"
     bad = tmp_path / "bad.json"
     bad.write_text(json.dumps(raw), "utf-8")
-    assert main(["sources", "--check", "--data", str(bad), "--corpus", *map(str, CORPORA)]) == 1
+    args = ["sources", "--check", "--data", str(bad), "--printed-root", str(ROOT)]
+    assert main([*args, "--corpus", *CORPUS_ARGS]) == 1
     assert "1 problem(s)" in capsys.readouterr().err
 
 
