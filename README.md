@@ -2,7 +2,8 @@
 
 **Scope.** Middle English scansion, transcription and reading of Chaucer's Canterbury Tales: a
 phonological transcriber, a final -e scansion validator, corpus ingestion of Skeat's General
-Prologue, Knight's Tale and Miller's Prologue and Tale, lexicon triage over failing lines, HTML
+Prologue, Knight's, Miller's, Reeve's and Cook's Prologues and Tales (all of Fragment I) and the
+Man of Law's Introduction, Prologue, Tale and Epilogue (Fragment II, in rhyme royal), lexicon triage over failing lines, HTML
 report and practice-sheet renderers, sourced tale orders, an edition-linked apparatus, variant
 readings and passage validation, and a pipeline that plans, drafts and scores labelled machine
 reconstructions of the tales Chaucer planned and did not write (no generated text is presented as
@@ -23,7 +24,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Phonological transcriber (Chaucerian ME to syllabified IPA) | `chaucer.middle_english.phonology` | implemented |
 | Final -e scansion validator | `chaucer.middle_english.scansion` | implemented |
 | Source-thread manifest | `chaucer.manifest`, `src/chaucer/data/project_manifest.json` | implemented |
-| Corpus ingestion (validator over a verse file, JSON report) | `chaucer.corpus` | implemented |
+| Corpus ingestion (validator over a verse file, JSON report, per-part rates, rhyme-royal stanzas) | `chaucer.corpus` | implemented |
 | Lexicon triage (rank syncope / no-final-e candidates) | `chaucer.triage` | implemented |
 | Corpus report as HTML (verdicts and final -e marked per word) | `chaucer.render` | implemented |
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
@@ -80,7 +81,7 @@ chaucer ingest-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.rep
 chaucer triage-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.triage.json
 chaucer render-report corpus/chaucer_gp_skeat.report.json -o corpus/chaucer_gp_skeat.report.html
 chaucer practice-sheet corpus/chaucer_gp_skeat.txt --start GP.1 --count 12 -o corpus/chaucer_gp_skeat.practice.html
-chaucer ingest-corpus corpus/chaucer_knt_skeat.txt -o corpus/chaucer_knt_skeat.report.json   # likewise for chaucer_mil_skeat
+chaucer ingest-corpus corpus/chaucer_knt_skeat.txt -o corpus/chaucer_knt_skeat.report.json   # likewise for mil, rv, ck, ml
 chaucer compare-orders --orders ellesmere bradshaw-skeat hengwrt
 chaucer compare-orders --theme marriage-group --format json
 chaucer compare-orders --format html -o corpus/canterbury_tale_orders.html
@@ -97,7 +98,7 @@ chaucer reconstruct --daily --date 2026-12-01   # writes corpus/reconstructions/
 chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
 chaucer variants --witness Hl --editions-differ --format json
 chaucer validate-passage passage.txt                      # or - for stdin
-chaucer read-aloud corpus/chaucer_gp_skeat.txt corpus/chaucer_knt_skeat.txt corpus/chaucer_mil_skeat.txt -o corpus/reader
+chaucer read-aloud corpus/chaucer_{gp,knt,mil,rv,ck,ml}_skeat.txt -o corpus/reader
 chaucer speak "Whan that Aprille with his shoures soote" -o gp1.wav
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
@@ -145,6 +146,18 @@ and `reasons`, plus `summary` (`total`, `passed`, `failed`, `pass_rate`) and the
 input. Output is deterministic (no timestamps) and needs no network. Failures do not change the
 exit code unless `--min-pass-rate` is given. `--lexicon` supplies extra lexicon entries.
 
+A row `# form: rhyme_royal PART...` declares that the parts named (a part is the ref before its
+first `.`, so `MLT` for `MLT.134`) are rhyme royal: seven-line stanzas rhyming ababbcc, counted
+from each part's first line. A declared part that is not a whole number of stanzas, an unknown
+form, or a part named twice or with no lines is refused. Undeclared parts are heroic couplets.
+Each line is still scanned on its own (rhyme royal is pentameter, so the same rules and the same
+10/11 test apply); a stanzaic line also records `form`, `stanza` and `stanza_line` in the report.
+The report's `parts` gives each part's first and last ref, form and pass rate, and for a stanzaic
+part its stanza count and how many stanzas pass in every line. `validate-passage` reads a
+stanzaic corpus (or passage) by each part's scheme, so a rhyme-royal stanza contributes its pairs
+1-3, 2-4, 4-5 and 6-7, not the false couplets 1-2, 3-4, 5-6; a corpus with no form row is paired
+in file order as before.
+
 Failing lines are data: the pass rate measures the validator's rules against Skeat's spelling,
 not the quality of the verse, and the validator was not tuned to this corpus. A test checks that
 the committed report equals a fresh run.
@@ -157,6 +170,8 @@ verdict. In each line a final -e is marked by what the validator did with it: co
 before a vowel or weak h (struck through), or kept at the line end. The report supplies the
 verdicts; each line is re-scanned only for the per-word -e behaviour and must reproduce the
 report's syllable count, so a report made with `--lexicon` needs the same `--lexicon` here.
+A report with more than one part, or a stanzaic part, gets a per-part table, and each stanza's
+first line opens with a double rule and its stanza number (`corpus/chaucer_ml_skeat.report.html`).
 Open `corpus/chaucer_gp_skeat.report.html` in a browser (the pass/fail filter is CSS only); a
 test checks it equals a fresh render.
 
@@ -176,16 +191,41 @@ a non-positive count exits 2.
 
 ### Corpus pass rate and triage
 
-Three texts from Skeat's Group A are committed, each with its report, triage, report page and
-practice sheet. Pass rates, with the validator and lexicon unchanged across all three:
+Six texts are committed, all of Skeat's Group A (Fragment I) and the Man of Law's part of his
+Group B (Fragment II), each with its report, triage, report page and practice sheet. Pass rates,
+with the validator and lexicon unchanged across all six:
 
 | Text | Corpus | Refs | Lines | Pass | Rate |
 |------|--------|------|-------|------|------|
 | General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 674 | 78.37% |
 | Knight's Tale | `chaucer_knt_skeat.txt` | `KnT.859`-`KnT.3108` | 2250 | 1643 | 73.02% |
 | Miller's Prologue and Tale | `chaucer_mil_skeat.txt` | `MilP.3109`-`MilP.3186`, `MilT.3187`-`MilT.3854` | 746 | 577 | 77.35% |
+| Reeve's Prologue and Tale | `chaucer_rv_skeat.txt` | `RvP.3855`-`RvP.3920`, `RvT.3921`-`RvT.4324` | 470 | 351 | 74.68% |
+| Cook's Prologue and Tale | `chaucer_ck_skeat.txt` | `CkP.4325`-`CkP.4364`, `CkT.4365`-`CkT.4422` | 98 | 71 | 72.45% |
+| Man of Law's Introduction, Prologue, Tale and Epilogue | `chaucer_ml_skeat.txt` | `MLI.1`-`MLI.98`, `MLP.99`-`MLP.133`, `MLT.134`-`MLT.1162`, `MLE.1163`-`MLE.1190` | 1190 | 841 | 70.67% |
 
-Refs carry Skeat's continuous Group A line numbers. The Miller's Prologue passes 60 of 78 lines
+Per part (from each report's `parts`; a test pins every number):
+
+| Part | Form | Lines | Pass | Rate |
+|------|------|-------|------|------|
+| Reeve's Prologue `RvP` | couplets | 66 | 50 | 75.76% |
+| Reeve's Tale `RvT` | couplets | 404 | 301 | 74.50% |
+| Cook's Prologue `CkP` | couplets | 40 | 26 | 65.00% |
+| Cook's Tale `CkT` (unfinished) | couplets | 58 | 45 | 77.59% |
+| Man of Law's Introduction `MLI` | couplets | 98 | 68 | 69.39% |
+| Man of Law's Prologue `MLP` | rhyme royal, 5 stanzas | 35 | 22 | 62.86% |
+| Man of Law's Tale `MLT` | rhyme royal, 147 stanzas | 1029 | 732 | 71.14% |
+| Man of Law's Epilogue `MLE` | couplets | 28 | 19 | 67.86% |
+
+Eleven of the Tale's 147 stanzas, and none of the Prologue's five, pass in all seven lines.
+The Man of Law refs use Skeat's Group B numbers, which restart at 1. Skeat heads B.1163-1190 "The
+Shipman's Prologue" (from Cp. and others; E. Hn. Cm. omit it); later editions call it the Man of
+Law's Epilogue, the name used here. The spurious Shipman's prologue Skeat quotes from the Petworth
+MS. in his apparatus is left out, and the Cook's Tale stops at A.4422 where Chaucer left it (the
+*Tale of Gamelyn* in Skeat's Appendix is not included). The newer texts score a little lower than
+the General Prologue; the lexicon was built on the General Prologue and was not tuned to them.
+
+Group A refs carry Skeat's continuous Group A line numbers. The Miller's Prologue passes 60 of 78 lines
 and the Tale 517 of 668. Lexicon entries are chosen from the General Prologue triage; since the
 2026-12-01 pass an entry is added only if it breaks no passing line in any of the three texts, so
 the tales gain from it but were never tuned for. Their triage files rank candidates for them.
@@ -505,7 +545,7 @@ workflow (GitHub's rule), which is why the run executes the gate itself before o
 
 ## corpus/
 
-Committed Group A artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
+Committed Group A and Group B (Man of Law) artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
 Source URL, commit, checksum and retrieval date are in the packaged manifest under `corpora`, one
 entry per text, with the pass totals of its report.
 
@@ -522,6 +562,15 @@ entry per text, with the pass totals of its report.
 | `chaucer_mil_skeat.txt` | Miller's Prologue and Tale verse corpus (746 lines, MilP.3109–MilT.3854) |
 | `chaucer_mil_skeat.report.json` / `.report.html` / `.triage.json` | Its report, report page and triage |
 | `chaucer_mil_skeat.practice.html` | `practice-sheet` for MilP.3109–MilP.3120 |
+| `chaucer_rv_skeat.txt` | Reeve's Prologue and Tale verse corpus (470 lines, RvP.3855–RvT.4324) |
+| `chaucer_rv_skeat.report.json` / `.report.html` / `.triage.json` | Its report, report page and triage |
+| `chaucer_rv_skeat.practice.html` | `practice-sheet` for RvP.3855–RvP.3866 |
+| `chaucer_ck_skeat.txt` | Cook's Prologue and Tale verse corpus (98 lines, CkP.4325–CkT.4422) |
+| `chaucer_ck_skeat.report.json` / `.report.html` / `.triage.json` | Its report, report page and triage |
+| `chaucer_ck_skeat.practice.html` | `practice-sheet` for CkP.4325–CkP.4336 |
+| `chaucer_ml_skeat.txt` | Man of Law's Introduction, Prologue, Tale and Epilogue (1190 lines, MLI.1–MLE.1190, Group B numbers); a `# form: rhyme_royal MLP MLT` row marks the stanzaic parts |
+| `chaucer_ml_skeat.report.json` / `.report.html` / `.triage.json` | Its report (with stanza numbers and per-part rates), report page (stanza rules) and triage |
+| `chaucer_ml_skeat.practice.html` | `practice-sheet` for MLI.1–MLI.12 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
 | `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
@@ -529,7 +578,7 @@ entry per text, with the pass totals of its report.
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
 | `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |
 | `reconstructions/daily/2026-12-01/` | `reconstruct --daily --date 2026-12-01`: draft, evidence, validation and summary for that day (machine reconstruction); daily pull requests add one folder each |
-| `reader/index.html`, `reader/gp.html`, `reader/knt.html`, `reader/mil.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, playback, phoneme key |
+| `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, playback, phoneme key |
 
 ## scripts/
 
@@ -537,16 +586,24 @@ Three maintenance scripts live here.
 
 ### `scripts/extract_skeat_gp.py`
 
-Rebuilds the verse rows of a Group A section from Skeat's Project Gutenberg plain text
-(`22120-8.txt`, ISO-8859-1): `gp` (General Prologue, the default), `knt` (Knight's Tale) or
-`mil` (Miller's Prologue and Tale). It copies verse unchanged apart from stripping leading indent
+Rebuilds the verse rows of a section from Skeat's Project Gutenberg plain text
+(`22120-8.txt`, ISO-8859-1): `gp` (General Prologue, the default), `knt` (Knight's Tale),
+`mil` (Miller's Prologue and Tale), `rv` (Reeve's Prologue and Tale), `ck` (Cook's Prologue and
+Tale) or `ml` (Group B: Man of Law's Introduction, Prologue, Tale and Epilogue). It copies verse unchanged apart from stripping leading indent
 and the right-margin line number; apparatus, rubrics, colophons and the Knight's Tale's Statius
 epigraph are dropped. Printed numbers are checked against a sequential count (disagreement
 aborts). Four margin numbers in the transcription disagree with the count and are recorded in the
 script as (printed, actual) pairs, each accepted only on its own line: bare `690` and `700` in the
 Knight's Tale (Tyrwhitt's numbers without brackets, lines 1548 and 1558) and `3353` and `3835` in
 the Miller's Tale (for 3355 and 3825). Bracketed spurious lines keep refs like `GP.252b` and
-sit outside the count. Output is `ref<TAB>text` lines on stdout (no comment header).
+sit outside the count. Headings are matched only at the start of a row, so the table of contents
+cannot be mistaken for them. A line number that a margin gloss (`AUCTOR.` at B.925) pushes onto a
+row of its own is read as that line's number. The `ml` section records the one indented quotation
+that is not text (the Petworth Shipman's prologue in the apparatus) and aborts if it is missing.
+For its rhyme-royal parts it prints a `# form: rhyme_royal MLP MLT` row first and checks each part
+is a whole number of seven-line stanzas and, where Skeat breaks a part into stanza paragraphs (the
+Tale; he prints the Prologue as one paragraph), that every paragraph opens exactly at a stanza;
+otherwise it aborts. Output is `ref<TAB>text` lines on stdout (no provenance header).
 
 Obtain the upstream file at the commit recorded in the manifest, then extract:
 
@@ -556,6 +613,9 @@ curl -fsSL -o 22120-8.txt \
 python scripts/extract_skeat_gp.py 22120-8.txt > /tmp/chaucer_gp_skeat.verse.txt
 python scripts/extract_skeat_gp.py 22120-8.txt knt > /tmp/chaucer_knt_skeat.verse.txt
 python scripts/extract_skeat_gp.py 22120-8.txt mil > /tmp/chaucer_mil_skeat.verse.txt
+python scripts/extract_skeat_gp.py 22120-8.txt rv > /tmp/chaucer_rv_skeat.verse.txt
+python scripts/extract_skeat_gp.py 22120-8.txt ck > /tmp/chaucer_ck_skeat.verse.txt
+python scripts/extract_skeat_gp.py 22120-8.txt ml > /tmp/chaucer_ml_skeat.verse.txt
 ```
 
 Each committed corpus file is those verse rows with a provenance comment
@@ -586,12 +646,17 @@ python scripts/check_tale_filters.py 22120-8.txt
 
 ## Verification status
 
-On 2026-12-01 the tale-order filters passed `ruff check .`, `ruff format --check .` and all 492
+On 2026-12-01 the tale-order filters passed `ruff check .`, `ruff format --check .` and all 546
 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`;
 `scripts/check_tale_filters.py` found all 74 quotations in the pinned Skeat file (SHA-256
-matching the manifest) and the corpus. The same change regenerated `corpus/reader/` (the reader
-pages still showed the General Prologue at 652 passing lines after the lexicon pass) and
-updated the reader test's expected total to 674 (78.37%).
+matching the manifest) and the corpus.
+
+On 2026-12-01 the Reeve's, Cook's and Man of Law's corpora and stanza handling passed
+`ruff check .`, `ruff format --check .` and all 513 tests locally on Python 3.11.18 with
+`PYTHONPATH=src python3 -m pytest -q`. The upstream file's SHA-256 matched the manifest; the
+three new extractions equal the committed verse rows, and the `gp`, `knt` and `mil` extractions
+still reproduce theirs unchanged. Every report, triage file, report page and reader page was
+regenerated (the General Prologue, Knight's and Miller's verdicts and totals are unchanged).
 
 On 2026-12-01 the General Prologue lexicon pass (twelve entries, 652 -> 674 lines) passed
 `ruff check .`, `ruff format --check .` and all 439 tests locally on Python 3.11.18 with
@@ -609,7 +674,7 @@ On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11,
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
 On 2026-12-01 the reconstruction pipeline with its second step (`reconstruct-tale`) passed both
 Ruff checks and all 428 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`.
-On 2026-12-01 the read-aloud reader passed both Ruff checks and all 448 tests locally on Python
+On 2026-12-01 the read-aloud reader passed both Ruff checks and all 462 tests locally on Python
 3.11.18. Its JavaScript player matched the Python renderer under Node 22, and in headless Chromium
 the GP page played line GP.1 with no script errors and no network requests.
 

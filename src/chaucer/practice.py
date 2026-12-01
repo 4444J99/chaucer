@@ -95,10 +95,16 @@ def _block(line: CorpusLine, lexicon: Lexicon | None) -> str:
         else '<span class="bad">scansion fails</span>'
     )
     ipa = " ".join(w.ipa for w in scan.words)
+    # a line of a stanzaic part says where it stands in its stanza
+    place = (
+        f"<span>stanza {line.stanza}, line {line.stanza_line}</span>"
+        if line.stanza is not None
+        else ""
+    )
     return "\n".join(
         [
             '<section class="block">',
-            f'<div class="head"><b>{html.escape(line.ref)}</b>'
+            f'<div class="head"><b>{html.escape(line.ref)}</b>{place}'
             f"<span>{scan.syllables} syllables</span>{state}</div>",
             f'<p class="model">{line_html(line.text, scan)}</p>',
             f'<p class="ipa">{html.escape(ipa)}</p>',

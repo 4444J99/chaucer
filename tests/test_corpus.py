@@ -278,3 +278,86 @@ def test_manifest_rejects_duplicate_and_non_string_corpus_ids():
     data["corpora"][0]["id"] = 5
     with pytest.raises(manifest.ManifestError, match="id must be a string"):
         manifest.validate(data)
+
+
+# One rhyme-royal stanza between two couplets: the form row names its part.
+STANZAIC = (Path(__file__).parent / "fixtures" / "stanzaic.txt").read_bytes()
+
+
+def test_form_row_numbers_stanzas_and_leaves_other_parts_couplets():
+    lines = corpus.parse_corpus(STANZAIC)
+    by_ref = {ln.ref: ln for ln in lines}
+    assert by_ref["A.1"] == corpus.CorpusLine("A.1", by_ref["A.1"].text)
+    assert by_ref["A.1"].form == "heroic_couplet" and by_ref["B.2"].stanza is None
+    assert [(ln.stanza, ln.stanza_line) for ln in lines if ln.ref.startswith("T.")] == [
+        (1, n) for n in range(1, 8)
+    ]
+    assert {ln.form for ln in lines if ln.ref.startswith("T.")} == {"rhyme_royal"}
+
+
+def test_rhyme_units_and_pairs_follow_each_parts_form():
+    lines = corpus.parse_corpus(STANZAIC)
+    units = [[ln.ref for ln in unit] for unit in corpus.rhyme_units(lines)]
+    assert units == [["A.1", "A.2"], [f"T.{n}" for n in range(1, 8)], ["B.1", "B.2"]]
+    pairs = [(a.ref, b.ref) for a, b in corpus.rhyme_pairs(lines)]
+    assert pairs == [
+        ("A.1", "A.2"),
+        ("T.1", "T.3"),
+        ("T.2", "T.4"),
+        ("T.4", "T.5"),
+        ("T.6", "T.7"),
+        ("B.1", "B.2"),
+    ]
+
+
+def test_odd_couplet_part_leaves_its_last_line_unpaired():
+    lines = corpus.parse_corpus(b"A.1\tone\nA.2\ttwo\nA.3\tthree\n")
+    assert [[ln.ref for ln in u] for u in corpus.rhyme_units(lines)] == [["A.1", "A.2"], ["A.3"]]
+    assert [(a.ref, b.ref) for a, b in corpus.rhyme_pairs(lines)] == [("A.1", "A.2")]
+
+
+def test_report_records_stanzas_and_pass_rate_per_part():
+    report = corpus.ingest(STANZAIC, "s.txt", "s")
+    rows = {r["ref"]: r for r in report["lines"]}
+    assert (rows["T.3"]["form"], rows["T.3"]["stanza"], rows["T.3"]["stanza_line"]) == (
+        "rhyme_royal",
+        1,
+        3,
+    )
+    assert "form" not in rows["A.1"] and "stanza" not in rows["B.1"]
+    parts = {p["part"]: p for p in report["parts"]}
+    assert list(parts) == ["A", "T", "B"]
+    t = parts["T"]
+    assert (t["first"], t["last"], t["form"], t["total"]) == ("T.1", "T.7", "rhyme_royal", 7)
+    assert t["passed"] == sum(rows[f"T.{n}"]["ok"] for n in range(1, 8))
+    assert t["stanzas"] == 1
+    assert t["stanzas_all_pass"] == (1 if t["passed"] == 7 else 0)
+    assert "stanzas" not in parts["A"]
+    assert sum(p["total"] for p in parts.values()) == report["summary"]["total"] == 11
+    # scansion is per line whatever the form: a stanza line gets the same verdict as alone
+    alone = corpus.ingest(b"X.1\tIn Surrie whylom dwelte a companye\n", "x.txt", "x")
+    assert {k: alone["lines"][0][k] for k in ("ok", "kind", "syllables", "reasons")} == {
+        k: rows["T.1"][k] for k in ("ok", "kind", "syllables", "reasons")
+    }
+
+
+@pytest.mark.parametrize(
+    ("data", "message"),
+    [
+        ("# form: sonnet T\nT.1\tx\n", "unknown stanzaic form"),
+        ("# form: heroic_couplet T\nT.1\tx\n", "unknown stanzaic form"),
+        ("# form: rhyme_royal\nT.1\tx\n", "names no part"),
+        ("# form:\nT.1\tx\n", "malformed form row"),
+        ("# form: rhyme_royal T\n# form: rhyme_royal T\nT.1\tx\n", "already has a form"),
+        ("# form: rhyme_royal Q\nT.1\tx\n", "'Q', which has no lines"),
+        ("# form: rhyme_royal T\nT.1\tx\nT.2\ty\n", "not a whole number of 7-line"),
+    ],
+)
+def test_bad_form_rows_are_rejected(data, message):
+    with pytest.raises(corpus.CorpusError, match=message):
+        corpus.parse_corpus(data.encode("utf-8"))
+
+
+def test_comments_that_only_mention_forms_are_not_form_rows():
+    lines = corpus.parse_corpus(b"# Format: ref<TAB>text\n# the form row below\nA.1\tx\n")
+    assert [ln.form for ln in lines] == ["heroic_couplet"]

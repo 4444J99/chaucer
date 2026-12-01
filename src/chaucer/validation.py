@@ -11,9 +11,10 @@ measure different things, none of them measures authorship, and averaging them w
    run unchanged on every line.
 2. ``final_e``: what the validator did with each final -e, and whether each word's spelling with
    or without -e is the one the corpus uses.
-3. ``rhyme``: consecutive lines read as couplets; whether each rhyme pair occurs as a couplet in
-   the corpus, whether each rhyme word occurs in rhyme position there, and whether the pair
-   rhymes by the transcriber's IPA.
+3. ``rhyme``: consecutive lines read as couplets (or, in a part a ``# form:`` row declares
+   stanzaic, by the stanza's rhyme scheme: see :func:`chaucer.corpus.rhyme_pairs`); whether
+   each rhyme pair occurs as a couplet in the corpus, whether each rhyme word occurs in rhyme
+   position there, and whether the pair rhymes by the transcriber's IPA.
 4. ``vocabulary``: the share of word tokens whose spelling occurs in the corpus.
 5. ``line_length``: the distribution of syllables per line (from the validator) against the
    corpus distribution, plus words per line.
@@ -31,7 +32,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 
-from .corpus import CorpusLine
+from .corpus import STANZAIC, CorpusLine, rhyme_pairs
 from .middle_english import Lexicon, analyze, scan_line, validate
 from .middle_english.phonology import WORD_RE, normalize
 from .middle_english.scansion import (
@@ -186,7 +187,15 @@ def _last_word(text: str) -> str | None:
     return found[-1] if found else None
 
 
+def _stanzaic(lines: list[CorpusLine]) -> bool:
+    return any(line.form in STANZAIC for line in lines)
+
+
 def _couplets(lines: list[CorpusLine]) -> list[tuple[CorpusLine, CorpusLine]]:
+    """The rhyme pairs: rows 1-2, 3-4, ... in file order, unless a part is stanzaic, when each
+    part is read by its own form (a rhyme-royal stanza gives pairs 1-3, 2-4, 4-5, 6-7)."""
+    if _stanzaic(lines):
+        return rhyme_pairs(lines)
     return [(lines[i], lines[i + 1]) for i in range(0, len(lines) - 1, 2)]
 
 
@@ -194,7 +203,9 @@ def profile_corpus(lines: list[CorpusLine], lexicon: Lexicon | None = None) -> C
     """Measure the reference corpus once; the result can be reused for many passages.
 
     The corpus is read in couplets: rows 1-2, 3-4, ... in file order (the General Prologue's
-    bracketed GP.252b/c are themselves a couplet, so file order keeps the pairing).
+    bracketed GP.252b/c are themselves a couplet, so file order keeps the pairing). A corpus with
+    a stanzaic part (the Man of Law's rhyme royal) is read by each part's form instead, so its
+    stanzas give their ababbcc pairs, not a false pairing of lines 1-2, 3-4, 5-6.
     """
     if not lines:
         raise ValidationError("reference corpus has no lines")
@@ -331,7 +342,7 @@ def _rhyme(passage: list[CorpusLine], profile: CorpusProfile, lexicon: Lexicon |
             }
         )
     attested = sum(r["pair_attested"] for r in rows)
-    unpaired = passage[-1].ref if len(passage) % 2 else None
+    unpaired = passage[-1].ref if len(passage) % 2 and not _stanzaic(passage) else None
     return _criterion(
         "rhyme",
         _ratio(attested, len(rows)),

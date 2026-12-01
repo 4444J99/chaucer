@@ -16,6 +16,7 @@ ROOT = Path(__file__).parent.parent
 CORPUS = ROOT / "corpus" / "chaucer_gp_skeat.txt"
 REPORT = ROOT / "corpus" / "chaucer_gp_skeat.report.json"
 PAGE = ROOT / "corpus" / "chaucer_gp_skeat.report.html"
+STANZAIC = Path(__file__).parent / "fixtures" / "stanzaic.txt"
 
 
 def _line(text: str, lexicon=None) -> str:
@@ -225,3 +226,35 @@ def test_cli_needs_the_lexicon_the_report_was_made_with(tmp_path, capsys):
     assert main(["render-report", str(rpath)]) == 2
     assert "re-scan gives" in capsys.readouterr().err
     assert main(["render-report", str(rpath), "--lexicon", str(lex)]) == 0
+
+
+def test_stanzaic_report_shows_parts_and_opens_each_stanza_with_a_rule():
+    report = corpus.ingest(STANZAIC.read_bytes(), "s.txt", "s")
+    page = render.render_report(report)
+    assert '<div class="parts"><h2>Per part</h2>' in page
+    assert "<td>T</td><td>T.1–T.7</td><td>rhyme royal</td>" in page
+    assert "<th>Stanzas passing in every line</th>" in page
+    starts = re.findall(
+        r'<div class="line (?:pass|fail) stanza-start">\n<span class="ref">([^<]+)', page
+    )
+    assert starts == ["T.1"]
+    assert '<span class="ref">T.1<span class="st">stanza 1</span></span>' in page
+
+
+def test_single_couplet_part_report_has_no_parts_table():
+    page = PAGE.read_text("utf-8")
+    assert '<div class="parts">' not in page and "stanza-start" not in page.split("</style>")[1]
+
+
+def test_report_parts_must_add_up_to_its_lines():
+    report = corpus.ingest(STANZAIC.read_bytes(), "s.txt", "s")
+    report["parts"][1]["total"] += 1
+    with pytest.raises(render.RenderError, match="parts do not add up"):
+        render.render_report(report)
+
+
+def test_committed_man_of_law_page_reads_in_stanzas():
+    page = (ROOT / "corpus" / "chaucer_ml_skeat.report.html").read_text("utf-8")
+    assert page.count("stanza-start") == 152 + 1  # 5 + 147 stanzas, plus the CSS rule
+    for part in ("MLI", "MLP", "MLT", "MLE"):
+        assert f"<td>{part}</td>" in page
