@@ -31,6 +31,7 @@ from . import metrics as metrics_mod
 from . import order_filters as filters_mod
 from . import orders as orders_mod
 from . import practice as practice_mod
+from . import printed as printed_mod
 from . import pronunciation as pronunciation_mod
 from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
@@ -525,6 +526,19 @@ def _analogue_sources(args: argparse.Namespace, catalogue, data) -> dict[str, st
     return compose_mod.analogue_sources(comp)
 
 
+def _tale_texts(args: argparse.Namespace, comp) -> dict:
+    """The committed corpus texts the tellers' surviving tales are cited in (``--corpus-dir``,
+    default the folder of ``--corpus``)."""
+    folder = Path(args.corpus_dir) if args.corpus_dir else Path(args.corpus).parent
+    return compose_mod.load_texts(folder, compose_mod.tale_texts(comp))
+
+
+def _meter_note(meter: dict | None, form: str) -> str:
+    if meter is None:
+        return f"no meter gate for {form}"
+    return f"{meter['passed']}/{meter['total']} lines scan ({meter['pass_rate']:.2%})"
+
+
 def _cmd_reconstruct_tale(args: argparse.Namespace) -> int:
     try:
         catalogue, data = _reconstruct_inputs(args)
@@ -547,7 +561,16 @@ def _cmd_reconstruct_tale(args: argparse.Namespace) -> int:
         if pilgrim is None:
             raise reconstruct_mod.ReconstructionError("give --pilgrim or --date")
         result = compose_mod.reconstruct_tale(
-            catalogue, data, comp, ledger, lines, pilgrim, slot_id, made_on, lexicon
+            catalogue,
+            data,
+            comp,
+            ledger,
+            lines,
+            pilgrim,
+            slot_id,
+            made_on,
+            lexicon,
+            _tale_texts(args, comp),
         )
         if args.format == "json":
             rendered = reconstruct_mod.dumps(result)
@@ -559,10 +582,11 @@ def _cmd_reconstruct_tale(args: argparse.Namespace) -> int:
     except (OSError, ValueError, OverflowError, AttributeError, TypeError) as exc:
         print(f"reconstruct-tale: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
-    meter = result["score"]["meter"]
+    scanned = sum(1 for x in result["lines"] if x["scansion"]["ok"])
     print(
-        f"{result['slot']['id']}: {meter['passed']}/{meter['total']} lines scan "
-        f"({meter['pass_rate']:.2%}); every line labelled {result['label']}",
+        f"{result['slot']['id']}: {scanned}/{len(result['lines'])} lines scan; "
+        f"check-reconstruction: {_meter_note(result['score']['meter'], result['score']['form'])}; "
+        f"every line labelled {result['label']}",
         file=sys.stderr,
     )
     return 0
@@ -652,6 +676,7 @@ def _cmd_reconstruct(args: argparse.Namespace) -> int:
             corpus_path.name,
             hashlib.sha256(corpus_bytes).hexdigest(),
             lexicon,
+            _tale_texts(args, comp),
         )
         folder = Path(args.out_dir) / date.isoformat()
         folder.mkdir(parents=True, exist_ok=True)
@@ -920,10 +945,25 @@ def _cmd_sources(args: argparse.Namespace) -> int:
                 + sources_mod.check_link_silence(data, lines)
                 + sources_mod.check_portraits(data, lines)
             )
+            checks = printed_mod.load_checks()
+            raw = (
+                json.loads(Path(args.data).read_text("utf-8"))
+                if args.data
+                else printed_mod.load_data_file("sources_analogues")
+            )
+            problems += printed_mod.check_excerpts(checks, args.printed_root)
+            problems += printed_mod.check_targets(
+                checks, printed_mod.load_data_file("tale_orders"), raw
+            )
             for problem in problems:
                 print(problem, file=sys.stderr)
             n = sum(1 for _ in data.quotations())
-            print(f"{n} corpus quotations, {len(problems)} problem(s)", file=sys.stderr)
+            s = printed_mod.summary(checks)
+            print(
+                f"{n} corpus quotations, {s['quotations']} printed-volume quotations in "
+                f"{s['checks']} checks, {len(problems)} problem(s)",
+                file=sys.stderr,
+            )
             return 1 if problems else 0
         view = sources_mod.select(
             data,
@@ -1498,7 +1538,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     rt = sub.add_parser(
         "reconstruct-tale",
-        help="compose a labelled, scanned draft for a missing slot of a pilgrim with no tale",
+        help="compose a labelled, scanned draft for any missing slot of the Host's plan",
     )
     _reconstruct_common(rt)
     rt.add_argument("--pilgrim", help="teller key, e.g. plowman (see reconstruct-plan)")
@@ -1506,6 +1546,11 @@ def build_parser() -> argparse.ArgumentParser:
     rt.add_argument("--date", help="YYYY-MM-DD: the slot the schedule gives that day")
     rt.add_argument("--composition", help="custom composition JSON file")
     rt.add_argument("--corpus", default=DEFAULT_CORPUS, help=f"default {DEFAULT_CORPUS}")
+    rt.add_argument(
+        "--corpus-dir",
+        help="folder of the committed corpus texts the surviving tales are cited in "
+        "(default: the folder of --corpus)",
+    )
     rt.add_argument("--lexicon", help="JSON file of extra lexicon entries")
     rt.add_argument(
         "--format",
@@ -1524,7 +1569,7 @@ def build_parser() -> argparse.ArgumentParser:
     rd.add_argument(
         "--daily",
         action="store_true",
-        help="pick the next pilgrim without a tale from the date and write its folder",
+        help="pick the day's missing slot from the date and write its folder",
     )
     rd.add_argument("--date", help="YYYY-MM-DD (default: today)")
     rd.add_argument(
@@ -1534,6 +1579,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     rd.add_argument("--composition", help="custom composition JSON file")
     rd.add_argument("--corpus", default=DEFAULT_CORPUS, help=f"default {DEFAULT_CORPUS}")
+    rd.add_argument(
+        "--corpus-dir",
+        help="folder of the committed corpus texts the surviving tales are cited in "
+        "(default: the folder of --corpus)",
+    )
     rd.add_argument("--lexicon", help="JSON file of extra lexicon entries")
     rd.add_argument("--min-pass-rate", type=float, help="exit 1 if the meter pass rate is lower")
     rd.set_defaults(func=_cmd_reconstruct)
@@ -1689,10 +1739,16 @@ def build_parser() -> argparse.ArgumentParser:
     so.add_argument(
         "--check",
         action="store_true",
-        help="check every corpus quotation (and the pilgrims' absence from the links) instead",
+        help="check every corpus quotation, the pilgrims' absence from the links, and every "
+        "printed-volume check (quotes against corpus/printed/, outcomes against the data) instead",
     )
     so.add_argument(
         "--corpus", nargs="+", default=corpora, help="corpus files for --check (default: all)"
+    )
+    so.add_argument(
+        "--printed-root",
+        default=".",
+        help="folder holding corpus/printed/, the printed-volume excerpts, for --check",
     )
     so.add_argument("--data", help="sources JSON file (default: packaged)")
     so.add_argument("--format", choices=["text", "json"], default="text")

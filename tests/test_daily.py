@@ -39,21 +39,34 @@ def _run(date: dt.date) -> dict[str, str]:
         date,
         CORPUS.name,
         hashlib.sha256(raw).hexdigest(),
+        texts=compose.load_texts(CORPUS.parent, compose.tale_texts(comp)),
     )
 
 
-def test_the_cycle_is_the_36_slots_of_pilgrims_without_a_tale_in_schedule_order():
+def test_the_cycle_is_the_full_schedule_of_101_missing_slots():
     _, _, comp, ledger = _inputs()
-    cycle = daily.taleless_cycle(ledger, comp)
-    assert len(cycle) == 36
-    assert {s.teller.key for s in cycle} == compose._taleless_keys(ledger, comp)
-    positions = [ledger.missing.index(s) for s in cycle]
-    assert positions == sorted(positions)
+    cycle = daily.served_cycle(ledger, comp)
+    assert len(cycle) == len(ledger.missing) == 101
+    assert cycle == list(ledger.missing)
+    assert {s.teller.key for s in cycle} == compose.served_keys(ledger, comp)
+
+
+def test_a_teller_the_composer_cannot_serve_is_skipped_and_recorded():
+    cat, data, comp, _ = _inputs()
+    ledger = reconstruct.build_ledger(cat, data, rule_id="portraits-and-canons-yeoman")
+    cycle = daily.served_cycle(ledger, comp)
+    skipped = [s.id for s in ledger.missing if s not in cycle]
+    assert skipped and all(s.startswith("canons-yeoman.") for s in skipped)
+    n = next(i for i, s in enumerate(ledger.missing) if s.id in skipped)
+    sel = daily.pick_slot(data, ledger, comp, data.start_date + dt.timedelta(days=n))["selection"]
+    assert sel["full_schedule"]["slot_id"] == ledger.missing[n].id
+    assert sel["full_schedule"]["served_by_composer"] is False
+    assert sel["slot_id"] == cycle[n].id
 
 
 def test_consecutive_days_walk_the_cycle_and_it_repeats():
     _, data, comp, ledger = _inputs()
-    cycle = daily.taleless_cycle(ledger, comp)
+    cycle = daily.served_cycle(ledger, comp)
     start = data.start_date
     picked = [
         daily.pick_slot(data, ledger, comp, start + dt.timedelta(days=n))["slot"]
@@ -61,18 +74,34 @@ def test_consecutive_days_walk_the_cycle_and_it_repeats():
     ]
     assert picked[: len(cycle)] == cycle
     assert picked[len(cycle) :] == cycle[:2]
-    again = daily.pick_slot(data, ledger, comp, start + dt.timedelta(days=37))["selection"]
+    again = daily.pick_slot(data, ledger, comp, start + dt.timedelta(days=102))["selection"]
     assert again["cycle"] == 2 and again["position_in_cycle"] == 2
 
 
-def test_selection_records_the_full_schedule_slot_even_when_it_has_a_surviving_tale():
+def test_a_day_of_a_teller_with_a_surviving_tale_takes_that_slot():
     _, data, comp, ledger = _inputs()
     keys = compose._taleless_keys(ledger, comp)
     n = next(i for i, s in enumerate(ledger.missing) if s.teller.key not in keys)
     sel = daily.pick_slot(data, ledger, comp, data.start_date + dt.timedelta(days=n))["selection"]
-    assert sel["full_schedule"]["slot_id"] == ledger.missing[n].id
-    assert sel["full_schedule"]["served_by_composer"] is False
-    assert sel["pilgrim"] in keys
+    assert sel["slot_id"] == sel["full_schedule"]["slot_id"] == ledger.missing[n].id
+    assert sel["full_schedule"]["served_by_composer"] is True
+    assert sel["pilgrim"] not in keys
+
+
+def test_a_daily_run_for_a_teller_with_a_tale_cites_it_and_says_which_form():
+    files = _run(dt.date(2026, 12, 18))  # clerk.outbound-2, rhyme royal
+    evidence = json.loads(files["evidence.json"])
+    assert evidence["selection"]["slot_id"] == "clerk.outbound-2"
+    assert evidence["tale_plan"]["verse_form"] == "rhyme_royal"
+    assert "# form: rhyme_royal MR" in files["draft.txt"]
+    assert (
+        "- Surviving tale: The Clerk's Tale, `chaucer_cl_skeat:ClT.57-ClT.1176`"
+        in (files["README.md"])
+    )
+    assert "- Verse form: the verse form of The Clerk's Tale" in files["README.md"]
+    report = json.loads(files["validation.json"])
+    assert report["check"]["summary"]["passed"] == report["check"]["summary"]["total"] == 77
+    assert "chaucer_cl_skeat:ClT.57-ClT.1176" in report["check"]["sources"]
 
 
 def test_a_date_before_the_schedule_is_refused():

@@ -26,6 +26,7 @@ from . import compose as compose_mod
 from . import glossary as glossary_mod
 from . import order_filters as filters_mod
 from . import orders as orders_mod
+from . import printed as printed_mod
 from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import sources as sources_mod
@@ -259,6 +260,7 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
             "uncertain_entries": sum(1 for e in entries if not e.certain),
             "tales_without_entries": [t.work_id for t in sources.tales.values() if not t.entries],
             "pilgrims_with_evidence": len(sources.pilgrims),
+            "printed_checks": printed_mod.summary(printed_mod.load_checks()),
         },
         "reconstruction": {
             "plan": ledger.plan.id,
@@ -267,8 +269,16 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
             "tellers": len(ledger.tellers),
             "taleless_tellers": len(taleless),
             "composition_pilgrims": len(comp.pilgrims),
+            "composition_tellers": len(comp.tellers),
+            "served_missing_slots": len(
+                [s for s in ledger.missing if comp.profile(s.teller.gp_order) is not None]
+            ),
+            "forms_not_followed": sorted(
+                f.recorded for f in comp.forms.values() if f.composed != f.recorded
+            ),
             "analogues": len(comp.analogues),
             "templates": len(comp.templates),
+            "stanza_templates": sum(1 for t in comp.templates if t.form != "heroic_couplet"),
             "generator": comp.generator_name,
             "runs": runs,
             "missing_slots_with_runs": sum(1 for s in ledger.missing if s.id in run_slots),
@@ -314,6 +324,7 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
     rec = s["reconstruction"]
     runs = rec["runs"]
     src = s["sources"]
+    pc = src["printed_checks"]
 
     read_aloud = {
         "ask": "Read aloud in the original",
@@ -350,10 +361,14 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             + ", ".join(f"{k} ({n} values)" for k, n in s["orders"]["filter_dimensions"].items())
             + f", and {s['orders']['links']} link passages.",
             f"Sources and analogues for all {src['tales']} tales: {src['entries']} cited entries.",
+            f"{pc['checks']} recorded uncertainties and claims checked against "
+            f"{pc['volumes']} pinned public-domain printed volumes ({pc['quotations']} verbatim "
+            "quotations): " + ", ".join(f"{n} {o}" for o, n in pc["outcomes"].items()) + ".",
         ],
         "lacks": [
             f"{s['orders']['uncertain_notes']} recorded uncertainties in the orders and their "
-            "sources (claims not checked against the printed volumes).",
+            "sources that no pinned public-domain volume settles (each check names the volume "
+            "that would).",
             f"{src['uncertain_entries']} of {src['entries']} source and analogue entries are "
             "marked uncertain.",
         ],
@@ -364,8 +379,11 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             f"A ledger of {rec['missing_slots']} missing slots of {rec['slots']} under the "
             f"Host's plan ({rec['tellers']} tellers, {rec['taleless_tellers']} with no tale).",
             f"A template composer with {rec['analogues']} cited analogues and "
-            f"{rec['templates']} couplet templates, with evidence for "
-            f"{rec['composition_pilgrims']} pilgrims who have no tale.",
+            f"{rec['templates'] - rec['stanza_templates']} couplet and "
+            f"{rec['stanza_templates']} rhyme-royal stanza templates, with evidence for "
+            f"{rec['composition_pilgrims']} pilgrims who have no tale and "
+            f"{rec['composition_tellers']} tellers who have one; it serves "
+            f"{rec['served_missing_slots']} of the {rec['missing_slots']} missing slots.",
             f"{len(runs)} labelled machine reconstruction runs so far, "
             f"{sum(1 for r in runs if r['accepted'])} accepted by the reconstruction check.",
         ],
@@ -374,7 +392,15 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             f"{rec['missing_slots']} missing slots have no run yet.",
             f"The composer ({rec['generator']}) fills its {rec['templates']} fixed templates; "
             "it does not write free verse.",
-        ],
+        ]
+        + (
+            [
+                "The composer does not write these forms of the surviving tales, and uses "
+                "another for their tellers: " + ", ".join(rec["forms_not_followed"]) + "."
+            ]
+            if rec["forms_not_followed"]
+            else []
+        ),
     }
     full = [r for r in runs if r["kind"] == "full"]
     if full:
@@ -546,13 +572,21 @@ def render_markdown(s: dict[str, Any]) -> str:
         + ".",
         "- Pilgrims who tell no tale, with quoted corpus evidence: "
         f"{so['pilgrims_with_evidence']}.",
+        f"- Checked against pinned public-domain printed volumes "
+        f"(`src/chaucer/data/printed_checks.json`): {so['printed_checks']['checks']} checks, "
+        f"{so['printed_checks']['quotations']} quotations from "
+        f"{so['printed_checks']['volumes']} volumes; "
+        + ", ".join(f"{o} {n}" for o, n in so["printed_checks"]["outcomes"].items())
+        + ".",
         "",
         "## Reconstruction",
         "",
         f"- Plan `{r['plan']}`: {r['slots']} slots, {r['missing_slots']} missing; "
         f"{r['tellers']} tellers, {r['taleless_tellers']} with no surviving tale.",
         f"- Composer: {r['analogues']} analogues, {r['templates']} templates, evidence for "
-        f"{r['composition_pilgrims']} pilgrims.",
+        f"{r['composition_pilgrims']} pilgrims with no tale and {r['composition_tellers']} "
+        f"tellers with one; serves {r['served_missing_slots']} of {r['missing_slots']} "
+        "missing slots.",
         f"- Runs so far: {len(r['runs'])}.",
         "",
     ]

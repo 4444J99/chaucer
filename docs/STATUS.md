@@ -91,18 +91,19 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 
 - Works catalogued: 26.
 - Filter dimensions: `genre` (16), `verse_form` (5), `estate` (4), `completeness` (3); link passages: 24.
-- Recorded uncertainties in orders and their sources: 14.
+- Recorded uncertainties in orders and their sources: 9.
 
 ## Sources and analogues
 
-- Tales covered: 24; entries: 70 (analogue 32, direct-source 25, disputed 13); marked uncertain: 46.
-- Tales with no source or analogue entry: `cook`.
+- Tales covered: 24; entries: 71 (analogue 33, direct-source 25, disputed 13); marked uncertain: 42.
+- Tales with no source or analogue entry: none.
 - Pilgrims who tell no tale, with quoted corpus evidence: 10.
+- Checked against pinned public-domain printed volumes (`src/chaucer/data/printed_checks.json`): 68 checks, 73 quotations from 5 volumes; confirmed 10, corrected 4, kept 49, added 4, new-entry 1.
 
 ## Reconstruction
 
 - Plan `four-tales`: 124 slots, 101 missing; 31 tellers, 9 with no surviving tale.
-- Composer: 8 analogues, 36 templates, evidence for 9 pilgrims.
+- Composer: 17 analogues, 67 templates, evidence for 9 pilgrims with no tale and 22 tellers with one; serves 101 of 101 missing slots.
 - Runs so far: 5.
 
 | Run | Kind | Slot | Lines | Metre pass rate | Stress fit | Accepted |
@@ -138,26 +139,28 @@ Has:
 
 - 6 sourced orders over 26 works: ellesmere, bradshaw-skeat, bradshaw-shift, hengwrt, hengwrt-reconstructed, harley-7334.
 - Cited filters on genre (16 values), verse_form (5 values), estate (4 values), completeness (3 values), and 24 link passages.
-- Sources and analogues for all 24 tales: 70 cited entries.
+- Sources and analogues for all 24 tales: 71 cited entries.
+- 68 recorded uncertainties and claims checked against 5 pinned public-domain printed volumes (73 verbatim quotations): 10 confirmed, 4 corrected, 49 kept, 4 added, 1 new-entry.
 
 Lacks:
 
-- 14 recorded uncertainties in the orders and their sources (claims not checked against the printed volumes).
-- 46 of 70 source and analogue entries are marked uncertain.
+- 9 recorded uncertainties in the orders and their sources that no pinned public-domain volume settles (each check names the volume that would).
+- 42 of 71 source and analogue entries are marked uncertain.
 
 ### Reconstruction of the tales Chaucer planned and did not write
 
 Has:
 
 - A ledger of 101 missing slots of 124 under the Host's plan (31 tellers, 9 with no tale).
-- A template composer with 8 cited analogues and 36 couplet templates, with evidence for 9 pilgrims who have no tale.
+- A template composer with 17 cited analogues and 42 couplet and 25 rhyme-royal stanza templates, with evidence for 9 pilgrims who have no tale and 22 tellers who have one; it serves 101 of the 101 missing slots.
 - 5 labelled machine reconstruction runs so far, 5 accepted by the reconstruction check.
 - 3 full-length reconstruction(s) of at least 200 lines, with evidence, plan, scansion, validation and every failing line: yeoman-knights-servant.outbound-1 (220 lines), carpenter.outbound-1 (204 lines), plowman.outbound-1 (202 lines).
 
 Lacks:
 
 - 98 of 101 missing slots have no run yet.
-- The composer (template composer chaucer.compose/1) fills its 36 fixed templates; it does not write free verse.
+- The composer (template composer chaucer.compose/1) fills its 67 fixed templates; it does not write free verse.
+- The composer does not write these forms of the surviving tales, and uses another for their tellers: monk_stanza, prose, tail_rhyme.
 
 ### Validation
 
