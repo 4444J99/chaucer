@@ -42,7 +42,8 @@ from .middle_english import entries_from_json, scan_line, transcribe_text, valid
 DEFAULT_CORPUS = "corpus/chaucer_gp_skeat.txt"
 DEFAULT_DAILY_DIR = "corpus/reconstructions/daily"
 DEFAULT_FULL_TALE = "yeoman-knights-servant.outbound-1.full"
-DEFAULT_FULL_DIR = "corpus/reconstructions/full/2026-12-01"
+FULL_ROOT = "corpus/reconstructions/full"
+DEFAULT_FULL_DIR = f"{FULL_ROOT}/2026-12-01"
 
 
 def _load_lexicon(path: str | None):
@@ -580,7 +581,8 @@ def _cmd_reconstruct_full(args: argparse.Namespace) -> int:
         if args.format == "json":
             _write(fulltale_mod._dumps({k: v for k, v in result.items()}), args.output)
         else:
-            written = fulltale_mod.write_folder(result, Path(args.out_dir))
+            out_dir = Path(args.out_dir) if args.out_dir else Path(FULL_ROOT) / result["folder"]
+            written = fulltale_mod.write_folder(result, out_dir)
             for path in written:
                 print(path)
     except (OSError, ValueError) as exc:
@@ -1384,7 +1386,8 @@ def build_parser() -> argparse.ArgumentParser:
     rf.add_argument("--corpus-dir", default="corpus", help="folder of the committed corpus texts")
     rf.add_argument("--lexicon", help="JSON file of extra lexicon entries")
     rf.add_argument(
-        "--out-dir", default=DEFAULT_FULL_DIR, help=f"folder to write (default {DEFAULT_FULL_DIR})"
+        "--out-dir",
+        help=f"folder to write (default {FULL_ROOT}/<the tale's folder>, e.g. {DEFAULT_FULL_DIR})",
     )
     rf.add_argument(
         "--format",

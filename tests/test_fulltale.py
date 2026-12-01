@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from chaucer import compose, fulltale, orders, reconstruct
-from chaucer.cli import DEFAULT_FULL_DIR, full_tale_result, main
+from chaucer.cli import DEFAULT_FULL_DIR, FULL_ROOT, full_tale_result, main
 from chaucer.middle_english import scan_line, validate
 
 ROOT = Path(__file__).parent.parent
@@ -194,3 +194,125 @@ def test_cli_writes_the_folder(tmp_path, capsys):
     assert main(["reconstruct-full", "--format", "json", "-o", str(tmp_path / "r.json")]) == 0
     data = json.loads((tmp_path / "r.json").read_text("utf-8"))
     assert data["tale"] == "yeoman-knights-servant.outbound-1.full"
+
+
+# --------------------------------------------------------------------------- more pilgrims
+
+NEW_TALES = {
+    "plowman.outbound-1.full": {
+        "pilgrim": "plowman",
+        "folder": "2026-12-01-plowman",
+        "lines": 202,
+        "analogues": {"analogue:piers-plowman-b", "analogue:crede"},
+        "portrait": "chaucer-gp-skeat:GP.529-GP.541",
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+    },
+    "carpenter.outbound-1.full": {
+        "pilgrim": "carpenter",
+        "folder": "2026-12-01-carpenter",
+        "lines": 204,
+        "analogues": {"analogue:york-ark"},
+        "portrait": "chaucer-gp-skeat:GP.361-GP.378",
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+    },
+}
+
+
+@pytest.fixture(scope="module")
+def results(result):
+    out = {result["tale"]: result}
+    for tale in NEW_TALES:
+        out[tale] = full_tale_result(tale, corpus_dir=ROOT / "corpus")
+    return out
+
+
+def test_every_tale_in_the_data_has_a_committed_folder(results, comp):
+    full = fulltale.load_full_tales(comp)
+    assert set(full.tales) == set(results)
+    folders = {r["folder"] for r in results.values()}
+    assert len(folders) == len(results)
+    on_disk = {p.name for p in (ROOT / FULL_ROOT).iterdir() if p.is_dir()}
+    assert folders == on_disk
+
+
+@pytest.mark.parametrize("tale", sorted(NEW_TALES))
+def test_new_tale_folder_equals_a_fresh_build(results, tale):
+    res = results[tale]
+    assert res["folder"] == NEW_TALES[tale]["folder"]
+    folder = ROOT / FULL_ROOT / res["folder"]
+    files = fulltale.folder_files(res)
+    assert sorted(p.name for p in folder.iterdir()) == sorted(files)
+    for name, content in files.items():
+        assert (folder / name).read_text("utf-8") == content, name
+
+
+@pytest.mark.parametrize("tale", sorted(NEW_TALES))
+def test_new_tale_is_deterministic(results, tale):
+    again = full_tale_result(tale, corpus_dir=ROOT / "corpus")
+    assert fulltale.folder_files(again) == fulltale.folder_files(results[tale])
+
+
+@pytest.mark.parametrize("tale", sorted(NEW_TALES))
+def test_new_tale_scans_is_labelled_and_copies_nothing(results, tale):
+    res, want = results[tale], NEW_TALES[tale]
+    assert res["evidence"]["teller"]["key"] == want["pilgrim"]
+    lines = res["lines"]
+    assert len(lines) == want["lines"] >= fulltale.MIN_LINES
+    assert [x["ref"] for x in lines] == [f"MR.{n}" for n in range(1, len(lines) + 1)]
+    for x in lines:
+        assert x["label"] == "machine reconstruction" and x["sources"]
+        verdict = validate(scan_line(x["text"]))
+        assert verdict.ok and x["scansion"]["ok"], x["text"]
+    meter = res["check"]["summary"]
+    assert meter == {"failed": 0, "pass_rate": 1.0, "passed": len(lines), "total": len(lines)}
+    assert res["verbatim_in_any_corpus_text"] == []
+    assert res["validation"]["verbatim_corpus_lines"] == []
+    assert res["file"].startswith("# label: machine reconstruction\n")
+    assert "Chaucer" not in res["generator"]
+    for name, content in fulltale.folder_files(res).items():
+        assert "machine reconstruction" in content.lower(), name
+    resolved = set(res["check"]["sources"])
+    assert want["analogues"] <= resolved and want["portrait"] in resolved
+
+
+@pytest.mark.parametrize("tale", sorted(NEW_TALES))
+def test_new_tale_scores_and_failures_are_recorded(results, tale):
+    res, want = results[tale], NEW_TALES[tale]
+    scores = {c["id"]: c["score"] for c in res["validation"]["criteria"]}
+    # metre, rhyme attestation, vocabulary attestation and final -e all pass on every line
+    assert scores["metre"] == scores["rhyme"] == scores["vocabulary"] == scores["final_e"] == 1.0
+    assert res["failure_counts"] == want["failure_counts"]
+    assert len(res["failures"]) == sum(want["failure_counts"].values())
+    folder = ROOT / FULL_ROOT / res["folder"]
+    recorded = json.loads((folder / fulltale.FAILURES_FILE).read_text("utf-8"))
+    assert recorded["counts"] == res["failure_counts"]
+    assert recorded["lines"] == res["failures"]
+    readme = (folder / fulltale.README_FILE).read_text("utf-8")
+    assert readme.startswith(f"# {res['title']}\n\n**Machine reconstruction.**")
+    assert f"{len(res['lines'])}/{len(res['lines'])} lines scan (100.00%)" in readme
+
+
+@pytest.mark.parametrize(
+    ("mutate", "message"),
+    [
+        (lambda d: d["tales"][1].update(folder="2026-12-01"), "used by another tale"),
+        (lambda d: d["tales"][1].update(folder="2025-01-01-plowman"), "begin with made_on"),
+        (lambda d: d["tales"][1].update(folder="plowman"), "optionally with a -suffix"),
+    ],
+)
+def test_bad_folders_are_refused(comp, mutate, message):
+    raw = copy.deepcopy(_raw())
+    mutate(raw)
+    with pytest.raises(fulltale.FullTaleError, match=message):
+        fulltale.validate_full_tales(raw, comp)
+
+
+def test_cli_default_out_dir_is_the_tale_folder(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    args = ["reconstruct-full", "--tale", "carpenter.outbound-1.full"]
+    assert main([*args, "--corpus-dir", str(ROOT / "corpus")]) == 0
+    assert "204 lines, 204 scan (100.00%); 0 fail" in capsys.readouterr().err
+    written = tmp_path / FULL_ROOT / "2026-12-01-carpenter"
+    committed = ROOT / FULL_ROOT / "2026-12-01-carpenter"
+    for path in committed.iterdir():
+        assert (written / path.name).read_text("utf-8") == path.read_text("utf-8")

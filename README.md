@@ -126,6 +126,8 @@ chaucer reconstruct-tale --pilgrim plowman -o corpus/reconstructions/plowman.out
 chaucer reconstruct-tale --date 2026-12-09 --format text
 chaucer reconstruct --daily --date 2026-12-01   # writes corpus/reconstructions/daily/2026-12-01/
 chaucer reconstruct-full                         # writes corpus/reconstructions/full/2026-12-01/
+chaucer reconstruct-full --tale plowman.outbound-1.full     # writes .../full/2026-12-01-plowman/
+chaucer reconstruct-full --tale carpenter.outbound-1.full   # writes .../full/2026-12-01-carpenter/
 chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
 chaucer variants --witness Hl --editions-differ --format json
 chaucer validate-passage passage.txt                      # or - for stdin
@@ -992,12 +994,23 @@ original pass through all ten filters at least once (one filter per cycle of the
 brief already reports the cycle, but the ten filters are not yet defined); and validating a
 reconstruction against manuscript and editorial evidence beyond meter.
 
-### A full-length reconstruction
+### Full-length reconstructions
 
 The daily composer fills one template couplet per beat, so its drafts are about twenty lines.
 `chaucer reconstruct-full` (`chaucer.fulltale`, data in `src/chaucer/data/full_tales.json`)
 makes one complete tale and writes it, with everything that supports and scores it, to a dated
-folder: `corpus/reconstructions/full/2026-12-01/`.
+folder under `corpus/reconstructions/full/`. `--tale ID` picks the tale (default the Knight's
+Yeoman's); each tale names its folder in the data (`folder`, the date it was made, with a suffix
+when more than one tale was made that day), and `--out-dir` overrides it. Three tales have been
+made, each by the same pipeline and instruments:
+
+| Tale | Pilgrim | Folder | Lines | Scan | Fail any criterion |
+|------|---------|--------|-------|------|--------------------|
+| `yeoman-knights-servant.outbound-1.full` | the Knight's Yeoman | `2026-12-01/` | 220 | 220 | 118 |
+| `plowman.outbound-1.full` | the Plowman | `2026-12-01-plowman/` | 202 | 202 | 0 |
+| `carpenter.outbound-1.full` | the Carpenter (a guildsman) | `2026-12-01-carpenter/` | 204 | 204 | 0 |
+
+#### The Knight's Yeoman
 
 **Pilgrim.** The Knight's Yeoman, slot `yeoman-knights-servant.outbound-1`. Of the nine
 pilgrims with no surviving tale, he has the longest portrait of his own (GP.101-117, 17 lines;
@@ -1048,6 +1061,54 @@ not in the transcriber's IPA. None of these criteria measures quality or authors
 
 The same data, corpus and lexicon give the same folder byte for byte. A test checks the
 committed folder against a fresh build, and `chaucer status` lists the run.
+
+#### The Plowman and the Carpenter
+
+Two more pilgrims with no surviving tale went through the same pipeline: evidence dossier, plan,
+draft, `check-reconstruction`, the verbatim check against all 25 texts, and `validate-passage`
+against all 25 texts (17,397 verse lines). Each folder has the same eight files as the Yeoman's,
+and the reason each pilgrim was chosen is in its `evidence.json` and on its page.
+
+- **The Plowman** (`plowman.outbound-1`, folder `2026-12-01-plowman/`). After the Yeoman he has
+  the longest portrait of his own (GP.529-541, 13 lines). The tale follows *Piers Plowman* B,
+  Passus VI-VII (Piers will plough his half-acre before he guides the folk to Truth; the wasters;
+  the knight; Hunger; Truth's pardon, which a priest scorns and Piers tears) and closes with
+  *Pierce the Ploughmans Crede* (friars of each order slander the others and ask for money; a poor
+  ploughman in the mire teaches the Creed). 25 episodes plus a closing couplet, 202 lines.
+- **The Carpenter** (`carpenter.outbound-1`, folder `2026-12-01-carpenter/`), the first of the five
+  guildsmen (GP.361-378). Of their two analogues, the York *Building of the Ark* is a craft pageant
+  about a ship built of timber, so the Carpenter tells it: God sees the world's sin, calls the aged
+  Noah, who protests that he has no craft, and teaches him to fell, hew, measure, rib, nail and
+  pitch the ship; the neighbours mock; the household and the beasts go in as the rain begins. The
+  frame comes from the portrait: the livery of a great fraternity, knives mounted in silver, the
+  dais in the guildhall, the alderman's wife called madame. The mocking neighbours and Noah's
+  household scene are the reconstruction's own and are labelled as such like every line. The
+  *Tale of Beryn* (a trickster tale at law) is not used. 25 episodes plus a closing couplet,
+  204 lines.
+
+Every line of both scans (202/202 and 204/204), so both pass `check-reconstruction` with no line
+copied from any committed text. The couplets were written against the instruments: each rhyme
+pair is one that Chaucer uses as a couplet somewhere in the 25 texts and that the transcriber's
+IPA also rhymes, and every word form occurs in the corpus. The scores:
+
+| Criterion | Plowman | Lines failing | Carpenter | Lines failing |
+|-----------|---------|---------------|-----------|---------------|
+| `metre` | 1.0000 | 0 | 1.0000 | 0 |
+| `final_e` | 1.0000 | 0 | 1.0000 | 0 |
+| `rhyme` | 1.0000 | 0 | 1.0000 | 0 |
+| `vocabulary` | 1.0000 | 0 | 1.0000 | 0 |
+| `line_length` | 0.8253 | 0 | 0.8065 | 0 |
+
+The `line_length` score is one minus the distance between the passage's syllables-per-line
+distribution and the corpus's, in which many lines fail the validator; a passage where every line
+scans cannot match that spread, so the score is below 1. No line of either tale has a word count
+outside the corpus mean plus or minus two standard deviations, which is what makes a line fail
+the criterion, and `failures.json` in each folder records the counts and lists no line. Passing
+every criterion does not make the verse good or Chaucerian: the validator counts syllables and
+final -e and does not check stress, and attested rhymes and words are attested, not well used.
+Adding these tales changed the SHA-256 of `full_tales.json`, which the Yeoman's draft header and
+`validation.json` record, so those two files were regenerated; nothing else in that folder
+changed.
 
 ### The daily run
 
@@ -1185,6 +1246,7 @@ entry per text, with the pass totals of its report.
 | `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |
 | `reconstructions/daily/2026-12-01/` | `reconstruct --daily --date 2026-12-01`: draft, evidence, validation and summary for that day (machine reconstruction); daily pull requests add one folder each |
 | `reconstructions/full/2026-12-01/` | `reconstruct-full`: the Knight's Yeoman's full reconstruction (220 lines), with evidence, plan, scansion, validation, every failing line, and `index.html` |
+| `reconstructions/full/2026-12-01-plowman/`, `reconstructions/full/2026-12-01-carpenter/` | `reconstruct-full --tale ...`: the Plowman's (202 lines) and the Carpenter's (204 lines) full reconstructions, the same eight files each (machine reconstruction) |
 | `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, playback, phoneme key, glosses on hover or tap |
 | `glossary/glossary.json`, `glossary/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `chaucer glossary`: every form with its lines, glossed where sure, printable per text |
 | `vocabulary/vocabulary.json`, `vocabulary/index.html`, `vocabulary/gp.html` / `gp.tsv` ... `pars.html` / `pars.tsv` (one pair per text) | `chaucer vocabulary`: a study list per text in the Ellesmere order, the forms new there by frequency, with gloss, first line and cumulative known share |
@@ -1301,6 +1363,12 @@ and practice sheet was regenerated unchanged. The 12 new texts' reports, triage,
 practice sheets, the reader pages and index, the glossary, the rhyme index, the full-length
 reconstruction's validation (its corpus baseline now covers all 25 texts) and `docs/STATUS.md`
 were regenerated; `chaucer manifest --check` passes.
+
+On 2026-12-01 the Plowman's and the Carpenter's full reconstructions passed `ruff check .`,
+`ruff format --check .` and all 933 tests locally on Python 3.11 with `pytest`. Each folder
+was built twice and matched byte for byte. In headless Chromium at phone width (390 px), both
+`index.html` pages showed no horizontal scroll and no script errors. `docs/STATUS.md` was
+regenerated.
 
 On 2026-12-01 the full-length reconstruction passed `ruff check .`, `ruff format --check .` and
 all 768 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`. In headless

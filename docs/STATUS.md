@@ -101,13 +101,15 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 
 - Plan `four-tales`: 124 slots, 101 missing; 31 tellers, 9 with no surviving tale.
 - Composer: 8 analogues, 36 templates, evidence for 9 pilgrims.
-- Runs so far: 3.
+- Runs so far: 5.
 
 | Run | Kind | Slot | Lines | Metre pass rate | Accepted |
 |-----|------|------|------:|----------------:|:--------:|
 | `corpus/reconstructions/plowman.outbound-1.json` | sample | `plowman.outbound-1` | 20 | 100.00% | yes |
 | `corpus/reconstructions/daily/2026-12-01` | daily | `yeoman-knights-servant.outbound-1` | 22 | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-01` | full | `yeoman-knights-servant.outbound-1` | 220 | 100.00% | yes |
+| `corpus/reconstructions/full/2026-12-01-carpenter` | full | `carpenter.outbound-1` | 204 | 100.00% | yes |
+| `corpus/reconstructions/full/2026-12-01-plowman` | full | `plowman.outbound-1` | 202 | 100.00% | yes |
 
 ## Validation
 
@@ -147,12 +149,12 @@ Has:
 
 - A ledger of 101 missing slots of 124 under the Host's plan (31 tellers, 9 with no tale).
 - A template composer with 8 cited analogues and 36 couplet templates, with evidence for 9 pilgrims who have no tale.
-- 3 labelled machine reconstruction runs so far, 3 accepted by the reconstruction check.
-- 1 full-length reconstruction(s) of at least 200 lines, with evidence, plan, scansion, validation and every failing line: yeoman-knights-servant.outbound-1 (220 lines).
+- 5 labelled machine reconstruction runs so far, 5 accepted by the reconstruction check.
+- 3 full-length reconstruction(s) of at least 200 lines, with evidence, plan, scansion, validation and every failing line: yeoman-knights-servant.outbound-1 (220 lines), carpenter.outbound-1 (204 lines), plowman.outbound-1 (202 lines).
 
 Lacks:
 
-- 99 of 101 missing slots have no run yet.
+- 98 of 101 missing slots have no run yet.
 - The composer (template composer chaucer.compose/1) fills its 36 fixed templates; it does not write free verse.
 
 ### Validation
