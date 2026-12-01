@@ -1,6 +1,6 @@
 """Command line: transcribe, scan, corpus ingest/failure causes/triage/render, practice-sheet,
 manifest, tale orders, apparatus, variant readings, passage validation, reconstruction,
-glossary, and sources and analogues of the tales."""
+glossary, and sources and analogues of the tales, and the status of the whole project."""
 
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ from . import reconstruct as reconstruct_mod
 from . import render as render_mod
 from . import sources as sources_mod
 from . import speech as speech_mod
+from . import status as status_mod
 from . import triage as triage_mod
 from . import validation as validation_mod
 from . import variants as variants_mod
@@ -786,6 +787,22 @@ def _cmd_pilgrim_evidence(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_status(args: argparse.Namespace) -> int:
+    try:
+        status = status_mod.build_status(args.root)
+        if args.format == "json":
+            text = status_mod.dumps(status)
+        elif args.format == "markdown" or (args.output and args.output.endswith(".md")):
+            text = status_mod.render_markdown(status)
+        else:
+            text = status_mod.format_text(status)
+        _emit(text, args.output)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"status: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _cmd_speak(args: argparse.Namespace) -> int:
     try:
         Path(args.output).write_bytes(speech_mod.speak(args.text, _load_lexicon(args.lexicon)))
@@ -1163,6 +1180,19 @@ def build_parser() -> argparse.ArgumentParser:
     pe.add_argument("--format", choices=["text", "json"], default="text")
     pe.add_argument("--output", "-o", help="write output here instead of stdout")
     pe.set_defaults(func=_cmd_pilgrim_evidence)
+
+    st = sub.add_parser(
+        "status",
+        help="the state of the whole project, counted from the code and data (docs/STATUS.md)",
+    )
+    st.add_argument("--root", default=".", help="repository root (default: current directory)")
+    st.add_argument(
+        "--format",
+        choices=["text", "markdown", "json"],
+        help="output format (default: text, or markdown when --output ends in .md)",
+    )
+    st.add_argument("--output", "-o", help="write output here, e.g. docs/STATUS.md")
+    st.set_defaults(func=_cmd_status)
 
     sp = sub.add_parser(
         "speak", help="render one line to a WAV file (mechanical formant approximation)"
