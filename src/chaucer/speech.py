@@ -29,6 +29,7 @@ import wave
 from dataclasses import dataclass
 
 from .middle_english import Lexicon, scan_line
+from .middle_english.scansion import ELIDED_H, ELIDED_VOWEL, WordScan
 
 SAMPLE_RATE = 11025
 NOTICE = (
@@ -151,21 +152,26 @@ def parse_ipa(ipa: str) -> list[Segment]:
     return out
 
 
-def spoken_pieces(ipa: str, counted: int) -> list[tuple[str, bool]]:
+def spoken_pieces(ipa: str, counted: int, elided: bool = False) -> list[tuple[str, bool]]:
     """Split ``ipa`` into ``(text, silent)`` pieces so it has ``counted`` syllables.
 
     The scansion may count fewer syllables than the IPA shows: an elided final -e, or a lexicon
     entry that sets a count without a pronunciation (``loved`` as one syllable). Unstressed schwas
     are silenced from the end of the word until the counts agree; the consonants around a silenced
-    schwa join the syllable before it. A word with no schwa to silence is left as it is.
+    schwa join the syllable before it. A word with no schwa to silence is left as it is. When the
+    scansion ``elided`` the final -e, the final schwa is silenced even if the transcriber marked
+    it stressed (``Reve`` as ``rɛ.ˈvə``).
     """
     sylls = ipa.split(".")
     excess = len(sylls) - counted
     silent: set[int] = set()
+    if elided and excess > 0 and sylls[-1].endswith("ə"):
+        silent.add(len(sylls) - 1)
+        excess -= 1
     for n in range(len(sylls) - 1, -1, -1):
         if excess <= 0:
             break
-        if "ə" in sylls[n] and not sylls[n].startswith("ˈ"):
+        if n not in silent and "ə" in sylls[n] and not sylls[n].startswith("ˈ"):
             silent.add(n)
             excess -= 1
     pieces: list[tuple[str, bool]] = []
@@ -174,15 +180,21 @@ def spoken_pieces(ipa: str, counted: int) -> list[tuple[str, bool]]:
             pieces.append((".", False))
         if n in silent:
             head, _, tail = syl.rpartition("ə")
-            pieces += [(head, False), ("ə", True), (tail, False)]
+            # the syllable is gone, so its stress mark goes with it
+            pieces += [(head.replace("ˈ", ""), False), ("ə", True), (tail, False)]
         else:
             pieces.append((syl, False))
     return [(t, quiet) for t, quiet in pieces if t]
 
 
-def spoken_ipa(ipa: str, counted: int) -> str:
+def spoken_ipa(ipa: str, counted: int, elided: bool = False) -> str:
     """The IPA as spoken in the line, with ``counted`` syllables (see :func:`spoken_pieces`)."""
-    return "".join(t for t, quiet in spoken_pieces(ipa, counted) if not quiet)
+    return "".join(t for t, quiet in spoken_pieces(ipa, counted, elided) if not quiet)
+
+
+def is_elided(word: WordScan) -> bool:
+    """Whether the scansion elided this word's final -e."""
+    return word.final_e in (ELIDED_VOWEL, ELIDED_H)
 
 
 def plan_line(text: str, lexicon: Lexicon | None = None) -> list[int]:
@@ -191,7 +203,7 @@ def plan_line(text: str, lexicon: Lexicon | None = None) -> list[int]:
     gaps = _pauses_after_words(text, len(scan.words))
     plan: list[int] = []
     for n, word in enumerate(scan.words):
-        spoken = spoken_ipa(word.ipa, word.syllables)
+        spoken = spoken_ipa(word.ipa, word.syllables, is_elided(word))
         for seg in parse_ipa(spoken):
             phone = PHONES[CODE[seg.symbol]]
             if phone.kind == "vowel":
