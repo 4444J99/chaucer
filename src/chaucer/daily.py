@@ -211,7 +211,8 @@ def daily_run(
         "check": check,
         "passage": passage,
         "limits": (
-            "The scansion validator checks syllable count and final -e only, not stress; rhyme "
+            "The scansion validator checks syllable count and final -e; the stress criterion "
+            "checks word stress by the transcriber's heuristic, with monosyllables free; rhyme "
             "and vocabulary scores measure attestation in the reference corpus, not quality, "
             "and no criterion measures authorship."
         ),

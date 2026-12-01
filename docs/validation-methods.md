@@ -12,7 +12,7 @@ Two pieces of code serve that answer:
 * `chaucer variants` (module `chaucer.variants`, data `src/chaucer/data/variants.json`): an
   apparatus of variant readings per corpus line, so that any claim about "what Chaucer wrote" in a
   given line can be checked against what the manuscripts and editions actually read.
-* `chaucer validate-passage` (module `chaucer.validation`): five separate evidence checks on any
+* `chaucer validate-passage` (module `chaucer.validation`): six separate evidence checks on any
   Middle English verse passage against a reference corpus (by default Skeat's General Prologue).
 
 ## 1. Textual criticism: the variants apparatus
@@ -146,6 +146,30 @@ total variation distance. Words per line (corpus mean 7.87) are reported alongsi
 *Cannot show.* It is a coarse shape statistic, noisy for short passages, and inherits every limit
 of the syllable count.
 
+### 2.6 Stress
+
+*Method.* Chaucer's line is an iambic pentameter with recognised variations: the reversed first
+foot, the headless line lacking its first off-beat, the broken-backed line lacking the off-beat
+at the caesura, and the feminine eleventh syllable (Davis, "Language and Versification", in the
+*Riverside Chaucer*; ten Brink, *The Language and Metre of Chaucer*, the part on metre). Only a
+word's main stress is fixed against the metre (Halle and Keyser 1966).
+
+*Implemented* (module `chaucer.stress`). Each syllable the validator counts is marked from the
+transcriber's word stress: stressed (a polysyllable's stressed syllable), unstressed (a schwa
+syllable or a syllable next to the stress), or free (every monosyllable, and a full syllable two
+or more away from its word's stress). A pentameter line of 9 to 11 syllables fits when one
+template (iambic; initial inversion; headless; broken-backed, the clash across a word boundary;
+any ten-syllable template plus an unstressed eleventh) puts no stressed syllable on an off-beat
+and no unstressed one on a beat. Lines of other lengths are reported `unaligned` and not scored.
+The score is the share of aligned lines that fit. Baseline: 509 of 747 aligned General Prologue
+lines (0.6814); over the 25 Canterbury texts 9,372 of 14,597 (0.642).
+
+*Cannot show.* The word stress is the transcriber's heuristic (lexicon, prefix, Romance ending,
+else initial): it misses *bi-* as a prefix and stresses Romance words one way where Chaucer uses
+both, so a third of Chaucer's own aligned lines misfit. Free monosyllables make the check
+permissive. **uncertain**: the page and section numbers of Davis, ten Brink and Halle and Keyser
+were not checked against the printed volumes.
+
 ## 3. Methods named but not implemented
 
 | Method | What it would add | Why not here |
@@ -154,7 +178,7 @@ of the syllable count.
 | Full collation and stemmatics (Manly and Rickert 1940; Barbrook et al. 1998) | which readings are archetypal rather than one scribe's | needs manuscript transcriptions beyond Skeat's seven-manuscript footnotes |
 | Grammatical analysis of final -e | whether each -e is required by grammar, not merely by spelling or metre | needs a part-of-speech and case analysis of Middle English; the transcriber is phonological only |
 | Dictionary attestation and dating (*Middle English Dictionary*) | whether a word or sense is attested before about 1400 | needs dictionary data under a licence the repository does not have |
-| Stress and metrical-pattern analysis | iambic conformity, not only syllable count | the validator deliberately counts syllables only |
+| Stress from a full prosodic analysis | phrasal and secondary stress, stress shift in Romance words, the caesura's place | `chaucer.stress` (2.6) uses word stress only, from the transcriber's heuristic, and treats monosyllables as free |
 | Rhyme-sound reconstruction (open/close e and o) | the dating and attribution tests based on Chaucer's rhyme avoidances | the transcriber does not distinguish these qualities from Skeat's spelling |
 | Expert reading | judgement of sense, idiom, tone and narrative craft | not automatable; every number here is input to it, not a substitute |
 
@@ -170,10 +194,13 @@ points to specific lines and words to check by hand, starting with the listed fo
 * Barbrook, Adrian C., Christopher J. Howe, Norman Blake and Peter Robinson. "The Phylogeny of
   *The Canterbury Tales*." *Nature* 394 (1998): 839.
 * Benson, Larry D., gen. ed. *The Riverside Chaucer*. 3rd ed. Boston: Houghton Mifflin, 1987.
+  (Norman Davis, "Language and Versification", is its introduction to the language and metre.)
 * Burrows, John. "'Delta': A Measure of Stylistic Difference and a Guide to Likely Authorship."
   *Literary and Linguistic Computing* 17.3 (2002): 267-287.
 * Cannon, Christopher. *The Making of Chaucer's English: A Study of Words*. Cambridge:
   Cambridge University Press, 1998.
+* Halle, Morris, and Samuel Jay Keyser. "Chaucer and the Study of Prosody." *College English* 28
+  (1966): 187-219. (Page range uncertain: not checked against the printed volume.)
 * Manly, John Matthews, and Edith Rickert, eds. *The Text of the Canterbury Tales*. 8 vols.
   Chicago: University of Chicago Press, 1940.
 * Masui, Michio. *The Structure of Chaucer's Rime Words*. Tokyo: Kenkyusha, 1964.
@@ -183,4 +210,6 @@ points to specific lines and words to check by hand, starting with the listed fo
   Canterbury Tales: Text*; vol. 5, *Notes to the Canterbury Tales*. Oxford: Clarendon Press,
   1900. (Read from Project Gutenberg #22120 and #43016; commits and checksums in
   `src/chaucer/data/variants.json`.)
-* Ten Brink, Bernhard. *Chaucers Sprache und Verskunst*. Leipzig, 1884.
+* Ten Brink, Bernhard. *Chaucers Sprache und Verskunst*. Leipzig, 1884. English: *The Language
+  and Metre of Chaucer*, 2nd ed. rev. Friedrich Kluge, trans. M. Bentinck Smith. London:
+  Macmillan, 1901.

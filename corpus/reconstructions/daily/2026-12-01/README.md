@@ -18,9 +18,10 @@ Passage validation against the reference corpus (each criterion on its own; no c
 | `rhyme` | 0.1818 |
 | `vocabulary` | 0.8989 |
 | `line_length` | 0.6355 |
+| `stress` | 0.4091 |
 
 Verbatim corpus lines: 0.
 
-The scansion validator checks syllable count and final -e only, not stress; rhyme and vocabulary scores measure attestation in the reference corpus, not quality, and no criterion measures authorship.
+The scansion validator checks syllable count and final -e; the stress criterion checks word stress by the transcriber's heuristic, with monosyllables free; rhyme and vocabulary scores measure attestation in the reference corpus, not quality, and no criterion measures authorship.
 
 Files: `draft.txt` (the labelled reconstruction), `evidence.json` (selection, evidence, plan, lines with labels and sources), `validation.json` (both reports).

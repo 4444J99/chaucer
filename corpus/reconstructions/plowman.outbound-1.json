@@ -978,7 +978,7 @@
             "pass_rate": 0.786
           },
           "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
-          "cannot_show": "It does not check stress or the iambic pattern, caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one."
+          "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one."
         },
         {
           "id": "final_e",
@@ -1372,12 +1372,327 @@
           },
           "can_show": "Whether the passage's syllable counts (as the validator counts them) and words per line are distributed like the corpus's.",
           "cannot_show": "It is a coarse shape statistic: short passages give noisy distributions, it shares every limit of the validator's syllable count, and a passage can match the distribution with no other resemblance to the corpus."
+        },
+        {
+          "id": "stress",
+          "title": "Stress (alternating pattern against word stress)",
+          "score": 0.2,
+          "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
+          "measured": {
+            "lines": 20,
+            "aligned": 20,
+            "unaligned": 0,
+            "fit": 4,
+            "fit_rate": 0.2,
+            "feminine": 3,
+            "allowances": {
+              "iambic": 4,
+              "initial_inversion": 0,
+              "headless": 0,
+              "broken_backed": 0
+            },
+            "per_line": [
+              {
+                "ref": "MR.1",
+                "syllables": 10,
+                "pattern": "..../x../x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'Plowman' at off-beat position 5",
+                  "unstressed syllable of 'Plowman' at beat position 6",
+                  "stressed syllable of 'seye' at off-beat position 9",
+                  "unstressed syllable of 'seye' at beat position 10"
+                ],
+                "detail": "stressed syllable of 'Plowman' at off-beat position 5; unstressed syllable of 'Plowman' at beat position 6; stressed syllable of 'seye' at off-beat position 9; unstressed syllable of 'seye' at beat position 10"
+              },
+              {
+                "ref": "MR.2",
+                "syllables": 10,
+                "pattern": "./xx/x../x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "unstressed syllable of 'Persones' at beat position 4",
+                  "stressed syllable of 'brother' at off-beat position 5",
+                  "unstressed syllable of 'brother' at beat position 6",
+                  "stressed syllable of 'weye' at off-beat position 9",
+                  "unstressed syllable of 'weye' at beat position 10"
+                ],
+                "detail": "unstressed syllable of 'Persones' at beat position 4; stressed syllable of 'brother' at off-beat position 5; unstressed syllable of 'brother' at beat position 6; stressed syllable of 'weye' at off-beat position 9; unstressed syllable of 'weye' at beat position 10"
+              },
+              {
+                "ref": "MR.3",
+                "syllables": 11,
+                "pattern": "/x..../x./x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'Upon' at off-beat position 1",
+                  "unstressed syllable of 'Upon' at beat position 2",
+                  "stressed syllable of 'plowman' at off-beat position 7",
+                  "unstressed syllable of 'plowman' at beat position 8"
+                ],
+                "detail": "stressed syllable of 'Upon' at off-beat position 1; unstressed syllable of 'Upon' at beat position 2; stressed syllable of 'plowman' at off-beat position 7; unstressed syllable of 'plowman' at beat position 8"
+              },
+              {
+                "ref": "MR.4",
+                "syllables": 11,
+                "pattern": ".../x../x/x",
+                "aligned": true,
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
+              },
+              {
+                "ref": "MR.5",
+                "syllables": 10,
+                "pattern": ".../x.....",
+                "aligned": true,
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": false,
+                "conflicts": [],
+                "detail": "iambic"
+              },
+              {
+                "ref": "MR.6",
+                "syllables": 10,
+                "pattern": "..../x....",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'sothly' at off-beat position 5",
+                  "unstressed syllable of 'sothly' at beat position 6"
+                ],
+                "detail": "stressed syllable of 'sothly' at off-beat position 5; unstressed syllable of 'sothly' at beat position 6"
+              },
+              {
+                "ref": "MR.7",
+                "syllables": 10,
+                "pattern": "..x/..../x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'gyle' at off-beat position 9",
+                  "unstressed syllable of 'gyle' at beat position 10"
+                ],
+                "detail": "stressed syllable of 'gyle' at off-beat position 9; unstressed syllable of 'gyle' at beat position 10"
+              },
+              {
+                "ref": "MR.8",
+                "syllables": 11,
+                "pattern": "....../x./x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'many' at off-beat position 7",
+                  "unstressed syllable of 'many' at beat position 8"
+                ],
+                "detail": "stressed syllable of 'many' at off-beat position 7; unstressed syllable of 'many' at beat position 8"
+              },
+              {
+                "ref": "MR.9",
+                "syllables": 10,
+                "pattern": ".../x.../x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'weye' at off-beat position 9",
+                  "unstressed syllable of 'weye' at beat position 10"
+                ],
+                "detail": "stressed syllable of 'weye' at off-beat position 9; unstressed syllable of 'weye' at beat position 10"
+              },
+              {
+                "ref": "MR.10",
+                "syllables": 11,
+                "pattern": "........./x",
+                "aligned": true,
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
+              },
+              {
+                "ref": "MR.11",
+                "syllables": 10,
+                "pattern": "/x....../x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'Allas' at off-beat position 1",
+                  "unstressed syllable of 'Allas' at beat position 2",
+                  "stressed syllable of 'sore' at off-beat position 9",
+                  "unstressed syllable of 'sore' at beat position 10"
+                ],
+                "detail": "stressed syllable of 'Allas' at off-beat position 1; unstressed syllable of 'Allas' at beat position 2; stressed syllable of 'sore' at off-beat position 9; unstressed syllable of 'sore' at beat position 10"
+              },
+              {
+                "ref": "MR.12",
+                "syllables": 11,
+                "pattern": "......../xx",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'namore' at off-beat position 9",
+                  "unstressed syllable of 'namore' at beat position 10"
+                ],
+                "detail": "stressed syllable of 'namore' at off-beat position 9; unstressed syllable of 'namore' at beat position 10"
+              },
+              {
+                "ref": "MR.13",
+                "syllables": 11,
+                "pattern": "../x...../x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'bifel' at off-beat position 3",
+                  "unstressed syllable of 'bifel' at beat position 4"
+                ],
+                "detail": "stressed syllable of 'bifel' at off-beat position 3; unstressed syllable of 'bifel' at beat position 4"
+              },
+              {
+                "ref": "MR.14",
+                "syllables": 11,
+                "pattern": "..x/...../x",
+                "aligned": true,
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
+              },
+              {
+                "ref": "MR.15",
+                "syllables": 11,
+                "pattern": "..x/./x./xx",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'therfore' at off-beat position 9",
+                  "unstressed syllable of 'therfore' at beat position 10"
+                ],
+                "detail": "stressed syllable of 'therfore' at off-beat position 9; unstressed syllable of 'therfore' at beat position 10"
+              },
+              {
+                "ref": "MR.16",
+                "syllables": 11,
+                "pattern": "/x../x./x.x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'Lyved' at off-beat position 1",
+                  "unstressed syllable of 'Lyved' at beat position 2",
+                  "stressed syllable of 'joye' at off-beat position 5",
+                  "unstressed syllable of 'joye' at beat position 6"
+                ],
+                "detail": "stressed syllable of 'Lyved' at off-beat position 1; unstressed syllable of 'Lyved' at beat position 2; stressed syllable of 'joye' at off-beat position 5; unstressed syllable of 'joye' at beat position 6"
+              },
+              {
+                "ref": "MR.17",
+                "syllables": 11,
+                "pattern": "./x./x./x/x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'preye' at off-beat position 5",
+                  "unstressed syllable of 'preye' at beat position 6"
+                ],
+                "detail": "stressed syllable of 'preye' at off-beat position 5; unstressed syllable of 'preye' at beat position 6"
+              },
+              {
+                "ref": "MR.18",
+                "syllables": 11,
+                "pattern": "./xx...../x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "unstressed syllable of 'pacient' at beat position 4"
+                ],
+                "detail": "unstressed syllable of 'pacient' at beat position 4"
+              },
+              {
+                "ref": "MR.19",
+                "syllables": 11,
+                "pattern": "....../xx/x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'namore' at off-beat position 7",
+                  "unstressed syllable of 'namore' at beat position 8"
+                ],
+                "detail": "stressed syllable of 'namore' at off-beat position 7; unstressed syllable of 'namore' at beat position 8"
+              },
+              {
+                "ref": "MR.20",
+                "syllables": 11,
+                "pattern": "..x/x./x./x",
+                "aligned": true,
+                "ok": false,
+                "allowance": null,
+                "feminine": false,
+                "conflicts": [
+                  "stressed syllable of 'upon' at off-beat position 7",
+                  "unstressed syllable of 'upon' at beat position 8"
+                ],
+                "detail": "stressed syllable of 'upon' at off-beat position 7; unstressed syllable of 'upon' at beat position 8"
+              }
+            ]
+          },
+          "corpus_baseline": {
+            "lines": 860,
+            "aligned": 747,
+            "fit": 509,
+            "fit_rate": 0.6814,
+            "feminine": 300,
+            "allowances": {
+              "iambic": 482,
+              "initial_inversion": 23,
+              "headless": 3,
+              "broken_backed": 1
+            }
+          },
+          "can_show": "Whether each line's lexical stresses (the transcriber's: lexicon, then unstressed prefix, then Romance ending, else initial; monosyllables free) can sit on the beats of an allowed template with no stressed syllable on an off-beat and no schwa or stress-adjacent syllable on a beat, and which allowance (iambic, initial inversion, headless, broken-backed; Davis in the Riverside Chaucer, ten Brink) it needs.",
+          "cannot_show": "The transcriber's stress is a heuristic: it misses unmarked prefixes (bigan) and stresses Romance words one way where Chaucer uses both (honour, vertu). Free monosyllables make the check permissive, and lines the validator counts outside 9 to 11 syllables are unaligned and not scored. About a third of Chaucer's own aligned lines do not fit (see corpus_baseline), so a misfit is not evidence of a bad line and a fit is not evidence of a good one."
         }
       ],
       "combined_score": null,
       "combined_score_note": "Not computed. The criteria measure different things; none measures authorship, date or quality, and an average would read as a verdict none of them can give."
     },
-    "limits": "The validator checks syllable count and final -e only, not stress; a line that passes is metrically countable, not good verse."
+    "limits": "The validator checks syllable count and final -e; the stress criterion checks word stress by the transcriber's heuristic, with monosyllables free. A line that passes is metrically countable, not good verse."
   },
   "file": "# label: machine reconstruction\n# slot: plowman.outbound-1\n# plan: four-tales\n# counting: portraits\n# generator: template composer chaucer.compose/1 (composition data sha256 e514a6b31963), 2026-12-09\n# sources: chaucer-gp-skeat:GP.529, analogue:piers-plowman-b, chaucer-gp-skeat:GP.529-GP.541, skeat-1900\n# notice: Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.\n# model: piers-plowman-b (allegorical exemplum); verse form heroic_couplet\n\n# beat 1 prologue [machine reconstruction] after chaucer-gp-skeat:GP.529 = The Plowman is introduced from the portrait (GP.529).\nMR.1\tAnd than spak this Plowman for to seye,\nMR.2\tThe Persones brother, by the weye:\n\n# beat 2 opening [machine reconstruction] after analogue:piers-plowman-b = A ploughman in a field full of folk.\nMR.3\tUpon a feeld dwelte a plowman of yore,\nMR.4\tThat hadde of worldly good but litel store.\n\n# beat 3 hero [machine reconstruction] after analogue:piers-plowman-b = He will plough his half-acre before he goes on pilgrimage.\nMR.5\tWel he koude eren his lond by the day,\nMR.6\tAnd good was he, sothly as I yow say.\n\n# beat 4 foe [machine reconstruction] after analogue:piers-plowman-b = Wasters sit idle while others work.\nMR.7\tBut a wastour, that was ful of gyle,\nMR.8\tGan for to waite him with many a wyle.\n\n# beat 5 helper [machine reconstruction] after analogue:piers-plowman-b = A knight offers to help with the work.\nMR.9\tThan cam a gentil knyght by the weye,\nMR.10\tAnd to him spak, and thus he gan to seye:\n\n# beat 6 trouble [machine reconstruction] after analogue:piers-plowman-b = Hunger comes upon the land.\nMR.11\tAllas! a derthe on him fil so sore,\nMR.12\tThat of his good ther lafte him nat namore.\n\n# beat 7 turn [machine reconstruction] after analogue:piers-plowman-b = Hunger drives the wasters to work.\nMR.13\tAnd so bifel, by grace and by his trouthe,\nMR.14\tThat a wastour was shent; it was no routhe.\n\n# beat 8 reward [machine reconstruction] after analogue:piers-plowman-b = Truth sends the ploughman a pardon.\nMR.15\tAnd a pardoun was yeven him therfore,\nMR.16\tLyved he in joye for evermore.\n\n# beat 9 moral [machine reconstruction] after analogue:piers-plowman-b = Honest labour is a way to Truth.\nMR.17\tNow, lordinges, I preye yow, taketh hede:\nMR.18\tBeth pacient ay in word and in dede.\n\n# beat 10 close [machine reconstruction] after chaucer-gp-skeat:GP.529-GP.541 = The teller ends and hands on to the next tale.\nMR.19\tMy tale is doon; I can namore seye;\nMR.20\tNow lat another telle upon the weye.\n"
 }

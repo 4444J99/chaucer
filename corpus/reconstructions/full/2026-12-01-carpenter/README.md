@@ -20,7 +20,8 @@ Passage validation against the whole committed corpus (17397 lines; each criteri
 | `rhyme` | 1.0000 | 0 |
 | `vocabulary` | 1.0000 | 0 |
 | `line_length` | 0.8094 | 0 |
+| `stress` | 0.7255 | 56 |
 
-0 of 204 lines fail at least one criterion; `failures.json` lists each with its reasons. The validator checks syllable count and final -e only, not stress; rhyme and vocabulary scores measure attestation in the corpus, not quality; no criterion measures authorship.
+56 of 204 lines fail at least one criterion; `failures.json` lists each with its reasons. The validator checks syllable count and final -e; the stress criterion checks word stress against the allowed templates, by the transcriber's heuristic stress; rhyme and vocabulary scores measure attestation in the corpus, not quality; no criterion measures authorship.
 
 Files: `index.html` (readable page), `draft.txt` (the labelled reconstruction), `evidence.json` (evidence and the choice of pilgrim), `plan.json` (episodes and sources), `scansion.json` (every line scanned), `validation.json` (check-reconstruction and passage validation), `failures.json` (every failing line with the reason).

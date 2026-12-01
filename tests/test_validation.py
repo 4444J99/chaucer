@@ -48,7 +48,7 @@ def test_report_shape_and_no_combined_score():
     assert report["schema"] == validation.SCHEMA
     assert report["combined_score"] is None
     ids = [c["id"] for c in report["criteria"]]
-    assert ids == ["metre", "final_e", "rhyme", "vocabulary", "line_length"]
+    assert ids == ["metre", "final_e", "rhyme", "vocabulary", "line_length", "stress"]
     for c in report["criteria"]:
         assert c["can_show"] and c["cannot_show"] and c["score_definition"]
         assert c["corpus_baseline"]

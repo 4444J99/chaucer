@@ -30,6 +30,7 @@ from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import sources as sources_mod
 from . import speech as speech_mod
+from . import stress as stress_mod
 from . import validation as validation_mod
 from . import variants as variants_mod
 from .corpus import parse_corpus
@@ -112,6 +113,10 @@ def _texts(root: Path) -> list[dict[str, Any]]:
                     {"part": p["part"], "lines": p["lines"], "reason": p["reason"]}
                     for p in report.get("prose", [])
                 ],
+                # the stress check on every pentameter line (chaucer.stress), counted afresh
+                "stress": stress_mod.tally(
+                    [stress_mod.check_line(line.text) for line in lines if line.feet == 5]
+                ),
                 "valid": summary.get("valid"),
                 "valid_rate": summary.get("valid_rate"),
                 "causes": (
@@ -130,6 +135,11 @@ def _texts(root: Path) -> list[dict[str, Any]]:
     return out
 
 
+def _stress_rate(passage: dict[str, Any]) -> float | None:
+    """The stress criterion's score in a committed passage-validation report (None if absent)."""
+    return next((c["score"] for c in passage["criteria"] if c["id"] == "stress"), None)
+
+
 def _runs(root: Path) -> list[dict[str, Any]]:
     runs = []
     rec = root / "corpus" / "reconstructions"
@@ -144,6 +154,7 @@ def _runs(root: Path) -> list[dict[str, Any]]:
                 "accepted": d["score"]["accepted"],
                 "lines": meter["total"],
                 "metre_pass_rate": meter["pass_rate"],
+                "stress_fit_rate": _stress_rate(d["score"]["passage_validation"]),
             }
         )
     for day in sorted(p for p in (rec / "daily").glob("*") if p.is_dir()):
@@ -157,6 +168,7 @@ def _runs(root: Path) -> list[dict[str, Any]]:
                 "accepted": summary["failed"] == 0,
                 "lines": summary["total"],
                 "metre_pass_rate": summary["pass_rate"],
+                "stress_fit_rate": _stress_rate(v["passage"]),
             }
         )
     for folder in sorted(p for p in (rec / "full").glob("*") if p.is_dir()):
@@ -170,6 +182,7 @@ def _runs(root: Path) -> list[dict[str, Any]]:
                 "accepted": summary["failed"] == 0,
                 "lines": summary["total"],
                 "metre_pass_rate": summary["pass_rate"],
+                "stress_fit_rate": _stress_rate(v["passage_validation"]),
             }
         )
     return runs
@@ -204,6 +217,10 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
             "texts": len(texts),
             "lines": sum(t["lines"] for t in texts),
             "passed": sum(t["passed"] for t in texts),
+            "stress": {
+                k: sum(t["stress"][k] for t in texts)
+                for k in ("lines", "aligned", "unaligned", "fit", "feminine")
+            },
             "prose_lines": sum(p["lines"] for t in texts for p in t["prose"]),
             "works_covered": [w.id for w in works if w.id in covered],
             "works_missing": [w.id for w in works if w.id not in covered],
@@ -275,6 +292,10 @@ def _pct(x: float) -> str:
     return f"{x * 100:.2f}%"
 
 
+def _stress_cell(st: dict[str, Any]) -> str:
+    return _pct(st["fit"] / st["aligned"]) if st["aligned"] else "-"
+
+
 def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[dict[str, Any]]:
     corpus, texts = s["corpus"], s["texts"]
     titles = {w.id: w.title for w in catalogue.works.values()}
@@ -288,6 +309,7 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
         if not c["recognised"]
     )
     unclassified = [t["title"] for t in texts if t["causes"] is None]
+    st = corpus["stress"]
     reader = [t["title"] for t in texts if t["reader_page"]]
     rec = s["reconstruction"]
     runs = rec["runs"]
@@ -375,6 +397,9 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             + "), each against a corpus baseline.",
             f"Scansion of every corpus line: {corpus['passed']:,} of {corpus['lines']:,} pass "
             "the final -e validator.",
+            f"A stress check (iambic, initial inversion, headless, broken-backed, feminine "
+            f"ending; monosyllables free): {st['fit']:,} of {st['aligned']:,} aligned corpus "
+            f"pentameter lines fit ({_pct(st['fit'] / st['aligned'])}), the corpus baseline.",
             f"An apparatus ({s['apparatus']['entries']} entry) and "
             f"{s['apparatus']['variant_units']} variant-reading units.",
         ],
@@ -383,7 +408,11 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             "authorship or quality.",
             f"{failing:,} corpus lines fail the validator, {unrecognised:,} of them for causes "
             "it does not recognise as valid metre.",
-            "The validator counts syllables and final -e only, not stress.",
+            f"{st['aligned'] - st['fit']:,} of {st['aligned']:,} aligned corpus pentameter "
+            "lines fit no stress template: the check uses the transcriber's heuristic word "
+            "stress, so its misfits are not errors in Chaucer's lines.",
+            f"{st['unaligned']:,} corpus pentameter lines have a syllable count outside 9 to 11 "
+            "and are not stress-checked.",
         ],
     }
     if unclassified:
@@ -410,20 +439,30 @@ def render_markdown(s: dict[str, Any]) -> str:
         "",
         "## Corpus texts",
         "",
-        "| Text | File | Lines | Pass | Pass rate | Valid rate | Report current | Reader page |",
-        "|------|------|------:|-----:|----------:|-----------:|:--------------:|:-----------:|",
+        "| Text | File | Lines | Pass | Pass rate | Valid rate | Stress fit | Report current "
+        "| Reader page |",
+        "|------|------|------:|-----:|----------:|-----------:|-----------:|:--------------:"
+        "|:-----------:|",
     ]
     for t in s["texts"]:
         valid = "-" if t["valid_rate"] is None else _pct(t["valid_rate"])
         out.append(
             f"| {t['title']} | `{t['file']}` | {t['lines']:,} | {t['passed']:,} | "
-            f"{_pct(t['pass_rate'])} | {valid} | {'yes' if t['report_current'] else 'NO'} | "
+            f"{_pct(t['pass_rate'])} | {valid} | {_stress_cell(t['stress'])} | "
+            f"{'yes' if t['report_current'] else 'NO'} | "
             f"{'yes' if t['reader_page'] else 'no'} |"
         )
     c = s["corpus"]
     rate = c["passed"] / c["lines"] if c["lines"] else 0.0
     out += [
-        f"| **All** | | **{c['lines']:,}** | **{c['passed']:,}** | **{_pct(rate)}** | | | |",
+        f"| **All** | | **{c['lines']:,}** | **{c['passed']:,}** | **{_pct(rate)}** | | "
+        f"**{_stress_cell(c['stress'])}** | | |",
+        "",
+        "Stress fit: the share of pentameter lines of 9 to 11 syllables (as the validator counts "
+        "them) whose word stress fits the iambic line, an initial inversion, a headless or "
+        "broken-backed line, or a feminine ending (`chaucer.stress`); lines of other lengths are "
+        f"not aligned ({c['stress']['unaligned']:,} in all). It is the corpus baseline for the "
+        "`stress` criterion of `validate-passage`.",
         "",
         f"The corpus covers {len(c['works_covered'])} of the {c['works_total']} catalogue works.",
         "",
@@ -519,12 +558,14 @@ def render_markdown(s: dict[str, Any]) -> str:
     ]
     if r["runs"]:
         out += [
-            "| Run | Kind | Slot | Lines | Metre pass rate | Accepted |",
-            "|-----|------|------|------:|----------------:|:--------:|",
+            "| Run | Kind | Slot | Lines | Metre pass rate | Stress fit | Accepted |",
+            "|-----|------|------|------:|----------------:|-----------:|:--------:|",
         ]
         out += [
             f"| `{x['path']}` | {x['kind']} | `{x['slot']}` | {x['lines']} | "
-            f"{_pct(x['metre_pass_rate'])} | {'yes' if x['accepted'] else 'no'} |"
+            f"{_pct(x['metre_pass_rate'])} | "
+            f"{'-' if x['stress_fit_rate'] is None else _pct(x['stress_fit_rate'])} | "
+            f"{'yes' if x['accepted'] else 'no'} |"
             for x in r["runs"]
         ]
         out.append("")
