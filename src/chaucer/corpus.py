@@ -214,7 +214,17 @@ def ingest(
     couplets, so the same rules and the same 10/11 test apply. A line in a stanzaic part also
     records its ``form``, ``stanza`` and ``stanza_line``; ``parts`` gives the pass rate of each
     part (and, for a stanzaic part, how many stanzas pass in every line).
+
+    Every failing line also carries a ``cause`` block from :func:`chaucer.failures.diagnose`, and
+    ``causes`` counts and lists the failing lines under each cause. Headless and broken-backed
+    lines are legitimate Chaucerian variants: the summary's ``recognised`` counts them as valid
+    (``valid`` = ``passed`` + ``recognised``) and ``failed_excluding_recognised`` leaves them
+    out, while ``passed``/``failed`` keep the validator's strict verdict.
     """
+    from .failures import diagnose, summarise  # failures -> variants -> corpus: import late
+    from .variants import load_variants
+
+    variants = load_variants()
     results = []
     lines = parse_corpus(data, stem)
     for line in lines:
@@ -228,10 +238,15 @@ def ingest(
             "syllables": verdict.syllables,
             "reasons": list(verdict.reasons),
         }
+        if not verdict.ok:
+            diagnosis = diagnose(line.text, line.ref, lexicon, variants)
+            assert diagnosis is not None
+            row["cause"] = diagnosis.to_dict()
         if line.form in STANZAIC:
             row.update(form=line.form, stanza=line.stanza, stanza_line=line.stanza_line)
         results.append(row)
     passed = sum(1 for r in results if r["ok"])
+    recognised = sum(1 for r in results if r.get("cause", {}).get("recognised"))
     total = len(results)
     return {
         "schema": SCHEMA,
@@ -241,7 +256,12 @@ def ingest(
             "passed": passed,
             "failed": total - passed,
             "pass_rate": round(passed / total, 4),
+            "recognised": recognised,
+            "failed_excluding_recognised": total - passed - recognised,
+            "valid": passed + recognised,
+            "valid_rate": round((passed + recognised) / total, 4),
         },
+        "causes": summarise(results),
         "parts": _parts(results, lines),
         "lines": results,
     }

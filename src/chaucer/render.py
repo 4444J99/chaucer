@@ -12,6 +12,10 @@ A report with more than one part, or a stanzaic part, also gets a table of pass 
 each stanza's first line opens with a heavier rule and its stanza number, so the page reads in
 stanzas where the text is written in them.
 
+A report that classifies its failures (``causes``) also gets a table of the failing lines by
+cause, with the lines under each; every failing line shows its cause and evidence, and a
+headless or broken-backed line is badged valid with a note instead of FAIL.
+
 The output is deterministic (no timestamps, no network, no scripts) so it can be committed and
 compared with a fresh render.
 """
@@ -23,6 +27,7 @@ from collections import Counter
 from typing import Any
 
 from .corpus import SCHEMA
+from .failures import CAUSES
 from .middle_english import Lexicon, scan_line
 from .middle_english.phonology import WORD_RE
 from .middle_english.scansion import (
@@ -95,7 +100,8 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 }
 .filters-radio { position: absolute; opacity: 0; pointer-events: none; }
 #f-pass:checked ~ .lines .line.fail { display: none; }
-#f-fail:checked ~ .lines .line.pass { display: none; }
+#f-fail:checked ~ .lines .line.pass,
+#f-fail:checked ~ .lines .line.valid { display: none; }
 .line {
   display: grid; grid-template-columns: 4.6em 8.5em 1fr; gap: 4px 12px;
   padding: 7px 0; border-top: 1px solid var(--rule); align-items: baseline;
@@ -106,6 +112,19 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 .fail .badge { color: var(--bad); }
 .text { font-size: 1.05rem; }
 .reason { grid-column: 3; color: var(--bad); font-size: 0.85rem; }
+.valid .badge { color: var(--accent); }
+.cause { grid-column: 3; color: var(--muted); font-size: 0.85rem; }
+.cause b { color: var(--fg); font-weight: normal; font-style: italic; }
+.valid .reason { color: var(--muted); }
+.causes { margin: 16px 0; font-size: 0.9rem; }
+.causes h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.causes table { border-collapse: collapse; width: 100%; }
+.causes th, .causes td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums; vertical-align: top;
+}
+.causes details { color: var(--muted); font-size: 0.8rem; }
+.causes summary { cursor: pointer; }
 .e-sounded { background: var(--sound); border-radius: 2px; }
 .e-lineend { background: var(--lineend); border-radius: 2px; }
 .e-elided { text-decoration: line-through; color: var(--muted); }
@@ -124,7 +143,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 .st { display: block; color: var(--muted); font-size: 0.75rem; }
 @media (max-width: 520px) {
   .line { grid-template-columns: 3.6em 1fr; }
-  .reason { grid-column: 1 / -1; }
+  .reason, .cause { grid-column: 1 / -1; }
   .text { grid-column: 1 / -1; }
 }
 """
@@ -193,8 +212,13 @@ def _line_row(row: dict[str, Any], lexicon: Lexicon | None) -> str:
             f"{row['ref']}: re-scan gives {scan.syllables} syllables, report says "
             f"{row['syllables']} (was the report made with a --lexicon?)"
         )
-    state = "pass" if row["ok"] else "fail"
-    badge = f"ok {html.escape(str(row['kind']))}" if row["ok"] else "FAIL"
+    cause = row.get("cause")
+    if row["ok"]:
+        state, badge = "pass", f"ok {html.escape(str(row['kind']))}"
+    elif cause and cause["recognised"]:
+        state, badge = "valid", f"valid {html.escape(cause['cause'].replace('_', '-'))}"
+    else:
+        state, badge = "fail", "FAIL"
     stanza = ""
     if row.get("stanza_line") == 1:
         state += " stanza-start"
@@ -206,6 +230,12 @@ def _line_row(row: dict[str, Any], lexicon: Lexicon | None) -> str:
         f'<span class="text">{line_html(row["text"], scan)}</span>',
     ]
     parts.extend(f'<span class="reason">{html.escape(reason)}</span>' for reason in row["reasons"])
+    if cause:
+        label = html.escape(cause["cause"].replace("_", " "))
+        detail = "; ".join(cause.get("evidence", []))
+        parts.append(f'<span class="cause">cause: <b>{label}</b> · {html.escape(detail)}</span>')
+        if cause.get("note"):
+            parts.append(f'<span class="cause">{html.escape(cause["note"])}</span>')
     parts.append("</div>")
     return "\n".join(parts)
 
@@ -229,6 +259,32 @@ def _parts_table(parts: list[dict[str, Any]]) -> str:
     return (
         '<div class="parts"><h2>Per part</h2><div class="scroll"><table>'
         f"<thead>{head}</thead><tbody>{''.join(rows)}</tbody></table></div></div>"
+    )
+
+
+def _causes_table(causes: dict[str, Any], failed: int) -> str:
+    rows = []
+    # the report's keys are sorted alphabetically; show them in cause order
+    for name in sorted(causes, key=lambda c: (CAUSES.index(c) if c in CAUSES else len(CAUSES), c)):
+        entry = causes[name]
+        refs = ", ".join(entry["refs"])
+        listing = (
+            f"<details><summary>{entry['count']} lines</summary>{html.escape(refs)}</details>"
+            if entry["refs"]
+            else ""
+        )
+        status = "valid (not a failure)" if entry["recognised"] else "failure"
+        cells = [
+            html.escape(name.replace("_", " ")),
+            str(entry["count"]),
+            status,
+            html.escape(entry["description"]) + listing,
+        ]
+        rows.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+    return (
+        f'<div class="causes"><h2>Why the {failed} failing lines fail</h2><div class="scroll">'
+        "<table><thead><tr><th>Cause</th><th>Lines</th><th>Counted as</th><th>What it means"
+        f"</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></div>"
     )
 
 
@@ -278,16 +334,25 @@ def render_report(report: dict[str, Any], lexicon: Lexicon | None = None) -> str
         f'<div class="stat"><b>{kinds.get("masculine", 0)}</b><span>masculine (10)</span></div>',
         f'<div class="stat"><b>{kinds.get("feminine", 0)}</b><span>feminine (11)</span></div>',
         f'<div class="stat"><b>{summary["failed"]}</b><span>fail</span></div>',
+        *(
+            [
+                f'<div class="stat"><b>{summary["recognised"]}</b><span>of them headless or '
+                "broken-backed (valid)</span></div>"
+            ]
+            if "recognised" in summary
+            else []
+        ),
         "</div>",
         f'<div class="meter"><i style="width:{percent}%"></i></div>',
         *([_parts_table(parts)] if show_parts else []),
+        *([_causes_table(report["causes"], summary["failed"])] if report.get("causes") else []),
         f'<div class="hist"><h2>Syllables per line</h2>\n{_histogram(rows)}</div>',
         f'<div class="legend"><h2>Final -e</h2>{legend}</div>',
         '<input class="filters-radio" type="radio" name="f" id="f-all" checked>',
         '<input class="filters-radio" type="radio" name="f" id="f-pass">',
         '<input class="filters-radio" type="radio" name="f" id="f-fail">',
         '<div class="filters"><label for="f-all">all</label>'
-        '<label for="f-pass">pass</label><label for="f-fail">fail</label></div>',
+        '<label for="f-pass">pass or valid</label><label for="f-fail">fail</label></div>',
         '<div class="lines">',
     ]
     body = [_line_row(row, lexicon) for row in rows]

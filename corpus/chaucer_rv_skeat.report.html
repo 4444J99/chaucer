@@ -52,7 +52,8 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 }
 .filters-radio { position: absolute; opacity: 0; pointer-events: none; }
 #f-pass:checked ~ .lines .line.fail { display: none; }
-#f-fail:checked ~ .lines .line.pass { display: none; }
+#f-fail:checked ~ .lines .line.pass,
+#f-fail:checked ~ .lines .line.valid { display: none; }
 .line {
   display: grid; grid-template-columns: 4.6em 8.5em 1fr; gap: 4px 12px;
   padding: 7px 0; border-top: 1px solid var(--rule); align-items: baseline;
@@ -63,6 +64,19 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 .fail .badge { color: var(--bad); }
 .text { font-size: 1.05rem; }
 .reason { grid-column: 3; color: var(--bad); font-size: 0.85rem; }
+.valid .badge { color: var(--accent); }
+.cause { grid-column: 3; color: var(--muted); font-size: 0.85rem; }
+.cause b { color: var(--fg); font-weight: normal; font-style: italic; }
+.valid .reason { color: var(--muted); }
+.causes { margin: 16px 0; font-size: 0.9rem; }
+.causes h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.causes table { border-collapse: collapse; width: 100%; }
+.causes th, .causes td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums; vertical-align: top;
+}
+.causes details { color: var(--muted); font-size: 0.8rem; }
+.causes summary { cursor: pointer; }
 .e-sounded { background: var(--sound); border-radius: 2px; }
 .e-lineend { background: var(--lineend); border-radius: 2px; }
 .e-elided { text-decoration: line-through; color: var(--muted); }
@@ -81,7 +95,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 .st { display: block; color: var(--muted); font-size: 0.75rem; }
 @media (max-width: 520px) {
   .line { grid-template-columns: 3.6em 1fr; }
-  .reason { grid-column: 1 / -1; }
+  .reason, .cause { grid-column: 1 / -1; }
   .text { grid-column: 1 / -1; }
 }
 </style>
@@ -94,9 +108,11 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <div class="stat"><b>164</b><span>masculine (10)</span></div>
 <div class="stat"><b>187</b><span>feminine (11)</span></div>
 <div class="stat"><b>119</b><span>fail</span></div>
+<div class="stat"><b>0</b><span>of them headless or broken-backed (valid)</span></div>
 </div>
 <div class="meter"><i style="width:74.68%"></i></div>
 <div class="parts"><h2>Per part</h2><div class="scroll"><table><thead><tr><th>Part</th><th>Lines</th><th>Form</th><th>Pass</th><th>Rate</th></tr></thead><tbody><tr><td>RvP</td><td>RvP.3855–RvP.3920</td><td>heroic couplet</td><td>50 of 66</td><td>75.76%</td></tr><tr><td>RvT</td><td>RvT.3921–RvT.4324</td><td>heroic couplet</td><td>301 of 404</td><td>74.50%</td></tr></tbody></table></div></div>
+<div class="causes"><h2>Why the 119 failing lines fail</h2><div class="scroll"><table><thead><tr><th>Cause</th><th>Lines</th><th>Counted as</th><th>What it means</th></tr></thead><tbody><tr><td>final e</td><td>44</td><td>failure</td><td>a final -e decision (a counted -e unsounded, or an -e elided before h sounded)<details><summary>44 lines</summary>RvP.3870, RvP.3874, RvP.3877, RvP.3883, RvP.3886, RvP.3897, RvP.3898, RvP.3899, RvP.3905, RvP.3908, RvP.3912, RvT.3934, RvT.3942, RvT.3957, RvT.3962, RvT.3972, RvT.3986, RvT.3989, RvT.3995, RvT.4000, RvT.4012, RvT.4021, RvT.4023, RvT.4045, RvT.4054, RvT.4072, RvT.4076, RvT.4081, RvT.4110, RvT.4111, RvT.4112, RvT.4117, RvT.4121, RvT.4123, RvT.4126, RvT.4174, RvT.4203, RvT.4252, RvT.4255, RvT.4261, RvT.4290, RvT.4303, RvT.4307, RvT.4319</details></td></tr><tr><td>elision</td><td>30</td><td>failure</td><td>an elision or syncope not applied by the validator<details><summary>30 lines</summary>RvP.3868, RvP.3873, RvP.3889, RvP.3904, RvP.3907, RvT.3925, RvT.3944, RvT.3948, RvT.3949, RvT.3952, RvT.3975, RvT.4018, RvT.4028, RvT.4032, RvT.4108, RvT.4120, RvT.4129, RvT.4131, RvT.4133, RvT.4160, RvT.4189, RvT.4204, RvT.4212, RvT.4213, RvT.4230, RvT.4243, RvT.4266, RvT.4274, RvT.4295, RvT.4297</details></td></tr><tr><td>lexicon</td><td>39</td><td>failure</td><td>a word missing from the lexicon (rule-split vowel sequence or proper name)<details><summary>39 lines</summary>RvT.3929, RvT.3931, RvT.3933, RvT.3990, RvT.3998, RvT.4013, RvT.4020, RvT.4025, RvT.4026, RvT.4027, RvT.4037, RvT.4044, RvT.4071, RvT.4084, RvT.4086, RvT.4091, RvT.4101, RvT.4109, RvT.4114, RvT.4130, RvT.4154, RvT.4155, RvT.4169, RvT.4172, RvT.4180, RvT.4188, RvT.4198, RvT.4199, RvT.4201, RvT.4207, RvT.4228, RvT.4232, RvT.4259, RvT.4262, RvT.4264, RvT.4265, RvT.4284, RvT.4292, RvT.4316</details></td></tr><tr><td>headless</td><td>0</td><td>valid (not a failure)</td><td>headless line: first unstressed syllable missing (valid)</td></tr><tr><td>broken backed</td><td>0</td><td>valid (not a failure)</td><td>broken-backed line: unstressed syllable missing at the caesura (valid)</td></tr><tr><td>variant</td><td>0</td><td>failure</td><td>a likely scribal or editorial variant</td></tr><tr><td>irregular</td><td>6</td><td>failure</td><td>genuinely irregular: no small set of changes makes it scan<details><summary>6 lines</summary>RvT.3961, RvT.4029, RvT.4119, RvT.4170, RvT.4173, RvT.4220</details></td></tr></tbody></table></div></div>
 <div class="hist"><h2>Syllables per line</h2>
 <div class="hrow"><span class="n">9</span><span class="bar" style="width:1.2%"></span><span class="c">3</span></div>
 <div class="hrow good"><span class="n">10</span><span class="bar" style="width:66.9%"></span><span class="c">164</span></div>
@@ -107,7 +123,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <input class="filters-radio" type="radio" name="f" id="f-all" checked>
 <input class="filters-radio" type="radio" name="f" id="f-pass">
 <input class="filters-radio" type="radio" name="f" id="f-fail">
-<div class="filters"><label for="f-all">all</label><label for="f-pass">pass</label><label for="f-fail">fail</label></div>
+<div class="filters"><label for="f-all">all</label><label for="f-pass">pass or valid</label><label for="f-fail">fail</label></div>
 <div class="lines">
 <div class="line pass">
 <span class="ref">RvP.3855</span>
@@ -179,6 +195,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Gras-tym<span class="e-elided" title="final -e elided before a vowel">e</span> is doon, my fodder is now forag<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;fodder&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3869</span>
@@ -190,6 +207,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Myn hert<span class="e-elided" title="final -e elided before a vowel">e</span> is al-so mowled as myn<span class="e-sounded" title="final -e counted">e</span> heres,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;myne&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3871</span>
@@ -206,12 +224,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Til it be roten in mullok or in stree.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;roten&#x27;</span>
 </div>
 <div class="line fail">
 <span class="ref">RvP.3874</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">We old<span class="e-sounded" title="final -e counted">e</span> men, I dred<span class="e-sounded" title="final -e counted">e</span>, so far<span class="e-sounded" title="final -e counted">e</span> we;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;olde&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3875</span>
@@ -228,6 +248,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">For in our<span class="e-sounded" title="final -e counted">e</span> wil ther stiketh ever a nayl,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;oure&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3878</span>
@@ -259,6 +280,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Four<span class="e-sounded" title="final -e counted">e</span> gledes han we, which<span class="e-elided" title="final -e elided before a vowel">e</span> I shal devys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Foure&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3884</span>
@@ -275,6 +297,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Our old<span class="e-sounded" title="final -e counted">e</span> lemes mow<span class="e-sounded" title="final -e counted">e</span> wel been unweld<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;olde&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3887</span>
@@ -291,6 +314,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">As many a yeer as it is passed henn<span class="e-lineend" title="line-final -e kept">e</span></span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3890</span>
@@ -332,18 +356,21 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Of wrecchedness<span class="e-sounded" title="final -e counted">e</span> that passed is ful yor<span class="e-lineend" title="line-final -e kept">e</span>;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;wrecchednesse&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvP.3898</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">With old<span class="e-sounded" title="final -e counted">e</span> folk, sav<span class="e-sounded" title="final -e counted">e</span> dotag<span class="e-elided" title="final -e elided before a vowel">e</span>, is namor<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;olde&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvP.3899</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">Whan that our host hadd<span class="e-sounded" title="final -e counted">e</span> herd this sermoning,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;hadde&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3900</span>
@@ -370,12 +397,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">And of a souter a shipman or a lech<span class="e-lineend" title="line-final -e kept">e</span>.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;souter&#x27;</span>
 </div>
 <div class="line fail">
 <span class="ref">RvP.3905</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">Sey forth thy tal<span class="e-elided" title="final -e elided before a vowel">e</span>, and tari<span class="e-sounded" title="final -e counted">e</span> nat the tym<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;tarie&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3906</span>
@@ -387,12 +416,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Lo, Grenewich, ther many a shrew<span class="e-elided" title="final -e elided before a vowel">e</span> is inn<span class="e-lineend" title="line-final -e kept">e</span>;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line fail">
 <span class="ref">RvP.3908</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">It were al tym<span class="e-sounded" title="final -e counted">e</span> thy tal<span class="e-sounded" title="final -e counted">e</span> to biginn<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;tyme&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3909</span>
@@ -414,6 +445,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">For leveful is with forc<span class="e-sounded" title="final -e counted">e</span> forc<span class="e-elided" title="final -e elided before a vowel">e</span> of-showv<span class="e-lineend" title="line-final -e kept">e</span>.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;force&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvP.3913</span>
@@ -480,6 +512,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">A Miller was ther dwelling many a day;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3926</span>
@@ -501,6 +534,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">And by his belt he baar a long panad<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;baar&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3930</span>
@@ -512,6 +546,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 13</span>
 <span class="text">A Ioly popper baar he in his pouch<span class="e-lineend" title="line-final -e kept">e</span>;</span>
 <span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Ioly&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; &#x27;baar&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3932</span>
@@ -523,12 +558,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">A Sheffeld thwitel baar he in his hos<span class="e-lineend" title="line-final -e kept">e</span>;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;baar&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.3934</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">Round was his fac<span class="e-elided" title="final -e elided before a vowel">e</span>, and camus<span class="e-sounded" title="final -e counted">e</span> was his nose.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;camuse&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3935</span>
@@ -570,6 +607,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">A wyf he hadd<span class="e-elided" title="final -e elided before a vowel">e</span>, y-comen of nobl<span class="e-sounded" title="final -e counted">e</span> kin;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;noble&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3943</span>
@@ -581,6 +619,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">With hir he yaf ful many a pann<span class="e-elided" title="final -e elided before a vowel">e</span> of bras,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3945</span>
@@ -602,12 +641,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">But she were wel y-norissed and a mayd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;norissed&#x27;</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.3949</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">To saven his estaat of yomanry<span class="e-lineend" title="line-final -e kept">e</span>.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;yomanrye&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3950</span>
@@ -624,6 +665,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">On haly-dayes biforn hir wold<span class="e-elided" title="final -e elided before weak h">e</span> he go</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;dayes&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3953</span>
@@ -650,6 +692,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Was noon so hardy that went<span class="e-sounded" title="final -e counted">e</span> by the wey<span class="e-lineend" title="line-final -e kept">e</span></span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;wente&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3958</span>
@@ -671,12 +714,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">For Ialous folk ben perilous evermo,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 12 syllables; no set of up to 3 single-syllable repairs scans</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.3962</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">Algat<span class="e-sounded" title="final -e counted">e</span> they wold<span class="e-elided" title="final -e elided before weak h">e</span> hir wyves wenden so.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Algate&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3963</span>
@@ -728,6 +773,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">In cradel it lay and was a propr<span class="e-sounded" title="final -e counted">e</span> pag<span class="e-lineend" title="line-final -e kept">e</span>.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;propre&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3973</span>
@@ -744,6 +790,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">With buttokes brod<span class="e-elided" title="final -e elided before a vowel">e</span> and brestes round<span class="e-elided" title="final -e elided before a vowel">e</span> and hy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;buttokes&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3976</span>
@@ -800,6 +847,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Though that he holy chirch<span class="e-sounded" title="final -e counted">e</span> shold<span class="e-sounded" title="final -e counted">e</span> devour<span class="e-lineend" title="line-final -e kept">e</span>.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;chirche&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3987</span>
@@ -816,12 +864,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">And namelich<span class="e-sounded" title="final -e counted">e</span> ther was a greet collegg<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;nameliche&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.3990</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">Men clepen the Soler-hall<span class="e-elided" title="final -e elided before a vowel">e</span> at Cantebregg<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Cantebregge&#x27;: proper name with no lexicon entry; its count varies</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3991</span>
@@ -848,6 +898,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">For which this miller stal both<span class="e-sounded" title="final -e counted">e</span> mel<span class="e-elided" title="final -e elided before a vowel">e</span> and corn</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;bothe&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3996</span>
@@ -864,6 +915,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">But now he was a theef outrageously,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;outrageously&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.3999</span>
@@ -875,6 +927,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">But ther-of sett<span class="e-sounded" title="final -e counted">e</span> the miller nat a tar<span class="e-lineend" title="line-final -e kept">e</span>;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sette&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4001</span>
@@ -936,12 +989,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">And at the last<span class="e-sounded" title="final -e counted">e</span> the wardeyn yaf hem lev<span class="e-lineend" title="line-final -e kept">e</span>.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;laste&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4013</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">Iohn hight that oon, and Aleyn hight that other;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4014</span>
@@ -968,6 +1023,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Forth goth Aleyn the clerk, and also Iohn,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;also&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4019</span>
@@ -979,12 +1035,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Iohn knew the wey, hem neded<span class="e-sounded" title="final -e counted">e</span> no gyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4021</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">And at the mill<span class="e-sounded" title="final -e counted">e</span> the sak adoun he layth.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;mille&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4022</span>
@@ -996,6 +1054,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">How fares thy fair<span class="e-sounded" title="final -e counted">e</span> doghter and thy wyf?&#x27;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;faire&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4024</span>
@@ -1007,30 +1066,35 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">And Iohn also, how now, what do ye heer?&#x27;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4026</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">&#x27;Symond,&#x27; quod Iohn, &#x27;by god, ned<span class="e-sounded" title="final -e counted">e</span> has na peer;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; leave the final -e of &#x27;nede&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4027</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">Him boës serv<span class="e-elided" title="final -e elided before weak h">e</span> him-selv<span class="e-sounded" title="final -e counted">e</span> that has na swayn,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;boës&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4028</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">Or elles he is a fool, as clerkes sayn.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;elles&#x27;</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4029</span>
 <span class="badge">FAIL · 9</span>
 <span class="text">Our mancipl<span class="e-elided" title="final -e elided before a vowel">e</span>, I hope he wil be deed,</span>
 <span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4030</span>
@@ -1047,6 +1111,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">To grind<span class="e-elided" title="final -e elided before a vowel">e</span> our corn and cari<span class="e-elided" title="final -e elided before a vowel">e</span> it ham agayn;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · &#x27;carie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4033</span>
@@ -1073,6 +1138,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Quod Iohn, &#x27;and se how that the corn gas in;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4038</span>
@@ -1109,12 +1175,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">For Iohn, in faith, I may been of your sort;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4045</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">I is as ill<span class="e-elided" title="final -e elided before a vowel">e</span> a miller as ar<span class="e-sounded" title="final -e counted">e</span> ye.&#x27;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;are&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4046</span>
@@ -1161,6 +1229,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">&quot;The grettest<span class="e-sounded" title="final -e counted">e</span> clerkes been noght the wysest men,&quot;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;gretteste&#x27; unsounded; syncopate an unstressed syllable of &#x27;clerkes&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4055</span>
@@ -1247,12 +1316,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">This Iohn goth out and fynt his hors away,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4072</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">And gan to cry<span class="e-sounded" title="final -e counted">e</span> &#x27;harrow&#x27; and &#x27;weylaway!</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;crye&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4073</span>
@@ -1274,6 +1345,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">This Aleyn al forgat, both<span class="e-sounded" title="final -e counted">e</span> mel<span class="e-elided" title="final -e elided before a vowel">e</span> and corn,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;bothe&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4077</span>
@@ -1300,6 +1372,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">With wild<span class="e-sounded" title="final -e counted">e</span> mares, as fast<span class="e-elided" title="final -e elided before a vowel">e</span> as he may go.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;wilde&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4082</span>
@@ -1316,6 +1389,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">&#x27;Allas,&#x27; quod Iohn, &#x27;Aleyn, for Cristes peyn<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4085</span>
@@ -1327,6 +1401,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">I is ful wight, god waat, as is a raa;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;waat&#x27;: the rules split a vowel sequence into two syllables; &#x27;raa&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4087</span>
@@ -1353,6 +1428,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">To-ward the fen, both<span class="e-elided" title="final -e elided before a vowel">e</span> Aleyn and eek Iohn.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4092</span>
@@ -1404,6 +1480,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">With &#x27;keep, keep, stand, stand, Iossa, warderer<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iossa&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4102</span>
@@ -1440,30 +1517,35 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Comth sely Iohn, and with him comth Aleyn.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;sely&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4109</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">&#x27;Allas,&#x27; quod Iohn, &#x27;the day that I was born!</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4110</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">Now ar<span class="e-sounded" title="final -e counted">e</span> we driv<span class="e-sounded" title="final -e counted">e</span> til hething and til scorn.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;are&#x27; unsounded; leave the final -e of &#x27;drive&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4111</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">Our corn is stol<span class="e-sounded" title="final -e counted">e</span>, men wil us foles call<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;stole&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4112</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">Bath<span class="e-sounded" title="final -e counted">e</span> the wardeyn and our felawes all<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Bathe&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4113</span>
@@ -1475,6 +1557,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Thus pleyneth Iohn as he goth by the way</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4115</span>
@@ -1491,6 +1574,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">For it was night, and forther might<span class="e-sounded" title="final -e counted">e</span> they noght;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;mighte&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4118</span>
@@ -1502,18 +1586,21 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Of herberw<span class="e-elided" title="final -e elided before a vowel">e</span> and of es<span class="e-elided" title="final -e elided before a vowel">e</span>, as for hir peny.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>irregular</b> · 11 syllables; no set of up to 3 single-syllable repairs scans</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4120</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">The miller seyd<span class="e-elided" title="final -e elided before a vowel">e</span> agayn, &#x27;if ther be eny,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;miller&#x27;</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4121</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">Swich as it is, yet shal ye hav<span class="e-sounded" title="final -e counted">e</span> your part.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;have&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4122</span>
@@ -1525,6 +1612,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Ye conn<span class="e-sounded" title="final -e counted">e</span> by argumentes mak<span class="e-elided" title="final -e elided before a vowel">e</span> a plac<span class="e-lineend" title="line-final -e kept">e</span></span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;conne&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4124</span>
@@ -1541,6 +1629,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Or mak<span class="e-elided" title="final -e elided before a vowel">e</span> it roum with spech<span class="e-elided" title="final -e elided before a vowel">e</span>, as is your<span class="e-sounded" title="final -e counted">e</span> gys<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;youre&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4127</span>
@@ -1557,18 +1646,21 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 13</span>
 <span class="text">I hav<span class="e-sounded" title="final -e counted">e</span> herd seyd, man sal taa of twa thinges</span>
 <span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;taa&#x27; before the next word&#x27;s vowel or weak h; leave the final -e of &#x27;have&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4130</span>
 <span class="badge">FAIL · 13</span>
 <span class="text">Slyk as he fyndes, or taa slyk as he bringes.</span>
 <span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;taa&#x27;: the rules split a vowel sequence into two syllables; syncopate an unstressed syllable of &#x27;fyndes&#x27;</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4131</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">But specially, I pray thee, host<span class="e-sounded" title="final -e counted">e</span> der<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;specially&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4132</span>
@@ -1580,6 +1672,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">And we wil payen trewely att<span class="e-sounded" title="final -e counted">e</span> full<span class="e-lineend" title="line-final -e kept">e</span>.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;trewely&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4134</span>
@@ -1686,12 +1779,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">As any Iay she light was and Iolyf,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iay&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; &#x27;Iolyf&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4155</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">So was hir Ioly whistl<span class="e-sounded" title="final -e counted">e</span> wel y-wet.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Ioly&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4156</span>
@@ -1718,6 +1813,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">To bedd<span class="e-sounded" title="final -e counted">e</span> gooth Aleyn and also Iohn;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;also&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4161</span>
@@ -1764,12 +1860,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">He poked Iohn, and seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;slepestow?</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4170</span>
 <span class="badge">FAIL · 9</span>
 <span class="text">Herdestow ever slyk a sang er now?</span>
 <span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4171</span>
@@ -1781,18 +1879,21 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">A wild<span class="e-sounded" title="final -e counted">e</span> fyr up-on thair bodyes fall<span class="e-lineend" title="line-final -e kept">e</span>!</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;bodyes&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4173</span>
 <span class="badge">FAIL · 9</span>
 <span class="text">Wha herkned ever slyk a ferly thing?</span>
 <span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4174</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">Ye, they sal hav<span class="e-sounded" title="final -e counted">e</span> the flour of il ending.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;have&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4175</span>
@@ -1824,6 +1925,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">For Iohn, ther is a law<span class="e-sounded" title="final -e counted">e</span> that says thus,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4181</span>
@@ -1865,12 +1967,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">This Iohn answerd<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;Alayn, avys<span class="e-sounded" title="final -e counted">e</span> thee,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4189</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">The miller is a perilous man,&#x27; he seyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;miller&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4190</span>
@@ -1917,12 +2021,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Now pley, Aleyn! for I wol spek<span class="e-elided" title="final -e elided before a vowel">e</span> of Iohn.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4199</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">This Iohn lyth still<span class="e-elided" title="final -e elided before a vowel">e</span> a furlong-wey or two,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4200</span>
@@ -1934,6 +2040,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">&#x27;Allas!&#x27; quod he, &#x27;this is a wikked Iap<span class="e-lineend" title="line-final -e kept">e</span>;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iape&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4202</span>
@@ -1945,12 +2052,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Yet has my felaw<span class="e-sounded" title="final -e counted">e</span> som-what for his harm;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;felawe&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4204</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">He has the milleris doghter in his arm.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;milleris&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4205</span>
@@ -1967,6 +2076,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">And when this Iap<span class="e-elided" title="final -e elided before a vowel">e</span> is tald another day,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iape&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4208</span>
@@ -1993,12 +2103,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Un-to the cradel, and in his hand it hent<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;cradel&#x27;</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4213</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">And baar it soft<span class="e-elided" title="final -e elided before a vowel">e</span> un-to his beddes feet.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;to&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4214</span>
@@ -2035,6 +2147,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">By, _benedicit<span class="e-sounded" title="final -e counted">e</span>!_ thann<span class="e-elided" title="final -e elided before weak h">e</span> hadd<span class="e-elided" title="final -e elided before a vowel">e</span> I foul<span class="e-elided" title="final -e elided before a vowel">e</span> y-sped:&#x27;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 12 syllables; no set of up to 3 single-syllable repairs scans</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4221</span>
@@ -2076,6 +2189,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">With-inn<span class="e-elided" title="final -e elided before a vowel">e</span> a whyl this Iohn the clerk up leep,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4229</span>
@@ -2087,6 +2201,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 13</span>
 <span class="text">So mery a fit ne hadd<span class="e-sounded" title="final -e counted">e</span> she nat ful yor<span class="e-lineend" title="line-final -e kept">e</span>;</span>
 <span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;mery&#x27; before the next word&#x27;s vowel or weak h; elide the vowel of &#x27;ne&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4231</span>
@@ -2098,6 +2213,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">This Ioly lyf han thise two clerkes lad</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Ioly&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4233</span>
@@ -2154,6 +2270,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Right at the entree of the dor<span class="e-sounded" title="final -e counted">e</span> bihind<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;the&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4244</span>
@@ -2200,6 +2317,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">&#x27;By god,&#x27; thoght<span class="e-elided" title="final -e elided before weak h">e</span> he, &#x27;al wrang I hav<span class="e-sounded" title="final -e counted">e</span> misgon;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;have&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4253</span>
@@ -2216,6 +2334,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">I woot wel by the cradel, I hav<span class="e-sounded" title="final -e counted">e</span> misgo,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;have&#x27; unsounded; syncopate an unstressed syllable of &#x27;cradel&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4256</span>
@@ -2237,6 +2356,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">He wend<span class="e-elided" title="final -e elided before weak h">e</span> hav<span class="e-sounded" title="final -e counted">e</span> cropen by his felaw<span class="e-elided" title="final -e elided before a vowel">e</span> Iohn;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; leave the final -e of &#x27;have&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4260</span>
@@ -2248,12 +2368,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">And caught<span class="e-sounded" title="final -e counted">e</span> hym by the nekk<span class="e-elided" title="final -e elided before a vowel">e</span>, and soft<span class="e-elided" title="final -e elided before weak h">e</span> he spak:</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;caughte&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4262</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">He seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;thou, Iohn, thou swynes-heed, awak</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; leave the final -e of &#x27;seyde&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4263</span>
@@ -2265,18 +2387,21 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">For by that lord that called is seint Iam<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iame&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4265</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">As I hav<span class="e-sounded" title="final -e counted">e</span> thryes, in this short<span class="e-sounded" title="final -e counted">e</span> night,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;thryes&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line fail">
 <span class="ref">RvT.4266</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">Swyved the milleres doghter bolt-upright,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;Swyved&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4267</span>
@@ -2318,6 +2443,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">And he hent<span class="e-sounded" title="final -e counted">e</span> hym despitously agayn,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;despitously&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4275</span>
@@ -2369,6 +2495,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">With Iohn the clerk, that waked hadd<span class="e-elided" title="final -e elided before a vowel">e</span> al night.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4285</span>
@@ -2400,6 +2527,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Ther<span class="e-sounded" title="final -e counted">e</span> lyth oon up my womb<span class="e-elided" title="final -e elided before a vowel">e</span> and up myn heed;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;There&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4291</span>
@@ -2411,6 +2539,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">This Iohn stert<span class="e-elided" title="final -e elided before a vowel">e</span> up as fast<span class="e-elided" title="final -e elided before a vowel">e</span> as ever he might<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4293</span>
@@ -2427,6 +2556,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">And knew the estres bet than did<span class="e-sounded" title="final -e counted">e</span> this Iohn,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;the&#x27; before the next word&#x27;s vowel or weak h; &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4296</span>
@@ -2438,6 +2568,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">And saugh a litel shimering of a light,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;litel&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4298</span>
@@ -2469,6 +2600,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 13</span>
 <span class="text">She wend<span class="e-sounded" title="final -e counted">e</span> the clerk hadd<span class="e-sounded" title="final -e counted">e</span> wered a volupeer.</span>
 <span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;wende&#x27; unsounded; leave the final -e of &#x27;hadde&#x27; unsounded; syncopate an unstressed syllable of &#x27;wered&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4304</span>
@@ -2490,6 +2622,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">That doun he gooth and cryd<span class="e-sounded" title="final -e counted">e</span>, &#x27;harrow! I dy<span class="e-lineend" title="line-final -e kept">e</span>!&#x27;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;cryde&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4308</span>
@@ -2536,6 +2669,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Of Aleyn and of Iohn, that bett<span class="e-elided" title="final -e elided before weak h">e</span> him weel.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iohn&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4317</span>
@@ -2552,6 +2686,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">And therfor<span class="e-sounded" title="final -e counted">e</span> this proverb<span class="e-elided" title="final -e elided before a vowel">e</span> is seyd ful sooth,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;therfore&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">RvT.4320</span>
