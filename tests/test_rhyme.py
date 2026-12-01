@@ -72,17 +72,19 @@ def test_every_rhyme_pair_of_every_text_is_indexed_with_its_lines(built):
 
 def test_summary_numbers(built):
     s = built["summary"]["all"]
-    assert (s["pairs"], s["sounds"]) == (2883, 325)
-    assert [s[k] for k in rhyme.KINDS] == [1366, 1254, 8, 255]
-    assert s[rhyme.E_SOUNDED] == s[rhyme.E_SILENT] == 8
+    assert (s["pairs"], s["sounds"]) == (6142, 420)
+    assert [s[k] for k in rhyme.KINDS] == [2880, 2748, 23, 491]
+    assert s[rhyme.E_SOUNDED] == s[rhyme.E_SILENT] == 23
     # Chaucer's two classes do not meet in rhyme: no -e word rhymes with a word without one
     assert s["rhyming_pairs_by_final_e"] == {
-        "e_with_e": 1374,
+        "e_with_e": 2903,
         "e_with_none": 0,
-        "none_with_none": 1254,
+        "none_with_none": 2748,
     }
     assert sum(built["summary"][t]["pairs"] for t in built["texts"]) == s["pairs"]
     assert built["summary"]["ml"]["pairs"] == 49 + 4 * 152 + 14  # MLI, 152 stanzas, MLE
+    # ClP, 160 rhyme-royal stanzas, and the Envoy's six sixains (ababcb: 1-3, 2-4, 4-6)
+    assert built["summary"]["cl"]["pairs"] == 28 + 4 * 160 + 3 * 6
 
 
 def test_flagged_pairs_are_were_and_nose(built):
@@ -100,6 +102,21 @@ def test_flagged_pairs_are_were_and_nose(built):
         ("KnT.2947", "spere", "were"),
         ("RvT.3933", "hose", "nose"),
         ("RvT.4151", "nose", "pose"),
+        ("WBP.183", "there", "were"),
+        ("WBP.785", "nose", "suppose"),
+        ("FrT.1357", "were", "ere"),
+        ("FrT.1549", "were", "ere"),
+        ("SumP.1679", "were", "frere"),
+        ("ClT.167", "everywhere", "were"),
+        ("ClT.727", "ere", "were"),
+        ("ClT.769", "enquere", "were"),
+        ("ClT.881", "dere", "were"),
+        ("ClT.884", "bere", "were"),
+        ("ClT.886", "were", "here"),
+        ("MerP.1219", "were", "swere"),
+        ("SqT.147", "were", "bere"),
+        ("SqT.195", "were", "ere"),
+        ("FranT.1181", "were", "tere"),
     ]
 
 
@@ -107,7 +124,7 @@ def test_word_evidence(built):
     words = {w["word"]: w for w in built["words"]}
     assert all(w["verdict"] in (rhyme.WITH_E, rhyme.NO_EVIDENCE) for w in built["words"])
     melodye = words["melodye"]
-    assert melodye["verdict"] == rhyme.WITH_E and melodye["partners"] == 4
+    assert melodye["verdict"] == rhyme.WITH_E and melodye["partners"] == 7
     # GP.9-10 melodye / ye ("eye"): the spelling hides the -e of ye, so the pair is unusable
     assert {"ref": "GP.9", "partner": "ye", "partner_ref": "GP.10"} in melodye["unusable"]
     # a word rhyming with itself proves nothing (GP.17-18 seke / seke)
@@ -129,13 +146,27 @@ def test_lexicon_check_reports_agreements_and_conflicts(built):
         "KnT.2550",
         "KnT.2899",
         "KnT.2948",
+        "WBP.184",
+        "FrT.1357",
+        "FrT.1549",
+        "SumP.1679",
+        "ClT.168",
+        "ClT.728",
+        "ClT.770",
+        "ClT.882",
+        "ClT.886",
+        "ClT.886",
+        "MerP.1219",
+        "SqT.147",
+        "SqT.195",
+        "FranT.1181",
     ]
-    assert [o["ref"] for o in nose["with_e"]] == ["RvT.3934", "RvT.4151"]
+    assert [o["ref"] for o in nose["with_e"]] == ["RvT.3934", "RvT.4151", "WBP.785"]
     # The rhymes are not unambiguous for the lexicon: reversing either entry breaks lines Skeat
     # cites for the clipped -e (Notes, Introduction § 21: were 59, 68, 74, 81; nose 152).
     assert not were["unambiguous"] and not nose["unambiguous"]
     assert {"GP.59", "GP.68", "GP.74", "GP.81"} <= set(were["breaks"])
-    assert len(were["breaks"]) == 45 and were["fixes"] == ["KnT.1703", "MLI.91"]
+    assert len(were["breaks"]) == 108 and were["fixes"] == ["KnT.1703", "MLI.91", "MerT.2294"]
     assert nose["breaks"] == ["GP.123", "GP.152", "KnT.2167"] and nose["fixes"] == []
     assert "every" in check["not_applicable"] and "lordinges" in check["not_applicable"]
     decided = {w for w, e in DEFAULT_LEXICON.items() if e.final_e is not None}
@@ -178,7 +209,7 @@ def test_bad_input_is_refused():
 def test_lookup(built):
     found = rhyme.lookup(built, "Nose")
     assert found["word"] == "nose" and found["sounds"] == ["ɔzə"]
-    assert [p["a"]["ref"] for p in found["pairs"]] == ["RvT.3933", "RvT.4151"]
+    assert [p["a"]["ref"] for p in found["pairs"]] == ["RvT.3933", "RvT.4151", "WBP.785"]
     assert rhyme.lookup(built, "zzz") is None
     assert "RvT.3933 hose / RvT.3934 nose" in rhyme.format_lookup(found)
 
@@ -194,7 +225,7 @@ def test_page_is_self_contained(built):
         "Pairs the transcription does not rhyme",
     ):
         assert heading in page
-    assert page.count('<div class="pair">') == len(built["pairs"]) + 8  # flagged pairs twice
+    assert page.count('<div class="pair">') == len(built["pairs"]) + 23  # flagged pairs twice
 
 
 def test_committed_files_equal_a_fresh_build(built):
@@ -211,7 +242,7 @@ def test_cli(tmp_path, capsys):
         OUT / "rhyme_index.json"
     ).read_text("utf-8")
     assert (tmp_path / "index.html").read_text("utf-8") == (OUT / "index.html").read_text("utf-8")
-    assert "2883 rhyme pairs" in capsys.readouterr().err
+    assert "6142 rhyme pairs" in capsys.readouterr().err
 
     assert main(["rhymes", "were", "nothere", "--corpus", *paths]) == 1
     captured = capsys.readouterr()

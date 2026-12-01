@@ -334,6 +334,20 @@ def test_rhyme_units_and_pairs_follow_each_parts_form():
     ]
 
 
+def test_sixain_reads_six_line_stanzas_rhyming_ababcb():
+    rows = "".join(f"E.{n}\tline {n}\n" for n in range(1, 13))
+    lines = corpus.parse_corpus(("# form: sixain E\n" + rows).encode("utf-8"))
+    assert [(ln.form, ln.stanza, ln.stanza_line) for ln in lines][5:7] == [
+        ("sixain", 1, 6),
+        ("sixain", 2, 1),
+    ]
+    pairs = [(a.ref, b.ref) for a, b in corpus.rhyme_pairs(lines)]
+    assert pairs[:3] == [("E.1", "E.3"), ("E.2", "E.4"), ("E.4", "E.6")]
+    assert len(pairs) == 6
+    with pytest.raises(corpus.CorpusError, match="not a whole number of 6-line sixain"):
+        corpus.parse_corpus(b"# form: sixain E\nE.1\tx\n")
+
+
 def test_odd_couplet_part_leaves_its_last_line_unpaired():
     lines = corpus.parse_corpus(b"A.1\tone\nA.2\ttwo\nA.3\tthree\n")
     assert [[ln.ref for ln in u] for u in corpus.rhyme_units(lines)] == [["A.1", "A.2"], ["A.3"]]

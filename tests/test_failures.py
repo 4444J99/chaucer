@@ -19,7 +19,7 @@ from chaucer.variants import load_variants
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "corpus"
-STEMS = ("gp", "knt", "mil", "rv", "ck", "ml")
+STEMS = ("gp", "knt", "mil", "rv", "ck", "ml", "wb", "fr", "sum", "cl", "mer", "sq", "fkl")
 VARIANTS = load_variants()
 
 
@@ -256,6 +256,69 @@ EXPECTED_COUNTS = {
         "broken_backed": 0,
         "variant": 1,
         "irregular": 5,
+    },
+    "wb": {
+        "final_e": 212,
+        "elision": 103,
+        "lexicon": 81,
+        "headless": 1,
+        "broken_backed": 1,
+        "variant": 0,
+        "irregular": 17,
+    },
+    "fr": {
+        "final_e": 61,
+        "elision": 26,
+        "lexicon": 30,
+        "headless": 0,
+        "broken_backed": 0,
+        "variant": 1,
+        "irregular": 6,
+    },
+    "sum": {
+        "final_e": 91,
+        "elision": 48,
+        "lexicon": 28,
+        "headless": 1,
+        "broken_backed": 0,
+        "variant": 0,
+        "irregular": 6,
+    },
+    "cl": {
+        "final_e": 111,
+        "elision": 63,
+        "lexicon": 49,
+        "headless": 0,
+        "broken_backed": 1,
+        "variant": 0,
+        "irregular": 3,
+    },
+    "mer": {
+        "final_e": 151,
+        "elision": 122,
+        "lexicon": 81,
+        "headless": 2,
+        "broken_backed": 1,
+        "variant": 1,
+        "irregular": 27,
+    },
+    "sq": {
+        "final_e": 75,
+        "elision": 60,
+        "lexicon": 36,
+        "headless": 0,
+        "broken_backed": 0,
+        "variant": 0,
+        "irregular": 7,
+    },
+    "fkl": {
+        "final_e": 150,
+        "elision": 89,
+        "lexicon": 82,
+        "headless": 0,
+        "broken_backed": 0,
+        "variant": 0,
+        "irregular": 9,
     },
 }
 

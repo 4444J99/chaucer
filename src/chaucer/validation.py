@@ -193,7 +193,8 @@ def _stanzaic(lines: list[CorpusLine]) -> bool:
 
 def _couplets(lines: list[CorpusLine]) -> list[tuple[CorpusLine, CorpusLine]]:
     """The rhyme pairs: rows 1-2, 3-4, ... in file order, unless a part is stanzaic, when each
-    part is read by its own form (a rhyme-royal stanza gives pairs 1-3, 2-4, 4-5, 6-7)."""
+    part is read by its own form (a rhyme-royal stanza gives pairs 1-3, 2-4, 4-5, 6-7, a sixain
+    1-3, 2-4, 4-6)."""
     if _stanzaic(lines):
         return rhyme_pairs(lines)
     return [(lines[i], lines[i + 1]) for i in range(0, len(lines) - 1, 2)]

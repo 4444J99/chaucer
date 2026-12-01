@@ -40,6 +40,13 @@ TITLES = {
     "chaucer_rv_skeat": "The Reeve's Prologue and Tale",
     "chaucer_ck_skeat": "The Cook's Prologue and Tale",
     "chaucer_ml_skeat": "The Man of Law's Introduction, Prologue, Tale and Epilogue",
+    "chaucer_wb_skeat": "The Wife of Bath's Prologue and Tale",
+    "chaucer_fr_skeat": "The Friar's Prologue and Tale",
+    "chaucer_sum_skeat": "The Summoner's Prologue and Tale",
+    "chaucer_cl_skeat": "The Clerk's Prologue, Tale and Envoy",
+    "chaucer_mer_skeat": "The Merchant's Prologue, Tale and Epilogue",
+    "chaucer_sq_skeat": "The Squire's Prologue and Tale",
+    "chaucer_fkl_skeat": "The Franklin's Prologue and Tale",
 }
 STEMS = {
     "chaucer_gp_skeat": "gp",
@@ -48,6 +55,13 @@ STEMS = {
     "chaucer_rv_skeat": "rv",
     "chaucer_ck_skeat": "ck",
     "chaucer_ml_skeat": "ml",
+    "chaucer_wb_skeat": "wb",
+    "chaucer_fr_skeat": "fr",
+    "chaucer_sum_skeat": "sum",
+    "chaucer_cl_skeat": "cl",
+    "chaucer_mer_skeat": "mer",
+    "chaucer_sq_skeat": "sq",
+    "chaucer_fkl_skeat": "fkl",
 }
 
 _CSS = """
@@ -270,7 +284,7 @@ def render_text(
     for line, r in zip(lines, read, strict=True):
         cls = "ok" if r.ok else "fail"
         if line.stanza_line == 1:
-            # the first line of a rhyme-royal stanza: a heavier rule marks the break
+            # the first line of a stanza (rhyme royal or sixain): a heavier rule marks the break
             cls += " st"
         verdict = f"{r.scan.syllables} ✓" if r.ok else f"{r.scan.syllables} ✗"
         title_attr = esc(r.kind or "; ".join(r.reasons), quote=True)

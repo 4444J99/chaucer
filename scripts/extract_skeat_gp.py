@@ -1,4 +1,4 @@
-"""Extract verse lines of Group A of Skeat's Canterbury Tales text.
+"""Extract verse lines of Groups A, B, D, E and F of Skeat's Canterbury Tales text.
 
 Input is the Project Gutenberg #22120 plain-text file (``22120-8.txt``, ISO-8859-1,
 Skeat, *The Complete Works of Geoffrey Chaucer*, vol. 4, Clarendon Press, 1900).
@@ -26,8 +26,27 @@ Sections (Skeat numbers Group A continuously, so refs carry his Group A line num
   them, checks each is a whole number of seven-line stanzas and, where Skeat breaks a part into
   paragraphs (the Tale; he prints the Prologue as one), that every paragraph opens exactly at a
   stanza; it aborts otherwise.
+- ``wb``: Group D, the Wife of Bath's Prologue and Tale, refs ``WBP.1``-``WBP.856`` then
+  ``WBT.857``-``WBT.1264``;
+- ``fr``: the Friar's Prologue and Tale, refs ``FrP.1265``-``FrP.1298`` then
+  ``FrT.1299``-``FrT.1664``;
+- ``sum``: the Summoner's Prologue and Tale, refs ``SumP.1665``-``SumP.1708`` then
+  ``SumT.1709``-``SumT.2294``;
+- ``cl``: Group E, the Clerk's Prologue, Tale and Envoy, refs ``ClP.1``-``ClP.56``,
+  ``ClT.57``-``ClT.1176`` (rhyme royal) and ``ClEnv.1177``-``ClEnv.1212`` (Lenvoy de Chaucer,
+  six-line stanzas ababcb); the rejected stanza of the Host's words that Skeat's apparatus
+  quotes after E.1162 is dropped, as is the gloss _Auctor_ before E.995;
+- ``mer``: the Merchant's Prologue, Tale and Epilogue, refs ``MerP.1213``-``MerP.1244``,
+  ``MerT.1245``-``MerT.2418`` and ``MerE.2419``-``MerE.2440``;
+- ``sq``: Group F, the Squire's Prologue and Tale, refs ``SqP.1``-``SqP.8`` then
+  ``SqT.9``-``SqT.672``, where the Tale breaks off (Skeat's row of points is dropped);
+- ``fkl``: the Words of the Franklin to the Squire and of the Host to the Franklin, the
+  Franklin's Prologue and Tale, refs ``FranW.673``-``FranW.708``, ``FranP.709``-``FranP.728``
+  and ``FranT.729``-``FranT.1624``. Skeat prints the Words under the Squire's Tale, so this
+  section opens at their indented rubric.
 
-Usage: python scripts/extract_skeat_gp.py PATH/TO/22120-8.txt [gp|knt|mil|rv|ck|ml] > rows.txt
+Usage: python scripts/extract_skeat_gp.py PATH/TO/22120-8.txt SECTION > rows.txt
+(SECTION is one of gp, knt, mil, rv, ck, ml, wb, fr, sum, cl, mer, sq, fkl; default gp)
 """
 
 from __future__ import annotations
@@ -111,12 +130,80 @@ SECTIONS = {
         drop=frozenset({"'Now freendes,' seide our Hoost so dere,"}),
         stanzas={"MLP": ("rhyme_royal", 7), "MLT": ("rhyme_royal", 7)},
     ),
+    "wb": Section(
+        "GROUP D.",
+        "THE FRIAR'S PROLOGUE.",
+        1,
+        "WBP",
+        {"THE TALE OF THE WYF OF BATHE.": "WBT"},
+        # Skeat's cross-reference to Tyrwhitt's numbering under the heading
+        drop=frozenset({"T. 5583 sqq.; _for_ T. 5582, _see_ p. 164.)"}),
+    ),
+    "fr": Section(
+        "THE FRIAR'S PROLOGUE.",
+        "THE SOMNOUR'S PROLOGUE",
+        1265,
+        "FrP",
+        {"THE FRERES TALE.": "FrT"},
+    ),
+    "sum": Section(
+        "THE SOMNOUR'S PROLOGUE",
+        "GROUP E",
+        1665,
+        "SumP",
+        {"THE SOMNOURS TALE.": "SumT"},
+        # "But I shall finde it in a maner glose," is printed 1930: it is the second line after
+        # Tyrwhitt's (210), which frames D.1918, so it is 1920
+        misprints=frozenset({(1930, 1920)}),
+    ),
+    "cl": Section(
+        "GROUP E",
+        "THE MERCHANT'S PROLOGUE.",
+        1,
+        "ClP",
+        {"THE CLERKES TALE.": "ClT", "LENVOY DE CHAUCER.": "ClEnv"},
+        # "The tyme of undern of the same day" is printed 360: it opens the stanza after the one
+        # printed 255, so it is 260
+        misprints=frozenset({(360, 260)}),
+        # after E.1162 Skeat's note quotes the "genuine, but rejected" stanza of the Host's merry
+        # words (E. Hn. Cm. Dd.) with its own numbers 1-7; it is apparatus, not his text
+        drop=frozenset({"This worthy Clerk, whan ended was his tale,"}),
+        # Lenvoy de Chaucer (E.1177-1212) is six stanzas of six lines rhyming ababcb
+        stanzas={"ClT": ("rhyme_royal", 7), "ClEnv": ("sixain", 6)},
+    ),
+    "mer": Section(
+        "THE MERCHANT'S PROLOGUE.",
+        "GROUP F.",
+        1213,
+        "MerP",
+        {"THE MARCHANTES TALE.": "MerT", "EPILOGUE TO THE MARCHANTES TALE.": "MerE"},
+    ),
+    "sq": Section(
+        "GROUP F.",
+        "HERE FOLWEN THE WORDES OF THE FRANKELIN TO THE SQUIER,",
+        1,
+        "SqP",
+        {"HERE BIGINNETH THE SQUIERES TALE.": "SqT"},
+        # a variant-reading note that opens "HEADING (_after_ l. 8)." rather than "HEADING."
+        drop=frozenset({"HEADING (_after_ l. 8). _So_ E. Hn. Pt. Hl.   20. Hn. Pietous and Iust"}),
+    ),
+    "fkl": Section(
+        "HERE FOLWEN THE WORDES OF THE FRANKELIN TO THE SQUIER,",
+        "GROUP G.",
+        673,
+        "FranW",
+        {"THE FRANKLIN'S PROLOGUE.": "FranP", "HERE BIGINNETH THE FRANKELEYNS TALE.": "FranT"},
+    ),
 }
 PAGE_MARK = re.compile(r"^\s*\[\d+: T\. \d+-\d+\.\]\s*$")
 # Verse is separated from right-margin matter by a gap of three or more spaces. The margin holds
 # either a line number ("10", spurious-line "252 b", alternative "(260)"), a gloss ("KNIGHT.")
 # or a note ("[T. _om._").
 GAP = re.compile(r"\s{3,}")
+# a margin gloss Skeat prints at the head of a verse line, in italics (E.995 "_Auctor_.")
+LEAD_GLOSS = re.compile(r"^(\s*)_Auctor_\.\s+")
+# a row of spaced points marking where the text breaks off
+ELLIPSIS = re.compile(r"^\s*\.(?:\s+\.)+\s*$")
 # a row holding nothing but an indented line number (wrapped from the row above)
 WRAPPED_NO = re.compile(r"^\s+\d+\s*$")
 MARGIN_NO = re.compile(r"^(?P<n>\d+)(?: (?P<sfx>[a-z]))?$|^\((?P<alt>\d+)\)$")
@@ -138,7 +225,14 @@ NOT_VERSE = (
 def extract(text: str, section: str = "gp") -> list[tuple[str, str]]:
     spec = SECTIONS[section]
     lines = text.replace("\r\n", "\n").split("\n")
-    start = next(i for i, ln in enumerate(lines) if ln.rstrip() == spec.start)
+    # a section opens at a heading flush with the margin; failing that, at an indented rubric
+    # (the Franklin's opens at the Words before his Prologue, inside Skeat's Squire's Tale)
+    start = next(
+        (i for i, ln in enumerate(lines) if ln.rstrip() == spec.start),
+        None,
+    )
+    if start is None:
+        start = next(i for i, ln in enumerate(lines) if ln.strip() == spec.start)
     end = next(i for i in range(start + 1, len(lines)) if lines[i].strip() == spec.end)
     block = lines[start + 1 : end]
     # paragraphs separated by blank lines; a paragraph whose first line begins with a rubric
@@ -160,6 +254,8 @@ def extract(text: str, section: str = "gp") -> list[tuple[str, str]]:
         para = [ln for ln in para if not PAGE_MARK.match(ln)]
         if not para:
             continue
+        # the gloss is not part of the line, like the glosses in the right margin
+        para[0] = LEAD_GLOSS.sub(r"\1", para[0])
         first = para[0].strip()
         if len(para) == 1 and first in spec.retitle:
             prefix = spec.retitle[first]
@@ -173,6 +269,9 @@ def extract(text: str, section: str = "gp") -> list[tuple[str, str]]:
             continue
         rows: list[tuple[str, int | None, str | None, str]] = []
         for ln in para:
+            if ELLIPSIS.match(ln):
+                # Skeat's row of points where the Squire's Tale breaks off after F.672
+                continue
             if WRAPPED_NO.match(ln) and rows:
                 # a margin gloss ("AUCTOR.") pushed the line number onto a row of its own
                 body, _, suffix, raw = rows[-1]

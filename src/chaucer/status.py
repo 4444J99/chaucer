@@ -45,6 +45,13 @@ CORPUS_WORKS: dict[str, tuple[str, ...]] = {
     "chaucer_rv_skeat": ("reeve",),
     "chaucer_ck_skeat": ("cook",),
     "chaucer_ml_skeat": ("man-of-law",),
+    "chaucer_wb_skeat": ("wife-of-bath",),
+    "chaucer_fr_skeat": ("friar",),
+    "chaucer_sum_skeat": ("summoner",),
+    "chaucer_cl_skeat": ("clerk",),
+    "chaucer_mer_skeat": ("merchant",),
+    "chaucer_sq_skeat": ("squire",),
+    "chaucer_fkl_skeat": ("franklin",),
 }
 
 
