@@ -1,8 +1,10 @@
-"""Command line: transcribe, scan, corpus ingest/triage/render, practice-sheet and manifest."""
+"""Command line: transcribe, scan, corpus ingest/triage/render, practice-sheet, manifest,
+tale orders, apparatus, variant readings and passage validation."""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -14,6 +16,8 @@ from . import orders as orders_mod
 from . import practice as practice_mod
 from . import render as render_mod
 from . import triage as triage_mod
+from . import validation as validation_mod
+from . import variants as variants_mod
 from .middle_english import entries_from_json, scan_line, transcribe_text, validate
 
 
@@ -265,6 +269,62 @@ def _cmd_apparatus(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_variants(args: argparse.Namespace) -> int:
+    try:
+        data = variants_mod.load_variants(Path(args.data) if args.data else None)
+        if args.corpus:
+            path = Path(args.corpus)
+            variants_mod.verify_against_corpus(data, corpus_mod.parse_corpus(path.read_bytes()))
+        entries = variants_mod.select(
+            data, args.ref, args.witness, args.min_confidence, args.editions_differ
+        )
+        if args.format == "json":
+            rendered = variants_mod.dumps(data, entries)
+        else:
+            rendered = variants_mod.format_text(data, entries)
+        if args.output:
+            Path(args.output).write_text(rendered, "utf-8")
+        else:
+            sys.stdout.write(rendered)
+    except (OSError, ValueError) as exc:  # VariantsError, CorpusError
+        print(f"variants: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def _cmd_validate_passage(args: argparse.Namespace) -> int:
+    try:
+        lexicon = _load_lexicon(args.lexicon)
+        corpus_path = Path(args.corpus)
+        corpus_bytes = corpus_path.read_bytes()
+        profile = validation_mod.profile_corpus(
+            corpus_mod.parse_corpus(corpus_bytes, corpus_path.stem), lexicon
+        )
+        if args.path == "-":
+            passage_bytes, stem = sys.stdin.buffer.read(), "passage"
+        else:
+            passage_bytes, stem = Path(args.path).read_bytes(), Path(args.path).stem
+        report = validation_mod.validate_passage(
+            corpus_mod.parse_corpus(passage_bytes, stem),
+            profile,
+            lexicon,
+            corpus_path.name,
+            hashlib.sha256(corpus_bytes).hexdigest(),
+        )
+        if args.format == "json":
+            rendered = validation_mod.dumps(report)
+        else:
+            rendered = validation_mod.format_text(report)
+        if args.output:
+            Path(args.output).write_text(rendered, "utf-8")
+        else:
+            sys.stdout.write(rendered)
+    except (OSError, ValueError) as exc:  # CorpusError, ValidationError, JSON errors
+        print(f"validate-passage: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the ``chaucer`` command."""
     parser = argparse.ArgumentParser(prog="chaucer", description=__doc__)
@@ -399,6 +459,44 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--format", choices=["text", "json", "html"], default="text")
     ap.add_argument("--output", "-o", help="write output here instead of stdout")
     ap.set_defaults(func=_cmd_apparatus)
+
+    va = sub.add_parser(
+        "variants",
+        help="variant readings per corpus line: manuscripts, editions, quoted evidence",
+    )
+    va.add_argument("--ref", help="only entries for this corpus ref, e.g. GP.60")
+    va.add_argument("--witness", help="only entries citing this siglum or alias, e.g. Hl or Hg")
+    va.add_argument(
+        "--min-confidence",
+        choices=list(variants_mod.CONFIDENCE_ORDER),
+        default="low",
+        help="drop entries below this confidence (default: keep all)",
+    )
+    va.add_argument(
+        "--editions-differ",
+        action="store_true",
+        help="only entries where the recorded editions print different readings",
+    )
+    va.add_argument("--data", help="variants JSON file (default: packaged)")
+    va.add_argument("--corpus", help="corpus file; each entry's corpus-edition line must match")
+    va.add_argument("--format", choices=["text", "json"], default="text")
+    va.add_argument("--output", "-o", help="write output here instead of stdout")
+    va.set_defaults(func=_cmd_variants)
+
+    vp = sub.add_parser(
+        "validate-passage",
+        help="score a verse passage on separate evidence criteria against a reference corpus",
+    )
+    vp.add_argument("path", help="passage file (plain lines or ref<TAB>text rows), or - for stdin")
+    vp.add_argument(
+        "--corpus",
+        default="corpus/chaucer_gp_skeat.txt",
+        help="reference corpus (default: corpus/chaucer_gp_skeat.txt)",
+    )
+    vp.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    vp.add_argument("--format", choices=["text", "json"], default="text")
+    vp.add_argument("--output", "-o", help="write output here instead of stdout")
+    vp.set_defaults(func=_cmd_validate_passage)
     return parser
 
 
