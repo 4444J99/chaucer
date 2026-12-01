@@ -85,10 +85,10 @@ out by Ten Brink (1884) and are the basis of Skeat's and later editors' scansion
 
 *Implemented.* The existing final -e scansion validator, unchanged: per line, syllable count,
 masculine or feminine verdict, and reasons for failure. Score: share of lines accepted. Corpus
-baseline: 652 of 860 lines (0.7581).
+baseline: 674 of 860 lines (0.7837).
 
 *Cannot show.* Stress pattern, caesura, headless or broken-backed lines, or any authorial quality.
-A quarter of Skeat's own text fails, so failure is not evidence of a bad line.
+More than a fifth of Skeat's own text fails, so failure is not evidence of a bad line.
 
 ### 2.2 Final -e
 
@@ -97,7 +97,7 @@ infinitives, weak preterites) and is metrically live; its correct use is one of 
 tests of a writer's command of Chaucer's English.
 
 *Implemented.* (a) What the validator did with each final -e (sounded, elided before a vowel,
-elided before weak h, kept at line end) and the sounded -e rate per line (corpus: 0.3628).
+elided before weak h, kept at line end) and the sounded -e rate per line (corpus: 0.3488).
 (b) A spelling check: for each word whose -e matters (it has a final -e, or the corpus has the
 same word with one), whether the passage's spelling is one the corpus uses; words the corpus
 spells only the other way are listed. Score: share of such tokens consistent with the corpus.
