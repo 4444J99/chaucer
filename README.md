@@ -46,7 +46,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
 | Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
-| Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key) | `chaucer.reader`, `chaucer.speech` | implemented (mechanical approximation) |
+| Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key; a word panel with gloss, part of speech, senses, other lines, rhyme and scansion in the line, by mouse, touch or keyboard; report of unglossed words) | `chaucer.reader`, `chaucer.speech`, `corpus/reader/unglossed.tsv` | implemented (mechanical approximation) |
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.18% of tokens) |
 | Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (70 entries over 24 tales; 10 pilgrims) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
@@ -180,6 +180,35 @@ Each verse line shows:
 - the metrical verdict (10, or 11 with a feminine ending), with the reason when a line fails;
 - a play button.
 
+Selecting a word opens a panel at the foot of the page, built from the glossary, the rhyme index
+and the scansion of that line:
+
+- **gloss**: the lemma, part of speech and every sense the glossary gives (a form with homographs,
+  such as *dede* "deed; dead" or *rote* "root; rote", lists each sense and says that lemma and part
+  of speech are not given); a form the glossary does not gloss says so and links the report of
+  unglossed words (below), with no guess;
+- **in this line**: the word's IPA as spoken here, with a silent schwa struck out, its marks in
+  the syllable pattern, which syllable bears the lexical stress (or that it is a monosyllable,
+  whose stress is not checked), and what happened to its final -e (sounded, elided before a vowel
+  or an h, kept at the line end, or none);
+- **rhymes with**: for the last word of a rhyming line, each partner line (linked), the rhyme
+  sound and the pair's kind from `chaucer rhyme-index`, and the word's rhyme evidence for its final
+  -e across the texts read;
+- **other lines here**: links to the other lines of the text with the same form (the first 50, then
+  a count and the printable glossary), and **elsewhere**: each other text that uses the form, with
+  its number of lines and a link to its first line there.
+
+It works by mouse, touch and keyboard: click or tap a word; or Tab to the text, move from word to
+word with the arrow keys (Up and Down change line, Home and End go to the ends of the line), open
+the panel with Enter or Space and close it with Escape or its Close button. Only one word is a Tab
+stop at a time, so Tab still moves through the page. Everything the panel shows is embedded in the
+page (about 0.5-1 MB of data per long text): nothing is fetched.
+
+`corpus/reader/unglossed.tsv` lists every word form the pages show that the glossary does not
+gloss, most frequent first (form, tokens, lines, tokens per text, first line): 8,998 of the 9,657
+forms, 33,879 of 136,519 tokens. It is the worklist for the glossary seed. The index page gives
+the count per text and the totals.
+
 A phoneme key at the foot of each page lists every sound the page uses, with an articulatory
 description, the first word in the text that uses it, and a button that plays that word. The page
 can be read without sound.
@@ -271,8 +300,10 @@ these shares.
   with every form, its gloss or the verification mark, and the refs of every line it occurs on.
 - `chaucer gloss WORD...`: a lookup for any spelling that normalises to a corpus form. It gives
   the gloss (or says the form needs verification) and the lines; `--format json` gives the entry.
-- In the read-aloud pages, hovering over a word shows its gloss and tapping a word shows it in a
-  bar at the foot of the page. Each page embeds only the glosses for its own forms.
+- In the read-aloud pages, hovering over a word shows its gloss, and selecting it (click, tap or
+  keyboard) opens the word panel with its senses, part of speech, other lines, rhyme and scansion
+  in that line (see *Reading aloud*). Each page embeds only the data for its own forms;
+  `corpus/reader/unglossed.tsv` lists every form without a gloss.
 
 To add a gloss, add a row to the seed once you are sure of it, then rerun `chaucer glossary` and
 `chaucer read-aloud`. Tests check the committed files against a fresh build.
@@ -1370,6 +1401,14 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-01 the reader's word panel passed `ruff check .`, `ruff format --check .` and all
+1027 tests locally on Python 3.11 with `PYTHONPATH=src python3 -m pytest -q`; its pure function
+ran under Node 22 on the committed General Prologue page's data. In headless Chromium, on an
+emulated iPhone 13 a tap on GP.2 *droghte* showed the not-glossed note, its elided -e and its
+other lines, and a tap on GP.1 *sote* its rhyme with *rote* (GP.2); at desktop width Tab, the
+arrow keys, End and Enter opened GP.2 *rote* with its two senses, and Escape closed the panel and
+kept the focus on the word; no horizontal scroll, no script errors and no network requests.
 
 On 2026-12-01 the vocabulary study lists passed `ruff check .`, `ruff format --check .` and all
 1002 tests locally on Python 3.11 with `PYTHONPATH=src pytest -q`. Every committed list agrees
