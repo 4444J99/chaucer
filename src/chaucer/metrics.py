@@ -375,19 +375,32 @@ def build(
     if not texts:
         raise MetricsError("no texts")
     lex = merge(lexicon)
+    raws = []
+    for text_id, lines, report, data in texts:
+        _check_fresh(text_id, report, data)
+        raws.append((text_id, report["source"]["file"], _counts(lines, report, lex, text_id)))
+    return _assemble(raws, list(LIMITS))
+
+
+def _check_fresh(text_id: str, report: dict[str, Any], data: bytes) -> None:
+    if report["source"]["sha256"] != hashlib.sha256(data).hexdigest():
+        raise MetricsError(f"{text_id}: the report is stale (its SHA-256 is not the text's)")
+
+
+def _assemble(raws: list[tuple[str, str, dict[str, Any]]], limits: list[str]) -> dict[str, Any]:
+    """The profile of ``(id, file, raw counts)`` units: their metrics, the pooled corpus figures,
+    the spread of the unit values and how each unit differs."""
+    ids = [r[0] for r in raws]
     per_text: dict[str, Any] = {}
     pooled: Counter[str] = Counter()
     all_raw = {"counts": pooled, "rhyme_words": [], "repeated": 0, "pairs": 0, "identical": 0}
-    for text_id, lines, report, data in texts:
-        if report["source"]["sha256"] != hashlib.sha256(data).hexdigest():
-            raise MetricsError(f"{text_id}: the report is stale (its SHA-256 is not the text's)")
-        raw = _counts(lines, report, lex, text_id)
+    for text_id, file, raw in raws:
         pooled.update(raw["counts"])
         all_raw["repeated"] += raw["repeated"]
         all_raw["pairs"] += raw["pairs"]
         all_raw["identical"] += raw["identical"]
         per_text[text_id] = {
-            "file": report["source"]["file"],
+            "file": file,
             "verse_lines": raw["counts"]["lines"],
             "rhyme_positions": len(raw["rhyme_words"]),
             "rhyme_pairs": raw["pairs"],
@@ -463,7 +476,7 @@ def build(
             "deviation",
             "corpus": "pooled counts over all texts; the windowed rhyme repetition is the mean "
             "of the texts' values weighted by their number of windows",
-            "limits": list(LIMITS),
+            "limits": limits,
         },
         "corpus": {
             "verse_lines": pooled["lines"],
@@ -475,6 +488,69 @@ def build(
         },
         "by_text": per_text,
     }
+
+
+def _merge(raws: list[dict[str, Any]]) -> dict[str, Any]:
+    """Pool the raw counts of several texts' lines: counts and pairs add, rhyme words run on in
+    order, and repetition stays counted within each text."""
+    counts: Counter[str] = Counter()
+    out: dict[str, Any] = {"rhyme_words": [], "repeated": 0, "pairs": 0, "identical": 0}
+    for raw in raws:
+        counts.update(raw["counts"])
+        out["rhyme_words"] += raw["rhyme_words"]
+        for key in ("repeated", "pairs", "identical"):
+            out[key] += raw[key]
+    out["counts"] = dict(counts)
+    return out
+
+
+def build_groups(
+    texts: list[tuple[str, list[CorpusLine], dict[str, Any], bytes]],
+    group_of: Any,
+    order: list[str],
+    limits: list[str],
+    lexicon: Lexicon | None = None,
+) -> dict[str, Any]:
+    """The same profile with groups of lines as its units instead of texts.
+
+    ``texts`` are as for :func:`build` (each report must match its text); ``group_of(text_id,
+    line)`` names the group of each verse line, and every line of a part must fall in one group
+    (so couplets and stanzas stay whole). ``order`` lists the groups in the order to report them;
+    a group with no lines is an error, and so is a line in a group not in ``order``. Each group's
+    counts pool its lines from every text; repetition of rhyme words is counted within a text.
+    """
+    if not texts:
+        raise MetricsError("no texts")
+    ids = [t[0] for t in texts]
+    if dupes := sorted({t for t in ids if ids.count(t) > 1}):
+        raise MetricsError(f"two inputs have the same text id: {dupes}")
+    if "all" in order:
+        raise MetricsError("group id 'all' is reserved for the corpus figures")
+    lex = merge(lexicon)
+    pieces: dict[str, list[dict[str, Any]]] = {g: [] for g in order}
+    files: dict[str, list[str]] = {g: [] for g in order}
+    for text_id, lines, report, data in texts:
+        _check_fresh(text_id, report, data)
+        if [ln.ref for ln in lines] != [row["ref"] for row in report["lines"]]:
+            raise MetricsError(f"{text_id}: the report's lines are not the text's verse lines")
+        rows = {row["ref"]: row for row in report["lines"]}
+        chosen: dict[str, list[CorpusLine]] = {}
+        for _part, run in runs(lines):
+            groups = {group_of(text_id, ln) for ln in run}
+            if len(groups) != 1:
+                raise MetricsError(f"{text_id}: part {_part} falls in groups {sorted(groups)}")
+            group = groups.pop()
+            if group not in pieces:
+                raise MetricsError(f"{text_id}: group {group!r} is not in the order")
+            chosen.setdefault(group, []).extend(run)
+        for group, sub in chosen.items():
+            sub_report = {"lines": [rows[ln.ref] for ln in sub]}
+            pieces[group].append(_counts(sub, sub_report, lex, text_id))
+            files[group].append(report["source"]["file"])
+    if empty := [g for g in order if not pieces[g]]:
+        raise MetricsError(f"groups with no lines: {empty}")
+    raws = [(g, ", ".join(files[g]), _merge(pieces[g])) for g in order]
+    return _assemble(raws, limits)
 
 
 def dumps(profile: dict[str, Any]) -> str:
@@ -538,24 +614,40 @@ tr.all td{font-weight:bold;border-top:2px solid var(--fg)}
 MARK_Z = 1.5
 
 
-def render_html(profile: dict[str, Any], titles: dict[str, str] | None = None) -> str:
-    """Self-contained HTML page: the comparison table, each text's differences, the methods."""
+def render_html(
+    profile: dict[str, Any],
+    titles: dict[str, str] | None = None,
+    *,
+    title: str = "Metrical profile",
+    intro: str | None = None,
+    extra: str = "",
+) -> str:
+    """Self-contained HTML page: the comparison table, each text's differences, the methods.
+
+    ``title`` and ``intro`` (HTML) replace the heading and the opening paragraph, and ``extra``
+    (HTML) is inserted after the comparison table, for a profile whose units are not the Tales.
+    """
     esc = html.escape
     titles = titles or {}
     corpus = profile["corpus"]
     labels = {m.key: m.label for m in METRICS}
+    if intro is None:
+        intro = (
+            f"The same measurements for each of the {len(profile['texts'])} texts of Skeat's "
+            f"<i>Canterbury Tales</i> ({corpus['verse_lines']} verse lines; prose is not "
+            "scanned), and how each text differs from the corpus. Measurements only: each is "
+            'defined under <a href="#methods">Methods</a> with its limits, and none is a '
+            "judgement of the verse. The validator counts syllables and final -e; it does not "
+            "test stress."
+        )
     parts = [
         "<!doctype html>",
         '<html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        "<title>Metrical profile</title>",
+        f"<title>{esc(title)}</title>",
         f"<style>{_CSS}</style></head><body><main>",
-        "<h1>Metrical profile</h1>",
-        f'<p class="muted">The same measurements for each of the {len(profile["texts"])} texts '
-        f"of Skeat's <i>Canterbury Tales</i> ({corpus['verse_lines']} verse lines; prose is not "
-        "scanned), and how each text differs from the corpus. Measurements only: each is defined "
-        'under <a href="#methods">Methods</a> with its limits, and none is a judgement of the '
-        "verse. The validator counts syllables and final -e; it does not test stress.</p>",
+        f"<h1>{esc(title)}</h1>",
+        f'<p class="muted">{intro}</p>',
         "<h2>Comparison</h2>",
         f'<p class="muted">Percentages of each metric\'s denominator. A shaded cell lies '
         f"{MARK_Z} or more standard deviations of the text values above (warm) or below (cool) "
@@ -596,6 +688,8 @@ def render_html(profile: dict[str, Any], titles: dict[str, str] | None = None) -
         )
         + "</tr></tbody></table></div>"
     )
+    if extra:
+        parts.append(extra)
 
     parts += [
         "<h2>How each text differs</h2>",

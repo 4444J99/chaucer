@@ -1,0 +1,852 @@
+# Geoffrey Chaucer, the short poems: Skeat's Minor Poems I, II and VIII-XX, 790 lines in fifteen
+# parts, each numbered from 1 as Skeat numbers it: ABC (An A. B. C., 184), Pity (The Compleynte
+# unto Pite, 119), Adam (Chaucers Wordes unto Adam, his owne Scriveyn, 7), FormAge (The Former Age,
+# 64), Fort (Fortune, 79), MercB (Merciles Beaute: a triple roundel, 39), Ros (To Rosemounde,
+# 24), Truth (28), Gent (Gentilesse, 21), Sted (Lak of Stedfastnesse, 28), Scog (Lenvoy de Chaucer
+# a Scogan, 49), Buk (Lenvoy de Chaucer a Bukton, 32), Ven (The Compleynt of Venus, 82), Purse
+# (The Compleint of Chaucer to his empty Purse, 26) and Prov (Proverbs, 8). Left out: the long
+# poems (III The Book of the Duchesse, IV The Compleynt of Mars, V The Parlement of Foules, VII
+# Anelida and Arcite); VI A Compleint to his Lady, whose terza rima rhymes across stanzas and which
+# Skeat prints imperfect; and XXI-XXIII, his appendix of poems not certainly Chaucer's. Not part of
+# the Canterbury Tales: read by name, like chaucer_tc1_skeat.txt.
+# Edition: W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 1, Romaunt of the Rose;
+# Minor Poems, 2nd ed., Oxford: Clarendon Press, 1899. Public domain (Chaucer d. 1400; edition
+# 1899). Obtained verbatim from Project Gutenberg #43089 via the GITenberg mirror:
+#   https://github.com/GITenberg/Chaucer-s-Works-Volume-1--of-7----Romaunt-of-the-Rose--Minor-Poems_43089
+#   file 43089-8.txt at commit e53a707b645977b90d1cb95da3c11a8cfda1f98d, retrieved 2026-12-01
+#   (SHA-256 25a7736f1c70f8b9a9d05dfb226184a0c8af99a4007275e0d527b74bbbf1f0ed).
+# Extracted by scripts/extract_skeat_minor.py, section short (indent, right-margin line numbers,
+# headings, the French originals Skeat prints beside the ABC and Venus, the subtitle of Fortune,
+# the closing rubric of Pity and the apparatus removed; text otherwise unchanged, including
+# Skeat's spelling, diaeresis, punctuation, paragraph marks (¶), italics marked _thus_ (the
+# roundels' refrains, which he prints in full) and bracketed editorial insertions). Forms: rhyme
+# royal (ababbcc) for Pity, Adam, Truth, Gent, Sted and Scog; the eight-line ballade stanza
+# ababbcbc, the Monk's stanza, for ABC, FormAge, Ros and Buk; and "lyric" parts whose stanzas are
+# declared one by one with their scheme and feet: Fortune's nine ballade stanzas and its
+# seven-line envoy (ababbab), the three thirteen-line roundels of Merciles Beaute
+# (abbabababbabb), Venus's nine stanzas ababbccb and its ten-line envoy (aabaabbaab), Purse's
+# three rhyme-royal stanzas and five-line envoy (aabba), and the two tetrameter quatrains of the
+# Proverbs (abab).
+# Format: ref<TAB>text
+# form: lyric Fort MercB Ven Purse Prov
+# form: monk_stanza ABC FormAge Ros Buk
+# form: rhyme_royal Pity Adam Truth Gent Sted Scog
+# stanza: Fort.1 ababbcbc 55555555
+# stanza: Fort.9 ababbcbc 55555555
+# stanza: Fort.17 ababbcbc 55555555
+# stanza: Fort.25 ababbcbc 55555555
+# stanza: Fort.33 ababbcbc 55555555
+# stanza: Fort.41 ababbcbc 55555555
+# stanza: Fort.49 ababbcbc 55555555
+# stanza: Fort.57 ababbcbc 55555555
+# stanza: Fort.65 ababbcbc 55555555
+# stanza: Fort.73 ababbab 5555555
+# stanza: MercB.1 abbabababbabb 5555555555555
+# stanza: MercB.14 abbabababbabb 5555555555555
+# stanza: MercB.27 abbabababbabb 5555555555555
+# stanza: Ven.1 ababbccb 55555555
+# stanza: Ven.9 ababbccb 55555555
+# stanza: Ven.17 ababbccb 55555555
+# stanza: Ven.25 ababbccb 55555555
+# stanza: Ven.33 ababbccb 55555555
+# stanza: Ven.41 ababbccb 55555555
+# stanza: Ven.49 ababbccb 55555555
+# stanza: Ven.57 ababbccb 55555555
+# stanza: Ven.65 ababbccb 55555555
+# stanza: Ven.73 aabaabbaab 5555555555
+# stanza: Purse.1 ababbcc 5555555
+# stanza: Purse.8 ababbcc 5555555
+# stanza: Purse.15 ababbcc 5555555
+# stanza: Purse.22 aabba 55555
+# stanza: Prov.1 abab 4444
+# stanza: Prov.5 abab 4444
+ABC.1	Almighty and al merciable quene,
+ABC.2	To whom that al this world fleeth for socour,
+ABC.3	To have relees of sinne, sorwe and tene,
+ABC.4	Glorious virgine, of alle floures flour,
+ABC.5	To thee I flee, confounded in erreur!
+ABC.6	Help and releve, thou mighty debonaire,
+ABC.7	Have mercy on my perilous langour!
+ABC.8	Venquisshed me hath my cruel adversaire.
+ABC.9	Bountee so fix hath in thyn herte his tente,
+ABC.10	That wel I wot thou wolt my socour be,
+ABC.11	Thou canst not warne him that, with good entente,
+ABC.12	Axeth thyn help. Thyn herte is ay so free,
+ABC.13	Thou art largesse of pleyn felicitee,
+ABC.14	Haven of refut, of quiete and of reste.
+ABC.15	Lo, how that theves seven chasen me!
+ABC.16	Help, lady bright, er that my ship to-breste!
+ABC.17	Comfort is noon, but in yow, lady dere,
+ABC.18	For lo, my sinne and my confusioun,
+ABC.19	Which oughten not in thy presence appere,
+ABC.20	Han take on me a grevous accioun
+ABC.21	Of verrey right and desperacioun;
+ABC.22	And, as by right, they mighten wel sustene
+ABC.23	That I were worthy my dampnacioun,
+ABC.24	Nere mercy of you, blisful hevene quene.
+ABC.25	Doute is ther noon, thou queen of misericorde,
+ABC.26	That thou nart cause of grace and mercy here;
+ABC.27	God vouched sauf thurgh thee with us tacorde.
+ABC.28	For certes, Cristes blisful moder dere,
+ABC.29	Were now the bowe bent in swich manere,
+ABC.30	As it was first, of Iustice and of yre,
+ABC.31	The rightful God nolde of no mercy here;
+ABC.32	But thurgh thee han we grace, as we desyre.
+ABC.33	Ever hath myn hope of refut been in thee,
+ABC.34	For heer-biforn ful ofte, in many a wyse,
+ABC.35	Hast thou to misericorde receyved me.
+ABC.36	But mercy, lady, at the grete assyse,
+ABC.37	Whan we shul come bifore the hye Iustyse!
+ABC.38	So litel fruit shal thanne in me be founde,
+ABC.39	That, but thou er that day me wel chastyse,
+ABC.40	Of verrey right my werk me wol confounde.
+ABC.41	Fleeing, I flee for socour to thy tente
+ABC.42	Me for to hyde from tempest ful of drede,
+ABC.43	Biseching you that ye you not absente,
+ABC.44	Though I be wikke. O help yit at this nede!
+ABC.45	Al have I been a beste in wille and dede,
+ABC.46	Yit, lady, thou me clothe with thy grace.
+ABC.47	Thyn enemy and myn--lady, tak hede,
+ABC.48	Un-to my deth in poynt is me to chace.
+ABC.49	Glorious mayde and moder, which that never
+ABC.50	Were bitter, neither in erthe nor in see,
+ABC.51	But ful of swetnesse and of mercy ever,
+ABC.52	Help that my fader be not wroth with me!
+ABC.53	Spek thou, for I ne dar not him y-see.
+ABC.54	So have I doon in erthe, allas ther-whyle!
+ABC.55	That certes, but-if thou my socour be,
+ABC.56	To stink eterne he wol my gost exyle.
+ABC.57	He vouched sauf, tel him, as was his wille,
+ABC.58	Bicome a man, to have our alliaunce,
+ABC.59	And with his precious blood he wroot the bille
+ABC.60	Up-on the crois, as general acquitaunce,
+ABC.61	To every penitent in ful creaunce;
+ABC.62	And therfor, lady bright, thou for us praye.
+ABC.63	Than shalt thou bothe stinte al his grevaunce,
+ABC.64	And make our foo to failen of his praye.
+ABC.65	I wot it wel, thou wolt ben our socour,
+ABC.66	Thou art so ful of bountee, in certeyn.
+ABC.67	For, whan a soule falleth in errour,
+ABC.68	Thy pitee goth and haleth him ayeyn.
+ABC.69	Than makest thou his pees with his sovereyn,
+ABC.70	And bringest him out of the crooked strete.
+ABC.71	Who-so thee loveth he shal not love in veyn,
+ABC.72	That shal he finde, as he the lyf shal lete.
+ABC.73	Kalenderes enlumined ben they
+ABC.74	That in this world ben lighted with thy name,
+ABC.75	And who-so goth to you the righte wey,
+ABC.76	Him thar not drede in soule to be lame.
+ABC.77	Now, queen of comfort, sith thou art that same
+ABC.78	To whom I seche for my medicyne,
+ABC.79	Lat not my foo no more my wounde entame,
+ABC.80	Myn hele in-to thyn hand al I resigne.
+ABC.81	Lady, thy sorwe can I not portreye
+ABC.82	Under the cros, ne his grevous penaunce.
+ABC.83	But, for your bothes peynes, I you preye,
+ABC.84	Lat not our alder foo make his bobaunce,
+ABC.85	That he hath in his listes of mischaunce
+ABC.86	Convict that ye bothe have bought so dere.
+ABC.87	As I seide erst, thou ground of our substaunce,
+ABC.88	Continue on us thy pitous eyen clere!
+ABC.89	Moises, that saugh the bush with flaumes rede
+ABC.90	Brenninge, of which ther never a stikke brende,
+ABC.91	Was signe of thyn unwemmed maidenhede.
+ABC.92	Thou art the bush on which ther gan descende
+ABC.93	The Holy Gost, the which that Moises wende
+ABC.94	Had ben a-fyr; and this was in figure.
+ABC.95	Now lady, from the fyr thou us defende
+ABC.96	Which that in helle eternally shal dure.
+ABC.97	Noble princesse, that never haddest pere,
+ABC.98	Certes, if any comfort in us be,
+ABC.99	That cometh of thee, thou Cristes moder dere,
+ABC.100	We han non other melodye or glee
+ABC.101	Us to reioyse in our adversitee,
+ABC.102	Ne advocat noon that wol and dar so preye
+ABC.103	For us, and that for litel hyre as ye,
+ABC.104	That helpen for an Ave-Marie or tweye.
+ABC.105	O verrey light of eyen that ben blinde,
+ABC.106	O verrey lust of labour and distresse,
+ABC.107	O tresorere of bountee to mankinde,
+ABC.108	Thee whom God chees to moder for humblesse!
+ABC.109	From his ancille he made thee maistresse
+ABC.110	Of hevene and erthe, our bille up for to bede.
+ABC.111	This world awaiteth ever on thy goodnesse,
+ABC.112	For thou ne failest never wight at nede.
+ABC.113	Purpos I have sum tyme for tenquere,
+ABC.114	Wherfore and why the Holy Gost thee soughte,
+ABC.115	Whan Gabrielles vois cam to thyn ere.
+ABC.116	He not to werre us swich a wonder wroughte,
+ABC.117	But for to save us that he sithen boughte.
+ABC.118	Than nedeth us no wepen us for to save,
+ABC.119	But only ther we did not, as us oughte,
+ABC.120	Do penitence, and mercy axe and have.
+ABC.121	Queen of comfort, yit whan I me bithinke
+ABC.122	That I agilt have bothe, him and thee,
+ABC.123	And that my soule is worthy for to sinke,
+ABC.124	Allas, I, caitif, whider may I flee?
+ABC.125	Who shal un-to thy sone my mene be?
+ABC.126	Who, but thy-self, that art of pitee welle?
+ABC.127	Thou hast more reuthe on our adversitee
+ABC.128	Than in this world mighte any tunge telle.
+ABC.129	Redresse me, moder, and me chastyse,
+ABC.130	For, certeynly, my fadres chastisinge
+ABC.131	That dar I nought abyden in no wyse:
+ABC.132	So hidous is his rightful rekeninge.
+ABC.133	Moder, of whom our mercy gan to springe,
+ABC.134	Beth ye my Iuge and eek my soules leche;
+ABC.135	For ever in you is pitee haboundinge
+ABC.136	To ech that wol of pitee you biseche.
+ABC.137	Soth is, that God ne graunteth no pitee
+ABC.138	With-oute thee; for God, of his goodnesse,
+ABC.139	Foryiveth noon, but it lyke un-to thee.
+ABC.140	He hath thee maked vicaire and maistresse
+ABC.141	Of al the world, and eek governeresse
+ABC.142	Of hevene, and he represseth his Iustyse
+ABC.143	After thy wille, and therefore in witnesse
+ABC.144	He hath thee crouned in so ryal wyse.
+ABC.145	Temple devout, ther god hath his woninge.
+ABC.146	Fro which these misbileved pryved been,
+ABC.147	To you my soule penitent I bringe.
+ABC.148	Receyve me! I can no ferther fleen!
+ABC.149	With thornes venimous, O hevene queen,
+ABC.150	For which the erthe acursed was ful yore,
+ABC.151	I am so wounded, as ye may wel seen,
+ABC.152	That I am lost almost;--it smert so sore.
+ABC.153	Virgine, that art so noble of apparaile,
+ABC.154	And ledest us in-to the hye tour
+ABC.155	Of Paradys, thou me wisse and counsaile,
+ABC.156	How I may have thy grace and thy socour;
+ABC.157	Al have I been in filthe and in errour.
+ABC.158	Lady, un-to that court thou me aiourne
+ABC.159	That cleped is thy bench, O fresshe flour!
+ABC.160	Ther-as that mercy ever shal soiourne.
+ABC.161	Xristus, thy sone, that in this world alighte,
+ABC.162	Up-on the cros to suffre his passioun,
+ABC.163	And eek, that Longius his herte pighte,
+ABC.164	And made his herte blood to renne adoun;
+ABC.165	And al was this for my salvacioun;
+ABC.166	And I to him am fals and eek unkinde,
+ABC.167	And yit he wol not my dampnacioun--
+ABC.168	This thanke I you, socour of al mankinde.
+ABC.169	Ysaac was figure of his deeth, certeyn,
+ABC.170	That so fer-forth his fader wolde obeye
+ABC.171	That him ne roughte no-thing to be slayn;
+ABC.172	Right so thy sone list, as a lamb, to deye.
+ABC.173	Now lady, ful of mercy, I you preye,
+ABC.174	Sith he his mercy mesured so large,
+ABC.175	Be ye not skant; for alle we singe and seye
+ABC.176	That ye ben from vengeaunce ay our targe.
+ABC.177	Zacharie you clepeth the open welle
+ABC.178	To wasshe sinful soule out of his gilt.
+ABC.179	Therfore this lessoun oughte I wel to telle
+ABC.180	That, nere thy tender herte, we weren spilt.
+ABC.181	Now lady brighte, sith thou canst and wilt
+ABC.182	Ben to the seed of Adam merciable,
+ABC.183	So bring us to that palais that is bilt
+ABC.184	To penitents that ben to mercy able. Amen.
+Pity.1	Pite, that I have sought so yore ago,
+Pity.2	With herte sore, and ful of besy peyne,
+Pity.3	That in this world was never wight so wo
+Pity.4	With-oute dethe; and, if I shal not feyne,
+Pity.5	My purpos was, to Pite to compleyne
+Pity.6	Upon the crueltee and tirannye
+Pity.7	Of Love, that for my trouthe doth me dye.
+Pity.8	And when that I, by lengthe of certeyn yeres,
+Pity.9	Had ever in oon a tyme sought to speke,
+Pity.10	To Pite ran I, al bespreynt with teres,
+Pity.11	To preyen hir on Crueltee me awreke.
+Pity.12	But, er I might with any worde out-breke,
+Pity.13	Or tellen any of my peynes smerte,
+Pity.14	I fond hir deed, and buried in an herte.
+Pity.15	Adoun I fel, when that I saugh the herse,
+Pity.16	Deed as a stoon, whyl that the swogh me laste;
+Pity.17	But up I roos, with colour ful diverse,
+Pity.18	And pitously on hir myn yën caste,
+Pity.19	And ner the corps I gan to presen faste,
+Pity.20	And for the soule I shoop me for to preye;
+Pity.21	I nas but lorn; ther nas no more to seye.
+Pity.22	Thus am I slayn, sith that Pite is deed;
+Pity.23	Allas! that day! that ever hit shulde falle!
+Pity.24	What maner man dar now holde up his heed?
+Pity.25	To whom shal any sorwful herte calle?
+Pity.26	Now Crueltee hath cast to sleen us alle,
+Pity.27	In ydel hope, folk redelees of peyne--
+Pity.28	Sith she is deed--to whom shul we compleyne?
+Pity.29	But yet encreseth me this wonder newe,
+Pity.30	That no wight woot that she is deed, but I;
+Pity.31	So many men as in hir tyme hir knewe,
+Pity.32	And yet she dyed not so sodeynly;
+Pity.33	For I have sought hir ever ful besily
+Pity.34	Sith first I hadde wit or mannes mynde;
+Pity.35	But she was deed, er that I coude hir fynde.
+Pity.36	Aboute hir herse ther stoden lustily,
+Pity.37	Withouten any wo, as thoughte me,
+Pity.38	Bountee parfit, wel armed and richely,
+Pity.39	And fresshe Beautee, Lust, and Iolitee,
+Pity.40	Assured Maner, Youthe, and Honestee,
+Pity.41	Wisdom, Estaat, [and] Dreed, and Governaunce,
+Pity.42	Confedred bothe by bonde and alliaunce.
+Pity.43	A compleynt hadde I, writen, in myn hond,
+Pity.44	For to have put to Pite as a bille,
+Pity.45	But whan I al this companye ther fond,
+Pity.46	That rather wolden al my cause spille
+Pity.47	Than do me help, I held my pleynte stille;
+Pity.48	For to that folk, withouten any faile,
+Pity.49	Withoute Pite may no bille availe.
+Pity.50	Then leve I al thise virtues, sauf Pite,
+Pity.51	Keping the corps, as ye have herd me seyn,
+Pity.52	Confedred alle by bonde of Crueltee,
+Pity.53	And been assented that I shal be sleyn.
+Pity.54	And I have put my compleynt up ageyn;
+Pity.55	For to my foos my bille I dar not shewe,
+Pity.56	Theffect of which seith thus, in wordes fewe:--
+Pity.57	¶ 'Humblest of herte, hyest of reverence,
+Pity.58	Benigne flour, coroune of vertues alle,
+Pity.59	Sheweth unto your rial excellence
+Pity.60	Your servaunt, if I durste me so calle,
+Pity.61	His mortal harm, in which he is y-falle,
+Pity.62	And noght al only for his evel fare,
+Pity.63	But for your renoun, as he shal declare.
+Pity.64	Hit stondeth thus: your contraire, Crueltee,
+Pity.65	Allyed is ageynst your regalye
+Pity.66	Under colour of womanly Beautee,
+Pity.67	For men [ne] shuld not knowe hir tirannye,
+Pity.68	With Bountee, Gentilesse, and Curtesye,
+Pity.69	And hath depryved you now of your place
+Pity.70	That hight "Beautee, apertenant to Grace."
+Pity.71	For kyndly, by your heritage right,
+Pity.72	Ye been annexed ever unto Bountee;
+Pity.73	And verrayly ye oughte do your might
+Pity.74	To helpe Trouthe in his adversitee.
+Pity.75	Ye been also the coroune of Beautee;
+Pity.76	And certes, if ye wanten in thise tweyne,
+Pity.77	The world is lore; ther nis no more to seyne.
+Pity.78	¶ 'Eek what availeth Maner and Gentilesse
+Pity.79	Withoute you, benigne creature?
+Pity.80	Shal Crueltee be your governeresse?
+Pity.81	Allas! what herte may hit longe endure?
+Pity.82	Wherfor, but ye the rather take cure
+Pity.83	To breke that perilous alliaunce,
+Pity.84	Ye sleen hem that ben in your obeisaunce.
+Pity.85	'And further over, if ye suffre this,
+Pity.86	Your renoun is fordo than in a throwe;
+Pity.87	Ther shal no man wite wel what Pite is.
+Pity.88	Allas! that your renoun shuld be so lowe!
+Pity.89	Ye be than fro your heritage y-throwe
+Pity.90	By Crueltee, that occupieth your place;
+Pity.91	And we despeired, that seken to your grace.
+Pity.92	Have mercy on me, thou Herenus quene,
+Pity.93	That you have sought so tenderly and yore;
+Pity.94	Let som streem of your light on me be sene
+Pity.95	That love and drede you, ay lenger the more.
+Pity.96	For, sothly for to seyne, I bere the sore,
+Pity.97	And, though I be not cunning for to pleyne,
+Pity.98	For goddes love, have mercy on my peyne!
+Pity.99	¶ 'My peyne is this, that what so I desire
+Pity.100	That have I not, ne no-thing lyk therto;
+Pity.101	And ever set Desire myn herte on fire;
+Pity.102	Eek on that other syde, wher-so I go,
+Pity.103	What maner thing that may encrese wo
+Pity.104	That have I redy, unsoght, everywhere;
+Pity.105	Me [ne] lakketh but my deth, and than my bere.
+Pity.106	What nedeth to shewe parcel of my peyne?
+Pity.107	Sith every wo that herte may bethinke
+Pity.108	I suffre, and yet I dar not to you pleyne;
+Pity.109	For wel I woot, al-though I wake or winke,
+Pity.110	Ye rekke not whether I flete or sinke.
+Pity.111	But natheles, my trouthe I shal sustene
+Pity.112	Unto my deth, and that shal wel be sene.
+Pity.113	This is to seyne, I wol be youres ever;
+Pity.114	Though ye me slee by Crueltee, your fo,
+Pity.115	Algate my spirit shal never dissever
+Pity.116	Fro your servyse, for any peyne or wo.
+Pity.117	Sith ye be deed--allas! that hit is so!--
+Pity.118	Thus for your deth I may wel wepe and pleyne
+Pity.119	With herte sore and ful of besy peyne.'
+Adam.1	Adam scriveyn, if ever it thee bifalle
+Adam.2	Boece or Troilus to wryten newe,
+Adam.3	Under thy lokkes thou most have the scalle,
+Adam.4	But after my making thou wryte trewe.
+Adam.5	So ofte a daye I mot thy werk renewe,
+Adam.6	Hit to correcte and eek to rubbe and scrape;
+Adam.7	And al is through thy negligence and rape.
+FormAge.1	A blisful lyf, a paisible and a swete
+FormAge.2	Ledden the peples in the former age;
+FormAge.3	They helde hem payed of fruites, that they ete,
+FormAge.4	Which that the feldes yave hem by usage;
+FormAge.5	They ne were nat forpampred with outrage;
+FormAge.6	Unknowen was the quern and eek the melle;
+FormAge.7	They eten mast, hawes, and swich pounage,
+FormAge.8	And dronken water of the colde welle.
+FormAge.9	Yit nas the ground nat wounded with the plough,
+FormAge.10	But corn up-sprong, unsowe of mannes hond,
+FormAge.11	The which they gniden, and eete nat half y-nough
+FormAge.12	No man yit knew the forwes of his lond;
+FormAge.13	No man the fyr out of the flint yit fond;
+FormAge.14	Un-korven and un-grobbed lay the vyne;
+FormAge.15	No man yit in the morter spyces grond
+FormAge.16	To clarre, ne to sause of galantyne.
+FormAge.17	No mader, welde, or wood no litestere
+FormAge.18	Ne knew; the flees was of his former hewe;
+FormAge.19	No flesh ne wiste offence of egge or spere;
+FormAge.20	No coyn ne knew man which was fals or trewe;
+FormAge.21	No ship yit karf the wawes grene and blewe;
+FormAge.22	No marchaunt yit ne fette outlandish ware;
+FormAge.23	No trompes for the werres folk ne knewe,
+FormAge.24	No toures heye, and walles rounde or square.
+FormAge.25	What sholde it han avayled to werreye?
+FormAge.26	Ther lay no profit, ther was no richesse,
+FormAge.27	But cursed was the tyme, I dar wel seye,
+FormAge.28	That men first dide hir swety bysinesse
+FormAge.29	To grobbe up metal, lurkinge in darknesse,
+FormAge.30	And in the riveres first gemmes soghte.
+FormAge.31	Allas! than sprong up al the cursednesse
+FormAge.32	Of covetyse, that first our sorwe broghte!
+FormAge.33	Thise tyraunts putte hem gladly nat in pres,
+FormAge.34	No wildnesse, ne no busshes for to winne
+FormAge.35	Ther poverte is, as seith Diogenes,
+FormAge.36	Ther as vitaile is eek so skars and thinne
+FormAge.37	That noght but mast or apples is ther-inne.
+FormAge.38	But, ther as bagges been and fat vitaile,
+FormAge.39	Ther wol they gon, and spare for no sinne
+FormAge.40	With al hir ost the cite for tassaile.
+FormAge.41	Yit were no paleis-chaumbres, ne non halles;
+FormAge.42	In caves and [in] wodes softe and swete
+FormAge.43	Slepten this blissed folk with-oute walles,
+FormAge.44	On gras or leves in parfit quiete.
+FormAge.45	No doun of fetheres, ne no bleched shete
+FormAge.46	Was kid to hem, but in seurtee they slepte;
+FormAge.47	Hir hertes were al oon, with-oute galles,
+FormAge.48	Everich of hem his feith to other kepte.
+FormAge.49	Unforged was the hauberk and the plate;
+FormAge.50	The lambish peple, voyd of alle vyce,
+FormAge.51	Hadden no fantasye to debate,
+FormAge.52	But ech of hem wolde other wel cheryce;
+FormAge.53	No pryde, non envye, non avaryce,
+FormAge.54	No lord, no taylage by no tyrannye;
+FormAge.55	Humblesse and pees, good feith, the emperice,
+FormAge.56	[Fulfilled erthe of olde curtesye.]
+FormAge.57	Yit was not Iupiter the likerous,
+FormAge.58	That first was fader of delicacye,
+FormAge.59	Come in this world; ne Nembrot, desirous
+FormAge.60	To reynen, had nat maad his toures hye.
+FormAge.61	Allas, allas! now may men wepe and crye!
+FormAge.62	For in our dayes nis but covetyse
+FormAge.63	[And] doublenesse, and tresoun and envye,
+FormAge.64	Poysoun, manslauhtre, and mordre in sondry wyse.
+Fort.1	This wrecched worldes transmutacioun,
+Fort.2	As wele or wo, now povre and now honour,
+Fort.3	With-outen ordre or wys discrecioun
+Fort.4	Governed is by Fortunes errour;
+Fort.5	But natheles, the lak of hir favour
+Fort.6	Ne may nat don me singen, though I dye,
+Fort.7	_Iay tout perdu mon temps et mon labour_:'
+Fort.8	For fynally, Fortune, I thee defye!
+Fort.9	Yit is me left the light of my resoun,
+Fort.10	To knowen frend fro fo in thy mirour.
+Fort.11	So muche hath yit thy whirling up and doun
+Fort.12	Y-taught me for to knowen in an hour.
+Fort.13	But trewely, no force of thy reddour
+Fort.14	To him that over him-self hath the maystrye!
+Fort.15	My suffisaunce shal be my socour:
+Fort.16	For fynally, Fortune, I thee defye!
+Fort.17	O Socrates, thou stedfast champioun,
+Fort.18	She never mighte be thy tormentour;
+Fort.19	Thou never dreddest hir oppressioun,
+Fort.20	Ne in hir chere founde thou no savour.
+Fort.21	Thou knewe wel deceit of hir colour,
+Fort.22	And that hir moste worshipe is to lye.
+Fort.23	I knowe hir eek a fals dissimulour:
+Fort.24	For fynally, Fortune, I thee defye!
+Fort.25	No man is wrecched, but him-self hit wene,
+Fort.26	And he that hath him-self hath suffisaunce.
+Fort.27	Why seystow thanne I am to thee so kene,
+Fort.28	That hast thy-self out of my governaunce?
+Fort.29	Sey thus: 'Graunt mercy of thyn haboundaunce
+Fort.30	That thou hast lent or this.' Why wolt thou stryve?
+Fort.31	What wostow yit, how I thee wol avaunce?
+Fort.32	And eek thou hast thy beste frend alyve!
+Fort.33	I have thee taught divisioun bi-twene
+Fort.34	Frend of effect, and frend of countenaunce;
+Fort.35	Thee nedeth nat the galle of noon hyene,
+Fort.36	That cureth eyen derke fro hir penaunce;
+Fort.37	Now seestow cleer, that were in ignoraunce.
+Fort.38	Yit halt thyn ancre, and yit thou mayst arryve
+Fort.39	Ther bountee berth the keye of my substaunce:
+Fort.40	And eek thou hast thy beste frend alyve.
+Fort.41	How many have I refused to sustene,
+Fort.42	Sin I thee fostred have in thy plesaunce!
+Fort.43	Woltow than make a statut on thy quene
+Fort.44	That I shal been ay at thyn ordinaunce?
+Fort.45	Thou born art in my regne of variaunce,
+Fort.46	Aboute the wheel with other most thou dryve.
+Fort.47	My lore is bet than wikke is thy grevaunce,
+Fort.48	And eek thou hast thy beste frend alyve.
+Fort.49	Thy lore I dampne, hit is adversitee.
+Fort.50	My frend maystow nat reven, blind goddesse!
+Fort.51	That I thy frendes knowe, I thanke hit thee.
+Fort.52	Tak hem agayn, lat hem go lye on presse!
+Fort.53	The negardye in keping hir richesse
+Fort.54	Prenostik is thou wolt hir tour assayle;
+Fort.55	Wikke appetyt comth ay before seknesse:
+Fort.56	In general, this reule may nat fayle.
+Fort.57	Thou pinchest at my mutabilitee,
+Fort.58	For I thee lente a drope of my richesse,
+Fort.59	And now me lyketh to with-drawe me.
+Fort.60	Why sholdestow my realtee oppresse?
+Fort.61	The see may ebbe and flowen more or lesse;
+Fort.62	The welkne hath might to shyne, reyne, or hayle;
+Fort.63	Right so mot I kythen my brotelnesse.
+Fort.64	In general, this reule may nat fayle.
+Fort.65	Lo, thexecucion of the magestee
+Fort.66	That al purveyeth of his rightwisnesse,
+Fort.67	That same thing 'Fortune' clepen ye,
+Fort.68	Ye blinde bestes, ful of lewednesse!
+Fort.69	The hevene hath propretee of sikernesse,
+Fort.70	This world hath ever resteles travayle;
+Fort.71	Thy laste day is ende of myn intresse:
+Fort.72	In general, this reule may nat fayle.
+Fort.73	Princes, I prey you of your gentilesse,
+Fort.74	Lat nat this man on me thus crye and pleyne,
+Fort.75	And I shal quyte you your bisinesse
+Fort.76	At my requeste, as three of you or tweyne;
+Fort.77	And, but you list releve him of his peyne,
+Fort.78	Preyeth his beste frend, of his noblesse,
+Fort.79	That to som beter estat he may atteyne.
+MercB.1	Your yën two wol slee me sodenly,
+MercB.2	I may the beautè of hem not sustene,
+MercB.3	So woundeth hit through-out my herte kene.
+MercB.4	And but your word wol helen hastily
+MercB.5	My hertes wounde, whyl that hit is grene,
+MercB.6	_Your yën two wol slee me sodenly,_
+MercB.7	_I may the beautè of hem not sustene_.
+MercB.8	Upon my trouthe I sey yow feithfully,
+MercB.9	That ye ben of my lyf and deeth the quene;
+MercB.10	For with my deeth the trouthe shal be sene.
+MercB.11	_Your yën two wol slee me sodenly,_
+MercB.12	_I may the beautè of hem not sustene,_
+MercB.13	_So woundeth hit through-out my herte kene._
+MercB.14	So hath your beautè fro your herte chaced
+MercB.15	Pitee, that me ne availeth not to pleyne;
+MercB.16	For Daunger halt your mercy in his cheyne.
+MercB.17	Giltles my deeth thus han ye me purchaced;
+MercB.18	I sey yow sooth, me nedeth not to feyne;
+MercB.19	_So hath your beautè fro your herte chaced_
+MercB.20	_Pitee, that me ne availeth not to pleyne_.
+MercB.21	Allas! that nature hath in yow compassed
+MercB.22	So greet beautè, that no man may atteyne
+MercB.23	To mercy, though he sterve for the peyne.
+MercB.24	_So hath your beautè fro your herte chaced_
+MercB.25	_Pitee, that me ne availeth not to pleyne;_
+MercB.26	_For Daunger halt your mercy in his cheyne._
+MercB.27	Sin I fro Love escaped am so fat,
+MercB.28	I never thenk to ben in his prison lene;
+MercB.29	Sin I am free, I counte him not a bene.
+MercB.30	He may answere, and seye this or that;
+MercB.31	I do no fors, I speke right as I mene.
+MercB.32	_Sin I fro Love escaped am so fat,_
+MercB.33	_I never thenk to ben in his prison lene._
+MercB.34	Love hath my name y-strike out of his sclat,
+MercB.35	And he is strike out of my bokes clene
+MercB.36	For ever-mo; [ther] is non other mene.
+MercB.37	_Sin I fro Love escaped am so fat,_
+MercB.38	_I never thenk to ben in his prison lene;_
+MercB.39	_Sin I am free, I counte him not a bene._
+Ros.1	Madame, ye ben of al beautè shryne
+Ros.2	As fer as cercled is the mappemounde;
+Ros.3	For as the cristal glorious ye shyne,
+Ros.4	And lyke ruby ben your chekes rounde.
+Ros.5	Therwith ye ben so mery and so iocounde,
+Ros.6	That at a revel whan that I see you daunce,
+Ros.7	It is an oynement unto my wounde,
+Ros.8	Thogh ye to me ne do no daliaunce.
+Ros.9	For thogh I wepe of teres ful a tyne,
+Ros.10	Yet may that wo myn herte nat confounde;
+Ros.11	Your seemly voys that ye so smal out-twyne
+Ros.12	Maketh my thoght in Ioye and blis habounde.
+Ros.13	So curteisly I go, with lovë bounde,
+Ros.14	That to my-self I sey, in my penaunce,
+Ros.15	Suffyseth me to love you, Rosemounde,
+Ros.16	Thogh ye to me ne do no daliaunce.
+Ros.17	Nas never pyk walwed in galauntyne
+Ros.18	As I in love am walwed and y-wounde;
+Ros.19	For which ful ofte I of my-self divyne
+Ros.20	That I am trewe Tristan the secounde.
+Ros.21	My love may not refreyd be nor afounde;
+Ros.22	I brenne ay in an amorous plesaunce.
+Ros.23	Do what you list, I wil your thral be founde,
+Ros.24	Thoghe ye to me ne do no daliaunce.
+Truth.1	Flee fro the prees, and dwelle with sothfastnesse,
+Truth.2	Suffyce unto thy good, though hit be smal;
+Truth.3	For hord hath hate, and climbing tikelnesse,
+Truth.4	Prees hath envye, and wele blent overal;
+Truth.5	Savour no more than thee bihove shal;
+Truth.6	Werk wel thy-self, that other folk canst rede;
+Truth.7	And trouthe shal delivere, hit is no drede.
+Truth.8	Tempest thee noght al croked to redresse,
+Truth.9	In trust of hir that turneth as a bal:
+Truth.10	Gret reste stant in litel besinesse;
+Truth.11	And eek be war to sporne ageyn an al;
+Truth.12	Stryve noght, as doth the crokke with the wal.
+Truth.13	Daunte thy-self, that dauntest otheres dede;
+Truth.14	And trouthe shal delivere, hit is no drede.
+Truth.15	That thee is sent, receyve in buxumnesse,
+Truth.16	The wrastling for this worlde axeth a fal.
+Truth.17	Her nis non hoom, her nis but wildernesse:
+Truth.18	Forth, pilgrim, forth! Forth, beste, out of thy stal!
+Truth.19	Know thy contree, look up, thank God of al;
+Truth.20	Hold the hye wey, and lat thy gost thee lede:
+Truth.21	And trouthe shal delivere, hit is no drede.
+Truth.22	Therfore, thou vache, leve thyn old wrecchednesse
+Truth.23	Unto the worlde; leve now to be thral;
+Truth.24	Crye him mercy, that of his hy goodnesse
+Truth.25	Made thee of noght, and in especial
+Truth.26	Draw unto him, and pray in general
+Truth.27	For thee, and eek for other, hevenlich mede;
+Truth.28	And trouthe shal delivere, hit is no drede.
+Gent.1	The firste stok, fader of gentilesse--
+Gent.2	What man that claymeth gentil for to be,
+Gent.3	Must folowe his trace, and alle his wittes dresse
+Gent.4	Vertu to sewe, and vyces for to flee.
+Gent.5	For unto vertu longeth dignitee,
+Gent.6	And noght the revers, saufly dar I deme,
+Gent.7	Al were he mytre, croune, or diademe.
+Gent.8	This firste stok was ful of rightwisnesse,
+Gent.9	Trewe of his word, sobre, pitous, and free,
+Gent.10	Clene of his goste, and loved besinesse,
+Gent.11	Ageinst the vyce of slouthe, in honestee;
+Gent.12	And, but his heir love vertu, as dide he,
+Gent.13	He is noght gentil, thogh he riche seme,
+Gent.14	Al were he mytre, croune, or diademe.
+Gent.15	Vyce may wel be heir to old richesse;
+Gent.16	But ther may no man, as men may wel see,
+Gent.17	Bequethe his heir his vertuous noblesse;
+Gent.18	That is appropred unto no degree,
+Gent.19	But to the firste fader in magestee,
+Gent.20	That maketh him his heir, that can him queme,
+Gent.21	Al were he mytre, croune, or diademe.
+Sted.1	Som tyme this world was so stedfast and stable
+Sted.2	That mannes word was obligacioun,
+Sted.3	And now hit is so fals and deceivable,
+Sted.4	That word and deed, as in conclusioun,
+Sted.5	Ben no-thing lyk, for turned up so doun
+Sted.6	Is al this world for mede and wilfulnesse,
+Sted.7	That al is lost for lak of stedfastnesse.
+Sted.8	What maketh this world to be so variable
+Sted.9	But lust that folk have in dissensioun?
+Sted.10	Among us now a man is holde unable,
+Sted.11	But-if he can, by som collusioun,
+Sted.12	Don his neighbour wrong or oppressioun.
+Sted.13	What causeth this, but wilful wrecchednesse,
+Sted.14	That al is lost, for lak of stedfastnesse?
+Sted.15	Trouthe is put doun, resoun is holden fable;
+Sted.16	Vertu hath now no dominacioun,
+Sted.17	Pitee exyled, no man is merciable.
+Sted.18	Through covetyse is blent discrecioun;
+Sted.19	The world hath mad a permutacioun
+Sted.20	Fro right to wrong, fro trouthe to fikelnesse,
+Sted.21	That al is lost, for lak of stedfastnesse.
+Sted.22	O prince, desyre to be honourable,
+Sted.23	Cherish thy folk and hate extorcioun!
+Sted.24	Suffre no thing, that may be reprevable
+Sted.25	To thyn estat, don in thy regioun.
+Sted.26	Shew forth thy swerd of castigacioun,
+Sted.27	Dred God, do law, love trouthe and worthinesse,
+Sted.28	And wed thy folk agein to stedfastnesse.
+Scog.1	To-broken been the statuts hye in hevene
+Scog.2	That creat were eternally to dure,
+Scog.3	Sith that I see the brighte goddes sevene
+Scog.4	Mow wepe and wayle, and passioun endure,
+Scog.5	As may in erthe a mortal creature.
+Scog.6	Allas, fro whennes may this thing procede?
+Scog.7	Of whiche errour I deye almost for drede.
+Scog.8	By worde eterne whylom was hit shape
+Scog.9	That fro the fifte cercle, in no manere,
+Scog.10	Ne mighte a drope of teres doun escape.
+Scog.11	But now so wepeth Venus in hir spere,
+Scog.12	That with hir teres she wol drenche us here.
+Scog.13	Allas, Scogan! this is for thyn offence!
+Scog.14	Thou causest this deluge of pestilence.
+Scog.15	Hast thou not seyd, in blaspheme of this goddes,
+Scog.16	Through pryde, or through thy grete rakelnesse,
+Scog.17	Swich thing as in the lawe of love forbode is?
+Scog.18	That, for thy lady saw nat thy distresse,
+Scog.19	Therfor thou yave hir up at Michelmesse!
+Scog.20	Allas, Scogan! of olde folk ne yonge
+Scog.21	Was never erst Scogan blamed for his tonge!
+Scog.22	Thou drowe in scorn Cupyde eek to record
+Scog.23	Of thilke rebel word that thou hast spoken,
+Scog.24	For which he wol no lenger be thy lord.
+Scog.25	And, Scogan, thogh his bowe be nat broken,
+Scog.26	He wol nat with his arwes been y-wroken
+Scog.27	On thee, ne me, ne noon of our figure;
+Scog.28	We shul of him have neyther hurt ne cure.
+Scog.29	Now certes, frend, I drede of thyn unhappe,
+Scog.30	Lest for thy gilt the wreche of Love procede
+Scog.31	On alle hem that ben hore and rounde of shape,
+Scog.32	That ben so lykly folk in love to spede.
+Scog.33	Than shul we for our labour han no mede;
+Scog.34	But wel I wot, thou wilt answere and seye:
+Scog.35	'Lo! olde Grisel list to ryme and pleye!'
+Scog.36	Nay, Scogan, sey not so, for I mexcuse,
+Scog.37	God help me so! in no rym, doutelees,
+Scog.38	Ne thinke I never of slepe wak my muse,
+Scog.39	That rusteth in my shethe stille in pees.
+Scog.40	Whyl I was yong, I putte hir forth in prees,
+Scog.41	But al shal passe that men prose or ryme;
+Scog.42	Take every man his turn, as for his tyme.
+Scog.43	Scogan, that knelest at the stremes heed
+Scog.44	Of grace, of alle honour and worthinesse,
+Scog.45	In thende of which streme I am dul as deed,
+Scog.46	Forgete in solitarie wildernesse;
+Scog.47	Yet, Scogan, thenke on Tullius kindenesse,
+Scog.48	Minne thy frend, ther it may fructifye!
+Scog.49	Far-wel, and lok thou never est Love defye!
+Buk.1	My maister Bukton, whan of Criste our kinge
+Buk.2	Was axed, what is trouthe or sothfastnesse,
+Buk.3	He nat a word answerde to that axinge,
+Buk.4	As who saith: 'no man is al trewe,' I gesse.
+Buk.5	And therfor, thogh I highte to expresse
+Buk.6	The sorwe and wo that is in mariage,
+Buk.7	I dar not wryte of hit no wikkednesse,
+Buk.8	Lest I my-self falle eft in swich dotage.
+Buk.9	I wol nat seyn, how that hit is the cheyne
+Buk.10	Of Sathanas, on which he gnaweth ever,
+Buk.11	But I dar seyn, were he out of his peyne,
+Buk.12	As by his wille, he wolde be bounde never.
+Buk.13	But thilke doted fool that est hath lever
+Buk.14	Y-cheyned be than out of prisoun crepe,
+Buk.15	God lete him never fro his wo dissever,
+Buk.16	Ne no man him bewayle, though he wepe.
+Buk.17	But yit, lest thou do worse, tak a wyf;
+Buk.18	Bet is to wedde, than brenne in worse wyse.
+Buk.19	But thou shalt have sorwe on thy flesh, thy lyf,
+Buk.20	And been thy wyves thral, as seyn these wyse,
+Buk.21	And if that holy writ may nat suffyse,
+Buk.22	Experience shal thee teche, so may happe,
+Buk.23	That thee were lever to be take in Fryse
+Buk.24	Than eft to falle of wedding in the trappe.
+Buk.25	This litel writ, proverbes, or figure
+Buk.26	I sende you, tak kepe of hit, I rede:
+Buk.27	Unwys is he that can no wele endure.
+Buk.28	If thou be siker, put thee nat in drede.
+Buk.29	The Wyf of Bathe I pray you that ye rede
+Buk.30	Of this matere that we have on honde.
+Buk.31	God graunte you your lyf frely to lede
+Buk.32	In fredom; for ful hard is to be bonde.
+Ven.1	Ther nis so hy comfort to my plesaunce,
+Ven.2	Whan that I am in any hevinesse,
+Ven.3	As for to have leyser of remembraunce
+Ven.4	Upon the manhod and the worthinesse,
+Ven.5	Upon the trouthe, and on the stedfastnesse
+Ven.6	Of him whos I am al, whyl I may dure;
+Ven.7	Ther oghte blame me no creature,
+Ven.8	For every wight preiseth his gentilesse.
+Ven.9	In him is bountee, wisdom, governaunce
+Ven.10	Wel more then any mannes wit can gesse;
+Ven.11	For grace hath wold so ferforth him avaunce
+Ven.12	That of knighthode he is parfit richesse.
+Ven.13	Honour honoureth him for his noblesse;
+Ven.14	Therto so wel hath formed him Nature,
+Ven.15	That I am his for ever, I him assure,
+Ven.16	For every wight preiseth his gentilesse.
+Ven.17	And not-withstanding al his suffisaunce,
+Ven.18	His gentil herte is of so greet humblesse
+Ven.19	To me in worde, in werke, in contenaunce,
+Ven.20	And me to serve is al his besinesse,
+Ven.21	That I am set in verrey sikernesse.
+Ven.22	Thus oghte I blesse wel myn aventure,
+Ven.23	Sith that him list me serven and honoure;
+Ven.24	For every wight preiseth his gentilesse.
+Ven.25	Now certes, Love, hit is right covenable
+Ven.26	That men ful dere bye thy noble thing,
+Ven.27	As wake a-bedde, and fasten at the table,
+Ven.28	Weping to laughe, and singe in compleyning,
+Ven.29	And doun to caste visage and loking,
+Ven.30	Often to chaungen hewe and contenaunce,
+Ven.31	Pleyne in sleping, and dremen at the daunce,
+Ven.32	Al the revers of any glad feling.
+Ven.33	Ialousye be hanged by a cable!
+Ven.34	She wolde al knowe through hir espying;
+Ven.35	Ther doth no wight no-thing so resonable,
+Ven.36	That al nis harm in hir imagening.
+Ven.37	Thus dere abought is love in yeving,
+Ven.38	Which ofte he yiveth with-outen ordinaunce,
+Ven.39	As sorow ynogh, and litel of plesaunce,
+Ven.40	Al the revers of any glad feling.
+Ven.41	A litel tyme his yift is agreable,
+Ven.42	But ful encomberous is the using;
+Ven.43	For sotel Ialousye, the deceyvable,
+Ven.44	Ful often-tyme causeth destourbing.
+Ven.45	Thus be we ever in drede and suffering,
+Ven.46	In nouncerteyn we languisshe in penaunce,
+Ven.47	And han ful often many an hard meschaunce,
+Ven.48	Al the revers of any glad feling.
+Ven.49	But certes, Love, I sey nat in such wyse
+Ven.50	That for tescape out of your lace I mente;
+Ven.51	For I so longe have been in your servyse
+Ven.52	That for to lete of wol I never assente;
+Ven.53	No force thogh Ialousye me tormente;
+Ven.54	Suffyceth me to see him whan I may,
+Ven.55	And therfore certes, to myn ending-day
+Ven.56	To love him best ne shal I never repente.
+Ven.57	And certes, Love, whan I me wel avyse
+Ven.58	On any estat that man may represente,
+Ven.59	Than have ye maked me, through your franchyse,
+Ven.60	Chese the best that ever on erthe wente.
+Ven.61	Now love wel, herte, and look thou never stente;
+Ven.62	And let the Ielous putte hit in assay
+Ven.63	That, for no peyne wol I nat sey nay;
+Ven.64	To love him best ne shal I never repente.
+Ven.65	Herte, to thee hit oghte y-nogh suffyse
+Ven.66	That Love so hy a grace to thee sente,
+Ven.67	To chese the worthiest in alle wyse
+Ven.68	And most agreable unto myn entente.
+Ven.69	Seche no ferther, neyther wey ne wente,
+Ven.70	Sith I have suffisaunce unto my pay.
+Ven.71	Thus wol I ende this compleynt or lay;
+Ven.72	To love him best ne shal I never repente.
+Ven.73	Princess, receyveth this compleynt in gree,
+Ven.74	Unto your excellent benignitee
+Ven.75	Direct after my litel suffisaunce.
+Ven.76	For eld, that in my spirit dulleth me,
+Ven.77	Hath of endyting al the soteltee
+Ven.78	Wel ny bereft out of my remembraunce;
+Ven.79	And eek to me hit is a greet penaunce,
+Ven.80	Sith rym in English hath swich scarsitee,
+Ven.81	To folowe word by word the curiositee
+Ven.82	Of Graunson, flour of hem that make in Fraunce.
+Purse.1	To you, my purse, and to non other wight
+Purse.2	Compleyne I, for ye be my lady dere!
+Purse.3	I am so sory, now that ye be light;
+Purse.4	For certes, but ye make me hevy chere,
+Purse.5	Me were as leef be leyd up-on my bere;
+Purse.6	For whiche un-to your mercy thus I crye:
+Purse.7	Beth hevy ageyn, or elles mot I dye!
+Purse.8	Now voucheth sauf this day, or hit be night,
+Purse.9	That I of you the blisful soun may here,
+Purse.10	Or see your colour lyk the sonne bright,
+Purse.11	That of yelownesse hadde never pere.
+Purse.12	Ye be my lyf, ye be myn hertes stere,
+Purse.13	Quene of comfort and of good companye:
+Purse.14	Beth hevy ageyn, or elles mot I dye!
+Purse.15	Now purs, that be to me my lyves light,
+Purse.16	And saveour, as doun in this worlde here,
+Purse.17	Out of this toune help me through your might,
+Purse.18	Sin that ye wole nat been my tresorere;
+Purse.19	For I am shave as nye as any frere.
+Purse.20	But yit I pray un-to your curtesye:
+Purse.21	Beth hevy ageyn, or elles mot I dye!
+Purse.22	O conquerour of Brutes Albioun!
+Purse.23	Which that by lyne and free eleccioun
+Purse.24	Ben verray king, this song to you I sende;
+Purse.25	And ye, that mowen al our harm amende,
+Purse.26	Have minde up-on my supplicacioun!
+Prov.1	What shul thise clothes many-fold,
+Prov.2	Lo! this hote somers day?--
+Prov.3	After greet heet cometh cold;
+Prov.4	No man caste his pilche away.
+Prov.5	Of al this world the wyde compas
+Prov.6	Hit wol not in myn armes tweyne.--
+Prov.7	Who-so mochel wol embrace
+Prov.8	Litel therof he shal distreyne.

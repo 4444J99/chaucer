@@ -20,6 +20,10 @@ letter and ``FEET`` each line's feet (``443443`` for tetrameter couplets with tr
 a tail-rhyme line is scanned against 8, 6 or 2 syllables (or one more, feminine), every other
 verse line against pentameter.
 
+``lyric`` (the short poems' ballades with their envoys, roundels and quatrains) uses the same
+``# stanza:`` rows as tail-rhyme: each stanza of a lyric part is declared with its scheme and feet,
+so a part can mix stanzas of different shapes (three ballade stanzas and a shorter envoy).
+
 ``prose`` parts (Melibee, the Parson's Tale and the Retraction, one row per numbered prose line
 of the edition) are not verse: :func:`parse_corpus` leaves them out, so nothing scans them, and
 :func:`parse_prose` returns them. A report lists them under ``prose`` with the reason.
@@ -50,8 +54,11 @@ SCHEMES = {
     "monk_stanza": "ababbcbc",
 }
 TAIL_RHYME = "tail_rhyme"
+LYRIC = "lyric"
+# forms whose stanzas are each declared by a ``# stanza:`` row
+DECLARED = frozenset({TAIL_RHYME, LYRIC})
 PROSE = "prose"
-STANZAIC = frozenset(SCHEMES) - {COUPLET} | {TAIL_RHYME}
+STANZAIC = frozenset(SCHEMES) - {COUPLET} | DECLARED
 FORM_ROW = re.compile(r"^#\s*form:\s*(?P<form>\S+)(?P<parts>(?:\s+\S+)*)\s*$")
 STANZA_ROW = re.compile(r"^#\s*stanza:\s*(?P<ref>\S+)\s+(?P<scheme>[a-z]+)\s+(?P<feet>[1-9]+)\s*$")
 PROSE_REASON = (
@@ -137,13 +144,15 @@ def _number_stanzas(
     for line in lines:
         part = part_of(line.ref)
         form = forms.get(part, COUPLET)
-        if line.ref in stanzas and form != TAIL_RHYME:
-            raise CorpusError(f"stanza row at {line.ref!r}, which is not in a tail-rhyme part")
+        if line.ref in stanzas and form not in DECLARED:
+            raise CorpusError(
+                f"stanza row at {line.ref!r}, which is not in a tail-rhyme or lyric part"
+            )
         counts[part] = counts.get(part, 0) + 1
         if form in (COUPLET, PROSE):
             out.append(CorpusLine(line.ref, line.text, form))
             continue
-        if form == TAIL_RHYME:
+        if form in DECLARED:
             current = open_.get(part)
             if line.ref in stanzas:
                 if current is not None and current.filled != len(current.scheme):
@@ -154,7 +163,7 @@ def _number_stanzas(
                 scheme, feet = stanzas[line.ref]
                 current = open_[part] = _Stanza(current.number + 1 if current else 1, scheme, feet)
             elif current is None:
-                raise CorpusError(f"tail-rhyme part {part!r} opens at {line.ref!r} with no stanza")
+                raise CorpusError(f"{form} part {part!r} opens at {line.ref!r} with no stanza")
             k = current.filled
             if k >= len(current.scheme):
                 raise CorpusError(f"{line.ref!r} runs past its stanza's scheme {current.scheme!r}")
@@ -180,7 +189,7 @@ def _number_stanzas(
             raise CorpusError(f"form row names part {part!r}, which has no lines")
         if form == PROSE:
             continue
-        if form == TAIL_RHYME:
+        if form in DECLARED:
             last = open_[part]
             if last.filled != len(last.scheme):
                 raise CorpusError(
@@ -366,7 +375,7 @@ def ingest(
             row["cause"] = diagnosis.to_dict()
         if line.form in STANZAIC:
             row.update(form=line.form, stanza=line.stanza, stanza_line=line.stanza_line)
-        if line.form == TAIL_RHYME:
+        if line.form in DECLARED:
             row["feet"] = line.feet
         results.append(row)
     passed = sum(1 for r in results if r["ok"])

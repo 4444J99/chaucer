@@ -446,7 +446,7 @@ def test_tail_rhyme_stanzas_carry_scheme_feet_and_pairs():
         (TAIL.replace("aabcbbc 4431443", "aabcbbca 44314434"), "last stanza"),
         (TAIL.replace("aab 443", "aab 44"), "malformed stanza row"),
         (TAIL + "# stanza: T.99 aa 44\n", "not a line of the corpus"),
-        (TAIL.replace("# form: tail_rhyme T\n", ""), "not in a tail-rhyme part"),
+        (TAIL.replace("# form: tail_rhyme T\n", ""), "not in a tail-rhyme or lyric part"),
         (TAIL.replace("T.4 aabcbbc 4431443", "T.3 aabcbbc 4431443"), "has 2 lines"),
     ],
 )
