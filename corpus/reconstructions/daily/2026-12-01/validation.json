@@ -504,7 +504,7 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.7837
+          "pass_rate": 0.786
         },
         "id": "metre",
         "measured": {
@@ -1060,8 +1060,8 @@
         "corpus_baseline": {
           "syllables": {
             "10": 0.3628,
-            "11": 0.4965,
-            "12": 0.1233,
+            "11": 0.4988,
+            "12": 0.1209,
             "13": 0.0105,
             "9": 0.007
           },
@@ -1085,7 +1085,7 @@
         "can_show": "Whether each line's lexical stresses (the transcriber's: lexicon, then unstressed prefix, then Romance ending, else initial; monosyllables free) can sit on the beats of an allowed template with no stressed syllable on an off-beat and no schwa or stress-adjacent syllable on a beat, and which allowance (iambic, initial inversion, headless, broken-backed; Davis in the Riverside Chaucer, ten Brink) it needs.",
         "cannot_show": "The transcriber's stress is a heuristic: it misses unmarked prefixes (bigan) and stresses Romance words one way where Chaucer uses both (honour, vertu). Free monosyllables make the check permissive, and lines the validator counts outside 9 to 11 syllables are unaligned and not scored. About a third of Chaucer's own aligned lines do not fit (see corpus_baseline), so a misfit is not evidence of a bad line and a fit is not evidence of a good one.",
         "corpus_baseline": {
-          "aligned": 745,
+          "aligned": 747,
           "allowances": {
             "broken_backed": 1,
             "headless": 3,
@@ -1094,7 +1094,7 @@
           },
           "feminine": 300,
           "fit": 509,
-          "fit_rate": 0.6832,
+          "fit_rate": 0.6814,
           "lines": 860
         },
         "id": "stress",

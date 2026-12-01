@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 97,
+      "count": 94,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -73,7 +73,6 @@
         "MLT.778",
         "MLT.824",
         "MLT.849",
-        "MLT.851",
         "MLT.866",
         "MLT.867",
         "MLT.873",
@@ -85,8 +84,6 @@
         "MLT.941",
         "MLT.949",
         "MLT.965",
-        "MLT.967",
-        "MLT.969",
         "MLT.978",
         "MLT.982",
         "MLT.991",
@@ -185,7 +182,6 @@
         "MLT.526",
         "MLT.536",
         "MLT.541",
-        "MLT.547",
         "MLT.548",
         "MLT.550",
         "MLT.551",
@@ -224,6 +220,7 @@
         "MLT.820",
         "MLT.829",
         "MLT.848",
+        "MLT.851",
         "MLT.852",
         "MLT.859",
         "MLT.879",
@@ -237,6 +234,7 @@
         "MLT.958",
         "MLT.959",
         "MLT.966",
+        "MLT.969",
         "MLT.976",
         "MLT.979",
         "MLT.1000",
@@ -249,7 +247,6 @@
         "MLT.1094",
         "MLT.1109",
         "MLT.1120",
-        "MLT.1124",
         "MLT.1139",
         "MLT.1162",
         "MLE.1164",
@@ -276,7 +273,7 @@
       ]
     },
     "lexicon": {
-      "count": 106,
+      "count": 103,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -287,15 +284,12 @@
         "MLI.72",
         "MLI.74",
         "MLI.75",
-        "MLI.80",
         "MLP.99",
         "MLP.126",
         "MLP.128",
         "MLT.151",
         "MLT.153",
-        "MLT.158",
         "MLT.161",
-        "MLT.162",
         "MLT.183",
         "MLT.184",
         "MLT.185",
@@ -1552,34 +1546,11 @@
       "text": "That lovede hir owne brother sinfully;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'stories': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'stories': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "stories",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLI.80",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Of swiche cursed stories I sey 'fy';"
     },
     {
@@ -2464,13 +2435,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
+        "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'many' before the next word's vowel or weak h",
-          "leave the final -e of 'Nere' unsounded"
+          "elide the vowel of 'many' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -2481,14 +2449,6 @@
             "kind": "hiatus",
             "word": "many",
             "word_index": 6
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Nere' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Nere",
-            "word_index": 0
           }
         ]
       },
@@ -2496,12 +2456,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MLP.132",
       "stanza": 5,
       "stanza_line": 6,
-      "syllables": 13,
+      "syllables": 12,
       "text": "Nere that a marchaunt, goon is many a yere,"
     },
     {
@@ -2959,34 +2919,14 @@
       "text": "A doghter hath that, sin the world bigan,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 7
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.158",
       "stanza": 4,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "To rekne as wel hir goodnesse as beautee,"
     },
     {
@@ -3054,36 +2994,14 @@
       "text": "And wolde she were of al Europe the quene."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 4
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.162",
       "stanza": 5,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "In hir is heigh beautee, with-oute pryde,"
     },
     {
@@ -9786,36 +9704,14 @@
       "text": "Ther was hir refut for the mene whyle."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'nere' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'nere' unsounded",
-            "kind": "unsound_final_e",
-            "word": "nere",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.547",
       "stanza": 60,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "But yet nere cristen Britons so exyled"
     },
     {
@@ -9825,19 +9721,10 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'nere' unsounded",
           "leave the final -e of 'somme' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'nere' unsounded",
-            "kind": "unsound_final_e",
-            "word": "nere",
-            "word_index": 2
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -9852,12 +9739,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "MLT.548",
       "stanza": 60,
       "stanza_line": 2,
-      "syllables": 12,
+      "syllables": 11,
       "text": "That ther nere somme that in hir privetee"
     },
     {
@@ -14939,24 +14826,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
           "leave the final -e of 'wommanhede' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "glorie",
-            "word_index": 1
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -14971,12 +14847,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "MLT.851",
       "stanza": 103,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thou glorie of wommanhede, thou faire may,"
     },
     {
@@ -16957,34 +16833,14 @@
       "text": "Homward to Rome they shapen hem to wende."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "victorie",
-            "word_index": 4
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.967",
       "stanza": 120,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "This senatour repaireth with victorie"
     },
     {
@@ -17000,24 +16856,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
           "leave the final -e of 'mette' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 8
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -17032,12 +16877,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MLT.969",
       "stanza": 120,
       "stanza_line": 3,
-      "syllables": 13,
+      "syllables": 12,
       "text": "And mette the ship dryving, as seith the storie,"
     },
     {
@@ -19587,36 +19432,14 @@
       "text": "To Cristes chirche he dide greet honour;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'storie' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'storie' unsounded",
-            "kind": "unsound_final_e",
-            "word": "storie",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.1124",
       "stanza": 142,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "But I lete al his storie passen by,"
     },
     {
@@ -20843,13 +20666,13 @@
   ],
   "parts": [
     {
-      "failed": 30,
+      "failed": 29,
       "first": "MLI.1",
       "form": "heroic_couplet",
       "last": "MLI.98",
       "part": "MLI",
-      "pass_rate": 0.6939,
-      "passed": 68,
+      "pass_rate": 0.7041,
+      "passed": 69,
       "total": 98
     },
     {
@@ -20865,13 +20688,13 @@
       "total": 35
     },
     {
-      "failed": 297,
+      "failed": 292,
       "first": "MLT.134",
       "form": "rhyme_royal",
       "last": "MLT.1162",
       "part": "MLT",
-      "pass_rate": 0.7114,
-      "passed": 732,
+      "pass_rate": 0.7162,
+      "passed": 737,
       "stanzas": 147,
       "stanzas_all_pass": 11,
       "total": 1029
@@ -20893,13 +20716,13 @@
     "sha256": "1f0b3c2594355e09ba96a84851268682bf2f0c6a1c366ea67eb6d9e24831491e"
   },
   "summary": {
-    "failed": 349,
-    "failed_excluding_recognised": 349,
-    "pass_rate": 0.7067,
-    "passed": 841,
+    "failed": 343,
+    "failed_excluding_recognised": 343,
+    "pass_rate": 0.7118,
+    "passed": 847,
     "recognised": 0,
     "total": 1190,
-    "valid": 841,
-    "valid_rate": 0.7067
+    "valid": 847,
+    "valid_rate": 0.7118
   }
 }

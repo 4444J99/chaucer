@@ -207,7 +207,7 @@ NEW_TALES = {
         "analogues": {"analogue:piers-plowman-b", "analogue:crede"},
         "portrait": "chaucer-gp-skeat:GP.529-GP.541",
         # every line passes every criterion but stress, which the composer does not select for
-        "failure_counts": {**dict.fromkeys(fulltale.CRITERIA_ORDER, 0), "stress": 68},
+        "failure_counts": {**dict.fromkeys(fulltale.CRITERIA_ORDER, 0), "stress": 69},
     },
     "carpenter.outbound-1.full": {
         "pilgrim": "carpenter",

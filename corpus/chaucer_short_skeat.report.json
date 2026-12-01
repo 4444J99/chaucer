@@ -186,7 +186,7 @@
       ]
     },
     "lexicon": {
-      "count": 47,
+      "count": 43,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -209,13 +209,9 @@
         "Pity.57",
         "Pity.58",
         "Pity.64",
-        "Pity.66",
-        "Pity.70",
-        "Pity.75",
         "Pity.78",
         "Pity.90",
         "FormAge.3",
-        "FormAge.57",
         "Fort.7",
         "Fort.33",
         "Fort.65",
@@ -641,8 +637,7 @@
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'mercy' before the next word's vowel or weak h",
-          "leave the final -e of 'Nere' unsounded"
+          "elide the vowel of 'mercy' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -653,14 +648,6 @@
             "kind": "hiatus",
             "word": "mercy",
             "word_index": 1
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Nere' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Nere",
-            "word_index": 0
           }
         ]
       },
@@ -668,12 +655,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "ABC.24",
       "stanza": 3,
       "stanza_line": 8,
-      "syllables": 13,
+      "syllables": 12,
       "text": "Nere mercy of you, blisful hevene quene."
     },
     {
@@ -3212,19 +3199,10 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'nere' unsounded",
           "leave the final -e of 'herte' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'nere' unsounded",
-            "kind": "unsound_final_e",
-            "word": "nere",
-            "word_index": 1
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -3239,12 +3217,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "ABC.180",
       "stanza": 23,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "That, nere thy tender herte, we weren spilt."
     },
     {
@@ -3913,19 +3891,10 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'Beautee': the rules split a vowel sequence into two syllables",
           "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Beautee",
-            "word_index": 2
-          },
           {
             "cause": "lexicon",
             "delta": -1,
@@ -3940,12 +3909,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "Pity.39",
       "stanza": 6,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "And fresshe Beautee, Lust, and Iolitee,"
     },
     {
@@ -4424,36 +4393,14 @@
       "text": "Allyed is ageynst your regalye"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Beautee",
-            "word_index": 4
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "Pity.66",
       "stanza": 10,
       "stanza_line": 3,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Under colour of womanly Beautee,"
     },
     {
@@ -4490,36 +4437,14 @@
       "text": "And hath depryved you now of your place"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Beautee",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "Pity.70",
       "stanza": 10,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "That hight \"Beautee, apertenant to Grace.\""
     },
     {
@@ -4567,34 +4492,14 @@
       "text": "To helpe Trouthe in his adversitee."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Beautee",
-            "word_index": 6
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "Pity.75",
       "stanza": 11,
       "stanza_line": 5,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Ye been also the coroune of Beautee;"
     },
     {
@@ -6307,36 +6212,14 @@
       "text": "[Fulfilled erthe of olde curtesye.]"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iupiter",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "FormAge.57",
       "stanza": 8,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Yit was not Iupiter the likerous,"
     },
     {
@@ -13538,13 +13421,13 @@
       "total": 184
     },
     {
-      "failed": 37,
+      "failed": 34,
       "first": "Pity.1",
       "form": "rhyme_royal",
       "last": "Pity.119",
       "part": "Pity",
-      "pass_rate": 0.6891,
-      "passed": 82,
+      "pass_rate": 0.7143,
+      "passed": 85,
       "stanzas": 17,
       "stanzas_all_pass": 0,
       "total": 119
@@ -13562,15 +13445,15 @@
       "total": 7
     },
     {
-      "failed": 9,
+      "failed": 8,
       "first": "FormAge.1",
       "form": "monk_stanza",
       "last": "FormAge.64",
       "part": "FormAge",
-      "pass_rate": 0.8594,
-      "passed": 55,
+      "pass_rate": 0.875,
+      "passed": 56,
       "stanzas": 8,
-      "stanzas_all_pass": 1,
+      "stanzas_all_pass": 2,
       "total": 64
     },
     {
@@ -13712,13 +13595,13 @@
     "sha256": "d344fdbad378c7976422dc690f0c61ea9b213ac46df7b24da511a4c415d75f24"
   },
   "summary": {
-    "failed": 201,
-    "failed_excluding_recognised": 201,
-    "pass_rate": 0.7456,
-    "passed": 589,
+    "failed": 197,
+    "failed_excluding_recognised": 197,
+    "pass_rate": 0.7506,
+    "passed": 593,
     "recognised": 0,
     "total": 790,
-    "valid": 589,
-    "valid_rate": 0.7456
+    "valid": 593,
+    "valid_rate": 0.7506
   }
 }

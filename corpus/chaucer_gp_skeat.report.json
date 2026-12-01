@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 71,
+      "count": 69,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -70,8 +70,6 @@
         "GP.657",
         "GP.658",
         "GP.705",
-        "GP.709",
-        "GP.710",
         "GP.714",
         "GP.724",
         "GP.733",
@@ -9307,59 +9305,19 @@
       "text": "He was in chirche a noble ecclesiaste."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.709",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Wel coude he rede a lessoun or a storie,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'offertorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'offertorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "offertorie",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.710",
-      "syllables": 12,
+      "syllables": 11,
       "text": "But alderbest he song an offertorie;"
     },
     {
@@ -11132,13 +11090,13 @@
   ],
   "parts": [
     {
-      "failed": 186,
+      "failed": 184,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.7837,
-      "passed": 674,
+      "pass_rate": 0.786,
+      "passed": 676,
       "total": 860
     }
   ],
@@ -11148,13 +11106,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 186,
-    "failed_excluding_recognised": 184,
-    "pass_rate": 0.7837,
-    "passed": 674,
+    "failed": 184,
+    "failed_excluding_recognised": 182,
+    "pass_rate": 0.786,
+    "passed": 676,
     "recognised": 2,
     "total": 860,
-    "valid": 676,
-    "valid_rate": 0.786
+    "valid": 678,
+    "valid_rate": 0.7884
   }
 }

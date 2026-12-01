@@ -27,6 +27,9 @@ reconstruction.
   poems from Skeat's other volumes.
 - Failure causes for every failing line and lexicon triage (`chaucer.failures`,
   `chaucer.triage`).
+- Lexicon passes over the General Prologue and the Knight's Tale: each entry cited from Skeat's
+  volumes 4 and 5 and checked to break no passing line in any committed text
+  (`chaucer.middle_english.lexicon`).
 - HTML scansion report and printable handwriting-practice sheet (`chaucer.render`,
   `chaucer.practice`).
 - Sourced scholarly tale orders, their comparator and cited filters by genre, verse form,

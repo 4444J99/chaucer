@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 23,
+      "count": 20,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -17,8 +17,6 @@
         "PhyT.86",
         "PhyT.102",
         "PhyT.136",
-        "PhyT.161",
-        "PhyT.162",
         "PhyT.171",
         "PhyT.175",
         "PhyT.188",
@@ -30,7 +28,6 @@
         "PhyT.228",
         "PhyT.254",
         "PhyT.256",
-        "PhyT.257",
         "PhyT.258",
         "PhyT.265",
         "PhyT.275"
@@ -80,20 +77,16 @@
       ]
     },
     "lexicon": {
-      "count": 18,
+      "count": 14,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "PhyT.7",
         "PhyT.14",
         "PhyT.29",
-        "PhyT.39",
         "PhyT.40",
-        "PhyT.112",
         "PhyT.121",
         "PhyT.123",
         "PhyT.125",
-        "PhyT.127",
         "PhyT.142",
         "PhyT.147",
         "PhyT.156",
@@ -161,31 +154,11 @@
       "text": "No children hadde he mo in al his lyf."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.7",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Fair was this mayde in excellent beautee"
     },
     {
@@ -593,31 +566,11 @@
       "text": "Lyk to the stremes of his burned hete."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.39",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And if that excellent was hir beautee,"
     },
     {
@@ -1469,31 +1422,11 @@
       "text": "For which the fame out-sprong on every syde"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.112",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Bothe of hir beautee and hir bountee wyde;"
     },
     {
@@ -1673,31 +1606,11 @@
       "text": "Anon his herte chaunged and his mood,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.127",
-      "syllables": 12,
+      "syllables": 11,
       "text": "So was he caught with beautee of this mayde;"
     },
     {
@@ -2071,61 +1984,19 @@
       "text": "And so bifel sone after, on a day,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.161",
-      "syllables": 12,
+      "syllables": 11,
       "text": "This false Iuge, as telleth us the storie,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'consistorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'consistorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "consistorie",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.162",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As he was wont, sat in his consistorie,"
     },
     {
@@ -3409,31 +3280,11 @@
       "text": "And to the Iuge he gan it to presente,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'consistorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'consistorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "consistorie",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.257",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As he sat yet in doom in consistorie."
     },
     {
@@ -3443,8 +3294,7 @@
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h",
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+          "elide the vowel of 'the' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -3455,24 +3305,16 @@
             "kind": "hiatus",
             "word": "the",
             "word_index": 2
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 9
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "PhyT.258",
-      "syllables": 13,
+      "syllables": 12,
       "text": "And whan the Iuge it saugh, as seith the storie,"
     },
     {
@@ -3786,13 +3628,13 @@
   ],
   "parts": [
     {
-      "failed": 64,
+      "failed": 57,
       "first": "PhyT.1",
       "form": "heroic_couplet",
       "last": "PhyT.286",
       "part": "PhyT",
-      "pass_rate": 0.7762,
-      "passed": 222,
+      "pass_rate": 0.8007,
+      "passed": 229,
       "total": 286
     }
   ],
@@ -3802,13 +3644,13 @@
     "sha256": "9062a793b9ff9079b341ec86bcaa1e2c76ca3c4e3db941d65759842fc41f7257"
   },
   "summary": {
-    "failed": 64,
-    "failed_excluding_recognised": 64,
-    "pass_rate": 0.7762,
-    "passed": 222,
+    "failed": 57,
+    "failed_excluding_recognised": 57,
+    "pass_rate": 0.8007,
+    "passed": 229,
     "recognised": 0,
     "total": 286,
-    "valid": 222,
-    "valid_rate": 0.7762
+    "valid": 229,
+    "valid_rate": 0.8007
   }
 }

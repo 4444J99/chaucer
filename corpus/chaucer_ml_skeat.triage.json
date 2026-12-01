@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 349,
-    "passed": 841,
+    "failed": 343,
+    "passed": 847,
     "total": 1190
   },
   "candidates": [
@@ -22,15 +22,15 @@
     },
     {
       "broken": 1,
-      "fixed": 12,
+      "fixed": 13,
       "fixed_refs": [
         "MLI.25",
         "MLI.50",
+        "MLP.132",
         "MLT.197",
-        "MLT.466",
-        "MLT.537"
+        "MLT.466"
       ],
-      "gain": 11,
+      "gain": 12,
       "in_failing_lines": 13,
       "variant": "syncope",
       "word": "many"
@@ -458,6 +458,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "MLT.245",
+        "MLT.851"
+      ],
+      "gain": 2,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "faire"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "MLE.1170",
         "MLT.570"
       ],
@@ -537,22 +549,9 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "feste"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
-        "MLE.1175",
-        "MLT.333",
-        "MLT.872"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "goddes"
     }
   ],
-  "candidates_considered": 758,
+  "candidates_considered": 744,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ml_skeat.txt"

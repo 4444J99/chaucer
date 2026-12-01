@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 415,
-    "passed": 849,
+    "failed": 409,
+    "passed": 855,
     "total": 1264
   },
   "candidates": [
@@ -37,7 +37,7 @@
     },
     {
       "broken": 2,
-      "fixed": 14,
+      "fixed": 13,
       "fixed_refs": [
         "WBP.212",
         "WBP.404",
@@ -45,8 +45,8 @@
         "WBP.451",
         "WBP.462"
       ],
-      "gain": 12,
-      "in_failing_lines": 24,
+      "gain": 11,
+      "in_failing_lines": 23,
       "variant": "no_final_e",
       "word": "hadde"
     },
@@ -321,19 +321,6 @@
       "word": "chese"
     },
     {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "WBP.490",
-        "WBP.501",
-        "WBP.525"
-      ],
-      "gain": 3,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "soule"
-    },
-    {
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
@@ -424,20 +411,6 @@
       "in_failing_lines": 6,
       "variant": "no_final_e",
       "word": "make"
-    },
-    {
-      "broken": 2,
-      "fixed": 4,
-      "fixed_refs": [
-        "WBP.343",
-        "WBP.693",
-        "WBT.925",
-        "WBT.985"
-      ],
-      "gain": 2,
-      "in_failing_lines": 6,
-      "variant": "syncope",
-      "word": "wommen"
     },
     {
       "broken": 0,
@@ -546,9 +519,33 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "estaat"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "WBP.456",
+        "WBT.860"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "ioly"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "WBT.1113",
+        "WBT.1249"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "loke"
     }
   ],
-  "candidates_considered": 810,
+  "candidates_considered": 799,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_wb_skeat.txt"

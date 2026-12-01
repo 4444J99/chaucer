@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 89,
+      "count": 90,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -77,6 +77,7 @@
         "FranT.1360",
         "FranT.1364",
         "FranT.1365",
+        "FranT.1367",
         "FranT.1374",
         "FranT.1381",
         "FranT.1391",
@@ -282,7 +283,7 @@
       ]
     },
     "lexicon": {
-      "count": 82,
+      "count": 79,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -300,7 +301,6 @@
         "FranT.881",
         "FranT.889",
         "FranT.909",
-        "FranT.917",
         "FranT.919",
         "FranT.927",
         "FranT.952",
@@ -351,11 +351,9 @@
         "FranT.1315",
         "FranT.1339",
         "FranT.1351",
-        "FranT.1367",
         "FranT.1369",
         "FranT.1380",
         "FranT.1400",
-        "FranT.1412",
         "FranT.1414",
         "FranT.1426",
         "FranT.1440",
@@ -4048,39 +4046,19 @@
       "text": "Or to gret sorwe helde it in distresse;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "ref": "FranT.917",
-      "syllables": 12,
-      "text": "So ful it was of beautee with plesaunce."
-    },
-    {
       "kind": "feminine",
       "ok": true,
       "reasons": [],
-      "ref": "FranT.918",
+      "ref": "FranT.917",
       "syllables": 11,
+      "text": "So ful it was of beautee with plesaunce."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "FranT.918",
+      "syllables": 10,
       "text": "At-after diner gonne they to daunce,"
     },
     {
@@ -11498,24 +11476,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'stories': the rules split a vowel sequence into two syllables",
           "syncopate an unstressed syllable of 'certes'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'stories': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "stories",
-            "word_index": 4
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -11529,10 +11496,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "FranT.1367",
-      "syllables": 13,
+      "syllables": 12,
       "text": "Yis, certes, lo, thise stories beren witnesse;"
     },
     {
@@ -12156,33 +12123,11 @@
       "text": "Rather than folk of Gaule hem sholde oppresse."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'stories': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'stories': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "stories",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1412",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Mo than a thousand stories, as I gesse,"
     },
     {
@@ -15381,13 +15326,13 @@
       "total": 20
     },
     {
-      "failed": 315,
+      "failed": 313,
       "first": "FranT.729",
       "form": "heroic_couplet",
       "last": "FranT.1624",
       "part": "FranT",
-      "pass_rate": 0.6484,
-      "passed": 581,
+      "pass_rate": 0.6507,
+      "passed": 583,
       "total": 896
     }
   ],
@@ -15397,13 +15342,13 @@
     "sha256": "e24a84ac87f01077faacb88660f1a99ca1fddf83274b95f2ba462946d8b3834c"
   },
   "summary": {
-    "failed": 330,
-    "failed_excluding_recognised": 330,
-    "pass_rate": 0.6534,
-    "passed": 622,
+    "failed": 328,
+    "failed_excluding_recognised": 328,
+    "pass_rate": 0.6555,
+    "passed": 624,
     "recognised": 0,
     "total": 952,
-    "valid": 622,
-    "valid_rate": 0.6534
+    "valid": 624,
+    "valid_rate": 0.6555
   }
 }

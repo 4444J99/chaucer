@@ -85,7 +85,7 @@ out by Ten Brink (1884) and are the basis of Skeat's and later editors' scansion
 
 *Implemented.* The existing final -e scansion validator, unchanged: per line, syllable count,
 masculine or feminine verdict, and reasons for failure. Score: share of lines accepted. Corpus
-baseline: 674 of 860 lines (0.7837).
+baseline: 676 of 860 lines (0.786).
 
 *Cannot show.* Stress pattern, caesura, headless or broken-backed lines, or any authorial quality.
 More than a fifth of Skeat's own text fails, so failure is not evidence of a bad line.
@@ -161,8 +161,8 @@ or more away from its word's stress). A pentameter line of 9 to 11 syllables fit
 template (iambic; initial inversion; headless; broken-backed, the clash across a word boundary;
 any ten-syllable template plus an unstressed eleventh) puts no stressed syllable on an off-beat
 and no unstressed one on a beat. Lines of other lengths are reported `unaligned` and not scored.
-The score is the share of aligned lines that fit. Baseline: 509 of 745 aligned General Prologue
-lines (0.6832); over the 25 Canterbury texts 9,303 of 14,500 (0.6416).
+The score is the share of aligned lines that fit. Baseline: 509 of 747 aligned General Prologue
+lines (0.6814); over the 25 Canterbury texts 9,372 of 14,597 (0.642).
 
 *Cannot show.* The word stress is the transcriber's heuristic (lexicon, prefix, Romance ending,
 else initial): it misses *bi-* as a prefix and stresses Romance words one way where Chaucer uses

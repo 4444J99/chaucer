@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 103,
+      "count": 101,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -52,8 +52,6 @@
         "WBP.456",
         "WBP.465",
         "WBP.466",
-        "WBP.489",
-        "WBP.490",
         "WBP.500",
         "WBP.541",
         "WBP.544",
@@ -370,7 +368,7 @@
       ]
     },
     "lexicon": {
-      "count": 81,
+      "count": 77,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -387,7 +385,6 @@
         "WBP.164",
         "WBP.191",
         "WBP.242",
-        "WBP.294",
         "WBP.303",
         "WBP.305",
         "WBP.311",
@@ -401,7 +398,6 @@
         "WBP.436",
         "WBP.445",
         "WBP.470",
-        "WBP.475",
         "WBP.483",
         "WBP.495",
         "WBP.527",
@@ -421,8 +417,6 @@
         "WBP.655",
         "WBP.674",
         "WBP.675",
-        "WBP.693",
-        "WBP.694",
         "WBP.699",
         "WBP.701",
         "WBP.702",
@@ -4955,33 +4949,11 @@
       "text": "Thou seist also, that it displeseth me"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.294",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But-if that thou wolt preyse my beautee,"
     },
     {
@@ -8004,31 +7976,11 @@
       "text": "But age, allas! that al wol envenyme,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.475",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Hath me biraft my beautee and my pith;"
     },
     {
@@ -8242,61 +8194,19 @@
       "text": "For angre, and for verray Ialousye."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'purgatorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'purgatorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "purgatorie",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.489",
-      "syllables": 12,
+      "syllables": 11,
       "text": "By god, in erthe I was his purgatorie,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "glorie",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.490",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For which I hope his soule be in glorie."
     },
     {
@@ -11267,64 +11177,19 @@
       "text": "Who peyntede the leoun, tel me who?"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'stories': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'stories': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "stories",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.693",
-      "syllables": 12,
+      "syllables": 11,
       "text": "By god, if wommen hadde writen stories,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'oratories': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'oratories': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "oratories",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.694",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As clerkes han with-inne hir oratories,"
     },
     {
@@ -19690,13 +19555,13 @@
   ],
   "parts": [
     {
-      "failed": 290,
+      "failed": 284,
       "first": "WBP.1",
       "form": "heroic_couplet",
       "last": "WBP.856",
       "part": "WBP",
-      "pass_rate": 0.6612,
-      "passed": 566,
+      "pass_rate": 0.6682,
+      "passed": 572,
       "total": 856
     },
     {
@@ -19716,13 +19581,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 415,
-    "failed_excluding_recognised": 413,
-    "pass_rate": 0.6717,
-    "passed": 849,
+    "failed": 409,
+    "failed_excluding_recognised": 407,
+    "pass_rate": 0.6764,
+    "passed": 855,
     "recognised": 2,
     "total": 1264,
-    "valid": 851,
-    "valid_rate": 0.6733
+    "valid": 857,
+    "valid_rate": 0.678
   }
 }

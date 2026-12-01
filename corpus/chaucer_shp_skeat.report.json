@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 26,
+      "count": 25,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -35,12 +35,11 @@
         "ShipT.1580",
         "ShipT.1592",
         "ShipT.1613",
-        "ShipT.1618",
         "ShipT.1624"
       ]
     },
     "final_e": {
-      "count": 45,
+      "count": 44,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -58,7 +57,6 @@
         "ShipT.1319",
         "ShipT.1336",
         "ShipT.1365",
-        "ShipT.1375",
         "ShipT.1376",
         "ShipT.1386",
         "ShipT.1387",
@@ -109,11 +107,10 @@
       ]
     },
     "lexicon": {
-      "count": 36,
+      "count": 35,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "ShipT.1193",
         "ShipT.1198",
         "ShipT.1221",
         "ShipT.1248",
@@ -196,31 +193,11 @@
       "text": "That riche was, for which men helde him wys;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1193",
-      "syllables": 11,
+      "syllables": 10,
       "text": "A wyf he hadde of excellent beautee,"
     },
     {
@@ -2471,31 +2448,11 @@
       "text": "And if myn housbond eek it mighte espye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'nere' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'nere' unsounded",
-            "kind": "unsound_final_e",
-            "word": "nere",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1375",
-      "syllables": 12,
+      "syllables": 11,
       "text": "I nere but lost, and therfore I yow preye"
     },
     {
@@ -5970,33 +5927,11 @@
       "text": "This marchant saugh ther was no remedye,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'folye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'folye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "folye",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1618",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And, for to chyde, it nere but greet folye,"
     },
     {
@@ -6110,13 +6045,13 @@
   ],
   "parts": [
     {
-      "failed": 111,
+      "failed": 108,
       "first": "ShipT.1191",
       "form": "heroic_couplet",
       "last": "ShipT.1624",
       "part": "ShipT",
-      "pass_rate": 0.7442,
-      "passed": 323,
+      "pass_rate": 0.7512,
+      "passed": 326,
       "total": 434
     }
   ],
@@ -6126,13 +6061,13 @@
     "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
   },
   "summary": {
-    "failed": 111,
-    "failed_excluding_recognised": 111,
-    "pass_rate": 0.7442,
-    "passed": 323,
+    "failed": 108,
+    "failed_excluding_recognised": 108,
+    "pass_rate": 0.7512,
+    "passed": 326,
     "recognised": 0,
     "total": 434,
-    "valid": 323,
-    "valid_rate": 0.7442
+    "valid": 326,
+    "valid_rate": 0.7512
   }
 }
