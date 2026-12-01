@@ -87,6 +87,7 @@ PAGE_FILE = "index.html"
 README_FILE = "README.md"
 CRITERIA_ORDER = ("metre", "final_e", "rhyme", "vocabulary", "line_length")
 _REF = re.compile(r"^GP\.\d+[a-z]?(?:-GP\.\d+[a-z]?)?$")
+_FOLDER = re.compile(r"^\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?$")
 
 
 class FullTaleError(CompositionError):
@@ -113,6 +114,7 @@ class FullTale:
     genre: str
     choice: str
     episodes: tuple[Episode, ...]
+    folder: str = ""
 
 
 @dataclass(frozen=True)
@@ -188,7 +190,14 @@ def validate_full_tales(raw: Any, comp: CompositionData, text: str = "") -> Full
             _s(t, "genre", where),
             _s(t, "choice", where),
             tuple(episodes),
+            t.get("folder", t.get("made_on")) if isinstance(t, dict) else "",
         )
+        if not isinstance(tale.folder, str) or not _FOLDER.match(tale.folder):
+            raise FullTaleError(f"{where}.folder must be the date, optionally with a -suffix")
+        if not tale.folder.startswith(tale.made_on):
+            raise FullTaleError(f"{where}.folder must begin with made_on ({tale.made_on})")
+        if tale.folder in {x.folder for x in tales.values()}:
+            raise FullTaleError(f"{where}: folder {tale.folder!r} is used by another tale")
         if tale.analogue not in comp.analogues:
             raise FullTaleError(f"{where}: unknown analogue {tale.analogue!r}")
         if tale.id in tales:
@@ -469,6 +478,7 @@ def build(
         "title": tale.title,
         "slot": {"id": slot.id, "leg": slot.leg, "round": slot.round},
         "made_on": tale.made_on,
+        "folder": tale.folder,
         "generator": full.generator_name,
         "data_sha256": full.sha256,
         "evidence": evidence,
