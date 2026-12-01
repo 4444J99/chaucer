@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 175,
-    "passed": 571,
+    "failed": 169,
+    "passed": 577,
     "total": 746
   },
   "candidates": [
@@ -143,19 +143,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "undertake"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
-        "MilP.3183",
-        "MilT.3237",
-        "MilT.3619"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "many"
     },
     {
       "broken": 1,
@@ -354,30 +341,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "MilP.3149",
-        "MilP.3183"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "othere"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "MilP.3149",
-        "MilP.3183"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "othere"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "MilP.3153",
         "MilP.3176"
       ],
@@ -503,9 +466,44 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "longinge"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MilT.3532"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "undertake"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "MilT.3409",
+        "MilT.3606"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "wolde"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "MilT.3304",
+        "MilT.3674"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "aboute"
     }
   ],
-  "candidates_considered": 409,
+  "candidates_considered": 396,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mil_skeat.txt"

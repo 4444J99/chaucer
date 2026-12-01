@@ -122,9 +122,9 @@ def test_pass_rates_per_text():
         for c in manifest.load().data["corpora"]
     }
     assert rates == {
-        "chaucer-gp-skeat": (652, 860),
-        "chaucer-knt-skeat": (1626, 2250),
-        "chaucer-mil-skeat": (571, 746),
+        "chaucer-gp-skeat": (674, 860),
+        "chaucer-knt-skeat": (1643, 2250),
+        "chaucer-mil-skeat": (577, 746),
     }
 
 

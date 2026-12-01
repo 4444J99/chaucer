@@ -58,7 +58,7 @@ CRITERIA: dict[str, dict[str, str]] = {
             "It does not check stress or the iambic pattern, caesura, or headless and "
             "broken-backed lines. It counts syllables from spelling, so a line can pass with "
             "an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. "
-            "About a quarter of Skeat's own General Prologue fails it (see corpus_baseline), "
+            "More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), "
             "so a failure is not evidence of a bad line and a pass is not evidence of a good one."
         ),
     },

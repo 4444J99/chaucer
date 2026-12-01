@@ -1,37 +1,24 @@
 {
   "baseline": {
-    "failed": 208,
-    "passed": 652,
+    "failed": 186,
+    "passed": 674,
     "total": 860
   },
   "candidates": [
     {
       "broken": 2,
-      "fixed": 8,
+      "fixed": 9,
       "fixed_refs": [
         "GP.168",
+        "GP.212",
         "GP.229",
         "GP.349",
-        "GP.350",
-        "GP.396"
+        "GP.350"
       ],
-      "gain": 6,
+      "gain": 7,
       "in_failing_lines": 9,
       "variant": "syncope",
       "word": "many"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "GP.761",
-        "GP.788",
-        "GP.828"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "lordinges"
     },
     {
       "broken": 0,
@@ -76,14 +63,14 @@
       "broken": 4,
       "fixed": 6,
       "fixed_refs": [
+        "GP.212",
         "GP.399",
         "GP.464",
         "GP.465",
-        "GP.52",
-        "GP.637"
+        "GP.52"
       ],
       "gain": 2,
-      "in_failing_lines": 26,
+      "in_failing_lines": 22,
       "variant": "no_final_e",
       "word": "hadde"
     },
@@ -128,31 +115,6 @@
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
-        "GP.761",
-        "GP.828",
-        "GP.853"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "seyde"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.471",
-        "GP.558"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "bokeler"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
         "GP.16",
         "GP.22",
         "GP.801"
@@ -191,30 +153,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "GP.444",
-        "GP.97"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "lovede"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.444",
-        "GP.97"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "lovede"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "GP.449",
         "GP.494"
       ],
@@ -222,19 +160,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "parisshe"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
-        "GP.123",
-        "GP.136",
-        "GP.751"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "semely"
     },
     {
       "broken": 0,
@@ -247,18 +172,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "studie"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.223",
-        "GP.232"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "yeve"
     },
     {
       "broken": 0,
@@ -300,18 +213,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "GP.31",
-        "GP.747"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "everichon"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "GP.648",
         "GP.650"
       ],
@@ -331,18 +232,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "felawe"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.788",
-        "GP.828"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "herkneth"
     },
     {
       "broken": 0,
@@ -367,42 +256,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "maunciple"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.123",
-        "GP.152"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "nose"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.759",
-        "GP.794"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "othere"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.759",
-        "GP.794"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "othere"
     },
     {
       "broken": 0,
@@ -465,30 +318,6 @@
       "word": "viage"
     },
     {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.762",
-        "GP.854"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "welcome"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.762",
-        "GP.854"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "welcome"
-    },
-    {
       "broken": 1,
       "fixed": 2,
       "fixed_refs": [
@@ -499,9 +328,166 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "coude"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.210",
+        "GP.534"
+      ],
+      "gain": 1,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "alle"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.703",
+        "GP.802"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "more"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.648"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "bettre"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.853"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "biginne"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.174"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "cause"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.354"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "longe"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.706"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "made"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.802"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "make"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.567",
+        "GP.586"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "maunciple"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.782"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "merye"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.136"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "mete"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.57"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "riden"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.465"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "rome"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.507"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "sette"
     }
   ],
-  "candidates_considered": 547,
+  "candidates_considered": 502,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_gp_skeat.txt"

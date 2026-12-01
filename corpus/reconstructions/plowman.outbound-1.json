@@ -680,7 +680,7 @@
     },
     {
       "ref": "MR.17",
-      "text": "Lordinges, I preye yow, taketh hede:",
+      "text": "Now, lordinges, I preye yow, taketh hede:",
       "label": "machine reconstruction",
       "beat": 9,
       "function": "moral",
@@ -819,7 +819,7 @@
       },
       "passage": {
         "lines": 20,
-        "sha256": "27f507eb06166591c37ce0cc82f179bd0989e85bd529c5978c19749dd9a60667"
+        "sha256": "1ad9f87e74991b542f0cd6a1d84a0d2d8dacb59dfabb7935ca9b469766c21918"
       },
       "verbatim_corpus_lines": [],
       "criteria": [
@@ -975,10 +975,10 @@
             ]
           },
           "corpus_baseline": {
-            "pass_rate": 0.7581
+            "pass_rate": 0.7837
           },
           "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
-          "cannot_show": "It does not check stress or the iambic pattern, caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. About a quarter of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one."
+          "cannot_show": "It does not check stress or the iambic pattern, caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one."
         },
         {
           "id": "final_e",
@@ -1008,7 +1008,7 @@
             ]
           },
           "corpus_baseline": {
-            "sounded_e_per_line": 0.3628
+            "sounded_e_per_line": 0.3488
           },
           "can_show": "How the validator treats each final -e (sounded, elided before a vowel, elided before weak h, kept at line end), how often a sounded -e occurs per line against the corpus rate, and which words are spelt with an -e the corpus never gives them, or without one the corpus always gives them.",
           "cannot_show": "It does not check the grammar of -e (weak and plural adjectives, the dative, infinitives, the preterite of weak verbs): it compares spellings, not functions, and Skeat's spelling largely follows one manuscript (Ellesmere). A word that takes -e in one grammatical position and not in another is accepted with either spelling if the corpus has both. Words absent from the corpus give no evidence."
@@ -1246,11 +1246,11 @@
         {
           "id": "vocabulary",
           "title": "Vocabulary attestation against the corpus",
-          "score": 0.8625,
+          "score": 0.8634,
           "score_definition": "share of word tokens whose spelling occurs in the corpus",
           "measured": {
-            "tokens": 160,
-            "attested_tokens": 138,
+            "tokens": 161,
+            "attested_tokens": 139,
             "types": 94,
             "unattested_types": [
               {
@@ -1349,23 +1349,23 @@
         {
           "id": "line_length",
           "title": "Line-length distribution",
-          "score": 0.8419,
+          "score": 0.8465,
           "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
           "measured": {
             "syllables": {
               "10": 0.35,
               "11": 0.65
             },
-            "total_variation_distance": 0.1581,
-            "words_per_line_mean": 8.0
+            "total_variation_distance": 0.1535,
+            "words_per_line_mean": 8.05
           },
           "corpus_baseline": {
             "syllables": {
               "9": 0.007,
-              "10": 0.35,
-              "11": 0.4919,
-              "12": 0.1372,
-              "13": 0.014
+              "10": 0.3628,
+              "11": 0.4965,
+              "12": 0.1233,
+              "13": 0.0105
             },
             "words_per_line_mean": 7.8698,
             "words_per_line_stdev": 1.1651
@@ -1379,5 +1379,5 @@
     },
     "limits": "The validator checks syllable count and final -e only, not stress; a line that passes is metrically countable, not good verse."
   },
-  "file": "# label: machine reconstruction\n# slot: plowman.outbound-1\n# plan: four-tales\n# counting: portraits\n# generator: template composer chaucer.compose/1 (composition data sha256 e514a6b31963), 2026-12-09\n# sources: chaucer-gp-skeat:GP.529, analogue:piers-plowman-b, chaucer-gp-skeat:GP.529-GP.541, skeat-1900\n# notice: Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.\n# model: piers-plowman-b (allegorical exemplum); verse form heroic_couplet\n\n# beat 1 prologue [machine reconstruction] after chaucer-gp-skeat:GP.529 = The Plowman is introduced from the portrait (GP.529).\nMR.1\tAnd than spak this Plowman for to seye,\nMR.2\tThe Persones brother, by the weye:\n\n# beat 2 opening [machine reconstruction] after analogue:piers-plowman-b = A ploughman in a field full of folk.\nMR.3\tUpon a feeld dwelte a plowman of yore,\nMR.4\tThat hadde of worldly good but litel store.\n\n# beat 3 hero [machine reconstruction] after analogue:piers-plowman-b = He will plough his half-acre before he goes on pilgrimage.\nMR.5\tWel he koude eren his lond by the day,\nMR.6\tAnd good was he, sothly as I yow say.\n\n# beat 4 foe [machine reconstruction] after analogue:piers-plowman-b = Wasters sit idle while others work.\nMR.7\tBut a wastour, that was ful of gyle,\nMR.8\tGan for to waite him with many a wyle.\n\n# beat 5 helper [machine reconstruction] after analogue:piers-plowman-b = A knight offers to help with the work.\nMR.9\tThan cam a gentil knyght by the weye,\nMR.10\tAnd to him spak, and thus he gan to seye:\n\n# beat 6 trouble [machine reconstruction] after analogue:piers-plowman-b = Hunger comes upon the land.\nMR.11\tAllas! a derthe on him fil so sore,\nMR.12\tThat of his good ther lafte him nat namore.\n\n# beat 7 turn [machine reconstruction] after analogue:piers-plowman-b = Hunger drives the wasters to work.\nMR.13\tAnd so bifel, by grace and by his trouthe,\nMR.14\tThat a wastour was shent; it was no routhe.\n\n# beat 8 reward [machine reconstruction] after analogue:piers-plowman-b = Truth sends the ploughman a pardon.\nMR.15\tAnd a pardoun was yeven him therfore,\nMR.16\tLyved he in joye for evermore.\n\n# beat 9 moral [machine reconstruction] after analogue:piers-plowman-b = Honest labour is a way to Truth.\nMR.17\tLordinges, I preye yow, taketh hede:\nMR.18\tBeth pacient ay in word and in dede.\n\n# beat 10 close [machine reconstruction] after chaucer-gp-skeat:GP.529-GP.541 = The teller ends and hands on to the next tale.\nMR.19\tMy tale is doon; I can namore seye;\nMR.20\tNow lat another telle upon the weye.\n"
+  "file": "# label: machine reconstruction\n# slot: plowman.outbound-1\n# plan: four-tales\n# counting: portraits\n# generator: template composer chaucer.compose/1 (composition data sha256 e514a6b31963), 2026-12-09\n# sources: chaucer-gp-skeat:GP.529, analogue:piers-plowman-b, chaucer-gp-skeat:GP.529-GP.541, skeat-1900\n# notice: Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.\n# model: piers-plowman-b (allegorical exemplum); verse form heroic_couplet\n\n# beat 1 prologue [machine reconstruction] after chaucer-gp-skeat:GP.529 = The Plowman is introduced from the portrait (GP.529).\nMR.1\tAnd than spak this Plowman for to seye,\nMR.2\tThe Persones brother, by the weye:\n\n# beat 2 opening [machine reconstruction] after analogue:piers-plowman-b = A ploughman in a field full of folk.\nMR.3\tUpon a feeld dwelte a plowman of yore,\nMR.4\tThat hadde of worldly good but litel store.\n\n# beat 3 hero [machine reconstruction] after analogue:piers-plowman-b = He will plough his half-acre before he goes on pilgrimage.\nMR.5\tWel he koude eren his lond by the day,\nMR.6\tAnd good was he, sothly as I yow say.\n\n# beat 4 foe [machine reconstruction] after analogue:piers-plowman-b = Wasters sit idle while others work.\nMR.7\tBut a wastour, that was ful of gyle,\nMR.8\tGan for to waite him with many a wyle.\n\n# beat 5 helper [machine reconstruction] after analogue:piers-plowman-b = A knight offers to help with the work.\nMR.9\tThan cam a gentil knyght by the weye,\nMR.10\tAnd to him spak, and thus he gan to seye:\n\n# beat 6 trouble [machine reconstruction] after analogue:piers-plowman-b = Hunger comes upon the land.\nMR.11\tAllas! a derthe on him fil so sore,\nMR.12\tThat of his good ther lafte him nat namore.\n\n# beat 7 turn [machine reconstruction] after analogue:piers-plowman-b = Hunger drives the wasters to work.\nMR.13\tAnd so bifel, by grace and by his trouthe,\nMR.14\tThat a wastour was shent; it was no routhe.\n\n# beat 8 reward [machine reconstruction] after analogue:piers-plowman-b = Truth sends the ploughman a pardon.\nMR.15\tAnd a pardoun was yeven him therfore,\nMR.16\tLyved he in joye for evermore.\n\n# beat 9 moral [machine reconstruction] after analogue:piers-plowman-b = Honest labour is a way to Truth.\nMR.17\tNow, lordinges, I preye yow, taketh hede:\nMR.18\tBeth pacient ay in word and in dede.\n\n# beat 10 close [machine reconstruction] after chaucer-gp-skeat:GP.529-GP.541 = The teller ends and hands on to the next tale.\nMR.19\tMy tale is doon; I can namore seye;\nMR.20\tNow lat another telle upon the weye.\n"
 }

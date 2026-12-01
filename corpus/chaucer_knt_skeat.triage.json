@@ -1,13 +1,13 @@
 {
   "baseline": {
-    "failed": 624,
-    "passed": 1626,
+    "failed": 607,
+    "passed": 1643,
     "total": 2250
   },
   "candidates": [
     {
       "broken": 2,
-      "fixed": 26,
+      "fixed": 27,
       "fixed_refs": [
         "KnT.1042",
         "KnT.1046",
@@ -15,7 +15,7 @@
         "KnT.1148",
         "KnT.1520"
       ],
-      "gain": 24,
+      "gain": 25,
       "in_failing_lines": 39,
       "variant": "no_final_e",
       "word": "have"
@@ -69,21 +69,6 @@
       "broken": 0,
       "fixed": 7,
       "fixed_refs": [
-        "KnT.1784",
-        "KnT.2089",
-        "KnT.2294",
-        "KnT.2570",
-        "KnT.2623"
-      ],
-      "gain": 7,
-      "in_failing_lines": 14,
-      "variant": "no_final_e",
-      "word": "thise"
-    },
-    {
-      "broken": 0,
-      "fixed": 7,
-      "fixed_refs": [
         "KnT.1800",
         "KnT.2027",
         "KnT.2037",
@@ -109,21 +94,6 @@
       "in_failing_lines": 10,
       "variant": "syncope",
       "word": "emelye"
-    },
-    {
-      "broken": 1,
-      "fixed": 7,
-      "fixed_refs": [
-        "KnT.1271",
-        "KnT.1680",
-        "KnT.1871",
-        "KnT.1873",
-        "KnT.2435"
-      ],
-      "gain": 6,
-      "in_failing_lines": 10,
-      "variant": "syncope",
-      "word": "ioye"
     },
     {
       "broken": 0,
@@ -184,6 +154,21 @@
       "in_failing_lines": 10,
       "variant": "no_final_e",
       "word": "emelye"
+    },
+    {
+      "broken": 1,
+      "fixed": 6,
+      "fixed_refs": [
+        "KnT.1271",
+        "KnT.1680",
+        "KnT.1871",
+        "KnT.1873",
+        "KnT.2661"
+      ],
+      "gain": 5,
+      "in_failing_lines": 9,
+      "variant": "syncope",
+      "word": "ioye"
     },
     {
       "broken": 0,
@@ -362,20 +347,6 @@
       "word": "ladies"
     },
     {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "KnT.1471",
-        "KnT.2059",
-        "KnT.2089",
-        "KnT.3094"
-      ],
-      "gain": 4,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "maad"
-    },
-    {
       "broken": 1,
       "fixed": 5,
       "fixed_refs": [
@@ -491,20 +462,6 @@
       "word": "hevene"
     },
     {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
-        "KnT.1715",
-        "KnT.1746",
-        "KnT.3028",
-        "KnT.3091"
-      ],
-      "gain": 3,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "nedeth"
-    },
-    {
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
@@ -581,9 +538,48 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "gonne"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "KnT.1514",
+        "KnT.1602",
+        "KnT.1688"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "grove"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "KnT.1017",
+        "KnT.2599",
+        "KnT.2672"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "heraudes"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "KnT.1712",
+        "KnT.1719",
+        "KnT.1864"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "iuge"
     }
   ],
-  "candidates_considered": 1194,
+  "candidates_considered": 1173,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_knt_skeat.txt"

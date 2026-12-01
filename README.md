@@ -142,16 +142,17 @@ practice sheet. Pass rates, with the validator and lexicon unchanged across all 
 
 | Text | Corpus | Refs | Lines | Pass | Rate |
 |------|--------|------|-------|------|------|
-| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 652 | 75.81% |
-| Knight's Tale | `chaucer_knt_skeat.txt` | `KnT.859`-`KnT.3108` | 2250 | 1626 | 72.27% |
-| Miller's Prologue and Tale | `chaucer_mil_skeat.txt` | `MilP.3109`-`MilP.3186`, `MilT.3187`-`MilT.3854` | 746 | 571 | 76.54% |
+| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 674 | 78.37% |
+| Knight's Tale | `chaucer_knt_skeat.txt` | `KnT.859`-`KnT.3108` | 2250 | 1643 | 73.02% |
+| Miller's Prologue and Tale | `chaucer_mil_skeat.txt` | `MilP.3109`-`MilP.3186`, `MilT.3187`-`MilT.3854` | 746 | 577 | 77.35% |
 
-Refs carry Skeat's continuous Group A line numbers. The Miller's Prologue passes 58 of 78 lines
-and the Tale 513 of 668. The lexicon was built against the General Prologue only; the two tales
-were added without tuning it, and their triage files rank the next candidates for them.
+Refs carry Skeat's continuous Group A line numbers. The Miller's Prologue passes 60 of 78 lines
+and the Tale 517 of 668. Lexicon entries are chosen from the General Prologue triage; since the
+2026-12-01 pass an entry is added only if it breaks no passing line in any of the three texts, so
+the tales gain from it but were never tuned for. Their triage files rank candidates for them.
 
 `corpus/chaucer_gp_skeat.txt` is Skeat's General Prologue (860 lines). The committed report
-records the validator's verdict per line (652/860 pass, 75.81%) and the manifest carries the
+records the validator's verdict per line (674/860 pass, 78.37%) and the manifest carries the
 same totals; tests fail if either drifts. Source threads record `ingest` with 0 lines and a
 reason because their bodies are not locally recoverable, so there is no per-thread pass rate.
 
@@ -163,9 +164,46 @@ candidate and is now a lexicon entry (631 -> 643 lines). Counting `ever` as one 
 five more passing lines (GP.50, 335, 588, 622 and 732). GP.832 passes with either reading.
 Skeat describes this contraction in his [note on B.277](https://www.gutenberg.org/files/43016/43016-h/43016-h.htm).
 `loved` as one syllable (Skeat prints the disyllabic preterite as `lovede`, so the spelling
-marks the difference) adds four more (GP.206, 334, 533, 634). The first candidate in the
-refreshed triage is `many` (8 fixed, 2 broken). The first that breaks nothing is now `lordinges`
-(syncope, 3 fixed).
+marks the difference) adds four more (GP.206, 334, 533, 634).
+
+The 2026-12-01 pass worked down the triage list (652 -> 674 lines). Each entry is checked against
+Skeat's metrical rules (*Notes*, Introduction §§ 19-21), his printed spellings and textual
+footnotes, and a re-scan of every verse line of his volume 4; the citation is in the comment
+above the entry in `middle_english/lexicon.py`.
+
+| Entry | Reading | Evidence | GP lines fixed |
+|-------|---------|----------|----------------|
+| `lordinges` | 2 syllables (-es clipped) | § 19 rule 2; Skeat prints `Lordings` at C.329 | 761, 788, 828 |
+| `lovede` | `lov-de`, -e elidable | weak-preterite syncope; § 19 rule 3 | 97, 444 |
+| `everichon` | 3 syllables | notes to A.31 (`ever-ich oon`) and B.277 | 31, 747 |
+| `bokeler` | 2 syllables | `bocler` at A.3266 and its footnote (Cp., Hl.) | 471, 558 |
+| `thise`, `othere` | no final -e | § 19 rule 1 names both; note to B.59 | 701; 759, 794 |
+| `hope`, `nose` | no final -e | § 21 names both (lines 88 and 152) | 88; 123, 152 |
+| `yeve` | no final -e | § 19 rule 1 ("picked up by observation"): 19 lines of Skeat's text scan only with it clipped, none needs the -e | 223, 232 |
+| `welcome` | 2 syllables | B.760, B.761, D.45 scan only so | 762, 854 |
+| `caas`, `maad` | 1 syllable | doubled vowel; Ellesmere `caas` for Skeat's `cas` (A.585, A.2358) | 323; 668, 760 |
+
+The same entries take the Knight's Tale from 1626 to 1643 and the Miller's Prologue and Tale from
+571 to 577; no passing line in the three texts fails after them. Candidates left out, with the
+reason, so the next pass need not repeat the check:
+
+- `over` (Skeat, note to B.277, makes it "generally" one syllable) breaks KnT.2801 and MilT.3803;
+  `sholde`, `love`, `come`, `contree`, `cristes`, `felawe`, `highte`, `redy` also break tale
+  lines, and `many`, `hadde`, `have`, `wolde`, `caunterbury`, `everich` break General Prologue
+  lines. These are readings Chaucer varies by context; one global entry cannot carry them.
+- `studie`, `parisshe`, `sleves` would hide lines Skeat scans with a redundant syllable at the
+  medial pause (§ 21: "Cf. _carie_ in l. 130; _studie_ in l. 184"): GP.184, 491, 494, 93. The
+  validator has no rule for that pause.
+- `viage` (syncope) would count GP.723 as ten when it is a feminine eleven, and GP.77 needs
+  `y-come`, not `viage`, shortened; `herkneth` is two syllables once `lordinges` is in (GP.855
+  confirms it); `thredbar` and `biginne` cannot lose a syllable; `maunciple`, `ryde` have no
+  evidence beyond the count.
+- The rules split every `aa` (`baar`, `debaat`, `estaat`, `laas`, `paas`, `shaar`) into two
+  syllables. Only the two triage candidates were entered; the rule wants fixing instead.
+
+The first candidate in the refreshed triage is still `many` (9 fixed, 2 broken); every later one
+that fixes two or more lines and breaks none is in the list just given. Candidates that fix a
+single line were not taken up: one line is not evidence for a reading.
 
 ### Edition-linked apparatus
 
@@ -200,11 +238,11 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 
 | Criterion | Score | Corpus baseline |
 |-----------|-------|-----------------|
-| `metre` | share of lines the existing scansion validator accepts | 0.7581 |
-| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.3628 sounded -e per line |
+| `metre` | share of lines the existing scansion validator accepts | 0.7837 |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.3488 sounded -e per line |
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
-| `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 35%, 11: 49%, 12: 14% |
+| `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
 
 There is no combined score, and lines identical to corpus lines are flagged first. None of the
 criteria measures authorship or quality; `--format json` gives the full report.
@@ -391,6 +429,12 @@ output path; the pinned URLs and checksums are in its `sources` block. Every quo
 note must be found verbatim (whitespace squashed) or the script aborts.
 
 ## Verification status
+
+On 2026-12-01 the General Prologue lexicon pass (twelve entries, 652 -> 674 lines) passed
+`ruff check .`, `ruff format --check .` and all 428 tests locally on Python 3.11.18 with
+`PYTHONPATH=src python3 -m pytest -q`, after every committed report, triage file, report page and
+the reconstruction sample were regenerated. The Skeat quotations in the lexicon comments were read
+from the pinned volumes 4 and 5 (SHA-256 matching the checksums in `variants.json`).
 
 On 2026-12-01 the Knight's Tale and Miller's Prologue and Tale corpora passed `ruff check .`,
 `ruff format --check .` and all 294 tests locally on Python 3.11 with
