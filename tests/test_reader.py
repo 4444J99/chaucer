@@ -161,7 +161,7 @@ def test_pages_are_offline_and_complete():
     index = (PAGES / "index.html").read_text("utf-8")
     for href in ("gp.html", "knt.html", "mil.html"):
         assert f'href="{href}"' in index
-    assert "652 (75.81%)" in index
+    assert "674 (78.37%)" in index
 
 
 def test_cli_read_aloud_and_speak(tmp_path, capsys):
