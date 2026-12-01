@@ -52,6 +52,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV) | `chaucer.vocabulary` | implemented (Ellesmere order committed) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
+| Consistency suite (corpus, glossary, rhyme index and scansion reports agree; numbering continuous and as the headers cite it; no duplicate lines except Chaucer's listed refrains and repetitions) | `chaucer.consistency`, `src/chaucer/data/repeated_lines.json`, `corpus/glossary/unglossed.json` | implemented (no problems found in the committed data) |
 | Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per tale) | `chaucer.pronunciation`, `corpus/ipa/` | implemented (19,337 lines, 78.83% covered) |
 | Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
@@ -154,6 +155,8 @@ chaucer rhyme-index corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt 
 chaucer glossary corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt -o corpus/other/glossary
 chaucer compare-forms                         # writes corpus/forms/: the profile by work and form
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
+chaucer consistency                          # corpus, glossary, rhyme index and scansion agree
+chaucer consistency --write-unglossed        # rewrite corpus/glossary/unglossed.json first
 chaucer build-site                           # writes site/: every page in one offline site, links checked
 chaucer check-site site                      # the link check alone, over a built site
 pytest && ruff check . && ruff format --check .
@@ -356,6 +359,10 @@ these shares.
   keyboard) opens the word panel with its senses, part of speech, other lines, rhyme and scansion
   in that line (see *Reading aloud*). Each page embeds only the data for its own forms;
   `corpus/reader/unglossed.tsv` lists every form without a gloss.
+
+- `corpus/glossary/unglossed.json`: the explicit list of word forms that occur only in prose
+  (Melibee, the Parson's Tale, the Retraction) and so have no glossary entry: 1,641 forms, 3,002
+  tokens, each with its count per text and first line (see *Consistency* below).
 
 To add a gloss, add a row to the seed once you are sure of it, then rerun `chaucer glossary` and
 `chaucer read-aloud`. Tests check the committed files against a fresh build.
@@ -1298,6 +1305,47 @@ Allow GitHub Actions to create and approve pull requests* must be on for `gh pr 
 with the workflow token, and pull requests opened with that token do not trigger the `ci`
 workflow (GitHub's rule), which is why the run executes the gate itself before opening one.
 
+### Consistency: corpus, glossary, rhyme index and scansion agree
+
+Each derived file has a test that it equals a fresh build. `chaucer consistency` (module
+`chaucer.consistency`, tests in `tests/test_consistency.py`) checks instead that the committed
+files agree with one another, reading them as committed, over all 27 texts (21,219 rows). It
+prints how much each check covered and every problem at its ref, and exits 1 if there is any;
+`--format json` gives the whole result. The checks:
+
+| Check | What must hold |
+|-------|----------------|
+| `numbering` | Refs are `PART.N`; numbers run without a gap or repeat in each part, and a row Skeat inserts is lettered after its line (`GP.252b`, `GP.252c`); each part continues the one before it in its file; the texts of one of Skeat's Groups (A to I, read from each header) continue one another from line 1 (Group B: MLI.1 to NPE.4652 across seven files); Troilus and each short poem start at 1 |
+| `headers` | Every `refs A.n-A.m` a header cites is the part's actual range, every part is cited, and the header's count of lines (or of verse and prose lines) is the count of numbered rows |
+| `duplicates` | No ref twice anywhere; no line whose letters (case, punctuation, accents and italics ignored) occur on another line unless `src/chaucer/data/repeated_lines.json` lists it with its reason, and no listed repetition that is gone |
+| `scansion` | Each text's committed report is for its exact bytes (SHA-256) and has one result per verse line, in order, with the same text, a verdict, a syllable count and a cause when it fails; every prose line is in a prose part the report lists with its reason |
+| `glossary` | Every word form of every verse line has an entry with the same count, counts per text and lines; no entry for a form the corpus lacks; seeded entries have a gloss, unverified ones none; every seed form occurs in some text; every prose word form has an entry or is on `corpus/glossary/unglossed.json`, which must equal a fresh build |
+| `rhyme` | Every indexed pair is a pair the form's scheme makes rhyme, at the cited refs, with the cited texts and rhyme words; every scheme pair is indexed; every ref cited by a rhyme sound, by word evidence or by the lexicon check is a line ending in the cited word |
+
+Each text is read by exactly one glossary and one rhyme index (`corpus/glossary` and
+`corpus/rhyme` for the Tales, `corpus/other/` for Troilus and the short poems).
+
+What the suite found, and what cannot be fixed from the sources:
+
+- The committed data passed every check: numbering, header ranges and counts, scansion reports,
+  glossary entries and rhyme pairs agree with the corpus with no problem. Separately, every one
+  of the 27 texts was re-extracted from the three checksummed Gutenberg files (#22120, #44833,
+  #43089 at the pinned GITenberg commits) and its rows matched the committed file exactly, so the
+  refs are Skeat's margin numbers as the extraction scripts read them.
+- 29 sets of lines repeat, all of them Chaucer's as Skeat prints them, so none is removed: 20 are
+  refrains (the ballades' refrains in Fortune, Rosemounde, Truth, Gentilesse, Lak of
+  Stedfastnesse, Venus and Purse, and the roundel refrains of Merciles Beaute) and 9 are lines he
+  uses twice (for example KnT.892 / SqT.670 *And ther I lefte, I wol ageyn biginne*, and the
+  Pardoner's text at PardP.334 and PardP.426). Each is listed with its reason.
+- The glossary reads verse lines only, so 1,641 forms (3,002 tokens) that occur only in the prose
+  of Melibee and the Parson's Tale have no entry. They are listed in
+  `corpus/glossary/unglossed.json` rather than glossed: the seed glosses only forms its compiler
+  was sure of, and adding the prose to the glossary would change every glossary, reader and
+  vocabulary file the other tools build.
+- The prose rows (922 of Melibee, 1,018 of the Parson's Tale and the Retraction) have no
+  scansion result, because prose has no metre to test; each report lists its prose parts with
+  that reason, and the suite checks every prose row is in one.
+
 ## corpus/
 
 Committed artefacts for every Group, A to I, of Skeat's Canterbury Tales (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
@@ -1400,6 +1448,7 @@ entry per text, with the pass totals of its report.
 | `vocabulary/vocabulary.json`, `vocabulary/index.html`, `vocabulary/gp.html` / `gp.tsv` ... `pars.html` / `pars.tsv` (one pair per text) | `chaucer vocabulary`: a study list per text in the Ellesmere order, the forms new there by frequency, with gloss, first line and cumulative known share |
 | `rhyme/rhyme_index.json`, `rhyme/index.html` | `chaucer rhyme-index`: every rhyme pair with its lines by rhyme sound, flagged -e-dependent pairs, and the lexicon's final -e decisions checked against the rhymes |
 | `ipa/report.md`, `ipa/pronunciation_report.json`, `ipa/conflicts.tsv`, `ipa/gp.tsv` ... `ipa/pars.tsv` (one per text) | `chaucer pronounce`: a cited IPA line for every corpus line, the rules and their sources, every conflict, and the coverage per tale |
+| `glossary/unglossed.json` | `chaucer consistency --write-unglossed`: the prose-only word forms with no glossary entry, with counts and first lines |
 | `other/rhyme/rhyme_index.json`, `other/rhyme/index.html`, `other/glossary/glossary.json`, `other/glossary/tc1.html`, `short.html` | `rhyme-index` and `glossary` over Troilus Book I and the short poems |
 | `forms/forms_profile.json`, `forms/index.html`, `forms/report.md` | `chaucer compare-forms`: the metrical profile by work and verse form, each group against the Tales' couplets |
 
@@ -1513,6 +1562,12 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-01 the consistency suite passed `ruff check .`, `ruff format --check .` and all 1093
+tests with `pytest -q` (Python 3.13); `chaucer consistency` reports no problem in any of its six
+checks. The three Gutenberg files were fetched at the pinned GITenberg commits, their SHA-256
+matched the recorded ones, and `scripts/extract_skeat_gp.py` (25 sections) and
+`scripts/extract_skeat_minor.py` (`tc1`, `short`) reproduced every committed text's rows exactly.
 
 On 2026-12-01 the static site (`chaucer build-site`) passed `ruff check .`, `ruff format --check .`
 and all 1063 tests locally on Python 3.11. The build wrote 244 files (about 66 MB) and its link

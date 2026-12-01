@@ -1,7 +1,8 @@
 """Command line: transcribe, scan, corpus ingest/failure causes/triage/render, practice-sheet,
 manifest, tale orders, apparatus, variant readings, passage validation, reconstruction,
 glossary, vocabulary study lists per tale, sources and analogues of the tales, rhyme index,
-metrical profile, the cited IPA line for every corpus line, and the status of the whole project."""
+metrical profile, the cited IPA line for every corpus line, the status of the whole project, and
+the consistency of the corpus with its glossary, rhyme index and scansion reports."""
 
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ from typing import Any
 
 from . import apparatus as apparatus_mod
 from . import compose as compose_mod
+from . import consistency as consistency_mod
 from . import corpus as corpus_mod
 from . import daily as daily_mod
 from . import failures as failures_mod
@@ -965,6 +967,25 @@ def _cmd_status(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_consistency(args: argparse.Namespace) -> int:
+    try:
+        root = Path(args.root)
+        data = consistency_mod.load(root, reader_mod.SHORT_NAMES)
+        if args.write_unglossed:
+            data.unglossed = consistency_mod.unglossed(data)
+            path = root / consistency_mod.UNGLOSSED
+            path.write_text(consistency_mod.dumps(data.unglossed), "utf-8")
+        result = consistency_mod.run(data)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"consistency: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    if args.format == "json":
+        sys.stdout.write(consistency_mod.dumps(result))
+    else:
+        sys.stdout.write(consistency_mod.format_summary(result, args.limit))
+    return 1 if result["problems"] else 0
+
+
 def _rhyme_index(paths: list[str], lexicon: str | None) -> dict:
     texts = []
     for p in paths:
@@ -1596,6 +1617,20 @@ def build_parser() -> argparse.ArgumentParser:
     pe.add_argument("--format", choices=["text", "json"], default="text")
     pe.add_argument("--output", "-o", help="write output here instead of stdout")
     pe.set_defaults(func=_cmd_pilgrim_evidence)
+
+    co = sub.add_parser(
+        "consistency",
+        help="check that corpus, glossary, rhyme index and scansion agree (exit 1 on a problem)",
+    )
+    co.add_argument("--root", default=".", help="repository root (default: current directory)")
+    co.add_argument("--format", choices=["text", "json"], default="text")
+    co.add_argument("--limit", type=int, default=20, help="problems shown per check (text)")
+    co.add_argument(
+        "--write-unglossed",
+        action="store_true",
+        help=f"rewrite {consistency_mod.UNGLOSSED} (prose forms with no entry) before checking",
+    )
+    co.set_defaults(func=_cmd_consistency)
 
     st = sub.add_parser(
         "status",
