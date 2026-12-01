@@ -7,6 +7,11 @@ the verdicts; each line is re-scanned only to learn the per-word final -e behavi
 re-scan must reproduce the report's syllable count or :class:`RenderError` is raised (for
 example when the report was made with a lexicon that is not passed again).
 
+A report with more than one part, or a stanzaic part, also gets a table of pass rates per part
+(with, for a rhyme-royal part, its stanza count and how many stanzas pass in every line), and
+each stanza's first line opens with a heavier rule and its stanza number, so the page reads in
+stanzas where the text is written in them.
+
 The output is deterministic (no timestamps, no network, no scripts) so it can be committed and
 compared with a fresh render.
 """
@@ -107,6 +112,16 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 .w-sounded { background: var(--sound); border-radius: 2px; }
 .w-lineend { background: var(--lineend); border-radius: 2px; }
 .w-elided { text-decoration: line-through; color: var(--muted); }
+.parts { margin: 16px 0; font-size: 0.9rem; }
+.parts h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.parts table { border-collapse: collapse; width: 100%; }
+.parts th, .parts td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.scroll { overflow-x: auto; }
+.line.stanza-start { border-top: 3px double var(--rule); margin-top: 10px; }
+.st { display: block; color: var(--muted); font-size: 0.75rem; }
 @media (max-width: 520px) {
   .line { grid-template-columns: 3.6em 1fr; }
   .reason { grid-column: 1 / -1; }
@@ -180,15 +195,41 @@ def _line_row(row: dict[str, Any], lexicon: Lexicon | None) -> str:
         )
     state = "pass" if row["ok"] else "fail"
     badge = f"ok {html.escape(str(row['kind']))}" if row["ok"] else "FAIL"
+    stanza = ""
+    if row.get("stanza_line") == 1:
+        state += " stanza-start"
+        stanza = f'<span class="st">stanza {row["stanza"]}</span>'
     parts = [
         f'<div class="line {state}">',
-        f'<span class="ref">{html.escape(row["ref"])}</span>',
+        f'<span class="ref">{html.escape(row["ref"])}{stanza}</span>',
         f'<span class="badge">{badge} · {row["syllables"]}</span>',
         f'<span class="text">{line_html(row["text"], scan)}</span>',
     ]
     parts.extend(f'<span class="reason">{html.escape(reason)}</span>' for reason in row["reasons"])
     parts.append("</div>")
     return "\n".join(parts)
+
+
+def _parts_table(parts: list[dict[str, Any]]) -> str:
+    stanzaic = any("stanzas" in p for p in parts)
+    head = "<tr><th>Part</th><th>Lines</th><th>Form</th><th>Pass</th><th>Rate</th>"
+    head += "<th>Stanzas passing in every line</th></tr>" if stanzaic else "</tr>"
+    rows = []
+    for p in parts:
+        cells = [
+            html.escape(p["part"]),
+            f"{html.escape(p['first'])}–{html.escape(p['last'])}",
+            html.escape(p["form"].replace("_", " ")),
+            f"{p['passed']} of {p['total']}",
+            f"{100 * p['pass_rate']:.2f}%",
+        ]
+        if stanzaic:
+            cells.append(f"{p['stanzas_all_pass']} of {p['stanzas']}" if "stanzas" in p else "")
+        rows.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+    return (
+        '<div class="parts"><h2>Per part</h2><div class="scroll"><table>'
+        f"<thead>{head}</thead><tbody>{''.join(rows)}</tbody></table></div></div>"
+    )
 
 
 def render_report(report: dict[str, Any], lexicon: Lexicon | None = None) -> str:
@@ -205,6 +246,12 @@ def render_report(report: dict[str, Any], lexicon: Lexicon | None = None) -> str
     expected = {"total": len(rows), "passed": passed, "failed": len(rows) - passed}
     if {k: summary.get(k) for k in expected} != expected:
         raise RenderError(f"report summary {summary!r} does not match its lines {expected!r}")
+    parts = report.get("parts") or []
+    if parts and (
+        sum(p["total"] for p in parts) != len(rows) or sum(p["passed"] for p in parts) != passed
+    ):
+        raise RenderError("report parts do not add up to its lines")
+    show_parts = len(parts) > 1 or any("stanzas" in p for p in parts)
     kinds = Counter(r["kind"] for r in rows if r["ok"])
     percent = f"{100 * summary['passed'] / summary['total']:.2f}"
     title = f"Scansion report: {source['file']}"
@@ -233,6 +280,7 @@ def render_report(report: dict[str, Any], lexicon: Lexicon | None = None) -> str
         f'<div class="stat"><b>{summary["failed"]}</b><span>fail</span></div>',
         "</div>",
         f'<div class="meter"><i style="width:{percent}%"></i></div>',
+        *([_parts_table(parts)] if show_parts else []),
         f'<div class="hist"><h2>Syllables per line</h2>\n{_histogram(rows)}</div>',
         f'<div class="legend"><h2>Final -e</h2>{legend}</div>',
         '<input class="filters-radio" type="radio" name="f" id="f-all" checked>',
