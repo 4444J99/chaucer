@@ -19,6 +19,7 @@ from . import collation as collation_mod
 from . import compose as compose_mod
 from . import consistency as consistency_mod
 from . import corpus as corpus_mod
+from . import course as course_mod
 from . import daily as daily_mod
 from . import failures as failures_mod
 from . import forms as forms_mod
@@ -973,6 +974,26 @@ def _cmd_check_site(args: argparse.Namespace) -> int:
     return _report_site_check(site_mod.check(args.site), args.site)
 
 
+def _cmd_course(args: argparse.Namespace) -> int:
+    try:
+        seed = glossary_mod.load_seed(Path(args.seed)) if args.seed else None
+        lexicon = _load_lexicon(args.lexicon)
+        course = course_mod.build(args.corpus, args.report, lexicon, seed, args.max_lines)
+        if args.format == "json":
+            _emit(course_mod.dumps(course), None)
+            return 0
+        course_mod.write(course_mod.render(course, lexicon), args.output)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"course: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    t = course["totals"]
+    print(
+        f"course: {t['lessons']} lessons over {t['lines']} lines, {t['questions']} questions; "
+        f"wrote {args.output}"
+    )
+    return 0
+
+
 def _cmd_status(args: argparse.Namespace) -> int:
     try:
         status = status_mod.build_status(args.root)
@@ -1681,6 +1702,30 @@ def build_parser() -> argparse.ArgumentParser:
     )
     st.add_argument("--output", "-o", help="write output here, e.g. docs/STATUS.md")
     st.set_defaults(func=_cmd_status)
+
+    co = sub.add_parser(
+        "course",
+        help="a graded reading course through the General Prologue: printable lessons with new "
+        "words, pronunciation and metrical points, and self-check questions",
+    )
+    co.add_argument("--corpus", default=course_mod.DEFAULT_CORPUS, help="General Prologue corpus")
+    co.add_argument("--report", default=course_mod.DEFAULT_REPORT, help="its scansion report")
+    co.add_argument("--output", "-o", default=course_mod.DEFAULT_OUTPUT, help="output directory")
+    co.add_argument(
+        "--max-lines",
+        type=int,
+        default=course_mod.MAX_LINES,
+        help=f"longest passage before it is cut (default: {course_mod.MAX_LINES})",
+    )
+    co.add_argument(
+        "--format",
+        choices=["html", "json"],
+        default="html",
+        help="html: write the pages and course.json; json: print the data",
+    )
+    co.add_argument("--seed", help="glossary seed TSV (default: the packaged seed)")
+    co.add_argument("--lexicon", help="extra lexicon entries (JSON)")
+    co.set_defaults(func=_cmd_course)
 
     bs = sub.add_parser(
         "build-site",

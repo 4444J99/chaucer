@@ -58,6 +58,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
 | Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 115 units on 108 lines) |
+| Graded reading course through the General Prologue (40 printable lessons: passage with final -e and IPA, new words with glosses, pronunciation and metrical points, self-check questions answered from the data) | `chaucer.course`, `corpus/course/` | implemented |
 | One static site (reader, glossary, vocabulary, rhyme index, metrical profiles, pronunciation, sources and analogues, variants, tale orders, reconstructions, status page; cross-linked, offline) and its link checker | `chaucer.site` | implemented (built to `site/`, not committed) |
 
 ### Transcriber
@@ -161,6 +162,7 @@ chaucer compare-forms                         # writes corpus/forms/: the profil
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 chaucer consistency                          # corpus, glossary, rhyme index and scansion agree
 chaucer consistency --write-unglossed        # rewrite corpus/glossary/unglossed.json first
+chaucer course                               # writes corpus/course/: graded General Prologue lessons
 chaucer build-site                           # writes site/: every page in one offline site, links checked
 chaucer check-site site                      # the link check alone, over a built site
 pytest && ruff check . && ruff format --check .
@@ -168,6 +170,41 @@ pytest && ruff check . && ruff format --check .
 
 Tests in `tests/` scan General Prologue lines 1-11 (`tests/fixtures/gp_opening.json`),
 whose expected counts and final -e statuses were derived by hand before the engine ran.
+
+### A graded reading course through the General Prologue
+
+`chaucer course` writes `corpus/course/`: `index.html`, one printable page per lesson
+(`lesson-01.html` ... `lesson-40.html`) and `course.json`, the same data. The
+860 lines of the General Prologue are split into 40 passages, in order, each
+line in exactly one: the pilgrim portraits recorded in `src/chaucer/data/reconstruction.json`
+and the narrative between them, a span under 6 lines joined to its neighbour (the Nun and the
+three priests go with the Prioress) and a span over 30 lines (`--max-lines`) cut at a sentence
+end that closes a rhyme pair, nearest an even split. Each lesson gives:
+
+- **the passage**, every line with its final -e marked as the validator reads it, its IPA by the
+  cited rules (the same as `corpus/ipa/gp.tsv`), its syllable count and verdict, and a link to the
+  read-aloud reader;
+- **new words**: every form of the passage that no earlier lesson used, most frequent in the
+  General Prologue first, with the seed glossary's lemma, part of speech and gloss or *needs
+  verification* (nothing guessed), and the share of the passage's words already met (0% in lesson
+  1, rising past 80% by the end);
+- **pronunciation points**: each rule of `chaucer.pronunciation` the passage uses for the first time
+  in the course (45 of the 48 rules over the course), with what it reads and
+  writes, its citations and its first word here; the rules met again; every line whose
+  transcription the rules leave open;
+- **metrical points**: lines that scan, masculine and feminine endings, final -e's sounded, elided
+  before a vowel or h and kept at the line end, each failing line with its diagnosed cause from the
+  committed report, rhyme pairs by kind, and the metrical features met for the first time;
+- **check yourself**: four to seven questions (245 in all): the syllables and ending of
+  a line, whether a final -e is sounded, a gloss, a transcription and its rule, a rhyme and its
+  kind, a failing line's cause. The answers follow on a new printed sheet, each naming the data it
+  is read from (scansion report, scansion, glossary seed, pronunciation rules, rhyme index).
+
+`tests/test_course.py` checks that every line is in exactly one lesson, in order; that each new
+word is new and carries the seed's gloss, each rule is introduced once with an example that uses
+it, the IPA equals `corpus/ipa/gp.tsv` and the verdicts and causes equal the committed report;
+that the answers match the data; and that the committed pages equal a fresh build (same input,
+same bytes). Rerun `chaucer course` after changing the glossary seed, the lexicon or the report.
 
 ### One static site
 
@@ -1499,6 +1536,7 @@ entry per text, with the pass totals of its report.
 | `glossary/unglossed.json` | `chaucer consistency --write-unglossed`: the prose-only word forms with no glossary entry, with counts and first lines |
 | `other/rhyme/rhyme_index.json`, `other/rhyme/index.html`, `other/glossary/glossary.json`, `other/glossary/tc1.html`, `short.html` | `rhyme-index` and `glossary` over Troilus Book I and the short poems |
 | `forms/forms_profile.json`, `forms/index.html`, `forms/report.md` | `chaucer compare-forms`: the metrical profile by work and verse form, each group against the Tales' couplets |
+| `course/index.html`, `course/lesson-01.html` ... `lesson-40.html`, `course/course.json` | `chaucer course`: the graded reading course through the General Prologue, printable |
 
 ## scripts/
 
@@ -1622,6 +1660,12 @@ tests with `pytest -q` (Python 3.13); `chaucer consistency` reports no problem i
 checks. The three Gutenberg files were fetched at the pinned GITenberg commits, their SHA-256
 matched the recorded ones, and `scripts/extract_skeat_gp.py` (25 sections) and
 `scripts/extract_skeat_minor.py` (`tc1`, `short`) reproduced every committed text's rows exactly.
+
+On 2026-12-01 the graded General Prologue course (`chaucer course`) passed `ruff check .`,
+`ruff format --check .` and all 1111 tests locally on Python 3.11. The 40 lessons cover all 860
+lines once, in order. In headless Chromium over `file://`, `corpus/course/index.html`,
+`lesson-01.html` and `lesson-12.html` made no network request, raised no script error and did not
+scroll sideways at the iPhone 13 size, and `lesson-03.html` printed to PDF.
 
 On 2026-12-01 the static site (`chaucer build-site`) passed `ruff check .`, `ruff format --check .`
 and all 1063 tests locally on Python 3.11. The build wrote 244 files (about 66 MB) and its link
