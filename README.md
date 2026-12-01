@@ -76,6 +76,7 @@ chaucer practice-sheet corpus/chaucer_gp_skeat.txt --start GP.1 --count 12 -o co
 chaucer compare-orders --orders ellesmere bradshaw-skeat hengwrt
 chaucer compare-orders --theme marriage-group --format json
 chaucer compare-orders --format html -o corpus/canterbury_tale_orders.html
+chaucer tale-order ellesmere bradshaw-skeat
 chaucer reconstruct-plan --format html -o corpus/missing_tales_ledger.html
 chaucer reconstruct-brief --date 2026-12-01
 chaucer check-reconstruction my_reconstruction.txt --min-pass-rate 0.8
@@ -127,7 +128,7 @@ a non-positive count exits 2.
 ### Corpus pass rate and triage
 
 `corpus/chaucer_gp_skeat.txt` is Skeat's General Prologue (860 lines). The committed report
-records the validator's verdict per line (648/860 pass, 75.35%) and the manifest carries the
+records the validator's verdict per line (652/860 pass, 75.81%) and the manifest carries the
 same totals; tests fail if either drifts. Source threads record `ingest` with 0 lines and a
 reason because their bodies are not locally recoverable, so there is no per-thread pass rate.
 
@@ -138,8 +139,10 @@ against the edition before it is added. `were` with no final -e was the first
 candidate and is now a lexicon entry (631 -> 643 lines). Counting `ever` as one syllable adds
 five more passing lines (GP.50, 335, 588, 622 and 732). GP.832 passes with either reading.
 Skeat describes this contraction in his [note on B.277](https://www.gutenberg.org/files/43016/43016-h/43016-h.htm).
-The first candidate in the refreshed triage is `many` (8 fixed, 2 broken). The first that
-breaks nothing is `loved` (syncope, 4 fixed).
+`loved` as one syllable (Skeat prints the disyllabic preterite as `lovede`, so the spelling
+marks the difference) adds four more (GP.206, 334, 533, 634). The first candidate in the
+refreshed triage is `many` (8 fixed, 2 broken). The first that breaks nothing is now `lordinges`
+(syncope, 3 fixed).
 
 ### Edition-linked apparatus
 
@@ -155,18 +158,41 @@ test verifies it matches a fresh render. Add witnesses only with a source and lo
 ### Scholarly tale orders and filters
 
 `src/chaucer/data/tale_orders.json` catalogues all 26 surviving *Canterbury Tales* works (General
-Prologue, 24 tales, and Retraction), 10 unassigned General Prologue pilgrims, and 5 sourced
-witness/editorial orders: Ellesmere / Tyrwhitt / Riverside (`ellesmere`), Bradshaw / Chaucer Society
-/ Skeat (`bradshaw-skeat`), Hengwrt as bound (`hengwrt`), Manly & Rickert's reconstructed Hengwrt
-(`hengwrt-reconstructed`), and Harley MS 7334 (`harley-7334`).
+Prologue, 24 tales, and Retraction), 10 unassigned General Prologue pilgrims, and 6 orders:
+Ellesmere / Tyrwhitt / Riverside (`ellesmere`), Bradshaw / Chaucer Society / Skeat
+(`bradshaw-skeat`), the Bradshaw shift applied alone to Ellesmere (`bradshaw-shift`, kind `derived`),
+Hengwrt as bound (`hengwrt`), Manly & Rickert's reconstructed Hengwrt (`hengwrt-reconstructed`),
+and Harley MS 7334 (`harley-7334`). Orders and sources carry an optional `uncertain` list: claims
+that were not verified (page numbers, datings, attributions) are recorded there instead of
+being stated as fact.
 
 `chaucer compare-orders` runs those orders in parallel, checks Kent roadside references
 (`Southwark` → `Deptford / Greenwich` → `Rochester` → `Sittingbourne` → `Boughton-under-Blee` →
 `Bobbe-up-and-doun`) for geographic monotonicity, computes Kendall tau and rank shifts between
 every pair, and supports both linguistic filter-sets (`--form`, `--verse-form`, `--linguistic`) and
 narrative filter-sets (`--kind`, `--genre`, `--completion`, `--theme`, `--roadside-only`).
-`corpus/canterbury_tale_orders.html` is the self-contained comparison page for all five orders; a
+`corpus/canterbury_tale_orders.html` is the self-contained comparison page for all six orders; a
 test verifies it matches a fresh render.
+
+#### Print one order, or diff two
+
+```sh
+chaucer tale-order                                   # list order ids, kinds and names
+chaucer tale-order hengwrt                           # citations, notes, uncertainty, fragment runs
+chaucer tale-order ellesmere bradshaw-skeat          # exactly where the two differ
+chaucer tale-order ellesmere hengwrt --group-by group --format json
+```
+
+With one id, `tale-order` prints the order's citations (each with any `uncertain` note), what
+distinguishes it, and its works as consecutive runs of Ellesmere fragments (`--group-by fragment`,
+the default) or Chaucer Society groups (`--group-by group`). A witness that splits a fragment shows
+it more than once: Hengwrt has Fragment VII twice.
+
+With two ids, it lists works present in only one order, cuts the shared works into blocks that are
+adjacent and in the same sequence in both, keeps the largest number of works in their relative order,
+and reports every other block as moved, with its positions and the work before it in each order.
+`ellesmere` vs `bradshaw-skeat` moves exactly two blocks: Fragment VI (Physician, Pardoner) and
+Fragment VII (Shipman to Nun's Priest). `ellesmere` vs `bradshaw-shift` moves only Fragment VII.
 
 ### Missing tales: ledger, daily brief and reconstruction check
 
@@ -214,7 +240,7 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 | `chaucer_gp_skeat.triage.json` | Deterministic `triage-corpus` ranking for that file |
 | `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
-| `canterbury_tale_orders.html` | Self-contained parallel comparison of five sourced scholarly tale orders |
+| `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
 
 ## scripts/

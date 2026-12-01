@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 212,
-    "passed": 648,
+    "failed": 208,
+    "passed": 652,
     "total": 860
   },
   "candidates": [
@@ -19,20 +19,6 @@
       "in_failing_lines": 9,
       "variant": "syncope",
       "word": "many"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "GP.206",
-        "GP.334",
-        "GP.533",
-        "GP.634"
-      ],
-      "gain": 4,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "loved"
     },
     {
       "broken": 0,
@@ -501,9 +487,21 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "welcome"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.474",
+        "GP.602"
+      ],
+      "gain": 1,
+      "in_failing_lines": 7,
+      "variant": "no_final_e",
+      "word": "coude"
     }
   ],
-  "candidates_considered": 553,
+  "candidates_considered": 547,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_gp_skeat.txt"
