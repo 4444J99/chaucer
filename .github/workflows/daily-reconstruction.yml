@@ -1,0 +1,81 @@
+name: daily-reconstruction
+# Runs `chaucer reconstruct --daily` once a day and opens a pull request with the day's folder.
+# Every file in that folder is labelled machine reconstruction. The pull request is never
+# merged by this workflow: a person reviews and merges it (or closes it).
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "YYYY-MM-DD to reconstruct (default: today, UTC)"
+        required: false
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: daily-reconstruction
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Choose the date
+        id: day
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          day="${INPUT_DATE:-$(date -u +%F)}"
+          if ! [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "date must be YYYY-MM-DD, got: $day" >&2
+            exit 2
+          fi
+          echo "date=$day" >> "$GITHUB_OUTPUT"
+      - name: Reconstruct and validate
+        env:
+          DAY: ${{ steps.day.outputs.date }}
+        run: chaucer reconstruct --daily --date "$DAY" --min-pass-rate 1.0
+      - name: Gate
+        run: |
+          ruff check .
+          ruff format --check .
+          pytest -q
+      - name: Open the pull request
+        env:
+          DAY: ${{ steps.day.outputs.date }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          folder="corpus/reconstructions/daily/$DAY"
+          branch="reconstruction/daily-$DAY"
+          if [ -z "$(git status --porcelain -- "$folder")" ]; then
+            echo "$folder is already on ${GITHUB_REF_NAME}; nothing to propose"
+            exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "branch $branch already exists; not opening a second pull request"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -- "$folder"
+          git commit -m "Daily machine reconstruction for $DAY"
+          git push -u origin "$branch"
+          {
+            echo "Daily run of \`chaucer reconstruct --daily --date $DAY\`."
+            echo
+            echo "**Every line in this folder is machine reconstruction.** None of it is"
+            echo "Chaucer's text and none of it is the owner's writing."
+            echo
+            cat "$folder/README.md"
+            echo
+            echo "Not merged automatically: review the draft, then merge or close."
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base "${GITHUB_REF_NAME}" --head "$branch" \
+            --title "Daily machine reconstruction, $DAY" --body-file "$RUNNER_TEMP/body.md"

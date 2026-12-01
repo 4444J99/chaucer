@@ -33,6 +33,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Passage validation (five separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
 | Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
+| Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
 
 ### Transcriber
 
@@ -87,6 +88,7 @@ chaucer reconstruct-brief --date 2026-12-01
 chaucer check-reconstruction my_reconstruction.txt --min-pass-rate 0.8
 chaucer reconstruct-tale --pilgrim plowman -o corpus/reconstructions/plowman.outbound-1.txt
 chaucer reconstruct-tale --date 2026-12-09 --format text
+chaucer reconstruct --daily --date 2026-12-01   # writes corpus/reconstructions/daily/2026-12-01/
 chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
 chaucer variants --witness Hl --editions-differ --format json
 chaucer validate-passage passage.txt                      # or - for stdin
@@ -362,6 +364,49 @@ original pass through all ten filters at least once (one filter per cycle of the
 brief already reports the cycle, but the ten filters are not yet defined); and validating a
 reconstruction against manuscript and editorial evidence beyond meter.
 
+### The daily run
+
+`chaucer reconstruct --daily [--date YYYY-MM-DD] [--out-dir DIR]` (`--date` defaults to today,
+`--out-dir` to `corpus/reconstructions/daily`) is the pipeline above run once for a date, with
+nothing chosen by hand:
+
+1. **Pick.** The 36 missing slots of the nine pilgrims with no surviving tale, in schedule order,
+   form a cycle. Day *n* of the schedule (day 1 is the data's `start_date`, 2026-12-01) takes the
+   slot at position *(n - 1) mod 36*, so each day is the next pilgrim without a tale and the
+   cycle repeats every 36 days. The day's slot in the full 101-slot schedule is recorded too,
+   with whether the composer serves it (tellers with a surviving tale are not served yet, so on
+   those days the two differ). A date before `start_date` is refused.
+2. **Run.** `reconstruct-tale` composes that slot's draft, dated with the run date.
+3. **Validate.** The draft is checked *as written*, not from the composer's memory:
+   `check-reconstruction` (label, provenance, sources, no corpus line copied, final -e scansion
+   per line) and `validate-passage` against the General Prologue (metre, final -e, rhyme
+   attestation, vocabulary attestation, line length; each reported alone, no combined score).
+   A refusal exits 2; `--min-pass-rate` makes a meter shortfall exit 1.
+4. **Write** `DIR/YYYY-MM-DD/`:
+
+| File | Content |
+|------|---------|
+| `draft.txt` | The reconstruction file: required header with the label notice, every couplet under a `# beat N ... [machine reconstruction] after <sources>` row |
+| `evidence.json` | How the slot was chosen from the date, the evidence dossier (portrait, traits, mentions, links, analogues), the tale plan, and every line with its label, sources and verdict |
+| `validation.json` | The `check-reconstruction` report and the `validate-passage` report on the draft, with the draft's SHA-256 |
+| `README.md` | A summary that opens with the label and states the text is neither Chaucer's nor the owner's |
+
+Every file says `machine reconstruction`; the generator is the template composer, and nothing is
+attributed to Chaucer or to the owner. The same date, data and corpus give the same folder byte
+for byte. `corpus/reconstructions/daily/2026-12-01/` is the first day's folder; a test checks it
+equals a fresh run.
+
+`.github/workflows/daily-reconstruction.yml` runs it every day at 05:23 UTC (and on manual
+dispatch, with an optional date): it installs the package, runs
+`chaucer reconstruct --daily --date <UTC today> --min-pass-rate 1.0`, runs the gate (`ruff check`,
+`ruff format --check`, `pytest`), then commits the new folder to `reconstruction/daily-<date>` and
+opens a pull request against the default branch. It never merges: a person reviews the draft and
+merges or closes it. If the folder is already on the branch it ran from, or the day's branch
+already exists, it opens nothing. Two repository settings matter: *Settings → Actions → General →
+Allow GitHub Actions to create and approve pull requests* must be on for `gh pr create` to work
+with the workflow token, and pull requests opened with that token do not trigger the `ci`
+workflow (GitHub's rule), which is why the run executes the gate itself before opening one.
+
 ## corpus/
 
 Committed Group A artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
@@ -386,6 +431,7 @@ entry per text, with the pass totals of its report.
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
 | `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |
+| `reconstructions/daily/2026-12-01/` | `reconstruct --daily --date 2026-12-01`: draft, evidence, validation and summary for that day (machine reconstruction); daily pull requests add one folder each |
 
 ## scripts/
 
@@ -451,6 +497,10 @@ On 2026-12-01 the variants apparatus and passage validation passed both Ruff che
 tests locally on Python 3.11.18. The rebuild script reproduced `variants.json` byte for byte from
 Skeat's volumes 4 and 5 (SHA-256 matching the recorded checksums); the Riverside page could not be
 re-fetched that day, so the Riverside lines were checked only for internal consistency.
+
+On 2026-12-01 the daily run (`reconstruct --daily`) passed both Ruff checks and all 439 tests
+locally with `PYTHONPATH=src python3 -m pytest -q`. The scheduled workflow itself has not run yet:
+it runs only from the default branch, so its first pull request is the check that it works.
 
 ## Owner decisions open
 
