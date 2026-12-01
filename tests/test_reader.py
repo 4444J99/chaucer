@@ -1,0 +1,144 @@
+"""Read-aloud reader: IPA parsing, elision, plans, synthesis parity, WAV, pages and CLI."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+import subprocess
+import wave
+from io import BytesIO
+from pathlib import Path
+
+import pytest
+
+from chaucer import reader, speech
+from chaucer.cli import main
+from chaucer.corpus import parse_corpus
+from chaucer.middle_english import scan_line, transcribe_text
+
+ROOT = Path(__file__).parent.parent
+TEXTS = [ROOT / "corpus" / f"chaucer_{s}_skeat.txt" for s in ("gp", "knt", "mil")]
+PAGES = ROOT / "corpus" / "reader"
+GP1 = "Whan that Aprille with his shoures soote"
+
+
+def _lines(path: Path):
+    return parse_corpus(path.read_bytes(), path.stem)
+
+
+def test_every_symbol_the_transcriber_emits_has_a_phone():
+    for path in TEXTS:
+        for line in _lines(path):
+            for _, ipa in transcribe_text(line.text):
+                assert speech.parse_ipa(ipa)
+
+
+def test_parse_ipa_reads_length_stress_and_affricates():
+    segs = speech.parse_ipa("ˈtʃɪr.tʃə")
+    assert [s.symbol for s in segs] == ["t", "ʃ", "ɪ", "r", "t", "ʃ", "ə"]
+    assert [s.stressed for s in segs] == [True] * 4 + [False] * 3
+    soote = speech.parse_ipa("ˈsoː.tə")
+    assert soote[1].symbol == "o" and soote[1].long and not soote[3].long
+    assert speech.parse_ipa("ðat")[1].stressed  # a monosyllable's vowel is not clipped
+    with pytest.raises(ValueError, match="no phone"):
+        speech.parse_ipa("ʔa")
+
+
+@pytest.mark.parametrize(
+    ("ipa", "elided", "spoken"),
+    [
+        ("ˈdrɔx.tə", True, "ˈdrɔxt"),
+        ("ˈdrɔx.tə", False, "ˈdrɔx.tə"),
+        ("ðə", True, "ð"),
+        ("ˈʃuː.rəs", True, "ˈʃuː.rəs"),  # only a plain final -e elides
+    ],
+)
+def test_spoken_ipa_drops_only_an_elided_final_schwa(ipa, elided, spoken):
+    assert speech.spoken_ipa(ipa, elided) == spoken
+
+
+def test_plan_sounds_a_counted_e_and_drops_an_elided_one():
+    schwa = speech.CODE["ə"]
+    counted = speech.plan_line("The droghte hath")  # -e before a weak h: elided
+    sounded = speech.plan_line("The droghte made")  # before a consonant: counted
+    assert counted[0::3].count(schwa) == 1  # only "The"
+    assert sounded[0::3].count(schwa) == 3  # "The", "droghte" and line-final "made"
+    assert speech.plan_line("soote, The")[0::3].count(speech.CODE["_"]) == 1  # comma pause
+    assert speech.plan_line(GP1) == speech.plan_line(GP1)
+
+
+def test_wav_is_deterministic_16_bit_mono():
+    data = speech.speak(GP1)
+    assert data == speech.speak(GP1)
+    plan = speech.plan_line(GP1)
+    with wave.open(BytesIO(data)) as w:
+        assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, 11025)
+        expected = sum(d * speech.SAMPLE_RATE // 100 for d in plan[1::3])
+        assert w.getnframes() == expected
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node to run the page's player")
+def test_the_page_player_renders_the_same_samples(tmp_path):
+    plan = speech.plan_line("The droghte of March hath perced to the roote, nyght chirche")
+    script = tmp_path / "p.js"
+    script.write_text(
+        speech.player_js()
+        + f"\nprocess.stdout.write(JSON.stringify(renderPlan({json.dumps(plan)})));",
+        "utf-8",
+    )
+    out = subprocess.run(["node", str(script)], capture_output=True, text=True, check=True)
+    js = json.loads(out.stdout)
+    py = speech.render_plan(plan)
+    assert len(js) == len(py) and max(abs(a - b) for a, b in zip(js, py, strict=True)) < 1e-9
+
+
+def test_syllable_pattern_has_one_mark_per_counted_syllable():
+    for line in _lines(TEXTS[0]):
+        scan = scan_line(line.text)
+        assert len(reader.syllable_pattern(scan).replace(" ", "")) == scan.syllables
+    assert reader.syllable_pattern(scan_line(GP1)) == "· · x/x · · /x /x"
+
+
+def test_spoken_ipa_html_strikes_the_elided_schwa():
+    out = reader.spoken_ipa_html(scan_line("The droghte of March"))
+    assert "ˈdrɔx.t<s>ə</s>" in out and out.startswith("ðə ")
+
+
+def test_committed_pages_match_a_fresh_build(tmp_path):
+    pages = reader.build(TEXTS, tmp_path)
+    assert sorted(pages) == ["gp.html", "index.html", "knt.html", "mil.html"]
+    for name, page in pages.items():
+        assert (PAGES / name).read_text("utf-8") == page, name
+
+
+def test_pages_are_offline_and_complete():
+    gp = (PAGES / "gp.html").read_text("utf-8")
+    assert not re.search(r"""(src|href)=["']?(https?:)?//""", gp)
+    assert gp.count('class="line ') == 860 and html.escape(speech.NOTICE) in gp
+    assert 'id="key"' in gp and "renderPlan" in gp
+    used = {
+        s.symbol
+        for line in _lines(TEXTS[0])
+        for w in scan_line(line.text).words
+        for s in speech.parse_ipa(w.ipa)
+    }
+    keyed = set(re.findall(r"</button></td><td>([^<]+)</td>", gp))
+    assert used <= keyed
+    index = (PAGES / "index.html").read_text("utf-8")
+    for href in ("gp.html", "knt.html", "mil.html"):
+        assert f'href="{href}"' in index
+    assert "652 (75.81%)" in index
+
+
+def test_cli_read_aloud_and_speak(tmp_path, capsys):
+    assert main(["read-aloud", str(TEXTS[2]), "-o", str(tmp_path)]) == 0
+    assert (tmp_path / "mil.html").exists() and (tmp_path / "index.html").exists()
+    capsys.readouterr()
+    out = tmp_path / "gp1.wav"
+    assert main(["speak", GP1, "-o", str(out)]) == 0
+    assert out.read_bytes() == speech.speak(GP1)
+    assert "Mechanical approximation" in capsys.readouterr().err
+    assert main(["read-aloud", str(tmp_path / "missing.txt"), "-o", str(tmp_path)]) == 2
+    assert main(["speak", GP1, "-o", str(tmp_path)]) == 2
