@@ -1,0 +1,808 @@
+{
+  "check": {
+    "counting": "portraits",
+    "form": "heroic_couplet",
+    "generator": "template composer chaucer.compose/1 (composition data sha256 e514a6b31963), 2026-12-01",
+    "label": "machine reconstruction",
+    "lines": [
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.1",
+        "syllables": 10,
+        "text": "And than spak this Yeman for to seye,"
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.2",
+        "syllables": 10,
+        "text": "A man of wode-craft, by the weye:"
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.3",
+        "syllables": 10,
+        "text": "Ther was a good yeman, as I gesse;"
+      },
+      {
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.4",
+        "syllables": 11,
+        "text": "In the grene wode he dwelte in symplesse."
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.5",
+        "syllables": 10,
+        "text": "He loved God, and ever curteys ay was he,"
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.6",
+        "syllables": 10,
+        "text": "And lyved in pees and humylitee."
+      },
+      {
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.7",
+        "syllables": 11,
+        "text": "Than cam Litel John ryding by the weye,"
+      },
+      {
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.8",
+        "syllables": 11,
+        "text": "And to him spak, and thus he gan to seye:"
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.9",
+        "syllables": 10,
+        "text": "A knyght in dette on him fil so sore,"
+      },
+      {
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.10",
+        "syllables": 11,
+        "text": "That of his good ther lafte him nat namore."
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.11",
+        "syllables": 10,
+        "text": "\"Be trewe,\" quod he, \"and drede thee noght;"
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.12",
+        "syllables": 10,
+        "text": "God quyteth him that trewely hath wroght.\""
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.13",
+        "syllables": 10,
+        "text": "And on a day the sherreve him mette,"
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.14",
+        "syllables": 10,
+        "text": "That on his harm his herte hadde sette."
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.15",
+        "syllables": 10,
+        "text": "But Fortune tho turned hir whele,"
+      },
+      {
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.16",
+        "syllables": 11,
+        "text": "And chaunged for him al his wo to wele."
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.17",
+        "syllables": 10,
+        "text": "And his good he hadde for his mede,"
+      },
+      {
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.18",
+        "syllables": 11,
+        "text": "As trewe men have, withoute drede."
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.19",
+        "syllables": 10,
+        "text": "Lo, lordinges, by this tale may ye see"
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.20",
+        "syllables": 10,
+        "text": "That curteys folk ben ay in Goddes gree."
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.21",
+        "syllables": 10,
+        "text": "Now have I told my tale, and I am do;"
+      },
+      {
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "ref": "MR.22",
+        "syllables": 10,
+        "text": "God bringe us alle ther as we shul go."
+      }
+    ],
+    "lines_checked": 22,
+    "plan": "four-tales",
+    "schema": "chaucer.reconstruction-check/1",
+    "slot": "yeoman-knights-servant.outbound-1",
+    "sources": [
+      "chaucer-gp-skeat:GP.110",
+      "analogue:gest-robyn-hode",
+      "chaucer-gp-skeat:GP.101-GP.117",
+      "skeat-1900"
+    ],
+    "summary": {
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 22,
+      "total": 22
+    },
+    "teller": "Yeoman (Knight's servant)"
+  },
+  "date": "2026-12-01",
+  "draft_sha256": "2cef96876525f816f2d37b107a5a310885458141d9986981c67e619059842391",
+  "label": "machine reconstruction",
+  "limits": "The scansion validator checks syllable count and final -e only, not stress; rhyme and vocabulary scores measure attestation in the reference corpus, not quality, and no criterion measures authorship.",
+  "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
+  "passage": {
+    "combined_score": null,
+    "combined_score_note": "Not computed. The criteria measure different things; none measures authorship, date or quality, and an average would read as a verdict none of them can give.",
+    "corpus": {
+      "file": "chaucer_gp_skeat.txt",
+      "lines": 860,
+      "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
+    },
+    "criteria": [
+      {
+        "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
+        "cannot_show": "It does not check stress or the iambic pattern, caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
+        "corpus_baseline": {
+          "pass_rate": 0.7837
+        },
+        "id": "metre",
+        "measured": {
+          "lines": 22,
+          "passed": 22,
+          "per_line": [
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.1",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.2",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.3",
+              "syllables": 10
+            },
+            {
+              "kind": "feminine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.4",
+              "syllables": 11
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.5",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.6",
+              "syllables": 10
+            },
+            {
+              "kind": "feminine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.7",
+              "syllables": 11
+            },
+            {
+              "kind": "feminine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.8",
+              "syllables": 11
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.9",
+              "syllables": 10
+            },
+            {
+              "kind": "feminine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.10",
+              "syllables": 11
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.11",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.12",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.13",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.14",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.15",
+              "syllables": 10
+            },
+            {
+              "kind": "feminine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.16",
+              "syllables": 11
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.17",
+              "syllables": 10
+            },
+            {
+              "kind": "feminine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.18",
+              "syllables": 11
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.19",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.20",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.21",
+              "syllables": 10
+            },
+            {
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
+              "ref": "MR.22",
+              "syllables": 10
+            }
+          ]
+        },
+        "score": 1.0,
+        "score_definition": "share of lines the validator accepts (10 syllables, or 11 with a feminine end)",
+        "title": "Metre (final -e scansion validator)"
+      },
+      {
+        "can_show": "How the validator treats each final -e (sounded, elided before a vowel, elided before weak h, kept at line end), how often a sounded -e occurs per line against the corpus rate, and which words are spelt with an -e the corpus never gives them, or without one the corpus always gives them.",
+        "cannot_show": "It does not check the grammar of -e (weak and plural adjectives, the dative, infinitives, the preterite of weak verbs): it compares spellings, not functions, and Skeat's spelling largely follows one manuscript (Ellesmere). A word that takes -e in one grammatical position and not in another is accepted with either spelling if the corpus has both. Words absent from the corpus give no evidence.",
+        "corpus_baseline": {
+          "sounded_e_per_line": 0.3488
+        },
+        "id": "final_e",
+        "measured": {
+          "consistent_tokens": 42,
+          "contrary_tokens": [
+            {
+              "corpus": "the",
+              "passage": "thee",
+              "ref": "MR.11"
+            },
+            {
+              "corpus": "wel",
+              "passage": "wele",
+              "ref": "MR.16"
+            }
+          ],
+          "no_corpus_evidence": [
+            "fortune",
+            "mette",
+            "sherreve",
+            "symplesse",
+            "whele",
+            "withoute"
+          ],
+          "sounded_e_per_line": 0.5455,
+          "status_counts": {
+            "elided_h": 4,
+            "elided_vowel": 5,
+            "line_end": 14,
+            "pronounced": 12
+          }
+        },
+        "score": 0.9545,
+        "score_definition": "share of -e-relevant tokens whose spelling (with or without final -e) is the one the corpus uses, among tokens for which the corpus has either spelling",
+        "title": "Final -e (scansion behaviour and spelling against the corpus)"
+      },
+      {
+        "can_show": "Whether a rhyme pair is one the corpus itself uses, whether each rhyme word is used in rhyme position there, and whether the two words share the transcriber's rhyme (last full vowel and everything after it, IPA without length marks).",
+        "cannot_show": "An unattested pair is not a bad rhyme: one prologue of 860 lines holds a small fraction of Chaucer's rhymes. The IPA comparison inherits the transcriber's limits (vowel quality from spelling, so open and close long e and o and the y / i spellings can disagree; no stress shift in Romance words such as bacheler), so it can reject good rhymes; corpus_baseline gives its agreement rate on the corpus couplets. The passage is assumed to be in couplets; other rhyme schemes are not detected.",
+        "corpus_baseline": {
+          "couplet_pairs": 394,
+          "ipa_rhyme_agreement": 0.9047
+        },
+        "id": "rhyme",
+        "measured": {
+          "couplets": 11,
+          "ipa_rhymes": 11,
+          "pairs_attested": 2,
+          "per_couplet": [
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "ɛiə",
+                "ɛiə"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": true,
+              "refs": [
+                "MR.1",
+                "MR.2"
+              ],
+              "words": [
+                "seye",
+                "weye"
+              ],
+              "words_in_rhyme_position": [
+                true,
+                true
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "ɛssə",
+                "ɛssə"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": false,
+              "refs": [
+                "MR.3",
+                "MR.4"
+              ],
+              "words": [
+                "gesse",
+                "symplesse"
+              ],
+              "words_in_rhyme_position": [
+                true,
+                false
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "e",
+                "e"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": false,
+              "refs": [
+                "MR.5",
+                "MR.6"
+              ],
+              "words": [
+                "he",
+                "humylitee"
+              ],
+              "words_in_rhyme_position": [
+                true,
+                false
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "ɛiə",
+                "ɛiə"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": true,
+              "refs": [
+                "MR.7",
+                "MR.8"
+              ],
+              "words": [
+                "weye",
+                "seye"
+              ],
+              "words_in_rhyme_position": [
+                true,
+                true
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "ɔrə",
+                "ɔrə"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": false,
+              "refs": [
+                "MR.9",
+                "MR.10"
+              ],
+              "words": [
+                "sore",
+                "namore"
+              ],
+              "words_in_rhyme_position": [
+                false,
+                false
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "ɔxt",
+                "ɔxt"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": false,
+              "refs": [
+                "MR.11",
+                "MR.12"
+              ],
+              "words": [
+                "noght",
+                "wroght"
+              ],
+              "words_in_rhyme_position": [
+                true,
+                false
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "ɛttə",
+                "ɛttə"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": false,
+              "refs": [
+                "MR.13",
+                "MR.14"
+              ],
+              "words": [
+                "mette",
+                "sette"
+              ],
+              "words_in_rhyme_position": [
+                false,
+                false
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "ɛlə",
+                "ɛlə"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": false,
+              "refs": [
+                "MR.15",
+                "MR.16"
+              ],
+              "words": [
+                "whele",
+                "wele"
+              ],
+              "words_in_rhyme_position": [
+                false,
+                false
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "ɛdə",
+                "ɛdə"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": false,
+              "refs": [
+                "MR.17",
+                "MR.18"
+              ],
+              "words": [
+                "mede",
+                "drede"
+              ],
+              "words_in_rhyme_position": [
+                true,
+                true
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "e",
+                "e"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": false,
+              "refs": [
+                "MR.19",
+                "MR.20"
+              ],
+              "words": [
+                "see",
+                "gree"
+              ],
+              "words_in_rhyme_position": [
+                true,
+                false
+              ]
+            },
+            {
+              "identical_word": false,
+              "ipa_rhyme": [
+                "o",
+                "o"
+              ],
+              "ipa_rhymes": true,
+              "pair_attested": false,
+              "refs": [
+                "MR.21",
+                "MR.22"
+              ],
+              "words": [
+                "do",
+                "go"
+              ],
+              "words_in_rhyme_position": [
+                true,
+                true
+              ]
+            }
+          ],
+          "unpaired_line": null
+        },
+        "score": 0.1818,
+        "score_definition": "share of couplets whose rhyme pair occurs as a couplet rhyme in the corpus",
+        "title": "Rhyme-pair attestation (couplets)"
+      },
+      {
+        "can_show": "Which word forms are attested in the reference corpus with exactly this spelling (case-folded), and which are not.",
+        "cannot_show": "An unattested form may be a good Middle English word Chaucer uses elsewhere, a spelling variant, or an inflected form of an attested word: there is no lemmatisation and no dictionary (such as the Middle English Dictionary) behind this check. Attested forms can still be used in senses or constructions the corpus does not have. It says nothing about date, dialect or authorship.",
+        "corpus_baseline": {
+          "tokens": 6768,
+          "types": 1798
+        },
+        "id": "vocabulary",
+        "measured": {
+          "attested_tokens": 160,
+          "tokens": 178,
+          "types": 105,
+          "unattested_types": [
+            {
+              "count": 1,
+              "form": "fortune"
+            },
+            {
+              "count": 1,
+              "form": "gree"
+            },
+            {
+              "count": 1,
+              "form": "humylitee"
+            },
+            {
+              "count": 1,
+              "form": "john"
+            },
+            {
+              "count": 1,
+              "form": "knyght"
+            },
+            {
+              "count": 1,
+              "form": "lo"
+            },
+            {
+              "count": 1,
+              "form": "lyved"
+            },
+            {
+              "count": 1,
+              "form": "mette"
+            },
+            {
+              "count": 1,
+              "form": "quyteth"
+            },
+            {
+              "count": 1,
+              "form": "ryding"
+            },
+            {
+              "count": 1,
+              "form": "sherreve"
+            },
+            {
+              "count": 1,
+              "form": "shul"
+            },
+            {
+              "count": 1,
+              "form": "symplesse"
+            },
+            {
+              "count": 1,
+              "form": "thee"
+            },
+            {
+              "count": 1,
+              "form": "turned"
+            },
+            {
+              "count": 1,
+              "form": "wele"
+            },
+            {
+              "count": 1,
+              "form": "whele"
+            },
+            {
+              "count": 1,
+              "form": "withoute"
+            }
+          ]
+        },
+        "score": 0.8989,
+        "score_definition": "share of word tokens whose spelling occurs in the corpus",
+        "title": "Vocabulary attestation against the corpus"
+      },
+      {
+        "can_show": "Whether the passage's syllable counts (as the validator counts them) and words per line are distributed like the corpus's.",
+        "cannot_show": "It is a coarse shape statistic: short passages give noisy distributions, it shares every limit of the validator's syllable count, and a passage can match the distribution with no other resemblance to the corpus.",
+        "corpus_baseline": {
+          "syllables": {
+            "10": 0.3628,
+            "11": 0.4965,
+            "12": 0.1233,
+            "13": 0.0105,
+            "9": 0.007
+          },
+          "words_per_line_mean": 7.8698,
+          "words_per_line_stdev": 1.1651
+        },
+        "id": "line_length",
+        "measured": {
+          "syllables": {
+            "10": 0.7273,
+            "11": 0.2727
+          },
+          "total_variation_distance": 0.3645,
+          "words_per_line_mean": 8.0909
+        },
+        "score": 0.6355,
+        "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
+        "title": "Line-length distribution"
+      }
+    ],
+    "passage": {
+      "lines": 22,
+      "sha256": "0c762d4b75b663dc06488eb6f42f085554a7818d5b775630f71a70e6fce727c0"
+    },
+    "schema": "chaucer.passage-validation/1",
+    "verbatim_corpus_lines": []
+  },
+  "schema": "chaucer.daily-reconstruction/1",
+  "slot": "yeoman-knights-servant.outbound-1"
+}

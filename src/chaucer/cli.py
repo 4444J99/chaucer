@@ -1,24 +1,35 @@
-"""Command line: transcribe, scan, corpus tools, tale orders, apparatus and reconstruction."""
+"""Command line: transcribe, scan, corpus ingest/triage/render, practice-sheet, manifest,
+tale orders, apparatus, variant readings, passage validation and reconstruction."""
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 from . import apparatus as apparatus_mod
+from . import compose as compose_mod
 from . import corpus as corpus_mod
+from . import daily as daily_mod
+from . import glossary as glossary_mod
 from . import manifest as manifest_mod
+from . import order_filters as filters_mod
 from . import orders as orders_mod
 from . import practice as practice_mod
+from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import render as render_mod
+from . import speech as speech_mod
 from . import triage as triage_mod
+from . import validation as validation_mod
+from . import variants as variants_mod
 from .middle_english import entries_from_json, scan_line, transcribe_text, validate
 
 DEFAULT_CORPUS = "corpus/chaucer_gp_skeat.txt"
+DEFAULT_DAILY_DIR = "corpus/reconstructions/daily"
 
 
 def _load_lexicon(path: str | None):
@@ -207,6 +218,88 @@ def _cmd_compare_orders(args: argparse.Namespace) -> int:
     return 0
 
 
+def _tale_order_filtered(args: argparse.Namespace, catalogue: orders_mod.TaleOrderCatalogue) -> str:
+    data = filters_mod.load_filter_data(
+        catalogue, Path(args.filter_data) if args.filter_data else None
+    )
+    if args.list_filters:
+        return filters_mod.format_vocabularies_text(catalogue, data)
+    filters = filters_mod.FilterSet.from_lists(
+        genre=args.genre,
+        verse_form=args.verse_form,
+        estate=args.estate,
+        completeness=args.completeness,
+        link=args.link,
+    )
+    filters_mod.validate_filters(data, filters)
+    if args.format == "html":
+        return filters_mod.render_filters_html(
+            catalogue, data, args.orders or None, filters, args.group_by
+        )
+    if len(args.orders) == 1:
+        view = filters_mod.filter_order(catalogue, data, args.orders[0], filters)
+        if args.format == "json":
+            return filters_mod.dumps(filters_mod.filtered_order_to_dict(data, view))
+        return filters_mod.format_filtered_order_text(data, view, args.group_by)
+    if len(args.orders) == 2:
+        fdiff = filters_mod.diff_filtered(
+            catalogue, data, args.orders[0], args.orders[1], filters, args.group_by
+        )
+        if args.format == "json":
+            return filters_mod.dumps(filters_mod.filtered_diff_to_dict(data, fdiff))
+        return filters_mod.format_filtered_diff_text(fdiff)
+    raise orders_mod.OrderError(
+        "with filters, give one order id to print it or two to compare them "
+        "(--format html takes any number, or none for all orders)"
+    )
+
+
+def _cmd_tale_order(args: argparse.Namespace) -> int:
+    try:
+        cat_path = Path(args.catalogue) if args.catalogue else None
+        catalogue = orders_mod.load_catalogue(cat_path)
+        filtered = (
+            args.list_filters
+            or args.annotate
+            or args.format == "html"
+            or any((args.genre, args.verse_form, args.estate, args.completeness, args.link))
+        )
+        if filtered:
+            rendered = _tale_order_filtered(args, catalogue)
+        elif not args.orders:
+            width = max(len(oid) for oid in catalogue.orders)
+            rendered = "".join(
+                f"{order.id:<{width}}  {order.kind:<24}  {order.name}\n"
+                for order in catalogue.orders.values()
+            )
+        elif len(args.orders) == 1:
+            if args.format == "json":
+                data = orders_mod.order_view_to_dict(catalogue, args.orders[0], args.group_by)
+                rendered = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+            else:
+                rendered = orders_mod.format_order_text(catalogue, args.orders[0], args.group_by)
+        elif len(args.orders) == 2:
+            diff = orders_mod.diff_orders(catalogue, args.orders[0], args.orders[1], args.group_by)
+            if args.format == "json":
+                data = orders_mod.order_diff_to_dict(diff)
+                rendered = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+            else:
+                rendered = orders_mod.format_diff_text(diff)
+        else:
+            raise orders_mod.OrderError(
+                "give one order id to print it, or two to diff them "
+                "(use compare-orders for three or more)"
+            )
+        if args.output:
+            Path(args.output).write_text(rendered, "utf-8")
+        else:
+            sys.stdout.write(rendered)
+    except (OSError, orders_mod.OrderError, json.JSONDecodeError) as exc:
+        print(f"tale-order: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _cmd_apparatus(args: argparse.Namespace) -> int:
     try:
         app = apparatus_mod.load_apparatus(Path(args.data) if args.data else None)
@@ -266,6 +359,29 @@ def _cmd_reconstruct_plan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_variants(args: argparse.Namespace) -> int:
+    try:
+        data = variants_mod.load_variants(Path(args.data) if args.data else None)
+        if args.corpus:
+            path = Path(args.corpus)
+            variants_mod.verify_against_corpus(data, corpus_mod.parse_corpus(path.read_bytes()))
+        entries = variants_mod.select(
+            data, args.ref, args.witness, args.min_confidence, args.editions_differ
+        )
+        if args.format == "json":
+            rendered = variants_mod.dumps(data, entries)
+        else:
+            rendered = variants_mod.format_text(data, entries)
+        if args.output:
+            Path(args.output).write_text(rendered, "utf-8")
+        else:
+            sys.stdout.write(rendered)
+    except (OSError, ValueError) as exc:  # VariantsError, CorpusError
+        print(f"variants: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _cmd_reconstruct_brief(args: argparse.Namespace) -> int:
     try:
         catalogue, data = _reconstruct_inputs(args)
@@ -285,6 +401,109 @@ def _cmd_reconstruct_brief(args: argparse.Namespace) -> int:
     return 0
 
 
+def _analogue_sources(args: argparse.Namespace, catalogue, data) -> dict[str, str] | None:
+    """Analogue source ids from the composition data; ``None`` if it does not fit custom data."""
+    try:
+        comp = compose_mod.load_composition(
+            catalogue, data, Path(args.composition) if args.composition else None
+        )
+    except compose_mod.CompositionError as exc:
+        if args.composition:
+            raise
+        print(f"note: analogue sources not resolvable here ({exc})", file=sys.stderr)
+        return None
+    return compose_mod.analogue_sources(comp)
+
+
+def _cmd_reconstruct_tale(args: argparse.Namespace) -> int:
+    try:
+        catalogue, data = _reconstruct_inputs(args)
+        comp = compose_mod.load_composition(
+            catalogue, data, Path(args.composition) if args.composition else None
+        )
+        lines = _corpus_lines(args.corpus)
+        lexicon = _load_lexicon(args.lexicon)
+        ledger = reconstruct_mod.build_ledger(catalogue, data, args.plan, args.counting, args.order)
+        pilgrim, slot_id, made_on = args.pilgrim, args.slot, None
+        if args.date:
+            made_on = dt.date.fromisoformat(args.date)
+            _, _, number = reconstruct_mod.day_index(data, ledger, made_on)
+            slot = ledger.missing[number - 1]
+            if pilgrim is not None and pilgrim != slot.teller.key:
+                raise reconstruct_mod.ReconstructionError(
+                    f"{made_on} is {slot.id}, not a slot of {pilgrim}"
+                )
+            pilgrim, slot_id = slot.teller.key, slot.id
+        if pilgrim is None:
+            raise reconstruct_mod.ReconstructionError("give --pilgrim or --date")
+        result = compose_mod.reconstruct_tale(
+            catalogue, data, comp, ledger, lines, pilgrim, slot_id, made_on, lexicon
+        )
+        if args.format == "json":
+            rendered = reconstruct_mod.dumps(result)
+        elif args.format == "text":
+            rendered = compose_mod.format_draft_text(result)
+        else:
+            rendered = result["file"]
+        _write(rendered, args.output)
+    except (OSError, ValueError, OverflowError, AttributeError, TypeError) as exc:
+        print(f"reconstruct-tale: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    meter = result["score"]["meter"]
+    print(
+        f"{result['slot']['id']}: {meter['passed']}/{meter['total']} lines scan "
+        f"({meter['pass_rate']:.2%}); every line labelled {result['label']}",
+        file=sys.stderr,
+    )
+    return 0
+
+
+def _cmd_reconstruct(args: argparse.Namespace) -> int:
+    if not args.daily:
+        print("reconstruct: give --daily (the only mode so far)", file=sys.stderr)
+        return 2
+    try:
+        catalogue, data = _reconstruct_inputs(args)
+        comp = compose_mod.load_composition(
+            catalogue, data, Path(args.composition) if args.composition else None
+        )
+        corpus_path = Path(args.corpus)
+        corpus_bytes = corpus_path.read_bytes()
+        lines = corpus_mod.parse_corpus(corpus_bytes, corpus_path.stem)
+        lexicon = _load_lexicon(args.lexicon)
+        ledger = reconstruct_mod.build_ledger(catalogue, data, args.plan, args.counting, args.order)
+        date = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
+        files = daily_mod.daily_run(
+            catalogue,
+            data,
+            comp,
+            ledger,
+            lines,
+            date,
+            corpus_path.name,
+            hashlib.sha256(corpus_bytes).hexdigest(),
+            lexicon,
+        )
+        folder = Path(args.out_dir) / date.isoformat()
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, content in files.items():
+            (folder / name).write_text(content, "utf-8")
+    except (OSError, ValueError, OverflowError, AttributeError, TypeError) as exc:
+        print(f"reconstruct: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    report = json.loads(files[daily_mod.VALIDATION_FILE])
+    meter = report["check"]["summary"]
+    scanned = f"{meter['passed']}/{meter['total']} lines scan" if meter else "no meter gate"
+    print(
+        f"{folder}: {report['slot']} ({scanned}); every line labelled {report['label']}",
+        file=sys.stderr,
+    )
+    if args.min_pass_rate is not None and meter and meter["pass_rate"] < args.min_pass_rate:
+        print(f"pass rate below --min-pass-rate {args.min_pass_rate}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _cmd_check_reconstruction(args: argparse.Namespace) -> int:
     if args.min_pass_rate is not None and not 0 <= args.min_pass_rate <= 1:
         print("check-reconstruction: --min-pass-rate must be between 0 and 1", file=sys.stderr)
@@ -293,12 +512,13 @@ def _cmd_check_reconstruction(args: argparse.Namespace) -> int:
         catalogue, data = _reconstruct_inputs(args)
         lines = _corpus_lines(args.corpus)
         lexicon = _load_lexicon(args.lexicon)
+        extra = _analogue_sources(args, catalogue, data)
     except (OSError, ValueError, AttributeError, TypeError) as exc:
         print(f"check-reconstruction: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     try:
         report = reconstruct_mod.check_reconstruction(
-            Path(args.path).read_text("utf-8"), catalogue, data, lines, lexicon
+            Path(args.path).read_text("utf-8"), catalogue, data, lines, lexicon, extra
         )
     except (OSError, ValueError) as exc:
         print(f"check-reconstruction: refused: {exc}", file=sys.stderr)
@@ -335,6 +555,118 @@ def _cmd_check_reconstruction(args: argparse.Namespace) -> int:
     if args.min_pass_rate is not None and summary["passed"] / summary["total"] < args.min_pass_rate:
         print(f"pass rate below --min-pass-rate {args.min_pass_rate}", file=sys.stderr)
         return 1
+    return 0
+
+
+def _cmd_validate_passage(args: argparse.Namespace) -> int:
+    try:
+        lexicon = _load_lexicon(args.lexicon)
+        corpus_path = Path(args.corpus)
+        corpus_bytes = corpus_path.read_bytes()
+        profile = validation_mod.profile_corpus(
+            corpus_mod.parse_corpus(corpus_bytes, corpus_path.stem), lexicon
+        )
+        if args.path == "-":
+            passage_bytes, stem = sys.stdin.buffer.read(), "passage"
+        else:
+            passage_bytes, stem = Path(args.path).read_bytes(), Path(args.path).stem
+        report = validation_mod.validate_passage(
+            corpus_mod.parse_corpus(passage_bytes, stem),
+            profile,
+            lexicon,
+            corpus_path.name,
+            hashlib.sha256(corpus_bytes).hexdigest(),
+        )
+        if args.format == "json":
+            rendered = validation_mod.dumps(report)
+        else:
+            rendered = validation_mod.format_text(report)
+        if args.output:
+            Path(args.output).write_text(rendered, "utf-8")
+        else:
+            sys.stdout.write(rendered)
+    except (OSError, ValueError) as exc:  # CorpusError, ValidationError, JSON errors
+        print(f"validate-passage: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def _cmd_read_aloud(args: argparse.Namespace) -> int:
+    try:
+        pages = reader_mod.build(
+            [Path(p) for p in args.paths], Path(args.output), _load_lexicon(args.lexicon)
+        )
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        print(f"read-aloud: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    for name in pages:
+        print(Path(args.output) / name)
+    return 0
+
+
+def _glossary(paths: list[str], seed: str | None) -> dict:
+    texts = []
+    for p in paths:
+        path = Path(p)
+        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        texts.append((stem, corpus_mod.parse_corpus(path.read_bytes(), path.stem)))
+    return glossary_mod.build(texts, glossary_mod.load_seed(Path(seed) if seed else None))
+
+
+def _cmd_glossary(args: argparse.Namespace) -> int:
+    try:
+        g = _glossary(args.paths, args.seed)
+        out = Path(args.output)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "glossary.json").write_text(glossary_mod.dumps(g), "utf-8")
+        for p in args.paths:
+            path = Path(p)
+            stem = reader_mod.STEMS.get(path.stem, path.stem)
+            title = reader_mod.TITLES.get(path.stem, path.stem)
+            page = glossary_mod.render_text_glossary(g, stem, title)
+            (out / f"{stem}.html").write_text(page, "utf-8")
+    except (OSError, ValueError) as exc:
+        print(f"glossary: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    cov = g["coverage"]["all"]
+    print(
+        f"{cov['glossed_forms']}/{cov['forms']} forms ({cov['form_share']:.2%}), "
+        f"{cov['glossed_tokens']}/{cov['tokens']} tokens ({cov['token_share']:.2%}) glossed; "
+        f"the rest are marked '{glossary_mod.UNVERIFIED}'",
+        file=sys.stderr,
+    )
+    return 0
+
+
+def _cmd_gloss(args: argparse.Namespace) -> int:
+    try:
+        g = _glossary(args.corpus, args.seed)
+    except (OSError, ValueError) as exc:
+        print(f"gloss: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    status = 0
+    found = []
+    for word in args.words:
+        entry = glossary_mod.lookup(g, word)
+        if entry is None:
+            print(f"{word}: not in the corpus", file=sys.stderr)
+            status = 1
+        else:
+            found.append(entry)
+    if args.format == "json":  # always one JSON array, one entry per word found
+        sys.stdout.write(json.dumps(found, ensure_ascii=False, indent=1) + "\n")
+    else:
+        sys.stdout.write("".join(glossary_mod.format_entry(e) for e in found))
+    return status
+
+
+def _cmd_speak(args: argparse.Namespace) -> int:
+    try:
+        Path(args.output).write_bytes(speech_mod.speak(args.text, _load_lexicon(args.lexicon)))
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        print(f"speak: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    print(speech_mod.NOTICE, file=sys.stderr)
     return 0
 
 
@@ -440,6 +772,52 @@ def build_parser() -> argparse.ArgumentParser:
     co.add_argument("--output", "-o", help="write output here instead of stdout")
     co.set_defaults(func=_cmd_compare_orders)
 
+    to = sub.add_parser(
+        "tale-order",
+        help="print one scholarly tale order, or show exactly where two orders differ",
+    )
+    to.add_argument(
+        "orders",
+        nargs="*",
+        metavar="ORDER",
+        help="no id: list orders; one id: print it; two ids: diff them",
+    )
+    to.add_argument(
+        "--group-by",
+        choices=list(orders_mod.GROUPINGS),
+        default="fragment",
+        help="label runs by Ellesmere fragment (I-X) or Chaucer Society group (A-I)",
+    )
+    to.add_argument("--catalogue", help="custom tale-orders JSON file")
+    to.add_argument("--filter-data", help="custom tale-filters JSON file")
+    fg = to.add_argument_group(
+        "filters",
+        "repeat a flag for alternatives (--genre fabliau --genre romance); different flags "
+        "must all hold. --list-filters prints every value with its meaning.",
+    )
+    fg.add_argument("--genre", action="append", help="romance, fabliau, saints-life, sermon, ...")
+    fg.add_argument(
+        "--verse-form",
+        action="append",
+        help="rhyming-couplets, rhyme-royal, eight-line-stanza, tail-rhyme, prose",
+    )
+    fg.add_argument("--estate", action="append", help="teller's estate: nobility, clergy, ...")
+    fg.add_argument("--completeness", action="append", help="finished, unfinished or interrupted")
+    fg.add_argument(
+        "--link",
+        action="append",
+        help="link evidence in this order: joined, joined-before, joined-after, variant, floating",
+    )
+    fg.add_argument(
+        "--annotate",
+        action="store_true",
+        help="print classes and links for every work without filtering",
+    )
+    fg.add_argument("--list-filters", action="store_true", help="list filter values and exit")
+    to.add_argument("--format", choices=["text", "json", "html"], default="text")
+    to.add_argument("--output", "-o", help="write output here instead of stdout")
+    to.set_defaults(func=_cmd_tale_order)
+
     ap = sub.add_parser(
         "apparatus",
         help="witnesses and editorial decisions for a disputed reading, checked against a corpus",
@@ -452,7 +830,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--output", "-o", help="write output here instead of stdout")
     ap.set_defaults(func=_cmd_apparatus)
 
-    def _reconstruct_common(sp: argparse.ArgumentParser) -> None:
+    def _reconstruct_common(sp: argparse.ArgumentParser, output: bool = True) -> None:
         sp.add_argument("--plan", default="four-tales", help="four-tales (default) or one-tale")
         sp.add_argument(
             "--counting",
@@ -464,7 +842,8 @@ def build_parser() -> argparse.ArgumentParser:
         )
         sp.add_argument("--catalogue", help="custom tale-orders JSON file")
         sp.add_argument("--data", help="custom reconstruction JSON file")
-        sp.add_argument("--output", "-o", help="write output here instead of stdout")
+        if output:
+            sp.add_argument("--output", "-o", help="write output here instead of stdout")
 
     rp = sub.add_parser(
         "reconstruct-plan",
@@ -493,10 +872,128 @@ def build_parser() -> argparse.ArgumentParser:
     cr.add_argument("--data", help="custom reconstruction JSON file")
     cr.add_argument("--corpus", default=DEFAULT_CORPUS, help=f"default {DEFAULT_CORPUS}")
     cr.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    cr.add_argument("--composition", help="composition JSON whose analogue ids resolve as sources")
     cr.add_argument("--min-pass-rate", type=float, help="exit 1 if the pass rate (0-1) is lower")
     cr.add_argument("--format", choices=["text", "json"], default="text")
     cr.add_argument("--output", "-o", help="write output here instead of stdout")
     cr.set_defaults(func=_cmd_check_reconstruction)
+
+    rt = sub.add_parser(
+        "reconstruct-tale",
+        help="compose a labelled, scanned draft for a missing slot of a pilgrim with no tale",
+    )
+    _reconstruct_common(rt)
+    rt.add_argument("--pilgrim", help="teller key, e.g. plowman (see reconstruct-plan)")
+    rt.add_argument("--slot", help="slot id (default: the pilgrim's first missing slot)")
+    rt.add_argument("--date", help="YYYY-MM-DD: the slot the schedule gives that day")
+    rt.add_argument("--composition", help="custom composition JSON file")
+    rt.add_argument("--corpus", default=DEFAULT_CORPUS, help=f"default {DEFAULT_CORPUS}")
+    rt.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    rt.add_argument(
+        "--format",
+        choices=["file", "text", "json"],
+        default="file",
+        help="file: the reconstruction file (default); text: evidence, plan and verdicts; "
+        "json: everything",
+    )
+    rt.set_defaults(func=_cmd_reconstruct_tale)
+
+    rd = sub.add_parser(
+        "reconstruct",
+        help="--daily: the day's labelled reconstruction, validated, in a dated folder",
+    )
+    _reconstruct_common(rd, output=False)
+    rd.add_argument(
+        "--daily",
+        action="store_true",
+        help="pick the next pilgrim without a tale from the date and write its folder",
+    )
+    rd.add_argument("--date", help="YYYY-MM-DD (default: today)")
+    rd.add_argument(
+        "--out-dir",
+        default=DEFAULT_DAILY_DIR,
+        help=f"parent of the dated folder (default {DEFAULT_DAILY_DIR})",
+    )
+    rd.add_argument("--composition", help="custom composition JSON file")
+    rd.add_argument("--corpus", default=DEFAULT_CORPUS, help=f"default {DEFAULT_CORPUS}")
+    rd.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    rd.add_argument("--min-pass-rate", type=float, help="exit 1 if the meter pass rate is lower")
+    rd.set_defaults(func=_cmd_reconstruct)
+
+    va = sub.add_parser(
+        "variants",
+        help="variant readings per corpus line: manuscripts, editions, quoted evidence",
+    )
+    va.add_argument("--ref", help="only entries for this corpus ref, e.g. GP.60")
+    va.add_argument("--witness", help="only entries citing this siglum or alias, e.g. Hl or Hg")
+    va.add_argument(
+        "--min-confidence",
+        choices=list(variants_mod.CONFIDENCE_ORDER),
+        default="low",
+        help="drop entries below this confidence (default: keep all)",
+    )
+    va.add_argument(
+        "--editions-differ",
+        action="store_true",
+        help="only entries where the recorded editions print different readings",
+    )
+    va.add_argument("--data", help="variants JSON file (default: packaged)")
+    va.add_argument("--corpus", help="corpus file; each entry's corpus-edition line must match")
+    va.add_argument("--format", choices=["text", "json"], default="text")
+    va.add_argument("--output", "-o", help="write output here instead of stdout")
+    va.set_defaults(func=_cmd_variants)
+
+    vp = sub.add_parser(
+        "validate-passage",
+        help="score a verse passage on separate evidence criteria against a reference corpus",
+    )
+    vp.add_argument("path", help="passage file (plain lines or ref<TAB>text rows), or - for stdin")
+    vp.add_argument(
+        "--corpus",
+        default="corpus/chaucer_gp_skeat.txt",
+        help="reference corpus (default: corpus/chaucer_gp_skeat.txt)",
+    )
+    vp.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    vp.add_argument("--format", choices=["text", "json"], default="text")
+    vp.add_argument("--output", "-o", help="write output here instead of stdout")
+    vp.set_defaults(func=_cmd_validate_passage)
+
+    ra = sub.add_parser(
+        "read-aloud",
+        help="static reader pages: IPA, final -e, syllable pattern, verdict and playback per line",
+    )
+    ra.add_argument("paths", nargs="+", help="corpus files (ref<TAB>text rows)")
+    ra.add_argument("--output", "-o", default="corpus/reader", help="output directory")
+    ra.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    ra.set_defaults(func=_cmd_read_aloud)
+
+    corpora = [f"corpus/{stem}.txt" for stem in reader_mod.STEMS]
+    gl = sub.add_parser(
+        "glossary", help="glossary of every corpus word form: printable page per text, plus JSON"
+    )
+    gl.add_argument(
+        "paths", nargs="*", default=corpora, help="corpus files (default: every committed text)"
+    )
+    gl.add_argument("--output", "-o", default="corpus/glossary", help="output directory")
+    gl.add_argument("--seed", help="seed glossary TSV (default: packaged)")
+    gl.set_defaults(func=_cmd_glossary)
+
+    gs = sub.add_parser("gloss", help="look up words: gloss (if sure) and every line they occur on")
+    gs.add_argument("words", nargs="+")
+    gs.add_argument(
+        "--corpus", nargs="+", default=corpora, help="corpus files (default: every committed text)"
+    )
+    gs.add_argument("--seed", help="seed glossary TSV (default: packaged)")
+    gs.add_argument("--format", choices=["text", "json"], default="text")
+    gs.set_defaults(func=_cmd_gloss)
+
+    sp = sub.add_parser(
+        "speak", help="render one line to a WAV file (mechanical formant approximation)"
+    )
+    sp.add_argument("text")
+    sp.add_argument("--output", "-o", required=True, help="WAV file to write")
+    sp.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    sp.set_defaults(func=_cmd_speak)
     return parser
 
 

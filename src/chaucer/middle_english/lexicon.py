@@ -51,6 +51,57 @@ DEFAULT_LEXICON: Lexicon = {
     # Skeat's "were" scans as one syllable in 12 General Prologue lines (plural
     # and subjunctive; the plural "weren" is a separate spelling).
     "were": LexEntry(ipa="ˈwɛːr", core=1, final_e=False),
+    # Skeat prints the disyllabic preterite as "lovede" (GP.97, 166, 444) and the
+    # syncopated one as "loved"; the four lines GP.206, 334, 533 and 634 only
+    # make ten syllables with "loved" as one.
+    "loved": LexEntry(core=1, final_e=False),
+    # Syncope of the weak preterite: "lovede" is "lov-de", its -e elidable like
+    # any final -e (Skeat, Notes, Introduction § 19, rule 3). GP.97 and GP.444
+    # need two syllables; across Skeat's whole text the entry fixes 13 lines and
+    # breaks one (D.545, which needs "ever" or "lovede" read in full).
+    "lovede": LexEntry(ipa="ˈlʊv.də", core=1, final_e=True),
+    # Syncope of -es: Skeat, Notes, Introduction § 19, rule 2, pronounces -es
+    # "unless it is particularly convenient to clip them"; his text prints the
+    # clipped spelling "Lordings" at C.329, and his footnote to C.573 reports
+    # "lordyngs" in the MSS. All three General Prologue lines (761, 788, 828)
+    # need two syllables.
+    "lordinges": LexEntry(ipa="ˈlɔr.dɪŋgz", core=2, final_e=False),
+    # Skeat's note to A.31: "everichon, for ever-ich oon"; with "ever" a
+    # monosyllable (note to B.277) the word is three syllables (GP.31, GP.747).
+    "everichon": LexEntry(ipa="ˈɛv.rɪ.tʃɔːn", core=3, final_e=False),
+    # Medial e not sounded: Skeat's text prints "bocler" at A.3266, and his
+    # footnote there gives "Cp. bocler; Hl. bocleer". GP.471 and GP.558 need two
+    # syllables; GP.112 and GP.668 scan with two as well.
+    "bokeler": LexEntry(ipa="ˈbɔk.lər", core=2, final_e=False),
+    # Final -e clipped in common words. Skeat, Notes, Introduction § 19, rule 1:
+    # "The commonest clipped words of this character are have, hadde (when a
+    # mere auxiliary), were, nere (were not), wolde, nolde (would not), thise
+    # (like mod. E. these), othere, and a few others, that are easily picked up
+    # by observation." Only the words whose clipped form breaks no line of the
+    # three committed corpora are entered ("have", "hadde", "wolde" and "sholde" do).
+    # Skeat's note to B.59: "Thise is a monosyllable".
+    "thise": LexEntry(ipa="ðiːz", core=1, final_e=False),
+    "othere": LexEntry(ipa="ˈɔː.ðər", core=2, final_e=False),
+    # Skeat, Notes, Introduction § 21: "The final e is ignored, before a
+    # consonant, in were (59, 68, 74, 81); and even, which is not common, in
+    # hope (88) and nose (152)."
+    "hope": LexEntry(ipa="hɔːp", core=1, final_e=False),
+    "nose": LexEntry(ipa="nɔːz", core=1, final_e=False),
+    # Clipped by observation (rule 1 above): "yeve" scans as one syllable
+    # before a consonant in GP.223 and GP.232 and in 17 further lines of Skeat's
+    # text, and no line of it needs the -e sounded.
+    "yeve": LexEntry(ipa="jɛːv", core=1, final_e=False),
+    # "welcome" is two syllables in GP.762 and GP.854 and in Skeat's B.760,
+    # B.761 and D.45 ("Welcome the sixte, whan that ever he shal"), which do not
+    # scan with the -e sounded; no line of his text needs it.
+    "welcome": LexEntry(ipa="ˈwɛl.kʊm", core=2, final_e=False),
+    # A doubled vowel letter is one long vowel, as the rules already read "ee"
+    # and "oo"; they split "aa" into two syllables. Skeat's footnotes to A.585
+    # and A.2358 give the Ellesmere spelling "caas" where he prints "cas" (at
+    # A.2358 in rime with "cas"). GP.323 needs "caas" as one syllable; GP.668 and
+    # GP.760 need "maad" as one.
+    "caas": LexEntry(ipa="kaːs", core=1, final_e=False),
+    "maad": LexEntry(ipa="maːd", core=1, final_e=False),
     "foweles": LexEntry(ipa="ˈfuː.ləs", core=2, final_e=False),
     # French loans with final stress, or clusters the rules would misread.
     "aprille": LexEntry(ipa="a.ˈprɪl.lə", core=2, final_e=True),

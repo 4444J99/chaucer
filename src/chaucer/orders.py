@@ -20,7 +20,10 @@ COMPLETIONS = frozenset({"complete", "unfinished", "interrupted"})
 GENRES = frozenset(
     {"frame", "romance", "fabliau", "hagiography", "exemplum", "beast_fable", "satire", "treatise"}
 )
-ORDER_KINDS = frozenset({"manuscript", "editorial", "reconstructed_manuscript"})
+ORDER_KINDS = frozenset({"manuscript", "editorial", "reconstructed_manuscript", "derived"})
+ORDER_DIFF_SCHEMA = "chaucer.order-diff/1"
+ORDER_VIEW_SCHEMA = "chaucer.order-view/1"
+GROUPINGS = ("fragment", "group")
 
 _SOURCE_KEYS = ("id", "citation")
 _WORK_KEYS = (
@@ -139,6 +142,7 @@ class SourceRef:
 
     id: str
     citation: str
+    uncertain: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -185,6 +189,7 @@ class TaleOrder:
     notes: str
     sequence: tuple[str, ...]
     additions: tuple[TaleAddition, ...]
+    uncertain: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -358,6 +363,13 @@ def _require_str_list(
     return tuple(items)
 
 
+def _optional_str_list(obj: dict[str, Any], key: str, where: str) -> tuple[str, ...]:
+    """Return ``obj[key]`` as a tuple of strings, or ``()`` when the key is absent."""
+    if key not in obj:
+        return ()
+    return _require_str_list(obj, key, where, allow_empty=True)
+
+
 def _require_enum(value: str, allowed: frozenset[str], where: str) -> str:
     if value not in allowed:
         raise OrderError(f"{where} {value!r} must be one of {sorted(allowed)}")
@@ -393,7 +405,11 @@ def validate_catalogue(data: dict[str, Any]) -> TaleOrderCatalogue:
         sid = _require_str(item, "id", where)
         if sid in sources:
             raise OrderError(f"duplicate source id {sid!r}")
-        sources[sid] = SourceRef(id=sid, citation=_require_str(item, "citation", where))
+        sources[sid] = SourceRef(
+            id=sid,
+            citation=_require_str(item, "citation", where),
+            uncertain=_optional_str_list(item, "uncertain", where),
+        )
 
     works_raw = data["works"]
     if not isinstance(works_raw, list) or not works_raw:
@@ -494,6 +510,7 @@ def validate_catalogue(data: dict[str, Any]) -> TaleOrderCatalogue:
             notes=_require_str(item, "notes", where),
             sequence=seq,
             additions=tuple(additions),
+            uncertain=_optional_str_list(item, "uncertain", where),
         )
 
     pilgrims_raw = data["unassigned_pilgrims"]
@@ -1093,3 +1110,390 @@ def render_comparison_html(comparison: OrderComparison) -> str:
         "",
     ]
     return "\n".join(doc)
+
+
+# ---------------------------------------------------------------------------
+# Single-order view and exact two-order diff
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class OrderSegment:
+    """A maximal run of consecutive works in one order sharing a fragment or group label."""
+
+    label: str
+    work_ids: tuple[str, ...]
+    start_rank: int
+    end_rank: int
+
+
+@dataclass(frozen=True)
+class AlignedBlock:
+    """A run of works adjacent and in the same order in both compared sequences.
+
+    Ranks are 1-based positions in each order's full sequence. ``first_after`` and
+    ``second_after`` name the work immediately before the block in each order (``None``
+    when the block opens the order). ``moved`` is True when the block is not part of the
+    largest set of works the two orders keep in the same relative order.
+    """
+
+    work_ids: tuple[str, ...]
+    labels: tuple[str, ...]
+    first_start: int
+    first_end: int
+    second_start: int
+    second_end: int
+    first_after: str | None
+    second_after: str | None
+    moved: bool
+
+
+@dataclass(frozen=True)
+class OrderDiff:
+    """Exact difference between two orders: works present in only one, and moved blocks."""
+
+    first_id: str
+    second_id: str
+    grouping: str
+    only_in_first: tuple[str, ...]
+    only_in_second: tuple[str, ...]
+    blocks: tuple[AlignedBlock, ...]
+
+    @property
+    def moved(self) -> tuple[AlignedBlock, ...]:
+        """Blocks that change relative position between the two orders."""
+        return tuple(block for block in self.blocks if block.moved)
+
+    @property
+    def identical(self) -> bool:
+        """True when both orders contain the same works in the same sequence."""
+        return not self.only_in_first and not self.only_in_second and not self.moved
+
+
+def get_order(catalogue: TaleOrderCatalogue, order_id: str) -> TaleOrder:
+    """Return the order ``order_id`` or raise :class:`OrderError` naming the known ids."""
+    try:
+        return catalogue.orders[order_id]
+    except KeyError:
+        raise OrderError(
+            f"unknown order {order_id!r}; expected one of {sorted(catalogue.orders)}"
+        ) from None
+
+
+def order_citations(catalogue: TaleOrderCatalogue, order_id: str) -> tuple[SourceRef, ...]:
+    """Return the cited sources for ``order_id`` in the order the catalogue lists them."""
+    return tuple(catalogue.sources[sid] for sid in get_order(catalogue, order_id).source_ids)
+
+
+def segment_label(work: Work, grouping: str = "fragment") -> str:
+    """Return the Ellesmere fragment (``"VII"``) or Chaucer Society group (``"B2"``) of a work."""
+    if grouping == "fragment":
+        return work.fragment_ellesmere.split(".", 1)[0]
+    if grouping == "group":
+        return work.group_skeat.split(".", 1)[0]
+    raise OrderError(f"unknown grouping {grouping!r}; expected one of {list(GROUPINGS)}")
+
+
+def order_segments(
+    catalogue: TaleOrderCatalogue, order_id: str, grouping: str = "fragment"
+) -> tuple[OrderSegment, ...]:
+    """Split an order into maximal consecutive runs of works sharing a fragment/group label.
+
+    A fragment that an order splits (Hengwrt places Monk and Nun's Priest far from the
+    rest of Fragment VII) appears as more than one segment, so the view shows the order
+    as the witness or editor actually arranges it.
+    """
+    order = get_order(catalogue, order_id)
+    segments: list[OrderSegment] = []
+    run: list[str] = []
+    run_label = ""
+    run_start = 1
+    for rank, wid in enumerate(order.sequence, start=1):
+        label = segment_label(catalogue.works[wid], grouping)
+        if run and label != run_label:
+            segments.append(OrderSegment(run_label, tuple(run), run_start, rank - 1))
+            run = []
+        if not run:
+            run_label = label
+            run_start = rank
+        run.append(wid)
+    if run:
+        segments.append(OrderSegment(run_label, tuple(run), run_start, len(order.sequence)))
+    return tuple(segments)
+
+
+def _unique_in_order(items: Sequence[str]) -> tuple[str, ...]:
+    out: list[str] = []
+    for item in items:
+        if not out or out[-1] != item:
+            out.append(item)
+    return tuple(out)
+
+
+def diff_orders(
+    catalogue: TaleOrderCatalogue,
+    first_id: str,
+    second_id: str,
+    grouping: str = "fragment",
+) -> OrderDiff:
+    """Show exactly where two orders differ.
+
+    Works present in only one order are listed first. The shared works are then cut into
+    blocks that are adjacent and in the same sequence in both orders. The largest total
+    number of works whose blocks keep the same relative order stays fixed (a weighted
+    longest common subsequence over blocks); every other block is reported as moved, with
+    its position and its preceding work in each order. Ties prefer keeping blocks that
+    come earlier in ``first_id``, so the result is deterministic.
+    """
+    first = get_order(catalogue, first_id)
+    second = get_order(catalogue, second_id)
+    return diff_sequences(catalogue, first_id, first.sequence, second_id, second.sequence, grouping)
+
+
+def diff_sequences(
+    catalogue: TaleOrderCatalogue,
+    first_id: str,
+    first_sequence: Sequence[str],
+    second_id: str,
+    second_sequence: Sequence[str],
+    grouping: str = "fragment",
+) -> OrderDiff:
+    """Diff two sequences of catalogue works as :func:`diff_orders` diffs whole orders.
+
+    Ranks in the result are 1-based positions in the given sequences, so a filtered view
+    of an order can be compared with another filtered view.
+    """
+    if grouping not in GROUPINGS:
+        raise OrderError(f"unknown grouping {grouping!r}; expected one of {list(GROUPINGS)}")
+    first_seq = tuple(first_sequence)
+    second_seq = tuple(second_sequence)
+    for wid in (*first_seq, *second_seq):
+        if wid not in catalogue.works:
+            raise OrderError(f"unknown work {wid!r}")
+    first_rank = {wid: rank for rank, wid in enumerate(first_seq, start=1)}
+    second_rank = {wid: rank for rank, wid in enumerate(second_seq, start=1)}
+    only_first = tuple(wid for wid in first_seq if wid not in second_rank)
+    only_second = tuple(wid for wid in second_seq if wid not in first_rank)
+
+    shared_first = [wid for wid in first_seq if wid in second_rank]
+    shared_second = [wid for wid in second_seq if wid in first_rank]
+    pos_second = {wid: idx for idx, wid in enumerate(shared_second)}
+
+    tiles: list[list[str]] = []
+    for wid in shared_first:
+        if tiles and pos_second[wid] == pos_second[tiles[-1][-1]] + 1:
+            tiles[-1].append(wid)
+        else:
+            tiles.append([wid])
+
+    # Weighted longest increasing subsequence of tiles keyed by their position in second.
+    keys = [pos_second[tile[0]] for tile in tiles]
+    weights = [len(tile) for tile in tiles]
+    best: list[int] = []
+    prev: list[int | None] = []
+    for i in range(len(tiles)):
+        score = weights[i]
+        link: int | None = None
+        for j in range(i):
+            if keys[j] < keys[i] and best[j] + weights[i] > score:
+                score = best[j] + weights[i]
+                link = j
+        best.append(score)
+        prev.append(link)
+    kept: set[int] = set()
+    if tiles:
+        top = max(best)
+        cursor: int | None = best.index(top)
+        while cursor is not None:
+            kept.add(cursor)
+            cursor = prev[cursor]
+
+    def _before(sequence: tuple[str, ...], rank: int) -> str | None:
+        return sequence[rank - 2] if rank > 1 else None
+
+    blocks: list[AlignedBlock] = []
+    for idx, tile in enumerate(tiles):
+        f_start, f_end = first_rank[tile[0]], first_rank[tile[-1]]
+        s_start, s_end = second_rank[tile[0]], second_rank[tile[-1]]
+        blocks.append(
+            AlignedBlock(
+                work_ids=tuple(tile),
+                labels=_unique_in_order(
+                    [segment_label(catalogue.works[wid], grouping) for wid in tile]
+                ),
+                first_start=f_start,
+                first_end=f_end,
+                second_start=s_start,
+                second_end=s_end,
+                first_after=_before(first_seq, f_start),
+                second_after=_before(second_seq, s_start),
+                moved=idx not in kept,
+            )
+        )
+    return OrderDiff(
+        first_id=first_id,
+        second_id=second_id,
+        grouping=grouping,
+        only_in_first=only_first,
+        only_in_second=only_second,
+        blocks=tuple(blocks),
+    )
+
+
+def order_view_to_dict(
+    catalogue: TaleOrderCatalogue, order_id: str, grouping: str = "fragment"
+) -> dict[str, Any]:
+    """Serialize one order, its citations, uncertainty notes and segments for JSON output."""
+    order = get_order(catalogue, order_id)
+    return {
+        "schema": ORDER_VIEW_SCHEMA,
+        "id": order.id,
+        "name": order.name,
+        "witness_or_editor": order.witness_or_editor,
+        "date": order.date,
+        "kind": order.kind,
+        "rationale": order.rationale,
+        "notes": order.notes,
+        "uncertain": list(order.uncertain),
+        "citations": [
+            {"id": src.id, "citation": src.citation, "uncertain": list(src.uncertain)}
+            for src in order_citations(catalogue, order_id)
+        ],
+        "grouping": grouping,
+        "segments": [
+            {
+                "label": seg.label,
+                "start_rank": seg.start_rank,
+                "end_rank": seg.end_rank,
+                "works": list(seg.work_ids),
+            }
+            for seg in order_segments(catalogue, order_id, grouping)
+        ],
+        "sequence": list(order.sequence),
+        "additions": [
+            {"after": add.after, "work": add.work, "status": add.status} for add in order.additions
+        ],
+    }
+
+
+def order_diff_to_dict(diff: OrderDiff) -> dict[str, Any]:
+    """Serialize an :class:`OrderDiff` to a deterministic JSON-ready mapping."""
+    return {
+        "schema": ORDER_DIFF_SCHEMA,
+        "first": diff.first_id,
+        "second": diff.second_id,
+        "grouping": diff.grouping,
+        "identical": diff.identical,
+        "only_in_first": list(diff.only_in_first),
+        "only_in_second": list(diff.only_in_second),
+        "blocks": [
+            {
+                "works": list(block.work_ids),
+                "labels": list(block.labels),
+                "first_ranks": [block.first_start, block.first_end],
+                "second_ranks": [block.second_start, block.second_end],
+                "first_after": block.first_after,
+                "second_after": block.second_after,
+                "moved": block.moved,
+            }
+            for block in diff.blocks
+        ],
+    }
+
+
+def _grouping_name(grouping: str) -> str:
+    return "Ellesmere fragment" if grouping == "fragment" else "Chaucer Society group"
+
+
+def _segment_heading(label: str, grouping: str) -> str:
+    return f"Fragment {label}" if grouping == "fragment" else f"Group {label}"
+
+
+def format_order_text(
+    catalogue: TaleOrderCatalogue, order_id: str, grouping: str = "fragment"
+) -> str:
+    """Format one order with its citations, notes, uncertainty and fragment/group runs."""
+    order = get_order(catalogue, order_id)
+    lines = [f"{order.id}: {order.name}"]
+    lines.append(f"Witness/editor: {order.witness_or_editor}")
+    lines.append(f"Date: {order.date}   Kind: {order.kind}")
+    lines.append("Citations:")
+    for src in order_citations(catalogue, order_id):
+        lines.append(f"  [{src.id}] {src.citation}")
+        for note in src.uncertain:
+            lines.append(f"    uncertain: {note}")
+    lines.append(f"Distinguishing: {order.rationale}")
+    lines.append(f"Note: {order.notes}")
+    if order.uncertain:
+        lines.append("Uncertain:")
+        for note in order.uncertain:
+            lines.append(f"  - {note}")
+    lines.append("")
+    lines.append(f"Sequence ({len(order.sequence)} works, by {_grouping_name(grouping)}):")
+    width = max(len(wid) for wid in order.sequence)
+    additions_after: dict[str, list[TaleAddition]] = {}
+    for add in order.additions:
+        additions_after.setdefault(add.after, []).append(add)
+    rank = 0
+    for seg in order_segments(catalogue, order_id, grouping):
+        lines.append(f"  {_segment_heading(seg.label, grouping)}")
+        for wid in seg.work_ids:
+            rank += 1
+            lines.append(f"    {rank:>2}. {wid:<{width}}  {catalogue.works[wid].title}")
+            for add in additions_after.get(wid, []):
+                lines.append(f"        + {add.work} ({add.status})")
+    return "\n".join(lines) + "\n"
+
+
+def _span(start: int, end: int) -> str:
+    return f"#{start}" if start == end else f"#{start}-{end}"
+
+
+def _block_name(block: AlignedBlock, grouping: str) -> str:
+    works = (
+        block.work_ids[0]
+        if len(block.work_ids) == 1
+        else (f"{block.work_ids[0]} .. {block.work_ids[-1]}")
+    )
+    prefix = "Fragment" if grouping == "fragment" else "Group"
+    plural = "s" if len(block.labels) > 1 else ""
+    count = len(block.work_ids)
+    noun = "work" if count == 1 else "works"
+    return f"{works} ({prefix}{plural} {', '.join(block.labels)}; {count} {noun})"
+
+
+def format_diff_text(diff: OrderDiff) -> str:
+    """Format an :class:`OrderDiff` as a plain-text report of exactly what differs."""
+    lines = [f"{diff.first_id} vs {diff.second_id}"]
+    if diff.identical:
+        lines.append("The two orders are identical.")
+        return "\n".join(lines) + "\n"
+    shared = sum(len(block.work_ids) for block in diff.blocks)
+    fixed = sum(len(block.work_ids) for block in diff.blocks if not block.moved)
+    lines.append(f"Shared works: {shared}; kept in the same relative order: {fixed}")
+    lines.append(f"Only in {diff.first_id}: {', '.join(diff.only_in_first) or 'none'}")
+    lines.append(f"Only in {diff.second_id}: {', '.join(diff.only_in_second) or 'none'}")
+
+    width = max(len(diff.first_id), len(diff.second_id))
+    lines.append("")
+    lines.append(f"Moved blocks ({len(diff.moved)}):")
+    if not diff.moved:
+        lines.append("  none")
+    for block in diff.moved:
+        lines.append(f"  {_block_name(block, diff.grouping)}")
+        for oid, start, end, after in (
+            (diff.first_id, block.first_start, block.first_end, block.first_after),
+            (diff.second_id, block.second_start, block.second_end, block.second_after),
+        ):
+            where = f"after {after}" if after else "at the start"
+            lines.append(f"    {oid:<{width}}  {_span(start, end):<7} {where}")
+
+    lines.append("")
+    lines.append("Alignment (shared works, in the order of the first):")
+    for block in diff.blocks:
+        mark = "moved" if block.moved else "kept "
+        lines.append(
+            f"  {mark}  {_span(block.first_start, block.first_end):<7} "
+            f"{_span(block.second_start, block.second_end):<7} {_block_name(block, diff.grouping)}"
+        )
+    return "\n".join(lines) + "\n"

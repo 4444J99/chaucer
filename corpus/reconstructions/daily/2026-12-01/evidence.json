@@ -1,0 +1,895 @@
+{
+  "composition_sha256": "e514a6b31963aaee9da3bc78386146871a26662eaf3666868b1d9bdb440c590d",
+  "corpus": {
+    "file": "chaucer_gp_skeat.txt",
+    "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
+  },
+  "counting": "portraits",
+  "date": "2026-12-01",
+  "evidence": {
+    "analogue_for_slot": "gest-robyn-hode",
+    "analogues": [
+      {
+        "author": "anonymous",
+        "date": "printed in the early sixteenth century; composition earlier",
+        "edition": "Francis James Child (ed.), The English and Scottish Popular Ballads, vol. 3, Boston: Houghton, Mifflin, 1888, no. 117.",
+        "id": "gest-robyn-hode",
+        "locator": "First and second fyttes",
+        "public_domain": "Late medieval text in an edition published in 1888.",
+        "source_id": "analogue:gest-robyn-hode",
+        "summary": "Robin Hood, a yeoman outlaw in the greenwood, will not dine without a guest; his men bring a sorrowful knight who owes money to an abbot; Robin lends him the sum; the knight repays it, and the yeomen later contend with the sheriff of Nottingham.",
+        "title": "A Gest of Robyn Hode",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+          "The date of composition is disputed."
+        ]
+      },
+      {
+        "author": "anonymous",
+        "date": "c. 1350",
+        "edition": "W. W. Skeat (ed.), The Tale of Gamelyn, Oxford: Clarendon Press, 1884.",
+        "id": "gamelyn",
+        "locator": "whole poem",
+        "public_domain": "Fourteenth-century text in an edition published in 1884.",
+        "source_id": "analogue:gamelyn",
+        "summary": "The youngest son of a knight is cheated of his inheritance by his eldest brother; he wins a wrestling match, is helped by Adam the spencer, becomes king of the outlaws in the forest, and returns to see his brother and the false sheriff hanged.",
+        "title": "The Tale of Gamelyn",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+          "Some manuscripts of the Canterbury Tales place it after the Cook's Tale; which ones was not checked here."
+        ]
+      }
+    ],
+    "links": "No link between tales in the Ellesmere order gives the Knight's Yeoman a speaking part; he appears only in the General Prologue.",
+    "links_scope": "Only the General Prologue is in the local corpus; the statement about links is recorded in the data, not computed from the text of the links.",
+    "mentions_outside_portrait": [],
+    "portrait": {
+      "lines": [
+        {
+          "ref": "GP.101",
+          "text": "A YEMAN hadde he, and servaunts namo"
+        },
+        {
+          "ref": "GP.102",
+          "text": "At that tyme, for him liste ryde so;"
+        },
+        {
+          "ref": "GP.103",
+          "text": "And he was clad in cote and hood of grene;"
+        },
+        {
+          "ref": "GP.104",
+          "text": "A sheef of pecok-arwes brighte and kene"
+        },
+        {
+          "ref": "GP.105",
+          "text": "Under his belt he bar ful thriftily;"
+        },
+        {
+          "ref": "GP.106",
+          "text": "(Wel coude he dresse his takel yemanly:"
+        },
+        {
+          "ref": "GP.107",
+          "text": "His arwes drouped noght with fetheres lowe),"
+        },
+        {
+          "ref": "GP.108",
+          "text": "And in his hand he bar a mighty bowe."
+        },
+        {
+          "ref": "GP.109",
+          "text": "A not-heed hadde he, with a broun visage."
+        },
+        {
+          "ref": "GP.110",
+          "text": "Of wode-craft wel coude he al the usage."
+        },
+        {
+          "ref": "GP.111",
+          "text": "Upon his arm he bar a gay bracer,"
+        },
+        {
+          "ref": "GP.112",
+          "text": "And by his syde a swerd and a bokeler,"
+        },
+        {
+          "ref": "GP.113",
+          "text": "And on that other syde a gay daggere,"
+        },
+        {
+          "ref": "GP.114",
+          "text": "Harneised wel, and sharp as point of spere;"
+        },
+        {
+          "ref": "GP.115",
+          "text": "A Cristofre on his brest of silver shene."
+        },
+        {
+          "ref": "GP.116",
+          "text": "An horn he bar, the bawdrik was of grene;"
+        },
+        {
+          "ref": "GP.117",
+          "text": "A forster was he, soothly, as I gesse."
+        }
+      ],
+      "source": "chaucer-gp-skeat:GP.101-GP.117"
+    },
+    "teller": {
+      "gp_order": 3,
+      "key": "yeoman-knights-servant",
+      "name": "Yeoman (Knight's servant)"
+    },
+    "traits": [
+      {
+        "line": "A forster was he, soothly, as I gesse.",
+        "quote": "forster",
+        "ref": "GP.117",
+        "renderings": [
+          "a forster trewe",
+          "the forster"
+        ]
+      },
+      {
+        "line": "And he was clad in cote and hood of grene;",
+        "quote": "grene",
+        "ref": "GP.103",
+        "renderings": [
+          "clad al in grene",
+          "in cote and hood of grene"
+        ]
+      },
+      {
+        "line": "Of wode-craft wel coude he al the usage.",
+        "quote": "wode-craft",
+        "ref": "GP.110",
+        "renderings": [
+          "a man of wode-craft",
+          "that koude his wode-craft"
+        ]
+      }
+    ],
+    "verse_form": "heroic_couplet",
+    "verse_form_reason": "the most common verse form among the surviving tales"
+  },
+  "generator": "template composer chaucer.compose/1",
+  "label": "machine reconstruction",
+  "lines": [
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "Yeman",
+        "trait": "a man of wode-craft"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.1",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "seye"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.110"
+      ],
+      "template": "prologue-1",
+      "text": "And than spak this Yeman for to seye,"
+    },
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "Yeman",
+        "trait": "a man of wode-craft"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.2",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "wode"
+          },
+          {
+            "status": "line_end",
+            "word": "weye"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.110"
+      ],
+      "template": "prologue-1",
+      "text": "A man of wode-craft, by the weye:"
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a good yeman",
+        "place": "in the grene wode"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.3",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "gesse"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "opening-2",
+      "text": "Ther was a good yeman, as I gesse;"
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a good yeman",
+        "place": "in the grene wode"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.4",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "grene"
+          },
+          {
+            "status": "elided_h",
+            "word": "wode"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "dwelte"
+          },
+          {
+            "status": "line_end",
+            "word": "symplesse"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "opening-2",
+      "text": "In the grene wode he dwelte in symplesse."
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "virtue": "curteys"
+      },
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.5",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "hero-3",
+      "text": "He loved God, and ever curteys ay was he,"
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "virtue": "curteys"
+      },
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.6",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "hero-3",
+      "text": "And lyved in pees and humylitee."
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "helper": "Litel John"
+      },
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.7",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "weye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "helper-1",
+      "text": "Than cam Litel John ryding by the weye,"
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "helper": "Litel John"
+      },
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.8",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "seye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "helper-1",
+      "text": "And to him spak, and thus he gan to seye:"
+    },
+    {
+      "beat": 5,
+      "fillers": {
+        "trouble": "a knyght in dette"
+      },
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.9",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "dette"
+          },
+          {
+            "status": "line_end",
+            "word": "sore"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "trouble-2",
+      "text": "A knyght in dette on him fil so sore,"
+    },
+    {
+      "beat": 5,
+      "fillers": {
+        "trouble": "a knyght in dette"
+      },
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.10",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "lafte"
+          },
+          {
+            "status": "line_end",
+            "word": "namore"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "trouble-2",
+      "text": "That of his good ther lafte him nat namore."
+    },
+    {
+      "beat": 6,
+      "fillers": {
+        "virtue": "trewe"
+      },
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.11",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "trewe"
+          },
+          {
+            "status": "pronounced",
+            "word": "drede"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "speech-1",
+      "text": "\"Be trewe,\" quod he, \"and drede thee noght;"
+    },
+    {
+      "beat": 6,
+      "fillers": {
+        "virtue": "trewe"
+      },
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.12",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "speech-1",
+      "text": "God quyteth him that trewely hath wroght.\""
+    },
+    {
+      "beat": 7,
+      "fillers": {
+        "foe": "the sherreve"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.13",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "sherreve"
+          },
+          {
+            "status": "line_end",
+            "word": "mette"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "foe-1",
+      "text": "And on a day the sherreve him mette,"
+    },
+    {
+      "beat": 7,
+      "fillers": {
+        "foe": "the sherreve"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.14",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "herte"
+          },
+          {
+            "status": "pronounced",
+            "word": "hadde"
+          },
+          {
+            "status": "line_end",
+            "word": "sette"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "foe-1",
+      "text": "That on his harm his herte hadde sette."
+    },
+    {
+      "beat": 8,
+      "fillers": {},
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.15",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Fortune"
+          },
+          {
+            "status": "line_end",
+            "word": "whele"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "turn-2",
+      "text": "But Fortune tho turned hir whele,"
+    },
+    {
+      "beat": 8,
+      "fillers": {},
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.16",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "wele"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "turn-2",
+      "text": "And chaunged for him al his wo to wele."
+    },
+    {
+      "beat": 9,
+      "fillers": {
+        "reward": "his good"
+      },
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.17",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "hadde"
+          },
+          {
+            "status": "line_end",
+            "word": "mede"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "reward-3",
+      "text": "And his good he hadde for his mede,"
+    },
+    {
+      "beat": 9,
+      "fillers": {
+        "reward": "his good"
+      },
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.18",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "trewe"
+          },
+          {
+            "status": "pronounced",
+            "word": "have"
+          },
+          {
+            "status": "pronounced",
+            "word": "withoute"
+          },
+          {
+            "status": "line_end",
+            "word": "drede"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "reward-3",
+      "text": "As trewe men have, withoute drede."
+    },
+    {
+      "beat": 10,
+      "fillers": {
+        "virtue": "curteys"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.19",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "tale"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "moral-1",
+      "text": "Lo, lordinges, by this tale may ye see"
+    },
+    {
+      "beat": 10,
+      "fillers": {
+        "virtue": "curteys"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.20",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "moral-1",
+      "text": "That curteys folk ben ay in Goddes gree."
+    },
+    {
+      "beat": 11,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.21",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "have"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "tale"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.101-GP.117"
+      ],
+      "template": "close-2",
+      "text": "Now have I told my tale, and I am do;"
+    },
+    {
+      "beat": 11,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.22",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "bringe"
+          },
+          {
+            "status": "pronounced",
+            "word": "alle"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.101-GP.117"
+      ],
+      "template": "close-2",
+      "text": "God bringe us alle ther as we shul go."
+    }
+  ],
+  "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
+  "order": "ellesmere",
+  "plan_id": "four-tales",
+  "schema": "chaucer.daily-reconstruction/1",
+  "selection": {
+    "cycle": 1,
+    "cycle_length": 36,
+    "date": "2026-12-01",
+    "day": 1,
+    "full_schedule": {
+      "cycle": 1,
+      "served_by_composer": true,
+      "slot_id": "yeoman-knights-servant.outbound-1",
+      "slot_number": 1,
+      "slots": 101,
+      "teller": "yeoman-knights-servant"
+    },
+    "pilgrim": "yeoman-knights-servant",
+    "position_in_cycle": 1,
+    "rule": "Day n of the schedule (counted from start_date) takes the missing slot (n - 1) mod count among the pilgrims with no surviving tale, in schedule order.",
+    "slot_id": "yeoman-knights-servant.outbound-1",
+    "start_date": "2026-12-01"
+  },
+  "tale_plan": {
+    "analogue": "gest-robyn-hode",
+    "beats": [
+      {
+        "function": "prologue",
+        "gloss": "The Yeman is introduced from the portrait (GP.110).",
+        "n": 1,
+        "sources": [
+          "chaucer-gp-skeat:GP.110"
+        ],
+        "trait": "GP.110"
+      },
+      {
+        "function": "opening",
+        "gloss": "A yeoman outlaw in the greenwood.",
+        "n": 2,
+        "sources": [
+          "analogue:gest-robyn-hode"
+        ]
+      },
+      {
+        "function": "hero",
+        "gloss": "He is an archer, and courteous to guests.",
+        "n": 3,
+        "sources": [
+          "analogue:gest-robyn-hode"
+        ]
+      },
+      {
+        "function": "helper",
+        "gloss": "His man brings a guest to dine.",
+        "n": 4,
+        "sources": [
+          "analogue:gest-robyn-hode"
+        ]
+      },
+      {
+        "function": "trouble",
+        "gloss": "The guest is a knight who owes money to an abbot.",
+        "n": 5,
+        "sources": [
+          "analogue:gest-robyn-hode"
+        ]
+      },
+      {
+        "function": "speech",
+        "gloss": "The yeoman promises to lend him the sum.",
+        "n": 6,
+        "sources": [
+          "analogue:gest-robyn-hode"
+        ]
+      },
+      {
+        "function": "foe",
+        "gloss": "The abbot waits to take the knight's land.",
+        "n": 7,
+        "sources": [
+          "analogue:gest-robyn-hode"
+        ]
+      },
+      {
+        "function": "turn",
+        "gloss": "The knight pays the abbot and keeps his land.",
+        "n": 8,
+        "sources": [
+          "analogue:gest-robyn-hode"
+        ]
+      },
+      {
+        "function": "reward",
+        "gloss": "The knight repays the yeoman.",
+        "n": 9,
+        "sources": [
+          "analogue:gest-robyn-hode"
+        ]
+      },
+      {
+        "function": "moral",
+        "gloss": "Courtesy is repaid.",
+        "n": 10,
+        "sources": [
+          "analogue:gest-robyn-hode"
+        ]
+      },
+      {
+        "function": "close",
+        "gloss": "The teller ends and hands on to the next tale.",
+        "n": 11,
+        "sources": [
+          "chaucer-gp-skeat:GP.101-GP.117"
+        ]
+      }
+    ],
+    "genre": "outlaw romance",
+    "verse_form": "heroic_couplet"
+  }
+}

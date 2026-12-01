@@ -11,7 +11,8 @@ It then puts the missing slots on a fixed schedule, one per day, so a day maps t
 slot, and writes a brief for that slot: the teller's General Prologue portrait quoted from the
 corpus, the teller's surviving tales, and the header a reconstruction must carry.
 
-No text is generated here. :func:`check_reconstruction` is the gate for text made elsewhere: it
+No text is generated here (:mod:`chaucer.compose` is step 2). :func:`check_reconstruction` is the
+gate every reconstruction passes: it
 refuses a file unless it is labelled as machine reconstruction, names a missing slot, names its
 generator, cites sources that resolve, and does not reuse a corpus line verbatim; then it runs
 the scansion validator over the lines.
@@ -613,10 +614,13 @@ def check_reconstruction(
     data: ReconstructionData,
     corpus_lines: list[CorpusLine],
     lexicon: Lexicon | None = None,
+    extra_sources: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Check a reconstruction's label and provenance, then scan its lines.
 
-    Raises :class:`ReconstructionError` when the file must not be accepted at all.
+    ``extra_sources`` maps further resolvable source ids (such as the composer's
+    ``analogue:<id>`` editions) to their citations. Raises :class:`ReconstructionError` when
+    the file must not be accepted at all.
     """
     header, body = _parse_header(text)
     for key in REQUIRED_HEADER_KEYS:
@@ -625,11 +629,14 @@ def check_reconstruction(
     if header["label"].lower() != data.label:
         raise ReconstructionError(f"label must be {data.label!r}, not {header['label']!r}")
     generator = header["generator"]
-    named = _normalise(generator)
+    # Judge the name with its date taken out, so "TBD, 2026-11-30" is still a placeholder.
+    bare = _ISO_DATE.sub(" ", generator).strip(" \t,;:-")
+    named = _normalise(bare)
     if (
-        generator.startswith("<")
+        not named
+        or generator.startswith("<")
         or named in _PLACEHOLDERS
-        or generator.strip().lower() in _PLACEHOLDERS
+        or bare.lower() in _PLACEHOLDERS
         or named.startswith(("chaucer", "geoffrey chaucer"))
     ):
         raise ReconstructionError("generator must name what made the text and when, not Chaucer")
@@ -647,7 +654,7 @@ def check_reconstruction(
     refs = [line.ref for line in corpus_lines]
     resolved: list[str] = []
     for source in (s.strip() for s in header["sources"].split(",")):
-        if source in catalogue.sources:
+        if source in catalogue.sources or source in (extra_sources or {}):
             resolved.append(source)
             continue
         corpus_id, sep, span = source.partition(":")

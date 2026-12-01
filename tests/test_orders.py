@@ -25,7 +25,7 @@ def test_packaged_catalogue_is_complete_and_sourced():
     assert len(cat.works) == 26
     assert sum(1 for w in cat.works.values() if w.kind == "frame") == 2
     assert sum(1 for w in cat.works.values() if w.kind == "tale") == 24
-    assert len(cat.orders) == 5
+    assert len(cat.orders) == 6
     assert cat.works["general-prologue"].corpus_id == "chaucer-gp-skeat"
     assert len(cat.unassigned_pilgrims) == 10
     for order in cat.orders.values():
