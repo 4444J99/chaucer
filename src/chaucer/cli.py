@@ -1,5 +1,6 @@
 """Command line: transcribe, scan, corpus ingest/failure causes/triage/render, practice-sheet,
-manifest, tale orders, apparatus, variant readings, passage validation and reconstruction."""
+manifest, tale orders, apparatus, variant readings, passage validation, reconstruction,
+glossary, and sources and analogues of the tales."""
 
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ from . import practice as practice_mod
 from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import render as render_mod
+from . import sources as sources_mod
 from . import speech as speech_mod
 from . import triage as triage_mod
 from . import validation as validation_mod
@@ -729,6 +731,61 @@ def _cmd_gloss(args: argparse.Namespace) -> int:
     return status
 
 
+def _emit(text: str, output: str | None) -> None:
+    if output:
+        Path(output).write_text(text, "utf-8")
+    else:
+        sys.stdout.write(text)
+
+
+def _cmd_sources(args: argparse.Namespace) -> int:
+    try:
+        data = sources_mod.load_sources_data(path=args.data)
+        if args.check:
+            lines = sources_mod.corpus_lines(args.corpus)
+            problems = (
+                sources_mod.check_quotations(data, lines)
+                + sources_mod.check_link_silence(data, lines)
+                + sources_mod.check_portraits(data, lines)
+            )
+            for problem in problems:
+                print(problem, file=sys.stderr)
+            n = sum(1 for _ in data.quotations())
+            print(f"{n} corpus quotations, {len(problems)} problem(s)", file=sys.stderr)
+            return 1 if problems else 0
+        view = sources_mod.select(
+            data,
+            args.tales,
+            relationships=args.relationship or (),
+            languages=args.language or (),
+            certain_only=args.certain_only,
+        )
+        if args.format == "json":
+            text = sources_mod.dumps(sources_mod.view_to_dict(data, view))
+        else:
+            text = sources_mod.format_view_text(data, view)
+        _emit(text, args.output)
+    except (OSError, ValueError) as exc:
+        print(f"sources: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def _cmd_pilgrim_evidence(args: argparse.Namespace) -> int:
+    try:
+        data = sources_mod.load_sources_data(path=args.data)
+        found = sources_mod.find_pilgrims(data, args.names)
+        if args.format == "json":
+            text = sources_mod.dumps(sources_mod.pilgrims_to_dict(found))
+        else:
+            text = sources_mod.format_pilgrims_text(found)
+        _emit(text, args.output)
+    except (OSError, ValueError) as exc:
+        print(f"pilgrim-evidence: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _cmd_speak(args: argparse.Namespace) -> int:
     try:
         Path(args.output).write_bytes(speech_mod.speak(args.text, _load_lexicon(args.lexicon)))
@@ -1066,6 +1123,46 @@ def build_parser() -> argparse.ArgumentParser:
     gs.add_argument("--seed", help="seed glossary TSV (default: packaged)")
     gs.add_argument("--format", choices=["text", "json"], default="text")
     gs.set_defaults(func=_cmd_gloss)
+
+    so = sub.add_parser(
+        "sources",
+        help="sources and analogues of each tale: author, work, language, date, relationship",
+    )
+    so.add_argument("tales", nargs="*", help="tale ids, e.g. knight clerk (default: all tales)")
+    so.add_argument(
+        "--relationship",
+        action="append",
+        choices=list(sources_mod.RELATIONSHIPS),
+        help="only entries with this relationship (repeatable)",
+    )
+    so.add_argument(
+        "--language", action="append", help="only entries whose language contains this text"
+    )
+    so.add_argument(
+        "--certain-only", action="store_true", help="drop entries with anything unverified"
+    )
+    so.add_argument(
+        "--check",
+        action="store_true",
+        help="check every corpus quotation (and the pilgrims' absence from the links) instead",
+    )
+    so.add_argument(
+        "--corpus", nargs="+", default=corpora, help="corpus files for --check (default: all)"
+    )
+    so.add_argument("--data", help="sources JSON file (default: packaged)")
+    so.add_argument("--format", choices=["text", "json"], default="text")
+    so.add_argument("--output", "-o", help="write output here instead of stdout")
+    so.set_defaults(func=_cmd_sources)
+
+    pe = sub.add_parser(
+        "pilgrim-evidence",
+        help="what the General Prologue and the links say about pilgrims who tell no tale",
+    )
+    pe.add_argument("names", nargs="*", help="part of a pilgrim's name (default: all ten)")
+    pe.add_argument("--data", help="sources JSON file (default: packaged)")
+    pe.add_argument("--format", choices=["text", "json"], default="text")
+    pe.add_argument("--output", "-o", help="write output here instead of stdout")
+    pe.set_defaults(func=_cmd_pilgrim_evidence)
 
     sp = sub.add_parser(
         "speak", help="render one line to a WAV file (mechanical formant approximation)"

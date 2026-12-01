@@ -1,0 +1,2650 @@
+{
+  "schema": "chaucer.sources-analogues/1",
+  "description": "For every Canterbury tale, its known sources and analogues (author, work, language, date, relationship), each claim with a scholarly citation and anything not verified recorded under 'uncertain'; and for every General Prologue pilgrim who tells no tale, what the General Prologue and the links in the committed corpus say about them, as quoted line references.",
+  "refs": "Corpus refs (GP.101, MilP.3118, MLI.1) are lines of the committed corpus files; every quote is a verbatim part of that line, checked by the tests and by 'chaucer sources --check'. Line numbers outside the committed corpus are not given.",
+  "relationships": {
+    "direct-source": "A text Chaucer worked from directly for this tale or part of it.",
+    "analogue": "A text telling the same or a closely similar story that Chaucer is not shown to have used: earlier, contemporary or later.",
+    "disputed": "Scholars disagree whether Chaucer used this text, or whether it was his immediate or only an ultimate source."
+  },
+  "sources": [
+    {
+      "id": "skeat-1900",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #22120), as committed in corpus/."
+    },
+    {
+      "id": "benson-1987",
+      "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987 (the introduction and explanatory notes to each tale, which discuss its sources and analogues).",
+      "uncertain": [
+        "No page numbers are given: the claims attributed to this work were not checked page by page against the printed volume when this file was compiled."
+      ]
+    },
+    {
+      "id": "cooper-1996",
+      "citation": "Helen Cooper, Oxford Guides to Chaucer: The Canterbury Tales, 2nd ed., Oxford: Oxford University Press, 1996 (the 'Sources and Analogues' section of each tale's chapter).",
+      "uncertain": [
+        "No page numbers are given: the claims attributed to this work were not checked page by page against the printed volume when this file was compiled."
+      ]
+    },
+    {
+      "id": "severs-1942",
+      "citation": "J. Burke Severs, The Literary Relationships of Chaucer's Clerkes Tale, New Haven: Yale University Press, 1942.",
+      "uncertain": [
+        "No page numbers are given: the claims attributed to this work were not checked page by page against the printed volume when this file was compiled."
+      ]
+    },
+    {
+      "id": "petersen-1901",
+      "citation": "Kate O. Petersen, The Sources of the Parson's Tale, Boston: Ginn, 1901.",
+      "uncertain": [
+        "No page numbers are given: the claims attributed to this work were not checked page by page against the printed volume when this file was compiled.",
+        "The publisher was recorded from the compiler's knowledge."
+      ]
+    },
+    {
+      "id": "loomis-1940",
+      "citation": "Laura Hibbard Loomis, 'Chaucer and the Auchinleck MS: Thopas and Guy of Warwick', in Essays and Studies in Honor of Carleton Brown, New York: New York University Press, 1940.",
+      "uncertain": [
+        "No page numbers are given: the claims attributed to this work were not checked page by page against the printed volume when this file was compiled.",
+        "The volume's publisher was recorded from the compiler's knowledge."
+      ]
+    },
+    {
+      "id": "reames-1978",
+      "citation": "Sherry L. Reames, 'The Sources of Chaucer's \"Second Nun's Tale\"', Modern Philology 76 (1978).",
+      "uncertain": [
+        "No page numbers are given: the claims attributed to this work were not checked page by page against the printed volume when this file was compiled."
+      ]
+    }
+  ],
+  "tales": {
+    "knight": {
+      "entries": [
+        {
+          "id": "teseida",
+          "author": "Giovanni Boccaccio",
+          "work": "Teseida delle nozze d'Emilia",
+          "language": "Italian",
+          "date": "c. 1339-1341",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "The main source: Chaucer reworks Boccaccio's epic into a much shorter tale, without naming Boccaccio.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Knight's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Knight's Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "thebaid",
+          "author": "Statius",
+          "work": "Thebaid",
+          "language": "Latin",
+          "date": "c. AD 80-92",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "Background of Thebes and Creon; Ellesmere and other manuscripts head the tale with lines from Thebaid XII (Skeat's corpus text omits that epigraph). The tale itself points to 'Stace'.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Knight's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Knight's Tale"
+            }
+          ],
+          "corpus_evidence": [
+            {
+              "ref": "KnT.2294",
+              "quote": "In Stace of Thebes, and thise bokes olde.",
+              "note": "The tale names Statius as an authority."
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "consolatio-knight",
+          "author": "Boethius",
+          "work": "De consolatione philosophiae",
+          "language": "Latin",
+          "date": "c. 524",
+          "relationship": "direct-source",
+          "part": "tale",
+          "locator": "Arcite's and Palamon's laments on providence; Theseus's First Mover speech",
+          "note": "Chaucer had translated the Consolation (Boece); the philosophical speeches draw on it.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Knight's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Knight's Tale"
+            }
+          ],
+          "corpus_evidence": [
+            {
+              "ref": "KnT.1251",
+              "quote": "Allas, why pleynen folk so in commune",
+              "note": "Arcite's lament on providence and fortune begins."
+            },
+            {
+              "ref": "KnT.2987",
+              "quote": "'The firste moevere of the cause above,",
+              "note": "Theseus's speech on the First Mover and the chain of love begins."
+            }
+          ],
+          "uncertain": []
+        }
+      ]
+    },
+    "miller": {
+      "notes": [
+        {
+          "text": "No direct source is known; the tale combines fabliau motifs (the second flood, the misdirected kiss, the branding) found together in its analogues.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Miller's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Miller's Tale"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "heile-van-beersele",
+          "author": "anonymous",
+          "work": "Heile van Beersele",
+          "language": "Middle Dutch",
+          "date": "late 14th or early 15th century (manuscript)",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "The closest analogue: a woman, three suitors, the misdirected kiss, the hot iron and the cry of 'water'.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Miller's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Miller's Tale"
+            }
+          ],
+          "uncertain": [
+            "The dating of the text, as against its manuscript, was not checked; it is given here as a range."
+          ]
+        },
+        {
+          "id": "masuccio-29",
+          "author": "Masuccio Salernitano",
+          "work": "Il Novellino, novella 29",
+          "language": "Italian",
+          "date": "printed 1476",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Later than Chaucer: an Italian novella with the misdirected kiss and the branding, recorded as an analogue only.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Miller's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Miller's Tale"
+            }
+          ],
+          "uncertain": []
+        }
+      ]
+    },
+    "reeve": {
+      "entries": [
+        {
+          "id": "meunier-deux-clers",
+          "author": "anonymous",
+          "work": "Le meunier et les .II. clers",
+          "language": "Old French",
+          "date": "13th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "The closest analogue: a fabliau of two clerks who are cheated by a miller and revenge themselves on his wife and daughter, with the moved cradle.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Reeve's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Reeve's Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "gombert",
+          "author": "Jean Bodel",
+          "work": "Gombert et les .II. clers",
+          "language": "Old French",
+          "date": "late 12th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "An earlier fabliau with the two clerks and the cradle trick.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Reeve's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Reeve's Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "decameron-9-6",
+          "author": "Giovanni Boccaccio",
+          "work": "Decameron IX.6",
+          "language": "Italian",
+          "date": "c. 1349-1353",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "The cradle trick in an Italian novella.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Reeve's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Reeve's Tale"
+            }
+          ],
+          "uncertain": [
+            "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source."
+          ]
+        },
+        {
+          "id": "bispel-twee-clerken",
+          "author": "anonymous",
+          "work": "Een bispel van .ij. clerken",
+          "language": "Middle Dutch",
+          "date": "14th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A Flemish version of the two-clerks story.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Reeve's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Reeve's Tale"
+            }
+          ],
+          "uncertain": [
+            "This analogue and its date were recorded from the compiler's knowledge of the modern collections and were not checked against the cited notes."
+          ]
+        }
+      ]
+    },
+    "cook": {
+      "notes": [
+        {
+          "text": "The tale breaks off after 58 lines and no source or analogue is known for what survives.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Cook's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Cook's Tale"
+            }
+          ]
+        },
+        {
+          "text": "Several manuscripts follow the fragment with the Tale of Gamelyn, a Middle English romance not by Chaucer; it is not a source of the Cook's Tale and is not listed as one.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Cook's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Cook's Tale"
+            }
+          ],
+          "uncertain": [
+            "The number of manuscripts that carry Gamelyn was not checked and is not given."
+          ]
+        }
+      ],
+      "entries": []
+    },
+    "man-of-law": {
+      "entries": [
+        {
+          "id": "trevet-cronicles",
+          "author": "Nicholas Trevet",
+          "work": "Les Cronicles (the story of Constance)",
+          "language": "Anglo-Norman",
+          "date": "c. 1334",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "The main source: Trevet's chronicle, written for Princess Marie, tells the life of Constance that Chaucer recasts in rhyme royal.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Man of Law's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Man of Law's Tale"
+            }
+          ],
+          "uncertain": [
+            "The chronicle's date of completion is given as an approximation."
+          ]
+        },
+        {
+          "id": "gower-constance",
+          "author": "John Gower",
+          "work": "Confessio Amantis, Book II (the tale of Constance)",
+          "language": "Middle English",
+          "date": "c. 1390",
+          "relationship": "disputed",
+          "part": "tale",
+          "note": "Gower also retells Trevet's Constance. Which English version came first, and whether either poet used the other's, is disputed.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Man of Law's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Man of Law's Tale"
+            }
+          ],
+          "corpus_evidence": [
+            {
+              "ref": "MLI.78",
+              "quote": "Of thilke wikke ensample of Canacee,",
+              "note": "Canace and Apollonius (MLI.77-85) are both stories Gower tells in the Confessio; the passage is often read as a jibe at Gower."
+            }
+          ],
+          "uncertain": [
+            "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension.",
+            "Reading MLI.77-85 as aimed at Gower is a scholarly interpretation, not something the text states."
+          ]
+        },
+        {
+          "id": "de-miseria-ml",
+          "author": "Pope Innocent III (Lotario dei Segni)",
+          "work": "De miseria condicionis humane",
+          "language": "Latin",
+          "date": "c. 1195",
+          "relationship": "direct-source",
+          "part": "prologue",
+          "locator": "the Prologue's stanzas on poverty, and several moralising stanzas in the Tale",
+          "note": "Chaucer says elsewhere (Legend of Good Women, Prologue G) that he translated this work as 'Of the Wreched Engendrynge of Mankynde'.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Man of Law's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Man of Law's Tale"
+            }
+          ],
+          "corpus_evidence": [
+            {
+              "ref": "MLP.99",
+              "quote": "O hateful harm! condicion of poverte!",
+              "note": "The Prologue's complaint on poverty begins."
+            }
+          ],
+          "uncertain": [
+            "Which stanzas of the Tale draw on the De miseria was not checked line by line and none are listed."
+          ]
+        }
+      ]
+    },
+    "wife-of-bath": {
+      "entries": [
+        {
+          "id": "adversus-jovinianum-wife",
+          "author": "Jerome",
+          "work": "Adversus Jovinianum",
+          "language": "Latin",
+          "date": "393",
+          "relationship": "direct-source",
+          "part": "prologue",
+          "note": "The Wife argues against Jerome's case for virginity and quotes it; Jerome's treatise (with the Theophrastus it preserves) is one of the texts in Jankyn's book.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Wife of Bath's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Wife of Bath's Prologue and Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "rose-vieille",
+          "author": "Jean de Meun",
+          "work": "Le Roman de la Rose (La Vieille's speech)",
+          "language": "Old French",
+          "date": "c. 1269-1278",
+          "relationship": "direct-source",
+          "part": "prologue",
+          "note": "The old woman's account of her life and her arts with men is a model for the Wife's confession.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Wife of Bath's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Wife of Bath's Prologue and Tale"
+            }
+          ],
+          "uncertain": [
+            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies."
+          ]
+        },
+        {
+          "id": "dissuasio-valerii",
+          "author": "Walter Map",
+          "work": "Dissuasio Valerii ad Rufinum philosophum ne uxorem ducat",
+          "language": "Latin",
+          "date": "c. 1180s",
+          "relationship": "direct-source",
+          "part": "prologue",
+          "note": "'Valerie' is named among the antifeminist texts in Jankyn's book.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Wife of Bath's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Wife of Bath's Prologue and Tale"
+            }
+          ],
+          "uncertain": [
+            "The decade of composition is approximate."
+          ]
+        },
+        {
+          "id": "gower-florent",
+          "author": "John Gower",
+          "work": "Confessio Amantis, Book I (the tale of Florent)",
+          "language": "Middle English",
+          "date": "c. 1390",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "The loathly lady: a knight must learn what women most desire, and marries the hag who tells him.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Wife of Bath's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Wife of Bath's Prologue and Tale"
+            }
+          ],
+          "uncertain": [
+            "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension."
+          ]
+        },
+        {
+          "id": "ragnelle",
+          "author": "anonymous",
+          "work": "The Weddynge of Sir Gawen and Dame Ragnell",
+          "language": "Middle English",
+          "date": "15th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "The loathly-lady story told of Gawain.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Wife of Bath's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Wife of Bath's Prologue and Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "marriage-gawaine",
+          "author": "anonymous",
+          "work": "The Marriage of Sir Gawaine (ballad)",
+          "language": "English",
+          "date": "surviving in the Percy Folio, c. 1650",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A late ballad version of the loathly-lady story, known only from a seventeenth-century copy.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Wife of Bath's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Wife of Bath's Prologue and Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "purgatorio-7",
+          "author": "Dante Alighieri",
+          "work": "Commedia, Purgatorio VII",
+          "language": "Italian",
+          "date": "c. 1308-1321",
+          "relationship": "direct-source",
+          "part": "tale",
+          "locator": "the old wife's lecture on gentilesse",
+          "note": "The tale names 'the wise poete of Florence, That highte Dant' on the point that nobility does not descend by lineage.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Wife of Bath's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Wife of Bath's Prologue and Tale"
+            }
+          ],
+          "uncertain": [
+            "The Commedia's dates of composition are approximate."
+          ]
+        }
+      ]
+    },
+    "friar": {
+      "notes": [
+        {
+          "text": "No direct source is known.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Friar's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Friar's Tale"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "devil-and-advocate",
+          "author": "anonymous (exemplum tradition)",
+          "work": "exempla of the devil who takes only what is given him from the heart",
+          "language": "Latin and several vernaculars",
+          "date": "13th-15th centuries",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "An official (an advocate, bailiff or steward) travels with a devil, who refuses what is cursed in anger and takes the official when he is cursed in earnest.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Friar's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Friar's Tale"
+            }
+          ],
+          "uncertain": [
+            "Individual versions, their authors and their dates were not checked; the entry records the tale type, not a single text."
+          ]
+        }
+      ]
+    },
+    "summoner": {
+      "entries": [
+        {
+          "id": "vescie-a-prestre",
+          "author": "Jacques de Baisieux",
+          "work": "Li dis de le vescie a prestre",
+          "language": "Old French",
+          "date": "late 13th or early 14th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A fabliau in which a dying priest promises friars a gift that turns out to be his bladder: the closest analogue to the 'gift' Thomas gives the friar.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Summoner's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Summoner's Tale"
+            }
+          ],
+          "uncertain": [
+            "The date is approximate."
+          ]
+        },
+        {
+          "id": "cistercian-vision",
+          "author": "Caesarius of Heisterbach",
+          "work": "Dialogus miraculorum (the vision of monks sheltered under the Virgin's mantle)",
+          "language": "Latin",
+          "date": "c. 1220s",
+          "relationship": "disputed",
+          "part": "prologue",
+          "note": "The Prologue's friars nesting under Satan's tail is often read as a parody of the Cistercian vision; whether Chaucer knew this text is not established.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Summoner's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Summoner's Tale"
+            }
+          ],
+          "uncertain": [
+            "The exact chapter of the Dialogus and the date were not checked.",
+            "The parody reading is a scholarly interpretation."
+          ]
+        }
+      ]
+    },
+    "clerk": {
+      "entries": [
+        {
+          "id": "petrarch-griselda",
+          "author": "Francesco Petrarca",
+          "work": "De obedientia ac fide uxoria mythologia (Seniles XVII.3)",
+          "language": "Latin",
+          "date": "1373-1374",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "The Clerk says he learnt the tale from Petrarch, whom he names; Petrarch's Latin version of Boccaccio's story is one of Chaucer's two sources.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Clerk's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Clerk's Tale"
+            },
+            {
+              "source_id": "severs-1942",
+              "locator": "the whole study"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "livre-griseldis",
+          "author": "anonymous",
+          "work": "Le Livre Griseldis",
+          "language": "Middle French",
+          "date": "before c. 1395",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "A close French translation of Petrarch; Severs showed that Chaucer used it alongside the Latin.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Clerk's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Clerk's Tale"
+            },
+            {
+              "source_id": "severs-1942",
+              "locator": "the whole study"
+            }
+          ],
+          "uncertain": [
+            "The French translation's date is approximate."
+          ]
+        },
+        {
+          "id": "decameron-10-10",
+          "author": "Giovanni Boccaccio",
+          "work": "Decameron X.10",
+          "language": "Italian",
+          "date": "c. 1349-1353",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Boccaccio's Griselda, the source of Petrarch's version.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Clerk's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Clerk's Tale"
+            },
+            {
+              "source_id": "severs-1942",
+              "locator": "the whole study"
+            }
+          ],
+          "uncertain": [
+            "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source."
+          ]
+        }
+      ]
+    },
+    "merchant": {
+      "entries": [
+        {
+          "id": "decameron-7-9",
+          "author": "Giovanni Boccaccio",
+          "work": "Decameron VII.9",
+          "language": "Italian",
+          "date": "c. 1349-1353",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A version of the pear-tree trick in which the husband is persuaded he did not see what he saw.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Merchant's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Merchant's Tale"
+            }
+          ],
+          "uncertain": [
+            "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source."
+          ]
+        },
+        {
+          "id": "comoedia-lydiae",
+          "author": "anonymous (attributed to Arnulf of Orléans)",
+          "work": "Comoedia Lydiae",
+          "language": "Latin",
+          "date": "12th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A Latin elegiac comedy with the pear-tree deception.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Merchant's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Merchant's Tale"
+            }
+          ],
+          "uncertain": [
+            "The attribution and date were not checked."
+          ]
+        },
+        {
+          "id": "miroir-de-mariage",
+          "author": "Eustache Deschamps",
+          "work": "Le Miroir de mariage",
+          "language": "Middle French",
+          "date": "c. 1381-1389",
+          "relationship": "disputed",
+          "part": "tale",
+          "locator": "the debate on marriage before January weds",
+          "note": "Shares the counsellors and arguments of the marriage debate; whether Chaucer used it is disputed.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Merchant's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Merchant's Tale"
+            }
+          ],
+          "uncertain": [
+            "The date range is approximate."
+          ]
+        },
+        {
+          "id": "adversus-jovinianum-merchant",
+          "author": "Jerome (quoting Theophrastus)",
+          "work": "Adversus Jovinianum",
+          "language": "Latin",
+          "date": "393",
+          "relationship": "direct-source",
+          "part": "tale",
+          "locator": "the marriage encomium",
+          "note": "The narrator names 'Theofraste', whose book on marriage survives through Jerome's quotation of it.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Merchant's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Merchant's Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "de-raptu-proserpinae",
+          "author": "Claudian",
+          "work": "De raptu Proserpinae",
+          "language": "Latin",
+          "date": "c. 395-397",
+          "relationship": "disputed",
+          "part": "tale",
+          "locator": "Pluto and Proserpina in the garden",
+          "note": "The tale names Claudian for the story of Pluto's rape of Proserpina; the scene in which the two gods take sides is Chaucer's own.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Merchant's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Merchant's Tale"
+            }
+          ],
+          "uncertain": [
+            "How far Chaucer used Claudian beyond naming him was not checked; the entry is marked disputed for that reason."
+          ]
+        }
+      ]
+    },
+    "squire": {
+      "notes": [
+        {
+          "text": "The tale is unfinished and no single source is known.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Squire's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Squire's Tale"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "cleomades",
+          "author": "Adenet le Roi",
+          "work": "Cléomadès",
+          "language": "Old French",
+          "date": "c. 1285",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A romance with a mechanical flying horse, like the steed of brass.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Squire's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Squire's Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "meliacin",
+          "author": "Girart d'Amiens",
+          "work": "Méliacin (Le Cheval de fust)",
+          "language": "Old French",
+          "date": "c. 1285-1290",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Another romance of a flying wooden horse.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Squire's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Squire's Tale"
+            }
+          ],
+          "uncertain": [
+            "The date and its listing in the cited notes were not checked."
+          ]
+        }
+      ]
+    },
+    "franklin": {
+      "notes": [
+        {
+          "text": "The Franklin calls his tale a Breton lay; no Breton lay of this story survives.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Franklin's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Franklin's Tale"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "filocolo-4",
+          "author": "Giovanni Boccaccio",
+          "work": "Il Filocolo, Book IV (Menedon's question of love)",
+          "language": "Italian",
+          "date": "c. 1336-1338",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "The rash promise, the magician who makes a garden bloom in winter, and the question which of the men was most generous; most scholars take this as the source.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Franklin's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Franklin's Tale"
+            }
+          ],
+          "uncertain": [
+            "That Chaucer used the Filocolo rather than a lost intermediary is the majority view, not a certainty."
+          ]
+        },
+        {
+          "id": "decameron-10-5",
+          "author": "Giovanni Boccaccio",
+          "work": "Decameron X.5",
+          "language": "Italian",
+          "date": "c. 1349-1353",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Boccaccio's later retelling of the same story.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Franklin's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Franklin's Tale"
+            }
+          ],
+          "uncertain": [
+            "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source."
+          ]
+        },
+        {
+          "id": "adversus-jovinianum-franklin",
+          "author": "Jerome",
+          "work": "Adversus Jovinianum, Book I",
+          "language": "Latin",
+          "date": "393",
+          "relationship": "direct-source",
+          "part": "tale",
+          "locator": "Dorigen's complaint",
+          "note": "The exempla of women who chose death before dishonour come from Jerome's catalogue.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Franklin's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Franklin's Tale"
+            }
+          ],
+          "uncertain": []
+        }
+      ]
+    },
+    "physician": {
+      "entries": [
+        {
+          "id": "rose-virginia",
+          "author": "Jean de Meun",
+          "work": "Le Roman de la Rose (the story of Virginia)",
+          "language": "Old French",
+          "date": "c. 1269-1278",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "Chaucer's tale follows Jean de Meun's short telling more closely than Livy's.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Physician's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Physician's Tale"
+            }
+          ],
+          "uncertain": [
+            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies."
+          ]
+        },
+        {
+          "id": "livy-3",
+          "author": "Livy",
+          "work": "Ab urbe condita, Book III",
+          "language": "Latin",
+          "date": "c. 27-25 BC",
+          "relationship": "disputed",
+          "part": "tale",
+          "note": "The tale opens by naming 'Titus Livius'; whether Chaucer used Livy directly, or knew him only through the Roman de la Rose, is disputed.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Physician's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Physician's Tale"
+            }
+          ],
+          "uncertain": [
+            "The date of Book III is approximate."
+          ]
+        },
+        {
+          "id": "gower-virginia",
+          "author": "John Gower",
+          "work": "Confessio Amantis, Book VII (the tale of Virginia)",
+          "language": "Middle English",
+          "date": "c. 1390",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Gower's version of the same Roman story.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Physician's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Physician's Tale"
+            }
+          ],
+          "uncertain": [
+            "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension."
+          ]
+        }
+      ]
+    },
+    "pardoner": {
+      "entries": [
+        {
+          "id": "rose-faus-semblant",
+          "author": "Jean de Meun",
+          "work": "Le Roman de la Rose (Faus Semblant's confession)",
+          "language": "Old French",
+          "date": "c. 1269-1278",
+          "relationship": "direct-source",
+          "part": "prologue",
+          "note": "The model for the Pardoner's open account of his own hypocrisy.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Pardoner's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Pardoner's Prologue and Tale"
+            }
+          ],
+          "uncertain": [
+            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies."
+          ]
+        },
+        {
+          "id": "novellino-treasure",
+          "author": "anonymous",
+          "work": "Il Novellino (Le ciento novelle antike), the tale of the treasure and the death of its finders",
+          "language": "Italian",
+          "date": "late 13th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Companions find treasure and kill one another for it; the exemplum survives in many versions and Chaucer's own source is not known.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Pardoner's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Pardoner's Prologue and Tale"
+            }
+          ],
+          "uncertain": [
+            "The novella's number differs between editions and is not given."
+          ]
+        },
+        {
+          "id": "de-miseria-pardoner",
+          "author": "Pope Innocent III (Lotario dei Segni)",
+          "work": "De miseria condicionis humane",
+          "language": "Latin",
+          "date": "c. 1195",
+          "relationship": "direct-source",
+          "part": "tale",
+          "locator": "the sermon on gluttony and drunkenness",
+          "note": "Passages against gluttony draw on Innocent's treatise.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Pardoner's Prologue and Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Pardoner's Prologue and Tale"
+            }
+          ],
+          "uncertain": []
+        }
+      ]
+    },
+    "shipman": {
+      "notes": [
+        {
+          "text": "No direct source is known.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Shipman's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Shipman's Tale"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "decameron-8-1",
+          "author": "Giovanni Boccaccio",
+          "work": "Decameron VIII.1",
+          "language": "Italian",
+          "date": "c. 1349-1353",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "The lover's gift regained: a man borrows money from a husband, pays it to the wife for her favours, and tells the husband he has repaid it to her.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Shipman's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Shipman's Tale"
+            }
+          ],
+          "uncertain": [
+            "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source."
+          ]
+        },
+        {
+          "id": "decameron-8-2",
+          "author": "Giovanni Boccaccio",
+          "work": "Decameron VIII.2",
+          "language": "Italian",
+          "date": "c. 1349-1353",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A priest's version of the same trick.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Shipman's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Shipman's Tale"
+            }
+          ],
+          "uncertain": [
+            "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source."
+          ]
+        }
+      ]
+    },
+    "prioress": {
+      "entries": [
+        {
+          "id": "miracle-boy-singer",
+          "author": "anonymous (Marian miracle collections)",
+          "work": "the miracle of the boy murdered for singing to the Virgin",
+          "language": "Latin and several vernaculars",
+          "date": "12th-15th centuries",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Many versions of the miracle survive; Carleton Brown grouped them by type and no single text is Chaucer's source.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Prioress's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Prioress's Tale"
+            }
+          ],
+          "uncertain": [
+            "Individual versions were not checked; the entry records the tale type."
+          ]
+        },
+        {
+          "id": "paradiso-33-prioress",
+          "author": "Dante Alighieri",
+          "work": "Commedia, Paradiso XXXIII",
+          "language": "Italian",
+          "date": "c. 1308-1321",
+          "relationship": "disputed",
+          "part": "prologue",
+          "note": "The Prologue's praise of the Virgin has been compared with St Bernard's prayer, which Chaucer certainly used in the Second Nun's Invocation; the echo here is less certain.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Prioress's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Prioress's Tale"
+            }
+          ],
+          "uncertain": [
+            "Whether the Prioress's Prologue draws on Dante is not settled."
+          ]
+        }
+      ]
+    },
+    "sir-thopas": {
+      "notes": [
+        {
+          "text": "A parody of Middle English tail-rhyme romance; the tale names romance heroes it measures Thopas against, among them Horn, Bevis, Guy and Libeaus.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Tale of Sir Thopas"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Tale of Sir Thopas"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "guy-of-warwick",
+          "author": "anonymous",
+          "work": "Guy of Warwick",
+          "language": "Middle English",
+          "date": "early 14th century (the Auchinleck text)",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "One of the romances whose phrasing the tale parodies, and whose hero it names.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Tale of Sir Thopas"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Tale of Sir Thopas"
+            },
+            {
+              "source_id": "loomis-1940",
+              "locator": "the whole essay"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "bevis-of-hampton",
+          "author": "anonymous",
+          "work": "Bevis of Hampton",
+          "language": "Middle English",
+          "date": "early 14th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A romance whose hero the tale names among the models Thopas surpasses.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Tale of Sir Thopas"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Tale of Sir Thopas"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "libeaus-desconus",
+          "author": "anonymous (attributed to Thomas Chestre)",
+          "work": "Libeaus Desconus",
+          "language": "Middle English",
+          "date": "14th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A tail-rhyme romance whose hero the tale names.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Tale of Sir Thopas"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Tale of Sir Thopas"
+            }
+          ],
+          "uncertain": [
+            "The attribution to Thomas Chestre is not certain."
+          ]
+        },
+        {
+          "id": "auchinleck-ms",
+          "author": "various",
+          "work": "the Auchinleck Manuscript (Edinburgh, National Library of Scotland, Advocates MS 19.2.1)",
+          "language": "Middle English",
+          "date": "c. 1330-1340",
+          "relationship": "disputed",
+          "part": "tale",
+          "note": "Loomis argued that Chaucer knew this London romance anthology itself; the claim is debated.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Tale of Sir Thopas"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Tale of Sir Thopas"
+            },
+            {
+              "source_id": "loomis-1940",
+              "locator": "the whole essay"
+            }
+          ],
+          "uncertain": [
+            "Whether Chaucer read this manuscript is not established."
+          ]
+        }
+      ]
+    },
+    "melibee": {
+      "entries": [
+        {
+          "id": "livre-de-mellibee",
+          "author": "Renaud de Louens",
+          "work": "Le Livre de Mellibee et de Dame Prudence",
+          "language": "Middle French",
+          "date": "after 1336",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "Chaucer's prose tale is a close translation of Renaud's French adaptation.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Tale of Melibee"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Tale of Melibee"
+            }
+          ],
+          "uncertain": [
+            "Renaud's date is given only as after 1336."
+          ]
+        },
+        {
+          "id": "liber-consolationis",
+          "author": "Albertanus of Brescia",
+          "work": "Liber consolationis et consilii",
+          "language": "Latin",
+          "date": "1246",
+          "relationship": "disputed",
+          "part": "tale",
+          "note": "Renaud's own source and so Chaucer's ultimate one; whether Chaucer also consulted the Latin is disputed.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Tale of Melibee"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Tale of Melibee"
+            }
+          ],
+          "uncertain": []
+        }
+      ]
+    },
+    "monk": {
+      "entries": [
+        {
+          "id": "de-casibus",
+          "author": "Giovanni Boccaccio",
+          "work": "De casibus virorum illustrium",
+          "language": "Latin",
+          "date": "c. 1355-1374",
+          "relationship": "disputed",
+          "part": "tale",
+          "note": "The tale's manuscript heading echoes Boccaccio's title and its plan of falls from fortune; how far Chaucer drew individual tragedies from it is disputed.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Monk's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Monk's Tale"
+            }
+          ],
+          "uncertain": [
+            "The heading is not in every manuscript."
+          ]
+        },
+        {
+          "id": "inferno-33",
+          "author": "Dante Alighieri",
+          "work": "Commedia, Inferno XXXIII (Ugolino)",
+          "language": "Italian",
+          "date": "c. 1308-1321",
+          "relationship": "direct-source",
+          "part": "tale",
+          "locator": "Hugelyn of Pyse",
+          "note": "The tale sends the reader to 'the grete poete of Ytaille That highte Dant' for the rest of Ugolino's story.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Monk's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Monk's Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "rose-monk",
+          "author": "Jean de Meun",
+          "work": "Le Roman de la Rose",
+          "language": "Old French",
+          "date": "c. 1269-1278",
+          "relationship": "direct-source",
+          "part": "tale",
+          "locator": "Nero and Croesus",
+          "note": "Both tragedies follow Jean de Meun's account.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Monk's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Monk's Tale"
+            }
+          ],
+          "uncertain": [
+            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies."
+          ]
+        },
+        {
+          "id": "vulgate-monk",
+          "author": "Jerome (translator) and others",
+          "work": "the Vulgate Bible",
+          "language": "Latin",
+          "date": "late 4th and early 5th centuries",
+          "relationship": "direct-source",
+          "part": "tale",
+          "locator": "Lucifer, Adam, Sampson, Nabugodonosor, Balthasar, Holofernes, Antiochus",
+          "note": "The Old Testament and Apocrypha tragedies come from scripture.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Monk's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Monk's Tale"
+            }
+          ],
+          "uncertain": []
+        }
+      ]
+    },
+    "nuns-priest": {
+      "notes": [
+        {
+          "text": "No single source is known; the beast fable of the cock and the fox survives in several versions close to Chaucer's.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Nun's Priest's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Nun's Priest's Tale"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "marie-cok-gupil",
+          "author": "Marie de France",
+          "work": "Fables, 'Del cok e del gupil'",
+          "language": "Anglo-Norman",
+          "date": "late 12th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "The fox flatters the cock into singing with closed eyes, and the cock escapes by tricking the fox into speaking.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Nun's Priest's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Nun's Priest's Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "renart-branch-2",
+          "author": "anonymous",
+          "work": "Le Roman de Renart, branch II (Chantecler)",
+          "language": "Old French",
+          "date": "c. 1175",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Chantecler's dream, his wife's scorn of it, the fox's flattery and the escape.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Nun's Priest's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Nun's Priest's Tale"
+            }
+          ],
+          "uncertain": [
+            "The branch's date is approximate."
+          ]
+        },
+        {
+          "id": "renart-le-contrefait",
+          "author": "anonymous (a clerk of Troyes)",
+          "work": "Renart le Contrefait",
+          "language": "Old French",
+          "date": "c. 1320-1342",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A later French version of the cock-and-fox story.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Nun's Priest's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Nun's Priest's Tale"
+            }
+          ],
+          "uncertain": [
+            "The date range and authorship are approximate."
+          ]
+        },
+        {
+          "id": "reinhart-fuchs",
+          "author": "Heinrich der Glîchezære",
+          "work": "Reinhart Fuchs",
+          "language": "Middle High German",
+          "date": "late 12th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A German beast epic that includes the cock-and-fox episode.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Nun's Priest's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Nun's Priest's Tale"
+            }
+          ],
+          "uncertain": [
+            "The date is approximate."
+          ]
+        }
+      ]
+    },
+    "second-nun": {
+      "entries": [
+        {
+          "id": "legenda-aurea-cecilia",
+          "author": "Jacobus de Voragine",
+          "work": "Legenda aurea (the life of St Cecilia)",
+          "language": "Latin",
+          "date": "c. 1260s",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "The source of the Interpretation of Cecilia's name and of the first part of the legend.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Second Nun's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Second Nun's Tale"
+            },
+            {
+              "source_id": "reames-1978",
+              "locator": "the whole article"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "passio-caeciliae",
+          "author": "anonymous",
+          "work": "Passio S. Caeciliae (in an abridged version)",
+          "language": "Latin",
+          "date": "5th century (the Passio); later abridgement",
+          "relationship": "disputed",
+          "part": "tale",
+          "note": "Reames argued that the later part of the tale follows an abridged version of the older Passio rather than the Legenda aurea.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Second Nun's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Second Nun's Tale"
+            },
+            {
+              "source_id": "reames-1978",
+              "locator": "the whole article"
+            }
+          ],
+          "uncertain": [
+            "The dating of the Passio and the identity of the abridgement were not checked."
+          ]
+        },
+        {
+          "id": "paradiso-33-second-nun",
+          "author": "Dante Alighieri",
+          "work": "Commedia, Paradiso XXXIII",
+          "language": "Italian",
+          "date": "c. 1308-1321",
+          "relationship": "direct-source",
+          "part": "prologue",
+          "locator": "the Invocation to Mary",
+          "note": "The Invocation translates part of St Bernard's prayer to the Virgin.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Second Nun's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Second Nun's Tale"
+            }
+          ],
+          "uncertain": []
+        }
+      ]
+    },
+    "canons-yeoman": {
+      "notes": [
+        {
+          "text": "No narrative source is known for either part of the tale.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Canon's Yeoman's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Canon's Yeoman's Tale"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "arnaldus-rosarium",
+          "author": "Arnaldus de Villanova (attributed)",
+          "work": "the alchemical treatise the tale calls his 'Rosarie'",
+          "language": "Latin",
+          "date": "c. 1300",
+          "relationship": "disputed",
+          "part": "tale",
+          "locator": "the close of the tale",
+          "note": "The tale cites 'Arnold of the Newe Toun' and his Rosarie; the saying it quotes is attributed to Arnaldus, but which treatise it comes from is disputed.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Canon's Yeoman's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Canon's Yeoman's Tale"
+            }
+          ],
+          "uncertain": [
+            "Attribution, title and date of the treatise are all uncertain."
+          ]
+        },
+        {
+          "id": "senior-tabula",
+          "author": "Senior Zadith (Ibn Umail)",
+          "work": "Tabula chemica (Latin translation)",
+          "language": "Latin (from Arabic)",
+          "date": "Arabic text 10th century; Latin translation later",
+          "relationship": "direct-source",
+          "part": "tale",
+          "locator": "the story of Plato and his disciple",
+          "note": "The tale names 'Senior' for the dialogue in which Plato refuses to name the stone.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Canon's Yeoman's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Canon's Yeoman's Tale"
+            }
+          ],
+          "uncertain": [
+            "The date of the Latin translation was not checked."
+          ]
+        }
+      ]
+    },
+    "manciple": {
+      "entries": [
+        {
+          "id": "metamorphoses-2",
+          "author": "Ovid",
+          "work": "Metamorphoses, Book II (Coronis and the raven)",
+          "language": "Latin",
+          "date": "c. AD 8",
+          "relationship": "direct-source",
+          "part": "tale",
+          "note": "Phebus, his unfaithful wife, the tell-tale white bird turned black.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Manciple's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Manciple's Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "ovide-moralise",
+          "author": "anonymous",
+          "work": "Ovide moralisé",
+          "language": "Old French",
+          "date": "early 14th century",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "The French moralised Ovid tells the same story.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Manciple's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Manciple's Tale"
+            }
+          ],
+          "uncertain": [
+            "The date is approximate."
+          ]
+        },
+        {
+          "id": "gower-phebus",
+          "author": "John Gower",
+          "work": "Confessio Amantis, Book III (Phebus and Cornide)",
+          "language": "Middle English",
+          "date": "c. 1390",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Gower's English version of the same story.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Manciple's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Manciple's Tale"
+            }
+          ],
+          "uncertain": [
+            "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension."
+          ]
+        },
+        {
+          "id": "voir-dit",
+          "author": "Guillaume de Machaut",
+          "work": "Le Livre dou voir dit",
+          "language": "Middle French",
+          "date": "c. 1363-1365",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Includes a version of the tale of the crow who reveals the lady's adultery.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Manciple's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Manciple's Tale"
+            }
+          ],
+          "uncertain": [
+            "The date is approximate."
+          ]
+        }
+      ]
+    },
+    "parson": {
+      "notes": [
+        {
+          "text": "No single immediate source is known; Chaucer is thought to have worked from a compilation that combined the two treatises below.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Parson's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Parson's Tale"
+            },
+            {
+              "source_id": "petersen-1901",
+              "locator": "the whole study"
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "id": "summa-de-paenitentia",
+          "author": "Raymond of Peñafort",
+          "work": "Summa de paenitentia",
+          "language": "Latin",
+          "date": "c. 1225-1235",
+          "relationship": "disputed",
+          "part": "tale",
+          "locator": "the treatment of penitence that frames the tale",
+          "note": "Petersen identified it as the ultimate source of the penitential frame; whether Chaucer used it directly or through an intermediary is disputed.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Parson's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Parson's Tale"
+            },
+            {
+              "source_id": "petersen-1901",
+              "locator": "the whole study"
+            }
+          ],
+          "uncertain": [
+            "The date range is approximate."
+          ]
+        },
+        {
+          "id": "summa-de-vitiis",
+          "author": "William Peraldus",
+          "work": "Summa de vitiis",
+          "language": "Latin",
+          "date": "mid-13th century",
+          "relationship": "disputed",
+          "part": "tale",
+          "locator": "the section on the seven deadly sins",
+          "note": "Petersen identified it as the ultimate source of the treatise on the sins; the immediate source is not known.",
+          "citations": [
+            {
+              "source_id": "benson-1987",
+              "locator": "explanatory notes to the Parson's Tale"
+            },
+            {
+              "source_id": "cooper-1996",
+              "locator": "chapter on the Parson's Tale"
+            },
+            {
+              "source_id": "petersen-1901",
+              "locator": "the whole study"
+            }
+          ],
+          "uncertain": []
+        }
+      ]
+    }
+  },
+  "pilgrims": [
+    {
+      "pilgrim": "Yeoman (Knight's servant)",
+      "gp_order": 3,
+      "portrait": {
+        "start": "GP.101",
+        "end": "GP.117"
+      },
+      "terms": [
+        "yeman",
+        "forster"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.101",
+          "quote": "A YEMAN hadde he, and servaunts namo",
+          "says": "He is the only servant his master brings."
+        },
+        {
+          "ref": "GP.103",
+          "quote": "clad in cote and hood of grene",
+          "says": "He wears a green coat and hood."
+        },
+        {
+          "ref": "GP.104",
+          "quote": "A sheef of pecok-arwes brighte and kene",
+          "says": "He carries peacock-feathered arrows."
+        },
+        {
+          "ref": "GP.108",
+          "quote": "a mighty bowe",
+          "says": "He carries a great bow."
+        },
+        {
+          "ref": "GP.109",
+          "quote": "A not-heed hadde he, with a broun visage.",
+          "says": "Cropped head, brown face."
+        },
+        {
+          "ref": "GP.110",
+          "quote": "Of wode-craft wel coude he al the usage.",
+          "says": "He knows all the practice of woodcraft."
+        },
+        {
+          "ref": "GP.112",
+          "quote": "a swerd and a bokeler",
+          "says": "He bears sword and buckler, and a dagger on the other side (GP.113)."
+        },
+        {
+          "ref": "GP.115",
+          "quote": "A Cristofre on his brest of silver shene.",
+          "says": "A silver St Christopher medal on his breast."
+        },
+        {
+          "ref": "GP.116",
+          "quote": "An horn he bar",
+          "says": "He carries a horn on a green baldric."
+        },
+        {
+          "ref": "GP.117",
+          "quote": "A forster was he, soothly, as I gesse.",
+          "says": "The narrator guesses he is a forester."
+        }
+      ],
+      "links": [],
+      "links_note": "Not named or addressed in any link in the committed corpus (the Miller's, Reeve's and Cook's Prologues, the Man of Law's Introduction and the Epilogue).",
+      "uncertain": [
+        "Whether 'he' in GP.101 is the Knight or the Squire is read differently by editors; this catalogue follows tale_orders.json in calling him the Knight's servant."
+      ]
+    },
+    {
+      "pilgrim": "Second Priest (with Prioress)",
+      "gp_order": 7,
+      "portrait": {
+        "start": "GP.164",
+        "end": "GP.164"
+      },
+      "terms": [
+        "preest"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.164",
+          "quote": "and PREESTES three",
+          "says": "The only mention: three priests in the Prioress's company, with no portrait."
+        }
+      ],
+      "links": [],
+      "links_note": "Not named or addressed in any link in the committed corpus (the Miller's, Reeve's and Cook's Prologues, the Man of Law's Introduction and the Epilogue).",
+      "uncertain": [
+        "The three priests of GP.164 are textually debated (they make the company number more than 'nyne and twenty', GP.24). The Nun's Priest, who tells a tale outside the committed corpus, is usually taken to be one of them; which priest is which is not settled."
+      ]
+    },
+    {
+      "pilgrim": "Third Priest (with Prioress)",
+      "gp_order": 8,
+      "portrait": {
+        "start": "GP.164",
+        "end": "GP.164"
+      },
+      "terms": [
+        "preest"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.164",
+          "quote": "and PREESTES three",
+          "says": "The only mention: three priests in the Prioress's company, with no portrait."
+        }
+      ],
+      "links": [],
+      "links_note": "Not named or addressed in any link in the committed corpus (the Miller's, Reeve's and Cook's Prologues, the Man of Law's Introduction and the Epilogue).",
+      "uncertain": [
+        "As for the Second Priest: the three priests of GP.164 are textually debated, and which of them is the Nun's Priest is not settled."
+      ]
+    },
+    {
+      "pilgrim": "Haberdasher",
+      "gp_order": 15,
+      "portrait": {
+        "start": "GP.361",
+        "end": "GP.378"
+      },
+      "terms": [
+        "haberd"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.361",
+          "quote": "HABERDASSHER",
+          "says": "Named in the list of the five guildsmen, who share one portrait."
+        },
+        {
+          "ref": "GP.363",
+          "quote": "Were with us eek, clothed in o liveree,",
+          "says": "The five guildsmen ride together in one livery."
+        },
+        {
+          "ref": "GP.364",
+          "quote": "Of a solempne and greet fraternitee.",
+          "says": "The livery is that of one solemn and great fraternity."
+        },
+        {
+          "ref": "GP.365",
+          "quote": "Ful fresh and newe hir gere apyked was;",
+          "says": "Their gear is new and trimmed."
+        },
+        {
+          "ref": "GP.367",
+          "quote": "But al with silver, wroght ful clene and weel,",
+          "says": "Their knives are mounted with silver, not brass."
+        },
+        {
+          "ref": "GP.369",
+          "quote": "Wel semed ech of hem a fair burgeys,",
+          "says": "Each looks a prosperous burgess."
+        },
+        {
+          "ref": "GP.372",
+          "quote": "Was shaply for to been an alderman.",
+          "says": "Each is fit to be an alderman."
+        },
+        {
+          "ref": "GP.373",
+          "quote": "For catel hadde they y-nogh and rente,",
+          "says": "They have property and income enough."
+        },
+        {
+          "ref": "GP.376",
+          "quote": "It is ful fair to been y-clept \"_ma dame_,\"",
+          "says": "Their wives would like to be called 'madame'."
+        },
+        {
+          "ref": "GP.379",
+          "quote": "A COOK they hadde with hem for the nones,",
+          "says": "They have brought their own cook on the pilgrimage."
+        }
+      ],
+      "links": [],
+      "links_note": "Not named or addressed in any link in the committed corpus (the Miller's, Reeve's and Cook's Prologues, the Man of Law's Introduction and the Epilogue)."
+    },
+    {
+      "pilgrim": "Carpenter",
+      "gp_order": 16,
+      "portrait": {
+        "start": "GP.361",
+        "end": "GP.378"
+      },
+      "terms": [
+        "carpen"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.361",
+          "quote": "CARPENTER",
+          "says": "Named in the list of the five guildsmen, who share one portrait."
+        },
+        {
+          "ref": "GP.363",
+          "quote": "Were with us eek, clothed in o liveree,",
+          "says": "The five guildsmen ride together in one livery."
+        },
+        {
+          "ref": "GP.364",
+          "quote": "Of a solempne and greet fraternitee.",
+          "says": "The livery is that of one solemn and great fraternity."
+        },
+        {
+          "ref": "GP.365",
+          "quote": "Ful fresh and newe hir gere apyked was;",
+          "says": "Their gear is new and trimmed."
+        },
+        {
+          "ref": "GP.367",
+          "quote": "But al with silver, wroght ful clene and weel,",
+          "says": "Their knives are mounted with silver, not brass."
+        },
+        {
+          "ref": "GP.369",
+          "quote": "Wel semed ech of hem a fair burgeys,",
+          "says": "Each looks a prosperous burgess."
+        },
+        {
+          "ref": "GP.372",
+          "quote": "Was shaply for to been an alderman.",
+          "says": "Each is fit to be an alderman."
+        },
+        {
+          "ref": "GP.373",
+          "quote": "For catel hadde they y-nogh and rente,",
+          "says": "They have property and income enough."
+        },
+        {
+          "ref": "GP.376",
+          "quote": "It is ful fair to been y-clept \"_ma dame_,\"",
+          "says": "Their wives would like to be called 'madame'."
+        },
+        {
+          "ref": "GP.379",
+          "quote": "A COOK they hadde with hem for the nones,",
+          "says": "They have brought their own cook on the pilgrimage."
+        }
+      ],
+      "links": [],
+      "links_note": "Not named or addressed in any link in the committed corpus (the Miller's, Reeve's and Cook's Prologues, the Man of Law's Introduction and the Epilogue).",
+      "not_this_pilgrim": [
+        {
+          "ref": "MilP.3142",
+          "quote": "Bothe of a Carpenter, and of his wyf,",
+          "says": "The Miller announces his tale of a carpenter (John), not the guildsman."
+        },
+        {
+          "ref": "RvP.3861",
+          "quote": "By-cause he was of carpenteres craft.",
+          "says": "The Reeve takes offence as a carpenter himself; not the guildsman."
+        },
+        {
+          "ref": "RvP.3914",
+          "quote": "How that bigyled was a carpenteer,",
+          "says": "The Reeve means John, the carpenter of the Miller's Tale, not the guildsman."
+        },
+        {
+          "ref": "RvP.3915",
+          "quote": "Peraventure in scorn, for I am oon.",
+          "says": "The Reeve is himself a carpenter by trade (GP.614); this is not the guildsman."
+        }
+      ]
+    },
+    {
+      "pilgrim": "Weaver",
+      "gp_order": 17,
+      "portrait": {
+        "start": "GP.361",
+        "end": "GP.378"
+      },
+      "terms": [
+        "webbe"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.362",
+          "quote": "WEBBE",
+          "says": "Named in the list of the five guildsmen, who share one portrait."
+        },
+        {
+          "ref": "GP.363",
+          "quote": "Were with us eek, clothed in o liveree,",
+          "says": "The five guildsmen ride together in one livery."
+        },
+        {
+          "ref": "GP.364",
+          "quote": "Of a solempne and greet fraternitee.",
+          "says": "The livery is that of one solemn and great fraternity."
+        },
+        {
+          "ref": "GP.365",
+          "quote": "Ful fresh and newe hir gere apyked was;",
+          "says": "Their gear is new and trimmed."
+        },
+        {
+          "ref": "GP.367",
+          "quote": "But al with silver, wroght ful clene and weel,",
+          "says": "Their knives are mounted with silver, not brass."
+        },
+        {
+          "ref": "GP.369",
+          "quote": "Wel semed ech of hem a fair burgeys,",
+          "says": "Each looks a prosperous burgess."
+        },
+        {
+          "ref": "GP.372",
+          "quote": "Was shaply for to been an alderman.",
+          "says": "Each is fit to be an alderman."
+        },
+        {
+          "ref": "GP.373",
+          "quote": "For catel hadde they y-nogh and rente,",
+          "says": "They have property and income enough."
+        },
+        {
+          "ref": "GP.376",
+          "quote": "It is ful fair to been y-clept \"_ma dame_,\"",
+          "says": "Their wives would like to be called 'madame'."
+        },
+        {
+          "ref": "GP.379",
+          "quote": "A COOK they hadde with hem for the nones,",
+          "says": "They have brought their own cook on the pilgrimage."
+        }
+      ],
+      "links": [],
+      "links_note": "Not named or addressed in any link in the committed corpus (the Miller's, Reeve's and Cook's Prologues, the Man of Law's Introduction and the Epilogue)."
+    },
+    {
+      "pilgrim": "Dyer",
+      "gp_order": 18,
+      "portrait": {
+        "start": "GP.361",
+        "end": "GP.378"
+      },
+      "terms": [
+        "dyere"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.362",
+          "quote": "DYERE",
+          "says": "Named in the list of the five guildsmen, who share one portrait."
+        },
+        {
+          "ref": "GP.363",
+          "quote": "Were with us eek, clothed in o liveree,",
+          "says": "The five guildsmen ride together in one livery."
+        },
+        {
+          "ref": "GP.364",
+          "quote": "Of a solempne and greet fraternitee.",
+          "says": "The livery is that of one solemn and great fraternity."
+        },
+        {
+          "ref": "GP.365",
+          "quote": "Ful fresh and newe hir gere apyked was;",
+          "says": "Their gear is new and trimmed."
+        },
+        {
+          "ref": "GP.367",
+          "quote": "But al with silver, wroght ful clene and weel,",
+          "says": "Their knives are mounted with silver, not brass."
+        },
+        {
+          "ref": "GP.369",
+          "quote": "Wel semed ech of hem a fair burgeys,",
+          "says": "Each looks a prosperous burgess."
+        },
+        {
+          "ref": "GP.372",
+          "quote": "Was shaply for to been an alderman.",
+          "says": "Each is fit to be an alderman."
+        },
+        {
+          "ref": "GP.373",
+          "quote": "For catel hadde they y-nogh and rente,",
+          "says": "They have property and income enough."
+        },
+        {
+          "ref": "GP.376",
+          "quote": "It is ful fair to been y-clept \"_ma dame_,\"",
+          "says": "Their wives would like to be called 'madame'."
+        },
+        {
+          "ref": "GP.379",
+          "quote": "A COOK they hadde with hem for the nones,",
+          "says": "They have brought their own cook on the pilgrimage."
+        }
+      ],
+      "links": [],
+      "links_note": "Not named or addressed in any link in the committed corpus (the Miller's, Reeve's and Cook's Prologues, the Man of Law's Introduction and the Epilogue)."
+    },
+    {
+      "pilgrim": "Tapestry-Maker",
+      "gp_order": 19,
+      "portrait": {
+        "start": "GP.361",
+        "end": "GP.378"
+      },
+      "terms": [
+        "tapice"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.362",
+          "quote": "TAPICER",
+          "says": "Named in the list of the five guildsmen, who share one portrait."
+        },
+        {
+          "ref": "GP.363",
+          "quote": "Were with us eek, clothed in o liveree,",
+          "says": "The five guildsmen ride together in one livery."
+        },
+        {
+          "ref": "GP.364",
+          "quote": "Of a solempne and greet fraternitee.",
+          "says": "The livery is that of one solemn and great fraternity."
+        },
+        {
+          "ref": "GP.365",
+          "quote": "Ful fresh and newe hir gere apyked was;",
+          "says": "Their gear is new and trimmed."
+        },
+        {
+          "ref": "GP.367",
+          "quote": "But al with silver, wroght ful clene and weel,",
+          "says": "Their knives are mounted with silver, not brass."
+        },
+        {
+          "ref": "GP.369",
+          "quote": "Wel semed ech of hem a fair burgeys,",
+          "says": "Each looks a prosperous burgess."
+        },
+        {
+          "ref": "GP.372",
+          "quote": "Was shaply for to been an alderman.",
+          "says": "Each is fit to be an alderman."
+        },
+        {
+          "ref": "GP.373",
+          "quote": "For catel hadde they y-nogh and rente,",
+          "says": "They have property and income enough."
+        },
+        {
+          "ref": "GP.376",
+          "quote": "It is ful fair to been y-clept \"_ma dame_,\"",
+          "says": "Their wives would like to be called 'madame'."
+        },
+        {
+          "ref": "GP.379",
+          "quote": "A COOK they hadde with hem for the nones,",
+          "says": "They have brought their own cook on the pilgrimage."
+        }
+      ],
+      "links": [],
+      "links_note": "Not named or addressed in any link in the committed corpus (the Miller's, Reeve's and Cook's Prologues, the Man of Law's Introduction and the Epilogue)."
+    },
+    {
+      "pilgrim": "Plowman",
+      "gp_order": 25,
+      "portrait": {
+        "start": "GP.529",
+        "end": "GP.541"
+      },
+      "terms": [
+        "plowman",
+        "plough",
+        "plow"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.529",
+          "quote": "With him ther was a PLOWMAN, was his brother,",
+          "says": "The Parson's brother."
+        },
+        {
+          "ref": "GP.530",
+          "quote": "That hadde y-lad of dong ful many a fother,",
+          "says": "He has carted many loads of dung."
+        },
+        {
+          "ref": "GP.531",
+          "quote": "A trewe swinker and a good was he,",
+          "says": "An honest, good labourer."
+        },
+        {
+          "ref": "GP.532",
+          "quote": "Livinge in pees and parfit charitee.",
+          "says": "He lives in peace and charity."
+        },
+        {
+          "ref": "GP.533",
+          "quote": "God loved he best with al his hole herte",
+          "says": "He loves God first, and his neighbour as himself (GP.535)."
+        },
+        {
+          "ref": "GP.536",
+          "quote": "He wolde thresshe, and ther-to dyke and delve,",
+          "says": "He threshes, ditches and digs."
+        },
+        {
+          "ref": "GP.538",
+          "quote": "Withouten hyre",
+          "says": "He works for the poor without pay, for Christ's sake."
+        },
+        {
+          "ref": "GP.539",
+          "quote": "His tythes payed he ful faire and wel,",
+          "says": "He pays his tithes in full, on labour and goods alike (GP.540)."
+        },
+        {
+          "ref": "GP.541",
+          "quote": "In a tabard he rood upon a mere.",
+          "says": "He rides a mare, in a tabard."
+        }
+      ],
+      "links": [],
+      "links_note": "Not named or addressed in any link in the committed corpus (the Miller's, Reeve's and Cook's Prologues, the Man of Law's Introduction and the Epilogue)."
+    },
+    {
+      "pilgrim": "Our Host (Harry Bailly)",
+      "gp_order": 32,
+      "portrait": {
+        "start": "GP.747",
+        "end": "GP.757"
+      },
+      "terms": [
+        "hoste",
+        "host",
+        "herry bailly"
+      ],
+      "general_prologue": [
+        {
+          "ref": "GP.747",
+          "quote": "Greet chere made our hoste us everichon,",
+          "says": "He welcomes the company."
+        },
+        {
+          "ref": "GP.751",
+          "quote": "A semely man our hoste was with-alle",
+          "says": "A seemly man, fit to be marshal in a hall (GP.752)."
+        },
+        {
+          "ref": "GP.753",
+          "quote": "A large man he was with eyen stepe,",
+          "says": "Large, with bright eyes."
+        },
+        {
+          "ref": "GP.754",
+          "quote": "A fairer burgeys is ther noon in Chepe:",
+          "says": "A burgess as fine as any in Cheapside."
+        },
+        {
+          "ref": "GP.755",
+          "quote": "Bold of his speche, and wys, and wel y-taught,",
+          "says": "Bold of speech, wise and well taught."
+        },
+        {
+          "ref": "GP.757",
+          "quote": "right a mery man",
+          "says": "A merry man."
+        },
+        {
+          "ref": "GP.792",
+          "quote": "shal telle tales tweye,",
+          "says": "He proposes two tales each on the way out and two home (GP.791-795)."
+        },
+        {
+          "ref": "GP.799",
+          "quote": "Shal have a soper at our aller cost",
+          "says": "The best teller wins a supper paid for by the rest."
+        },
+        {
+          "ref": "GP.804",
+          "quote": "Right at myn owne cost, and be your gyde.",
+          "says": "He will ride with them as guide at his own cost."
+        },
+        {
+          "ref": "GP.814",
+          "quote": "And of our tales Iuge and reportour,",
+          "says": "The company makes him judge and recorder of the tales."
+        },
+        {
+          "ref": "GP.823",
+          "quote": "Up roos our host, and was our aller cok,",
+          "says": "He rouses the company in the morning."
+        },
+        {
+          "ref": "GP.835",
+          "quote": "Now draweth cut, er that we ferrer twinne;",
+          "says": "He has them draw lots for the first tale."
+        }
+      ],
+      "links": [
+        {
+          "ref": "MilP.3118",
+          "quote": "Now telleth ye, sir Monk, if that ye conne,",
+          "says": "After the Knight, he calls on the Monk."
+        },
+        {
+          "ref": "MilP.3129",
+          "quote": "abyd, Robin, my leve brother,",
+          "says": "He tries to hold back the drunken Miller."
+        },
+        {
+          "ref": "MilP.3134",
+          "quote": "Our Hoste answerde: 'tel on, a devel wey!",
+          "says": "He gives way to the Miller with an oath."
+        },
+        {
+          "ref": "RvP.3900",
+          "quote": "He gan to speke as lordly as a king;",
+          "says": "He cuts short the Reeve's sermon."
+        },
+        {
+          "ref": "RvP.3906",
+          "quote": "Lo, Depeford! and it is half-way pryme.",
+          "says": "He marks time and place on the road: Deptford, then Greenwich (RvP.3907)."
+        },
+        {
+          "ref": "CkP.4346",
+          "quote": "For many a pastee hastow laten blood,",
+          "says": "He mocks the Cook's stale pies and flies (CkP.4346-4352)."
+        },
+        {
+          "ref": "CkP.4355",
+          "quote": "A man may seye ful sooth in game and pley.'",
+          "says": "He jests and asks the Cook not to take it amiss."
+        },
+        {
+          "ref": "CkP.4358",
+          "quote": "Herry Bailly",
+          "says": "The Cook names him: the only place in the corpus that gives the Host's name."
+        },
+        {
+          "ref": "CkP.4360",
+          "quote": "Though that my tale be of an hostileer.",
+          "says": "The Cook threatens a tale about an innkeeper in return."
+        },
+        {
+          "ref": "MLI.1",
+          "quote": "Our Hoste sey wel that the brighte sonne",
+          "says": "He reckons the hour from the sun and shadows (MLI.1-14)."
+        },
+        {
+          "ref": "MLI.25",
+          "quote": "Wel can Senek, and many a philosophre",
+          "says": "He cites Seneca on lost time."
+        },
+        {
+          "ref": "MLI.33",
+          "quote": "Sir man of lawe,' quod he, 'so have ye blis,",
+          "says": "He calls on the Man of Law to keep his promise."
+        },
+        {
+          "ref": "MLE.1166",
+          "quote": "Sir parish prest,' quod he, 'for goddes bones,",
+          "says": "After the Man of Law he calls on the Parson, swearing."
+        },
+        {
+          "ref": "MLE.1173",
+          "quote": "I smelle a loller in the wind,",
+          "says": "Rebuked for swearing, he calls the Parson a Lollard."
+        }
+      ],
+      "links_note": "The Host is the only pilgrim without a tale who speaks in the committed links; quotations are a selection, one per point made."
+    }
+  ]
+}

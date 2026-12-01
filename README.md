@@ -39,6 +39,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, synthesised playback, phoneme key) | `chaucer.reader`, `chaucer.speech` | implemented (mechanical approximation) |
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.59% of tokens) |
+| Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (70 entries over 24 tales; 10 pilgrims) |
 
 ### Transcriber
 
@@ -506,6 +507,51 @@ numbers. Assignments credited to Benson, Cooper and Mann were not checked agains
 volumes; each of those sources carries an `uncertain` note saying so, and no page numbers are
 given.
 
+### Sources and analogues, and the pilgrims who tell no tale
+
+`src/chaucer/data/sources_analogues.json` lists, for each of the 24 tales in the tale-order
+catalogue, the texts it is known to draw on and the texts that tell the same story: 70 entries,
+each with author, work, language, date, the part of the tale it bears on, and a relationship:
+
+| Relationship | Meaning | Entries |
+|--------------|---------|---------|
+| `direct-source` | a text Chaucer worked from (Boccaccio's *Teseida* for the Knight, Petrarch and *Le Livre Griseldis* for the Clerk, Trevet for the Man of Law, Renaud de Louens for Melibee) | 25 |
+| `analogue` | the same or a similar story that Chaucer is not shown to have used, earlier or later (every *Decameron* novella is listed here, with the caveat that whether Chaucer knew the *Decameron* is disputed) | 32 |
+| `disputed` | scholars disagree whether Chaucer used it, or whether it was only an ultimate source (Gower's Constance; Peraldus and Raymond of Peñafort for the Parson) | 13 |
+
+Every entry and every tale-level note (for example, that the Cook's Tale has no known source)
+cites at least one scholarly source: the Riverside explanatory notes (Benson 1987) and Cooper's
+*Oxford Guide* (1996) throughout, and Severs (1942), Petersen (1901), Loomis (1940) and Reames
+(1978) where their studies make the case. Anything not verified (a date, an attribution, a
+novella's number, whether Chaucer used the text at all) is written into the entry's `uncertain`
+list; 46 entries carry one and are reported as uncertain. No page numbers are given, because none
+were checked against the printed volumes, and line numbers are given only for the committed corpus.
+Where a committed text names its own source the line is quoted (`KnT.2294` *In Stace of Thebes*;
+`MLP.99`, the poverty stanzas from Innocent III).
+
+For the ten General Prologue pilgrims who tell no tale (the Knight's Yeoman, the second and third
+priests, the five guildsmen, the Plowman and the Host) the same file quotes what the General
+Prologue says about them and what the links in the committed corpus (Miller's, Reeve's and Cook's
+Prologues, the Man of Law's Introduction and Epilogue) say: 101 quotations (106 with the five in the tale entries), each a corpus
+reference and a verbatim part of that line. Only the Host speaks in those links; for every other
+pilgrim the file records that the links do not name them, and a check confirms it (the Miller's
+and the Reeve's carpenters are listed as mentions of someone else, not the guildsman).
+
+```sh
+chaucer sources                                  # all 24 tales, then the cited sources in full
+chaucer sources clerk franklin                   # selected tales
+chaucer sources --relationship disputed --language french
+chaucer sources --certain-only --format json     # only entries with nothing unverified
+chaucer sources --check                          # every quotation against the committed corpus
+chaucer pilgrim-evidence                         # the ten pilgrims who tell no tale
+chaucer pilgrim-evidence host --format json
+```
+
+`--relationship` and `--language` may be repeated (alternatives); a language matches when it is
+part of the entry's language (`french` matches Old French, Middle French). `sources --check` exits
+1 if any quotation is not on its line, a portrait bound is not a corpus line, or a pilgrim recorded
+as absent from the links is named in one.
+
 ### Missing tales: ledger, daily brief and reconstruction check
 
 The Host's plan (GP.791-794) gives each pilgrim two tales on the way to Canterbury and two on the
@@ -734,6 +780,13 @@ On 2026-12-01 the failure-cause classifier passed `ruff check .`, `ruff format -
 reports and report pages were regenerated (strict pass totals unchanged). In headless Chromium at
 phone width the General Prologue report page showed its cause table and the valid badge on
 GP.294 with no script errors.
+
+On 2026-12-01 the sources-and-analogues data passed `ruff check .`, `ruff format --check .` and
+all 650 tests (after merging the failure-cause classifier) locally on Python 3.11 with
+`PYTHONPATH=src python3 -m pytest -q`; `chaucer sources
+--check` found all 106 corpus quotations verbatim on their lines and no silent pilgrim named in
+the links. The scholarly claims were compiled from the cited works' standard accounts and were not
+re-checked against the printed volumes; that is recorded in each source's `uncertain` note.
 
 On 2026-12-01 the tale-order filters passed `ruff check .`, `ruff format --check .` and all 546
 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`;
