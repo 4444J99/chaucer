@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from .corpus import CorpusLine
 from .middle_english.phonology import WORD_RE, normalize
@@ -83,6 +84,9 @@ def words(text: str) -> list[str]:
 
 def build(texts: list[tuple[str, list[CorpusLine]]], seed: dict[str, Gloss]) -> dict[str, Any]:
     """The glossary for ``texts`` (``(text id, lines)`` pairs, in order)."""
+    ids = [text_id for text_id, _ in texts]
+    if dupes := sorted({t for t in ids if ids.count(t) > 1}):
+        raise GlossaryError(f"two inputs have the same text id: {dupes}")
     entries: dict[str, dict[str, Any]] = {}
     for text_id, lines in texts:
         for line in lines:
@@ -207,7 +211,8 @@ def render_text_glossary(glossary: dict[str, Any], text_id: str, title: str) -> 
         f"{cov['glossed_tokens']} tokens ({cov['token_share']:.2%}). A form without a gloss is "
         f"marked <i>{UNVERIFIED}</i>: it has not been glossed, and no guess is offered. Forms are "
         "normalised (lower case, medieval letters folded). "
-        f'<a href="../reader/{esc(text_id, quote=True)}.html">Read the text aloud</a></p>',
+        f'<a href="../reader/{esc(quote(text_id + ".html"), quote=True)}">'
+        "Read the text aloud</a></p>",
         '<div class="scroll"><table><thead><tr><th>Form</th><th>Lemma</th><th>Part of speech</th>'
         "<th>Gloss</th><th>Lines</th></tr></thead><tbody>",
     ]

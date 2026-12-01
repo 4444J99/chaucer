@@ -144,7 +144,9 @@ the transcriber normalises it, with every line the form occurs on. A form gets a
 speech (left empty where the form serves more than one) and a modern English gloss **only** when
 `src/chaucer/data/glossary_seed.tsv` lists it. The seed holds function words and well-known
 Middle English vocabulary that the compiler was sure of. Every other form is marked
-`needs verification` and has no gloss: nothing is guessed. The seed has 659 forms. They are 12.07%
+`needs verification` and has no gloss: nothing is guessed. A form with homographs in the corpus
+(*dede* "deed; dead", *heer* "hair; here", *rote* "root; rote (a stringed instrument)") lists
+every attested sense and leaves lemma and part of speech empty. The seed has 659 forms. They are 12.07%
 of the 5,459 distinct forms but cover 75.59% of the 43,937 word tokens (GP 73.83%, KnT 78.90%,
 Miller 77.24%, Reeve 71.38%, Cook 73.32%, Man of Law 71.52%). The JSON and every page report
 these shares.
@@ -624,7 +626,7 @@ Ruff checks and all 428 tests locally on Python 3.11.18 with `PYTHONPATH=src pyt
 On 2026-12-01 the read-aloud reader passed both Ruff checks and all 462 tests locally on Python
 3.11.18. Its JavaScript player matched the Python renderer under Node 22, and in headless Chromium
 the GP page played line GP.1 with no script errors and no network requests.
-On 2026-12-01 the glossary passed both Ruff checks and all 527 tests locally on Python 3.11.18.
+On 2026-12-01 the glossary passed both Ruff checks and all 533 tests locally on Python 3.11.18.
 In headless Chromium at phone width, hovering over GP.1 *Whan* showed its gloss and tapping
 GP.2 *droghte* showed the needs-verification bar, with no script errors.
 

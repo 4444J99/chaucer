@@ -59,6 +59,34 @@ def test_coverage_is_reported_by_form_and_token(built):
     assert cov["all"]["token_share"] > 0.7  # function words and common vocabulary
 
 
+@pytest.mark.parametrize(
+    ("form", "senses"),
+    [
+        ("dede", ["deed", "dead"]),  # KnT.942 "dede bodyes"
+        ("heer", ["hair", "here"]),  # KnT.1643 "heer cometh my mortel enemy"
+        ("hole", ["whole", "hole"]),  # MilT.3440 "An hole he fond"
+        ("rote", ["root", "instrument"]),  # GP.236 "pleyen on a rote"
+    ],
+)
+def test_homographs_list_every_attested_sense_without_a_single_lemma(built, form, senses):
+    entry = glossary.lookup(built, form)
+    assert all(s in entry["gloss"] for s in senses)
+    assert entry["lemma"] is None and entry["pos"] is None
+
+
+def test_duplicate_text_ids_are_refused():
+    lines = _texts()[0][1]
+    with pytest.raises(glossary.GlossaryError, match="same text id"):
+        glossary.build([("gp", lines), ("gp", lines)], glossary.load_seed())
+
+
+def test_glossary_page_links_to_its_reader_page_url_encoded(built):
+    page = glossary.render_text_glossary(built, "gp", "x")
+    assert 'href="../reader/gp.html"' in page
+    odd = {**built, "coverage": {**built["coverage"], "a#b": built["coverage"]["gp"]}}
+    assert 'href="../reader/a%23b.html"' in glossary.render_text_glossary(odd, "a#b", "x")
+
+
 def test_lookup_normalises_spelling(built):
     assert glossary.lookup(built, "WHAN")["gloss"] == "when"
     assert glossary.lookup(built, "droghte")["status"] == glossary.UNVERIFIED
@@ -128,7 +156,9 @@ def test_cli_glossary_and_gloss(tmp_path, capsys, monkeypatch):
     out = capsys.readouterr().out
     assert "whan (conj): when" in out and "droghte: not yet glossed (needs verification)" in out
     assert main(["gloss", "whan", "--format", "json"]) == 0
-    assert json.loads(capsys.readouterr().out)["form"] == "whan"
+    assert [e["form"] for e in json.loads(capsys.readouterr().out)] == ["whan"]
+    assert main(["gloss", "whan", "droghte", "--format", "json"]) == 0
+    assert [e["form"] for e in json.loads(capsys.readouterr().out)] == ["whan", "droghte"]
     assert main(["gloss", "telephone"]) == 1
     bad = tmp_path / "seed.tsv"
     bad.write_text("Whan\twhan\tconj\twhen\n", "utf-8")

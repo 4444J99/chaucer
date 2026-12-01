@@ -600,15 +600,18 @@ def _cmd_gloss(args: argparse.Namespace) -> int:
         print(f"gloss: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     status = 0
+    found = []
     for word in args.words:
         entry = glossary_mod.lookup(g, word)
         if entry is None:
             print(f"{word}: not in the corpus", file=sys.stderr)
             status = 1
-        elif args.format == "json":
-            sys.stdout.write(glossary_mod.dumps(entry))
         else:
-            sys.stdout.write(glossary_mod.format_entry(entry))
+            found.append(entry)
+    if args.format == "json":  # always one JSON array, one entry per word found
+        sys.stdout.write(json.dumps(found, ensure_ascii=False, indent=1) + "\n")
+    else:
+        sys.stdout.write("".join(glossary_mod.format_entry(e) for e in found))
     return status
 
 
