@@ -169,7 +169,8 @@ def test_made_on_defaults_to_the_schedule_date():
 @pytest.mark.parametrize(
     ("pilgrim", "slot", "message"),
     [
-        ("knight", None, "not a teller without a tale"),
+        ("our-host-harry-bailly", None, "not a teller the composer serves"),
+        ("knight", None, "are needed to cite it"),  # a teller with a tale, without its text
         ("plowman", "plowman.outbound-9", "not a missing slot"),
         ("plowman", "dyer.outbound-1", "not a missing slot"),
     ],
@@ -180,7 +181,7 @@ def test_the_composer_refuses_what_it_cannot_serve(pilgrim, slot, message):
 
 
 def test_one_priest_counting_drops_the_second_and_third_priests():
-    with pytest.raises(compose.CompositionError, match="not a teller without a tale"):
+    with pytest.raises(compose.CompositionError, match="not a teller the composer serves"):
         _tale("second-priest-with-prioress", rule_id="one-priest")
     assert _tale("plowman", rule_id="one-priest")["counting"] == "one-priest"
 
@@ -259,7 +260,7 @@ def test_cli_reconstruct_tale(tmp_path, capsys, monkeypatch):
 
     for argv, message in (
         (["reconstruct-tale"], "give --pilgrim or --date"),
-        (["reconstruct-tale", "--pilgrim", "knight"], "not a teller without a tale"),
+        (["reconstruct-tale", "--pilgrim", "host"], "not a teller the composer serves"),
         (["reconstruct-tale", "--date", "2026-12-09", "--pilgrim", "dyer"], "not a slot of"),
         (["reconstruct-tale", "--date", "2025-01-01"], "before the schedule"),
         (["reconstruct-tale", "--date", "soon"], "Invalid isoformat"),
@@ -267,11 +268,17 @@ def test_cli_reconstruct_tale(tmp_path, capsys, monkeypatch):
         assert main(argv) == 2, argv
         assert message in capsys.readouterr().err
 
-    # A date whose slot belongs to a teller with a surviving tale is refused, not composed.
+    # A date whose slot belongs to a teller with a surviving tale is composed too, citing the
+    # tale from the committed corpus text in the folder of --corpus.
     cat, data, _ = _inputs()
     ledger = reconstruct.build_ledger(cat, data)
     n = next(i for i, s in enumerate(ledger.missing) if s.teller.key not in TALELESS)
-    day = data.start_date.toordinal() + n
-
-    assert main(["reconstruct-tale", "--date", dt.date.fromordinal(day).isoformat()]) == 2
-    assert "not a teller without a tale" in capsys.readouterr().err
+    day = dt.date.fromordinal(data.start_date.toordinal() + n).isoformat()
+    assert main(["reconstruct-tale", "--date", day, "--format", "json"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["slot"]["id"] == ledger.missing[n].id == "knight.outbound-2"
+    assert (
+        result["evidence"]["surviving_tales"][0]["source"] == "chaucer_knt_skeat:KnT.859-KnT.3108"
+    )
+    assert main(["reconstruct-tale", "--date", day, "--corpus-dir", "nowhere"]) == 2
+    assert "nowhere" in capsys.readouterr().err

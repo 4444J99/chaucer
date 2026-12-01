@@ -103,7 +103,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 ## Reconstruction
 
 - Plan `four-tales`: 124 slots, 101 missing; 31 tellers, 9 with no surviving tale.
-- Composer: 8 analogues, 36 templates, evidence for 9 pilgrims.
+- Composer: 17 analogues, 67 templates, evidence for 9 pilgrims with no tale and 22 tellers with one; serves 101 of 101 missing slots.
 - Runs so far: 5.
 
 | Run | Kind | Slot | Lines | Metre pass rate | Stress fit | Accepted |
@@ -152,14 +152,15 @@ Lacks:
 Has:
 
 - A ledger of 101 missing slots of 124 under the Host's plan (31 tellers, 9 with no tale).
-- A template composer with 8 cited analogues and 36 couplet templates, with evidence for 9 pilgrims who have no tale.
+- A template composer with 17 cited analogues and 42 couplet and 25 rhyme-royal stanza templates, with evidence for 9 pilgrims who have no tale and 22 tellers who have one; it serves 101 of the 101 missing slots.
 - 5 labelled machine reconstruction runs so far, 5 accepted by the reconstruction check.
 - 3 full-length reconstruction(s) of at least 200 lines, with evidence, plan, scansion, validation and every failing line: yeoman-knights-servant.outbound-1 (220 lines), carpenter.outbound-1 (204 lines), plowman.outbound-1 (202 lines).
 
 Lacks:
 
 - 98 of 101 missing slots have no run yet.
-- The composer (template composer chaucer.compose/1) fills its 36 fixed templates; it does not write free verse.
+- The composer (template composer chaucer.compose/1) fills its 67 fixed templates; it does not write free verse.
+- The composer does not write these forms of the surviving tales, and uses another for their tellers: monk_stanza, prose, tail_rhyme.
 
 ### Validation
 
