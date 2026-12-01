@@ -236,11 +236,14 @@ def steps(root: Path | str = ".") -> list[Step]:
             ("tests/test_troilus_short.py::test_committed_forms_files_match_a_fresh_build",),
         ),
         Step(
-            "General Prologue course",
-            "chaucer course",
-            (("course", "-o", "corpus/course"),),
+            "Reading courses (General Prologue; Knight's Tale)",
+            "chaucer course; chaucer course --text knt",
+            (("course",), ("course", "--text", "knt")),
             ("corpus/course/",),
-            ("tests/test_course.py::test_committed_course_matches_a_fresh_build",),
+            (
+                "tests/test_course.py::test_committed_course_matches_a_fresh_build",
+                "tests/test_course.py::test_knt_committed_course_matches_a_fresh_build",
+            ),
         ),
         Step(
             "Tale-order comparison and filters pages",

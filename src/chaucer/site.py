@@ -2,7 +2,8 @@
 
 :func:`build` gathers the project's pages into one tree that opens from the file system
 (``site/index.html``) and loads nothing over the network: the read-aloud reader, the glossary,
-the vocabulary lists, the rhyme index, the metrical profiles (by text and by form), the
+the graded reading courses through the General Prologue and the Knight's Tale, the
+vocabulary lists, the rhyme index, the metrical profiles (by text and by form), the
 pronunciation tables, the scansion reports and practice sheets, the tale orders, the sources and
 analogues with the pilgrims who tell no tale, the variant readings and apparatus, the
 reconstruction ledger and runs, and the project status page.
@@ -50,6 +51,7 @@ DEFAULT_OUTPUT = "site"
 SECTIONS: tuple[tuple[str, str, str], ...] = (
     ("home", "Home", "index.html"),
     ("reader", "Reader", "reader/index.html"),
+    ("course", "Course", "course/index.html"),
     ("glossary", "Glossary", "glossary/index.html"),
     ("vocabulary", "Vocabulary", "vocabulary/index.html"),
     ("rhyme", "Rhyme index", "rhyme/index.html"),
@@ -76,6 +78,7 @@ COPIED_DIRS: tuple[tuple[str, str], ...] = (
     ("other/glossary", "other/glossary"),
     ("other/rhyme", "other/rhyme"),
     ("reconstructions", "reconstructions"),
+    ("course", "course"),
 )
 
 # Committed single pages: corpus file -> site path.
@@ -686,6 +689,13 @@ def render_home(
             "other lines, rhyme and scansion. Troilus Book I and the short poems are in "
             '<a href="other/reader/index.html">their own reader</a>, each stanza named by its '
             "form with its rhyme scheme marked from the rhyme index.",
+        ),
+        (
+            "course/index.html",
+            "Reading course",
+            "graded, printable lessons through the General Prologue, continued through "
+            '<a href="course/knt/index.html">the Knight\'s Tale</a>: each passage with its new '
+            "words, pronunciation and metrical points, and questions answered from the data.",
         ),
         (
             "glossary/index.html",

@@ -138,8 +138,10 @@ def test_the_order_puts_inputs_before_what_reads_them(steps):
     def at(prefix: str) -> int:
         return next(i for i, n in enumerate(names) if n.startswith(prefix))
 
-    assert at("Scansion reports") < at("Report pages") < at("Metrical profile") < at("General")
-    assert at("Glossary") < at("Unglossed") and at("Pronunciation") < at("General Prologue")
+    assert (
+        at("Scansion reports") < at("Report pages") < at("Metrical profile") < at("Reading courses")
+    )
+    assert at("Glossary") < at("Unglossed") and at("Pronunciation") < at("Reading courses")
     assert at("Daily") < at("Reconstruction scoreboard") and at("Full") < at("Reconstruction sc")
     assert names[-1] == "Project status page"
 

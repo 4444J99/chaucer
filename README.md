@@ -60,9 +60,9 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
 | Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 115 units on 108 lines) |
-| Graded reading course through the General Prologue (40 printable lessons: passage with final -e and IPA, new words with glosses, pronunciation and metrical points, self-check questions answered from the data) | `chaucer.course`, `corpus/course/` | implemented |
-| One static site (reader, glossary, vocabulary, rhyme index, metrical profiles, pronunciation, sources and analogues, variants, tale orders, reconstructions, status page; cross-linked, offline) and its link checker | `chaucer.site` | implemented (built to `site/`, not committed) |
-| Regenerate every committed artefact in dependency order (reports, triage, report pages, practice sheets, collation, rhyme index, glossary, reader, IPA, vocabulary, metre, forms, course, orders, apparatus, ledger, reconstructions, scoreboard, status), with `--check`; worker instructions | `chaucer.regenerate`, `CLAUDE.md` | implemented (22 steps, 329 files) |
+| Graded reading course through the General Prologue (40 printable lessons: passage with final -e and IPA, new words with glosses, pronunciation and metrical points, self-check questions answered from the data), continued through the Knight's Tale (90 lessons in Skeat's four parts; what the GP course met counts as met) | `chaucer.course`, `corpus/course/`, `corpus/course/knt/` | implemented |
+| One static site (reader, reading courses, glossary, vocabulary, rhyme index, metrical profiles, pronunciation, sources and analogues, variants, tale orders, reconstructions, status page; cross-linked, offline) and its link checker | `chaucer.site` | implemented (built to `site/`, not committed) |
+| Regenerate every committed artefact in dependency order (reports, triage, report pages, practice sheets, collation, rhyme index, glossary, reader, IPA, vocabulary, metre, forms, course, orders, apparatus, ledger, reconstructions, scoreboard, status), with `--check`; worker instructions | `chaucer.regenerate`, `CLAUDE.md` | implemented (22 steps, 421 files) |
 | Release readiness (`chaucer --version`, changelog, release checklist; a read-only workflow that builds the wheel, sdist and site with its link check and uploads them as workflow artifacts, publishing nothing) | `CHANGELOG.md`, `docs/RELEASING.md`, `.github/workflows/release-bundle.yml` | implemented (0.1.0 not tagged; publishing is an owner decision) |
 
 ### Transcriber
@@ -176,6 +176,7 @@ chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fa
 chaucer consistency                          # corpus, glossary, rhyme index and scansion agree
 chaucer consistency --write-unglossed        # rewrite corpus/glossary/unglossed.json first
 chaucer course                               # writes corpus/course/: graded General Prologue lessons
+chaucer course --text knt                    # writes corpus/course/knt/: the Knight's Tale, continuing it
 chaucer regenerate                           # every committed artefact rebuilt in order (--check: list what differs)
 chaucer build-site                           # writes site/: every page in one offline site, links checked
 chaucer check-site site                      # the link check alone, over a built site
@@ -220,6 +221,33 @@ it, the IPA equals `corpus/ipa/gp.tsv` and the verdicts and causes equal the com
 that the answers match the data; and that the committed pages equal a fresh build (same input,
 same bytes). Rerun `chaucer course` after changing the glossary seed, the lexicon or the report.
 
+### The course continued: the Knight's Tale
+
+`chaucer course --text knt` writes `corpus/course/knt/` in the same form (`index.html`,
+`lesson-01.html` ... `lesson-90.html`, `course.json`). The Knight's Tale is the next text in every
+recorded order (`ellesmere`, `hengwrt`, `bradshaw-skeat`), so the course continues the General
+Prologue one: every word form (1,798), pronunciation rule (45) and metrical feature (11) the GP
+course introduces counts as met, and a Knight's lesson introduces only what is new after it
+(1,994 new forms over the 90 lessons; 77.9% of the words of lesson 1 are already known; one rule, `gn`,
+word-initial gn sounded [gn] in *Gnawinge*, KnT.2507, and one metrical feature, the broken-backed
+line, first at KnT.1322, are new). The 2,250 lines (KnT.859-3108) follow
+Skeat's four parts, which his rubrics close before A 1355, A 1881 and A 2483 ("EXPLICIT PRIMA PARS.
+SEQUITUR PARS SECUNDA." and so on; read in Project Gutenberg #22120, the file the corpus header
+pins). Each part is cut at closes of rhyme pairs into passages of 6 to 30 lines (`--max-lines`):
+as few cuts outside a sentence end as can be, then as few lessons as that allows, then as even as
+they can be. Four cuts fall mid-sentence (KnT.1484, 1932, 2692, 2932), where no sentence ends on a
+couplet within 30 lines; the index names them. Where a lesson brings no new rule, its
+pronunciation question asks for the transcription of its first new word and the rules that give
+it. The index lists both courses and the parts; lesson 1 links back to the General Prologue
+course. The General Prologue course is unchanged, byte for byte.
+
+`tests/test_course.py` checks the Knight's course as it checks the first: every line in exactly
+one lesson, in order, no lesson across a part boundary, every cut at a rhyme pair's close; new
+words new across both courses (none met in the GP course, none twice) with the seed's gloss; rules
+and features new across both; the IPA equal to `corpus/ipa/knt.tsv`; verdicts and causes equal to
+the committed report; the answers equal to the data; and the committed pages equal to a fresh
+build.
+
 ### One static site
 
 ```sh
@@ -237,6 +265,7 @@ vocabulary list, scansion report, practice sheet and IPA table:
 | `index.html`, `files.html` | Home (sections, and each text in every view); every file in the site | rendered here |
 | `reader/` | The read-aloud reader for the 25 Tales texts, `unglossed.tsv` | `corpus/reader/` |
 | `other/reader/` | The reader for Troilus Book I and the short poems, each stanza named by its form with its rhyme scheme marked from the rhyme index (the printable glossaries in `corpus/other/glossary/` link to it) | rendered here from `corpus/chaucer_tc1_skeat.txt`, `chaucer_short_skeat.txt` |
+| `course/`, `course/knt/` | The graded reading courses through the General Prologue and, continuing it, the Knight's Tale (the home page and the navigation bar link them) | `corpus/course/` |
 | `glossary/`, `other/glossary/` | The printable glossaries and `glossary.json`, with an index page | `corpus/glossary/`, `corpus/other/glossary/` |
 | `vocabulary/` | The study lists per tale | `corpus/vocabulary/` |
 | `rhyme/`, `other/rhyme/` | The rhyme indexes | `corpus/rhyme/`, `corpus/other/rhyme/` |
@@ -1790,6 +1819,7 @@ entry per text, with the pass totals of its report.
 | `other/rhyme/rhyme_index.json`, `other/rhyme/index.html`, `other/glossary/glossary.json`, `other/glossary/tc1.html`, `short.html` | `rhyme-index` and `glossary` over Troilus Book I and the short poems |
 | `forms/forms_profile.json`, `forms/index.html`, `forms/report.md` | `chaucer compare-forms`: the metrical profile by work and verse form, each group against the Tales' couplets |
 | `course/index.html`, `course/lesson-01.html` ... `lesson-40.html`, `course/course.json` | `chaucer course`: the graded reading course through the General Prologue, printable |
+| `course/knt/index.html`, `course/knt/lesson-01.html` ... `lesson-90.html`, `course/knt/course.json` | `chaucer course --text knt`: the course continued through the Knight's Tale, printable |
 
 ## scripts/
 
@@ -1918,12 +1948,23 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 On 2026-12-01 `CLAUDE.md` and `chaucer regenerate` (#91) passed `ruff check .`,
 `ruff format --check .` and the full suite with `PYTHONPATH=src python3 -m pytest -q` on Python
-3.11.18 (1302 tests, after merging main). On a clean checkout `chaucer regenerate --check` reported 0 files
+3.11.18 (1324 tests, after merging main). On a clean checkout `chaucer regenerate --check` reported 0 files
 differing (about 98 seconds) and `chaucer regenerate` wrote nothing (about 102 seconds; `git
-status` clean afterwards). Its 22 steps own 329 committed files; the other 35 committed files
+status` clean afterwards). Its 22 steps own 421 committed files; the other 35 committed files
 under `corpus/` and `docs/` are the 27 extracted texts, the five printed-volume excerpts in
 `corpus/printed/` (rebuilt only from the network by `scripts/check_printed_sources.py`) and three
 hand-written notes.
+
+On 2026-12-01 the Knight's Tale course (`chaucer course --text knt`) passed `ruff check .`,
+`ruff format --check .` and all 1312 tests (after merging main) with `PYTHONPATH=src python3 -m pytest -q` (Python
+3.11). The 90 lessons cover all 2,250 lines once, in order, within Skeat's four parts, whose
+boundaries (A 1355, 1881, 2483) were read from the part rubrics in the pinned Project Gutenberg
+#22120 file (SHA-256 matched). `chaucer course` rewrote the General Prologue course byte for byte.
+`chaucer build-site` wrote 380 files and its link check found 7,842 links on 287 pages and 0
+problems. In headless Chromium over `file://`, at the iPhone 13 size and at 1100 px,
+`corpus/course/knt/index.html`, `lesson-01.html`, `lesson-23.html`, `lesson-67.html` and
+`lesson-90.html`, and the site's home, course and Knight's course pages made no network request,
+raised no script error and did not scroll sideways; `lesson-01.html` printed to PDF.
 
 On 2026-12-01 the composer for the tellers who have a surviving tale (issue #85) passed
 `ruff check .`, `ruff format --check .` and all 1290 tests (after rebasing on main) with

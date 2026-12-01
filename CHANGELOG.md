@@ -53,7 +53,9 @@ reconstruction.
 - Every recorded uncertainty in the tale orders and the sources and analogues checked against
   five pinned public-domain printed volumes, with 73 verbatim quotations, and run by
   `chaucer sources --check` and `scripts/check_printed_sources.py` (`chaucer.printed`).
-- Graded reading course through the General Prologue, 40 lessons (`chaucer.course`).
+- Graded reading course through the General Prologue, 40 lessons, continued through the
+  Knight's Tale, 90 lessons in Skeat's four parts (`chaucer.course`, `chaucer course --text knt`);
+  the site carries both courses.
 - Consistency suite: corpus, glossary, rhyme index and scansion reports agree
   (`chaucer.consistency`).
 - Project status page, `docs/STATUS.md` (`chaucer.status`).
