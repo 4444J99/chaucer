@@ -117,6 +117,7 @@ chaucer check-reconstruction my_reconstruction.txt --min-pass-rate 0.8
 chaucer reconstruct-tale --pilgrim plowman -o corpus/reconstructions/plowman.outbound-1.txt
 chaucer reconstruct-tale --date 2026-12-09 --format text
 chaucer reconstruct --daily --date 2026-12-01   # writes corpus/reconstructions/daily/2026-12-01/
+chaucer reconstruct-full                         # writes corpus/reconstructions/full/2026-12-01/
 chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
 chaucer variants --witness Hl --editions-differ --format json
 chaucer validate-passage passage.txt                      # or - for stdin
@@ -760,6 +761,63 @@ original pass through all ten filters at least once (one filter per cycle of the
 brief already reports the cycle, but the ten filters are not yet defined); and validating a
 reconstruction against manuscript and editorial evidence beyond meter.
 
+### A full-length reconstruction
+
+The daily composer fills one template couplet per beat, so its drafts are about twenty lines.
+`chaucer reconstruct-full` (`chaucer.fulltale`, data in `src/chaucer/data/full_tales.json`)
+makes one complete tale and writes it, with everything that supports and scores it, to a dated
+folder: `corpus/reconstructions/full/2026-12-01/`.
+
+**Pilgrim.** The Knight's Yeoman, slot `yeoman-knights-servant.outbound-1`. Of the nine
+pilgrims with no surviving tale, he has the longest portrait of his own (GP.101-117, 17 lines;
+the sources data quotes 10 details from it). The guildsmen's portrait (GP.361-378, 18 lines) is
+shared by five men, the Plowman's has 13 lines, and the two priests share one. No link in the
+committed corpus names any of the nine, so the portrait decides. `evidence.json` holds that
+comparison, computed from the data, beside the reason.
+
+**Tale.** It follows the *Gest of Robyn Hode* (a yeoman lends a knight in debt to an abbot the
+money to redeem his land, and is repaid) and *Gamelyn* (a false sheriff, a rescue, a judgement).
+The yeoman's gear and calling come from his portrait. There are 28 episodes and 220 lines of
+heroic couplets: a link in which the Host asks for the tale, 26 episodes, and a closing link.
+The couplets were written for this project by a machine. Every line is labelled `machine
+reconstruction` and carries its episode's sources (analogue ids and General Prologue refs), and
+nothing is attributed to Chaucer or to the owner. A line in the data may offer `[a|b]` readings;
+the first one that scans and copies no line of any committed text is used. If none scans, the
+first is kept and reported. Here every line scans with its first reading.
+
+**Checks.** The draft as written passes `check-reconstruction`: label, provenance, sources
+resolved and no verbatim General Prologue line, with 220 of 220 lines scanning. No line copies
+any of the 13 committed texts. The draft is also put through `validate-passage` against all 13
+texts (11,972 lines). The scores are metre 1.0000, final -e 0.9863, rhyme attestation 0.5091,
+vocabulary 0.9579 and line length 0.7783, with no combined score. `failures.json` lists the 137
+lines that fail at least one criterion, with the reason for each:
+
+| Criterion | A line fails when | Lines |
+|-----------|-------------------|-------|
+| `metre` | the final -e validator rejects it | 0 |
+| `final_e` | a word is spelt with or without -e where the corpus has only the other spelling | 10 |
+| `rhyme` | its couplet is not a rhyme pair anywhere in the corpus, or the transcriber's IPA does not rhyme the two words | 110 |
+| `vocabulary` | it uses a word form the corpus never uses (proper names such as *Wilkin*, *Barnesdale*; words such as *archer*, *venisoun*) | 73 |
+| `line_length` | its word count is outside the corpus mean plus or minus two standard deviations | 0 |
+
+The rhyme count is mostly attestation. Most of the pairs rhyme by the transcriber's IPA but are
+not pairs that Chaucer used in these texts. One pair, *mercy / I*, rhymes in Chaucer's usage but
+not in the transcriber's IPA. None of these criteria measures quality or authorship.
+
+| File | Content |
+|------|---------|
+| `index.html` | Readable, self-contained page: label, the choice of pilgrim, evidence, plan, the tale with every line's syllable count and verdict, the scores, and every failing line with its reasons |
+| `draft.txt` | The reconstruction file: required header, then every couplet under a `# beat N ... [machine reconstruction] after <sources>` row |
+| `evidence.json` | The composer's dossier (portrait, traits, mentions, links, analogues), the sources data on the pilgrim, and the comparison of the nine pilgrims |
+| `plan.json` | The episodes, each with its function, gloss, sources and line count |
+| `scansion.json` | Every line with its label, sources, syllables, verdict and final -e decisions |
+| `validation.json` | The `check-reconstruction` report and the passage validation against the whole corpus |
+| `failures.json` | Every line that fails a criterion, with the criterion and the reason, and the counts |
+| `README.md` | A summary that opens with the label |
+
+The same data, corpus and lexicon give the same folder byte for byte. A test checks the
+committed folder against a fresh build, and `chaucer status` lists the run.
+
 ### The daily run
 
 `chaucer reconstruct --daily [--date YYYY-MM-DD] [--out-dir DIR]` (`--date` defaults to today,
@@ -859,6 +917,7 @@ entry per text, with the pass totals of its report.
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
 | `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |
 | `reconstructions/daily/2026-12-01/` | `reconstruct --daily --date 2026-12-01`: draft, evidence, validation and summary for that day (machine reconstruction); daily pull requests add one folder each |
+| `reconstructions/full/2026-12-01/` | `reconstruct-full`: the Knight's Yeoman's full reconstruction (220 lines), with evidence, plan, scansion, validation, every failing line, and `index.html` |
 | `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, playback, phoneme key, glosses on hover or tap |
 | `glossary/glossary.json`, `glossary/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html` | `chaucer glossary`: every form with its lines, glossed where sure, printable per text |
 | `rhyme/rhyme_index.json`, `rhyme/index.html` | `chaucer rhyme-index`: every rhyme pair with its lines by rhyme sound, flagged -e-dependent pairs, and the lexicon's final -e decisions checked against the rhymes |
@@ -939,6 +998,11 @@ python scripts/check_tale_filters.py 22120-8.txt
 ```
 
 ## Verification status
+
+On 2026-12-01 the full-length reconstruction passed `ruff check .`, `ruff format --check .` and
+all 768 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`. In headless
+Chromium at phone width (390 px), `corpus/reconstructions/full/2026-12-01/index.html` showed no
+horizontal scroll and no script errors. `docs/STATUS.md` was regenerated.
 
 On 2026-12-01 Fragments III-V (Skeat's Groups D, E and F) passed `ruff check .`,
 `ruff format --check .` and all 750 tests locally on Python 3.11.18 with

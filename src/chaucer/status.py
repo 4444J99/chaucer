@@ -142,6 +142,19 @@ def _runs(root: Path) -> list[dict[str, Any]]:
                 "metre_pass_rate": summary["pass_rate"],
             }
         )
+    for folder in sorted(p for p in (rec / "full").glob("*") if p.is_dir()):
+        v = json.loads((folder / "validation.json").read_text("utf-8"))
+        summary = v["check_reconstruction"]["summary"]
+        runs.append(
+            {
+                "kind": "full",
+                "path": _rel(folder, root),
+                "slot": v["slot"]["id"],
+                "accepted": summary["failed"] == 0,
+                "lines": summary["total"],
+                "metre_pass_rate": summary["pass_rate"],
+            }
+        )
     return runs
 
 
@@ -318,6 +331,14 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             "it does not write free verse.",
         ],
     }
+    full = [r for r in runs if r["kind"] == "full"]
+    if full:
+        reconstruction["has"].append(
+            f"{len(full)} full-length reconstruction(s) of at least 200 lines, with evidence, "
+            "plan, scansion, validation and every failing line: "
+            + ", ".join(f"{r['slot']} ({r['lines']} lines)" for r in full)
+            + "."
+        )
     gap = rec["taleless_tellers"] - rec["composition_pilgrims"]
     if gap > 0:
         reconstruction["lacks"].append(
