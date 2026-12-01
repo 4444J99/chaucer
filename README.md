@@ -49,6 +49,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (70 entries over 24 tales; 10 pilgrims) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
+| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per tale) | `chaucer.pronunciation`, `corpus/ipa/` | implemented (19,337 lines, 78.83% covered) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
 
 ### Transcriber
@@ -129,6 +130,8 @@ chaucer variants --witness Hl --editions-differ --format json
 chaucer validate-passage passage.txt                      # or - for stdin
 chaucer read-aloud corpus/chaucer_{gp,knt,mil,rv,ck,ml,wb,fr,sum,cl,mer,sq,fkl,phy,pard,shp,pri,th,mel,mk,npt,sn,cy,mcp,pars}_skeat.txt -o corpus/reader
 chaucer speak "Whan that Aprille with his shoures soote" -o gp1.wav
+chaucer pronounce                           # writes corpus/ipa/: cited IPA for every corpus line
+chaucer pronounce --line "Whan that Aprille with his shoures sote"   # one line, with each word's rules
 chaucer glossary -o corpus/glossary          # printable glossary per text, plus glossary.json
 chaucer gloss Whan droghte                   # gloss (if sure) and every line a form occurs on
 chaucer rhyme-index -o corpus/rhyme         # every rhyme pair by sound, with final -e evidence
@@ -172,6 +175,57 @@ LINE -o FILE.wav` writes the Python rendering as 16-bit mono WAV at 11,025 Hz. *
 approximation**: not a recording or a reconstruction of any speaker, and it makes no claim about
 intonation. It lets you hear syllable count, vowel length and what happens to final -e. A test
 checks that the committed pages equal a fresh build.
+
+### Pronunciation: a cited IPA line for every corpus line
+
+`chaucer pronounce` (by default over the 25 committed texts, verse and prose) writes a Middle
+English IPA transcription of every corpus line, London English of about 1400, by explicit rules,
+each citing its scholarly source. It writes to `corpus/ipa/`: one `<text>.tsv` per text (`ref`,
+`status`, `metre`, `ipa`, `text`), `conflicts.tsv` (every listed conflict with its reason),
+`pronunciation_report.json` (the rules, the sources, and the coverage and rule counts per text)
+and `report.md` (the coverage per tale and the rule table, readable on GitHub).
+`chaucer pronounce --line TEXT` prints one line with the rules behind each word.
+
+The rules (`chaucer.pronunciation.RULES`) cover every decision the transcriber makes:
+
+- **long and short vowels before the Great Vowel Shift**: `ou` [uː] (`hous` [huːs], not [haʊs]),
+  `ee` [eː], `oo` [oː], long `i`/`y` [iː]; a stressed `a e i o` in an open syllable lengthened
+  to [aː ɛː iː ɔː], stressed French `u` [yː], the short vowels [a ɛ ɪ ɔ ʊ], the `o` written for
+  [ʊ] beside minims (`love`, `sonne`), the diphthongs, and the counted schwa of `-es -ed -en -eth`;
+- **consonants and clusters**: `kn-` [kn], `gn-` [gn], `wr-` [wr] with every letter sounded,
+  `gh` [ç] after a front vowel and [x] after a back one, `ng` [ŋg], `wh` [hw], `r` in every
+  position, `th`/`s` voiced between vowels, soft and hard `c` and `g`, geminates; the silent `h`
+  of the French loans the scansion treats as vowel-initial (`honour`);
+- **word stress**: initial in native words, after an unstressed prefix, final in Romance words;
+- **final -e as the scansion decides**: sounded, elided before a vowel or a weak or silent h
+  (the word joined to the next with `‿`), kept at the line end; in prose by the same elision
+  rules, with no metre to test them;
+- **the lexicon** (syncope, French stress, homographs, clipped -e), whose entries name their own
+  authority.
+
+Each rule cites one or more of Kökeritz's *Guide to Chaucer's Pronunciation*, Davis's "Language
+and Versification" in the *Riverside Chaucer*, Skeat's *Notes* (Introduction §§ 19-21), ten
+Brink's *Language and Metre of Chaucer*, Jordan's *Handbook of Middle English Grammar*, Dobson's
+*English Pronunciation 1500-1700*, Minkova's *Historical Phonology of English* and *History of
+Final Vowels in English*, and Burnley's *Guide to Chaucer's Language*, each with a locator naming
+the topic (no page numbers). Every word's graphemes are traced to a rule, and the rule's stated
+output is checked against what the transcriber produced, so the catalogue and the engine cannot
+drift apart. Lines where the rules conflict are listed, not guessed:
+
+- `final_e_vs_metre`: the verse line fails its metre and a medial final -e read the other way
+  would move the count toward the target; those -e's are written `(ə)`;
+- `rhyme_vs_vowel_rules`: a rhyme pair ends in two different sounds under every reading of its
+  final -e (`foo` [oː] / `also` [ɔ]), so the rhyme and the spelling rules disagree;
+- `no_rule`: a token with no vowel letter (`xx`, `c` as numerals), left as `⟨xx⟩`.
+
+Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,244 lines (78.83%) are
+covered, with no conflict; 2,845 lines have a final -e left open by the metre, 1,474 a rhyme the
+vowel rules do not make, and 6 a token no rule reads. A verse line that fails its metre for
+another reason (headless, a lexicon gap) keeps its transcription and is marked `fail`. The
+per-tale table is in [`corpus/ipa/report.md`](corpus/ipa/report.md). Limits: the spelling cannot
+tell the close and open long e and o apart (`ee`, `oo`, a lengthened `e` or `o`) or `ow` [ou]
+from [uː], and a long `i` in a closed syllable (`lyf`) is read short; the rule notes say which
+value is written. A test checks the committed files against a fresh build.
 
 ### Glossary
 
@@ -1077,6 +1131,7 @@ entry per text, with the pass totals of its report.
 | `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, playback, phoneme key, glosses on hover or tap |
 | `glossary/glossary.json`, `glossary/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `chaucer glossary`: every form with its lines, glossed where sure, printable per text |
 | `rhyme/rhyme_index.json`, `rhyme/index.html` | `chaucer rhyme-index`: every rhyme pair with its lines by rhyme sound, flagged -e-dependent pairs, and the lexicon's final -e decisions checked against the rhymes |
+| `ipa/report.md`, `ipa/pronunciation_report.json`, `ipa/conflicts.tsv`, `ipa/gp.tsv` ... `ipa/pars.tsv` (one per text) | `chaucer pronounce`: a cited IPA line for every corpus line, the rules and their sources, every conflict, and the coverage per tale |
 
 ## scripts/
 
