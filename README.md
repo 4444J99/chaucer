@@ -50,7 +50,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Reconstruction scoreboard (every reconstructed line in the repository re-scored by the validation instrument; per pilgrim: lines, passing, failing by named reason; the ten weakest lines with their reasons; every line labelled a modern machine reconstruction) | `chaucer.scoreboard`, `docs/RECONSTRUCTION_SCOREBOARD.md` | implemented (page generated; a test keeps it current) |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key; a word panel with gloss, part of speech, senses, other lines, rhyme and scansion in the line, by mouse, touch or keyboard; report of unglossed words) | `chaucer.reader`, `chaucer.speech`, `corpus/reader/unglossed.tsv` | implemented (mechanical approximation) |
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.18% of tokens) |
-| Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (70 entries over 24 tales; 10 pilgrims) |
+| Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (71 entries over 24 tales; 10 pilgrims; every recorded uncertainty checked against pinned printed volumes) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV) | `chaucer.vocabulary` | implemented (Ellesmere order committed) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
@@ -1109,7 +1109,9 @@ Ellesmere / Tyrwhitt / Riverside (`ellesmere`), Bradshaw / Chaucer Society / Ske
 Hengwrt as bound (`hengwrt`), Manly & Rickert's reconstructed Hengwrt (`hengwrt-reconstructed`),
 and Harley MS 7334 (`harley-7334`). Orders and sources carry an optional `uncertain` list: claims
 that were not verified (page numbers, datings, attributions) are recorded there instead of
-being stated as fact.
+being stated as fact. All fourteen were checked against pinned public-domain printed volumes (see
+[Checked against the printed volumes](#checked-against-the-printed-volumes)): five were confirmed
+or corrected and removed, and each of the nine left names the volume that would settle it.
 
 `chaucer compare-orders` runs those orders in parallel, checks Kent roadside references
 (`Southwark` → `Deptford / Greenwich` → `Rochester` → `Sittingbourne` → `Boughton-under-Blee` →
@@ -1201,22 +1203,24 @@ given.
 ### Sources and analogues, and the pilgrims who tell no tale
 
 `src/chaucer/data/sources_analogues.json` lists, for each of the 24 tales in the tale-order
-catalogue, the texts it is known to draw on and the texts that tell the same story: 70 entries,
+catalogue, the texts it is known to draw on and the texts that tell the same story: 71 entries,
 each with author, work, language, date, the part of the tale it bears on, and a relationship:
 
 | Relationship | Meaning | Entries |
 |--------------|---------|---------|
 | `direct-source` | a text Chaucer worked from (Boccaccio's *Teseida* for the Knight, Petrarch and *Le Livre Griseldis* for the Clerk, Trevet for the Man of Law, Renaud de Louens for Melibee) | 25 |
-| `analogue` | the same or a similar story that Chaucer is not shown to have used, earlier or later (every *Decameron* novella is listed here, with the caveat that whether Chaucer knew the *Decameron* is disputed) | 32 |
+| `analogue` | the same or a similar story that Chaucer is not shown to have used, earlier or later (every *Decameron* novella is listed here, with the caveat that whether Chaucer knew the *Decameron* is disputed; the Cook's one entry, the *Ayenbite of Inwyt* beside his rotten-apple proverb, bears on two lines only) | 33 |
 | `disputed` | scholars disagree whether Chaucer used it, or whether it was only an ultimate source (Gower's Constance; Peraldus and Raymond of Peñafort for the Parson) | 13 |
 
-Every entry and every tale-level note (for example, that the Cook's Tale has no known source)
-cites at least one scholarly source: the Riverside explanatory notes (Benson 1987) and Cooper's
+Every entry and every tale-level note (for example, that no source of the Cook's Tale's story is
+known) cites at least one scholarly source: the Riverside explanatory notes (Benson 1987) and Cooper's
 *Oxford Guide* (1996) throughout, and Severs (1942), Petersen (1901), Loomis (1940) and Reames
 (1978) where their studies make the case. Anything not verified (a date, an attribution, a
 novella's number, whether Chaucer used the text at all) is written into the entry's `uncertain`
-list; 46 entries carry one and are reported as uncertain. No page numbers are given, because none
-were checked against the printed volumes, and line numbers are given only for the committed corpus.
+list; 42 entries carry one and are reported as uncertain. Skeat's *Account of the Sources* (vol. 3)
+and *Notes* (vol. 5) and Macaulay's Gower (1900), read at pinned URLs, are cited with their section
+or note; no page numbers are given for the modern studies, because those were not checked against
+the printed volumes, and line numbers are given only for the committed corpus.
 Where a committed text names its own source the line is quoted (`KnT.2294` *In Stace of Thebes*;
 `MLP.99`, the poverty stanzas from Innocent III).
 
@@ -1242,6 +1246,60 @@ chaucer pilgrim-evidence host --format json
 part of the entry's language (`french` matches Old French, Middle French). `sources --check` exits
 1 if any quotation is not on its line, a portrait bound is not a corpus line, or a pilgrim recorded
 as absent from the links is named in one.
+
+### Checked against the printed volumes
+
+`src/chaucer/data/printed_checks.json` (schema `chaucer.printed-checks/1`) takes every recorded
+uncertainty in `tale_orders.json` (the six orders and their sources: 14) and in the entries and
+notes of `sources_analogues.json` (46 entries and one note), and records what a public-domain
+printed volume says about it. Five volumes were fetched at a pinned URL, and each one's SHA-256 is
+in the file:
+
+| Volume | Pinned file |
+|--------|-------------|
+| Skeat, *Complete Works*, vol. 3 (1900): *An Account of the Sources of the Canterbury Tales* | Project Gutenberg #45027 via GITenberg, `45027-8.txt` |
+| Skeat, vol. 4 (1900): Introduction and textual footnotes | #22120, `22120-8.txt` (the file the corpus already pins) |
+| Skeat, vol. 5 (1900): *Notes to the Canterbury Tales* | #43016, `43016-8.txt` (the file `build_gp_variants.py` pins) |
+| Furnivall, *A Temporary Preface to the Six-Text Edition* (1868) | Internet Archive OCR text, `temporarypreface00furnrich_djvu.txt` |
+| Macaulay, *The English Works of John Gower*, vol. I (EETS e.s. 81, 1900) | Internet Archive OCR text, `englishworksjoh02macagoog_djvu.txt` |
+
+Every piece of evidence is a verbatim quotation (whitespace squashed; Skeat's `_italic_`
+underscores and the OCR's misreadings kept) with a locator and the line range of the pinned file it
+is on. Each check has one outcome:
+
+| Outcome | Meaning | Checks |
+|---------|---------|--------|
+| `confirmed` | the printed text confirms the claim; the uncertainty is removed and the entry cites the volume | 10 |
+| `corrected` | the entry now says what the printed text says; the uncertainty is removed or narrowed | 4 |
+| `kept` | no pinned volume settles it; `settle_with` names the volume that would (four are reworded to record what Skeat says against the entry) | 49 |
+| `added` | a pinned volume contradicts a claim that was not flagged; the disagreement is now an uncertainty | 4 |
+| `new-entry` | an entry added from the printed text (the Cook's Tale had none) | 1 |
+
+Cleared: Furnivall's pages 9-44 are exactly his § 3 on the order of the tales; Skeat lists
+Tyrwhitt's order tale by tale, and it is the Ellesmere sequence; Furnivall reports Bradshaw's move
+of the Shipman's fragment (p. 22) and proposes moving Group C before Group D himself (p. 25), so
+both moves of the Chaucer Society order are attributed; Hengwrt's Parson's Tale is lost after I
+550; Skeat's B-type of manuscript, whose best example is Harley 7334, puts the Second Nun and
+Canon's Yeoman before the Doctor and Pardoner; Trivet's chronicle is "about A.D. 1334"; Macaulay
+dates the first recension of the *Confessio Amantis* 1390 (against Skeat's 1382-5, after Pauli),
+which clears the four Gower entries; Skeat reads B 77-89 as aimed at Gower; the four stanzas of the
+Man of Law's Tale from the *De miseria* are B 421-7, 771-7, 925-31 and 1135-41; the Pardoner's
+novella is no. lxxxiii (1525) or lxxxii (1572); Skeat names the two Latin versions of the Friar's
+story. Recorded against the entries: Skeat numbers Masuccio's novella 49 (not 29), gives *Gombert*
+to Jean de Boves, dates *Cléomadès* 1275-1283, gives the *Comoedia Lydiae* to Matthew of Vendôme
+and the French *Melibee* to Jean de Meun, derives the Second Nun's second source from Simeon
+Metaphrastes, denies that Chaucer took the Franklin's story from the Italian, and (before Petersen)
+gives the Parson's source as Frère Lorens. The entries keep the modern attributions they cite and
+say that the printed volume disagrees. The Cook's Tale has its first entry: Skeat's note to A 4406
+sets the Cook's rotten-apple proverb beside the *Ayenbite of Inwyt* (1340); it bears on two lines,
+and the tale's note still says no source of the story is known.
+
+`corpus/printed/<volume>.txt` holds the quoted lines of each pinned file, numbered as in that file,
+under a header with the file's URL and SHA-256. `chaucer sources --check` checks every quotation
+against those excerpts, checks that the data files agree with every outcome (a confirmed
+uncertainty must be gone, a kept one still recorded), and fails if any recorded uncertainty has no
+check; `--printed-root` names the folder that holds `corpus/printed/` (default: the current one).
+`scripts/check_printed_sources.py` does the same against the full pinned files.
 
 ### Missing tales: ledger, daily brief and reconstruction check
 
@@ -1646,6 +1704,7 @@ entry per text, with the pass totals of its report.
 | `chaucer_pars_skeat.practice.html` | `practice-sheet` for ParsP.1–ParsP.12 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
+| `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
 | `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
@@ -1665,7 +1724,7 @@ entry per text, with the pass totals of its report.
 
 ## scripts/
 
-Four maintenance scripts live here.
+Five maintenance scripts live here.
 
 ### `scripts/extract_skeat_gp.py`
 
@@ -1757,6 +1816,20 @@ first. Exits 1 on any miss.
 python scripts/check_tale_filters.py 22120-8.txt
 ```
 
+### `scripts/check_printed_sources.py`
+
+Checks every quotation in `src/chaucer/data/printed_checks.json` against the full pinned files:
+it takes a folder holding them, each named after the last segment of its URL and exactly as
+downloaded, checks each file's SHA-256, checks that every quotation is on the lines its evidence
+names, and checks that each committed excerpt in `corpus/printed/` equals the excerpt rebuilt from
+the pinned file (`--write` rewrites them instead). It also checks the data files against every
+outcome. Exits 1 on any problem.
+
+```sh
+python scripts/check_printed_sources.py pinned/          # 45027-8.txt, 22120-8.txt, 43016-8.txt, ...
+python scripts/check_printed_sources.py pinned/ --write  # rebuild corpus/printed/
+```
+
 ### `scripts/extract_skeat_minor.py`
 
 Extracts *Troilus and Criseyde* Book I (`tc1`, from vol. 2, `44833-8.txt`) or the short poems
@@ -1773,6 +1846,19 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-01 the printed-volume checks (issue #89) passed `ruff check .`, `ruff format --check .`
+and the whole suite with `PYTHONPATH=src python3 -m pytest -q` on Python 3.11 (1247 tests, after merging main). The five volumes
+were fetched at their pinned URLs (the three GITenberg files at the pinned commits, the two
+Internet Archive OCR texts as listed) and their SHA-256 recorded;
+`python scripts/check_printed_sources.py <folder>` found all 73 quotations on their stated lines,
+rebuilt the five `corpus/printed/` excerpts byte for byte, and found the data files in agreement
+with all 68 checks. `chaucer sources --check` passes on the committed data. `docs/STATUS.md`,
+`corpus/canterbury_tale_orders.html`, `corpus/missing_tales_ledger.html` and `corpus/vocabulary/`
+were regenerated. Not checked: the modern studies (Benson, Cooper, Manly and Rickert, Severs,
+Loomis, Reames, Mooney), which are in copyright, and the public-domain volumes each kept check names
+but that were not fetched in this pass (the Six-Text Print, *Originals and Analogues*, Petersen,
+Langlois's *Rose* and others).
 
 On 2026-12-01 release readiness (#90: `chaucer --version`, `CHANGELOG.md`, `docs/RELEASING.md`,
 the `release-bundle` workflow) passed `ruff check .`, `ruff format --check .` and the full suite

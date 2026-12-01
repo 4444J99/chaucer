@@ -39,11 +39,19 @@ def test_uncertain_claims_are_recorded_not_asserted():
     cat = orders.load_catalogue()
     assert cat.orders["bradshaw-shift"].uncertain
     assert any("Pinkhurst" in note for note in cat.orders["hengwrt"].uncertain)
-    assert any("Fragment VIII" in note for note in cat.orders["harley-7334"].uncertain)
+    assert cat.orders["harley-7334"].uncertain == (
+        "The manuscript is dated only as early fifteenth century.",
+    )
     assert cat.orders["hengwrt-reconstructed"].uncertain
-    for sid in ("benson-1987", "furnivall-1868", "furnivall-1869", "manly-rickert-1940"):
+    for sid in ("benson-1987", "furnivall-1869", "manly-rickert-1940"):
         assert any("Page references" in n for n in cat.sources[sid].uncertain)
     assert cat.sources["skeat-1900"].uncertain == ()
+    # checked against the pinned printed volumes (printed_checks.json)
+    assert cat.sources["furnivall-1868"].uncertain == ()
+    assert cat.orders["bradshaw-skeat"].uncertain == ()
+    assert "p. 25" in cat.orders["bradshaw-skeat"].notes
+    assert not any("Tyrwhitt" in n for n in cat.orders["ellesmere"].uncertain)
+    assert not any("Retraction" in n for n in cat.orders["hengwrt"].uncertain)
 
 
 def test_uncertain_is_optional_and_validated():

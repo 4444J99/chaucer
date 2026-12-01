@@ -46,8 +46,11 @@ reconstruction.
 - Pronunciation: a cited IPA line for every corpus line, 19,337 lines, 78.83% covered
   (`chaucer.pronunciation`).
 - Metrical profile by text and by form (`chaucer.metrics`, `chaucer.forms`).
-- Sources and analogues of every tale (70 entries over 24 tales) and quoted evidence for the ten
+- Sources and analogues of every tale (71 entries over 24 tales) and quoted evidence for the ten
   pilgrims who tell no tale (`chaucer.sources`).
+- Every recorded uncertainty in the tale orders and the sources and analogues checked against
+  five pinned public-domain printed volumes, with 73 verbatim quotations, and run by
+  `chaucer sources --check` and `scripts/check_printed_sources.py` (`chaucer.printed`).
 - Graded reading course through the General Prologue, 40 lessons (`chaucer.course`).
 - Consistency suite: corpus, glossary, rhyme index and scansion reports agree
   (`chaucer.consistency`).
