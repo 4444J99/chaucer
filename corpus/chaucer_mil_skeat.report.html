@@ -69,6 +69,16 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 .w-sounded { background: var(--sound); border-radius: 2px; }
 .w-lineend { background: var(--lineend); border-radius: 2px; }
 .w-elided { text-decoration: line-through; color: var(--muted); }
+.parts { margin: 16px 0; font-size: 0.9rem; }
+.parts h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.parts table { border-collapse: collapse; width: 100%; }
+.parts th, .parts td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.scroll { overflow-x: auto; }
+.line.stanza-start { border-top: 3px double var(--rule); margin-top: 10px; }
+.st { display: block; color: var(--muted); font-size: 0.75rem; }
 @media (max-width: 520px) {
   .line { grid-template-columns: 3.6em 1fr; }
   .reason { grid-column: 1 / -1; }
@@ -86,6 +96,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <div class="stat"><b>169</b><span>fail</span></div>
 </div>
 <div class="meter"><i style="width:77.35%"></i></div>
+<div class="parts"><h2>Per part</h2><div class="scroll"><table><thead><tr><th>Part</th><th>Lines</th><th>Form</th><th>Pass</th><th>Rate</th></tr></thead><tbody><tr><td>MilP</td><td>MilP.3109–MilP.3186</td><td>heroic couplet</td><td>60 of 78</td><td>76.92%</td></tr><tr><td>MilT</td><td>MilT.3187–MilT.3854</td><td>heroic couplet</td><td>517 of 668</td><td>77.40%</td></tr></tbody></table></div></div>
 <div class="hist"><h2>Syllables per line</h2>
 <div class="hrow"><span class="n">9</span><span class="bar" style="width:0.6%"></span><span class="c">2</span></div>
 <div class="hrow good"><span class="n">10</span><span class="bar" style="width:94.7%"></span><span class="c">319</span></div>

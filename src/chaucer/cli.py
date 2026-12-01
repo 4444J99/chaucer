@@ -894,15 +894,13 @@ def build_parser() -> argparse.ArgumentParser:
     ra.add_argument("--lexicon", help="JSON file of extra lexicon entries")
     ra.set_defaults(func=_cmd_read_aloud)
 
-    corpora = [
-        "corpus/chaucer_gp_skeat.txt",
-        "corpus/chaucer_knt_skeat.txt",
-        "corpus/chaucer_mil_skeat.txt",
-    ]
+    corpora = [f"corpus/{stem}.txt" for stem in reader_mod.STEMS]
     gl = sub.add_parser(
         "glossary", help="glossary of every corpus word form: printable page per text, plus JSON"
     )
-    gl.add_argument("paths", nargs="*", default=corpora, help="corpus files (default: all three)")
+    gl.add_argument(
+        "paths", nargs="*", default=corpora, help="corpus files (default: every committed text)"
+    )
     gl.add_argument("--output", "-o", default="corpus/glossary", help="output directory")
     gl.add_argument("--seed", help="seed glossary TSV (default: packaged)")
     gl.set_defaults(func=_cmd_glossary)
@@ -910,7 +908,7 @@ def build_parser() -> argparse.ArgumentParser:
     gs = sub.add_parser("gloss", help="look up words: gloss (if sure) and every line they occur on")
     gs.add_argument("words", nargs="+")
     gs.add_argument(
-        "--corpus", nargs="+", default=corpora, help="corpus files (default: all three)"
+        "--corpus", nargs="+", default=corpora, help="corpus files (default: every committed text)"
     )
     gs.add_argument("--seed", help="seed glossary TSV (default: packaged)")
     gs.add_argument("--format", choices=["text", "json"], default="text")

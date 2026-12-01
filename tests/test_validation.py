@@ -168,3 +168,29 @@ def test_cli_validate_passage(tmp_path, capsys, monkeypatch):
     empty.write_text("# only a comment\n", "utf-8")
     assert main(["validate-passage", str(empty), "--corpus", str(CORPUS)]) == 2
     assert "validate-passage:" in capsys.readouterr().err
+
+
+def test_stanzaic_corpus_profile_pairs_lines_by_rhyme_scheme():
+    ml = ROOT / "corpus" / "chaucer_ml_skeat.txt"
+    profile = validation.profile_corpus(parse_corpus(ml.read_bytes(), ml.stem))
+    # MLT.134-140: companye / trewe / spycerye / hewe / newe / chaffare / ware
+    assert frozenset(("companye", "spycerye")) in profile.rhyme_pairs
+    assert frozenset(("trewe", "hewe")) in profile.rhyme_pairs
+    assert frozenset(("hewe", "newe")) in profile.rhyme_pairs
+    assert frozenset(("chaffare", "ware")) in profile.rhyme_pairs
+    # consecutive rows of a stanza are not a couplet
+    assert frozenset(("companye", "trewe")) not in profile.rhyme_pairs
+    assert frozenset(("spycerye", "hewe")) not in profile.rhyme_pairs
+
+
+def test_stanzaic_passage_is_read_by_its_scheme_with_no_unpaired_line():
+    stanzaic = Path(__file__).parent / "fixtures" / "stanzaic.txt"
+    passage = [ln for ln in parse_corpus(stanzaic.read_bytes()) if ln.ref.startswith("T.")]
+    rhyme = _criteria(validation.validate_passage(passage, _profile()))["rhyme"]
+    assert [r["refs"] for r in rhyme["measured"]["per_couplet"]] == [
+        ["T.1", "T.3"],
+        ["T.2", "T.4"],
+        ["T.4", "T.5"],
+        ["T.6", "T.7"],
+    ]
+    assert rhyme["measured"]["unpaired_line"] is None

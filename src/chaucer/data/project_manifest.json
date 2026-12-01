@@ -80,6 +80,51 @@
       "retrieved": "2026-12-01",
       "extraction": "scripts/extract_skeat_gp.py mil",
       "result": {"total": 746, "passed": 577, "failed": 169, "pass_rate": 0.7735, "report": "corpus/chaucer_mil_skeat.report.json"}
+    },
+    {
+      "id": "chaucer-rv-skeat",
+      "file": "corpus/chaucer_rv_skeat.txt",
+      "report": "corpus/chaucer_rv_skeat.report.json",
+      "work": "Geoffrey Chaucer, The Canterbury Tales, Group A, The Reeve's Prologue and The Reves Tale",
+      "edition": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #22120)",
+      "rights": "public domain (Chaucer d. 1400; edition 1900)",
+      "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120",
+      "upstream_file": "22120-8.txt",
+      "upstream_sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+      "upstream_commit": "1e7f4c2ef672531d0676159202f2f9e2520e174c",
+      "retrieved": "2026-12-01",
+      "extraction": "scripts/extract_skeat_gp.py rv",
+      "result": {"total": 470, "passed": 351, "failed": 119, "pass_rate": 0.7468, "report": "corpus/chaucer_rv_skeat.report.json"}
+    },
+    {
+      "id": "chaucer-ck-skeat",
+      "file": "corpus/chaucer_ck_skeat.txt",
+      "report": "corpus/chaucer_ck_skeat.report.json",
+      "work": "Geoffrey Chaucer, The Canterbury Tales, Group A, The Cook's Prologue and The Cokes Tale (unfinished)",
+      "edition": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #22120)",
+      "rights": "public domain (Chaucer d. 1400; edition 1900)",
+      "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120",
+      "upstream_file": "22120-8.txt",
+      "upstream_sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+      "upstream_commit": "1e7f4c2ef672531d0676159202f2f9e2520e174c",
+      "retrieved": "2026-12-01",
+      "extraction": "scripts/extract_skeat_gp.py ck",
+      "result": {"total": 98, "passed": 71, "failed": 27, "pass_rate": 0.7245, "report": "corpus/chaucer_ck_skeat.report.json"}
+    },
+    {
+      "id": "chaucer-ml-skeat",
+      "file": "corpus/chaucer_ml_skeat.txt",
+      "report": "corpus/chaucer_ml_skeat.report.json",
+      "work": "Geoffrey Chaucer, The Canterbury Tales, Group B, the Man of Law's Introduction, Prologue, Tale and Epilogue (Skeat heads the Epilogue The Shipman's Prologue); Prologue and Tale in rhyme royal",
+      "edition": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #22120)",
+      "rights": "public domain (Chaucer d. 1400; edition 1900)",
+      "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120",
+      "upstream_file": "22120-8.txt",
+      "upstream_sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+      "upstream_commit": "1e7f4c2ef672531d0676159202f2f9e2520e174c",
+      "retrieved": "2026-12-01",
+      "extraction": "scripts/extract_skeat_gp.py ml",
+      "result": {"total": 1190, "passed": 841, "failed": 349, "pass_rate": 0.7067, "report": "corpus/chaucer_ml_skeat.report.json"}
     }
   ],
   "observed_preview_artifacts": [

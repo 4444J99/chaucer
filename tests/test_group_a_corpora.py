@@ -1,4 +1,5 @@
-"""Every committed Group A corpus: provenance, refs, and artefacts equal to fresh renders."""
+"""Every committed Skeat corpus (Group A, and Group B's Man of Law): provenance, refs, forms,
+per-part pass rates, and artefacts equal to fresh renders."""
 
 from __future__ import annotations
 
@@ -28,6 +29,27 @@ TEXTS = [
         "mil",
         "MilP.3109",
     ),
+    (
+        "chaucer-rv-skeat",
+        "chaucer_rv_skeat",
+        [("RvP", 3855, 3920), ("RvT", 3921, 4324)],
+        "rv",
+        "RvP.3855",
+    ),
+    (
+        "chaucer-ck-skeat",
+        "chaucer_ck_skeat",
+        [("CkP", 4325, 4364), ("CkT", 4365, 4422)],
+        "ck",
+        "CkP.4325",
+    ),
+    (
+        "chaucer-ml-skeat",
+        "chaucer_ml_skeat",
+        [("MLI", 1, 98), ("MLP", 99, 133), ("MLT", 134, 1162), ("MLE", 1163, 1190)],
+        "ml",
+        "MLI.1",
+    ),
 ]
 IDS = [t[0] for t in TEXTS]
 
@@ -45,7 +67,7 @@ def test_manifest_lists_exactly_the_committed_texts():
 
 
 @pytest.mark.parametrize(("corpus_id", "stem", "ranges", "section", "start"), TEXTS, ids=IDS)
-def test_refs_are_skeats_group_a_numbers_in_order(corpus_id, stem, ranges, section, start):
+def test_refs_are_skeats_line_numbers_in_order(corpus_id, stem, ranges, section, start):
     lines = corpus.parse_corpus(_path(stem, ".txt").read_bytes(), stem)
     numbered = [ln.ref for ln in lines if re.fullmatch(r"[A-Za-z]+\.\d+", ln.ref)]
     expected = [f"{p}.{n}" for p, first, last in ranges for n in range(first, last + 1)]
@@ -125,7 +147,99 @@ def test_pass_rates_per_text():
         "chaucer-gp-skeat": (674, 860),
         "chaucer-knt-skeat": (1643, 2250),
         "chaucer-mil-skeat": (577, 746),
+        "chaucer-rv-skeat": (351, 470),
+        "chaucer-ck-skeat": (71, 98),
+        "chaucer-ml-skeat": (841, 1190),
     }
+
+
+# part -> (form, passed, total) and, for a stanzaic part, (stanzas, stanzas passing in every line)
+PARTS = {
+    "chaucer_gp_skeat": {"GP": ("heroic_couplet", 674, 860)},
+    "chaucer_knt_skeat": {"KnT": ("heroic_couplet", 1643, 2250)},
+    "chaucer_mil_skeat": {
+        "MilP": ("heroic_couplet", 60, 78),
+        "MilT": ("heroic_couplet", 517, 668),
+    },
+    "chaucer_rv_skeat": {
+        "RvP": ("heroic_couplet", 50, 66),
+        "RvT": ("heroic_couplet", 301, 404),
+    },
+    "chaucer_ck_skeat": {
+        "CkP": ("heroic_couplet", 26, 40),
+        "CkT": ("heroic_couplet", 45, 58),
+    },
+    "chaucer_ml_skeat": {
+        "MLI": ("heroic_couplet", 68, 98),
+        "MLP": ("rhyme_royal", 22, 35, 5, 0),
+        "MLT": ("rhyme_royal", 732, 1029, 147, 11),
+        "MLE": ("heroic_couplet", 19, 28),
+    },
+}
+
+
+@pytest.mark.parametrize(("corpus_id", "stem", "ranges", "section", "start"), TEXTS, ids=IDS)
+def test_pass_rate_per_part(corpus_id, stem, ranges, section, start):
+    report = json.loads(_path(stem, ".report.json").read_text("utf-8"))
+    got = {}
+    for part in report["parts"]:
+        row = (part["form"], part["passed"], part["total"])
+        if "stanzas" in part:
+            row += (part["stanzas"], part["stanzas_all_pass"])
+        got[part["part"]] = row
+        assert part["pass_rate"] == round(part["passed"] / part["total"], 4)
+    assert got == PARTS[stem]
+    assert [(p["first"], p["last"]) for p in report["parts"]] == [
+        (f"{prefix}.{first}", f"{prefix}.{last}") for prefix, first, last in ranges
+    ] or stem == "chaucer_gp_skeat"
+    assert sum(p["total"] for p in report["parts"]) == report["summary"]["total"]
+
+
+def test_man_of_law_rhyme_royal_is_read_in_stanzas():
+    lines = corpus.parse_corpus(_path("chaucer_ml_skeat", ".txt").read_bytes(), "ml")
+    by_ref = {ln.ref: ln for ln in lines}
+    assert by_ref["MLI.98"].form == "heroic_couplet" and by_ref["MLI.98"].stanza is None
+    assert by_ref["MLE.1163"].form == "heroic_couplet" and by_ref["MLE.1163"].stanza is None
+    assert (by_ref["MLP.99"].stanza, by_ref["MLP.99"].stanza_line) == (1, 1)
+    assert (by_ref["MLP.133"].stanza, by_ref["MLP.133"].stanza_line) == (5, 7)
+    assert (by_ref["MLT.134"].stanza, by_ref["MLT.134"].stanza_line) == (1, 1)
+    assert (by_ref["MLT.1162"].stanza, by_ref["MLT.1162"].stanza_line) == (147, 7)
+    # the first stanza of the Tale rhymes ababbcc: companye / trewe / spycerye / hewe / newe /
+    # chaffare / ware; its rhyme pairs follow the scheme, not consecutive rows
+    pairs = [
+        (a.ref, b.ref)
+        for a, b in corpus.rhyme_pairs(lines)
+        if a.ref.startswith("MLT.") and int(a.ref[4:]) < 141
+    ]
+    assert pairs == [
+        ("MLT.134", "MLT.136"),
+        ("MLT.135", "MLT.137"),
+        ("MLT.137", "MLT.138"),
+        ("MLT.139", "MLT.140"),
+    ]
+    report = json.loads(_path("chaucer_ml_skeat", ".report.json").read_text("utf-8"))
+    rows = {r["ref"]: r for r in report["lines"]}
+    assert (rows["MLT.140"]["form"], rows["MLT.140"]["stanza"], rows["MLT.140"]["stanza_line"]) == (
+        "rhyme_royal",
+        1,
+        7,
+    )
+    assert "stanza" not in rows["MLI.1"] and "form" not in rows["MLI.1"]
+
+
+def test_every_rhyme_royal_stanza_ends_in_a_rhyming_couplet():
+    """Lines 6 and 7 of each stanza share their final letters far more often than lines 5 and 6
+    do, which they would not if the stanza count had slipped by a line anywhere."""
+    lines = corpus.parse_corpus(_path("chaucer_ml_skeat", ".txt").read_bytes(), "ml")
+    ends: dict[tuple[str, int], dict[int, str]] = {}
+    for ln in lines:
+        if ln.stanza is not None:
+            word = re.findall(r"[A-Za-zë]+", ln.text)[-1].lower()
+            ends.setdefault((ln.ref.split(".")[0], ln.stanza), {})[ln.stanza_line] = word[-2:]
+    couplet = sum(e[6] == e[7] for e in ends.values())
+    cross = sum(e[5] == e[6] for e in ends.values())
+    assert len(ends) == 152
+    assert couplet >= 140 and cross <= 15
 
 
 def _script():
@@ -218,4 +332,97 @@ def test_extraction_aborts_on_an_unrecorded_misprint():
 def test_extraction_sections_cover_the_committed_texts():
     script = _script()
     assert set(script.SECTIONS) == {section for *_, section, _ in TEXTS}
-    assert {s.first for s in script.SECTIONS.values()} == {1, 859, 3109}
+    assert {s.first for s in script.SECTIONS.values()} == {1, 859, 3109, 3855, 4325}
+    assert script.form_rows("ml") == ["# form: rhyme_royal MLP MLT"]
+    assert script.form_rows("rv") == []
+    ml = _path("chaucer_ml_skeat", ".txt").read_text("utf-8")
+    assert "# form: rhyme_royal MLP MLT" in ml.splitlines()
+
+
+# Group B's layout: a heading switching to a stanzaic part, stanza paragraphs, a margin gloss
+# that pushes a line number onto its own row, and a spurious link quoted in the apparatus.
+STANZA_SAMPLE = """GROUP B.
+
+  Our Hoste sey wel that the brighte sonne
+  The ark of his artificial day had ronne
+
+       *       *       *       *       *
+
+THE TALE OF THE MAN OF LAWE.
+
+  In Surrie whylom dwelte a companye
+  Of chapmen riche, and therto sadde and trewe,                  4
+  That wyde-wher senten her spycerye,
+  Clothes of gold, and satins riche of hewe;
+  Her chaffar was so thrifty and so newe,                     (40)
+  That every wight hath deyntee to chaffare
+  With hem, and eek to sellen hem hir ware.
+
+    4. E. note.
+
+  O foule lust of luxurie! lo, thyn ende!                AUCTOR.
+  10
+  Nat only that thou feyntest mannes minde,
+  And one,
+  And two,
+  And three,
+  And four,
+  And five.
+
+      'Now freendes,' seide our Hoost so dere,
+      'How lyketh you by Iohn the Pardonere?
+
+THE SHIPMANNES TALE.
+"""
+
+
+def _stanza_section(script, **kw):
+    return script.Section(
+        "GROUP B.",
+        "THE SHIPMANNES TALE.",
+        1,
+        "MLI",
+        {"THE TALE OF THE MAN OF LAWE.": "MLT"},
+        drop=frozenset({"'Now freendes,' seide our Hoost so dere,"}),
+        stanzas={"MLT": ("rhyme_royal", 7)},
+        **kw,
+    )
+
+
+def test_extraction_reads_stanzas_wrapped_margin_numbers_and_drops_quoted_links():
+    script = _script()
+    script.SECTIONS["sample"] = _stanza_section(script)
+    try:
+        rows = script.extract(STANZA_SAMPLE, "sample")
+    finally:
+        del script.SECTIONS["sample"]
+    refs = [r for r, _ in rows]
+    assert refs == ["MLI.1", "MLI.2"] + [f"MLT.{n}" for n in range(3, 17)]
+    assert rows[9] == ("MLT.10", "O foule lust of luxurie! lo, thyn ende!")
+    assert all("Freendes" not in t and "freendes" not in t for _, t in rows)
+
+
+def test_extraction_aborts_when_a_paragraph_opens_inside_a_stanza():
+    script = _script()
+    # a paragraph break after the second stanza's second line puts one inside the stanza
+    text = STANZA_SAMPLE.replace("minde,\n  And one,\n", "minde,\n\n  And one,\n")
+    script.SECTIONS["sample"] = _stanza_section(script)
+    try:
+        with pytest.raises(SystemExit, match="inside a stanza at offset 9"):
+            script.extract(text, "sample")
+    finally:
+        del script.SECTIONS["sample"]
+
+
+def test_extraction_aborts_on_a_broken_stanza_count_or_a_missing_dropped_paragraph():
+    script = _script()
+    short = STANZA_SAMPLE.replace("  And five.\n", "")
+    script.SECTIONS["sample"] = _stanza_section(script)
+    try:
+        with pytest.raises(SystemExit, match="whole number of rhyme_royal stanzas"):
+            script.extract(short, "sample")
+        no_link = STANZA_SAMPLE.split("      'Now freendes,'")[0] + "THE SHIPMANNES TALE.\n"
+        with pytest.raises(SystemExit, match="not found"):
+            script.extract(no_link, "sample")
+    finally:
+        del script.SECTIONS["sample"]

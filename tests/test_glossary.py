@@ -16,7 +16,7 @@ from chaucer.corpus import parse_corpus
 from chaucer.middle_english.phonology import WORD_RE, normalize
 
 ROOT = Path(__file__).parent.parent
-TEXTS = {s: ROOT / "corpus" / f"chaucer_{s}_skeat.txt" for s in ("gp", "knt", "mil")}
+TEXTS = {short: ROOT / "corpus" / f"{stem}.txt" for stem, short in reader.STEMS.items()}
 OUT = ROOT / "corpus" / "glossary"
 
 

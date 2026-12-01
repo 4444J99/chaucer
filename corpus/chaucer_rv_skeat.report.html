@@ -1,0 +1,2583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scansion report: chaucer_rv_skeat.txt</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f0; --fg: #2a2520; --muted: #6f665b; --rule: #ddd5c6;
+  --ok: #2f6b3a; --bad: #a3342b; --accent: #7a4a1e; --bar: #b9a88a;
+  --sound: #d6ebd2; --lineend: #cfe0f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a17; --fg: #ebe4d6; --muted: #a39a8b; --rule: #3b362e;
+    --ok: #7fc48b; --bad: #e57f74; --accent: #d9a872; --bar: #6b604b;
+    --sound: #274a2d; --lineend: #23405e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px 64px; background: var(--bg); color: var(--fg);
+  font: 16px/1.5 Georgia, "Iowan Old Style", serif;
+}
+main { max-width: 860px; margin: 0 auto; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
+.meta { color: var(--muted); font-size: 0.85rem; word-break: break-all; }
+.stats { display: flex; flex-wrap: wrap; gap: 24px; margin: 20px 0 8px; }
+.stat b { display: block; font-size: 1.8rem; line-height: 1.1; }
+.stat span { color: var(--muted); font-size: 0.85rem; }
+.meter { height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--ok); }
+.hist { margin: 20px 0; }
+.hist h2, .legend h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.hrow { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.hrow .n { width: 2.5em; text-align: right; color: var(--muted); }
+.hrow .bar { height: 12px; background: var(--bar); border-radius: 2px; }
+.hrow.good .bar { background: var(--ok); }
+.hrow .c { color: var(--muted); }
+.legend { margin: 16px 0; font-size: 0.9rem; }
+.legend span.k { margin-right: 14px; white-space: nowrap; }
+.filters { display: flex; gap: 8px; margin: 20px 0 8px; }
+.filters label {
+  padding: 4px 12px; border: 1px solid var(--rule); border-radius: 14px;
+  cursor: pointer; font-size: 0.9rem;
+}
+#f-all:checked ~ .filters label[for="f-all"],
+#f-pass:checked ~ .filters label[for="f-pass"],
+#f-fail:checked ~ .filters label[for="f-fail"] {
+  background: var(--accent); color: var(--bg); border-color: var(--accent);
+}
+.filters-radio { position: absolute; opacity: 0; pointer-events: none; }
+#f-pass:checked ~ .lines .line.fail { display: none; }
+#f-fail:checked ~ .lines .line.pass { display: none; }
+.line {
+  display: grid; grid-template-columns: 4.6em 8.5em 1fr; gap: 4px 12px;
+  padding: 7px 0; border-top: 1px solid var(--rule); align-items: baseline;
+}
+.ref { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.badge { font-size: 0.8rem; font-weight: bold; white-space: nowrap; }
+.pass .badge { color: var(--ok); }
+.fail .badge { color: var(--bad); }
+.text { font-size: 1.05rem; }
+.reason { grid-column: 3; color: var(--bad); font-size: 0.85rem; }
+.e-sounded { background: var(--sound); border-radius: 2px; }
+.e-lineend { background: var(--lineend); border-radius: 2px; }
+.e-elided { text-decoration: line-through; color: var(--muted); }
+.w-sounded { background: var(--sound); border-radius: 2px; }
+.w-lineend { background: var(--lineend); border-radius: 2px; }
+.w-elided { text-decoration: line-through; color: var(--muted); }
+.parts { margin: 16px 0; font-size: 0.9rem; }
+.parts h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.parts table { border-collapse: collapse; width: 100%; }
+.parts th, .parts td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.scroll { overflow-x: auto; }
+.line.stanza-start { border-top: 3px double var(--rule); margin-top: 10px; }
+.st { display: block; color: var(--muted); font-size: 0.75rem; }
+@media (max-width: 520px) {
+  .line { grid-template-columns: 3.6em 1fr; }
+  .reason { grid-column: 1 / -1; }
+  .text { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body><main>
+<h1>Scansion report: chaucer_rv_skeat.txt</h1>
+<p class="meta">sha256 61c06ff89870c9dd10bbd98e222f4529c3a0365c30e0fa0f7b5f0dcb7833a09c</p>
+<div class="stats">
+<div class="stat"><b>74.68%</b><span>351 of 470 lines pass</span></div>
+<div class="stat"><b>164</b><span>masculine (10)</span></div>
+<div class="stat"><b>187</b><span>feminine (11)</span></div>
+<div class="stat"><b>119</b><span>fail</span></div>
+</div>
+<div class="meter"><i style="width:74.68%"></i></div>
+<div class="parts"><h2>Per part</h2><div class="scroll"><table><thead><tr><th>Part</th><th>Lines</th><th>Form</th><th>Pass</th><th>Rate</th></tr></thead><tbody><tr><td>RvP</td><td>RvP.3855–RvP.3920</td><td>heroic couplet</td><td>50 of 66</td><td>75.76%</td></tr><tr><td>RvT</td><td>RvT.3921–RvT.4324</td><td>heroic couplet</td><td>301 of 404</td><td>74.50%</td></tr></tbody></table></div></div>
+<div class="hist"><h2>Syllables per line</h2>
+<div class="hrow"><span class="n">9</span><span class="bar" style="width:1.2%"></span><span class="c">3</span></div>
+<div class="hrow good"><span class="n">10</span><span class="bar" style="width:66.9%"></span><span class="c">164</span></div>
+<div class="hrow good"><span class="n">11</span><span class="bar" style="width:100.0%"></span><span class="c">245</span></div>
+<div class="hrow"><span class="n">12</span><span class="bar" style="width:21.6%"></span><span class="c">53</span></div>
+<div class="hrow"><span class="n">13</span><span class="bar" style="width:2.0%"></span><span class="c">5</span></div></div>
+<div class="legend"><h2>Final -e</h2><span class="k"><span class="e-sounded">e</span> final -e counted</span><span class="k"><span class="e-elided">e</span> elided before a vowel or weak h</span><span class="k"><span class="e-lineend">e</span> line-final, kept (feminine ending)</span></div>
+<input class="filters-radio" type="radio" name="f" id="f-all" checked>
+<input class="filters-radio" type="radio" name="f" id="f-pass">
+<input class="filters-radio" type="radio" name="f" id="f-fail">
+<div class="filters"><label for="f-all">all</label><label for="f-pass">pass</label><label for="f-fail">fail</label></div>
+<div class="lines">
+<div class="line pass">
+<span class="ref">RvP.3855</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Whan folk had laughen at this nyc<span class="e-sounded" title="final -e counted">e</span> cas</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3856</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Of Absolon and hend<span class="e-sounded" title="final -e counted">e</span> Nicholas,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3857</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Divers<span class="e-sounded" title="final -e counted">e</span> folk diversely they seyd<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3858</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But, for the mor<span class="e-sounded" title="final -e counted">e</span> part, they lough<span class="e-elided" title="final -e elided before a vowel">e</span> and pleyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3859</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ne at this tal<span class="e-elided" title="final -e elided before a vowel">e</span> I saugh no man him grev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3860</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But it were only Osewold the Rev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3861</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">By-caus<span class="e-elided" title="final -e elided before weak h">e</span> he was of carpenteres craft.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3862</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A litel ir<span class="e-elided" title="final -e elided before a vowel">e</span> is in his hert<span class="e-elided" title="final -e elided before a vowel">e</span> y-laft,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3863</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He gan to grucch<span class="e-elided" title="final -e elided before a vowel">e</span> and blamed it a lyt<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3864</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;So theek,&#x27; quod he, &#x27;ful wel coud<span class="e-elided" title="final -e elided before a vowel">e</span> I yow quyt<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3865</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With blering of a proud milleres yë,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3866</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">If that me list<span class="e-sounded" title="final -e counted">e</span> spek<span class="e-elided" title="final -e elided before a vowel">e</span> of ribaudy<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3867</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But ik am old, me list not pley for ag<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3868</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Gras-tym<span class="e-elided" title="final -e elided before a vowel">e</span> is doon, my fodder is now forag<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3869</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This whyt<span class="e-sounded" title="final -e counted">e</span> top wryteth myn<span class="e-elided" title="final -e elided before a vowel">e</span> old<span class="e-sounded" title="final -e counted">e</span> yeres,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3870</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Myn hert<span class="e-elided" title="final -e elided before a vowel">e</span> is al-so mowled as myn<span class="e-sounded" title="final -e counted">e</span> heres,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3871</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But-if I far<span class="e-elided" title="final -e elided before a vowel">e</span> as dooth an open-ers;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3872</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That ilk<span class="e-sounded" title="final -e counted">e</span> fruit is ever leng the wers,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3873</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Til it be roten in mullok or in stree.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3874</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">We old<span class="e-sounded" title="final -e counted">e</span> men, I dred<span class="e-sounded" title="final -e counted">e</span>, so far<span class="e-sounded" title="final -e counted">e</span> we;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3875</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Til we be roten, can we nat be ryp<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3876</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">We hoppen ay, whyl that the world wol pyp<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3877</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">For in our<span class="e-sounded" title="final -e counted">e</span> wil ther stiketh ever a nayl,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3878</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To hav<span class="e-elided" title="final -e elided before a vowel">e</span> an hoor heed and a gren<span class="e-sounded" title="final -e counted">e</span> tayl,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3879</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">As hath a leek; for thogh our might be goon,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3880</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Our wil desireth foli<span class="e-elided" title="final -e elided before a vowel">e</span> ever in oon.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3881</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For whan we may nat doon, than wol we spek<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3882</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Yet in our asshen old<span class="e-elided" title="final -e elided before a vowel">e</span> is fyr y-rek<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3883</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Four<span class="e-sounded" title="final -e counted">e</span> gledes han we, which<span class="e-elided" title="final -e elided before a vowel">e</span> I shal devys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3884</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Avaunting, lying, anger, coveitys<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3885</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thise four<span class="e-sounded" title="final -e counted">e</span> sparkles longen un-to eld<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3886</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Our old<span class="e-sounded" title="final -e counted">e</span> lemes mow<span class="e-sounded" title="final -e counted">e</span> wel been unweld<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3887</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But wil ne shal nat faillen, that is sooth.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3888</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And yet ik hav<span class="e-elided" title="final -e elided before a vowel">e</span> alwey a coltes tooth,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3889</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">As many a yeer as it is passed henn<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3890</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Sin that my tapp<span class="e-elided" title="final -e elided before a vowel">e</span> of lyf bigan to renn<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3891</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For sikerly, whan I was bor<span class="e-elided" title="final -e elided before a vowel">e</span>, anon</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3892</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Deeth drogh the tapp<span class="e-elided" title="final -e elided before a vowel">e</span> of lyf and leet it gon;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3893</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And ever sith hath so the tapp<span class="e-elided" title="final -e elided before a vowel">e</span> y-ronn<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3894</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Til that almost al empty is the tonn<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3895</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The streem of lyf now droppeth on the chimb<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3896</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The sely tong<span class="e-sounded" title="final -e counted">e</span> may wel ring<span class="e-elided" title="final -e elided before a vowel">e</span> and chimb<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3897</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Of wrecchedness<span class="e-sounded" title="final -e counted">e</span> that passed is ful yor<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3898</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">With old<span class="e-sounded" title="final -e counted">e</span> folk, sav<span class="e-sounded" title="final -e counted">e</span> dotag<span class="e-elided" title="final -e elided before a vowel">e</span>, is namor<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3899</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Whan that our host hadd<span class="e-sounded" title="final -e counted">e</span> herd this sermoning,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3900</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He gan to spek<span class="e-elided" title="final -e elided before a vowel">e</span> as lordly as a king;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3901</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He seid<span class="e-sounded" title="final -e counted">e</span>, &#x27;what amounteth al this wit?</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3902</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">What shul we spek<span class="e-elided" title="final -e elided before a vowel">e</span> alday of holy writ?</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3903</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The devel mad<span class="e-elided" title="final -e elided before a vowel">e</span> a rev<span class="e-sounded" title="final -e counted">e</span> for to prech<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3904</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And of a souter a shipman or a lech<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3905</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Sey forth thy tal<span class="e-elided" title="final -e elided before a vowel">e</span>, and tari<span class="e-sounded" title="final -e counted">e</span> nat the tym<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3906</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Lo, Depeford! and it is half-way prym<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3907</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Lo, Grenewich, ther many a shrew<span class="e-elided" title="final -e elided before a vowel">e</span> is inn<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3908</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">It were al tym<span class="e-sounded" title="final -e counted">e</span> thy tal<span class="e-sounded" title="final -e counted">e</span> to biginn<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3909</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Now, sires,&#x27; quod this Osewold the Rev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3910</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;I pray yow all<span class="e-sounded" title="final -e counted">e</span> that ye nat yow grev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3911</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thogh I answer<span class="e-elided" title="final -e elided before a vowel">e</span> and somdel sett<span class="e-elided" title="final -e elided before weak h">e</span> his howv<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvP.3912</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">For leveful is with forc<span class="e-sounded" title="final -e counted">e</span> forc<span class="e-elided" title="final -e elided before a vowel">e</span> of-showv<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3913</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">This dronk<span class="e-sounded" title="final -e counted">e</span> miller<span class="e-elided" title="final -e elided before weak h">e</span> hath y-told us heer,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3914</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">How that bigyled was a carpenteer,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3915</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Peraventur<span class="e-elided" title="final -e elided before a vowel">e</span> in scorn, for I am oon.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3916</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And, by your lev<span class="e-elided" title="final -e elided before a vowel">e</span>, I shal him quyt<span class="e-elided" title="final -e elided before a vowel">e</span> anoon;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3917</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Right in his cherles termes wol I spek<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3918</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">I pray to god his nekk<span class="e-sounded" title="final -e counted">e</span> mot<span class="e-sounded" title="final -e counted">e</span> brek<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3919</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He can wel in myn yë seen a stalk<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvP.3920</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But in his own<span class="e-elided" title="final -e elided before weak h">e</span> he can nat seen a balk<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3921</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">At Trumpington, nat fer fro Cantebrigg<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3922</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther goth a brook and over that a brigg<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3923</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Up-on the which<span class="e-sounded" title="final -e counted">e</span> brook ther stant a mell<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3924</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And this is verray soth that I yow tell<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3925</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">A Miller was ther dwelling many a day;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3926</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">As eny pecok he was proud and gay.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3927</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Pypen he coud<span class="e-elided" title="final -e elided before a vowel">e</span> and fissh<span class="e-elided" title="final -e elided before a vowel">e</span>, and nettes bet<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3928</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And turn<span class="e-sounded" title="final -e counted">e</span> coppes, and wel wrastl<span class="e-elided" title="final -e elided before a vowel">e</span> and shet<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3929</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And by his belt he baar a long panad<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3930</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And of a swerd ful trenchant was the blad<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3931</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">A Ioly popper baar he in his pouch<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3932</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther was no man for peril dorst<span class="e-elided" title="final -e elided before weak h">e</span> him touch<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3933</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">A Sheffeld thwitel baar he in his hos<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3934</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Round was his fac<span class="e-elided" title="final -e elided before a vowel">e</span>, and camus<span class="e-sounded" title="final -e counted">e</span> was his nose.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3935</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">As piled as an ap<span class="e-sounded" title="final -e counted">e</span> was his skull<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3936</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He was a market-beter att<span class="e-sounded" title="final -e counted">e</span> full<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3937</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther dorst<span class="e-sounded" title="final -e counted">e</span> no wight hand up-on him legg<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3938</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That he ne swoor he shold<span class="e-elided" title="final -e elided before a vowel">e</span> anon abegg<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3939</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">A theef he was for soth<span class="e-elided" title="final -e elided before a vowel">e</span> of corn and mel<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3940</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And that a sly, and usaunt for to stel<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3941</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">His nam<span class="e-sounded" title="final -e counted">e</span> was hoten dëynous Simkin.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3942</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">A wyf he hadd<span class="e-elided" title="final -e elided before a vowel">e</span>, y-comen of nobl<span class="e-sounded" title="final -e counted">e</span> kin;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3943</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The person of the toun hir fader was.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3944</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">With hir he yaf ful many a pann<span class="e-elided" title="final -e elided before a vowel">e</span> of bras,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3945</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For that Simkin shold<span class="e-elided" title="final -e elided before a vowel">e</span> in his blood ally<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3946</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">She was y-fostred in a nonnery<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3947</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For Simkin wold<span class="e-sounded" title="final -e counted">e</span> no wyf, as he sayd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3948</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">But she were wel y-norissed and a mayd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3949</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">To saven his estaat of yomanry<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3950</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And she was proud, and pert as is a py<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3951</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A ful fair sight<span class="e-sounded" title="final -e counted">e</span> was it on hem two;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3952</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">On haly-dayes biforn hir wold<span class="e-elided" title="final -e elided before weak h">e</span> he go</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3953</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With his tipet bounden about his heed,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3954</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And she cam after in a gyt<span class="e-elided" title="final -e elided before a vowel">e</span> of reed;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3955</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And Simkin hadd<span class="e-sounded" title="final -e counted">e</span> hosen of the sam<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3956</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther dorst<span class="e-sounded" title="final -e counted">e</span> no wight clepen hir but &#x27;dam<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3957</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Was noon so hardy that went<span class="e-sounded" title="final -e counted">e</span> by the wey<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3958</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That with hir dorst<span class="e-sounded" title="final -e counted">e</span> rag<span class="e-elided" title="final -e elided before a vowel">e</span> or ones pley<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3959</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But-if he wold<span class="e-sounded" title="final -e counted">e</span> be slayn of Simkin</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3960</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With panad<span class="e-elided" title="final -e elided before a vowel">e</span>, or with knyf, or boydekin.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3961</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">For Ialous folk ben perilous evermo,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3962</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Algat<span class="e-sounded" title="final -e counted">e</span> they wold<span class="e-elided" title="final -e elided before weak h">e</span> hir wyves wenden so.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3963</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And eek, for she was somdel smoterlich,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3964</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">She was as dign<span class="e-elided" title="final -e elided before a vowel">e</span> as water in a dich;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3965</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And ful of hoker and of bisemar<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3966</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Hir thought<span class="e-sounded" title="final -e counted">e</span> that a lady shold<span class="e-elided" title="final -e elided before weak h">e</span> hir spar<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3967</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">What for hir kinred<span class="e-elided" title="final -e elided before a vowel">e</span> and hir nortelry<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3968</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That she had lerned in the nonnery<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3969</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A doghter hadd<span class="e-sounded" title="final -e counted">e</span> they bitwix<span class="e-elided" title="final -e elided before weak h">e</span> hem two</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3970</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Of twenty yeer, with-outen any mo,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3971</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Saving<span class="e-elided" title="final -e elided before a vowel">e</span> a child that was of half-yeer ag<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3972</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">In cradel it lay and was a propr<span class="e-sounded" title="final -e counted">e</span> pag<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3973</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">This wench<span class="e-sounded" title="final -e counted">e</span> thikk<span class="e-elided" title="final -e elided before a vowel">e</span> and wel y-growen was,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3974</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With camus<span class="e-sounded" title="final -e counted">e</span> nose and yën grey<span class="e-elided" title="final -e elided before a vowel">e</span> as glas;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3975</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">With buttokes brod<span class="e-elided" title="final -e elided before a vowel">e</span> and brestes round<span class="e-elided" title="final -e elided before a vowel">e</span> and hy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3976</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But right fair was hir heer, I wol nat ly<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3977</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The person of the toun, for she was feir,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3978</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">In purpos was to maken hir his heir</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3979</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Both<span class="e-elided" title="final -e elided before a vowel">e</span> of his catel and his messuag<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3980</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And straung<span class="e-elided" title="final -e elided before weak h">e</span> he mad<span class="e-elided" title="final -e elided before a vowel">e</span> it of hir mariag<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3981</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">His purpos was for to bistow<span class="e-elided" title="final -e elided before weak h">e</span> hir hy<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3982</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">In-to som worthy blood of auncetry<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3983</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For holy chirches good moot been despended</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3984</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">On holy chirches blood, that is descended.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3985</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Therfor<span class="e-elided" title="final -e elided before weak h">e</span> he wold<span class="e-elided" title="final -e elided before weak h">e</span> his holy blood honour<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3986</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Though that he holy chirch<span class="e-sounded" title="final -e counted">e</span> shold<span class="e-sounded" title="final -e counted">e</span> devour<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3987</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Gret soken hath this miller, out of dout<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3988</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">With whet<span class="e-elided" title="final -e elided before a vowel">e</span> and malt of al the land about<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3989</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And namelich<span class="e-sounded" title="final -e counted">e</span> ther was a greet collegg<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3990</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Men clepen the Soler-hall<span class="e-elided" title="final -e elided before a vowel">e</span> at Cantebregg<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3991</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther was hir whet<span class="e-elided" title="final -e elided before a vowel">e</span> and eek hir malt y-ground<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3992</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And on a day it happed, in a stound<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3993</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Sik lay the mauncipl<span class="e-elided" title="final -e elided before a vowel">e</span> on a malady<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3994</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Men wenden wisly that he shold<span class="e-sounded" title="final -e counted">e</span> dy<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3995</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">For which this miller stal both<span class="e-sounded" title="final -e counted">e</span> mel<span class="e-elided" title="final -e elided before a vowel">e</span> and corn</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3996</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">An hundred tym<span class="e-sounded" title="final -e counted">e</span> mor<span class="e-sounded" title="final -e counted">e</span> than biforn;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3997</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For ther-biforn he stal but curteisly,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.3998</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">But now he was a theef outrageously,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.3999</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For which the wardeyn chidd<span class="e-elided" title="final -e elided before a vowel">e</span> and mad<span class="e-sounded" title="final -e counted">e</span> far<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4000</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">But ther-of sett<span class="e-sounded" title="final -e counted">e</span> the miller nat a tar<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4001</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He craketh boost, and swoor it was nat so.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4002</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Than were ther yong<span class="e-sounded" title="final -e counted">e</span> povr<span class="e-sounded" title="final -e counted">e</span> clerkes two,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4003</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That dwelten in this hall<span class="e-elided" title="final -e elided before a vowel">e</span>, of which I sey<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4004</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Testif they were, and lusty for to pley<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4005</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And, only for hir mirth<span class="e-elided" title="final -e elided before a vowel">e</span> and revelry<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4006</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Up-on the wardeyn bisily they cry<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4007</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To yeve hem lev<span class="e-sounded" title="final -e counted">e</span> but a litel stound<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4008</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To goon to mill<span class="e-elided" title="final -e elided before a vowel">e</span> and seen hir corn y-ground<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4009</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And hardily, they dorst<span class="e-sounded" title="final -e counted">e</span> ley<span class="e-elided" title="final -e elided before weak h">e</span> hir nekk<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4010</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The miller shold nat stel<span class="e-elided" title="final -e elided before weak h">e</span> hem half a pekk<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4011</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of corn by sleight<span class="e-sounded" title="final -e counted">e</span>, ne by forc<span class="e-elided" title="final -e elided before weak h">e</span> hem rev<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4012</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And at the last<span class="e-sounded" title="final -e counted">e</span> the wardeyn yaf hem lev<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4013</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Iohn hight that oon, and Aleyn hight that other;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4014</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of o toun were they born, that hight<span class="e-sounded" title="final -e counted">e</span> Strother,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4015</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Fer in the north, I can nat tell<span class="e-sounded" title="final -e counted">e</span> wher<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4016</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This Aleyn maketh redy al his ger<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4017</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And on an hors the sak he cast<span class="e-elided" title="final -e elided before a vowel">e</span> anon.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4018</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Forth goth Aleyn the clerk, and also Iohn,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4019</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">With good swerd and with bokeler by hir syd<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4020</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Iohn knew the wey, hem neded<span class="e-sounded" title="final -e counted">e</span> no gyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4021</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And at the mill<span class="e-sounded" title="final -e counted">e</span> the sak adoun he layth.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4022</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Aleyn spak first, &#x27;al hayl, Symond, y-fayth;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4023</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">How fares thy fair<span class="e-sounded" title="final -e counted">e</span> doghter and thy wyf?&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4024</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Aleyn! welcome,&#x27; quod Simkin, &#x27;by my lyf,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4025</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And Iohn also, how now, what do ye heer?&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4026</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;Symond,&#x27; quod Iohn, &#x27;by god, ned<span class="e-sounded" title="final -e counted">e</span> has na peer;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4027</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Him boës serv<span class="e-elided" title="final -e elided before weak h">e</span> him-selv<span class="e-sounded" title="final -e counted">e</span> that has na swayn,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4028</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Or elles he is a fool, as clerkes sayn.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4029</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">Our mancipl<span class="e-elided" title="final -e elided before a vowel">e</span>, I hope he wil be deed,</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4030</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Swa werkes ay the wanges in his heed.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4031</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And forthy is I com<span class="e-elided" title="final -e elided before a vowel">e</span>, and eek Alayn,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4032</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">To grind<span class="e-elided" title="final -e elided before a vowel">e</span> our corn and cari<span class="e-elided" title="final -e elided before a vowel">e</span> it ham agayn;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4033</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">I pray yow sped<span class="e-elided" title="final -e elided before a vowel">e</span> us hethen that ye may.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4034</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;It shal be doon,&#x27; quod Simkin, &#x27;by my fay;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4035</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">What wol ye doon whyl that it is in hand<span class="e-lineend" title="line-final -e kept">e</span>?&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4036</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;By god, right by the hoper wil I stand<span class="e-lineend" title="line-final -e kept">e</span>,&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4037</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Quod Iohn, &#x27;and se how that the corn gas in;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4038</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Yet saugh I never, by my fader kin,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4039</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">How that the hoper wagges til and fra.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4040</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Aleyn answerd<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;Iohn, and wiltow swa,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4041</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Than wil I be byneth<span class="e-sounded" title="final -e counted">e</span>, by my croun,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4042</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And se how that the mel<span class="e-sounded" title="final -e counted">e</span> falles doun</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4043</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">In-to the trough; that sal be my disport.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4044</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">For Iohn, in faith, I may been of your sort;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4045</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">I is as ill<span class="e-elided" title="final -e elided before a vowel">e</span> a miller as ar<span class="e-sounded" title="final -e counted">e</span> ye.&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4046</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">This miller smyled of hir nycetee,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4047</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And thoght<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;al this nis doon but for a wyl<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4048</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">They wen<span class="e-sounded" title="final -e counted">e</span> that no man may hem bigyl<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4049</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But, by my thrift, yet shal I bler<span class="e-elided" title="final -e elided before weak h">e</span> hir yë</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4050</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For al the sleight<span class="e-elided" title="final -e elided before a vowel">e</span> in hir philosophy<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4051</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The mor<span class="e-sounded" title="final -e counted">e</span> queynt<span class="e-sounded" title="final -e counted">e</span> crekes that they mak<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4052</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The mor<span class="e-sounded" title="final -e counted">e</span> wol I stel<span class="e-sounded" title="final -e counted">e</span> whan I tak<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4053</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">In sted<span class="e-elided" title="final -e elided before a vowel">e</span> of flour, yet wol I yeve hem bren.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4054</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&quot;The grettest<span class="e-sounded" title="final -e counted">e</span> clerkes been noght the wysest men,&quot;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4055</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">As whylom to the wolf thus spak the mar<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4056</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of al hir art I count<span class="e-sounded" title="final -e counted">e</span> noght a tar<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4057</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Out at the dor<span class="e-elided" title="final -e elided before weak h">e</span> he gooth ful prively,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4058</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Whan that he saugh his tym<span class="e-sounded" title="final -e counted">e</span>, softely;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4059</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He loketh up and doun til he hath found<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4060</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The clerkes hors, ther as it stood y-bound<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4061</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Bihind<span class="e-sounded" title="final -e counted">e</span> the mill<span class="e-elided" title="final -e elided before a vowel">e</span>, under a levesel;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4062</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And to the hors he gooth him fair<span class="e-elided" title="final -e elided before a vowel">e</span> and wel;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4063</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He strepeth of the brydel right anon.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4064</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And whan the hors was loos, he ginneth gon</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4065</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Toward the fen, ther wild<span class="e-sounded" title="final -e counted">e</span> mares renn<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4066</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Forth with wehee, thurgh thikk<span class="e-elided" title="final -e elided before a vowel">e</span> and thurgh thenn<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4067</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This miller gooth agayn, no word he seyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4068</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But dooth his not<span class="e-elided" title="final -e elided before a vowel">e</span>, and with the clerkes pleyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4069</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Til that hir corn was fair<span class="e-elided" title="final -e elided before a vowel">e</span> and wel y-ground<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4070</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And whan the mel<span class="e-elided" title="final -e elided before a vowel">e</span> is sakked and y-bound<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4071</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">This Iohn goth out and fynt his hors away,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4072</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And gan to cry<span class="e-sounded" title="final -e counted">e</span> &#x27;harrow&#x27; and &#x27;weylaway!</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4073</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Our hors is lorn! Alayn, for goddes banes,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4074</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Step on thy feet, com out, man, al at anes!</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4075</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Allas, our wardeyn has his palfrey lorn.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4076</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">This Aleyn al forgat, both<span class="e-sounded" title="final -e counted">e</span> mel<span class="e-elided" title="final -e elided before a vowel">e</span> and corn,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4077</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Al was out of his mynd<span class="e-elided" title="final -e elided before weak h">e</span> his housbondry<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4078</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;What? whilk way is he geen?&#x27; he gan to cry<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4079</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The wyf cam leping inward with a ren,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4080</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">She seyd<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;allas! your hors goth to the fen</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4081</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">With wild<span class="e-sounded" title="final -e counted">e</span> mares, as fast<span class="e-elided" title="final -e elided before a vowel">e</span> as he may go.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4082</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Unthank com<span class="e-elided" title="final -e elided before a vowel">e</span> on his hand that bond him so,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4083</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And he that bettr<span class="e-sounded" title="final -e counted">e</span> shold<span class="e-elided" title="final -e elided before weak h">e</span> han knit the reyn<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4084</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;Allas,&#x27; quod Iohn, &#x27;Aleyn, for Cristes peyn<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4085</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Lay doun thy swerd, and I wil myn alswa;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4086</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">I is ful wight, god waat, as is a raa;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4087</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">By goddes hert<span class="e-elided" title="final -e elided before weak h">e</span> he sal nat scap<span class="e-elided" title="final -e elided before a vowel">e</span> us bath<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4088</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Why nadstow pit the capul in the lath<span class="e-lineend" title="line-final -e kept">e</span>?</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4089</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Il-hayl, by god, Aleyn, thou is a fonn<span class="e-lineend" title="line-final -e kept">e</span>!&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4090</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This sely clerkes han ful fast<span class="e-elided" title="final -e elided before a vowel">e</span> y-ronn<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4091</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">To-ward the fen, both<span class="e-elided" title="final -e elided before a vowel">e</span> Aleyn and eek Iohn.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4092</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And whan the miller saugh that they were gon,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4093</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He half a busshel of hir flour hath tak<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4094</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And bad his wyf go kned<span class="e-elided" title="final -e elided before a vowel">e</span> it in a cak<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4095</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He seyd<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;I trow<span class="e-sounded" title="final -e counted">e</span> the clerkes were aferd;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4096</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Yet can a miller mak<span class="e-elided" title="final -e elided before a vowel">e</span> a clerkes berd</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4097</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For al his art; now lat hem goon hir wey<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4098</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Lo wher they goon, ye, lat the children pley<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4099</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">They get<span class="e-elided" title="final -e elided before weak h">e</span> him nat so lightly, by my croun!&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4100</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thise sely clerkes rennen up and doun</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4101</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">With &#x27;keep, keep, stand, stand, Iossa, warderer<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4102</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ga whistl<span class="e-sounded" title="final -e counted">e</span> thou, and I shal kep<span class="e-elided" title="final -e elided before weak h">e</span> him her<span class="e-lineend" title="line-final -e kept">e</span>!&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4103</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But shortly, til that it was verray night,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4104</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">They coud<span class="e-sounded" title="final -e counted">e</span> nat, though they do al hir might,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4105</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Hir capul cacch<span class="e-elided" title="final -e elided before weak h">e</span>, he ran alwey so fast<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4106</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Til in a dich they caught<span class="e-elided" title="final -e elided before weak h">e</span> him att<span class="e-sounded" title="final -e counted">e</span> last<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4107</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Wery and weet, as best<span class="e-elided" title="final -e elided before a vowel">e</span> is in the reyn,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4108</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Comth sely Iohn, and with him comth Aleyn.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4109</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;Allas,&#x27; quod Iohn, &#x27;the day that I was born!</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4110</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Now ar<span class="e-sounded" title="final -e counted">e</span> we driv<span class="e-sounded" title="final -e counted">e</span> til hething and til scorn.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4111</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Our corn is stol<span class="e-sounded" title="final -e counted">e</span>, men wil us foles call<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4112</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Bath<span class="e-sounded" title="final -e counted">e</span> the wardeyn and our felawes all<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4113</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And namely the miller; weylaway!&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4114</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Thus pleyneth Iohn as he goth by the way</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4115</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Toward the mill<span class="e-elided" title="final -e elided before a vowel">e</span>, and Bayard in his hond.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4116</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The miller sitting by the fyr he fond,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4117</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">For it was night, and forther might<span class="e-sounded" title="final -e counted">e</span> they noght;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4118</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But, for the lov<span class="e-elided" title="final -e elided before a vowel">e</span> of god, they him bisoght</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4119</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Of herberw<span class="e-elided" title="final -e elided before a vowel">e</span> and of es<span class="e-elided" title="final -e elided before a vowel">e</span>, as for hir peny.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4120</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">The miller seyd<span class="e-elided" title="final -e elided before a vowel">e</span> agayn, &#x27;if ther be eny,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4121</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Swich as it is, yet shal ye hav<span class="e-sounded" title="final -e counted">e</span> your part.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4122</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Myn hous is streit, but ye han lerned art;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4123</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Ye conn<span class="e-sounded" title="final -e counted">e</span> by argumentes mak<span class="e-elided" title="final -e elided before a vowel">e</span> a plac<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4124</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">A myl<span class="e-sounded" title="final -e counted">e</span> brood of twenty foot of spac<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4125</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Lat see now if this plac<span class="e-sounded" title="final -e counted">e</span> may suffys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4126</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Or mak<span class="e-elided" title="final -e elided before a vowel">e</span> it roum with spech<span class="e-elided" title="final -e elided before a vowel">e</span>, as is your<span class="e-sounded" title="final -e counted">e</span> gys<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4127</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Now, Symond,&#x27; seyd<span class="e-elided" title="final -e elided before a vowel">e</span> Iohn, &#x27;by seint Cutberd,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4128</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ay is thou mery, and this is fair<span class="e-elided" title="final -e elided before a vowel">e</span> answerd.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4129</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">I hav<span class="e-sounded" title="final -e counted">e</span> herd seyd, man sal taa of twa thinges</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4130</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">Slyk as he fyndes, or taa slyk as he bringes.</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4131</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">But specially, I pray thee, host<span class="e-sounded" title="final -e counted">e</span> der<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4132</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Get us som met<span class="e-elided" title="final -e elided before a vowel">e</span> and drink<span class="e-elided" title="final -e elided before a vowel">e</span>, and mak<span class="e-elided" title="final -e elided before a vowel">e</span> us cher<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4133</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And we wil payen trewely att<span class="e-sounded" title="final -e counted">e</span> full<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4134</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">With empty hand men may na haukes tull<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4135</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Lo her<span class="e-elided" title="final -e elided before a vowel">e</span> our silver, redy for to spend<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4136</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This miller in-to toun his doghter send<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4137</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For al<span class="e-elided" title="final -e elided before a vowel">e</span> and breed, and rosted hem a goos,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4138</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And bond hir hors, it shold<span class="e-sounded" title="final -e counted">e</span> nat gon loos;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4139</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And in his own<span class="e-sounded" title="final -e counted">e</span> chambr<span class="e-elided" title="final -e elided before weak h">e</span> hem mad<span class="e-elided" title="final -e elided before a vowel">e</span> a bed</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4140</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With shetes and with chalons fair<span class="e-elided" title="final -e elided before a vowel">e</span> y-spred,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4141</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Noght from his own<span class="e-sounded" title="final -e counted">e</span> bed ten foot or twelv<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4142</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">His doghter hadd<span class="e-elided" title="final -e elided before a vowel">e</span> a bed, al by hir-selv<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4143</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Right in the sam<span class="e-sounded" title="final -e counted">e</span> chambr<span class="e-sounded" title="final -e counted">e</span>, by and by;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4144</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">It might<span class="e-sounded" title="final -e counted">e</span> be no bet, and caus<span class="e-sounded" title="final -e counted">e</span> why,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4145</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther was no roumer herberw<span class="e-elided" title="final -e elided before a vowel">e</span> in the plac<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4146</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">They soupen and they spek<span class="e-elided" title="final -e elided before weak h">e</span>, hem to solac<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4147</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And drinken ever strong al<span class="e-elided" title="final -e elided before a vowel">e</span> att<span class="e-sounded" title="final -e counted">e</span> best<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4148</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">About<span class="e-sounded" title="final -e counted">e</span> midnight went<span class="e-sounded" title="final -e counted">e</span> they to rest<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4149</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Wel hath this miller vernisshed his heed;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4150</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ful pal<span class="e-elided" title="final -e elided before weak h">e</span> he was for-dronken, and nat reed.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4151</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He yexeth, and he speketh thurgh the nose</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4152</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">As he were on the quakk<span class="e-elided" title="final -e elided before a vowel">e</span>, or on the pos<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4153</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To bedd<span class="e-elided" title="final -e elided before weak h">e</span> he gooth, and with him goth his wyf.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4154</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">As any Iay she light was and Iolyf,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4155</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">So was hir Ioly whistl<span class="e-sounded" title="final -e counted">e</span> wel y-wet.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4156</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The cradel at hir beddes feet is set,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4157</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To rokken, and to yeve the child to souk<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4158</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And whan that dronken al was in the crouk<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4159</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To bedd<span class="e-sounded" title="final -e counted">e</span> went the doghter right anon;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4160</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">To bedd<span class="e-sounded" title="final -e counted">e</span> gooth Aleyn and also Iohn;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4161</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther nas na mor<span class="e-elided" title="final -e elided before weak h">e</span>, hem neded<span class="e-sounded" title="final -e counted">e</span> no dwal<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4162</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This miller hath so wisly bibbed al<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4163</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That as an hors he snorteth in his sleep,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4164</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ne of his tayl bihind<span class="e-elided" title="final -e elided before weak h">e</span> he took no keep.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4165</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">His wyf bar him a burdon, a ful strong,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4166</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Men might<span class="e-elided" title="final -e elided before weak h">e</span> hir routing her<span class="e-sounded" title="final -e counted">e</span> two furlong;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4167</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The wench<span class="e-sounded" title="final -e counted">e</span> routeth eek _par company<span class="e-lineend" title="line-final -e kept">e</span>_.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4168</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Aleyn the clerk, that herd this melody<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4169</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">He poked Iohn, and seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;slepestow?</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4170</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">Herdestow ever slyk a sang er now?</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4171</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Lo, whilk a complin<span class="e-elided" title="final -e elided before a vowel">e</span> is y-mel hem all<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4172</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">A wild<span class="e-sounded" title="final -e counted">e</span> fyr up-on thair bodyes fall<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4173</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">Wha herkned ever slyk a ferly thing?</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4174</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Ye, they sal hav<span class="e-sounded" title="final -e counted">e</span> the flour of il ending.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4175</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This lang<span class="e-sounded" title="final -e counted">e</span> night ther tydes me na rest<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4176</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But yet, na fors; al sal be for the best<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4177</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For Iohn,&#x27; seyd<span class="e-elided" title="final -e elided before weak h">e</span> he, &#x27;als ever moot I thryv<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4178</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">If that I may, yon wench<span class="e-sounded" title="final -e counted">e</span> wil I swyv<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4179</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Som esement has law<span class="e-elided" title="final -e elided before a vowel">e</span> y-shapen us;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4180</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">For Iohn, ther is a law<span class="e-sounded" title="final -e counted">e</span> that says thus,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4181</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That gif a man in a point be y-greved,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4182</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That in another he sal be releved.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4183</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Our corn is stoln, shortly, it is na nay,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4184</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And we han had an il fit al this day.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4185</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And sin I sal hav<span class="e-sounded" title="final -e counted">e</span> neen amendement,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4186</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Agayn my los I wil hav<span class="e-elided" title="final -e elided before a vowel">e</span> esement.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4187</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">By goddes saul<span class="e-elided" title="final -e elided before a vowel">e</span>, it sal neen other be!&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4188</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">This Iohn answerd<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;Alayn, avys<span class="e-sounded" title="final -e counted">e</span> thee,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4189</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">The miller is a perilous man,&#x27; he seyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4190</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;And gif that he out of his sleep abreyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4191</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He might<span class="e-sounded" title="final -e counted">e</span> doon us bath<span class="e-elided" title="final -e elided before a vowel">e</span> a vileiny<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4192</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Aleyn answerd<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;I count him nat a fly<span class="e-lineend" title="line-final -e kept">e</span>;&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4193</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And up he rist, and by the wench<span class="e-elided" title="final -e elided before weak h">e</span> he crept<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4194</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This wench<span class="e-sounded" title="final -e counted">e</span> lay upright, and fast<span class="e-sounded" title="final -e counted">e</span> slept<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4195</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Til he so ny was, er she might<span class="e-elided" title="final -e elided before a vowel">e</span> espy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4196</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That it had been to lat<span class="e-sounded" title="final -e counted">e</span> for to cry<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4197</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And shortly for to seyn, they were at on;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4198</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Now pley, Aleyn! for I wol spek<span class="e-elided" title="final -e elided before a vowel">e</span> of Iohn.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4199</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">This Iohn lyth still<span class="e-elided" title="final -e elided before a vowel">e</span> a furlong-wey or two,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4200</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And to him-self he maketh routh<span class="e-elided" title="final -e elided before a vowel">e</span> and wo:</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4201</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;Allas!&#x27; quod he, &#x27;this is a wikked Iap<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4202</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Now may I seyn that I is but an ap<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4203</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Yet has my felaw<span class="e-sounded" title="final -e counted">e</span> som-what for his harm;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4204</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">He has the milleris doghter in his arm.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4205</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He auntred him, and has his nedes sped,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4206</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And I ly<span class="e-elided" title="final -e elided before a vowel">e</span> as a draf-sek in my bed;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4207</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And when this Iap<span class="e-elided" title="final -e elided before a vowel">e</span> is tald another day,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4208</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">I sal been hald<span class="e-elided" title="final -e elided before a vowel">e</span> a daf, a cokenay!</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4209</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">I wil arys<span class="e-elided" title="final -e elided before a vowel">e</span>, and auntr<span class="e-elided" title="final -e elided before a vowel">e</span> it, by my fayth!</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4210</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&quot;Unhardy is unsely,&quot; thus men sayth.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4211</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And up he roos and softely he went<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4212</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Un-to the cradel, and in his hand it hent<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4213</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And baar it soft<span class="e-elided" title="final -e elided before a vowel">e</span> un-to his beddes feet.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4214</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Son<span class="e-elided" title="final -e elided before a vowel">e</span> after this the wyf hir routing leet,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4215</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And gan awak<span class="e-elided" title="final -e elided before a vowel">e</span>, and went<span class="e-elided" title="final -e elided before weak h">e</span> hir out to piss<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4216</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And cam agayn, and gan hir cradel miss<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4217</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And groped heer and ther, but she fond noon.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4218</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Allas!&#x27; quod she, &#x27;I hadd<span class="e-elided" title="final -e elided before a vowel">e</span> almost misgoon;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4219</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">I hadd<span class="e-elided" title="final -e elided before a vowel">e</span> almost gon to the clerkes bed.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4220</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">By, _benedicit<span class="e-sounded" title="final -e counted">e</span>!_ thann<span class="e-elided" title="final -e elided before weak h">e</span> hadd<span class="e-elided" title="final -e elided before a vowel">e</span> I foul<span class="e-elided" title="final -e elided before a vowel">e</span> y-sped:&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4221</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And forth she gooth til she the cradel fond.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4222</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">She gropeth alwey forther with hir hond,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4223</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And fond the bed, and thoght<span class="e-sounded" title="final -e counted">e</span> noght but good,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4224</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">By-caus<span class="e-sounded" title="final -e counted">e</span> that the cradel by it stood,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4225</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And nist<span class="e-sounded" title="final -e counted">e</span> wher she was, for it was derk;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4226</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But fair<span class="e-elided" title="final -e elided before a vowel">e</span> and wel she creep in to the clerk,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4227</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And lyth ful still<span class="e-elided" title="final -e elided before a vowel">e</span>, and wold<span class="e-elided" title="final -e elided before weak h">e</span> han caught a sleep.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4228</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">With-inn<span class="e-elided" title="final -e elided before a vowel">e</span> a whyl this Iohn the clerk up leep,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4229</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And on this god<span class="e-sounded" title="final -e counted">e</span> wyf he leyth on sor<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4230</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">So mery a fit ne hadd<span class="e-sounded" title="final -e counted">e</span> she nat ful yor<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4231</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He priketh hard<span class="e-elided" title="final -e elided before a vowel">e</span> and dep<span class="e-elided" title="final -e elided before a vowel">e</span> as he were mad.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4232</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">This Ioly lyf han thise two clerkes lad</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4233</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Til that the thridd<span class="e-sounded" title="final -e counted">e</span> cok bigan to sing<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4234</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Aleyn wex wery in the dawening<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4235</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For he had swonken al the long<span class="e-sounded" title="final -e counted">e</span> night;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4236</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;far wel, Malin, swet<span class="e-sounded" title="final -e counted">e</span> wight!</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4237</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The day is com<span class="e-elided" title="final -e elided before a vowel">e</span>, I may no lenger byd<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4238</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But evermo, wher so I go or ryd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4239</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">I is thyn awen clerk, swa hav<span class="e-elided" title="final -e elided before a vowel">e</span> I seel!&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4240</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Now der<span class="e-sounded" title="final -e counted">e</span> lemman,&#x27; quod she, &#x27;go, far weel!</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4241</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But er thou go, o thing I wol thee tell<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4242</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Whan that thou wendest homward by the mell<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4243</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Right at the entree of the dor<span class="e-sounded" title="final -e counted">e</span> bihind<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4244</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou shalt a cak<span class="e-elided" title="final -e elided before a vowel">e</span> of half a busshel find<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4245</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That was y-maked of thyn own<span class="e-sounded" title="final -e counted">e</span> mel<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4246</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Which that I heelp my fader for to stel<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4247</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And, god<span class="e-sounded" title="final -e counted">e</span> lemman, god thee sav<span class="e-elided" title="final -e elided before a vowel">e</span> and kep<span class="e-lineend" title="line-final -e kept">e</span>!&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4248</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And with that word almost she gan to wep<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4249</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Aleyn up-rist, and thought<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;er that it daw<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4250</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">I wol go crepen in by my felaw<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4251</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And fond the cradel with his hand anon,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4252</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;By god,&#x27; thoght<span class="e-elided" title="final -e elided before weak h">e</span> he, &#x27;al wrang I hav<span class="e-sounded" title="final -e counted">e</span> misgon;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4253</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Myn heed is toty of my swink to-night,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4254</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That maketh me that I go nat aright.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4255</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">I woot wel by the cradel, I hav<span class="e-sounded" title="final -e counted">e</span> misgo,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4256</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Heer lyth the miller and his wyf also.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4257</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And forth he goth, a twenty devel way,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4258</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Un-to the bed ther-as the miller lay.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4259</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">He wend<span class="e-elided" title="final -e elided before weak h">e</span> hav<span class="e-sounded" title="final -e counted">e</span> cropen by his felaw<span class="e-elided" title="final -e elided before a vowel">e</span> Iohn;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4260</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And by the miller in he creep anon,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4261</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And caught<span class="e-sounded" title="final -e counted">e</span> hym by the nekk<span class="e-elided" title="final -e elided before a vowel">e</span>, and soft<span class="e-elided" title="final -e elided before weak h">e</span> he spak:</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4262</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">He seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;thou, Iohn, thou swynes-heed, awak</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4263</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For Cristes saul<span class="e-elided" title="final -e elided before a vowel">e</span>, and heer a nobl<span class="e-sounded" title="final -e counted">e</span> gam<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4264</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">For by that lord that called is seint Iam<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4265</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">As I hav<span class="e-sounded" title="final -e counted">e</span> thryes, in this short<span class="e-sounded" title="final -e counted">e</span> night,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4266</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Swyved the milleres doghter bolt-upright,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4267</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Whyl thow hast as a coward been agast.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4268</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Ye, fals<span class="e-sounded" title="final -e counted">e</span> harlot,&#x27; quod the miller, &#x27;hast?</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4269</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A! fals<span class="e-sounded" title="final -e counted">e</span> traitour! fals<span class="e-sounded" title="final -e counted">e</span> clerk!&#x27; quod he,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4270</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Thou shalt be deed, by goddes dignitee!</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4271</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Who dorst<span class="e-sounded" title="final -e counted">e</span> be so bold to disparag<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4272</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">My doghter, that is com<span class="e-elided" title="final -e elided before a vowel">e</span> of swich linag<span class="e-lineend" title="line-final -e kept">e</span>?&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4273</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And by the throt<span class="e-sounded" title="final -e counted">e</span>-boll<span class="e-elided" title="final -e elided before weak h">e</span> he caught<span class="e-elided" title="final -e elided before a vowel">e</span> Alayn.</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4274</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And he hent<span class="e-sounded" title="final -e counted">e</span> hym despitously agayn,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4275</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And on the nose he smoot him with his fest.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4276</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Doun ran the blody streem up-on his brest;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4277</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And in the floor, with nose and mouth to-brok<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4278</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">They walw<span class="e-elided" title="final -e elided before a vowel">e</span> as doon two pigges in a pok<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4279</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And up they goon, and doun agayn anon,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4280</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Til that the miller sporned at a stoon,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4281</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And doun he fil bakward up-on his wyf,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4282</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That wist<span class="e-sounded" title="final -e counted">e</span> no-thing of this nyc<span class="e-sounded" title="final -e counted">e</span> stryf;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4283</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For she was fall<span class="e-elided" title="final -e elided before a vowel">e</span> aslep<span class="e-elided" title="final -e elided before a vowel">e</span> a lyt<span class="e-sounded" title="final -e counted">e</span> wight</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4284</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">With Iohn the clerk, that waked hadd<span class="e-elided" title="final -e elided before a vowel">e</span> al night.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4285</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And with the fal, out of hir sleep she breyd<span class="e-lineend" title="line-final -e kept">e</span>--</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4286</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Help, holy croys of Bromeholm,&#x27; she seyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4287</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">_In manus tuas!_ lord, to thee I call<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4288</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Awak, Symond! the feend is on us fall<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4289</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Myn hert<span class="e-elided" title="final -e elided before a vowel">e</span> is broken, help, I nam but deed;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4290</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Ther<span class="e-sounded" title="final -e counted">e</span> lyth oon up my womb<span class="e-elided" title="final -e elided before a vowel">e</span> and up myn heed;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4291</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Help, Simkin, for the fals<span class="e-sounded" title="final -e counted">e</span> clerkes fight<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4292</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">This Iohn stert<span class="e-elided" title="final -e elided before a vowel">e</span> up as fast<span class="e-elided" title="final -e elided before a vowel">e</span> as ever he might<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4293</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And graspeth by the walles to and fro,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4294</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To find<span class="e-elided" title="final -e elided before a vowel">e</span> a staf; and she stert<span class="e-elided" title="final -e elided before a vowel">e</span> up also,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4295</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And knew the estres bet than did<span class="e-sounded" title="final -e counted">e</span> this Iohn,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4296</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And by the wal a staf she fond, anon,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4297</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And saugh a litel shimering of a light,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4298</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For at an hol<span class="e-elided" title="final -e elided before a vowel">e</span> in shoon the mon<span class="e-sounded" title="final -e counted">e</span> bright;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4299</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And by that light she saugh hem both<span class="e-sounded" title="final -e counted">e</span> two,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4300</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But sikerly she nist<span class="e-sounded" title="final -e counted">e</span> who was who,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4301</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But as she saugh a whyt thing in hir yë.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4302</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And whan she gan the whyt<span class="e-sounded" title="final -e counted">e</span> thing espy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4303</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">She wend<span class="e-sounded" title="final -e counted">e</span> the clerk hadd<span class="e-sounded" title="final -e counted">e</span> wered a volupeer.</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4304</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And with the staf she drough ay neer and neer,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4305</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And wend<span class="e-elided" title="final -e elided before weak h">e</span> han hit this Aleyn at the full<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4306</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And smoot the miller on the pyled skull<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4307</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That doun he gooth and cryd<span class="e-sounded" title="final -e counted">e</span>, &#x27;harrow! I dy<span class="e-lineend" title="line-final -e kept">e</span>!&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4308</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thise clerkes bet<span class="e-elided" title="final -e elided before weak h">e</span> him weel and let<span class="e-elided" title="final -e elided before weak h">e</span> him ly<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4309</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And greythen hem, and tok<span class="e-elided" title="final -e elided before weak h">e</span> hir hors anon,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4310</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And eek hir mel<span class="e-elided" title="final -e elided before a vowel">e</span>, and on hir wey they gon.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4311</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And at the mill<span class="e-sounded" title="final -e counted">e</span> yet they tok<span class="e-elided" title="final -e elided before weak h">e</span> hir cak<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4312</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of half a busshel flour, ful wel y-bak<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4313</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thus is the proud<span class="e-sounded" title="final -e counted">e</span> miller wel y-bet<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4314</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And hath y-lost the grinding of the whet<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4315</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And payed for the soper every-deel</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4316</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Of Aleyn and of Iohn, that bett<span class="e-elided" title="final -e elided before weak h">e</span> him weel.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4317</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">His wyf is swyved, and his doghter als;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4318</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Lo, swich it is a miller to be fals!</span>
+</div>
+<div class="line fail">
+<span class="ref">RvT.4319</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And therfor<span class="e-sounded" title="final -e counted">e</span> this proverb<span class="e-elided" title="final -e elided before a vowel">e</span> is seyd ful sooth,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4320</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Him thar nat wen<span class="e-sounded" title="final -e counted">e</span> wel that yvel dooth;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4321</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A gylour shal him-self bigyled be.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4322</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And God, that sitteth heigh<span class="e-elided" title="final -e elided before a vowel">e</span> in magestee,</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4323</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Sav<span class="e-elided" title="final -e elided before a vowel">e</span> al this company<span class="e-sounded" title="final -e counted">e</span> gret<span class="e-elided" title="final -e elided before a vowel">e</span> and smal<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line pass">
+<span class="ref">RvT.4324</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thus hav<span class="e-elided" title="final -e elided before a vowel">e</span> I quit the miller in my tal<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+</div>
+</main></body>
+</html>
