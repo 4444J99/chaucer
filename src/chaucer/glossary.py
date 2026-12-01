@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
@@ -163,6 +164,30 @@ def describe(entry: dict[str, Any]) -> str:
 def gloss_map(glossary: dict[str, Any]) -> dict[str, str]:
     """``form -> description`` for every glossed form (for the reader pages)."""
     return {e["form"]: describe(e) for e in glossary["entries"] if e["status"] == SEEDED}
+
+
+_COMMA_OUTSIDE_PARENS = re.compile(r",\s*(?![^()]*\))")
+
+
+def _first_term(sense: str) -> str:
+    # Seed glosses like "thou (you, singular)" carry a comma inside parentheses.
+    return _COMMA_OUTSIDE_PARENS.split(sense.strip(), maxsplit=1)[0].strip()
+
+
+def literal_gloss(entry: dict[str, Any]) -> str | None:
+    """Short word-level literal gloss for a seeded entry, keeping all ``;``-separated senses."""
+    if entry["status"] != SEEDED or not entry["gloss"]:
+        return None
+    if entry["pos"] == "name":
+        return _first_term(entry["gloss"])
+    return "/".join(_first_term(sense) for sense in entry["gloss"].split(";"))
+
+
+def literal_gloss_map(glossary: dict[str, Any]) -> dict[str, str]:
+    """``form -> literal word gloss`` for every seeded form (for parallel reader gloss lines)."""
+    return {
+        e["form"]: gloss for e in glossary["entries"] if (gloss := literal_gloss(e)) is not None
+    }
 
 
 def lookup(glossary: dict[str, Any], word: str) -> dict[str, Any] | None:

@@ -165,3 +165,20 @@ def test_cli_glossary_and_gloss(tmp_path, capsys, monkeypatch):
     bad = tmp_path / "seed.tsv"
     bad.write_text("Whan\twhan\tconj\twhen\n", "utf-8")
     assert main(["glossary", "--seed", str(bad), "-o", str(tmp_path)]) == 2
+
+
+def test_literal_gloss_preserves_senses_and_strips_prose_notes(built):
+    assert glossary.literal_gloss(glossary.lookup(built, "droghte")) is None
+    assert glossary.literal_gloss(glossary.lookup(built, "arcite")) == "Arcite"
+    assert glossary.literal_gloss(glossary.lookup(built, "emelye")) == "Emily"
+    assert glossary.literal_gloss(glossary.lookup(built, "caunterbury")) == "Canterbury"
+    assert glossary.literal_gloss(glossary.lookup(built, "dede")) == "deed/dead"
+    assert glossary.literal_gloss(glossary.lookup(built, "reed")) == "red/counsel"
+    assert glossary.literal_gloss(glossary.lookup(built, "bere")) == "bear/bear (the animal)/bier"
+    assert glossary.literal_gloss(glossary.lookup(built, "thou")) == "thou (you, singular)"
+    assert glossary.literal_gloss(glossary.lookup(built, "art")) == "art (are, with thou)/art"
+    assert glossary.literal_gloss(glossary.lookup(built, "nones")) == "(for the) nonce"
+    lit = glossary.literal_gloss_map(built)
+    assert "droghte" not in lit
+    assert len(lit) == len(glossary.load_seed())
+    assert all(v and ";" not in v and v.count("(") == v.count(")") for v in lit.values())

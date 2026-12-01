@@ -44,7 +44,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
 | Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
-| Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, synthesised playback, phoneme key) | `chaucer.reader`, `chaucer.speech` | implemented (mechanical approximation) |
+| Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key) | `chaucer.reader`, `chaucer.speech` | implemented (mechanical approximation) |
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.18% of tokens) |
 | Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (70 entries over 24 tales; 10 pilgrims) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
@@ -150,6 +150,14 @@ whose expected counts and final -e statuses were derived by hand before the engi
 Each verse line shows:
 
 - the text, with each final -e marked as in the report page (counted, elided, kept at the line end);
+- an optional literal word-by-word modern English gloss assembled from the glossary when every
+  word in the line has a certain gloss (lines with any uncertain word show no gloss line and are
+  counted; toggled on and off offline without network or script). It is a mechanical word gloss,
+  not a free translation and not presented as a published translation. Across the 25 committed
+  texts, 1,170 of 17,397 lines (6.73%) carry a literal gloss line and 16,227 are omitted for an
+  uncertain word (for example: GP 51/860, KnT 270/2,250, Miller 76/746, Reeve 19/470, Cook 5/98,
+  Man of Law 48/1,190, Wife of Bath 97/1,264, Clerk 85/1,212, Merchant 87/1,228, Franklin 64/952,
+  Pardoner 41/682, Canon's Yeoman 43/928; full counts per text on `corpus/reader/index.html`);
 - the syllabified IPA from the transcriber, as spoken in the line, with an elided -e struck out;
 - a syllable pattern with one mark per counted syllable: `/` for the lexically stressed syllable
   of a longer word, `x` for its other syllables, and `·` for a monosyllable. Lexical stress comes
@@ -1074,7 +1082,7 @@ entry per text, with the pass totals of its report.
 | `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |
 | `reconstructions/daily/2026-12-01/` | `reconstruct --daily --date 2026-12-01`: draft, evidence, validation and summary for that day (machine reconstruction); daily pull requests add one folder each |
 | `reconstructions/full/2026-12-01/` | `reconstruct-full`: the Knight's Yeoman's full reconstruction (220 lines), with evidence, plan, scansion, validation, every failing line, and `index.html` |
-| `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, playback, phoneme key, glosses on hover or tap |
+| `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, playback, phoneme key, glosses on hover or tap |
 | `glossary/glossary.json`, `glossary/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `chaucer glossary`: every form with its lines, glossed where sure, printable per text |
 | `rhyme/rhyme_index.json`, `rhyme/index.html` | `chaucer rhyme-index`: every rhyme pair with its lines by rhyme sound, flagged -e-dependent pairs, and the lexicon's final -e decisions checked against the rhymes |
 
@@ -1252,6 +1260,10 @@ Ruff checks and all 428 tests locally on Python 3.11.18 with `PYTHONPATH=src pyt
 On 2026-12-01 the read-aloud reader passed both Ruff checks and all 462 tests locally on Python
 3.11.18. Its JavaScript player matched the Python renderer under Node 22, and in headless Chromium
 the GP page played line GP.1 with no script errors and no network requests.
+On 2026-12-01 the parallel literal modern gloss line on the read-aloud reader (all 25 texts,
+1,170 of 17,397 lines glossed, 16,227 omitted for uncertain words, offline toggle, coverage
+tables and explicit non-translation notice) passed `ruff check .`, `ruff format --check .` and
+all 911 tests locally with `PYTHONPATH=src python3 -m pytest -q`.
 On 2026-12-01 the glossary passed both Ruff checks and all 533 tests locally on Python 3.11.18.
 In headless Chromium at phone width, hovering over GP.1 *Whan* showed its gloss and tapping
 GP.2 *droghte* showed the needs-verification bar, with no script errors.
