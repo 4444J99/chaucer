@@ -180,7 +180,9 @@ def test_pages_are_offline_and_complete():
     index = (PAGES / "index.html").read_text("utf-8")
     for href in ("gp.html", "knt.html", "mil.html"):
         assert f'href="{href}"' in index
-    assert "652 (75.81%)" in index
+    report = json.loads((ROOT / "corpus" / "chaucer_gp_skeat.report.json").read_text("utf-8"))
+    passed, rate = report["summary"]["passed"], report["summary"]["pass_rate"]
+    assert f"{passed} ({rate:.2%})" in index  # the same totals as the committed report
 
 
 def test_cli_read_aloud_and_speak(tmp_path, capsys):
