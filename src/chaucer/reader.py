@@ -42,7 +42,7 @@ from . import collation as collation_mod
 from . import glossary as glossary_mod
 from . import rhyme as rhyme_mod
 from . import speech
-from .corpus import CorpusLine
+from .corpus import LYRIC, SCHEMES, STANZAIC, CorpusLine, rhyme_units, runs
 from .middle_english import Lexicon, scan_line, validate
 from .middle_english.phonology import WORD_RE, normalize
 from .middle_english.scansion import (
@@ -123,6 +123,27 @@ OTHER_STEMS = {
 }
 # Every committed text's short name (file stem -> name used for pages and ids).
 SHORT_NAMES = {**STEMS, **OTHER_STEMS}
+# Texts whose reader page shows each stanza's form and rhyme scheme (see :func:`stanza_marks`).
+STANZA_VIEW_TEXTS = frozenset(OTHER_STEMS)
+# The parts of Troilus I and the short poems, with the titles Skeat gives them (corpus headers).
+PART_TITLES = {
+    "TC1": "Troilus and Criseyde, Book I",
+    "ABC": "An A. B. C.",
+    "Pity": "The Compleynte unto Pite",
+    "Adam": "Chaucers Wordes unto Adam, his owne Scriveyn",
+    "FormAge": "The Former Age",
+    "Fort": "Fortune",
+    "MercB": "Merciles Beaute: a triple roundel",
+    "Ros": "To Rosemounde",
+    "Truth": "Truth",
+    "Gent": "Gentilesse",
+    "Sted": "Lak of Stedfastnesse",
+    "Scog": "Lenvoy de Chaucer a Scogan",
+    "Buk": "Lenvoy de Chaucer a Bukton",
+    "Ven": "The Compleynt of Venus",
+    "Purse": "The Compleint of Chaucer to his empty Purse",
+    "Prov": "Proverbs",
+}
 
 CSS = _CSS = """
 :root{color-scheme:light dark;--bg:#faf7f0;--fg:#2a2520;--muted:#6f665b;--rule:#ddd5c6;
@@ -640,6 +661,227 @@ def glossed_line_html(text: str, scan: Scansion) -> str:
     return "".join(out)
 
 
+# ---------------------------------------------------------------------------
+# Stanza forms and rhyme schemes (Troilus and the short poems)
+# ---------------------------------------------------------------------------
+
+# a rhyme pair's kind (chaucer.rhyme) -> the class that marks it, worst first when combined
+_RHYME_CLASS = {
+    "feminine": "rk-ok",
+    "masculine": "rk-ok",
+    "e_dependent": "rk-e",
+    "no_ipa_rhyme": "rk-no",
+}
+_RHYME_RANK = {"rk-ok": 0, "rk-e": 1, "rk-no": 2, "rk-none": 3}
+_RHYME_WORDS = {
+    "rk-ok": "rhymes as transcribed",
+    "rk-e": "rhymes only with a final -e read otherwise than transcribed",
+    "rk-no": "no reading of the final -e makes the transcriptions rhyme",
+    "rk-none": "not in the rhyme index",
+}
+_METRE = {4: "tetrameter", 5: "pentameter", 3: "trimeter", 2: "dimeter"}
+_FIXED_NAMES = {
+    "rhyme_royal": "rhyme royal",
+    "monk_stanza": "eight-line ballade stanza",
+    "sixain": "six-line stanza",
+    "tail_rhyme": "tail-rhyme stanza",
+}
+
+STANZA_CSS = """
+.stanza{margin:18px 0 0;padding:6px 0 2px;border-top:3px double var(--rule);font-size:.9rem;
+color:var(--muted)}
+.stanza+.line.st{border-top:1px solid var(--rule);margin-top:0}
+.stanza .sname{color:var(--fg);font-weight:bold}
+.scheme b,.rl{font-family:ui-monospace,Menlo,monospace;font-weight:bold;padding:0 3px;
+border-radius:3px;color:var(--fg)}
+.rk-ok{background:var(--sound)}.rk-e{background:var(--lineend)}
+.rk-no{outline:1px dashed var(--bad);color:var(--bad)!important}
+.rk-none{outline:1px dotted var(--muted)}
+.rl{font-size:.8rem;margin-left:2px}
+"""
+
+
+def stanza_name(form: str, scheme: str, feet: str, envoy: bool = False) -> str:
+    """A stanza's form as a reader names it: the fixed forms by their names; a declared (lyric
+    or tail-rhyme) stanza by its scheme and metre, ``envoy`` when it closes its poem in a
+    scheme of its own."""
+    if form in _FIXED_NAMES and form not in (LYRIC, "tail_rhyme"):
+        return _FIXED_NAMES[form]
+    if envoy:
+        return "envoy"
+    uniform = len(set(feet)) == 1
+    if form == LYRIC and uniform and feet[0] == "5":
+        if scheme == SCHEMES["rhyme_royal"]:
+            return "rhyme royal"
+        if len(scheme) == 8 and scheme.startswith("ababb"):
+            return "eight-line ballade stanza"
+        if len(scheme) == 13:
+            return "roundel"
+    if form == LYRIC and len(scheme) == 4 and uniform:
+        return f"{_METRE.get(int(feet[0]), feet[0] + '-foot')} quatrain"
+    return _FIXED_NAMES.get(form, f"{len(scheme)}-line stanza")
+
+
+def _metre(feet: str) -> str:
+    if len(set(feet)) == 1:
+        return _METRE.get(int(feet[0]), f"{feet[0]} feet")
+    return "feet " + feet
+
+
+def stanza_marks(
+    text_id: str, lines: list[CorpusLine], rhyme_index: dict[str, Any] | None
+) -> dict[str, Any]:
+    """What a reader page shows of each stanza's form and rhyme scheme.
+
+    Every stanza of a stanzaic part is named (:func:`stanza_name`) and its scheme is spelled out
+    letter by letter, each letter marked by the rhyme index's verdict on that rhyme's pairs in
+    this stanza (the worst of them: as transcribed, only with a final -e read otherwise, or no
+    rhyme in the IPA), and each line carries its own letter, marked by its own pairs. Returns
+    ``heads`` (first ref of a stanza -> its heading HTML), ``badges`` (ref -> the line's letter
+    HTML) and ``parts`` (one summary row per stanzaic part, in order).
+    """
+    esc = html.escape
+    pairs: dict[tuple[str, str], dict[str, Any]] = {}
+    for p in (rhyme_index or {}).get("pairs", []):
+        if p["text"] == text_id:
+            pairs[(p["a"]["ref"], p["b"]["ref"])] = p
+    heads: dict[str, str] = {}
+    badges: dict[str, str] = {}
+    parts: list[dict[str, Any]] = []
+    for part, run in runs(lines):
+        form = run[0].form
+        if form not in STANZAIC:
+            continue
+        units = rhyme_units(run)
+        kinds: dict[str, int] = {"rk-ok": 0, "rk-e": 0, "rk-no": 0, "rk-none": 0}
+        named: list[list[Any]] = []  # [name, scheme, count] in order of first use
+        for n, unit in enumerate(units):
+            first = unit[0]
+            scheme = first.scheme or SCHEMES[form]
+            feet = "".join(str(ln.feet) for ln in unit)
+            previous = units[n - 1][0].scheme if n else None
+            envoy = form == LYRIC and n > 0 and n == len(units) - 1 and scheme != previous
+            name = stanza_name(form, scheme, feet, envoy)
+            if named and named[-1][0] == name and named[-1][1] == scheme:
+                named[-1][2] += 1
+            else:
+                named.append([name, scheme, 1])
+            line_cls: dict[str, list[str]] = {ln.ref: [] for ln in unit}
+            line_partners: dict[str, list[str]] = {ln.ref: [] for ln in unit}
+            letter_cls: dict[str, list[str]] = {}
+            complete = len(unit) == len(scheme)
+            if complete:
+                last: dict[str, CorpusLine] = {}
+                for letter, ln in zip(scheme, unit, strict=True):
+                    if letter in last:
+                        a = last[letter]
+                        p = pairs.get((a.ref, ln.ref))
+                        cls = _RHYME_CLASS[p["kind"]] if p else "rk-none"
+                        kinds[cls] += 1
+                        letter_cls.setdefault(letter, []).append(cls)
+                        for me, other in ((a, ln), (ln, a)):
+                            line_cls[me.ref].append(cls)
+                            line_partners[me.ref].append(other.ref)
+                    last[letter] = ln
+            counts: dict[str, int] = {}
+            for cls_list in letter_cls.values():
+                for cls in cls_list:
+                    counts[cls] = counts.get(cls, 0) + 1
+            letters = []
+            for letter in scheme:
+                cls_list = letter_cls.get(letter, [])
+                cls = max(cls_list, key=_RHYME_RANK.__getitem__) if cls_list else "rk-none"
+                note = f"{letter}: {_RHYME_WORDS[cls]}" if cls_list else f"{letter}: unpaired"
+                letters.append(f'<b class="{cls}" title="{esc(note, quote=True)}">{letter}</b>')
+            summary = "; ".join(
+                f"{counts[c]} {_RHYME_WORDS[c]}"
+                for c in ("rk-ok", "rk-e", "rk-no", "rk-none")
+                if counts.get(c)
+            )
+            total = sum(counts.values())
+            pair_note = (
+                f"{total} rhyme pair{'s' if total != 1 else ''}: {summary}"
+                if complete
+                else f"incomplete: {len(unit)} of {len(scheme)} lines, no rhyme pairs"
+            )
+            sid = f"stanza-{first.ref}"
+            heads[first.ref] = (
+                f'<p class="stanza" id="{esc(sid, quote=True)}"><span class="sname">'
+                f"{esc(part)} stanza {first.stanza}: {esc(name)}</span> "
+                f'<span class="scheme" aria-label="rhyme scheme {scheme}">{"".join(letters)}'
+                f"</span> · {esc(_metre(feet))} · {esc(pair_note)}</p>"
+            )
+            for letter, ln in zip(scheme, unit, strict=False):
+                cls_list = line_cls[ln.ref]
+                cls = max(cls_list, key=_RHYME_RANK.__getitem__) if cls_list else "rk-none"
+                with_ = ", ".join(line_partners[ln.ref])
+                note = (
+                    f"rhyme {letter} with {with_}: {_RHYME_WORDS[cls]}"
+                    if with_
+                    else f"rhyme {letter}: unpaired"
+                )
+                badges[ln.ref] = (
+                    f'<span class="rl {cls}" title="{esc(note, quote=True)}">{letter}</span>'
+                )
+        parts.append(
+            {
+                "part": part,
+                "title": PART_TITLES.get(part, part),
+                "first": run[0].ref,
+                "lines": len(run),
+                "stanzas": len(units),
+                "forms": [(name, scheme, count) for name, scheme, count in named],
+                "pairs": {c[3:]: kinds[c] for c in ("rk-ok", "rk-e", "rk-no", "rk-none")},
+            }
+        )
+    return {"heads": heads, "badges": badges, "parts": parts}
+
+
+def forms_summary(parts: list[dict[str, Any]]) -> str:
+    """The stanzas of a text by form, in order of first use: ``156 rhyme royal``."""
+    counts: dict[str, int] = {}
+    for p in parts:
+        for name, _scheme, count in p["forms"]:
+            counts[name] = counts.get(name, 0) + count
+    return ", ".join(f"{n} {name}" for name, n in counts.items())
+
+
+def stanza_table_html(parts: list[dict[str, Any]]) -> list[str]:
+    """The table of a page's stanzaic parts: title, forms in order, lines, rhyme pairs."""
+    esc = html.escape
+    out = [
+        '<h2 id="forms">Stanza forms</h2>',
+        '<p class="muted">Each stanza opens with its form and its rhyme scheme. Every letter is '
+        "marked by the rhyme index's verdict on that rhyme's pairs in the stanza: "
+        '<b class="rl rk-ok">a</b> rhymes as transcribed, <b class="rl rk-e">a</b> rhymes only '
+        'with a final -e read otherwise than transcribed, <b class="rl rk-no">a</b> no reading of '
+        "the final -e makes the transcriptions rhyme. Each line carries its own letter, marked by "
+        "its own pairs (hover for its partners).</p>",
+        '<div class="scroll"><table><thead><tr><th>Part</th><th>Forms</th><th>Lines</th>'
+        "<th>Rhyme pairs</th></tr></thead><tbody>",
+    ]
+    for p in parts:
+        forms = "; ".join(
+            f"{count} × {esc(name)} ({scheme})" if count > 1 else f"{esc(name)} ({scheme})"
+            for name, scheme, count in p["forms"]
+        )
+        pairs = p["pairs"]
+        total = sum(pairs.values())
+        pair_cell = (
+            f"{total}: {pairs['ok']} as transcribed, {pairs['e']} only with -e read otherwise, "
+            f"{pairs['no']} no IPA rhyme"
+        )
+        if pairs["none"]:
+            pair_cell += f", {pairs['none']} not indexed"
+        out.append(
+            f'<tr><td><a href="#{esc("stanza-" + p["first"], quote=True)}">{esc(p["title"])}</a>'
+            f" ({esc(p['part'])})</td><td>{forms}</td><td>{p['lines']}</td>"
+            f"<td>{pair_cell}</td></tr>"
+        )
+    out.append("</tbody></table></div>")
+    return out
+
+
 def render_text(
     lines: list[CorpusLine],
     title: str,
@@ -650,6 +892,7 @@ def render_text(
     line_glosses: dict[str, str] | None = None,
     variants_href: str | None = None,
     variant_refs: set[str] | None = None,
+    stanzas: dict[str, Any] | None = None,
 ) -> str:
     """One self-contained reader page for a corpus text.
 
@@ -661,6 +904,10 @@ def render_text(
 
     With ``variants_href``, the page links the manuscript variants view, and every line in
     ``variant_refs`` carries a link to its entry there.
+
+    With ``stanzas`` (:func:`stanza_marks` for these lines), the page opens with a table of its
+    stanza forms, each stanza with a heading that names its form and marks its rhyme scheme from
+    the rhyme index, and each line with its rhyme letter.
     """
     esc = html.escape
     read = [read_line(line, lexicon) for line in lines]
@@ -685,7 +932,8 @@ def render_text(
     if variants_href:
         gloss_link += f' · <a href="{esc(variants_href, quote=True)}">Manuscript variants</a>'
 
-    parts = _head(f"Read aloud: {title}", _VARIANT_LINK_CSS if variants_href else "")
+    extra_css = (_VARIANT_LINK_CSS if variants_href else "") + (STANZA_CSS if stanzas else "")
+    parts = _head(f"Read aloud: {title}", extra_css)
     parts += [
         f"<h1>{esc(title)}</h1>",
         f'<p class="muted">{esc(source)}: {len(read)} lines, {passed} pass the final -e '
@@ -720,7 +968,14 @@ def render_text(
             f'<p class="muted">Hengwrt and Ellesmere differ in substance on {len(variant_refs)} '
             f"of these lines; each is marked <b>E/Hg</b> and links to the variants view.</p>"
         )
+    heads: dict[str, str] = {}
+    badges: dict[str, str] = {}
+    if stanzas:
+        heads, badges = stanzas["heads"], stanzas["badges"]
+        parts += stanza_table_html(stanzas["parts"])
     for line, r, mgloss in zip(lines, read, per_line_gloss, strict=True):
+        if line.ref in heads:
+            parts.append(heads[line.ref])
         cls = "ok" if r.ok else "fail"
         if line.stanza_line == 1:
             # the first line of a stanza (rhyme royal or sixain): a heavier rule marks the break
@@ -740,6 +995,7 @@ def render_text(
                 if variants_href and r.ref in variant_refs
                 else ""
             )
+            + (f" {badges[r.ref]}" if r.ref in badges else "")
             + "</span>"
             f'<span class="text" data-s="{esc(line_scan_data(r.scan), quote=True)}">'
             f"{glossed_line_html(r.text, r.scan)}</span>"
@@ -805,9 +1061,11 @@ def render_index(
         f'<p class="notice">{esc(GLOSS_NOTICE)}</p>',
         '<div class="scroll"><table><thead><tr><th>Text</th><th>Lines</th>'
         "<th>Pass the validator</th><th>Literal gloss lines</th>"
-        "<th>No gloss (uncertain word)</th><th>Word forms not in the glossary</th></tr>"
-        "</thead><tbody>",
+        "<th>No gloss (uncertain word)</th><th>Word forms not in the glossary</th>"
+        + ("<th>Stanza forms</th>" if any("forms" in e for e in entries) else "")
+        + "</tr></thead><tbody>",
     ]
+    with_forms = any("forms" in e for e in entries)
     for e in entries:
         glossed_lines = int(e.get("glossed_lines", 0))
         omitted_lines = int(e.get("omitted_lines", 0))
@@ -816,7 +1074,9 @@ def render_index(
             f'<tr><td><a href="{esc(quote(str(e["href"])), quote=True)}">{esc(str(e["title"]))}</a>'
             f"</td><td>{e['lines']}</td><td>{e['passed']} ({e['rate']})</td>"
             f"<td>{glossed_lines} ({gloss_rate})</td><td>{omitted_lines}</td>"
-            f"<td>{int(e.get('unglossed', 0))}</td></tr>"
+            f"<td>{int(e.get('unglossed', 0))}</td>"
+            + (f"<td>{esc(str(e.get('forms', '')))}</td>" if with_forms else "")
+            + "</tr>"
         )
     parts.append("</tbody></table></div>")
     if total_lines:
@@ -910,6 +1170,9 @@ def build_pages(
         data = page_word_data(text_id, lines, built_glossary, rhyme_index, titles)
         variants_href = None
         refs: set[str] = set()
+        marks = (
+            stanza_marks(text_id, lines, rhyme_index) if path.stem in STANZA_VIEW_TEXTS else None
+        )
         if path.stem in VARIANT_TEXTS:
             variants_href = name.removesuffix(".html") + "-variants.html"
             # an excerpt of the text collates only the lines it has
@@ -933,6 +1196,7 @@ def build_pages(
             line_glosses,
             variants_href,
             refs,
+            marks,
         )
         passed = sum(1 for line in lines if validate(scan_line(line.text, lexicon), line.feet).ok)
         cov = gloss_coverage(lines, line_glosses)
@@ -949,6 +1213,8 @@ def build_pages(
                 "unglossed": len(data["occ"]) - len(data["gloss"]),
             }
         )
+        if marks is not None:
+            entries[-1]["forms"] = forms_summary(marks["parts"])
     unglossed = unglossed_report(built_glossary)
     pages["index.html"] = render_index(
         entries, built_glossary["coverage"]["all"], source_note, variants

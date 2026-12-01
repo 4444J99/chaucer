@@ -54,7 +54,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 | Consistency suite (corpus, glossary, rhyme index and scansion reports agree; numbering continuous and as the headers cite it; no duplicate lines except Chaucer's listed refrains and repetitions) | `chaucer.consistency`, `src/chaucer/data/repeated_lines.json`, `corpus/glossary/unglossed.json` | implemented (no problems found in the committed data) |
 | Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per tale) | `chaucer.pronunciation`, `corpus/ipa/` | implemented (19,337 lines, 78.83% covered) |
-| Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
+| Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one; a reader with each stanza's form and rhyme scheme marked from the rhyme index) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
 | Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 115 units on 108 lines) |
@@ -222,7 +222,7 @@ vocabulary list, scansion report, practice sheet and IPA table:
 |-----------|------|------|
 | `index.html`, `files.html` | Home (sections, and each text in every view); every file in the site | rendered here |
 | `reader/` | The read-aloud reader for the 25 Tales texts, `unglossed.tsv` | `corpus/reader/` |
-| `other/reader/` | The reader for Troilus Book I and the short poems (the printable glossaries in `corpus/other/glossary/` link to it) | rendered here from `corpus/chaucer_tc1_skeat.txt`, `chaucer_short_skeat.txt` |
+| `other/reader/` | The reader for Troilus Book I and the short poems, each stanza named by its form with its rhyme scheme marked from the rhyme index (the printable glossaries in `corpus/other/glossary/` link to it) | rendered here from `corpus/chaucer_tc1_skeat.txt`, `chaucer_short_skeat.txt` |
 | `glossary/`, `other/glossary/` | The printable glossaries and `glossary.json`, with an index page | `corpus/glossary/`, `corpus/other/glossary/` |
 | `vocabulary/` | The study lists per tale | `corpus/vocabulary/` |
 | `rhyme/`, `other/rhyme/` | The rhyme indexes | `corpus/rhyme/`, `corpus/other/rhyme/` |
@@ -572,6 +572,25 @@ Monk's `monk_stanza` form) are declared per poem. The other short-poem stanzas u
 are. These are Fortune's ballades and their envoy (ababbab), the three roundels of Merciles
 Beaute (abbabababbabb), Venus's ballades (ababbccb) and envoy (aabaabbaab), Purse's envoy (aabba)
 and the Proverbs' tetrameter quatrains.
+
+**In the reader.** `chaucer read-aloud corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt
+-o DIR` (and `chaucer build-site`, which writes the same pages to `site/other/reader/`) gives
+these two texts the Tales' reader, line for line: IPA, final -e, syllable pattern, verdict against
+the line's own metre (the Proverbs' tetrameter is scanned against 8 syllables), playback and the
+word panel with the same seed glossary, rhymes and scansion. Each stanza also opens with a heading
+that names its form (rhyme royal, the eight-line ballade stanza, roundel, tetrameter quatrain, or
+envoy: a lyric poem's last stanza when its scheme differs from the stanza before it), its metre
+and its rhyme scheme letter by letter. Each letter is marked by the rhyme index's verdict on that
+rhyme's pairs in the stanza (the worst of them: rhymes as transcribed, rhymes only with a final -e
+read otherwise, or no IPA rhyme), and every line carries its own letter, marked by its own pairs
+and naming its partners. A table at the top lists each poem with its forms in order (Fortune:
+nine ballade stanzas and an envoy ababbab; Merciles Beaute: three roundels; Purse: three
+rhyme-royal stanzas and an envoy aabba) and its rhyme pairs by verdict, linking each poem's first
+stanza; the reader index gives each text's stanzas by form (Troilus I: 156 rhyme royal; the short
+poems: 56 ballade stanzas, 39 rhyme royal, 3 envoys, 3 roundels, 2 quatrains). The marks are
+computed from the same rhyme index as `corpus/other/rhyme/` and a test checks them against the
+committed one. The Tales' pages are unchanged: the stanza view is for these two texts
+(`chaucer.reader.STANZA_VIEW_TEXTS`). The stanza links are covered by the site's link check.
 
 These texts are read by name. The tools that default to "every committed text" (reader, glossary,
 rhyme index, metrical profile, pronunciation, status) still read the 25 Tales files. The scansion
