@@ -25,6 +25,8 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
 | Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (one entry: GP.252b/c) |
+| Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (32 General Prologue units) |
+| Passage validation (five separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
 | Generation pipeline | | not started |
 
 ### Transcriber
@@ -74,6 +76,9 @@ chaucer compare-orders --orders ellesmere bradshaw-skeat hengwrt
 chaucer compare-orders --theme marriage-group --format json
 chaucer compare-orders --format html -o corpus/canterbury_tale_orders.html
 chaucer tale-order ellesmere bradshaw-skeat
+chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
+chaucer variants --witness Hl --editions-differ --format json
+chaucer validate-passage passage.txt                      # or - for stdin
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -149,6 +154,37 @@ edition has been collated, and the entry says so. `--corpus corpus/chaucer_gp_sk
 disputed line is missing or reads differently. `corpus/chaucer_apparatus_gp252.html` is the page; a
 test verifies it matches a fresh render. Add witnesses only with a source and locator.
 
+### Variant readings and passage validation
+
+Methods, references, and what is and is not implemented: [`docs/validation-methods.md`](docs/validation-methods.md).
+
+`chaucer variants` prints the variant readings recorded in `src/chaucer/data/variants.json`
+(schema `chaucer.variants/1`): for 32 variation units in 30 General Prologue lines, the reading of
+each manuscript as Skeat's textual footnote reports it (sigla `E`, `Hn` (alias `Hg`), `Cm`, `Cp`,
+`Pt`, `Ln`, `Hl`, and Skeat's group `rest`), what Skeat and the Riverside print, whether Skeat
+emends, a verbatim quote and locator for every claim, and a confidence level (28 `high`, 4
+`medium`; each level is defined in the file). Filters: `--ref`, `--witness` (siglum or alias),
+`--min-confidence`, `--editions-differ`. `--corpus FILE` fails (exit 2) if any entry's Skeat line
+no longer equals the corpus line. `scripts/build_gp_variants.py` rebuilds the file from the pinned,
+checksummed sources and aborts if any quote is not found verbatim. Manuscript readings are
+Skeat's reports; no manuscript was consulted directly.
+
+`chaucer validate-passage FILE` scores a Middle English verse passage (plain lines, or
+`ref<TAB>text` rows; `-` reads stdin) against a reference corpus (default
+`corpus/chaucer_gp_skeat.txt`, `--corpus` to change) on five criteria, each reported separately
+with its score, counts, the same measurement on the corpus, and what it can and cannot show:
+
+| Criterion | Score | Corpus baseline |
+|-----------|-------|-----------------|
+| `metre` | share of lines the existing scansion validator accepts | 0.7581 |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.3628 sounded -e per line |
+| `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
+| `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
+| `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 35%, 11: 49%, 12: 14% |
+
+There is no combined score, and lines identical to corpus lines are flagged first. None of the
+criteria measures authorship or quality; `--format json` gives the full report.
+
 ### Scholarly tale orders and filters
 
 `src/chaucer/data/tale_orders.json` catalogues all 26 surviving *Canterbury Tales* works (General
@@ -205,7 +241,7 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 
 ## scripts/
 
-One maintenance script lives here.
+Two maintenance scripts live here.
 
 ### `scripts/extract_skeat_gp.py`
 
@@ -228,12 +264,25 @@ header above them. Replacing the committed file with the script output alone wou
 header and change the corpus SHA-256 recorded in the ingest report; keep the header when
 refreshing.
 
+### `scripts/build_gp_variants.py`
+
+Rebuilds `src/chaucer/data/variants.json` from the hand-chosen variation units it lists. It takes
+Skeat's volumes 4 and 5 (Project Gutenberg #22120 and #43016, converted to UTF-8), a plain-text
+rendering of the archived Harvard Riverside page (`<line number>  <text>` rows), the corpus and an
+output path; the pinned URLs and checksums are in its `sources` block. Every quoted footnote and
+note must be found verbatim (whitespace squashed) or the script aborts.
+
 ## Verification status
 
 On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11, 3.12
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
 Both Ruff checks and all 251 tests also passed locally on Python 3.15.2 with
 `PYTHONPATH=src python3 -m pytest -q`.
+
+On 2026-12-01 the variants apparatus and passage validation passed both Ruff checks and all 312
+tests locally on Python 3.11.18. The rebuild script reproduced `variants.json` byte for byte from
+Skeat's volumes 4 and 5 (SHA-256 matching the recorded checksums); the Riverside page could not be
+re-fetched that day, so the Riverside lines were checked only for internal consistency.
 
 ## Owner decisions open
 

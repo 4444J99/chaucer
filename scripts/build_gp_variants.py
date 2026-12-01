@@ -1,0 +1,597 @@
+"""Build ``src/chaucer/data/variants.json`` from hand-chosen units, verifying every quote.
+
+Usage::
+
+    python scripts/build_gp_variants.py VOL4 VOL5 RIVERSIDE CORPUS OUT
+
+* ``VOL4``: Skeat vol. 4 (Project Gutenberg #22120, ``22120-8.txt``) converted to UTF-8;
+* ``VOL5``: Skeat vol. 5 (Project Gutenberg #43016, ``43016-8.txt``) converted to UTF-8;
+* ``RIVERSIDE``: a plain-text rendering of the archived Harvard General Prologue page in which
+  each verse row reads ``<line number><two or more spaces><text>``;
+* ``CORPUS``: ``corpus/chaucer_gp_skeat.txt``;
+* ``OUT``: the JSON file to write.
+
+The pinned URLs and SHA-256 checksums of the three sources are in the ``sources`` block below
+(and so in the output). Every textual footnote and note quoted must occur verbatim (whitespace
+squashed) in the Skeat text, every Skeat lemma in the corpus line, and every Riverside reading
+in the Riverside line; any miss aborts. A lemma that occurs more than once in its line may not
+be marked ``high``.
+"""
+
+import json
+import re
+import sys
+
+vol4, vol5, riv, corpus_path, out = sys.argv[1:6]
+
+
+def squash(s):
+    return re.sub(r"\s+", " ", s)
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+V4 = squash(read(vol4))
+V5 = squash(read(vol5))
+RIV = {}
+for row in read(riv).splitlines():
+    m = re.match(r"^\s*(\d+)\s{2,}(\S.*?)\s*$", row)
+    if m and int(m.group(1)) not in RIV:
+        RIV[int(m.group(1))] = m.group(2)
+CORPUS = {}
+for row in read(corpus_path).splitlines():
+    if row.startswith("#") or "\t" not in row:
+        continue
+    ref, text = row.split("\t", 1)
+    CORPUS[ref] = text
+
+
+def R(text, *w, kind="reading"):
+    return {"kind": kind, "text": text, "witnesses": list(w)}
+
+
+UNITS = [
+    (
+        1,
+        "his",
+        "his",
+        "1. E. hise; _rest_ his.",
+        [R("hise", "E"), R("his", "rest")],
+        "high",
+        "Inflexional spelling only: Ellesmere writes hise; Skeat prints his with the other manuscripts.",
+        False,
+        None,
+    ),
+    (
+        8,
+        "halfe",
+        "half",
+        "8. Hl. halfe; _rest_ half.",
+        [R("halfe", "Hl"), R("half", "rest")],
+        "high",
+        "Skeat departs from Ellesmere for grammar and metre; his Introduction says the form appears in Hl. only among the seven MSS. Riverside prints half.",
+        False,
+        (
+            "note to A. 8",
+            "The difficulty here really resides in the expression 'his halfe cours,' which means what it says, viz. 'his half-course,' and not, as Tyrwhitt unfortunately supposed, 'half his course.'",
+        ),
+    ),
+    (
+        23,
+        "was",
+        "was",
+        "23. E. were; _rest_ was.",
+        [R("were", "E"), R("was", "rest")],
+        "high",
+        "Skeat and Riverside both print was against Ellesmere's were.",
+        False,
+        None,
+    ),
+    (
+        49,
+        "as hethenesse",
+        "as in hethenesse",
+        "49. Hn. Hl. as; _rest_ as in.",
+        [R("as", "Hn", "Hl"), R("as in", "rest")],
+        "high",
+        "Skeat follows Hengwrt and Harley 7334; Riverside prints as in with the rest.",
+        False,
+        None,
+    ),
+    (
+        60,
+        "aryve",
+        "armee",
+        "60. Hl. ariue; Cm. aryue; E. Hn. armee; Cp. Ln. arme.",
+        [R("ariue", "Hl"), R("aryue", "Cm"), R("armee", "E", "Hn"), R("arme", "Cp", "Ln")],
+        "high",
+        "A substantive crux: Skeat prints aryve ('arrival, disembarkation') with Harley 7334 and Cambridge Gg. 4. 27; Riverside prints armee with Ellesmere and Hengwrt.",
+        False,
+        (
+            "note to A. 60",
+            "_aryve_, arrival or disembarkation of troops, as in the Harleian and Cambridge MSS. Many MSS. have _armee_, army, which gives no good sense, and probably arose from misreading the spelling _ariue_ as _arme_.",
+        ),
+    ),
+    (
+        68,
+        "were",
+        "were",
+        "68. E. Hn. Cm. were; _rest_ was.",
+        [R("were", "E", "Hn", "Cm"), R("was", "rest")],
+        "high",
+        "Skeat and Riverside both print were.",
+        False,
+        None,
+    ),
+    (
+        84,
+        "greet of strengthe",
+        "of greet strengthe",
+        "E. Hn. of greet; Cm. of gret; _rest_ gret of.",
+        [R("of greet", "E", "Hn"), R("of gret", "Cm"), R("gret of", "rest")],
+        "medium",
+        "Word-order variant. The footnote gives only the two words in question; that the phrase reads 'of greet strengthe' in E. Hn. is read off Riverside's line and Skeat's lemma, not quoted from the footnote.",
+        False,
+        None,
+    ),
+    (
+        92,
+        "is",
+        "is",
+        "E. in; _rest_ is.",
+        [R("in", "E"), R("is", "rest")],
+        "high",
+        "Skeat and Riverside print as is the month against Ellesmere's as in the month.",
+        False,
+        None,
+    ),
+    (
+        98,
+        "sleep",
+        "sleep",
+        "98. Hl. Cp. sleep; _rest_ slepte.",
+        [R("sleep", "Hl", "Cp"), R("slepte", "rest")],
+        "high",
+        "Skeat and Riverside print the strong preterite sleep, which Skeat reports from Harley 7334 and Corpus only.",
+        False,
+        None,
+    ),
+    (
+        134,
+        "was",
+        "ther was",
+        "134. Hl. was; _rest_ ther was.",
+        [R("was", "Hl"), R("ther was", "rest")],
+        "high",
+        "Skeat follows Harley 7334 alone; Riverside prints ther was with the rest.",
+        False,
+        None,
+    ),
+    (
+        148,
+        "weep",
+        "wepte",
+        "148. Ln. wepped; _rest_ wepte; _read_ weep; _cf_. l. 2878.",
+        [R("wepped", "Ln"), R("wepte", "rest")],
+        "high",
+        "Skeat emends against every collated manuscript to the strong preterite weep, citing A 2878; Riverside prints wepte.",
+        True,
+        ("note to A. 148", "_weep_, wept; A. S. _w[=e]op_."),
+    ),
+    (
+        148,
+        "oon",
+        "oon",
+        "E. any; _rest_ oon, on, one.",
+        [R("any", "E"), R("oon", "rest"), R("on", "rest"), R("one", "rest")],
+        "high",
+        "Skeat and Riverside print oon against Ellesmere's any; the footnote lists three spellings for the rest without assigning them.",
+        False,
+        None,
+    ),
+    (
+        179,
+        "cloisterlees",
+        "recchelees",
+        "179. Hl. cloysterles; E. Hn. recchelees; Cp. Pt. Ln. recheles; Cm. rekeles (Ten Brink _proposes_ recetlees).",
+        [
+            R("cloysterles", "Hl"),
+            R("recchelees", "E", "Hn"),
+            R("recheles", "Cp", "Pt", "Ln"),
+            R("rekeles", "Cm"),
+        ],
+        "high",
+        "A substantive crux: Skeat prints cloisterlees from Harley 7334 alone; Riverside prints recchelees with Ellesmere and Hengwrt. Ten Brink's recetlees, reported in the same footnote, is a conjecture, not a manuscript reading, and is not recorded as one.",
+        False,
+        (
+            "note to A. 179",
+            "_recchelees_ (in MS. E.) means careless, regardless of rule; but 'a careless monk' is not necessarily 'a monk out of his cloister.' But the reading _cloisterless_ (in MS. Harl.) solves the difficulty;",
+        ),
+    ),
+    (
+        188,
+        "his swink",
+        "his swynk",
+        "188. E. his owene; _rest om._ owene.",
+        [R("his owene", "E"), R("owene", "rest", kind="omission")],
+        "high",
+        "Ellesmere alone adds owene; Skeat and Riverside omit it.",
+        False,
+        None,
+    ),
+    (
+        199,
+        "he",
+        "he",
+        "199. E. it; _rest_ he.",
+        [R("it", "E"), R("he", "rest")],
+        "high",
+        "Skeat and Riverside print as he against Ellesmere's as it.",
+        False,
+        None,
+    ),
+    (
+        215,
+        "Ful",
+        "Ful",
+        "215. E. And; _rest_ Ful.",
+        [R("And", "E"), R("Ful", "rest")],
+        "high",
+        "Skeat and Riverside print Ful against Ellesmere.",
+        False,
+        None,
+    ),
+    (
+        234,
+        "faire",
+        "faire",
+        "234. E. yonge; _rest_ faire.",
+        [R("yonge", "E"), R("faire", "rest")],
+        "high",
+        "Skeat and Riverside print faire wyves against Ellesmere's yonge.",
+        False,
+        None,
+    ),
+    (
+        240,
+        "every",
+        "every",
+        "240. E. al the; _rest_ euery.",
+        [R("al the", "E"), R("euery", "rest")],
+        "high",
+        "Skeat and Riverside print every against Ellesmere's al the.",
+        False,
+        None,
+    ),
+    (
+        287,
+        "As",
+        "As",
+        "287. E. And; Hl. Al so; _rest_ As.",
+        [R("And", "E"), R("Al so", "Hl"), R("As", "rest")],
+        "medium",
+        "Skeat and Riverside print As. The line has two instances of as; the footnote means the first, which is inferred from its capital in the footnote and from sense.",
+        False,
+        None,
+    ),
+    (
+        300,
+        "On",
+        "On",
+        "300. E. Hl. his; _rest_ on.",
+        [R("his", "E", "Hl"), R("on", "rest")],
+        "medium",
+        "Skeat and Riverside print On bokes. The line has two instances of on; that the footnote means the first (E. Hl. 'his bokes') is inferred from sense.",
+        False,
+        None,
+    ),
+    (
+        332,
+        "berd",
+        "berd",
+        "332. E. heed; _ rest_ berd, berde.",
+        [R("heed", "E"), R("berd", "rest"), R("berde", "rest")],
+        "high",
+        "Skeat and Riverside print berd against Ellesmere's heed.",
+        False,
+        None,
+    ),
+    (
+        332,
+        "the dayesye",
+        "the dayesye",
+        "E. a; _rest_ the.",
+        [R("a", "E"), R("the", "rest")],
+        "high",
+        "The line has one the; Skeat and Riverside print it against Ellesmere's a.",
+        False,
+        None,
+    ),
+    (
+        340,
+        "he was",
+        "he was",
+        "340. E. was he; _rest_ he was.",
+        [R("was he", "E"), R("he was", "rest")],
+        "high",
+        "Word order; Skeat and Riverside print he was.",
+        False,
+        None,
+    ),
+    (
+        342,
+        "no-wher",
+        "nowher",
+        "342. Hl. Pt. nowher; Cm. nower: _rest_ neuere; _cf_. l. 360.",
+        [R("nowher", "Hl", "Pt"), R("nower", "Cm"), R("neuere", "rest")],
+        "high",
+        "Skeat and Riverside print nowher with Harley 7334, Petworth and Cambridge Gg. 4. 27 against the rest.",
+        False,
+        None,
+    ),
+    (
+        363,
+        "Were with us eek, clothed in o liveree",
+        "And they were clothed alle in o lyveree",
+        "363. _So_ Hl.; _rest_ And they were clothed alle.",
+        [R("Were with us eek, clothed", "Hl"), R("And they were clothed alle", "rest")],
+        "medium",
+        "Skeat prints the line as in Harley 7334; Riverside prints the reading of the rest. The footnote quotes only the opening words of the rest's line; the Harley reading here is Skeat's printed text, not Harley's own spelling.",
+        False,
+        None,
+    ),
+    (
+        415,
+        "a ful greet del",
+        "a ful greet deel",
+        "415. Hl. wondurly wel; _rest_ a ful greet deel (del).",
+        [R("wondurly wel", "Hl"), R("a ful greet deel", "rest"), R("a ful greet del", "rest")],
+        "high",
+        "Skeat and Riverside print the reading of the rest against Harley 7334.",
+        False,
+        None,
+    ),
+    (
+        612,
+        "cote",
+        "cote",
+        "E. gowne; _rest_ cote.",
+        [R("gowne", "E"), R("cote", "rest")],
+        "high",
+        "Skeat and Riverside print cote against Ellesmere's gowne. The same footnote's 'E. _om._ and.' is not recorded, because the line has three instances of and.",
+        False,
+        None,
+    ),
+    (
+        613,
+        "lerned hadde",
+        "hadde lerned",
+        "613. _So_ Hn. Hl.; E. _and rest_ hadde lerned.",
+        [R("lerned hadde", "Hn", "Hl"), R("hadde lerned", "E", "rest")],
+        "high",
+        "Word order: Skeat follows Hengwrt and Harley 7334; Riverside prints hadde lerned with Ellesmere.",
+        False,
+        None,
+    ),
+    (
+        669,
+        "rood",
+        "rood",
+        "669. E. was; _rest_ rood, rode.",
+        [R("was", "E"), R("rood", "rest"), R("rode", "rest")],
+        "high",
+        "Skeat and Riverside print rood against Ellesmere's was.",
+        False,
+        None,
+    ),
+    (
+        715,
+        "shortly",
+        "soothly",
+        "715. E. Hl. shortly; _rest_ soothly.",
+        [R("shortly", "E", "Hl"), R("soothly", "rest")],
+        "high",
+        "Skeat prints shortly with Ellesmere and Harley 7334; Riverside prints soothly with the rest.",
+        False,
+        None,
+    ),
+    (
+        782,
+        "But",
+        "But",
+        "782. E. But if; _rest_ But.",
+        [R("But if", "E"), R("But", "rest")],
+        "high",
+        "Skeat and Riverside print But against Ellesmere's But if.",
+        False,
+        None,
+    ),
+    (
+        803,
+        "my-selven gladly",
+        "myselven goodly",
+        "803. Hl. my seluen gladly; E. my self goodly.",
+        [R("my seluen gladly", "Hl"), R("my self goodly", "E")],
+        "high",
+        "Skeat prints Harley 7334's gladly; Riverside prints goodly with Ellesmere. Skeat does not report the other manuscripts here.",
+        False,
+        None,
+    ),
+]
+
+entries = []
+for n, lemma, riv_read, foot, readings, conf, note, emend, v5 in UNITS:
+    ref = f"GP.{n}"
+    line = CORPUS[ref]
+    hits = len(re.findall(rf"(?<![\w-]){re.escape(lemma)}(?![\w-])", line, re.I))
+    assert hits >= 1, (ref, lemma, line)
+    if hits > 1:
+        assert conf != "high", (ref, lemma, "ambiguous lemma must not be high")
+    assert squash(foot) in V4, (ref, foot)
+    rline = RIV[n]
+    assert re.search(rf"(?<![\w-]){re.escape(riv_read)}(?![\w-])", rline, re.I), (
+        ref,
+        riv_read,
+        rline,
+    )
+    slug = re.sub(r"[^a-z]+", "-", lemma.lower()).strip("-")
+    entry = {
+        "id": f"{ref}-{slug}",
+        "ref": ref,
+        "lemma": lemma,
+        "readings": readings,
+        "editions": [
+            {
+                "witness": "Skeat",
+                "reading": lemma,
+                "line": line,
+                "emendation": emend,
+                "source_id": "skeat-1900-text",
+                "locator": f"A {n}",
+            },
+            {
+                "witness": "Riverside",
+                "reading": riv_read,
+                "line": rline,
+                "emendation": False,
+                "source_id": "riverside-1987-via-harvard",
+                "locator": f"Fragment I, General Prologue, l. {n}",
+            },
+        ],
+        "evidence": [
+            {"source_id": "skeat-1900-text", "locator": f"textual footnote to A {n}", "quote": foot}
+        ],
+        "confidence": conf,
+        "note": note,
+    }
+    if v5:
+        assert squash(v5[1]) in V5, (ref, v5)
+        entry["evidence"].append(
+            {"source_id": "skeat-1900-notes", "locator": v5[0], "quote": v5[1]}
+        )
+    if n == 8:
+        q = (
+            "Thus, in A 8, the grammar and scansion require _half-e_, not _half_; though, curiously "
+            "enough, this correct form appears in Hl. only, among all the seven MSS."
+        )
+        assert q in V4
+        entry["evidence"].append(
+            {"source_id": "skeat-1900-text", "locator": "Introduction, § 4, p. xviii", "quote": q}
+        )
+    entries.append(entry)
+
+data = {
+    "schema": "chaucer.variants/1",
+    "corpus_id": "chaucer-gp-skeat",
+    "corpus_edition": "Skeat",
+    "confidence_levels": {
+        "high": "Every reading, witness and edition line is quoted verbatim from a pinned, checksummed copy of the cited source, and the footnote's scope in the line is unambiguous.",
+        "medium": "Every reading is quoted verbatim, but tying the footnote to one word or phrase of the line takes an inference, which the entry's note states.",
+        "low": "The report rests on a secondary statement or on an inference about what a witness reads. No packaged entry is low; the level exists so contributed entries can be marked honestly.",
+    },
+    "sources": [
+        {
+            "id": "skeat-1900-text",
+            "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900: text, textual footnotes, and Introduction § 4. Read from Project Gutenberg #22120 via GITenberg, file 22120-8.txt (ISO-8859-1) at commit 1e7f4c2ef672531d0676159202f2f9e2520e174c, retrieved 2026-12-01. Quotes keep the transcription's markup: _x_ is italic.",
+            "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120",
+            "sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+        },
+        {
+            "id": "skeat-1900-notes",
+            "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900. Read from Project Gutenberg #43016 via GITenberg, file 43016-8.txt (ISO-8859-1) at commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, retrieved 2026-12-01. Quotes keep the transcription's markup.",
+            "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-5--of-7----Notes-to-the-Canterbury-Tales_43016",
+            "sha256": "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab",
+        },
+        {
+            "id": "riverside-1987-via-harvard",
+            "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue (Fragment I). Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which states 'The Middle English text is from Larry D. Benson., Gen. ed., The Riverside Chaucer, Houghton-Mifflin Company'; Internet Archive capture 20241231204147, retrieved 2026-12-01. Not collated against the printed volume.",
+            "url": "https://web.archive.org/web/20241231204147/https://chaucer.fas.harvard.edu/pages/general-prologue-0",
+            "sha256": "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774",
+        },
+    ],
+    "witnesses": [
+        {
+            "siglum": "E",
+            "aliases": ["El"],
+            "kind": "manuscript",
+            "label": "Ellesmere MS. (Skeat's no. 40; the base of his text)",
+            "source_id": "skeat-1900-text",
+            "locator": "Introduction, list of MSS. no. 40, and § 4",
+        },
+        {
+            "siglum": "Hn",
+            "aliases": ["Hg"],
+            "kind": "manuscript",
+            "label": "Hengwrt MS. no. 154 (Skeat's no. 41)",
+            "source_id": "skeat-1900-text",
+            "locator": "Introduction, list of MSS. no. 41, and § 4",
+        },
+        {
+            "siglum": "Cm",
+            "kind": "manuscript",
+            "label": "Cambridge University Library MS. Gg. 4. 27 (Skeat's no. 28)",
+            "source_id": "skeat-1900-text",
+            "locator": "Introduction, list of MSS. no. 28, and § 4",
+        },
+        {
+            "siglum": "Cp",
+            "kind": "manuscript",
+            "label": "Corpus Christi College, Oxford, MS. 198 (Skeat's no. 24)",
+            "source_id": "skeat-1900-text",
+            "locator": "Introduction, list of MSS. no. 24, and § 4",
+        },
+        {
+            "siglum": "Pt",
+            "kind": "manuscript",
+            "label": "Petworth MS. (Skeat's no. 42)",
+            "source_id": "skeat-1900-text",
+            "locator": "Introduction, list of MSS. no. 42, and § 4",
+        },
+        {
+            "siglum": "Ln",
+            "kind": "manuscript",
+            "label": "Lansdowne MS. 851 (Skeat's no. 10)",
+            "source_id": "skeat-1900-text",
+            "locator": "Introduction, list of MSS. no. 10, and § 4",
+        },
+        {
+            "siglum": "Hl",
+            "kind": "manuscript",
+            "label": "Harleian MS. 7334 (Skeat's no. 1)",
+            "source_id": "skeat-1900-text",
+            "locator": "Introduction, list of MSS. no. 1, and § 4",
+        },
+        {
+            "siglum": "rest",
+            "kind": "manuscript-group",
+            "label": "Skeat's 'rest': the other manuscripts he collated for the line, which he does not name (not always all seven, since some have gaps)",
+            "source_id": "skeat-1900-text",
+            "locator": "Introduction, § 4",
+        },
+        {
+            "siglum": "Skeat",
+            "kind": "edition",
+            "label": "Skeat's text (1900), the committed corpus",
+            "source_id": "skeat-1900-text",
+            "locator": "text",
+        },
+        {
+            "siglum": "Riverside",
+            "kind": "edition",
+            "label": "The Riverside Chaucer (Benson, 1987)",
+            "source_id": "riverside-1987-via-harvard",
+            "locator": "Fragment I",
+        },
+    ],
+    "entries": entries,
+}
+with open(out, "w", encoding="utf-8") as fh:
+    json.dump(data, fh, indent=2, ensure_ascii=False)
+    fh.write("\n")
+print(
+    len(entries),
+    {c: sum(1 for e in entries if e["confidence"] == c) for c in ("high", "medium", "low")},
+)
