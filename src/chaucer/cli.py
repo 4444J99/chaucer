@@ -18,6 +18,7 @@ from . import compose as compose_mod
 from . import corpus as corpus_mod
 from . import daily as daily_mod
 from . import failures as failures_mod
+from . import forms as forms_mod
 from . import fulltale as fulltale_mod
 from . import glossary as glossary_mod
 from . import manifest as manifest_mod
@@ -736,7 +737,7 @@ def _cmd_read_aloud(args: argparse.Namespace) -> int:
         pages = reader_mod.build(paths, Path(args.output), _load_lexicon(args.lexicon), seed=seed)
         texts = [
             (
-                reader_mod.STEMS.get(p.stem, p.stem),
+                reader_mod.SHORT_NAMES.get(p.stem, p.stem),
                 corpus_mod.parse_corpus(p.read_bytes(), p.stem),
             )
             for p in paths
@@ -765,7 +766,7 @@ def _glossary(paths: list[str], seed: str | None) -> dict:
     texts = []
     for p in paths:
         path = Path(p)
-        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        stem = reader_mod.SHORT_NAMES.get(path.stem, path.stem)
         texts.append((stem, corpus_mod.parse_corpus(path.read_bytes(), path.stem)))
     return glossary_mod.build(texts, glossary_mod.load_seed(Path(seed) if seed else None))
 
@@ -778,7 +779,7 @@ def _cmd_glossary(args: argparse.Namespace) -> int:
         (out / "glossary.json").write_text(glossary_mod.dumps(g), "utf-8")
         for p in args.paths:
             path = Path(p)
-            stem = reader_mod.STEMS.get(path.stem, path.stem)
+            stem = reader_mod.SHORT_NAMES.get(path.stem, path.stem)
             title = reader_mod.TITLES.get(path.stem, path.stem)
             page = glossary_mod.render_text_glossary(g, stem, title)
             (out / f"{stem}.html").write_text(page, "utf-8")
@@ -937,7 +938,7 @@ def _rhyme_index(paths: list[str], lexicon: str | None) -> dict:
     texts = []
     for p in paths:
         path = Path(p)
-        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        stem = reader_mod.SHORT_NAMES.get(path.stem, path.stem)
         texts.append((stem, corpus_mod.parse_corpus(path.read_bytes(), path.stem)))
     return rhyme_mod.build(texts, _load_lexicon(lexicon))
 
@@ -946,7 +947,7 @@ def _rhyme_titles(paths: list[str]) -> dict[str, str]:
     out = {}
     for p in paths:
         stem = Path(p).stem
-        out[reader_mod.STEMS.get(stem, stem)] = reader_mod.TITLES.get(stem, stem)
+        out[reader_mod.SHORT_NAMES.get(stem, stem)] = reader_mod.TITLES.get(stem, stem)
     return out
 
 
@@ -956,7 +957,9 @@ def _cmd_rhyme_index(args: argparse.Namespace) -> int:
         out = Path(args.output)
         out.mkdir(parents=True, exist_ok=True)
         (out / "rhyme_index.json").write_text(rhyme_mod.dumps(index), "utf-8")
-        page = rhyme_mod.render_html(index, _rhyme_titles(args.paths))
+        stems = {Path(p).stem for p in args.paths}
+        work = "" if stems <= set(reader_mod.STEMS) else "Chaucer"
+        page = rhyme_mod.render_html(index, _rhyme_titles(args.paths), work=work)
         (out / "index.html").write_text(page, "utf-8")
     except (OSError, ValueError) as exc:
         print(f"rhyme-index: {type(exc).__name__}: {exc}", file=sys.stderr)
@@ -978,7 +981,7 @@ def _metrical_profile(paths: list[str], lexicon: str | None) -> tuple[dict, dict
     titles = {}
     for p in paths:
         path = Path(p)
-        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        stem = reader_mod.SHORT_NAMES.get(path.stem, path.stem)
         data = path.read_bytes()
         report_path = path.with_name(f"{path.stem}.report.json")
         report = json.loads(report_path.read_text("utf-8"))
@@ -1016,7 +1019,7 @@ def _pronunciation(paths: list[str], lexicon: str | None) -> dict:
     texts = []
     for p in paths:
         path = Path(p)
-        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        stem = reader_mod.SHORT_NAMES.get(path.stem, path.stem)
         data = path.read_bytes()
         verse = corpus_mod.parse_corpus(data, path.stem)
         prose = corpus_mod.parse_prose(data, path.stem)
@@ -1062,6 +1065,39 @@ def _cmd_pronounce(args: argparse.Namespace) -> int:
         f"{len(report['texts'])} texts, {c['lines']} lines: {c['covered']} covered "
         f"({100 * c['covered_share']:.2f}%); conflicts "
         + ", ".join(f"{k} {v}" for k, v in c["conflicts"].items()),
+        file=sys.stderr,
+    )
+    return 0
+
+
+def _cmd_compare_forms(args: argparse.Namespace) -> int:
+    try:
+        texts = []
+        for p in args.paths:
+            path = Path(p)
+            data = path.read_bytes()
+            report_path = path.with_name(f"{path.stem}.report.json")
+            report = json.loads(report_path.read_text("utf-8"))
+            stem = reader_mod.SHORT_NAMES.get(path.stem, path.stem)
+            texts.append((stem, corpus_mod.parse_corpus(data, path.stem), report, data))
+        profile = forms_mod.build(texts, _load_lexicon(args.lexicon))
+        if args.format == "json":
+            sys.stdout.write(forms_mod.dumps(profile))
+            return 0
+        if args.format == "text":
+            sys.stdout.write(forms_mod.render_markdown(profile))
+            return 0
+        out = Path(args.output)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "forms_profile.json").write_text(forms_mod.dumps(profile), "utf-8")
+        (out / "index.html").write_text(forms_mod.render(profile), "utf-8")
+        (out / "report.md").write_text(forms_mod.render_markdown(profile), "utf-8")
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"compare-forms: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"{len(profile['groups'])} groups, {profile['corpus']['verse_lines']} verse lines: "
+        + ", ".join(f"{g} {profile['by_group'][g]['verse_lines']}" for g in profile["groups"]),
         file=sys.stderr,
     )
     return 0
@@ -1594,6 +1630,29 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--feet", type=int, default=5, help="metre of --line (default 5)")
     pr.add_argument("--lexicon", help="JSON file of extra lexicon entries")
     pr.set_defaults(func=_cmd_pronounce)
+
+    others = [f"corpus/{stem}.txt" for stem in reader_mod.OTHER_STEMS]
+    cf = sub.add_parser(
+        "compare-forms",
+        help="the metrical profile by work and verse form: rhyme royal, Troilus and the short "
+        "poems against the couplets",
+    )
+    cf.add_argument(
+        "paths",
+        nargs="*",
+        default=corpora + others,
+        help="corpus files, each with its .report.json beside it (default: the Tales, Troilus "
+        "Book I and the short poems)",
+    )
+    cf.add_argument("--output", "-o", default="corpus/forms", help="output directory")
+    cf.add_argument(
+        "--format",
+        choices=["files", "text", "json"],
+        default="files",
+        help="files (default): write JSON, HTML and report.md to --output; text or json: print",
+    )
+    cf.add_argument("--lexicon", help="JSON file of extra lexicon entries (as the reports used)")
+    cf.set_defaults(func=_cmd_compare_forms)
 
     rw = sub.add_parser("rhymes", help="look up words: rhyme sound, pairs and final -e evidence")
     rw.add_argument("words", nargs="+")

@@ -498,8 +498,12 @@ def _pair_html(p: dict[str, Any]) -> str:
     return f'<div class="pair"><b>{head}</b> <span class="{cls}">{esc(note)}</span>{lines}</div>'
 
 
-def render_html(index: dict[str, Any], titles: dict[str, str] | None = None) -> str:
-    """Self-contained HTML page: summary, lexicon check, -e evidence and the index by sound."""
+def render_html(
+    index: dict[str, Any], titles: dict[str, str] | None = None, *, work: str = ""
+) -> str:
+    """Self-contained HTML page: summary, lexicon check, -e evidence and the index by sound.
+
+    ``work`` names what the texts are from (default: the *Canterbury Tales*)."""
     esc = html.escape
     titles = titles or {}
     s = index["summary"]["all"]
@@ -513,10 +517,10 @@ def render_html(index: dict[str, Any], titles: dict[str, str] | None = None) -> 
         f"<style>{_CSS}</style></head><body><main>",
         "<h1>Rhyme index</h1>",
         f'<p class="muted">Every rhyme pair in {len(index["texts"])} texts of Skeat\'s '
-        "<i>Canterbury Tales</i>, grouped by the transcriber's rhyme sound (last full vowel "
-        "onward, IPA without stress or length), with the evidence the rhymes give for final -e. "
-        "The sounds are the transcriber's reconstruction, not a recording, and a pair it fails to "
-        "match is listed apart rather than forced into a group.</p>",
+        f"{work or '<i>Canterbury Tales</i>'}, grouped by the transcriber's rhyme sound (last "
+        "full vowel onward, IPA without stress or length), with the evidence the rhymes give for "
+        "final -e. The sounds are the transcriber's reconstruction, not a recording, and a pair "
+        "it fails to match is listed apart rather than forced into a group.</p>",
         "<h2>Summary</h2>",
         '<div class="scroll"><table><thead><tr><th>Text</th><th>Pairs</th><th>Feminine</th>'
         "<th>Masculine</th><th>Rhyme only with a final -e sounded</th>"

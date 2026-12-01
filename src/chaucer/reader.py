@@ -63,6 +63,8 @@ TITLES = {
     "chaucer_cy_skeat": "The Canon's Yeoman's Prologue and Tale",
     "chaucer_mcp_skeat": "The Manciple's Prologue and Tale",
     "chaucer_pars_skeat": "The Parson's Prologue and Tale and the Retraction",
+    "chaucer_tc1_skeat": "Troilus and Criseyde, Book I",
+    "chaucer_short_skeat": "The short poems",
 }
 STEMS = {
     "chaucer_gp_skeat": "gp",
@@ -91,6 +93,14 @@ STEMS = {
     "chaucer_mcp_skeat": "mcp",
     "chaucer_pars_skeat": "pars",
 }
+# Committed texts outside the Canterbury Tales: read by name, never by the "every committed text"
+# defaults, which are the Tales in STEMS.
+OTHER_STEMS = {
+    "chaucer_tc1_skeat": "tc1",
+    "chaucer_short_skeat": "short",
+}
+# Every committed text's short name (file stem -> name used for pages and ids).
+SHORT_NAMES = {**STEMS, **OTHER_STEMS}
 
 _CSS = """
 :root{color-scheme:light dark;--bg:#faf7f0;--fg:#2a2520;--muted:#6f665b;--rule:#ddd5c6;
@@ -466,7 +476,7 @@ def build(
 
     pages: dict[str, str] = {}
     entries: list[dict[str, object]] = []
-    names = [STEMS.get(p.stem, p.stem) + ".html" for p in paths]
+    names = [SHORT_NAMES.get(p.stem, p.stem) + ".html" for p in paths]
     if "index.html" in names:
         raise ValueError("a corpus file named 'index' would overwrite the index page; rename it")
     if dupes := sorted({n for n in names if names.count(n) > 1}):

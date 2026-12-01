@@ -9,7 +9,9 @@ Franklin) and Fragments VI-X (Skeat's Groups C, B from the Shipman on, G, H and 
 Pardoner, Shipman, Prioress, Sir Thopas, Melibee, Monk, Nun's Priest, Second Nun, Canon's Yeoman,
 Manciple and Parson, and the Retraction), so the whole of the Canterbury Tales, with rhyme royal,
 the Monk's eight-line stanza and Sir Thopas's tail-rhyme read in their own forms and the prose of
-Melibee, the Parson's Tale and the Retraction kept but not scanned; lexicon triage over failing
+Melibee, the Parson's Tale and the Retraction kept but not scanned; beside the Tales, Troilus and
+Criseyde Book I and fifteen short poems from Skeat's other volumes, scanned, indexed for rhyme,
+glossed and compared form by form with the couplets; lexicon triage over failing
 lines, HTML
 report and practice-sheet renderers, sourced tale orders, an edition-linked apparatus, variant
 readings and passage validation, and a pipeline that plans, drafts and scores labelled machine
@@ -51,6 +53,8 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV) | `chaucer.vocabulary` | implemented (Ellesmere order committed) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 | Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per tale) | `chaucer.pronunciation`, `corpus/ipa/` | implemented (19,337 lines, 78.83% covered) |
+| Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
+| Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
 
 ### Transcriber
@@ -142,6 +146,10 @@ chaucer rhymes were nose                     # a word's rhyme sound, pairs and -
 chaucer rhyme-evidence                       # the lexicon's final -e decisions against the rhymes
 chaucer metrical-profile                     # writes corpus/metre/: the same measurements per text
 chaucer metrical-profile --format text       # the comparison table in the terminal
+chaucer ingest-corpus corpus/chaucer_tc1_skeat.txt -o corpus/chaucer_tc1_skeat.report.json   # and chaucer_short_skeat
+chaucer rhyme-index corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt -o corpus/other/rhyme
+chaucer glossary corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt -o corpus/other/glossary
+chaucer compare-forms                         # writes corpus/forms/: the profile by work and form
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -409,6 +417,62 @@ why a text differs. Over the whole corpus (17,397 verse lines):
 The texts range from 65.34% regular (Franklin) to 85.42% (the Prologue to Melibee, 48 lines),
 from 40.82% feminine endings (Cook) to 68.56% (Clerk), and from 8.55% enjambment (Reeve) to
 24.73% (Clerk). A test checks the committed files against a fresh build and pins these figures.
+
+### Troilus and the short poems
+
+Two texts outside the Canterbury Tales are committed in the same corpus format, each with its
+source edition, mirror commit and file checksum in its header:
+
+- `corpus/chaucer_tc1_skeat.txt`: *Troilus and Criseyde* Book I, 1,092 lines in 156 rhyme-royal
+  stanzas (`TC1.1`-`TC1.1092`), from Skeat's vol. 2 (*Boethius and Troilus*, 2nd ed., 1900;
+  Project Gutenberg #44833).
+- `corpus/chaucer_short_skeat.txt`: the short poems, 790 lines, from Skeat's vol. 1 (*Romaunt of
+  the Rose; Minor Poems*, 2nd ed., 1899; Project Gutenberg #43089): his Minor Poems I, II and
+  VIII-XX, from the ABC and the Complaint unto Pity to Truth, Gentilesse, the envoys to Scogan and
+  Bukton, the Complaint of Venus, Purse and the Proverbs. Each poem is a part numbered from 1 as
+  Skeat numbers it (`ABC.1`, `Truth.1`, ...). The long poems (Book of the Duchess, Mars, Parliament
+  of Fowls, Anelida), the terza-rima Complaint to his Lady and Skeat's appendix of doubtful poems
+  are left out; the header says why.
+
+`scripts/extract_skeat_minor.py` extracts both from the Gutenberg files, checking every printed
+line and stanza number. Rhyme royal and the eight-line ballade stanza (ababbcbc, read with the
+Monk's `monk_stanza` form) are declared per poem. The other short-poem stanzas use a new form,
+`lyric`, whose stanzas are each declared by a `# stanza: REF SCHEME FEET` row, as Sir Thopas's
+are. These are Fortune's ballades and their envoy (ababbab), the three roundels of Merciles
+Beaute (abbabababbabb), Venus's ballades (ababbccb) and envoy (aabaabbaab), Purse's envoy (aabba)
+and the Proverbs' tetrameter quatrains.
+
+These texts are read by name. The tools that default to "every committed text" (reader, glossary,
+rhyme index, metrical profile, pronunciation, status) still read the 25 Tales files. The scansion
+reports are `corpus/chaucer_tc1_skeat.report.json` and `corpus/chaucer_short_skeat.report.json`:
+Troilus I passes 886 of 1,092 lines (81.14%) and the short poems 589 of 790 (74.56%). The rhyme
+index (`corpus/other/rhyme/`) has 1,113 pairs: 694 feminine, 339 masculine, 5 that rhyme only
+with a final -e read the other way, and 75 that the transcription does not match. The glossary
+(`corpus/other/glossary/`) glosses 73.07% of the tokens from the existing seed and marks the
+rest "needs verification".
+
+`chaucer compare-forms` writes `corpus/forms/`: `forms_profile.json`, `index.html` and
+`report.md`. It takes the metrical profile's measurements with one work's lines in one form as
+the unit, and gives each group's difference from the Tales' couplets in percentage points. A
+difference is flagged when the two 95% Wilson intervals do not overlap; the flag is descriptive,
+not a test corrected for the many comparisons. A selection of the figures (the full table is in
+[`corpus/forms/report.md`](corpus/forms/report.md)):
+
+| Group | Lines | Regular | Feminine | Enjambment | Final -e | Rhyme repetition |
+|-------|------:|--------:|---------:|-----------:|---------:|-----------------:|
+| Tales, couplets | 13,382 | 72.12% | 53.28% | 13.77% | 8.20% | 35.70% |
+| Tales, rhyme royal | 2,996 | 75.70% | 66.42% | 22.05% | 9.12% | 39.65% |
+| Troilus I, rhyme royal | 1,092 | 81.14% | 73.08% | 19.89% | 9.26% | 40.38% |
+| Short poems, rhyme royal | 252 | 71.43% | 70.24% | 15.45% | 10.32% | 18.65% |
+| Short poems, ballade stanza | 304 | 77.63% | 77.96% | 19.33% | 9.75% | 17.11% |
+| Short poems, other lyric stanzas | 234 | 73.93% | 69.23% | 16.59% | 9.32% | 25.64% |
+
+Against the couplets, rhyme royal in all three works and every short-poem group have more
+feminine endings (13 to 25 points; the intervals do not overlap). Rhyme royal, in the Tales and
+in Troilus, has more enjambment (6 to 8 points). The short poems repeat fewer rhyme words (10 to
+19 points lower), which follows partly from their length. Troilus I has the highest share of regular lines of any large group
+(81.14%). These are measurements of the rule set over Skeat's spelling and punctuation, and do
+not say why a form differs. The limits are listed in the JSON and the page.
 
 ### Corpus ingestion
 
@@ -1176,6 +1240,9 @@ entry per text, with the pass totals of its report.
 | `chaucer_mcp_skeat.practice.html` | `practice-sheet` for McP.1–McP.12 |
 | `chaucer_pars_skeat.txt` | Parson's Prologue (74 verse lines, ParsP.1–ParsP.74), Tale and Retraction (1,018 prose lines, ParsT.75–Ret.1092, `# form: prose ParsT Ret`; Group I numbers) |
 | `chaucer_pars_skeat.report.json` / `.report.html` / `.triage.json` | Its report, report page and triage |
+| `chaucer_tc1_skeat.txt` | Troilus and Criseyde Book I (1,092 lines, TC1.1–TC1.1092, `# form: rhyme_royal TC1`), Skeat vol. 2; read by name, not by the Tales defaults |
+| `chaucer_short_skeat.txt` | The short poems (790 lines in fifteen parts, `ABC.1`–`Prov.8`; rhyme royal, `monk_stanza` and `lyric` parts with `# stanza:` rows), Skeat vol. 1 |
+| `chaucer_tc1_skeat.report.json`, `chaucer_short_skeat.report.json` | Their scansion reports |
 | `chaucer_pars_skeat.practice.html` | `practice-sheet` for ParsP.1–ParsP.12 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
@@ -1190,10 +1257,12 @@ entry per text, with the pass totals of its report.
 | `vocabulary/vocabulary.json`, `vocabulary/index.html`, `vocabulary/gp.html` / `gp.tsv` ... `pars.html` / `pars.tsv` (one pair per text) | `chaucer vocabulary`: a study list per text in the Ellesmere order, the forms new there by frequency, with gloss, first line and cumulative known share |
 | `rhyme/rhyme_index.json`, `rhyme/index.html` | `chaucer rhyme-index`: every rhyme pair with its lines by rhyme sound, flagged -e-dependent pairs, and the lexicon's final -e decisions checked against the rhymes |
 | `ipa/report.md`, `ipa/pronunciation_report.json`, `ipa/conflicts.tsv`, `ipa/gp.tsv` ... `ipa/pars.tsv` (one per text) | `chaucer pronounce`: a cited IPA line for every corpus line, the rules and their sources, every conflict, and the coverage per tale |
+| `other/rhyme/rhyme_index.json`, `other/rhyme/index.html`, `other/glossary/glossary.json`, `other/glossary/tc1.html`, `short.html` | `rhyme-index` and `glossary` over Troilus Book I and the short poems |
+| `forms/forms_profile.json`, `forms/index.html`, `forms/report.md` | `chaucer compare-forms`: the metrical profile by work and verse form, each group against the Tales' couplets |
 
 ## scripts/
 
-Three maintenance scripts live here.
+Four maintenance scripts live here.
 
 ### `scripts/extract_skeat_gp.py`
 
@@ -1283,6 +1352,21 @@ first. Exits 1 on any miss.
 
 ```sh
 python scripts/check_tale_filters.py 22120-8.txt
+```
+
+### `scripts/extract_skeat_minor.py`
+
+Extracts *Troilus and Criseyde* Book I (`tc1`, from vol. 2, `44833-8.txt`) or the short poems
+(`short`, from vol. 1, `43089-8.txt`) of Skeat's *Complete Works* in the corpus format, with
+the `# form:` and `# stanza:` rows. It removes the indent, stanza numbers, right-margin line
+numbers, headings, the French originals beside the ABC and Venus, and the apparatus. It checks
+every printed line number against the running count, every Troilus stanza number, and each
+poem's length against its declared stanzas, and aborts on any disagreement. The descriptive
+header of each corpus file is written by hand above the output.
+
+```sh
+python scripts/extract_skeat_minor.py 44833-8.txt tc1
+python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status

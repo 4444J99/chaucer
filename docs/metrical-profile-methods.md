@@ -74,3 +74,16 @@ it is not a test of significance and not a comparison with any standard of Chauc
 
 A test checks the committed JSON and page against a fresh build, so they are regenerated in any
 change to a corpus text, its report or the lexicon.
+
+## By form
+
+`chaucer compare-forms` (`chaucer.forms`, written to `corpus/forms/`) takes the same measurements
+with one work's lines in one verse form as the unit instead of a text. The groups are the Tales'
+couplets, rhyme royal, eight-line ballade stanza (the Monk), sixain and tail-rhyme; Troilus and
+Criseyde Book I; and the short poems' rhyme royal, ballade stanza and other lyric stanzas. A group
+pools its lines from every text. Rhyme-word repetition is counted within each text and then
+pooled, and the windowed rate runs over the group's rhyme words in file order. Each group also
+has its difference from the Tales' couplets, with a flag where the two 95% Wilson intervals do
+not overlap. The flag is descriptive, not a significance test. The z-scores compare the groups
+with each other. The limits that differ from the per-text profile are listed in the JSON's
+`method.limits`.
