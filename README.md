@@ -56,7 +56,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
-| Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 116 units on 108 lines) |
+| Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 115 units on 108 lines) |
 
 ### Transcriber
 
@@ -136,7 +136,7 @@ chaucer reconstruct-full --tale carpenter.outbound-1.full   # writes .../full/20
 chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
 chaucer variants --witness Hl --editions-differ --format json
 chaucer collate                              # Hengwrt against Ellesmere: every substantive variant
-chaucer collate --ref GP.612                 # one line's units, corpus reading, syllables, rhyme
+chaucer collate --ref GP.850                 # one line's units, corpus reading, syllables, rhyme
 chaucer collate --format json -o corpus/collation/gp_hengwrt_ellesmere.json
 chaucer validate-passage passage.txt                      # or - for stdin
 chaucer read-aloud corpus/chaucer_{gp,knt,mil,rv,ck,ml,wb,fr,sum,cl,mer,sq,fkl,phy,pard,shp,pri,th,mel,mk,npt,sn,cy,mcp,pars}_skeat.txt -o corpus/reader
@@ -903,12 +903,12 @@ fails if any listed pair stops mattering. Every other difference is a unit, clas
 `grammatical` (the same word in another form, each pair named in `GRAMMATICAL_PAIRS`: `were` /
 `was`, `dwelleth` / `dwelte`), `addition`, `word_order` or `line`.
 
-**The results** (a test pins them): 108 of 860 lines differ in substance, 116 units (39 lexical,
-42 grammatical, 24 additions or omissions, 7 word-order, 4 whole lines). Skeat's text follows E in
-71, Hg in 40 and neither in 5. For the effect on metre, Skeat's line is rebuilt with each
+**The results** (a test pins them): 108 of 860 lines differ in substance, 115 units (39 lexical,
+40 grammatical, 24 additions or omissions, 8 word-order, 4 whole lines). Skeat's text follows E in
+70, Hg in 40 and neither in 5. For the effect on metre, Skeat's line is rebuilt with each
 witness's substantive readings (and only those: where E and Hg agree against Skeat his words stay)
 and scanned by the final -e validator; for the rhyme, the rebuilt last word is classified against the
-partner line's as on the rhyme pages. The witnesses' readings get different verdicts on 25 lines
+partner line's as on the rhyme pages. The witnesses' readings get different pass/fail verdicts on 25 lines
 (GP.49: E's `as in hethenesse` gives 12 syllables, Hg's `as hethenesse` 11), and change the rhyme on
 two: GP.850, where Hengwrt as Furnivall prints it lacks the `so` that rhymes with `mo`, and GP.858,
 where Hengwrt ends the Prologue `seyde as ye may heere` against Ellesmere's `seyde in this manere`
@@ -1513,7 +1513,7 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ## Verification status
 
 On 2026-12-01 the Hengwrt / Ellesmere collation passed `ruff check .`, `ruff format --check .`
-and all 1079 tests locally on Python 3.11 (`pytest`). Both transcriptions were proofed against all
+and all 1082 tests locally on Python 3.11 (`pytest`). Both transcriptions were proofed against all
 50 page images; the reader pages were regenerated (only `gp.html` and `index.html` changed, and
 `gp-variants.html` is new). In headless Chromium at 390 px and 1100 px the variants page showed no
 horizontal scroll and no script errors.

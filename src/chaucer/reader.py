@@ -892,7 +892,8 @@ def build(
         refs: set[str] = set()
         if path.stem in VARIANT_TEXTS:
             variants_href = name.removesuffix(".html") + "-variants.html"
-            report = collation_mod.build(lines, lexicon=lexicon)
+            # an excerpt of the text collates only the lines it has
+            report = collation_mod.build(lines, lexicon=lexicon, excerpt=True)
             refs = set(collation_mod.variant_refs(report))
             pages[variants_href] = collation_mod.render_html(report, _CSS, name)
             variants.append(

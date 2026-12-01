@@ -48,6 +48,7 @@ import difflib
 import html
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
@@ -273,7 +274,8 @@ SAME_WORD: dict[tuple[str, str], str] = {
 
 
 def _norm(word: str) -> str:
-    w = word.lower().replace("þ", "th").replace("-", "")
+    w = "".join(ch for ch in unicodedata.normalize("NFD", word) if not unicodedata.combining(ch))
+    w = w.lower().replace("þ", "th").replace("-", "")
     if w.startswith("ff"):
         w = w[1:]
     w = re.sub(r"(?<=[aeiou])w", "u", w)
@@ -344,7 +346,6 @@ GRAMMATICAL_PAIRS: dict[tuple[str, str], str] = {
     ("were", "was"): "plural / singular verb",
     ("nas", "was"): "negated / plain verb",
     ("nas nat", "was noght"): "negated verb with nat / plain verb with noght",
-    ("he", "ne"): "pronoun / negative particle",
     ("seyd", "spoke"): "said / spoken",
     ("hy", "heigh"): "high",
     ("is", "was"): "present / past",
@@ -528,6 +529,26 @@ def collate_line(ref: str, e_text: str, hg_text: str) -> list[Unit]:
                     )
                 )
                 break
+    # two replacements that exchange the same words (He ... ne / Ne ... he) are a transposition
+    for x, op in enumerate(raw):
+        for y in range(x + 1, len(raw)):
+            other = raw[y]
+            if {x, y} & used or op[0] != "replace" or other[0] != "replace":
+                continue
+            if same_form(a[op[1] : op[2]], b[other[3] : other[4]]) and same_form(
+                a[other[1] : other[2]], b[op[3] : op[4]]
+            ):
+                used |= {x, y}
+                units.append(
+                    Unit(
+                        ref,
+                        WORD_ORDER,
+                        " ".join(a[op[1] : other[2]]),
+                        " ".join(b[op[3] : other[4]]),
+                        (op[1], other[2]),
+                        (op[3], other[4]),
+                    )
+                )
     for x, (_tag, i1, i2, j1, j2) in enumerate(raw):
         if x in used:
             continue
@@ -654,12 +675,22 @@ def build(
     e: Witness | None = None,
     hg: Witness | None = None,
     lexicon: Lexicon | None = None,
+    excerpt: bool = False,
 ) -> dict[str, Any]:
-    """The collation report: every line aligned, every substantive unit, and its effects."""
+    """The collation report: every line aligned, every substantive unit, and its effects.
+
+    With ``excerpt``, ``corpus_lines`` may be part of the text: only its lines are collated."""
     e = e or load_witness(E)
     hg = hg or load_witness(HG)
     by_ref = {line.ref: line for line in corpus_lines}
     refs = sorted(set(e.lines) | set(e.omitted) | set(hg.lines) | set(hg.omitted), key=_ref_key)
+    for wit in (e, hg):
+        if gaps := [r for r in refs if r not in wit.lines and r not in wit.omitted]:
+            raise CollationError(f"{wit.siglum} neither has nor omits {gaps}")
+    if both := [r for r in refs if r in e.omitted and r in hg.omitted]:
+        raise CollationError(f"both witnesses omit {both}: nothing to collate there")
+    if excerpt:
+        refs = [r for r in refs if r in by_ref]
     if missing := [r for r in refs if r not in by_ref]:
         raise CollationError(f"witness lines not in the corpus: {missing}")
     if unwitnessed := [r for r in by_ref if r not in refs]:
@@ -838,8 +869,8 @@ def render_html(report: dict[str, Any], css: str, reader_href: str = "gp.html") 
         f"({', '.join(f'{n} {KIND_LABELS[k]}' for k, n in s['by_kind'].items())}). "
         f"Skeat's text, the corpus, follows E in {s['corpus_agrees'][E]}, Hg in "
         f"{s['corpus_agrees'][HG]} and neither in {s['corpus_agrees'][NEITHER]}. Each witness's "
-        f"readings change the validator's verdict on {len(s['metre_differs'])} lines and the "
-        f"rhyme on {len(s['rhyme_differs'])}.</p>",
+        f"readings change the validator's pass/fail verdict on {len(s['metre_differs'])} lines "
+        f"and the rhyme on {len(s['rhyme_differs'])}.</p>",
         '<p class="notice">Spelling, word division, an optional final -e or -n, a y- prefix and '
         "numerals in figures are not counted as variants. Scansion: Skeat's line, then the same "
         "line with each witness's substantive readings put in (its spelling otherwise kept), "
@@ -957,7 +988,7 @@ def format_text(report: dict[str, Any], ids: list[str] | None = None) -> str:
         + ").",
         f"The corpus (Skeat) follows E {s['corpus_agrees'][E]}, Hg {s['corpus_agrees'][HG]}, "
         f"neither {s['corpus_agrees'][NEITHER]}.",
-        f"Metrical verdict differs between the witnesses' readings: {len(s['metre_differs'])} "
+        f"Pass/fail verdict differs between the witnesses' readings: {len(s['metre_differs'])} "
         f"lines; rhyme differs: {', '.join(s['rhyme_differs']) or 'none'}.",
         "",
     ]

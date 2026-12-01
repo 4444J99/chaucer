@@ -470,6 +470,8 @@ def _cmd_collate(args: argparse.Namespace) -> int:
         path = Path(args.corpus)
         lines = corpus_mod.parse_corpus(path.read_bytes(), path.stem)
         report = collation_mod.build(lines, lexicon=_load_lexicon(args.lexicon))
+        if args.format != "text" and (args.ref or args.kind):
+            raise ValueError("--ref and --kind select units for text output only")
         ids = collation_mod.select(report, args.ref, args.kind)
         if args.format == "json":
             rendered = collation_mod.dumps(report)
@@ -1484,7 +1486,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     co.add_argument("--corpus", default="corpus/chaucer_gp_skeat.txt", help="corpus file")
     co.add_argument("--ref", help="only units on this line, e.g. GP.612 (text output)")
-    co.add_argument("--kind", choices=list(collation_mod.KINDS), help="only units of this kind")
+    co.add_argument(
+        "--kind", choices=list(collation_mod.KINDS), help="only units of this kind (text output)"
+    )
     co.add_argument("--lexicon", help="extra lexicon JSON")
     co.add_argument("--format", choices=["text", "json", "html"], default="text")
     co.add_argument("--output", "-o", help="write output here instead of stdout")

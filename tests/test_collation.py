@@ -183,15 +183,15 @@ def test_summary_counts(report):
     s = report["summary"]
     assert (s["lines"], s[c.E], s[c.HG]) == (860, 858, 858)
     assert s["lines_with_variants"] == 108
-    assert s["units"] == 116
+    assert s["units"] == 115
     assert s["by_kind"] == {
         "lexical": 39,
-        "grammatical": 42,
+        "grammatical": 40,
         "addition": 24,
-        "word_order": 7,
+        "word_order": 8,
         "line": 4,
     }
-    assert s["corpus_agrees"] == {"E": 71, "Hg": 40, "neither": 5}
+    assert s["corpus_agrees"] == {"E": 70, "Hg": 40, "neither": 5}
     assert len(s["metre_differs"]) == 25
     assert s["rhyme_differs"] == ["GP.850", "GP.858"]
     assert sum(s["by_kind"].values()) == s["units"] == len(report["units"])
@@ -204,6 +204,13 @@ def test_units_of_each_kind(report):
     assert (u["kind"], u["E"], u["Hg"]) == ("word_order", "of Age he was", "he was of age")
     (u,) = _units(report, "GP.49")
     assert (u["kind"], u["E"], u["Hg"], u["corpus_agrees"]) == ("addition", "in", "", "Hg")
+    # a swap of two words in place (He ... ne / Ne ... he) is word order too
+    (u,) = _units(report, "GP.70")
+    assert (u["kind"], u["E"], u["Hg"]) == (
+        "word_order",
+        "He neuere yet no vileynye ne",
+        "Ne neuere yet no vileynye he",
+    )
     (u,) = _units(report, "GP.23")
     assert (u["kind"], u["E"], u["Hg"]) == ("grammatical", "were", "was")
     (u,) = _units(report, "GP.252b")
@@ -251,13 +258,45 @@ def test_rhyme_effect_of_a_variant_at_the_line_end(report):
 def test_build_refuses_witnesses_that_do_not_match_the_corpus(lines):
     e = c.load_witness(c.E)
     stray = c.Witness(c.E, {**e.lines, "GP.900": "Extra line"}, e.omitted)
-    with pytest.raises(c.CollationError, match="not in the corpus"):
+    with pytest.raises(c.CollationError, match="Hg neither has nor omits"):
         c.build(lines, stray)
+    hg_stray = c.Witness(c.HG, {**c.load_witness(c.HG).lines, "GP.900": "Extra line"})
+    hg_stray = c.Witness(c.HG, hg_stray.lines, c.load_witness(c.HG).omitted)
+    with pytest.raises(c.CollationError, match="not in the corpus"):
+        c.build(lines, stray, hg_stray)
     short = c.Witness(c.E, {k: v for k, v in e.lines.items() if k != "GP.5"}, e.omitted)
     hg = c.load_witness(c.HG)
     partial = c.Witness(c.HG, {k: v for k, v in hg.lines.items() if k != "GP.5"}, hg.omitted)
     with pytest.raises(c.CollationError, match="neither witness"):
         c.build(lines, short, partial)
+    with pytest.raises(c.CollationError, match="Hg neither has nor omits"):
+        c.build(lines, e, partial)
+    both = c.Witness(c.HG, partial.lines, {**hg.omitted, "GP.5": "gap"})
+    gone = c.Witness(c.E, short.lines, {**e.omitted, "GP.5": "gap"})
+    with pytest.raises(c.CollationError, match="both witnesses omit"):
+        c.build(lines, gone, both)
+
+
+def test_an_excerpt_collates_only_its_own_lines(lines):
+    part = [line for line in lines if line.ref in {"GP.610", "GP.611", "GP.612"}]
+    report = c.build(part, excerpt=True)
+    assert [row["ref"] for row in report["lines"]] == ["GP.610", "GP.611", "GP.612"]
+    assert c.variant_refs(report) == ["GP.612"]
+    with pytest.raises(c.CollationError, match="not in the corpus"):
+        c.build(part)
+
+
+def test_reader_builds_an_excerpt_of_the_prologue(tmp_path, lines):
+    text = "".join(f"{line.ref}\t{line.text}\n" for line in lines[600:620])
+    path = tmp_path / "chaucer_gp_skeat.txt"
+    path.write_text(text, "utf-8")
+    pages = reader.build([path], tmp_path / "out")
+    assert "gp-variants.html" in pages
+    assert 'id="GP.612"' in pages["gp-variants.html"]
+
+
+def test_diaeresis_is_folded_in_comparison():
+    assert c.same_word("yë", "ye")
 
 
 def test_output_is_deterministic_and_committed(lines, report):
@@ -316,9 +355,12 @@ def test_cli_collate(tmp_path, capsys):
     assert "GP.612" in out and "gowne" in out and "coote" in out and "GP.613" not in out
     target = tmp_path / "c.json"
     assert main(["collate", "--format", "json", "-o", str(target)]) == 0
-    assert json.loads(target.read_text("utf-8"))["summary"]["units"] == 116
+    assert json.loads(target.read_text("utf-8"))["summary"]["units"] == 115
     page = tmp_path / "v.html"
     assert main(["collate", "--format", "html", "-o", str(page)]) == 0
     assert page.read_text("utf-8").startswith("<!doctype html>")
     assert main(["collate", "--ref", "GP.9999"]) == 2
     assert "no line" in capsys.readouterr().err
+    # a filter that the JSON or HTML output would not apply is refused, not ignored
+    assert main(["collate", "--kind", "line", "--format", "json"]) == 2
+    assert "text output only" in capsys.readouterr().err
