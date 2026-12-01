@@ -56,7 +56,17 @@ def test_report_matches_validator_on_the_shipped_fixture():
     }
     assert by_ref["GP.10"]["syllables"] == 10
     assert all(r["ok"] for r in report["lines"])
-    assert report["summary"] == {"total": 11, "passed": 11, "failed": 0, "pass_rate": 1.0}
+    assert report["summary"] == {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "pass_rate": 1.0,
+        "recognised": 0,
+        "failed_excluding_recognised": 0,
+        "valid": 11,
+        "valid_rate": 1.0,
+    }
+    assert all(entry["count"] == 0 for entry in report["causes"].values())
     assert report["schema"] == corpus.SCHEMA
     assert report["source"]["sha256"] == hashlib.sha256(_fixture_corpus()).hexdigest()
 
@@ -69,7 +79,19 @@ def test_failures_are_recorded_with_the_validator_reason():
     assert first["kind"] is None
     assert first["reasons"] == ["5 syllables; pentameter needs 10 or feminine 11"]
     assert second["ok"] is True
-    assert report["summary"] == {"total": 2, "passed": 1, "failed": 1, "pass_rate": 0.5}
+    assert report["summary"] == {
+        "total": 2,
+        "passed": 1,
+        "failed": 1,
+        "pass_rate": 0.5,
+        "recognised": 0,
+        "failed_excluding_recognised": 1,
+        "valid": 1,
+        "valid_rate": 0.5,
+    }
+    assert first["cause"]["cause"] == "irregular"
+    assert "cause" not in second
+    assert report["causes"]["irregular"]["refs"] == ["A.1"]
 
 
 def test_lexicon_changes_the_result():
@@ -96,7 +118,9 @@ def test_cli_writes_report_file_and_prints_rate(tmp_path, capsys):
     src.write_bytes(_fixture_corpus())
     out = tmp_path / "report.json"
     assert main(["ingest-corpus", str(src), "-o", str(out)]) == 0
-    assert capsys.readouterr().err.strip() == "11/11 lines pass (100.00%)"
+    assert capsys.readouterr().err.strip() == (
+        "11/11 lines pass (100.00%); 0 more are headless or broken-backed (valid)"
+    )
     assert json.loads(out.read_text("utf-8"))["summary"]["total"] == 11
 
 

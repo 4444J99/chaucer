@@ -52,7 +52,8 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 }
 .filters-radio { position: absolute; opacity: 0; pointer-events: none; }
 #f-pass:checked ~ .lines .line.fail { display: none; }
-#f-fail:checked ~ .lines .line.pass { display: none; }
+#f-fail:checked ~ .lines .line.pass,
+#f-fail:checked ~ .lines .line.valid { display: none; }
 .line {
   display: grid; grid-template-columns: 4.6em 8.5em 1fr; gap: 4px 12px;
   padding: 7px 0; border-top: 1px solid var(--rule); align-items: baseline;
@@ -63,6 +64,19 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 .fail .badge { color: var(--bad); }
 .text { font-size: 1.05rem; }
 .reason { grid-column: 3; color: var(--bad); font-size: 0.85rem; }
+.valid .badge { color: var(--accent); }
+.cause { grid-column: 3; color: var(--muted); font-size: 0.85rem; }
+.cause b { color: var(--fg); font-weight: normal; font-style: italic; }
+.valid .reason { color: var(--muted); }
+.causes { margin: 16px 0; font-size: 0.9rem; }
+.causes h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.causes table { border-collapse: collapse; width: 100%; }
+.causes th, .causes td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums; vertical-align: top;
+}
+.causes details { color: var(--muted); font-size: 0.8rem; }
+.causes summary { cursor: pointer; }
 .e-sounded { background: var(--sound); border-radius: 2px; }
 .e-lineend { background: var(--lineend); border-radius: 2px; }
 .e-elided { text-decoration: line-through; color: var(--muted); }
@@ -81,7 +95,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 .st { display: block; color: var(--muted); font-size: 0.75rem; }
 @media (max-width: 520px) {
   .line { grid-template-columns: 3.6em 1fr; }
-  .reason { grid-column: 1 / -1; }
+  .reason, .cause { grid-column: 1 / -1; }
   .text { grid-column: 1 / -1; }
 }
 </style>
@@ -94,9 +108,11 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <div class="stat"><b>37</b><span>masculine (10)</span></div>
 <div class="stat"><b>34</b><span>feminine (11)</span></div>
 <div class="stat"><b>27</b><span>fail</span></div>
+<div class="stat"><b>0</b><span>of them headless or broken-backed (valid)</span></div>
 </div>
 <div class="meter"><i style="width:72.45%"></i></div>
 <div class="parts"><h2>Per part</h2><div class="scroll"><table><thead><tr><th>Part</th><th>Lines</th><th>Form</th><th>Pass</th><th>Rate</th></tr></thead><tbody><tr><td>CkP</td><td>CkP.4325–CkP.4364</td><td>heroic couplet</td><td>26 of 40</td><td>65.00%</td></tr><tr><td>CkT</td><td>CkT.4365–CkT.4422</td><td>heroic couplet</td><td>45 of 58</td><td>77.59%</td></tr></tbody></table></div></div>
+<div class="causes"><h2>Why the 27 failing lines fail</h2><div class="scroll"><table><thead><tr><th>Cause</th><th>Lines</th><th>Counted as</th><th>What it means</th></tr></thead><tbody><tr><td>final e</td><td>10</td><td>failure</td><td>a final -e decision (a counted -e unsounded, or an -e elided before h sounded)<details><summary>10 lines</summary>CkP.4331, CkP.4345, CkP.4350, CkP.4355, CkP.4358, CkP.4360, CkT.4375, CkT.4380, CkT.4405, CkT.4410</details></td></tr><tr><td>elision</td><td>7</td><td>failure</td><td>an elision or syncope not applied by the validator<details><summary>7 lines</summary>CkP.4346, CkP.4347, CkP.4349, CkP.4352, CkT.4365, CkT.4368, CkT.4381</details></td></tr><tr><td>lexicon</td><td>9</td><td>failure</td><td>a word missing from the lexicon (rule-split vowel sequence or proper name)<details><summary>9 lines</summary>CkP.4326, CkP.4338, CkP.4343, CkP.4357, CkT.4370, CkT.4399, CkT.4402, CkT.4408, CkT.4413</details></td></tr><tr><td>headless</td><td>0</td><td>valid (not a failure)</td><td>headless line: first unstressed syllable missing (valid)</td></tr><tr><td>broken backed</td><td>0</td><td>valid (not a failure)</td><td>broken-backed line: unstressed syllable missing at the caesura (valid)</td></tr><tr><td>variant</td><td>0</td><td>failure</td><td>a likely scribal or editorial variant</td></tr><tr><td>irregular</td><td>1</td><td>failure</td><td>genuinely irregular: no small set of changes makes it scan<details><summary>1 lines</summary>CkT.4379</details></td></tr></tbody></table></div></div>
 <div class="hist"><h2>Syllables per line</h2>
 <div class="hrow"><span class="n">9</span><span class="bar" style="width:2.0%"></span><span class="c">1</span></div>
 <div class="hrow good"><span class="n">10</span><span class="bar" style="width:72.5%"></span><span class="c">37</span></div>
@@ -106,7 +122,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <input class="filters-radio" type="radio" name="f" id="f-all" checked>
 <input class="filters-radio" type="radio" name="f" id="f-pass">
 <input class="filters-radio" type="radio" name="f" id="f-fail">
-<div class="filters"><label for="f-all">all</label><label for="f-pass">pass</label><label for="f-fail">fail</label></div>
+<div class="filters"><label for="f-all">all</label><label for="f-pass">pass or valid</label><label for="f-fail">fail</label></div>
 <div class="lines">
 <div class="line pass">
 <span class="ref">CkP.4325</span>
@@ -118,6 +134,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">For Ioy<span class="e-elided" title="final -e elided before weak h">e</span>, him thought<span class="e-elided" title="final -e elided before weak h">e</span>, he clawed him on the bak,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Ioye&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; syncopate an unstressed syllable of &#x27;clawed&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4327</span>
@@ -144,6 +161,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">&quot;Ne bring<span class="e-sounded" title="final -e counted">e</span> nat every man in-to thyn hous;&quot;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;bringe&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4332</span>
@@ -180,6 +198,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">He hadd<span class="e-elided" title="final -e elided before a vowel">e</span> a Iap<span class="e-elided" title="final -e elided before a vowel">e</span> of malic<span class="e-elided" title="final -e elided before a vowel">e</span> in the derk.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iape&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4339</span>
@@ -206,6 +225,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">A litel Iap<span class="e-sounded" title="final -e counted">e</span> that fil in our citee.&#x27;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iape&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; syncopate an unstressed syllable of &#x27;litel&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4344</span>
@@ -217,18 +237,21 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Now tell<span class="e-elided" title="final -e elided before a vowel">e</span> on, Roger, lok<span class="e-sounded" title="final -e counted">e</span> that it be good;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;loke&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">CkP.4346</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">For many a pastee hastow laten blood,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line fail">
 <span class="ref">CkP.4347</span>
 <span class="badge">FAIL · 12</span>
 <span class="text">And many a Iakk<span class="e-elided" title="final -e elided before a vowel">e</span> of Dover hastow sold</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h; &#x27;Iakke&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4348</span>
@@ -240,12 +263,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Of many a pilgrim hastow Cristes curs,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line fail">
 <span class="ref">CkP.4350</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">For of thy persly yet they far<span class="e-sounded" title="final -e counted">e</span> the wors,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;fare&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4351</span>
@@ -257,6 +282,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">For in thy shopp<span class="e-elided" title="final -e elided before a vowel">e</span> is many a fly<span class="e-sounded" title="final -e counted">e</span> loos.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4353</span>
@@ -273,6 +299,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">A man may sey<span class="e-sounded" title="final -e counted">e</span> ful sooth in gam<span class="e-elided" title="final -e elided before a vowel">e</span> and pley.&#x27;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;seye&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4356</span>
@@ -284,12 +311,14 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">But &quot;sooth pley, quaad pley,&quot; as the Fleming seith;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;quaad&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line fail">
 <span class="ref">CkP.4358</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">And ther-for<span class="e-sounded" title="final -e counted">e</span>, Herry Bailly, by thy feith,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;fore&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4359</span>
@@ -301,6 +330,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Though that my tal<span class="e-sounded" title="final -e counted">e</span> be of an hostileer.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;tale&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">CkP.4361</span>
@@ -327,6 +357,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">A prentis whylom dwelled in our citee,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;dwelled&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4366</span>
@@ -343,6 +374,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Broun as a beri<span class="e-elided" title="final -e elided before a vowel">e</span>, a propr<span class="e-sounded" title="final -e counted">e</span> short felaw<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;berie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4369</span>
@@ -354,6 +386,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Dauncen he coud<span class="e-sounded" title="final -e counted">e</span> so wel and Iolily,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iolily&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; leave the final -e of &#x27;coude&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4371</span>
@@ -380,6 +413,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">At every brydal<span class="e-sounded" title="final -e counted">e</span> wold<span class="e-elided" title="final -e elided before weak h">e</span> he sing<span class="e-elided" title="final -e elided before a vowel">e</span> and hopp<span class="e-lineend" title="line-final -e kept">e</span>,</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;brydale&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4376</span>
@@ -401,18 +435,21 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 9</span>
 <span class="text">Til that he hadd<span class="e-elided" title="final -e elided before a vowel">e</span> al the sight<span class="e-elided" title="final -e elided before a vowel">e</span> y-seyn,</span>
 <span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
 </div>
 <div class="line fail">
 <span class="ref">CkT.4380</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">And daunced wel, he wold<span class="e-sounded" title="final -e counted">e</span> nat com<span class="e-elided" title="final -e elided before a vowel">e</span> ageyn.</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;wolde&#x27; unsounded</span>
 </div>
 <div class="line fail">
 <span class="ref">CkT.4381</span>
 <span class="badge">FAIL · 11</span>
 <span class="text">And gadered him a meinee of his sort</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;gadered&#x27;</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4382</span>
@@ -504,6 +541,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">This Ioly prentis with his maister bood,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Ioly&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4400</span>
@@ -520,6 +558,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">And somtym<span class="e-sounded" title="final -e counted">e</span> lad with revel to Newgat<span class="e-lineend" title="line-final -e kept">e</span>;</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Newgate&#x27;: proper name with no lexicon entry; its count varies</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4403</span>
@@ -536,6 +575,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">Of a proverb<span class="e-sounded" title="final -e counted">e</span> that seith this sam<span class="e-sounded" title="final -e counted">e</span> word,</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;proverbe&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4406</span>
@@ -552,6 +592,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 11</span>
 <span class="text">So fareth it by a riotous servaunt;</span>
 <span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;riotous&#x27;: the rules split a vowel sequence into two syllables</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4409</span>
@@ -563,6 +604,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">Than he shend<span class="e-elided" title="final -e elided before a vowel">e</span> all<span class="e-sounded" title="final -e counted">e</span> the servants in the plac<span class="e-lineend" title="line-final -e kept">e</span>.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;alle&#x27; unsounded</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4411</span>
@@ -579,6 +621,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <span class="badge">FAIL · 12</span>
 <span class="text">And thus this Ioly prentis hadd<span class="e-elided" title="final -e elided before weak h">e</span> his lev<span class="e-lineend" title="line-final -e kept">e</span>.</span>
 <span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Ioly&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
 </div>
 <div class="line pass">
 <span class="ref">CkT.4414</span>

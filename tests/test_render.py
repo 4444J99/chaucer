@@ -126,7 +126,7 @@ def test_filter_markup_pairs_radios_with_line_states():
     for radio in ("f-all", "f-pass", "f-fail"):
         assert f'id="{radio}"' in page
         assert f'for="{radio}"' in page
-    assert "#f-fail:checked ~ .lines .line.pass { display: none; }" in page
+    assert "#f-fail:checked ~ .lines .line.pass,\n#f-fail:checked ~ .lines .line.valid" in page
 
 
 def test_report_fields_other_than_text_are_escaped():

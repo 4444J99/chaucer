@@ -25,6 +25,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Final -e scansion validator | `chaucer.middle_english.scansion` | implemented |
 | Source-thread manifest | `chaucer.manifest`, `src/chaucer/data/project_manifest.json` | implemented |
 | Corpus ingestion (validator over a verse file, JSON report, per-part rates, rhyme-royal stanzas) | `chaucer.corpus` | implemented |
+| Failure causes (every failing line classified: final -e, elision, lexicon, headless, broken-backed, variant, irregular) | `chaucer.failures` | implemented |
 | Lexicon triage (rank syncope / no-final-e candidates) | `chaucer.triage` | implemented |
 | Corpus report as HTML (verdicts and final -e marked per word) | `chaucer.render` | implemented |
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
@@ -80,6 +81,8 @@ chaucer scan "Whan that Aprille with his shoures soote"
 chaucer transcribe "nyght sweete"
 chaucer manifest --check
 chaucer ingest-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.report.json
+chaucer failure-causes corpus/chaucer_*_skeat.txt          # counts per cause per text
+chaucer failure-causes corpus/chaucer_gp_skeat.txt --cause headless --list
 chaucer triage-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.triage.json
 chaucer render-report corpus/chaucer_gp_skeat.report.json -o corpus/chaucer_gp_skeat.report.html
 chaucer practice-sheet corpus/chaucer_gp_skeat.txt --start GP.1 --count 12 -o corpus/chaucer_gp_skeat.practice.html
@@ -172,8 +175,10 @@ To add a gloss, add a row to the seed once you are sure of it, then rerun `chauc
 `ingest-corpus FILE` runs the validator, unchanged, over every verse line of `FILE`
 (`ref<TAB>text` rows; `#` comments and blank rows skipped; a row without a tab is referenced
 `<file stem>:<row>`). The JSON report holds, per line, `ref`, `text`, `ok`, `kind`, `syllables`
-and `reasons`, plus `summary` (`total`, `passed`, `failed`, `pass_rate`) and the SHA-256 of the
-input. Output is deterministic (no timestamps) and needs no network. Failures do not change the
+and `reasons` (and, for a failing line, its `cause`; see [Why lines fail](#why-lines-fail)), plus
+`summary` (`total`, `passed`, `failed`, `pass_rate`, and `recognised`, `valid`, `valid_rate`,
+`failed_excluding_recognised` for headless and broken-backed lines), `causes` and the SHA-256 of
+the input. Output is deterministic (no timestamps) and needs no network. Failures do not change the
 exit code unless `--min-pass-rate` is given. `--lexicon` supplies extra lexicon entries.
 
 A row `# form: rhyme_royal PART...` declares that the parts named (a part is the ref before its
@@ -202,6 +207,9 @@ verdicts; each line is re-scanned only for the per-word -e behaviour and must re
 report's syllable count, so a report made with `--lexicon` needs the same `--lexicon` here.
 A report with more than one part, or a stanzaic part, gets a per-part table, and each stanza's
 first line opens with a double rule and its stanza number (`corpus/chaucer_ml_skeat.report.html`).
+A table gives the failing lines by cause, each failing line shows its cause and evidence, and a
+headless or broken-backed line is badged *valid* with a note (the filter's "pass or valid" shows
+it, "fail" hides it).
 Open `corpus/chaucer_gp_skeat.report.html` in a browser (the pass/fail filter is CSS only); a
 test checks it equals a fresh render.
 
@@ -313,6 +321,51 @@ reason, so the next pass need not repeat the check:
 The first candidate in the refreshed triage is still `many` (9 fixed, 2 broken); every later one
 that fixes two or more lines and breaks none is in the list just given. Candidates that fix a
 single line were not taken up: one line is not evidence for a reading.
+
+### Why lines fail
+
+Every ingest report now says why each failing line fails. `chaucer.failures` reads the cause
+from evidence in the line itself and gives each failing line exactly one (`cause` on the line,
+with its evidence, the repairs that would make it scan and any equally good alternative cause);
+`causes` in the report counts and lists the lines under each, and the report page shows a table
+of causes (with the refs) and the cause on every failing line. `chaucer failure-causes FILE...`
+prints the counts per text (`--list` the lines, `--cause` one cause, `--format json`), and
+`chaucer scan` prints the cause of a failing line.
+
+| Cause | Evidence in the line |
+|-------|----------------------|
+| `final_e` | a medial -e the validator counts would, unsounded, make the line scan (GP.35 `have`); in a short line, an -e elided before *h* would, sounded (GP.386 `hadde he`) |
+| `elision` | a vowel-final unstressed word before a vowel or weak *h* (GP.110 *the usage*, CkP.4346 *many a*), an i/y gliding into an unsounded final -e (CkT.4368 *berie*), or a syncopable inflectional or open medial e syllable (CkT.4365 *dwelled*) |
+| `lexicon` | a word with no lexicon entry whose count the rules cannot settle: a vowel sequence they split (GP.77 *viage*; Skeat's I for J in CkP.4338 *Iape*; the `aa` words), a diaeresis they ignore (GP.120 *sëynt*), a Greek name's vowel pair they merge (KnT.860 *Theseus*), or a proper name of three or more syllables (GP.22 *Caunterbury*) |
+| `headless` | nine syllables fitting /x/x/x/x/ (GP.294 *Twenty bokes*, GP.391 *In a gowne*): **valid** |
+| `broken_backed` | nine syllables, an iambic half-line then a stressed syllable across the break after the second or third foot (KnT.1322, KnT.2091): **valid** |
+| `variant` | Skeat's editorial brackets (MLT.882 `[eek]`, GP.252c), or a reading recorded in `variants.json` that scans (GP.84 E. Hn. *of greet*; GP.340 Riverside *Julian*) |
+| `irregular` | none of the above: no set of up to three single-syllable repairs scans (GP.430) |
+
+The order of tests: a cited variant first; then, for a short line, a lexicon gap or an -e
+sounded before *h*; then the headless and broken-backed patterns for nine syllables; otherwise
+the smallest set of single-syllable repairs that scans, ranked elision (and glide) above lexicon
+above final -e above syncope, the line taking the category of its best repair. Stress comes from
+the transcriber's marks for polysyllables and a function-word list for monosyllables, so the
+patterns are evidence, not proof. Headless and broken-backed lines are legitimate Chaucerian
+variants: the report counts them in `summary.recognised` and `summary.valid` (passed plus
+recognised), leaves them out of `summary.failed_excluding_recognised`, and badges them *valid*
+with a note on the page. `passed`, `failed` and `pass_rate` keep the validator's strict verdict,
+so the pass rates above, the manifest totals and the passage-validation baseline are unchanged.
+
+Counts per cause per text (a test pins every number):
+
+| Text | Failed | final -e | elision | lexicon | headless | broken-backed | variant | irregular | Valid lines |
+|------|--------|----------|---------|---------|----------|---------------|---------|-----------|-------------|
+| General Prologue | 186 | 71 | 71 | 35 | 2 | 0 | 3 | 4 | 676 of 860 |
+| Knight's Tale | 607 | 215 | 206 | 152 | 3 | 2 | 0 | 29 | 1648 of 2250 |
+| Miller's Prologue and Tale | 169 | 81 | 44 | 39 | 0 | 0 | 0 | 5 | 577 of 746 |
+| Reeve's Prologue and Tale | 119 | 44 | 30 | 39 | 0 | 0 | 0 | 6 | 351 of 470 |
+| Cook's Prologue and Tale | 27 | 10 | 7 | 9 | 0 | 0 | 0 | 1 | 71 of 98 |
+| Man of Law | 349 | 140 | 97 | 106 | 0 | 0 | 1 | 5 | 841 of 1190 |
+
+`variant` evidence exists only where it has been recorded: `variants.json` covers 32 General
+Prologue units, so the tales' variants show up only through Skeat's brackets.
 
 ### Edition-linked apparatus
 
@@ -627,7 +680,7 @@ entry per text, with the pass totals of its report.
 | File | Role |
 |------|------|
 | `chaucer_gp_skeat.txt` | Verse corpus: comment header, then `ref<TAB>text` rows (858 numbered lines plus Skeat's bracketed `GP.252b` / `GP.252c`) |
-| `chaucer_gp_skeat.report.json` | Deterministic `ingest-corpus` report for that file |
+| `chaucer_gp_skeat.report.json` | Deterministic `ingest-corpus` report for that file, with the cause of every failing line |
 | `chaucer_gp_skeat.report.html` | `render-report` page for the committed report |
 | `chaucer_gp_skeat.triage.json` | Deterministic `triage-corpus` ranking for that file |
 | `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
@@ -722,8 +775,15 @@ python scripts/check_tale_filters.py 22120-8.txt
 
 ## Verification status
 
+On 2026-12-01 the failure-cause classifier passed `ruff check .`, `ruff format --check .` and all
+612 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`, after all six
+reports and report pages were regenerated (strict pass totals unchanged). In headless Chromium at
+phone width the General Prologue report page showed its cause table and the valid badge on
+GP.294 with no script errors.
+
 On 2026-12-01 the sources-and-analogues data passed `ruff check .`, `ruff format --check .` and
-all 602 tests locally on Python 3.11 with `PYTHONPATH=src python3 -m pytest -q`; `chaucer sources
+all 648 tests (after merging the failure-cause classifier) locally on Python 3.11 with
+`PYTHONPATH=src python3 -m pytest -q`; `chaucer sources
 --check` found all 106 corpus quotations verbatim on their lines and no silent pilgrim named in
 the links. The scholarly claims were compiled from the cited works' standard accounts and were not
 re-checked against the printed volumes; that is recorded in each source's `uncertain` note.
