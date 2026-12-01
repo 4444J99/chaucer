@@ -33,6 +33,7 @@ from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import render as render_mod
 from . import rhyme as rhyme_mod
+from . import site as site_mod
 from . import sources as sources_mod
 from . import speech as speech_mod
 from . import status as status_mod
@@ -922,6 +923,34 @@ def _cmd_pilgrim_evidence(args: argparse.Namespace) -> int:
     return 0
 
 
+def _report_site_check(result: site_mod.CheckResult, where: str) -> int:
+    for problem in result.problems:
+        print(problem, file=sys.stderr)
+    print(
+        f"{where}: {result.files} files, {result.pages} pages, {result.links} links checked, "
+        f"{len(result.problems)} problems"
+    )
+    return 0 if result.ok else 1
+
+
+def _cmd_build_site(args: argparse.Namespace) -> int:
+    try:
+        files = site_mod.build(args.root)
+        site_mod.write(files, args.output)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"build-site: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    total = sum(len(b) for b in files.values())
+    print(f"build-site: wrote {len(files)} files ({total:,} bytes) to {args.output}")
+    if args.no_check:
+        return 0
+    return _report_site_check(site_mod.check(args.output), f"{args.output}/index.html")
+
+
+def _cmd_check_site(args: argparse.Namespace) -> int:
+    return _report_site_check(site_mod.check(args.site), args.site)
+
+
 def _cmd_status(args: argparse.Namespace) -> int:
     try:
         status = status_mod.build_status(args.root)
@@ -1615,6 +1644,31 @@ def build_parser() -> argparse.ArgumentParser:
     )
     st.add_argument("--output", "-o", help="write output here, e.g. docs/STATUS.md")
     st.set_defaults(func=_cmd_status)
+
+    bs = sub.add_parser(
+        "build-site",
+        help="one static site of every page (reader, glossary, rhyme index, profiles, sources, "
+        "variants, status), offline, then check its links",
+    )
+    bs.add_argument("--root", default=".", help="repository root (default: current directory)")
+    bs.add_argument(
+        "--output",
+        "-o",
+        default=site_mod.DEFAULT_OUTPUT,
+        help=f"site directory, replaced on every build (default: {site_mod.DEFAULT_OUTPUT})",
+    )
+    bs.add_argument("--no-check", action="store_true", help="skip the link check")
+    bs.set_defaults(func=_cmd_build_site)
+
+    cs = sub.add_parser(
+        "check-site",
+        help="check every link of a built site: local targets and fragments exist, nothing "
+        "points at the network, every file reachable from index.html",
+    )
+    cs.add_argument(
+        "site", nargs="?", default=site_mod.DEFAULT_OUTPUT, help="site directory (default: site)"
+    )
+    cs.set_defaults(func=_cmd_check_site)
 
     ri = sub.add_parser(
         "rhyme-index",
