@@ -15,6 +15,8 @@ reconstruction.
 ### Added
 
 - `chaucer --version`, printing the package version.
+- `chaucer regenerate` (with `--check` and `--list`): every committed generated artefact rebuilt
+  in dependency order; `CLAUDE.md`, the instructions for people and agents working here.
 - Phonological transcriber, Chaucerian Middle English to syllabified IPA
   (`chaucer.middle_english.phonology`).
 - Final -e scansion validator (`chaucer.middle_english.scansion`).
