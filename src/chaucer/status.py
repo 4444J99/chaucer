@@ -269,8 +269,16 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
             "tellers": len(ledger.tellers),
             "taleless_tellers": len(taleless),
             "composition_pilgrims": len(comp.pilgrims),
+            "composition_tellers": len(comp.tellers),
+            "served_missing_slots": len(
+                [s for s in ledger.missing if comp.profile(s.teller.gp_order) is not None]
+            ),
+            "forms_not_followed": sorted(
+                f.recorded for f in comp.forms.values() if f.composed != f.recorded
+            ),
             "analogues": len(comp.analogues),
             "templates": len(comp.templates),
+            "stanza_templates": sum(1 for t in comp.templates if t.form != "heroic_couplet"),
             "generator": comp.generator_name,
             "runs": runs,
             "missing_slots_with_runs": sum(1 for s in ledger.missing if s.id in run_slots),
@@ -371,8 +379,11 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             f"A ledger of {rec['missing_slots']} missing slots of {rec['slots']} under the "
             f"Host's plan ({rec['tellers']} tellers, {rec['taleless_tellers']} with no tale).",
             f"A template composer with {rec['analogues']} cited analogues and "
-            f"{rec['templates']} couplet templates, with evidence for "
-            f"{rec['composition_pilgrims']} pilgrims who have no tale.",
+            f"{rec['templates'] - rec['stanza_templates']} couplet and "
+            f"{rec['stanza_templates']} rhyme-royal stanza templates, with evidence for "
+            f"{rec['composition_pilgrims']} pilgrims who have no tale and "
+            f"{rec['composition_tellers']} tellers who have one; it serves "
+            f"{rec['served_missing_slots']} of the {rec['missing_slots']} missing slots.",
             f"{len(runs)} labelled machine reconstruction runs so far, "
             f"{sum(1 for r in runs if r['accepted'])} accepted by the reconstruction check.",
         ],
@@ -381,7 +392,15 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             f"{rec['missing_slots']} missing slots have no run yet.",
             f"The composer ({rec['generator']}) fills its {rec['templates']} fixed templates; "
             "it does not write free verse.",
-        ],
+        ]
+        + (
+            [
+                "The composer does not write these forms of the surviving tales, and uses "
+                "another for their tellers: " + ", ".join(rec["forms_not_followed"]) + "."
+            ]
+            if rec["forms_not_followed"]
+            else []
+        ),
     }
     full = [r for r in runs if r["kind"] == "full"]
     if full:
@@ -565,7 +584,9 @@ def render_markdown(s: dict[str, Any]) -> str:
         f"- Plan `{r['plan']}`: {r['slots']} slots, {r['missing_slots']} missing; "
         f"{r['tellers']} tellers, {r['taleless_tellers']} with no surviving tale.",
         f"- Composer: {r['analogues']} analogues, {r['templates']} templates, evidence for "
-        f"{r['composition_pilgrims']} pilgrims.",
+        f"{r['composition_pilgrims']} pilgrims with no tale and {r['composition_tellers']} "
+        f"tellers with one; serves {r['served_missing_slots']} of {r['missing_slots']} "
+        "missing slots.",
         f"- Runs so far: {len(r['runs'])}.",
         "",
     ]

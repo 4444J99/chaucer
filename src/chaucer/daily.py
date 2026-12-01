@@ -1,6 +1,6 @@
 """The daily reconstruction run: one dated folder per day, deterministic from the date.
 
-:func:`daily_run` picks, from the date alone, the next pilgrim without a surviving tale; runs
+:func:`daily_run` picks, from the date alone, the day's missing slot of the Host's plan; runs
 the reconstruction pipeline (:func:`chaucer.compose.reconstruct_tale`: evidence, plan, composed
 draft); validates the draft *as written to disk* with the instruments on main, independently of
 the composer (:func:`chaucer.reconstruct.check_reconstruction` for the label, provenance and
@@ -18,13 +18,18 @@ named after the date:
 ``README.md``
     a short summary that states, first, that the text is machine reconstruction.
 
-Choosing the slot: the missing slots of the pilgrims the composer serves (those with no
-surviving tale, under the chosen plan and counting rule) are taken in schedule order, and day
-``n`` of the schedule (counting from the reconstruction data's ``start_date``) takes the slot at
-0-based position ``(n - 1) mod count``. So consecutive days walk through those pilgrims' slots
-one at a time and the cycle repeats; the same date, data and corpus give the same folder byte
-for byte. The day's slot in the full missing-tale schedule (which may belong to a teller with a
-surviving tale, whom the composer does not serve yet) is recorded beside it.
+Choosing the slot: the missing slots the composer serves (every teller with a General Prologue
+portrait and a profile in the composition data, with or without a surviving tale; under the
+default plan and counting rule that is all 101 missing slots) are taken in schedule order, and
+day ``n`` of the schedule (counting from the reconstruction data's ``start_date``) takes the slot
+at 0-based position ``(n - 1) mod count``. So consecutive days walk the whole missing-tale
+schedule one slot at a time and the cycle repeats; the same date, data and corpus give the same
+folder byte for byte. The day's slot in the full missing-tale schedule is recorded beside it;
+the two differ only under a counting rule that adds a teller the composer cannot serve (the
+Canon's Yeoman, who has no General Prologue portrait), whose slots the cycle skips.
+
+Until 2026-12-01 the cycle was the 36 slots of the nine pilgrims with no surviving tale; the
+first day (2026-12-01, the Knight's Yeoman's first slot) is the same slot in both cycles.
 
 Nothing in the folder is Chaucer's text or the owner's writing; the label says so in every file.
 """
@@ -40,9 +45,9 @@ from . import validation
 from .compose import (
     CompositionData,
     CompositionError,
-    _taleless_keys,
     analogue_sources,
     reconstruct_tale,
+    served_keys,
 )
 from .corpus import CorpusLine, parse_corpus
 from .middle_english import Lexicon
@@ -63,9 +68,9 @@ VALIDATION_FILE = "validation.json"
 README_FILE = "README.md"
 
 
-def taleless_cycle(ledger: Ledger, comp: CompositionData) -> list[Slot]:
-    """The missing slots of pilgrims without a tale, in schedule order."""
-    keys = _taleless_keys(ledger, comp)
+def served_cycle(ledger: Ledger, comp: CompositionData) -> list[Slot]:
+    """The missing slots the composer serves, in schedule order (all of them by default)."""
+    keys = served_keys(ledger, comp)
     return [s for s in ledger.missing if s.teller.key in keys]
 
 
@@ -74,10 +79,10 @@ def pick_slot(
 ) -> dict[str, Any]:
     """The slot ``date`` reconstructs, and where it sits in both schedules."""
     day, cycle, number = day_index(data, ledger, date)
-    slots = taleless_cycle(ledger, comp)
+    slots = served_cycle(ledger, comp)
     if not slots:
         raise CompositionError(
-            "no pilgrim without a surviving tale has a missing slot under this plan and counting"
+            "the composer serves no missing slot under this plan and counting rule"
         )
     t_cycle, t_index = divmod(day - 1, len(slots))
     slot = slots[t_index]
@@ -88,7 +93,8 @@ def pick_slot(
             "date": date.isoformat(),
             "rule": (
                 "Day n of the schedule (counted from start_date) takes the missing slot "
-                "(n - 1) mod count among the pilgrims with no surviving tale, in schedule order."
+                "(n - 1) mod count among the missing slots the composer serves, in schedule "
+                "order."
             ),
             "start_date": data.start_date.isoformat(),
             "day": day,
@@ -134,10 +140,19 @@ def _readme(result: dict[str, Any], selection: dict[str, Any], report: dict[str,
         f"slot `{selection['slot_id']}`",
         f"- Chosen from the date: day {selection['day']} of the schedule from "
         f"{selection['start_date']}, slot {selection['position_in_cycle']} of "
-        f"{selection['cycle_length']} among the pilgrims with no surviving tale "
+        f"{selection['cycle_length']} among the missing slots the composer serves "
         f"(cycle {selection['cycle']}).",
         f"- Model: {result['tale_plan']['analogue']} ({result['tale_plan']['genre']}), "
         f"{result['tale_plan']['verse_form']}",
+        *[
+            f"- Surviving tale: {t['title']}, `{t['source']}` ({t['lines']} lines)"
+            for t in ev.get("surviving_tales", [])
+        ],
+        *(
+            [f"- Verse form: {result['tale_plan']['verse_form_reason']}"]
+            if "verse_form_reason" in result["tale_plan"]
+            else []
+        ),
         f"- check-reconstruction: {verdict}",
         "",
         "Passage validation against the reference corpus (each criterion on its own; no "
@@ -171,6 +186,7 @@ def daily_run(
     corpus_name: str,
     corpus_sha256: str,
     lexicon: Lexicon | None = None,
+    texts: dict[str, list[CorpusLine]] | None = None,
 ) -> dict[str, str]:
     """Run the day's reconstruction; return ``{file name: content}`` for the dated folder.
 
@@ -180,7 +196,16 @@ def daily_run(
     picked = pick_slot(data, ledger, comp, date)
     slot, selection = picked["slot"], picked["selection"]
     result = reconstruct_tale(
-        catalogue, data, comp, ledger, corpus_lines, slot.teller.key, slot.id, date, lexicon
+        catalogue,
+        data,
+        comp,
+        ledger,
+        corpus_lines,
+        slot.teller.key,
+        slot.id,
+        date,
+        lexicon,
+        texts,
     )
     draft = result["file"]
 
