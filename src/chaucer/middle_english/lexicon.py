@@ -51,6 +51,10 @@ DEFAULT_LEXICON: Lexicon = {
     # Skeat's "were" scans as one syllable in 12 General Prologue lines (plural
     # and subjunctive; the plural "weren" is a separate spelling).
     "were": LexEntry(ipa="ˈwɛːr", core=1, final_e=False),
+    # Skeat prints the disyllabic preterite as "lovede" (GP.97, 166, 444) and the
+    # syncopated one as "loved"; the four lines GP.206, 334, 533 and 634 only
+    # make ten syllables with "loved" as one.
+    "loved": LexEntry(core=1, final_e=False),
     "foweles": LexEntry(ipa="ˈfuː.ləs", core=2, final_e=False),
     # French loans with final stress, or clusters the rules would misread.
     "aprille": LexEntry(ipa="a.ˈprɪl.lə", core=2, final_e=True),
