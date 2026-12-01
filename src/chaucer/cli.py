@@ -203,6 +203,44 @@ def _cmd_compare_orders(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_tale_order(args: argparse.Namespace) -> int:
+    try:
+        cat_path = Path(args.catalogue) if args.catalogue else None
+        catalogue = orders_mod.load_catalogue(cat_path)
+        if not args.orders:
+            width = max(len(oid) for oid in catalogue.orders)
+            rendered = "".join(
+                f"{order.id:<{width}}  {order.kind:<24}  {order.name}\n"
+                for order in catalogue.orders.values()
+            )
+        elif len(args.orders) == 1:
+            if args.format == "json":
+                data = orders_mod.order_view_to_dict(catalogue, args.orders[0], args.group_by)
+                rendered = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+            else:
+                rendered = orders_mod.format_order_text(catalogue, args.orders[0], args.group_by)
+        elif len(args.orders) == 2:
+            diff = orders_mod.diff_orders(catalogue, args.orders[0], args.orders[1], args.group_by)
+            if args.format == "json":
+                data = orders_mod.order_diff_to_dict(diff)
+                rendered = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+            else:
+                rendered = orders_mod.format_diff_text(diff)
+        else:
+            raise orders_mod.OrderError(
+                "give one order id to print it, or two to diff them "
+                "(use compare-orders for three or more)"
+            )
+        if args.output:
+            Path(args.output).write_text(rendered, "utf-8")
+        else:
+            sys.stdout.write(rendered)
+    except (OSError, orders_mod.OrderError, json.JSONDecodeError) as exc:
+        print(f"tale-order: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _cmd_apparatus(args: argparse.Namespace) -> int:
     try:
         app = apparatus_mod.load_apparatus(Path(args.data) if args.data else None)
@@ -328,6 +366,27 @@ def build_parser() -> argparse.ArgumentParser:
     )
     co.add_argument("--output", "-o", help="write output here instead of stdout")
     co.set_defaults(func=_cmd_compare_orders)
+
+    to = sub.add_parser(
+        "tale-order",
+        help="print one scholarly tale order, or show exactly where two orders differ",
+    )
+    to.add_argument(
+        "orders",
+        nargs="*",
+        metavar="ORDER",
+        help="no id: list orders; one id: print it; two ids: diff them",
+    )
+    to.add_argument(
+        "--group-by",
+        choices=list(orders_mod.GROUPINGS),
+        default="fragment",
+        help="label runs by Ellesmere fragment (I-X) or Chaucer Society group (A-I)",
+    )
+    to.add_argument("--catalogue", help="custom tale-orders JSON file")
+    to.add_argument("--format", choices=["text", "json"], default="text")
+    to.add_argument("--output", "-o", help="write output here instead of stdout")
+    to.set_defaults(func=_cmd_tale_order)
 
     ap = sub.add_parser(
         "apparatus",
