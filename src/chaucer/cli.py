@@ -35,6 +35,7 @@ from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import render as render_mod
 from . import rhyme as rhyme_mod
+from . import scoreboard as scoreboard_mod
 from . import site as site_mod
 from . import sources as sources_mod
 from . import speech as speech_mod
@@ -1010,6 +1011,24 @@ def _cmd_status(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_scoreboard(args: argparse.Namespace) -> int:
+    try:
+        root = Path(args.root)
+        ctx = scoreboard_mod.load_context(root / "corpus", _load_lexicon(args.lexicon))
+        board = scoreboard_mod.build(root, ctx)
+        if args.format == "json":
+            text = scoreboard_mod.dumps(board)
+        elif args.format == "text" or (args.format is None and not args.output):
+            text = scoreboard_mod.format_text(board)
+        else:
+            text = scoreboard_mod.render_markdown(board)
+        _emit(text, args.output)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"scoreboard: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _cmd_consistency(args: argparse.Namespace) -> int:
     try:
         root = Path(args.root)
@@ -1702,6 +1721,23 @@ def build_parser() -> argparse.ArgumentParser:
     )
     st.add_argument("--output", "-o", help="write output here, e.g. docs/STATUS.md")
     st.set_defaults(func=_cmd_status)
+
+    sb = sub.add_parser(
+        "scoreboard",
+        help="every reconstructed line re-scored: per pilgrim, lines passing and failing by "
+        f"reason, and the ten weakest lines ({scoreboard_mod.DEFAULT_OUTPUT})",
+    )
+    sb.add_argument("--root", default=".", help="repository root (default: current directory)")
+    sb.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    sb.add_argument(
+        "--format",
+        choices=["text", "markdown", "json"],
+        help="output format (default: text, or markdown with --output)",
+    )
+    sb.add_argument(
+        "--output", "-o", help=f"write output here, e.g. {scoreboard_mod.DEFAULT_OUTPUT}"
+    )
+    sb.set_defaults(func=_cmd_scoreboard)
 
     co = sub.add_parser(
         "course",
