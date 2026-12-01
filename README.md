@@ -45,7 +45,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Passage validation (six separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
 | Stress check (word stress against the iambic line and its cited variations; corpus baseline) | `chaucer.stress` | implemented (transcriber's heuristic stress) |
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
-| Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
+| Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for any of the 101 missing slots: the nine pilgrims with no tale and the second and homeward slots of the 22 tellers who have one, in couplets or rhyme royal after the surviving tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
 | Reconstruction scoreboard (every reconstructed line in the repository re-scored by the validation instrument; per pilgrim: lines, passing, failing by named reason; the ten weakest lines with their reasons; every line labelled a modern machine reconstruction) | `chaucer.scoreboard`, `docs/RECONSTRUCTION_SCOREBOARD.md` | implemented (page generated; a test keeps it current) |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key; a word panel with gloss, part of speech, senses, other lines, rhyme and scansion in the line, by mouse, touch or keyboard; report of unglossed words) | `chaucer.reader`, `chaucer.speech`, `corpus/reader/unglossed.tsv` | implemented (mechanical approximation) |
@@ -136,6 +136,8 @@ chaucer reconstruct-brief --date 2026-12-01
 chaucer check-reconstruction my_reconstruction.txt --min-pass-rate 0.8
 chaucer reconstruct-tale --pilgrim plowman -o corpus/reconstructions/plowman.outbound-1.txt
 chaucer reconstruct-tale --date 2026-12-09 --format text
+chaucer reconstruct-tale --pilgrim clerk --format text   # a teller with a tale: rhyme royal, tale cited
+chaucer reconstruct-tale --pilgrim knight --slot knight.homeward-2
 chaucer reconstruct --daily --date 2026-12-01   # writes corpus/reconstructions/daily/2026-12-01/
 chaucer reconstruct-full                         # writes corpus/reconstructions/full/2026-12-01/
 chaucer reconstruct-full --tale plowman.outbound-1.full     # writes .../full/2026-12-01-plowman/
@@ -1371,12 +1373,65 @@ checks they equal a fresh run.
 
 What this is not: a template engine writes formulaic verse, not Chaucer's; the validator checks
 syllable count and final -e, and the stress check uses heuristic word stress, so a line that
-passes is countable, not good; the
-analogue summaries are paraphrase; and pilgrims who have a surviving tale (their second and
-homeward slots) are not served yet. Still open: those tellers; the owner's ask that each
-original pass through all ten filters at least once (one filter per cycle of the schedule; the
-brief already reports the cycle, but the ten filters are not yet defined); and validating a
-reconstruction against manuscript and editorial evidence beyond meter.
+passes is countable, not good; and the analogue summaries are paraphrase. Still open: the owner's ask that each original pass through
+all ten filters at least once (one filter per cycle of the schedule; the brief already reports
+the cycle, but the ten filters are not yet defined); and validating a reconstruction against
+manuscript and editorial evidence beyond meter.
+
+### Reconstructing the other tales of a teller who has one
+
+The 22 tellers who have a surviving tale (21 General Prologue pilgrims and Chaucer the pilgrim)
+own 65 of the 101 missing slots: their second outbound slot and both homeward slots (Chaucer's
+two surviving tales fill his outbound pair, so only his homeward slots are missing).
+`chaucer reconstruct-tale --pilgrim KEY [--slot SLOT]` serves them with the same four steps. The
+Canon's Yeoman, who joins at G.556 and has no General Prologue portrait, is not served; under the
+`portraits-and-canons-yeoman` counting rule his three slots are refused and the daily run skips
+them.
+
+1. **Evidence.** Besides the portrait, the portrait traits and the other General Prologue lines
+   naming the teller, the dossier cites the teller's surviving tale by its range in the committed
+   corpus text (`chaucer_cl_skeat:ClT.57-ClT.1176`; Chaucer's two tales, Sir Thopas and Melibee,
+   both), with the tale's first and last lines; the other parts of that text (prologues, links,
+   envoys) by range, computed from the file, not recorded by hand; and every entry for the tale in
+   `src/chaucer/data/sources_analogues.json` (author, work, relationship, citations, and what is
+   uncertain). The ranges are in `composition.json` under `tellers` and a test checks each is
+   exactly the tale's part of its text.
+2. **Plan.** Each teller has two cited models, chosen to keep the catalogue genre of the
+   surviving tale (the reason is recorded as `choice` and reported as `analogue_choice`); they
+   alternate over the teller's slots. Nine new public-domain analogues were added, each with its
+   edition and an `uncertain` list (nothing was checked against a printed volume): *Sir Gawayne
+   and the Grene Knight* (Morris, 1864), *Havelok the Dane* (Skeat, 1868), *Floriz and
+   Blauncheflur* (Lumby, 1866), *Sir Orfeo* (Zielke, 1880), *Dame Sirith* (Wright, 1844), Caxton's
+   *Reynard the Fox* (Arber, 1878), the Golden Legend's St Eustace and Theophilus (Ellis, 1900) and
+   Lydgate's *Fall of Princes* (Pynson, 1494). Gower's Apollonius is deliberately not used: the
+   Man of Law's Introduction names it (MLI.81) among the cursed stories he will not rehearse
+   (MLI.89). The prologue beat
+   cites the portrait line and the surviving tale's range, and its template says the teller has
+   told a tale already (templates with `"scope": "told"` serve only these tellers, so the drafts
+   for the nine taleless pilgrims are unchanged).
+3. **Verse form.** The draft follows the form of the teller's surviving tale where the composer
+   writes it, and the plan (`verse_form`, `model_verse_form`, `verse_form_reason`) and the file's
+   `# model:` row say which:
+
+| Surviving tale's form | Tellers | Draft written in | Why |
+|-----------------------|---------|------------------|-----|
+| `heroic_couplet` | 15 | heroic couplets | followed |
+| `rhyme_royal` | the Prioress, the Second Nun, the Clerk, the Man of Law | rhyme royal (ababbcc), one stanza per beat, under a `# form: rhyme_royal MR` row | followed; validation reads the stanza's rhyme pairs |
+| `monk_stanza` | the Monk | rhyme royal | no templates for the eight-line stanza; the nearest form the composer has |
+| `prose` | the Parson | heroic couplets | the composer writes verse only |
+| `tail_rhyme` | Chaucer (Sir Thopas, then Melibee) | heroic couplets | no tail-rhyme templates, and the Host stops Sir Thopas (Thop.2108, MelP.2109) |
+
+   The choice for each form is data (`forms` in `composition.json`), with its reason.
+   `check-reconstruction` keys its meter gate to the slot's recorded form, so it scans the Monk's
+   drafts (his stanza is pentameter) but not the Parson's or Chaucer's; the composer scans every
+   line of every draft regardless, and every line passes.
+4. **Score.** As above: `check-reconstruction` (the tale ranges resolve as sources, through the
+   same table as the analogue ids) and `validate-passage` against the General Prologue.
+
+All 101 missing slots under the default plan compose: every line is labelled, sourced, passes
+the final -e validator and copies no line of any committed text (`tests/test_compose_tellers.py`
+runs them all). The 25 rhyme-royal stanza templates and six `told` couplet prologues were
+written against the validator, with every `[a|b]` choice grammatical whichever is taken.
 
 ### Full-length reconstructions
 
@@ -1514,12 +1569,17 @@ changed.
 `--out-dir` to `corpus/reconstructions/daily`) is the pipeline above run once for a date, with
 nothing chosen by hand:
 
-1. **Pick.** The 36 missing slots of the nine pilgrims with no surviving tale, in schedule order,
-   form a cycle. Day *n* of the schedule (day 1 is the data's `start_date`, 2026-12-01) takes the
-   slot at position *(n - 1) mod 36*, so each day is the next pilgrim without a tale and the
-   cycle repeats every 36 days. The day's slot in the full 101-slot schedule is recorded too,
-   with whether the composer serves it (tellers with a surviving tale are not served yet, so on
-   those days the two differ). A date before `start_date` is refused.
+1. **Pick.** The missing slots the composer serves, in schedule order, form a cycle: under the
+   default plan and counting rule that is the whole 101-slot schedule. Day *n* of the schedule
+   (day 1 is the data's `start_date`, 2026-12-01) takes the slot at position *(n - 1) mod 101*,
+   so each day is the next slot of `reconstruct-plan` and the cycle repeats every 101 days. The
+   day's slot in the full schedule is recorded too, with whether the composer serves it; the two
+   differ only under a counting rule that adds the Canon's Yeoman, whose slots are skipped. A
+   date before `start_date` is refused. Until 2026-12-01 the cycle was the 36 slots of the nine
+   pilgrims with no surviving tale; day 1 is the Knight's Yeoman's first slot under both, so the
+   committed `daily/2026-12-01` folder keeps its draft lines, and was regenerated only because
+   the composition data's SHA-256 (in the draft header and `evidence.json`) and the recorded
+   cycle (101, not 36) changed.
 2. **Run.** `reconstruct-tale` composes that slot's draft, dated with the run date.
 3. **Validate.** The draft is checked *as written*, not from the composer's memory:
    `check-reconstruction` (label, provenance, sources, no corpus line copied, final -e scansion
@@ -1536,8 +1596,10 @@ nothing chosen by hand:
 | `validation.json` | The `check-reconstruction` report and the `validate-passage` report on the draft, with the draft's SHA-256 |
 | `README.md` | A summary that opens with the label and states the text is neither Chaucer's nor the owner's |
 
-Every file says `machine reconstruction`; the generator is the template composer, and nothing is
-attributed to Chaucer or to the owner. The same date, data and corpus give the same folder byte
+On a day whose slot belongs to a teller with a surviving tale, `evidence.json` and `README.md`
+also cite the tale's range and give the verse form and why. `--corpus-dir` (default: the folder
+of `--corpus`) is where the tale texts are read. Every file says `machine reconstruction`; the
+generator is the template composer, and nothing is attributed to Chaucer or to the owner. The same date, data and corpus give the same folder byte
 for byte. `corpus/reconstructions/daily/2026-12-01/` is the first day's folder; a test checks it
 equals a fresh run.
 
@@ -1846,6 +1908,16 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-01 the composer for the tellers who have a surviving tale (issue #85) passed
+`ruff check .`, `ruff format --check .` and all 1290 tests (after rebasing on main) with
+`PYTHONPATH=src python3 -m pytest -q` locally on Python 3.11. All 101 missing slots under the
+default plan composed; every line scanned and none copied a line of any of the 27 committed texts.
+The committed sample `plowman.outbound-1` and `daily/2026-12-01` were regenerated (their lines are
+unchanged; only the composition data's SHA-256 and the daily cycle length changed), and so was
+`docs/STATUS.md`; `docs/RECONSTRUCTION_SCOREBOARD.md` was regenerated and did not change. The nine new analogues' editions were
+recorded from the compiler's knowledge and not checked against the printed volumes; each says so
+under `uncertain`.
 
 On 2026-12-01 the printed-volume checks (issue #89) passed `ruff check .`, `ruff format --check .`
 and the whole suite with `PYTHONPATH=src python3 -m pytest -q` on Python 3.11 (1247 tests, after merging main). The five volumes

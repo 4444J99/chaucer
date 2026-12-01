@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "e514a6b31963aaee9da3bc78386146871a26662eaf3666868b1d9bdb440c590d",
+  "composition_sha256": "370f5574ec66548ed6e02fc5efdb43fc244d637987d43fd3818548df0e874060",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -779,7 +779,7 @@
   "schema": "chaucer.daily-reconstruction/1",
   "selection": {
     "cycle": 1,
-    "cycle_length": 36,
+    "cycle_length": 101,
     "date": "2026-12-01",
     "day": 1,
     "full_schedule": {
@@ -792,7 +792,7 @@
     },
     "pilgrim": "yeoman-knights-servant",
     "position_in_cycle": 1,
-    "rule": "Day n of the schedule (counted from start_date) takes the missing slot (n - 1) mod count among the pilgrims with no surviving tale, in schedule order.",
+    "rule": "Day n of the schedule (counted from start_date) takes the missing slot (n - 1) mod count among the missing slots the composer serves, in schedule order.",
     "slot_id": "yeoman-knights-servant.outbound-1",
     "start_date": "2026-12-01"
   },
