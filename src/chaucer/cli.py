@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from . import __version__
 from . import apparatus as apparatus_mod
 from . import collation as collation_mod
 from . import compose as compose_mod
@@ -1266,6 +1267,9 @@ def _cmd_speak(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the ``chaucer`` command."""
     parser = argparse.ArgumentParser(prog="chaucer", description=__doc__)
+    parser.add_argument(
+        "--version", action="version", version=f"chaucer {__version__}", help="print the version"
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     t = sub.add_parser("transcribe", help="Middle English text to syllabified IPA")

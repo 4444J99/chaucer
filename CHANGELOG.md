@@ -1,0 +1,64 @@
+# Changelog
+
+Every release of the `chaucer` package, newest first. The rule for keeping this file is in
+README.md, "Changelog"; the release steps are in [`docs/RELEASING.md`](docs/RELEASING.md).
+Nothing here has been published: a version is a tag in this repository and a bundle of workflow
+artifacts, until the owner decides where (and under what license) to publish.
+
+## 0.1.0
+
+First version. It records what the repository holds today, as listed in README.md, "What is
+here"; nothing in it is attributed to Chaucer beyond the corpus texts taken from Skeat's and
+Furnivall's printed editions, and every reconstructed line is labelled a modern machine
+reconstruction.
+
+### Added
+
+- `chaucer --version`, printing the package version.
+- Phonological transcriber, Chaucerian Middle English to syllabified IPA
+  (`chaucer.middle_english.phonology`).
+- Final -e scansion validator (`chaucer.middle_english.scansion`).
+- Source-thread manifest (`chaucer.manifest`).
+- Corpus ingestion of the whole of the Canterbury Tales from Skeat (Fragments I-X), each line
+  scanned against its own metre (couplets, rhyme royal, sixain, the Monk's stanza, tail-rhyme),
+  prose kept but not scanned (`chaucer.corpus`); Troilus and Criseyde Book I and fifteen short
+  poems from Skeat's other volumes.
+- Failure causes for every failing line and lexicon triage (`chaucer.failures`,
+  `chaucer.triage`).
+- HTML scansion report and printable handwriting-practice sheet (`chaucer.render`,
+  `chaucer.practice`).
+- Sourced scholarly tale orders, their comparator and cited filters by genre, verse form,
+  estate, link evidence and completeness (`chaucer.orders`, `chaucer.order_filters`).
+- Edition-linked apparatus (one entry, GP.252b/c), variant readings for 32 General Prologue
+  units, and passage validation by five separate criteria with no combined score
+  (`chaucer.apparatus`, `chaucer.variants`, `chaucer.validation`).
+- Hengwrt / Ellesmere collation of the General Prologue: 115 units on 108 lines
+  (`chaucer.collation`).
+- Reconstruction pipeline: missing-tale ledger, daily brief, evidence dossier, tale plan,
+  composed and scored drafts, the daily reconstruction run and its workflow, full-length
+  reconstructions and the reconstruction scoreboard (`chaucer.reconstruct`, `chaucer.compose`,
+  `chaucer.daily`, `chaucer.fulltale`, `chaucer.scoreboard`). Every line is labelled machine
+  reconstruction.
+- Read-aloud reader with per-line IPA, final -e, syllable pattern, verdict, optional literal
+  gloss line, synthesised playback and word panel (`chaucer.reader`, `chaucer.speech`).
+- Glossary (seed covering 75.18% of tokens), vocabulary study lists per tale, rhyme index with
+  the rhyme evidence for final -e (`chaucer.glossary`, `chaucer.vocabulary`, `chaucer.rhyme`).
+- Pronunciation: a cited IPA line for every corpus line, 19,337 lines, 78.83% covered
+  (`chaucer.pronunciation`).
+- Metrical profile by text and by form (`chaucer.metrics`, `chaucer.forms`).
+- Sources and analogues of every tale (70 entries over 24 tales) and quoted evidence for the ten
+  pilgrims who tell no tale (`chaucer.sources`).
+- Graded reading course through the General Prologue, 40 lessons (`chaucer.course`).
+- Consistency suite: corpus, glossary, rhyme index and scansion reports agree
+  (`chaucer.consistency`).
+- Project status page, `docs/STATUS.md` (`chaucer.status`).
+- One offline static site with its link checker (`chaucer.site`), built to `site/` and not
+  committed.
+- Release readiness: this changelog, `docs/RELEASING.md`, and the `release-bundle` workflow,
+  which builds the wheel, the sdist and the site (with its link check) and uploads them as
+  workflow artifacts without publishing anything.
+
+### Not decided
+
+- No license is granted (`pyproject.toml`: "Proprietary - owner decision pending"); see
+  README.md, "Owner decisions open".

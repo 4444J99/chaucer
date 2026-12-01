@@ -61,6 +61,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 115 units on 108 lines) |
 | Graded reading course through the General Prologue (40 printable lessons: passage with final -e and IPA, new words with glosses, pronunciation and metrical points, self-check questions answered from the data) | `chaucer.course`, `corpus/course/` | implemented |
 | One static site (reader, glossary, vocabulary, rhyme index, metrical profiles, pronunciation, sources and analogues, variants, tale orders, reconstructions, status page; cross-linked, offline) and its link checker | `chaucer.site` | implemented (built to `site/`, not committed) |
+| Release readiness (`chaucer --version`, changelog, release checklist; a read-only workflow that builds the wheel, sdist and site with its link check and uploads them as workflow artifacts, publishing nothing) | `CHANGELOG.md`, `docs/RELEASING.md`, `.github/workflows/release-bundle.yml` | implemented (0.1.0 not tagged; publishing is an owner decision) |
 
 ### Transcriber
 
@@ -254,6 +255,31 @@ the reader pages build in JavaScript at run time are not checked statically. `te
 builds the site with the command, runs the checker on it, checks that a second build gives the
 same bytes and that copied pages equal their committed sources, and runs the checker on small
 sites with one fault each.
+
+### Version, changelog and releases
+
+```sh
+chaucer --version             # chaucer 0.1.0
+```
+
+The version lives in `pyproject.toml` and `src/chaucer/__init__.py`; `tests/test_release.py`
+fails if they differ. The release checklist, and the steps only the owner can take (license,
+visibility, where to publish), are in [`docs/RELEASING.md`](docs/RELEASING.md). The
+`release-bundle` workflow (`.github/workflows/release-bundle.yml`, `permissions: contents: read`)
+runs on every pull request, every push to `main`, every `v*` tag and by hand: it builds the wheel
+and the sdist, installs the wheel and runs `chaucer --version`, builds the site with
+`chaucer build-site` (which fails on any link-check problem) and uploads `dist` and `site` as
+workflow artifacts. On a tag it first checks that the tag is `v` plus the package version. It
+publishes nothing: not to PyPI, not to Pages, not as a GitHub release.
+
+#### Changelog
+
+[`CHANGELOG.md`](CHANGELOG.md) has one `## X.Y.Z` section per version, newest first, and its top
+section names the version in `pyproject.toml` (a test checks both). The rule: a pull request
+that adds, changes or removes something a user of the package or the site can see adds a line
+to the top section while that version is untagged; once it is tagged (`git tag -l 'v*'`), the
+next such pull request raises the version in `pyproject.toml` and `src/chaucer/__init__.py` and
+starts a new top section above it.
 
 ### Reading aloud
 
@@ -1694,6 +1720,16 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-01 release readiness (#90: `chaucer --version`, `CHANGELOG.md`, `docs/RELEASING.md`,
+the `release-bundle` workflow) passed `ruff check .`, `ruff format --check .` and the full suite
+with `PYTHONPATH=src python3 -m pytest -q` on Python 3.11.18 (1191 tests). `actionlint`
+1.7.12 reported no problem in any workflow. `chaucer build-site` wrote 246 files (66,313,154
+bytes) and its link check reported 246 files, 155 pages, 4321 links checked, 0 problems.
+`python3 -m build` (hatchling 1.33.0) built `chaucer-0.1.0-py3-none-any.whl` and
+`chaucer-0.1.0.tar.gz`; the wheel installed into a fresh virtual environment printed
+`chaucer 0.1.0` and scanned a line. The workflow itself has not run yet; its first run on this
+pull request is the check that it works in CI.
 
 On 2026-12-01 the revised Knight's Yeoman full reconstruction (#84) passed `ruff check .`,
 `ruff format --check .` and all 1185 tests locally on Python 3.13 with `PYTHONPATH=src pytest -q`.
