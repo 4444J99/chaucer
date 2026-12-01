@@ -1,0 +1,1722 @@
+{
+  "schema": "chaucer.tale-filters/1",
+  "text": {
+    "source_id": "skeat-1900",
+    "upstream_file": "22120-8.txt",
+    "upstream_sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+    "refs": "Corpus refs (GP.845) are lines of corpus/chaucer_gp_skeat.txt; other refs are Skeat's Group and line (A 3109). Quotations are verbatim from the upstream file with Skeat's italic underscores removed and whitespace squashed; scripts/check_tale_filters.py checks every one. Manuscript sigla in present_in and absent_in are Skeat's, taken only from the apparatus quoted with each link; order_witnesses gives the siglum of the manuscript each manuscript order follows."
+  },
+  "sources": [
+    {
+      "id": "skeat-1900",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #22120; Groups A-I), text and footnoted apparatus."
+    },
+    {
+      "id": "benson-1987",
+      "citation": "Larry D. Benson (ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987 (introductions and explanatory notes to each tale).",
+      "uncertain": [
+        "Assignments attributed to this edition were not checked page by page against the printed volume when this file was compiled; no page numbers are given for that reason."
+      ]
+    },
+    {
+      "id": "cooper-1996",
+      "citation": "Helen Cooper, Oxford Guides to Chaucer: The Canterbury Tales, 2nd ed., Oxford: Oxford University Press, 1996 (the 'Genre' section of each tale's chapter).",
+      "uncertain": [
+        "Genre labels attributed to this guide were not checked against the printed volume when this file was compiled; no page numbers are given for that reason, and the label wording here is this project's."
+      ]
+    },
+    {
+      "id": "mann-1973",
+      "citation": "Jill Mann, Chaucer and Medieval Estates Satire: The Literature of Social Classes and the General Prologue to the Canterbury Tales, Cambridge: Cambridge University Press, 1973.",
+      "uncertain": [
+        "Cited for the estates-satire reading of the General Prologue and for the point that the professions fall outside the three estates; neither was checked against the printed volume when this file was compiled."
+      ]
+    }
+  ],
+  "vocabularies": {
+    "genre": {
+      "frame": "Frame narrative (General Prologue, Retraction)",
+      "estates-satire": "Estates satire",
+      "romance": "Romance",
+      "breton-lay": "Breton lay",
+      "romance-parody": "Romance parody",
+      "fabliau": "Fabliau",
+      "saints-life": "Saint's life",
+      "miracle-of-the-virgin": "Miracle of the Virgin",
+      "religious-tale": "Religious tale (not a saint's life)",
+      "exemplum": "Exemplum",
+      "sermon": "Sermon",
+      "penitential-treatise": "Penitential treatise",
+      "moral-treatise": "Moral treatise",
+      "beast-fable": "Beast fable",
+      "tragedy": "Tragedy (de casibus)",
+      "satire": "Satire"
+    },
+    "verse_form": {
+      "rhyming-couplets": "Rhyming (heroic) couplets",
+      "rhyme-royal": "Rhyme royal (seven-line stanza, ababbcc)",
+      "eight-line-stanza": "Eight-line stanza (ababbcbc)",
+      "tail-rhyme": "Tail-rhyme stanza",
+      "prose": "Prose"
+    },
+    "estate": {
+      "nobility": "Those who fight: knighthood",
+      "clergy": "Those who pray: religious orders, secular clergy and church officers",
+      "commons": "Those who work, with the trades and professions the three-estates scheme leaves out",
+      "unstated": "No estate given (the narrator, the author)"
+    },
+    "completeness": {
+      "finished": "Finished",
+      "unfinished": "Unfinished: the text breaks off",
+      "interrupted": "Interrupted by another pilgrim"
+    }
+  },
+  "order_witnesses": {
+    "ellesmere": "E",
+    "hengwrt": "Hn",
+    "harley-7334": "Hl"
+  },
+  "works": {
+    "general-prologue": {
+      "genres": [
+        {
+          "value": "frame",
+          "evidence": [
+            {
+              "source_id": "benson-1987",
+              "note": "The opening of the storytelling frame: the pilgrimage, the portraits and the Host's plan."
+            }
+          ]
+        },
+        {
+          "value": "estates-satire",
+          "evidence": [
+            {
+              "source_id": "mann-1973",
+              "note": "Mann reads the portraits against the medieval literature of estates satire."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "unstated",
+        "detail": "narrator",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.544",
+            "quote": "A Maunciple, and my-self; ther were namo.",
+            "note": "The narrator counts himself in the company but gives himself no estate."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "knight": {
+      "genres": [
+        {
+          "value": "romance",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Genre label as in the tale-by-tale discussion of the Oxford Guide."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "nobility",
+        "detail": "knighthood",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.43",
+            "quote": "A KNIGHT ther was, and that a worthy man,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "miller": {
+      "genres": [
+        {
+          "value": "fabliau",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Genre label as in the tale-by-tale discussion of the Oxford Guide."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "rural trade (miller)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.545",
+            "quote": "The MILLER was a stout carl, for the nones,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "reeve": {
+      "genres": [
+        {
+          "value": "fabliau",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Genre label as in the tale-by-tale discussion of the Oxford Guide."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "estate service (reeve)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.587",
+            "quote": "The REVE was a sclendre colerik man,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "cook": {
+      "genres": [
+        {
+          "value": "fabliau",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Genre label as in the tale-by-tale discussion of the Oxford Guide."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "urban trade (cook)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.379",
+            "quote": "A COOK they hadde with hem for the nones,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "unfinished",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "A 4422",
+            "quote": "OF THIS COKES TALE MAKED CHAUCER NA MORE.",
+            "note": "Colophon after the last line, A 4422."
+          },
+          {
+            "source_id": "skeat-1900",
+            "ref": "A 4422",
+            "quote": "COLOPHON. In Hn. only. Blank space in E.",
+            "note": "Skeat's apparatus: the colophon is in Hengwrt only; Ellesmere leaves a blank."
+          }
+        ]
+      }
+    },
+    "man-of-law": {
+      "genres": [
+        {
+          "value": "religious-tale",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Constance's tale of Christian constancy, discussed with the other religious tales."
+            }
+          ]
+        },
+        {
+          "value": "romance",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Its sea-voyage and exile plot is shared with romance."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyme-royal",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "The tale and its Prologue are in rhyme royal; the Introduction (B 1-98) is in couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "learned profession (serjeant at law)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.309",
+            "quote": "A SERGEANT OF THE LAWE, war and wys,",
+            "note": "A lawyer has no place in the three-estates scheme; Mann treats such professions separately. Placed with the commons here."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "wife-of-bath": {
+      "genres": [
+        {
+          "value": "romance",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "An Arthurian romance (the loathly lady), after a confessional Prologue."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "urban trade (cloth-making)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.445",
+            "quote": "A good WYF was ther of bisyde BATHE,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "friar": {
+      "genres": [
+        {
+          "value": "exemplum",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "A moral tale against summoners, told as an exemplum."
+            }
+          ]
+        },
+        {
+          "value": "fabliau",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Its comic deception is close to fabliau."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "clergy",
+        "detail": "religious order (mendicant friar)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.208",
+            "quote": "A FRERE ther was, a wantown and a merye,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "summoner": {
+      "genres": [
+        {
+          "value": "fabliau",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Genre label as in the tale-by-tale discussion of the Oxford Guide."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "clergy",
+        "detail": "church-court officer (summoner)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.623",
+            "quote": "A SOMNOUR was ther with us in that place,",
+            "note": "A summoner served an ecclesiastical court; the portrait does not say he was in orders."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "clerk": {
+      "genres": [
+        {
+          "value": "exemplum",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Griselda's story, from Petrarch's Latin, offered as a moral example."
+            }
+          ]
+        },
+        {
+          "value": "religious-tale",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Discussed with the religious tales of patient suffering."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyme-royal",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "The tale is in rhyme royal; the Prologue is in couplets and the Envoy in six-line stanzas."
+          }
+        ]
+      },
+      "estate": {
+        "value": "clergy",
+        "detail": "university clerk",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.285",
+            "quote": "A CLERK ther was of Oxenford also,",
+            "note": "An Oxford clerk was normally in minor orders; the portrait does not say he was ordained."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "merchant": {
+      "genres": [
+        {
+          "value": "fabliau",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Genre label as in the tale-by-tale discussion of the Oxford Guide."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "urban trade (merchant)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.270",
+            "quote": "A MARCHANT was ther with a forked berd,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "squire": {
+      "genres": [
+        {
+          "value": "romance",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Genre label as in the tale-by-tale discussion of the Oxford Guide."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "nobility",
+        "detail": "squire (the Knight's son)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.79",
+            "quote": "With him ther was his sone, a yong SQUYER,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "unfinished",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "F 671",
+            "quote": "Appollo whirleth up his char so hye,",
+            "note": "The tale breaks off two lines into its third part."
+          },
+          {
+            "source_id": "skeat-1900",
+            "ref": "F 672",
+            "quote": "672. Here the MSS. fail.",
+            "note": "Skeat's apparatus. The Franklin's words follow; some readers take them as an interruption, but the text stops mid-sentence in the witnesses, so it is classed unfinished."
+          }
+        ]
+      }
+    },
+    "franklin": {
+      "genres": [
+        {
+          "value": "breton-lay",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "F 709-710",
+              "quote": "Thise olde gentil Britons in hir dayes / Of diverse aventures maden layes,",
+              "note": "The Franklin names the form of his own tale."
+            }
+          ]
+        },
+        {
+          "value": "romance",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "The Breton lay is a short form of romance."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "landholding gentry (franklin)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.331",
+            "quote": "A FRANKELEYN was in his companye;",
+            "note": "A franklin was a free landholder below the nobility; GP.360 calls him a 'vavasour'. Placed with the commons here."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "physician": {
+      "genres": [
+        {
+          "value": "exemplum",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Virginia's story from Livy, told as a moral example."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "learned profession (physician)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.411",
+            "quote": "With us ther was a DOCTOUR OF PHISYK,",
+            "note": "A physician has no place in the three-estates scheme; placed with the commons here."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "pardoner": {
+      "genres": [
+        {
+          "value": "sermon",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "C 329",
+              "quote": "'Lordings,' quod he, 'in chirches whan I preche,",
+              "note": "The Pardoner presents his performance as his preaching."
+            }
+          ]
+        },
+        {
+          "value": "exemplum",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "The three rioters' tale is the exemplum inside the sermon."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "clergy",
+        "detail": "church officer (pardoner)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.708",
+            "quote": "He was in chirche a noble ecclesiaste.",
+            "note": "Whether a pardoner was in orders varied; the portrait calls him an ecclesiast."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "shipman": {
+      "genres": [
+        {
+          "value": "fabliau",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Genre label as in the tale-by-tale discussion of the Oxford Guide."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "seafaring (shipman)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.388",
+            "quote": "A SHIPMAN was ther, woning fer by weste:"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "prioress": {
+      "genres": [
+        {
+          "value": "miracle-of-the-virgin",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "B 1881",
+              "quote": "Whan seyd was al this miracle, every man",
+              "note": "The next link calls the tale a miracle; it is a miracle of the Virgin."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyme-royal",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Prologue and tale are in rhyme royal."
+          }
+        ]
+      },
+      "estate": {
+        "value": "clergy",
+        "detail": "religious order (prioress)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.118",
+            "quote": "Ther was also a Nonne, a PRIORESSE,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "sir-thopas": {
+      "genres": [
+        {
+          "value": "romance-parody",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "B 2115",
+              "quote": "This may wel be rym dogerel,' quod he.",
+              "note": "The Host's verdict on the tale's tail-rhyme romance manner."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "tail-rhyme",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Tail-rhyme stanzas, with bob-and-wheel stanzas in the later fits."
+          }
+        ]
+      },
+      "estate": {
+        "value": "unstated",
+        "detail": "narrator (Chaucer the pilgrim)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.544",
+            "quote": "A Maunciple, and my-self; ther were namo.",
+            "note": "Told by the narrator, who gives himself no estate."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "interrupted",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "B 2109",
+            "quote": "'No more of this, for goddes dignitee,'",
+            "note": "The Host stops the tale."
+          },
+          {
+            "source_id": "skeat-1900",
+            "ref": "B 2108 colophon",
+            "quote": "HERE THE HOST STINTETH CHAUCER OF HIS TALE OF THOPAS.",
+            "note": "Skeat's colophon."
+          }
+        ]
+      }
+    },
+    "melibee": {
+      "genres": [
+        {
+          "value": "moral-treatise",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "B 2130",
+              "quote": "It is a moral tale vertuous,",
+              "note": "The narrator's description of the prose tale he offers instead."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "prose",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Prose; the preceding Host's words (B 2109-2156) are in couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "unstated",
+        "detail": "narrator (Chaucer the pilgrim)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.544",
+            "quote": "A Maunciple, and my-self; ther were namo.",
+            "note": "Told by the narrator, who gives himself no estate."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "monk": {
+      "genres": [
+        {
+          "value": "tragedy",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "B 3163",
+              "quote": "Tragedie is to seyn a certeyn storie,",
+              "note": "The Monk defines the form of what he will tell."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "eight-line-stanza",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Eight-line stanzas rhyming ababbcbc; the Prologue is in couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "clergy",
+        "detail": "religious order (monk)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.165",
+            "quote": "A MONK ther was, a fair for the maistrye,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "interrupted",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "B 3957",
+            "quote": "'Ho!' quod the knight, 'good sir, na-more of this,",
+            "note": "The Knight stops the tale."
+          },
+          {
+            "source_id": "skeat-1900",
+            "ref": "B 3956 colophon",
+            "quote": "HERE STINTETH THE KNIGHT THE MONK OF HIS TALE.",
+            "note": "Skeat's colophon."
+          }
+        ]
+      }
+    },
+    "nuns-priest": {
+      "genres": [
+        {
+          "value": "beast-fable",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "B 4629",
+              "quote": "As of a fox, or of a cok and hen,",
+              "note": "The teller names his matter in drawing the moral."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "clergy",
+        "detail": "priest attending the Prioress",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.164",
+            "quote": "That was hir chapeleyne, and PREESTES three."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "second-nun": {
+      "genres": [
+        {
+          "value": "saints-life",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "G 554",
+              "quote": "Whan ended was the lyf of seint Cecyle,",
+              "note": "The next link calls the tale St Cecilia's life."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyme-royal",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Prologue and tale are in rhyme royal."
+          }
+        ]
+      },
+      "estate": {
+        "value": "clergy",
+        "detail": "religious order (nun)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.163",
+            "quote": "Another NONNE with hir hadde she,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "canons-yeoman": {
+      "genres": [
+        {
+          "value": "satire",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "An exposure of alchemists' fraud, after the Yeoman's confession of his own trade."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "servant (yeoman to a canon)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "G 587",
+            "quote": "His yeman eek was ful of curteisye,",
+            "note": "Joins the company at Boughton under Blee; he has no General Prologue portrait."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "manciple": {
+      "genres": [
+        {
+          "value": "beast-fable",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "Phebus and the tell-tale crow, an Ovidian fable."
+            }
+          ]
+        },
+        {
+          "value": "exemplum",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "It ends as an exemplum on keeping one's tongue."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "rhyming-couplets",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Decasyllabic rhyming couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "commons",
+        "detail": "service (manciple of a temple)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.567",
+            "quote": "A gentil MAUNCIPLE was ther of a temple,"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "parson": {
+      "genres": [
+        {
+          "value": "sermon",
+          "evidence": [
+            {
+              "source_id": "cooper-1996",
+              "note": "A penitential sermon, the last tale told."
+            }
+          ]
+        },
+        {
+          "value": "penitential-treatise",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "I 46",
+              "quote": "I wol yow telle a mery tale in prose",
+              "note": "The Parson refuses verse; what follows is a treatise on penitence and the seven sins."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "prose",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Prose; the Prologue (I 1-74) is in couplets."
+          }
+        ]
+      },
+      "estate": {
+        "value": "clergy",
+        "detail": "secular clergy (parish priest)",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "GP.478",
+            "quote": "And was a povre PERSOUN of a toun;"
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    },
+    "retraction": {
+      "genres": [
+        {
+          "value": "frame",
+          "evidence": [
+            {
+              "source_id": "skeat-1900",
+              "ref": "I 1081",
+              "quote": "HERE TAKETH THE MAKERE OF THIS BOOK HIS LEVE.",
+              "note": "Skeat's heading for the author's leave-taking that closes the book."
+            }
+          ]
+        }
+      ],
+      "verse_form": {
+        "value": "prose",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Prose, continuous with the Parson's Tale."
+          }
+        ]
+      },
+      "estate": {
+        "value": "unstated",
+        "detail": "author",
+        "evidence": [
+          {
+            "source_id": "skeat-1900",
+            "ref": "I 1081",
+            "quote": "Now preye I to hem alle that herkne this litel tretis or rede,",
+            "note": "Spoken by the author, who gives himself no estate."
+          }
+        ]
+      },
+      "completeness": {
+        "value": "finished",
+        "evidence": [
+          {
+            "source_id": "benson-1987",
+            "note": "Ends with its teller's own close; no break or interruption."
+          }
+        ]
+      }
+    }
+  },
+  "links": [
+    {
+      "from": "general-prologue",
+      "to": "knight",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "GP.845",
+          "quote": "The sothe is this, the cut fil to the knight,",
+          "note": "The lot falls to the Knight, who begins at once (GP.853-858)."
+        }
+      ]
+    },
+    {
+      "from": "knight",
+      "to": "miller",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "A 3109",
+          "quote": "Whan that the Knight had thus his tale y-told,",
+          "note": "The Miller's Prologue names the Knight's tale."
+        }
+      ]
+    },
+    {
+      "from": "miller",
+      "to": "reeve",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "A 3855",
+          "quote": "Whan folk had laughen at this nyce cas",
+          "note": "The Reeve's Prologue opens on the response to the Miller's tale of Absolon and Nicholas."
+        }
+      ]
+    },
+    {
+      "from": "reeve",
+      "to": "cook",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "A 4325",
+          "quote": "The Cook of London, whyl the Reve spak,",
+          "note": "The Cook's Prologue responds to the Reeve's tale."
+        }
+      ]
+    },
+    {
+      "from": "man-of-law",
+      "to": "shipman",
+      "status": "variant",
+      "present_in": [
+        "Seld"
+      ],
+      "absent_in": [
+        "E",
+        "Hn",
+        "Cm"
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1179",
+          "quote": "Seyde the Shipman; 'heer he shal nat preche,",
+          "note": "The Man of Law's end-link (Skeat's Shipman's Prologue) names the Shipman in MS Selden only."
+        },
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1179",
+          "quote": "1179. Seld. has Shipman; Roy. Slo. Cp. Pt. Ln. squier; Hl. sompnour.",
+          "note": "Skeat's apparatus: the next speaker is the Shipman in Selden, the Squire in five manuscripts, the Summoner in Harley 7334; Ellesmere, Hengwrt and Cambridge Gg omit the end-link (B 1163-1190)."
+        }
+      ]
+    },
+    {
+      "from": "man-of-law",
+      "to": "squire",
+      "status": "variant",
+      "present_in": [
+        "Roy",
+        "Slo",
+        "Cp",
+        "Pt",
+        "Ln"
+      ],
+      "absent_in": [
+        "E",
+        "Hn",
+        "Cm"
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1163",
+          "quote": "Our hoste up-on his stiropes stood anon,",
+          "note": "The same end-link names the Squire as next speaker in Royal, Sloane, Corpus, Petworth and Lansdowne."
+        },
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1179",
+          "quote": "1179. Seld. has Shipman; Roy. Slo. Cp. Pt. Ln. squier; Hl. sompnour.",
+          "note": "Skeat's apparatus for the speaker's name; Ellesmere, Hengwrt and Cambridge Gg omit the end-link."
+        }
+      ]
+    },
+    {
+      "from": "man-of-law",
+      "to": "summoner",
+      "status": "variant",
+      "present_in": [
+        "Hl"
+      ],
+      "absent_in": [
+        "E",
+        "Hn",
+        "Cm"
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1163",
+          "quote": "Our hoste up-on his stiropes stood anon,",
+          "note": "The same end-link names the Summoner as next speaker in Harley 7334."
+        },
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1179",
+          "quote": "1179. Seld. has Shipman; Roy. Slo. Cp. Pt. Ln. squier; Hl. sompnour.",
+          "note": "Skeat's apparatus for the speaker's name; Ellesmere, Hengwrt and Cambridge Gg omit the end-link."
+        }
+      ]
+    },
+    {
+      "from": "pardoner",
+      "to": "shipman",
+      "status": "spurious",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1163",
+          "quote": "'Now freendes,' seide our Hoost so dere,",
+          "note": "A twelve-line link naming the Pardoner and the 'gentil Mariner', printed by Skeat after the Man of Law's Tale."
+        },
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1162 colophon",
+          "quote": "The Petworth MS. and some others have here an ill-written and spurious Prologue to the Shipman's Tale",
+          "note": "Skeat judges it spurious, so it does not join the two tales here."
+        }
+      ]
+    },
+    {
+      "from": "shipman",
+      "to": "prioress",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1625",
+          "quote": "'Wel seyd, by corpus dominus,' quod our hoste,",
+          "note": "The Host praises the Shipman's tale and turns to the Prioress."
+        }
+      ]
+    },
+    {
+      "from": "prioress",
+      "to": "sir-thopas",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 1881",
+          "quote": "Whan seyd was al this miracle, every man",
+          "note": "The Host turns from the Prioress's miracle to the narrator."
+        }
+      ]
+    },
+    {
+      "from": "sir-thopas",
+      "to": "melibee",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 2109",
+          "quote": "'No more of this, for goddes dignitee,'",
+          "note": "The Host stops Sir Thopas and the narrator offers the Melibee."
+        }
+      ]
+    },
+    {
+      "from": "melibee",
+      "to": "monk",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 3079",
+          "quote": "Whan ended was my tale of Melibee,",
+          "note": "The Monk's Prologue names the Melibee."
+        }
+      ]
+    },
+    {
+      "from": "monk",
+      "to": "nuns-priest",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "B 3957",
+          "quote": "'Ho!' quod the knight, 'good sir, na-more of this,",
+          "note": "The Knight stops the Monk; the Host then calls on the Nun's Priest."
+        }
+      ]
+    },
+    {
+      "from": "physician",
+      "to": "pardoner",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "C 287",
+          "quote": "Our Hoste gan to swere as he were wood,",
+          "note": "The Host's words on the Physician's tale of Virginia lead to the Pardoner."
+        }
+      ]
+    },
+    {
+      "from": "wife-of-bath",
+      "to": "friar",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "D 1265",
+          "quote": "This worthy limitour, this noble Frere,",
+          "note": "The Friar's Prologue answers the Wife of Bath."
+        }
+      ]
+    },
+    {
+      "from": "friar",
+      "to": "summoner",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "D 1665",
+          "quote": "This Somnour in his stiropes hye stood;",
+          "note": "The Summoner answers the Friar's tale."
+        }
+      ]
+    },
+    {
+      "from": "clerk",
+      "to": "merchant",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "E 1213",
+          "quote": "'Weping and wayling, care, and other sorwe",
+          "note": "The Merchant takes up the last line of the Clerk's Envoy ('And lat him care, and wepe, and wringe, and waille!', E 1212)."
+        }
+      ]
+    },
+    {
+      "from": "merchant",
+      "to": "squire",
+      "status": "variant",
+      "present_in": [
+        "E"
+      ],
+      "absent_in": [
+        "Hn"
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "E 2419",
+          "quote": "'Ey! goddes mercy!' seyde our Hoste tho,",
+          "note": "In Ellesmere the Host's words on the Merchant's tale lead to 'Squier, com neer' (F 1)."
+        },
+        {
+          "source_id": "skeat-1900",
+          "ref": "E 2419",
+          "quote": "HEADING. E. The Prologe of the Squieres Tale; Hn. Here folwen the Wordes of the Worthy Hoost to the Frankeleyn",
+          "note": "Skeat's apparatus: Ellesmere heads the link as the Squire's Prologue, Hengwrt as words to the Franklin."
+        }
+      ]
+    },
+    {
+      "from": "merchant",
+      "to": "franklin",
+      "status": "variant",
+      "present_in": [
+        "Hn"
+      ],
+      "absent_in": [
+        "E"
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "E 2419",
+          "quote": "'Ey! goddes mercy!' seyde our Hoste tho,",
+          "note": "In Hengwrt the same words lead to the Franklin."
+        },
+        {
+          "source_id": "skeat-1900",
+          "ref": "E 2419",
+          "quote": "HEADING. E. The Prologe of the Squieres Tale; Hn. Here folwen the Wordes of the Worthy Hoost to the Frankeleyn",
+          "note": "Skeat's apparatus for the heading."
+        }
+      ]
+    },
+    {
+      "from": "squire",
+      "to": "franklin",
+      "status": "variant",
+      "present_in": [
+        "E"
+      ],
+      "absent_in": [
+        "Hn"
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "F 673",
+          "quote": "'In feith, Squier, thou hast thee wel y-quit,",
+          "note": "In Ellesmere the Franklin praises the Squire and tells the next tale."
+        },
+        {
+          "source_id": "skeat-1900",
+          "ref": "F 673",
+          "quote": "HEADING. So E.; Hn. The prologe of the Marchauntes tale.",
+          "note": "Skeat's apparatus: Hengwrt heads the same words as the Merchant's Prologue."
+        }
+      ]
+    },
+    {
+      "from": "squire",
+      "to": "merchant",
+      "status": "variant",
+      "present_in": [
+        "Hn"
+      ],
+      "absent_in": [
+        "E"
+      ],
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "F 673",
+          "quote": "'In feith, Squier, thou hast thee wel y-quit,",
+          "note": "In Hengwrt the words praising the Squire are headed as the Merchant's Prologue."
+        },
+        {
+          "source_id": "skeat-1900",
+          "ref": "F 673",
+          "quote": "HEADING. So E.; Hn. The prologe of the Marchauntes tale.",
+          "note": "Skeat's apparatus for the heading."
+        }
+      ]
+    },
+    {
+      "from": "second-nun",
+      "to": "canons-yeoman",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "G 554",
+          "quote": "Whan ended was the lyf of seint Cecyle,",
+          "note": "The Canon's Yeoman's Prologue opens on the end of the Second Nun's tale."
+        }
+      ]
+    },
+    {
+      "from": "manciple",
+      "to": "parson",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "I 1",
+          "quote": "By that the maunciple hadde his tale al ended,",
+          "note": "The Parson's Prologue names the Manciple's tale, joining Fragments IX and X."
+        }
+      ]
+    },
+    {
+      "from": "parson",
+      "to": "retraction",
+      "status": "explicit",
+      "evidence": [
+        {
+          "source_id": "skeat-1900",
+          "ref": "I 1081",
+          "quote": "Now preye I to hem alle that herkne this litel tretis or rede,",
+          "note": "The Retraction follows the Parson's Tale without a break and speaks of 'this litel tretis'."
+        }
+      ]
+    }
+  ]
+}

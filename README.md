@@ -28,6 +28,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Corpus report as HTML (verdicts and final -e marked per word) | `chaucer.render` | implemented |
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
+| Cited language and narrative filters over a tale order (genre, verse form, teller's estate, link evidence, completeness) | `chaucer.order_filters`, `src/chaucer/data/tale_filters.json` | implemented |
 | Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (one entry: GP.252b/c) |
 | Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (32 General Prologue units) |
 | Passage validation (five separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
@@ -84,6 +85,9 @@ chaucer compare-orders --orders ellesmere bradshaw-skeat hengwrt
 chaucer compare-orders --theme marriage-group --format json
 chaucer compare-orders --format html -o corpus/canterbury_tale_orders.html
 chaucer tale-order ellesmere bradshaw-skeat
+chaucer tale-order ellesmere --genre fabliau --estate clergy
+chaucer tale-order ellesmere hengwrt --link floating
+chaucer tale-order --format html -o corpus/tale_order_filters.html
 chaucer reconstruct-plan --format html -o corpus/missing_tales_ledger.html
 chaucer reconstruct-brief --date 2026-12-01
 chaucer check-reconstruction my_reconstruction.txt --min-pass-rate 0.8
@@ -299,7 +303,9 @@ being stated as fact.
 every pair, and supports both linguistic filter-sets (`--form`, `--verse-form`, `--linguistic`) and
 narrative filter-sets (`--kind`, `--genre`, `--completion`, `--theme`, `--roadside-only`).
 `corpus/canterbury_tale_orders.html` is the self-contained comparison page for all six orders; a
-test verifies it matches a fresh render.
+test verifies it matches a fresh render. The `--genre`, `--verse-form` and `--completion` values
+of `compare-orders` are uncited tags in `tale_orders.json`; the cited filters of `tale-order`
+(below) have their own vocabulary.
 
 #### Print one order, or diff two
 
@@ -320,6 +326,63 @@ adjacent and in the same sequence in both, keeps the largest number of works in 
 and reports every other block as moved, with its positions and the work before it in each order.
 `ellesmere` vs `bradshaw-skeat` moves exactly two blocks: Fragment VI (Physician, Pardoner) and
 Fragment VII (Shipman to Nun's Priest). `ellesmere` vs `bradshaw-shift` moves only Fragment VII.
+
+#### Filter an order by genre, verse form, estate, link evidence and completeness
+
+`src/chaucer/data/tale_filters.json` classifies all 26 works on five dimensions, each assignment
+with its evidence (a source id, and where the text settles it a reference and a verbatim
+quotation):
+
+| Flag | Values | Evidence |
+|------|--------|----------|
+| `--genre` | `romance`, `breton-lay`, `romance-parody`, `fabliau`, `saints-life`, `miracle-of-the-virgin`, `religious-tale`, `exemplum`, `sermon`, `penitential-treatise`, `moral-treatise`, `beast-fable`, `tragedy`, `satire`, `estates-satire`, `frame` | the tale's own words where it names its form (the Franklin's *layes*, F 709-710; the Monk's *Tragedie*, B 3163; *the lyf of seint Cecyle*, G 554; the Pardoner's preaching, C 329), otherwise Cooper's *Oxford Guide* (1996). A work may carry more than one genre; the first is its main one |
+| `--verse-form` | `rhyming-couplets`, `rhyme-royal`, `eight-line-stanza`, `tail-rhyme`, `prose` | Benson's Riverside (1987), of the tale proper; notes record prologues in a different form |
+| `--estate` | `nobility`, `clergy`, `commons`, `unstated` | the teller's General Prologue portrait line in the committed corpus (the Canon's Yeoman, who has none, from Skeat G 587); Mann (1973) for the scheme. Each teller also has a `detail` such as "learned profession (serjeant at law)", with a note where the three estates do not fit |
+| `--completeness` | `finished`, `unfinished`, `interrupted` | for the four that are not finished, the line where the tale stops and Skeat's colophon or apparatus (Cook: *In Hn. only. Blank space in E.*; Squire: *Here the MSS. fail.*; Thopas, Monk: the Host and the Knight stop them) |
+| `--link` | `joined`, `joined-before`, `joined-after`, `variant`, `floating` | see below |
+
+Link evidence belongs to pairs of works, so it is worked out per order. The file lists 24 link
+passages, each with Skeat's Group and line and its first line quoted: `explicit` (the passage
+names or answers the previous tale), `variant` (the apparatus shows manuscripts disagreeing on
+which tales it joins) or `spurious` (Skeat's judgement; it joins nothing). In an order, a work is
+`joined` when an explicit link joins it to its neighbour before or after, `variant` when only a
+variant link does, and `floating` otherwise. For the three orders that follow a manuscript
+(`ellesmere` E, `hengwrt` Hn, `harley-7334` Hl), a variant link that the quoted apparatus places
+in that manuscript counts as explicit there, and one it says the manuscript lacks counts as no
+link. Example: the Host's words after the Merchant's Tale are headed *The Prologe of the Squieres
+Tale* in Ellesmere and *Wordes ... to the Frankeleyn* in Hengwrt (E 2419), so the Squire is
+joined in `ellesmere`, the Merchant is joined to the Franklin in `hengwrt`, and both stay
+`variant` in Bradshaw's editorial order. Under these rules the Man of Law's Tale is the only
+floating work in `ellesmere`; in `hengwrt` the Manciple, Man of Law, Second Nun, Clerk and
+Parson float (the Parson's Prologue names the Manciple, who does not precede him there).
+
+```sh
+chaucer tale-order --list-filters                         # every value, its meaning, how many works
+chaucer tale-order ellesmere --completeness interrupted   # Sir Thopas and the Monk, with evidence
+chaucer tale-order ellesmere --genre fabliau --genre beast-fable --estate clergy
+chaucer tale-order hengwrt --annotate                     # every work's classes and links, no filter
+chaucer tale-order ellesmere hengwrt --genre fabliau --genre romance
+chaucer tale-order ellesmere hengwrt --link floating --format json
+chaucer tale-order ellesmere hengwrt --verse-form rhyme-royal --format html -o rr.html
+```
+
+Repeating a flag gives alternatives; different flags must all hold. With one order id the
+output lists the works that pass, each with its rank in the full order, its classes and the link
+(or none) to the work before and after it, then the sources cited with their `uncertain` notes.
+With two ids each order is filtered on its own and the two filtered sequences are diffed as
+above (positions are within the filtered sequences); works whose link state differs between the
+orders are listed after. `--format json` gives every assignment's evidence. `--format html`
+takes any number of ids (none means all six) and writes a self-contained page with the orders in
+parallel columns, each junction marked with its link and Skeat reference, a classification table
+with the evidence, the link catalogue and the sources. `corpus/tale_order_filters.html` is that
+page for all six orders without a filter; a test checks it against a fresh render.
+
+What was and was not verified: every quotation (74) was found in the pinned Skeat file
+(`22120-8.txt`, SHA-256 in the data file) or, for `GP.` refs, in the committed corpus, by
+`python scripts/check_tale_filters.py 22120-8.txt`. Line numbers were read from Skeat's margin
+numbers. Assignments credited to Benson, Cooper and Mann were not checked against the printed
+volumes; each of those sources carries an `uncertain` note saying so, and no page numbers are
+given.
 
 ### Missing tales: ledger, daily brief and reconstruction check
 
@@ -461,6 +524,7 @@ entry per text, with the pass totals of its report.
 | `chaucer_mil_skeat.practice.html` | `practice-sheet` for MilP.3109–MilP.3120 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
+| `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
 | `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |
@@ -469,7 +533,7 @@ entry per text, with the pass totals of its report.
 
 ## scripts/
 
-Two maintenance scripts live here.
+Three maintenance scripts live here.
 
 ### `scripts/extract_skeat_gp.py`
 
@@ -508,7 +572,26 @@ rendering of the archived Harvard Riverside page (`<line number>  <text>` rows),
 output path; the pinned URLs and checksums are in its `sources` block. Every quoted footnote and
 note must be found verbatim (whitespace squashed) or the script aborts.
 
+### `scripts/check_tale_filters.py`
+
+Checks every quotation in `src/chaucer/data/tale_filters.json`: `GP.` refs against the committed
+General Prologue corpus line and Skeat's Group A, every other ref against the Skeat Group it
+names (italic underscores removed, whitespace squashed; ` / ` marks a verse-line break). It
+takes the pinned `22120-8.txt` (as downloaded, or converted to UTF-8) and checks its SHA-256
+first. Exits 1 on any miss.
+
+```sh
+python scripts/check_tale_filters.py 22120-8.txt
+```
+
 ## Verification status
+
+On 2026-12-01 the tale-order filters passed `ruff check .`, `ruff format --check .` and all 492
+tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`;
+`scripts/check_tale_filters.py` found all 74 quotations in the pinned Skeat file (SHA-256
+matching the manifest) and the corpus. The same change regenerated `corpus/reader/` (the reader
+pages still showed the General Prologue at 652 passing lines after the lexicon pass) and
+updated the reader test's expected total to 674 (78.37%).
 
 On 2026-12-01 the General Prologue lexicon pass (twelve entries, 652 -> 674 lines) passed
 `ruff check .`, `ruff format --check .` and all 439 tests locally on Python 3.11.18 with
