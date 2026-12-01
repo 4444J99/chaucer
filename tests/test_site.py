@@ -1,0 +1,212 @@
+"""The static site: one command builds it, offline, deterministic, every link checked."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+from chaucer import site
+from chaucer.cli import main
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """The site as the documented command writes it (the command also runs the link check)."""
+    out = tmp_path_factory.mktemp("site") / "site"
+    assert main(["build-site", "--root", str(ROOT), "-o", str(out)]) == 0
+    return out
+
+
+def _files(out: Path) -> dict[str, bytes]:
+    return {
+        p.relative_to(out).as_posix(): p.read_bytes()
+        for p in sorted(out.rglob("*"))
+        if p.is_file() and p.name != site.MARKER
+    }
+
+
+def test_link_check_passes_on_the_built_site(built: Path) -> None:
+    result = site.check(built)
+    assert result.problems == []
+    assert result.pages > 100
+    assert result.links > 3000
+    assert main(["check-site", str(built)]) == 0
+
+
+def test_same_input_gives_the_same_bytes(built: Path) -> None:
+    assert _files(built) == site.build(ROOT)
+
+
+def test_every_section_and_every_text_is_there(built: Path) -> None:
+    for _key, _label, href in site.SECTIONS:
+        assert (built / href).is_file(), href
+    home = (built / "index.html").read_text("utf-8")
+    for t in site.texts():
+        assert (built / t.reader_href).is_file(), t.reader_href
+        assert (built / t.glossary_href).is_file(), t.glossary_href
+        assert (built / f"reports/{t.name}.html").is_file()
+        assert f'href="{t.reader_href}"' in home
+        assert f'href="{t.glossary_href}"' in home
+    for name in ("metre/index.html", "forms/index.html", "rhyme/index.html", "orders/filters.html"):
+        assert (built / name).is_file()
+
+
+def test_committed_pages_are_copied_unchanged_apart_from_the_navigation(built: Path) -> None:
+    nav = re.compile(
+        r"<style>" + re.escape(site.NAV_CSS) + r"</style>|"
+        r'<nav class="chaucer-site-nav".*?</nav>',
+        re.S,
+    )
+    pairs = [
+        ("corpus/reader/gp.html", "reader/gp.html"),
+        ("corpus/glossary/knt.html", "glossary/knt.html"),
+        ("corpus/rhyme/index.html", "rhyme/index.html"),
+        ("corpus/metre/index.html", "metre/index.html"),
+        ("corpus/tale_order_filters.html", "orders/filters.html"),
+        ("corpus/chaucer_gp_skeat.report.html", "reports/gp.html"),
+        (
+            "corpus/reconstructions/full/2026-12-01/index.html",
+            "reconstructions/full/2026-12-01/index.html",
+        ),
+    ]
+    for src, dest in pairs:
+        page = (built / dest).read_text("utf-8")
+        assert page.count('<nav class="chaucer-site-nav"') == 1, dest
+        assert nav.sub("", page) == (ROOT / src).read_text("utf-8"), dest
+    for data in ("rhyme/rhyme_index.json", "glossary/glossary.json", "ipa/gp.tsv"):
+        assert (built / data).read_bytes() == (ROOT / "corpus" / data).read_bytes()
+
+
+def test_nothing_points_at_the_network(built: Path) -> None:
+    attr = re.compile(r"""(?:href|src|action)\s*=\s*["']\s*(?:https?:|//)""", re.I)
+    for p in built.rglob("*.html"):
+        assert not attr.search(p.read_text("utf-8")), p
+
+
+def test_troilus_reader_is_built_and_cites_its_own_edition(built: Path) -> None:
+    index = (built / "other/reader/index.html").read_text("utf-8")
+    assert "#44833" in index and "#43089" in index and "#22120" not in index
+    assert 'id="TC1.1"' in (built / "other/reader/tc1.html").read_text("utf-8")
+    # The printable Troilus glossary's link to the reader resolves in the site.
+    assert 'href="../reader/tc1.html"' in (built / "other/glossary/tc1.html").read_text("utf-8")
+
+
+def test_new_pages_link_line_references_to_the_reader(built: Path) -> None:
+    sources = (built / "sources/index.html").read_text("utf-8")
+    assert 'href="../reader/knt.html#KnT.2294"' in sources  # "In Stace of Thebes"
+    assert "70 entries over 24 tales" in sources
+    assert 'id="pilgrims"' in sources
+    variants = (built / "variants/index.html").read_text("utf-8")
+    assert re.search(r'href="\.\./reader/gp\.html#GP\.\d+"', variants)
+    status = (built / "status/index.html").read_text("utf-8")
+    assert "<h1>Project status</h1>" in status and "<table>" in status
+    ipa = (built / "ipa/index.html").read_text("utf-8")
+    assert "Coverage per tale" in ipa
+
+
+# --- the link checker on small sites ----------------------------------------------------------
+
+
+def _site(tmp_path: Path, pages: dict[str, str]) -> Path:
+    for name, text in pages.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(text, "utf-8")
+    return tmp_path
+
+
+def test_checker_accepts_a_good_site(tmp_path: Path) -> None:
+    s = _site(
+        tmp_path,
+        {
+            "index.html": '<a href="a/b.html#x">b</a><a href="#top" id="top">t</a>'
+            '<img src="data:image/png;base64,AAAA">',
+            "a/b.html": '<p id="x"><a href="../index.html">home</a><a href="c.json">c</a>',
+            "a/c.json": "{}",
+        },
+    )
+    result = site.check(s)
+    assert result.problems == []
+    assert (result.files, result.pages, result.links) == (3, 2, 5)
+
+
+@pytest.mark.parametrize(
+    ("index", "expected"),
+    [
+        ('<a href="missing.html">x</a>', "no such file missing.html"),
+        ('<a href="#nowhere">x</a>', "no id 'nowhere' in index.html"),
+        ('<a href="https://example.org/">x</a>', "points outside the site"),
+        ('<script src="//cdn.example/x.js"></script>', "points outside the site"),
+        ('<a href="mailto:a@example.org">x</a>', "points outside the site"),
+        ('<a href="../up.html">x</a>', "leaves the site"),
+        ('<a href="/abs.html">x</a>', "absolute path"),
+        ("<script>fetch('data.json')</script>", "may load from the network"),
+        ("<style>@import 'x.css';</style>", "may load from the network"),
+        ('<p style="background:url(http://example.org/a.png)">x</p>', "may load"),
+    ],
+)
+def test_checker_reports_each_kind_of_problem(tmp_path: Path, index: str, expected: str) -> None:
+    result = site.check(_site(tmp_path, {"index.html": index}))
+    assert not result.ok
+    assert any(expected in p for p in result.problems), result.problems
+
+
+def test_checker_reports_files_no_link_reaches(tmp_path: Path) -> None:
+    s = _site(tmp_path, {"index.html": "<p>home</p>", "lost.html": '<a href="index.html">h</a>'})
+    assert site.check(s).problems == ["lost.html: not reachable by links from index.html"]
+
+
+def test_checker_needs_an_index(tmp_path: Path) -> None:
+    assert not site.check(tmp_path).ok
+    assert main(["check-site", str(tmp_path)]) == 1
+
+
+# --- writing ------------------------------------------------------------------------------------
+
+
+def test_write_replaces_only_a_directory_it_wrote(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    site.write({"index.html": b"one", "old.html": b"stale"}, out)
+    site.write({"index.html": b"two"}, out)
+    assert sorted(p.name for p in out.iterdir()) == [site.MARKER, "index.html"]
+    assert (out / "index.html").read_bytes() == b"two"
+    foreign = tmp_path / "foreign"
+    foreign.mkdir()
+    (foreign / "keep.txt").write_text("mine", "utf-8")
+    with pytest.raises(site.SiteError, match="refusing"):
+        site.write({"index.html": b"x"}, foreign)
+    assert (foreign / "keep.txt").read_text("utf-8") == "mine"
+    assert main(["build-site", "--root", str(ROOT), "-o", str(foreign)]) == 2
+
+
+def test_inject_nav_needs_a_body() -> None:
+    with pytest.raises(site.SiteError, match="no <body>"):
+        site.inject_nav("<p>no body</p>", "x.html")
+    page = site.inject_nav("<html><head></head><body class='a'><p>x</p></body></html>", "a/b.html")
+    assert "<body class='a'><nav" in page
+    assert 'href="../index.html"' in page and 'href="../a/b.html" aria-current="page"' not in page
+    assert page.index("<style>") < page.index("</head>")
+
+
+# --- the Markdown subset ------------------------------------------------------------------------
+
+
+def test_markdown_subset() -> None:
+    md = (
+        "# Title\n\nSome `code` and **bold** and *it* & <tag>.\n\n"
+        "| A | B | C |\n|---|--:|:-:|\n| `x` | 1 | y |\n\n"
+        "- one\n  continued\n- two\n\n## Next\n"
+    )
+    out = site.markdown_to_html(md)
+    assert "<h1>Title</h1>" in out and "<h2>Next</h2>" in out
+    assert "<code>code</code>" in out and "<strong>bold</strong>" in out and "<em>it</em>" in out
+    assert "&amp; &lt;tag&gt;" in out
+    assert '<td><code>x</code></td><td class="num">1</td><td class="mid">y</td>' in out
+    assert "<ul><li>one continued</li><li>two</li></ul>" in out
+    linked = site.markdown_to_html(
+        "[a](x.md) [b](y.md)", lambda t: "x.html" if t == "x.md" else None
+    )
+    assert linked == '<p><a href="x.html">a</a> b</p>'
