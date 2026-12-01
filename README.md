@@ -1878,11 +1878,11 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ## Verification status
 
 On 2026-12-01 the Knight's Tale course (`chaucer course --text knt`) passed `ruff check .`,
-`ruff format --check .` and all 1234 tests with `PYTHONPATH=src python3 -m pytest -q` (Python
+`ruff format --check .` and all 1269 tests with `PYTHONPATH=src python3 -m pytest -q` (Python
 3.11). The 90 lessons cover all 2,250 lines once, in order, within Skeat's four parts, whose
 boundaries (A 1355, 1881, 2483) were read from the part rubrics in the pinned Project Gutenberg
 #22120 file (SHA-256 matched). `chaucer course` rewrote the General Prologue course byte for byte.
-`chaucer build-site` wrote 380 files and its link check found 7,820 links on 287 pages and 0
+`chaucer build-site` wrote 380 files and its link check found 7,842 links on 287 pages and 0
 problems. In headless Chromium over `file://`, at the iPhone 13 size and at 1100 px,
 `corpus/course/knt/index.html`, `lesson-01.html`, `lesson-23.html`, `lesson-67.html` and
 `lesson-90.html`, and the site's home, course and Knight's course pages made no network request,
