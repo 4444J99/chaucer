@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from . import apparatus as apparatus_mod
+from . import compose as compose_mod
 from . import corpus as corpus_mod
 from . import manifest as manifest_mod
 from . import orders as orders_mod
@@ -323,6 +324,63 @@ def _cmd_reconstruct_brief(args: argparse.Namespace) -> int:
     return 0
 
 
+def _analogue_sources(args: argparse.Namespace, catalogue, data) -> dict[str, str] | None:
+    """Analogue source ids from the composition data; ``None`` if it does not fit custom data."""
+    try:
+        comp = compose_mod.load_composition(
+            catalogue, data, Path(args.composition) if args.composition else None
+        )
+    except compose_mod.CompositionError as exc:
+        if args.composition:
+            raise
+        print(f"note: analogue sources not resolvable here ({exc})", file=sys.stderr)
+        return None
+    return compose_mod.analogue_sources(comp)
+
+
+def _cmd_reconstruct_tale(args: argparse.Namespace) -> int:
+    try:
+        catalogue, data = _reconstruct_inputs(args)
+        comp = compose_mod.load_composition(
+            catalogue, data, Path(args.composition) if args.composition else None
+        )
+        lines = _corpus_lines(args.corpus)
+        lexicon = _load_lexicon(args.lexicon)
+        ledger = reconstruct_mod.build_ledger(catalogue, data, args.plan, args.counting, args.order)
+        pilgrim, slot_id, made_on = args.pilgrim, args.slot, None
+        if args.date:
+            made_on = dt.date.fromisoformat(args.date)
+            _, _, number = reconstruct_mod.day_index(data, ledger, made_on)
+            slot = ledger.missing[number - 1]
+            if pilgrim is not None and pilgrim != slot.teller.key:
+                raise reconstruct_mod.ReconstructionError(
+                    f"{made_on} is {slot.id}, not a slot of {pilgrim}"
+                )
+            pilgrim, slot_id = slot.teller.key, slot.id
+        if pilgrim is None:
+            raise reconstruct_mod.ReconstructionError("give --pilgrim or --date")
+        result = compose_mod.reconstruct_tale(
+            catalogue, data, comp, ledger, lines, pilgrim, slot_id, made_on, lexicon
+        )
+        if args.format == "json":
+            rendered = reconstruct_mod.dumps(result)
+        elif args.format == "text":
+            rendered = compose_mod.format_draft_text(result)
+        else:
+            rendered = result["file"]
+        _write(rendered, args.output)
+    except (OSError, ValueError, OverflowError, AttributeError, TypeError) as exc:
+        print(f"reconstruct-tale: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    meter = result["score"]["meter"]
+    print(
+        f"{result['slot']['id']}: {meter['passed']}/{meter['total']} lines scan "
+        f"({meter['pass_rate']:.2%}); every line labelled {result['label']}",
+        file=sys.stderr,
+    )
+    return 0
+
+
 def _cmd_check_reconstruction(args: argparse.Namespace) -> int:
     if args.min_pass_rate is not None and not 0 <= args.min_pass_rate <= 1:
         print("check-reconstruction: --min-pass-rate must be between 0 and 1", file=sys.stderr)
@@ -331,12 +389,13 @@ def _cmd_check_reconstruction(args: argparse.Namespace) -> int:
         catalogue, data = _reconstruct_inputs(args)
         lines = _corpus_lines(args.corpus)
         lexicon = _load_lexicon(args.lexicon)
+        extra = _analogue_sources(args, catalogue, data)
     except (OSError, ValueError, AttributeError, TypeError) as exc:
         print(f"check-reconstruction: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     try:
         report = reconstruct_mod.check_reconstruction(
-            Path(args.path).read_text("utf-8"), catalogue, data, lines, lexicon
+            Path(args.path).read_text("utf-8"), catalogue, data, lines, lexicon, extra
         )
     except (OSError, ValueError) as exc:
         print(f"check-reconstruction: refused: {exc}", file=sys.stderr)
@@ -552,10 +611,31 @@ def build_parser() -> argparse.ArgumentParser:
     cr.add_argument("--data", help="custom reconstruction JSON file")
     cr.add_argument("--corpus", default=DEFAULT_CORPUS, help=f"default {DEFAULT_CORPUS}")
     cr.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    cr.add_argument("--composition", help="composition JSON whose analogue ids resolve as sources")
     cr.add_argument("--min-pass-rate", type=float, help="exit 1 if the pass rate (0-1) is lower")
     cr.add_argument("--format", choices=["text", "json"], default="text")
     cr.add_argument("--output", "-o", help="write output here instead of stdout")
     cr.set_defaults(func=_cmd_check_reconstruction)
+
+    rt = sub.add_parser(
+        "reconstruct-tale",
+        help="compose a labelled, scanned draft for a missing slot of a pilgrim with no tale",
+    )
+    _reconstruct_common(rt)
+    rt.add_argument("--pilgrim", help="teller key, e.g. plowman (see reconstruct-plan)")
+    rt.add_argument("--slot", help="slot id (default: the pilgrim's first missing slot)")
+    rt.add_argument("--date", help="YYYY-MM-DD: the slot the schedule gives that day")
+    rt.add_argument("--composition", help="custom composition JSON file")
+    rt.add_argument("--corpus", default=DEFAULT_CORPUS, help=f"default {DEFAULT_CORPUS}")
+    rt.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    rt.add_argument(
+        "--format",
+        choices=["file", "text", "json"],
+        default="file",
+        help="file: the reconstruction file (default); text: evidence, plan and verdicts; "
+        "json: everything",
+    )
+    rt.set_defaults(func=_cmd_reconstruct_tale)
     return parser
 
 

@@ -3,8 +3,9 @@
 **Scope.** Middle English scansion, transcription and reading of Chaucer's Canterbury Tales: a
 phonological transcriber, a final -e scansion validator, corpus ingestion of Skeat's General
 Prologue, lexicon triage over failing lines, HTML report and practice-sheet renderers, sourced
-tale orders, an edition-linked apparatus, and the first step of a pipeline for reconstructing the
-tales Chaucer planned and did not write (no generated text is presented as his). It is
+tale orders, an edition-linked apparatus, and a pipeline that plans, drafts and scores labelled
+machine reconstructions of the tales Chaucer planned and did not write (no generated text is
+presented as his or as the owner's). It is
 not the owner's handwriting and script-learning project (that is `4444J99/hand-script`) and not
 vers.forms, the owner's poetry studio (`4444J99/journal-handwritten-web`, `4444J99/versforms`).
 Private.
@@ -28,7 +29,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
 | Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (one entry: GP.252b/c) |
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
-| Reconstruction pipeline, text generation | | not started |
+| Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 
 ### Transcriber
 
@@ -80,6 +81,8 @@ chaucer tale-order ellesmere bradshaw-skeat
 chaucer reconstruct-plan --format html -o corpus/missing_tales_ledger.html
 chaucer reconstruct-brief --date 2026-12-01
 chaucer check-reconstruction my_reconstruction.txt --min-pass-rate 0.8
+chaucer reconstruct-tale --pilgrim plowman -o corpus/reconstructions/plowman.outbound-1.txt
+chaucer reconstruct-tale --date 2026-12-09 --format text
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -214,15 +217,56 @@ default reading; each `--plan` / `--counting` choice has its own count) the cycl
 quoted from the corpus, their surviving tales, the verse form to follow, the evidence, and the
 header a reconstruction must begin with.
 
-No text is generated here, and none is committed. `chaucer check-reconstruction FILE` is the gate
-for text made elsewhere: it refuses a file that is not labelled `machine reconstruction`, omits
+`chaucer check-reconstruction FILE` is the gate every reconstruction passes, whether
+`reconstruct-tale` (below) made it or something else did: it refuses a file that is not labelled `machine reconstruction`, omits
 its slot, plan or counting rule, names a slot that is filled or unknown, gives Chaucer or a
 placeholder as its generator or no date for it, has an `author` line anywhere, cites a source
 that does not resolve to a catalogue source id or a forward corpus range, is checked against a
 corpus other than the one the data quotes, or copies a corpus line verbatim. Files that pass are
 scanned line by line with the final -e validator (`--min-pass-rate` sets a floor) when the slot's
-form is pentameter; prose and tail-rhyme slots are accepted without a meter gate. `corpus/missing_tales_ledger.html` is the ledger page; a test
-verifies it matches a fresh render. Still open: generating the text; the owner's ask that each
+form is pentameter; prose and tail-rhyme slots are accepted without a meter gate. Analogue ids
+(`analogue:<id>`, from `src/chaucer/data/composition.json`; `--composition` to replace it) resolve
+as sources too. `corpus/missing_tales_ledger.html` is the ledger page; a test verifies it matches
+a fresh render.
+
+### Reconstructing a tale for a pilgrim who has none
+
+Nine pilgrims under the default count have no surviving tale: the Knight's Yeoman, the second and
+third priests, the five guildsmen and the Plowman. `chaucer reconstruct-tale --pilgrim KEY`
+(teller keys as in `reconstruct-plan`; `--slot` picks one of the pilgrim's four slots, default the
+first) or `--date YYYY-MM-DD` (the slot the schedule gives that day; refused if that teller has a
+surviving tale) runs four steps:
+
+1. **Evidence.** The pilgrim's portrait quoted from the corpus; the portrait lines the prologue
+   draws on (each checked to contain the quoted word); every other corpus line naming the pilgrim;
+   what the data records about links between tales (recorded, not computed: only the General
+   Prologue is in the local corpus); and two public-domain analogues per pilgrim, each with its
+   nineteenth-century edition, a paraphrased summary, and an `uncertain` list of what was not
+   checked against the printed volume. The Plowman has *Piers Plowman* (B-text) and *Pierce the
+   Ploughmans Crede*; the Yeoman the *Gest of Robyn Hode* and *Gamelyn*; the guildsmen the *Tale of
+   Beryn* and the York *Building of the Ark*; the priests *Handlyng Synne* and the *Gesta Romanorum*.
+2. **Plan.** The slot's analogue (the two alternate across the four slots) gives the beats; a
+   prologue drawn from one portrait line comes first and a closing couplet last.
+3. **Draft.** Each beat is one heroic couplet filled from templates in `composition.json`. The
+   composer takes, in a fixed order seeded from the slot id, the first filling whose two lines both
+   pass the final -e validator and neither copies a corpus line. There is no randomness: the same
+   slot, data and corpus give the same draft byte for byte.
+4. **Score.** The draft is written as a reconstruction file and put through
+   `check-reconstruction`; the result is reported with every line's syllable count and verdict.
+
+Every line is labelled `machine reconstruction` with the sources of its beat: in the file, each
+couplet sits under a `# beat N ... [machine reconstruction] after <sources>` row and the header
+carries the label notice; in `--format json`/`text`, each line carries the label and its sources.
+The generator is named `template composer chaucer.compose/1` with the SHA-256 of the composition
+data and a date (the slot's first scheduled day unless `--date` is given); nothing is attributed
+to Chaucer or to the owner. All 36 slots of the nine pilgrims compose and every line scans (a test
+runs them all). `corpus/reconstructions/plowman.outbound-1.txt` and `.json` are the sample; a test
+checks they equal a fresh run.
+
+What this is not: a template engine writes formulaic verse, not Chaucer's; the validator checks
+syllable count and final -e, not stress, so a line that passes is countable, not good; the
+analogue summaries are paraphrase; and pilgrims who have a surviving tale (their second and
+homeward slots) are not served yet. Still open: those tellers; the owner's ask that each
 original pass through all ten filters at least once (one filter per cycle of the schedule; the
 brief already reports the cycle, but the ten filters are not yet defined); and validating a
 reconstruction against manuscript and editorial evidence beyond meter.
@@ -242,6 +286,8 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
+| `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
+| `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |
 
 ## scripts/
 
@@ -272,8 +318,8 @@ refreshing.
 
 On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11, 3.12
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
-On 2026-11-30 the reconstruction pipeline's first step passed both Ruff checks and all 301 tests
-locally on Python 3.15.2 with `PYTHONPATH=src python3 -m pytest -q`.
+On 2026-12-01 the reconstruction pipeline with its second step (`reconstruct-tale`) passed both
+Ruff checks and all 357 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`.
 
 ## Owner decisions open
 

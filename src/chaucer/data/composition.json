@@ -1,0 +1,1329 @@
+{
+  "schema": "chaucer.composition/1",
+  "description": "Inputs for the reconstruction composer: public-domain analogues (cited, with what was not checked), per-pilgrim evidence for the pilgrims with no surviving tale, how each analogue is adapted, and the couplet templates the composer fills. The analogue records are claims about sources; the adaptations and templates are machine composition choices and make no claim about Chaucer.",
+  "generator_name": "template composer chaucer.compose/1",
+  "frame": {
+    "first": "prologue",
+    "last": "close"
+  },
+  "analogues": [
+    {
+      "id": "piers-plowman-b",
+      "title": "The Vision of William concerning Piers the Plowman (B-text)",
+      "author": "attributed to William Langland",
+      "date": "c. 1377-1379",
+      "edition": "W. W. Skeat (ed.), The Vision of William concerning Piers the Plowman, in Three Parallel Texts, Oxford: Clarendon Press, 1886.",
+      "public_domain": "Fourteenth-century text in an edition published in 1886.",
+      "summary": "Piers, a ploughman, offers to guide the folk of the field to Truth once he has ploughed his half-acre; some help and some waste their time; a knight offers to help; Hunger is called in to make the wasters work; Truth then sends Piers a pardon.",
+      "locator": "B-text, Passus VI-VII",
+      "uncertain": [
+        "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "The passus numbers follow the B-text as commonly divided; they were not checked against Skeat's page."
+      ]
+    },
+    {
+      "id": "crede",
+      "title": "Pierce the Ploughmans Crede",
+      "author": "anonymous",
+      "date": "c. 1394",
+      "edition": "W. W. Skeat (ed.), Pierce the Ploughmans Crede, Early English Text Society, Original Series 30, London, 1867.",
+      "public_domain": "Fourteenth-century text in an edition published in 1867.",
+      "summary": "A man who knows his Paternoster and Ave but not his Creed asks friars of each of the four orders to teach it; each slanders the others and wants money; at last a poor ploughman labouring in the mire rebukes the friars and teaches him the Creed.",
+      "locator": "whole poem",
+      "uncertain": [
+        "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "The EETS series number was not checked."
+      ]
+    },
+    {
+      "id": "gest-robyn-hode",
+      "title": "A Gest of Robyn Hode",
+      "author": "anonymous",
+      "date": "printed in the early sixteenth century; composition earlier",
+      "edition": "Francis James Child (ed.), The English and Scottish Popular Ballads, vol. 3, Boston: Houghton, Mifflin, 1888, no. 117.",
+      "public_domain": "Late medieval text in an edition published in 1888.",
+      "summary": "Robin Hood, a yeoman outlaw in the greenwood, will not dine without a guest; his men bring a sorrowful knight who owes money to an abbot; Robin lends him the sum; the knight repays it, and the yeomen later contend with the sheriff of Nottingham.",
+      "locator": "First and second fyttes",
+      "uncertain": [
+        "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "The date of composition is disputed."
+      ]
+    },
+    {
+      "id": "gamelyn",
+      "title": "The Tale of Gamelyn",
+      "author": "anonymous",
+      "date": "c. 1350",
+      "edition": "W. W. Skeat (ed.), The Tale of Gamelyn, Oxford: Clarendon Press, 1884.",
+      "public_domain": "Fourteenth-century text in an edition published in 1884.",
+      "summary": "The youngest son of a knight is cheated of his inheritance by his eldest brother; he wins a wrestling match, is helped by Adam the spencer, becomes king of the outlaws in the forest, and returns to see his brother and the false sheriff hanged.",
+      "locator": "whole poem",
+      "uncertain": [
+        "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "Some manuscripts of the Canterbury Tales place it after the Cook's Tale; which ones was not checked here."
+      ]
+    },
+    {
+      "id": "beryn",
+      "title": "The Tale of Beryn",
+      "author": "anonymous",
+      "date": "fifteenth century",
+      "edition": "F. J. Furnivall and W. G. Stone (eds.), The Tale of Beryn, with a Prologue of the Merry Adventure of the Pardoner with a Tapster at Canterbury, Chaucer Society, London, 1876-1887.",
+      "public_domain": "Fifteenth-century text in an edition published by 1887.",
+      "summary": "Beryn, the wasteful son of a Roman burgess, sails to a city of tricksters where the citizens cheat him with false claims at law; a cripple, Geffrey, out-argues them in court, and Beryn comes away with his goods restored.",
+      "locator": "the Tale, after the Prologue",
+      "uncertain": [
+        "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "The years of the Chaucer Society issue were not checked."
+      ]
+    },
+    {
+      "id": "york-ark",
+      "title": "York Plays: The Building of the Ark",
+      "author": "anonymous",
+      "date": "plays recorded in the fifteenth century",
+      "edition": "Lucy Toulmin Smith (ed.), York Plays, Oxford: Clarendon Press, 1885.",
+      "public_domain": "Fifteenth-century texts in an edition published in 1885.",
+      "summary": "In one of the craft pageants of the York cycle, God bids the aged Noah build a ship; Noah, no craftsman, is taught by God and builds it against the coming flood.",
+      "locator": "the pageant of the Building of the Ark",
+      "uncertain": [
+        "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "The craft that played this pageant (recorded as the Shipwrights) and its number in the cycle were not checked."
+      ]
+    },
+    {
+      "id": "handlyng-synne",
+      "title": "Handlyng Synne: the dancers of Colbek",
+      "author": "Robert Mannyng of Brunne",
+      "date": "begun 1303",
+      "edition": "F. J. Furnivall (ed.), Robert of Brunne's Handlyng Synne, London: Roxburghe Club, 1862.",
+      "public_domain": "Fourteenth-century text in an edition published in 1862.",
+      "summary": "A sermon exemplum: carollers dance in a churchyard on Christmas Eve while the priest says mass; he curses them to dance for a year, and they cannot stop until the year is out.",
+      "locator": "the tale of the dancers of Colbek",
+      "uncertain": [
+        "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume."
+      ]
+    },
+    {
+      "id": "gesta-romanorum",
+      "title": "Gesta Romanorum (Middle English versions)",
+      "author": "anonymous",
+      "date": "fifteenth century",
+      "edition": "Sidney J. H. Herrtage (ed.), The Early English Versions of the Gesta Romanorum, Early English Text Society, Extra Series 33, London, 1879.",
+      "public_domain": "Fifteenth-century texts in an edition published in 1879.",
+      "summary": "A collection of short tales, most set under an emperor of Rome, each followed by a moralisation that reads the story as an allegory for preaching.",
+      "locator": "the form of the collection (tale, then moralisation), not one tale",
+      "uncertain": [
+        "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume."
+      ]
+    }
+  ],
+  "pilgrims": [
+    {
+      "gp_order": 3,
+      "teller": "Yeman",
+      "mention": "YEMAN",
+      "traits": [
+        {
+          "ref": "GP.117",
+          "quote": "forster",
+          "fill": [
+            "a forster trewe",
+            "the forster"
+          ]
+        },
+        {
+          "ref": "GP.103",
+          "quote": "grene",
+          "fill": [
+            "clad al in grene",
+            "in cote and hood of grene"
+          ]
+        },
+        {
+          "ref": "GP.110",
+          "quote": "wode-craft",
+          "fill": [
+            "a man of wode-craft",
+            "that koude his wode-craft"
+          ]
+        }
+      ],
+      "analogues": [
+        "gest-robyn-hode",
+        "gamelyn"
+      ],
+      "links": "No link between tales in the Ellesmere order gives the Knight's Yeoman a speaking part; he appears only in the General Prologue."
+    },
+    {
+      "gp_order": 7,
+      "teller": "preest",
+      "mention": "PREESTES",
+      "traits": [
+        {
+          "ref": "GP.164",
+          "quote": "PREESTES",
+          "fill": [
+            "oon of the preestes three",
+            "the seconde preest",
+            "of the preestes three",
+            "a preest of three"
+          ]
+        },
+        {
+          "ref": "GP.163",
+          "quote": "NONNE",
+          "fill": [
+            "that rood with the Nonne",
+            "with the Nonne",
+            "of the Prioresses route"
+          ]
+        }
+      ],
+      "analogues": [
+        "handlyng-synne",
+        "gesta-romanorum"
+      ],
+      "links": "No link names a second priest; GP.164 is the only line that counts him, and its reading is disputed (see the one-priest counting rule)."
+    },
+    {
+      "gp_order": 8,
+      "teller": "preest",
+      "mention": "PREESTES",
+      "traits": [
+        {
+          "ref": "GP.164",
+          "quote": "PREESTES",
+          "fill": [
+            "oon of the preestes three",
+            "the thridde preest",
+            "of the preestes three",
+            "a preest of three"
+          ]
+        },
+        {
+          "ref": "GP.163",
+          "quote": "NONNE",
+          "fill": [
+            "that rood with the Nonne",
+            "with the Nonne",
+            "of the Prioresses route"
+          ]
+        }
+      ],
+      "analogues": [
+        "gesta-romanorum",
+        "handlyng-synne"
+      ],
+      "links": "No link names a third priest; GP.164 is the only line that counts him, and its reading is disputed (see the one-priest counting rule)."
+    },
+    {
+      "gp_order": 15,
+      "teller": "Haberdassher",
+      "mention": "HABERDASSHER",
+      "traits": [
+        {
+          "ref": "GP.363",
+          "quote": "liveree",
+          "fill": [
+            "clad in his liveree",
+            "clothed in liveree"
+          ]
+        },
+        {
+          "ref": "GP.369",
+          "quote": "burgeys",
+          "fill": [
+            "a fair burgeys",
+            "a burgeys fair and wys"
+          ]
+        },
+        {
+          "ref": "GP.372",
+          "quote": "alderman",
+          "fill": [
+            "shaply to been an alderman",
+            "a wys man and a ryche"
+          ]
+        }
+      ],
+      "analogues": [
+        "beryn",
+        "york-ark"
+      ],
+      "links": "No link between tales in the Ellesmere order gives the five guildsmen a speaking part; they appear only in the General Prologue."
+    },
+    {
+      "gp_order": 16,
+      "teller": "Carpenter",
+      "mention": "CARPENTER",
+      "traits": [
+        {
+          "ref": "GP.363",
+          "quote": "liveree",
+          "fill": [
+            "clad in his liveree",
+            "clothed in liveree"
+          ]
+        },
+        {
+          "ref": "GP.369",
+          "quote": "burgeys",
+          "fill": [
+            "a fair burgeys",
+            "a burgeys fair and wys"
+          ]
+        },
+        {
+          "ref": "GP.372",
+          "quote": "alderman",
+          "fill": [
+            "shaply to been an alderman",
+            "a wys man and a ryche"
+          ]
+        }
+      ],
+      "analogues": [
+        "beryn",
+        "york-ark"
+      ],
+      "links": "No link between tales in the Ellesmere order gives the five guildsmen a speaking part; they appear only in the General Prologue."
+    },
+    {
+      "gp_order": 17,
+      "teller": "Webbe",
+      "mention": "WEBBE",
+      "traits": [
+        {
+          "ref": "GP.363",
+          "quote": "liveree",
+          "fill": [
+            "clad in his liveree",
+            "clothed in liveree"
+          ]
+        },
+        {
+          "ref": "GP.369",
+          "quote": "burgeys",
+          "fill": [
+            "a fair burgeys",
+            "a burgeys fair and wys"
+          ]
+        },
+        {
+          "ref": "GP.372",
+          "quote": "alderman",
+          "fill": [
+            "shaply to been an alderman",
+            "a wys man and a ryche"
+          ]
+        }
+      ],
+      "analogues": [
+        "beryn",
+        "york-ark"
+      ],
+      "links": "No link between tales in the Ellesmere order gives the five guildsmen a speaking part; they appear only in the General Prologue."
+    },
+    {
+      "gp_order": 18,
+      "teller": "Dyere",
+      "mention": "DYERE",
+      "traits": [
+        {
+          "ref": "GP.363",
+          "quote": "liveree",
+          "fill": [
+            "clad in his liveree",
+            "clothed in liveree"
+          ]
+        },
+        {
+          "ref": "GP.369",
+          "quote": "burgeys",
+          "fill": [
+            "a fair burgeys",
+            "a burgeys fair and wys"
+          ]
+        },
+        {
+          "ref": "GP.372",
+          "quote": "alderman",
+          "fill": [
+            "shaply to been an alderman",
+            "a wys man and a ryche"
+          ]
+        }
+      ],
+      "analogues": [
+        "beryn",
+        "york-ark"
+      ],
+      "links": "No link between tales in the Ellesmere order gives the five guildsmen a speaking part; they appear only in the General Prologue."
+    },
+    {
+      "gp_order": 19,
+      "teller": "Tapicer",
+      "mention": "TAPICER",
+      "traits": [
+        {
+          "ref": "GP.363",
+          "quote": "liveree",
+          "fill": [
+            "clad in his liveree",
+            "clothed in liveree"
+          ]
+        },
+        {
+          "ref": "GP.369",
+          "quote": "burgeys",
+          "fill": [
+            "a fair burgeys",
+            "a burgeys fair and wys"
+          ]
+        },
+        {
+          "ref": "GP.372",
+          "quote": "alderman",
+          "fill": [
+            "shaply to been an alderman",
+            "a wys man and a ryche"
+          ]
+        }
+      ],
+      "analogues": [
+        "beryn",
+        "york-ark"
+      ],
+      "links": "No link between tales in the Ellesmere order gives the five guildsmen a speaking part; they appear only in the General Prologue."
+    },
+    {
+      "gp_order": 25,
+      "teller": "Plowman",
+      "mention": "PLOWMAN",
+      "traits": [
+        {
+          "ref": "GP.531",
+          "quote": "swinker",
+          "fill": [
+            "a trewe swinker",
+            "the trewe swinker"
+          ]
+        },
+        {
+          "ref": "GP.529",
+          "quote": "brother",
+          "fill": [
+            "the Persones brother",
+            "brother to the Persoun"
+          ]
+        },
+        {
+          "ref": "GP.532",
+          "quote": "charitee",
+          "fill": [
+            "a man of charitee",
+            "that lyved in charitee"
+          ]
+        }
+      ],
+      "analogues": [
+        "piers-plowman-b",
+        "crede"
+      ],
+      "links": "No link between tales in the Ellesmere order gives the Plowman a speaking part; he appears only in the General Prologue, as the Parson's brother."
+    }
+  ],
+  "adaptations": [
+    {
+      "analogue": "piers-plowman-b",
+      "genre": "allegorical exemplum",
+      "fillers": {
+        "hero": [
+          "a plowman",
+          "a povre plowman",
+          "a plowman trewe"
+        ],
+        "place": [
+          "in Engelond",
+          "upon a feeld",
+          "in a feeld"
+        ],
+        "trouble": [
+          "hunger",
+          "a derthe",
+          "greet hunger"
+        ],
+        "foe": [
+          "a wastour",
+          "a fals wastour"
+        ],
+        "helper": [
+          "a knyght",
+          "a gentil knyght"
+        ],
+        "deed": [
+          "tilie his lond",
+          "plowe his half acre",
+          "eren his lond"
+        ],
+        "reward": [
+          "a pardoun",
+          "Trouthes pardoun",
+          "grace"
+        ],
+        "virtue": [
+          "trewe",
+          "pacient",
+          "good"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A ploughman in a field full of folk."
+        },
+        {
+          "function": "hero",
+          "gloss": "He will plough his half-acre before he goes on pilgrimage."
+        },
+        {
+          "function": "foe",
+          "gloss": "Wasters sit idle while others work."
+        },
+        {
+          "function": "helper",
+          "gloss": "A knight offers to help with the work."
+        },
+        {
+          "function": "trouble",
+          "gloss": "Hunger comes upon the land."
+        },
+        {
+          "function": "turn",
+          "gloss": "Hunger drives the wasters to work."
+        },
+        {
+          "function": "reward",
+          "gloss": "Truth sends the ploughman a pardon."
+        },
+        {
+          "function": "moral",
+          "gloss": "Honest labour is a way to Truth."
+        }
+      ]
+    },
+    {
+      "analogue": "crede",
+      "genre": "satire and instruction",
+      "fillers": {
+        "hero": [
+          "a lewed man",
+          "a symple man",
+          "a povre man"
+        ],
+        "place": [
+          "in Engelond",
+          "in a toun"
+        ],
+        "trouble": [
+          "his lewednesse",
+          "greet drede",
+          "his folye"
+        ],
+        "foe": [
+          "a fals frere",
+          "a frere"
+        ],
+        "helper": [
+          "a plowman",
+          "a povre plowman"
+        ],
+        "deed": [
+          "lerne his Crede",
+          "seye his Crede",
+          "knowe his Crede"
+        ],
+        "reward": [
+          "his Crede",
+          "trewe lore",
+          "good lore"
+        ],
+        "virtue": [
+          "trewe",
+          "meke",
+          "good"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A man who cannot say his Creed."
+        },
+        {
+          "function": "trouble",
+          "gloss": "He fears he will not be taught it."
+        },
+        {
+          "function": "foe",
+          "gloss": "Friars of each order slander the others and ask for silver."
+        },
+        {
+          "function": "test",
+          "gloss": "He will not pay for the Creed."
+        },
+        {
+          "function": "helper",
+          "gloss": "He finds a poor ploughman labouring in the mire."
+        },
+        {
+          "function": "speech",
+          "gloss": "The ploughman rebukes the friars."
+        },
+        {
+          "function": "reward",
+          "gloss": "The ploughman teaches him the Creed."
+        },
+        {
+          "function": "moral",
+          "gloss": "Truth is found among the poor."
+        }
+      ]
+    },
+    {
+      "analogue": "gest-robyn-hode",
+      "genre": "outlaw romance",
+      "fillers": {
+        "hero": [
+          "a yeman",
+          "a good yeman",
+          "a yeman bold"
+        ],
+        "place": [
+          "in the grene wode",
+          "in Barnesdale",
+          "under the grene wode"
+        ],
+        "trouble": [
+          "a sory knyght",
+          "a knyght in dette",
+          "a povre knyght"
+        ],
+        "foe": [
+          "a riche abbot",
+          "the sherreve"
+        ],
+        "helper": [
+          "Litel John",
+          "his man"
+        ],
+        "deed": [
+          "shete with his bowe",
+          "drawe his bowe",
+          "bende his bowe"
+        ],
+        "reward": [
+          "his silver",
+          "his good"
+        ],
+        "virtue": [
+          "curteys",
+          "fre",
+          "trewe"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A yeoman outlaw in the greenwood."
+        },
+        {
+          "function": "hero",
+          "gloss": "He is an archer, and courteous to guests."
+        },
+        {
+          "function": "helper",
+          "gloss": "His man brings a guest to dine."
+        },
+        {
+          "function": "trouble",
+          "gloss": "The guest is a knight who owes money to an abbot."
+        },
+        {
+          "function": "speech",
+          "gloss": "The yeoman promises to lend him the sum."
+        },
+        {
+          "function": "foe",
+          "gloss": "The abbot waits to take the knight's land."
+        },
+        {
+          "function": "turn",
+          "gloss": "The knight pays the abbot and keeps his land."
+        },
+        {
+          "function": "reward",
+          "gloss": "The knight repays the yeoman."
+        },
+        {
+          "function": "moral",
+          "gloss": "Courtesy is repaid."
+        }
+      ]
+    },
+    {
+      "analogue": "gamelyn",
+      "genre": "outlaw romance",
+      "fillers": {
+        "hero": [
+          "a yong squyer",
+          "a yonge sone",
+          "a knyghtes sone"
+        ],
+        "place": [
+          "in Engelond",
+          "in a toun"
+        ],
+        "trouble": [
+          "his brotheres gyle",
+          "greet wrong",
+          "his brotheres wrong"
+        ],
+        "foe": [
+          "his brother",
+          "his eldere brother"
+        ],
+        "helper": [
+          "Adam the spencer",
+          "Adam"
+        ],
+        "deed": [
+          "wrastle",
+          "wrastle in the place"
+        ],
+        "reward": [
+          "his lond",
+          "his heritage"
+        ],
+        "virtue": [
+          "strong",
+          "trewe",
+          "bold"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A knight's youngest son."
+        },
+        {
+          "function": "trouble",
+          "gloss": "His eldest brother cheats him of his inheritance."
+        },
+        {
+          "function": "foe",
+          "gloss": "The brother plots against him."
+        },
+        {
+          "function": "test",
+          "gloss": "He wins a wrestling match."
+        },
+        {
+          "function": "helper",
+          "gloss": "Adam the spencer helps him escape."
+        },
+        {
+          "function": "speech",
+          "gloss": "Adam counsels him to go to the forest."
+        },
+        {
+          "function": "turn",
+          "gloss": "He returns from the outlaws and the brother is judged."
+        },
+        {
+          "function": "reward",
+          "gloss": "He regains his land."
+        },
+        {
+          "function": "moral",
+          "gloss": "Wrong done by guile is repaid."
+        }
+      ]
+    },
+    {
+      "analogue": "beryn",
+      "genre": "comic romance of trickery",
+      "fillers": {
+        "hero": [
+          "a marchantes sone",
+          "a yong marchant",
+          "a burgeys sone"
+        ],
+        "place": [
+          "in Rome",
+          "in a citee"
+        ],
+        "trouble": [
+          "a tempest",
+          "greet los",
+          "his folye"
+        ],
+        "foe": [
+          "a fals burgeys",
+          "a sotil burgeys"
+        ],
+        "helper": [
+          "a crepil",
+          "Geffrey",
+          "a crepil wys"
+        ],
+        "deed": [
+          "spende his good",
+          "pleye at the dees"
+        ],
+        "reward": [
+          "his good",
+          "his shippe"
+        ],
+        "virtue": [
+          "wys",
+          "trewe",
+          "war"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A burgess's son in Rome."
+        },
+        {
+          "function": "hero",
+          "gloss": "He wastes his goods in play."
+        },
+        {
+          "function": "trouble",
+          "gloss": "He sails and is driven to a city of tricksters."
+        },
+        {
+          "function": "foe",
+          "gloss": "The citizens cheat him with false claims at law."
+        },
+        {
+          "function": "helper",
+          "gloss": "A cripple, Geffrey, offers to plead for him."
+        },
+        {
+          "function": "turn",
+          "gloss": "Geffrey out-argues the tricksters in court."
+        },
+        {
+          "function": "reward",
+          "gloss": "His goods are restored."
+        },
+        {
+          "function": "moral",
+          "gloss": "A wise counsellor is worth more than goods."
+        }
+      ]
+    },
+    {
+      "analogue": "york-ark",
+      "genre": "religious pageant",
+      "fillers": {
+        "hero": [
+          "an old man",
+          "Noe",
+          "a man"
+        ],
+        "place": [
+          "in that tyme",
+          "in olde tyme"
+        ],
+        "trouble": [
+          "the flood",
+          "the water",
+          "greet reyn"
+        ],
+        "foe": [
+          "the peple",
+          "the folk"
+        ],
+        "helper": [
+          "an aungel",
+          "Goddes aungel"
+        ],
+        "deed": [
+          "make a shippe",
+          "hewe a shippe",
+          "werke a shippe"
+        ],
+        "reward": [
+          "Goddes grace",
+          "grace"
+        ],
+        "virtue": [
+          "trewe",
+          "wys",
+          "meke"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "An aged man in the time before the flood."
+        },
+        {
+          "function": "hero",
+          "gloss": "God bids him build a ship, though he is no craftsman."
+        },
+        {
+          "function": "speech",
+          "gloss": "He is told how to build it."
+        },
+        {
+          "function": "test",
+          "gloss": "He works though he is old."
+        },
+        {
+          "function": "trouble",
+          "gloss": "The flood comes."
+        },
+        {
+          "function": "reward",
+          "gloss": "He and his house are saved."
+        },
+        {
+          "function": "moral",
+          "gloss": "Craft done at God's bidding is blessed."
+        }
+      ]
+    },
+    {
+      "analogue": "handlyng-synne",
+      "genre": "sermon exemplum",
+      "fillers": {
+        "hero": [
+          "a preest",
+          "a good preest",
+          "a parisshe preest"
+        ],
+        "place": [
+          "in a toun",
+          "in Saxoyne"
+        ],
+        "trouble": [
+          "a carole",
+          "greet folye",
+          "a daunce"
+        ],
+        "foe": [
+          "a careller",
+          "a wilde careller"
+        ],
+        "helper": [
+          "an aungel",
+          "Goddes aungel"
+        ],
+        "deed": [
+          "seye his messe",
+          "synge his messe"
+        ],
+        "reward": [
+          "Goddes grace",
+          "grace"
+        ],
+        "virtue": [
+          "meke",
+          "trewe",
+          "good"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A priest at Christmas Eve mass."
+        },
+        {
+          "function": "trouble",
+          "gloss": "Carollers dance in the churchyard."
+        },
+        {
+          "function": "foe",
+          "gloss": "The dancers will not stop for the mass."
+        },
+        {
+          "function": "speech",
+          "gloss": "The priest curses them to dance a year."
+        },
+        {
+          "function": "turn",
+          "gloss": "They cannot stop until the year is out."
+        },
+        {
+          "function": "moral",
+          "gloss": "Holy time is not for folly."
+        }
+      ]
+    },
+    {
+      "analogue": "gesta-romanorum",
+      "genre": "moralised tale",
+      "fillers": {
+        "hero": [
+          "an emperour",
+          "a riche emperour"
+        ],
+        "place": [
+          "in Rome",
+          "in olde Rome"
+        ],
+        "trouble": [
+          "a werre",
+          "greet wo",
+          "a fals tresoun"
+        ],
+        "foe": [
+          "a fals knyght",
+          "a traytour"
+        ],
+        "helper": [
+          "a povre knyght",
+          "a wys clerk"
+        ],
+        "deed": [
+          "governe his lond",
+          "kepe his lawe"
+        ],
+        "reward": [
+          "his regne",
+          "his crowne"
+        ],
+        "virtue": [
+          "wys",
+          "trewe",
+          "rightful"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "An emperor of Rome."
+        },
+        {
+          "function": "hero",
+          "gloss": "He rules justly."
+        },
+        {
+          "function": "foe",
+          "gloss": "A false knight plots treason."
+        },
+        {
+          "function": "helper",
+          "gloss": "A poor knight warns him."
+        },
+        {
+          "function": "turn",
+          "gloss": "The treason is found out."
+        },
+        {
+          "function": "reward",
+          "gloss": "The emperor keeps his crown."
+        },
+        {
+          "function": "moral",
+          "gloss": "Moralisation: the emperor is read as Christ, the false knight as the fiend."
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "prologue-1",
+      "function": "prologue",
+      "lines": [
+        "[Than |And than |Anoon |]spak this {teller} [for |]to seye,",
+        "[That was |]{trait}[, as we riden|, ryding|,] by the weye:"
+      ]
+    },
+    {
+      "id": "prologue-2",
+      "function": "prologue",
+      "lines": [
+        "This {teller} [gan|bigan] [for |]to smyle,",
+        "[That was |]{trait}, and seyde, \"Herkneth[, sires,| now|] a [litel |]whyle.\""
+      ]
+    },
+    {
+      "id": "prologue-3",
+      "function": "prologue",
+      "lines": [
+        "Our Hoste [tho |]bad this {teller} [for |]to seye;",
+        "And he, [that was |]{trait}, [gan|bigan] [anoon |]obeye."
+      ]
+    },
+    {
+      "id": "opening-1",
+      "function": "opening",
+      "lines": [
+        "[Whilom |]{place} [ther |]dwelte {hero} of yore,",
+        "That hadde of worldly good [but|ful] litel store."
+      ]
+    },
+    {
+      "id": "opening-2",
+      "function": "opening",
+      "lines": [
+        "Ther was {hero}[ whilom|], as I gesse;",
+        "{place} [he dwelte|dwelte he|he was] in [gret |]symplesse."
+      ]
+    },
+    {
+      "id": "opening-3",
+      "function": "opening",
+      "lines": [
+        "{place}, [as thise|as|thise] olde bokes seyn,",
+        "Ther [dwelte|lyved|was] {hero}, [bothe |]trewe and pleyn."
+      ]
+    },
+    {
+      "id": "hero-1",
+      "function": "hero",
+      "lines": [
+        "[This man|He] was [ever |]{virtue} [and good |]in al his lyf;",
+        "He koude {deed} [wel |]withouten stryf."
+      ]
+    },
+    {
+      "id": "hero-2",
+      "function": "hero",
+      "lines": [
+        "[Ful wel|Wel] he koude {deed} [by|al] the day,",
+        "[And|For] {virtue} was he, [sothly |]as I yow say."
+      ]
+    },
+    {
+      "id": "hero-3",
+      "function": "hero",
+      "lines": [
+        "He loved God, and [ever |]{virtue} [ay |]was he,",
+        "And [lyved|dwelte] in [gret |]pees and [in |]humylitee."
+      ]
+    },
+    {
+      "id": "trouble-1",
+      "function": "trouble",
+      "lines": [
+        "[But so|So] bifel [that |]{trouble} [cam|fil] him to,",
+        "That he ne wiste what was best to do."
+      ]
+    },
+    {
+      "id": "trouble-2",
+      "function": "trouble",
+      "lines": [
+        "[Allas! |]{trouble} on him fil [so|ful] sore,",
+        "That of his good ther lafte him [nat |]namore."
+      ]
+    },
+    {
+      "id": "trouble-3",
+      "function": "trouble",
+      "lines": [
+        "Than cam {trouble} [into|in] that contree,",
+        "And grevous was it, as ye [may |]wel see."
+      ]
+    },
+    {
+      "id": "foe-1",
+      "function": "foe",
+      "lines": [
+        "[And |]on a day {foe} [him|with him] mette,",
+        "That on his harm [his|al his] herte hadde sette."
+      ]
+    },
+    {
+      "id": "foe-2",
+      "function": "foe",
+      "lines": [
+        "[Than |]cam {foe} with [a |]fals visage,",
+        "And thoghte to doon him [harm and |]damage."
+      ]
+    },
+    {
+      "id": "foe-3",
+      "function": "foe",
+      "lines": [
+        "But {foe}, that [was |]ful of gyle,",
+        "Gan [for |]to waite him [harm |]with many a wyle."
+      ]
+    },
+    {
+      "id": "helper-1",
+      "function": "helper",
+      "lines": [
+        "Than cam {helper} [ridinge |ryding |]by the weye,",
+        "And to him spak, and thus [he gan|bigan] to seye:"
+      ]
+    },
+    {
+      "id": "helper-2",
+      "function": "helper",
+      "lines": [
+        "[By grace of God|By Goddes grace] {helper} [ther |than |]was,",
+        "That saugh his sorwe and rewed on his cas."
+      ]
+    },
+    {
+      "id": "helper-3",
+      "function": "helper",
+      "lines": [
+        "[Than |]{helper}, that herde of his distresse,",
+        "Him comforted [in|of] his [grete |]hevinesse."
+      ]
+    },
+    {
+      "id": "speech-1",
+      "function": "speech",
+      "lines": [
+        "\"Be {virtue},\" quod he, \"and [dred|drede] thee noght;",
+        "God quyteth him that trewely hath wroght.\""
+      ]
+    },
+    {
+      "id": "speech-2",
+      "function": "speech",
+      "lines": [
+        "\"[Lo, |]kepe thy trouthe,\" quod he, \"and lere",
+        "That {virtue} men [ne |]han no cause to fere.\""
+      ]
+    },
+    {
+      "id": "speech-3",
+      "function": "speech",
+      "lines": [
+        "\"Thou shalt nat faile,\" quod he, \"[if|so] thou be trewe;",
+        "[For |]after [thy|this] sorwe [shal |]come blisse newe.\""
+      ]
+    },
+    {
+      "id": "test-1",
+      "function": "test",
+      "lines": [
+        "Thus was he preved, as gold [is |]in the fyr,",
+        "[And|Yet] [ever|alwey] he [kepte|heeld] his [trewe |]desyr."
+      ]
+    },
+    {
+      "id": "test-2",
+      "function": "test",
+      "lines": [
+        "[Ful |]longe [tyme |]he suffred {trouble} and wo,",
+        "And yet his trouthe he nolde nat forgo."
+      ]
+    },
+    {
+      "id": "test-3",
+      "function": "test",
+      "lines": [
+        "[He nolde nat|Nolde he] for {trouble} ne for drede",
+        "Forsake his trouthe, ne [leve|lete] his [goode |]dede."
+      ]
+    },
+    {
+      "id": "turn-1",
+      "function": "turn",
+      "lines": [
+        "But atte laste, as God [wolde |]it were,",
+        "{foe} [was shent and fledde|fledde awey|fledde] for fere."
+      ]
+    },
+    {
+      "id": "turn-2",
+      "function": "turn",
+      "lines": [
+        "But [atte laste |]Fortune [tho |]turned [hir|the] whele,",
+        "And chaunged [for him |]al his wo to wele."
+      ]
+    },
+    {
+      "id": "turn-3",
+      "function": "turn",
+      "lines": [
+        "And so bifel, by grace and by his trouthe,",
+        "That {foe} was shent[, and that was|; it was] no routhe."
+      ]
+    },
+    {
+      "id": "reward-1",
+      "function": "reward",
+      "lines": [
+        "[And |]{reward} was yeven him therfore,",
+        "[And |]lyved he [after |]in joye for evermore."
+      ]
+    },
+    {
+      "id": "reward-2",
+      "function": "reward",
+      "lines": [
+        "Thus hadde he {reward} at [the|his] ende,",
+        "As God to trewe folk wol ofte sende."
+      ]
+    },
+    {
+      "id": "reward-3",
+      "function": "reward",
+      "lines": [
+        "[And |]{reward} he hadde [for|to] his mede,",
+        "As trewe men [shul have|have], withoute drede."
+      ]
+    },
+    {
+      "id": "moral-1",
+      "function": "moral",
+      "lines": [
+        "Lo, lordinges, by this tale [may |]ye see",
+        "That {virtue} folk ben [ay|evere] in Goddes gree."
+      ]
+    },
+    {
+      "id": "moral-2",
+      "function": "moral",
+      "lines": [
+        "[Now, goode men|Now, lordinges|Lordinges], [I preye yow, |]taketh hede:",
+        "Beth {virtue} [alwey|ay] in word and [eek in |in ]dede."
+      ]
+    },
+    {
+      "id": "moral-3",
+      "function": "moral",
+      "lines": [
+        "[Lo, |]this is [the|al the] sentence that I mene:",
+        "Be {virtue}, and kepe thyn herte clene."
+      ]
+    },
+    {
+      "id": "close-1",
+      "function": "close",
+      "lines": [
+        "[And |]thus [endeth|is ended] my tale, as I yow highte;",
+        "God kepe us alle, bothe [by |]day and nyghte."
+      ]
+    },
+    {
+      "id": "close-2",
+      "function": "close",
+      "lines": [
+        "Now have I told [my tale|], and I am do;",
+        "God bringe us [alle |]ther [as |]we shul go."
+      ]
+    },
+    {
+      "id": "close-3",
+      "function": "close",
+      "lines": [
+        "My tale is doon; I can [namore|no more] seye;",
+        "Now lat another telle upon the weye."
+      ]
+    }
+  ]
+}
