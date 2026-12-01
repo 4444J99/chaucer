@@ -50,6 +50,36 @@
       "retrieved": "2026-11-14",
       "extraction": "scripts/extract_skeat_gp.py",
       "result": {"total": 860, "passed": 652, "failed": 208, "pass_rate": 0.7581, "report": "corpus/chaucer_gp_skeat.report.json"}
+    },
+    {
+      "id": "chaucer-knt-skeat",
+      "file": "corpus/chaucer_knt_skeat.txt",
+      "report": "corpus/chaucer_knt_skeat.report.json",
+      "work": "Geoffrey Chaucer, The Canterbury Tales, Group A, The Knightes Tale (The Knight's Tale)",
+      "edition": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #22120)",
+      "rights": "public domain (Chaucer d. 1400; edition 1900)",
+      "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120",
+      "upstream_file": "22120-8.txt",
+      "upstream_sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+      "upstream_commit": "1e7f4c2ef672531d0676159202f2f9e2520e174c",
+      "retrieved": "2026-12-01",
+      "extraction": "scripts/extract_skeat_gp.py knt",
+      "result": {"total": 2250, "passed": 1626, "failed": 624, "pass_rate": 0.7227, "report": "corpus/chaucer_knt_skeat.report.json"}
+    },
+    {
+      "id": "chaucer-mil-skeat",
+      "file": "corpus/chaucer_mil_skeat.txt",
+      "report": "corpus/chaucer_mil_skeat.report.json",
+      "work": "Geoffrey Chaucer, The Canterbury Tales, Group A, The Miller's Prologue and The Milleres Tale",
+      "edition": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #22120)",
+      "rights": "public domain (Chaucer d. 1400; edition 1900)",
+      "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120",
+      "upstream_file": "22120-8.txt",
+      "upstream_sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+      "upstream_commit": "1e7f4c2ef672531d0676159202f2f9e2520e174c",
+      "retrieved": "2026-12-01",
+      "extraction": "scripts/extract_skeat_gp.py mil",
+      "result": {"total": 746, "passed": 571, "failed": 175, "pass_rate": 0.7654, "report": "corpus/chaucer_mil_skeat.report.json"}
     }
   ],
   "observed_preview_artifacts": [
