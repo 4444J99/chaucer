@@ -47,16 +47,48 @@ def test_parse_ipa_reads_length_stress_and_affricates():
 
 
 @pytest.mark.parametrize(
-    ("ipa", "elided", "spoken"),
+    ("ipa", "counted", "spoken"),
     [
-        ("ˈdrɔx.tə", True, "ˈdrɔxt"),
-        ("ˈdrɔx.tə", False, "ˈdrɔx.tə"),
-        ("ðə", True, "ð"),
-        ("ˈʃuː.rəs", True, "ˈʃuː.rəs"),  # only a plain final -e elides
+        ("ˈdrɔx.tə", 1, "ˈdrɔxt"),  # elided final -e
+        ("ˈdrɔx.tə", 2, "ˈdrɔx.tə"),
+        ("ˈlʊ.vəd", 1, "ˈlʊvd"),  # lexicon count without a pronunciation
+        ("ˈʃuː.rəs", 2, "ˈʃuː.rəs"),
+        ("ˈɛvr", 1, "ˈɛvr"),
+        ("a.ˈprɪl.lə", 2, "a.ˈprɪll"),
+        ("ˈbaː.tʃə", 1, "ˈbaːtʃ"),
     ],
 )
-def test_spoken_ipa_drops_only_an_elided_final_schwa(ipa, elided, spoken):
-    assert speech.spoken_ipa(ipa, elided) == spoken
+def test_spoken_ipa_silences_only_uncounted_unstressed_schwas(ipa, counted, spoken):
+    assert speech.spoken_ipa(ipa, counted) == spoken
+
+
+def test_playback_follows_a_count_only_lexicon_entry():
+    scan = scan_line("And loved him")
+    assert [w.syllables for w in scan.words] == [1, 1, 1]
+    vowels = [
+        c for c in speech.plan_line("And loved him")[0::3] if speech.PHONES[c].kind == "vowel"
+    ]
+    assert len(vowels) == 3
+    assert "ˈlʊv<s>ə</s>d" in reader.spoken_ipa_html(scan)
+
+
+def test_voiced_stops_are_voiced_during_closure():
+    for voiced, voiceless in (("b", "p"), ("d", "t"), ("g", "k")):
+        v = speech.render_plan([speech.CODE[voiced], 8, 0])
+        u = speech.render_plan([speech.CODE[voiceless], 8, 0])
+        closure = len(v) * 3 // 4
+        assert max(abs(x) for x in v[:closure]) > 0.01
+        assert max(abs(x) for x in u[:closure]) == 0.0
+
+
+def test_build_refuses_colliding_page_names(tmp_path):
+    index = tmp_path / "index.txt"
+    index.write_text("X.1\tWhan that Aprille\n", "utf-8")
+    with pytest.raises(ValueError, match="index page"):
+        reader.build([index], tmp_path / "out")
+    with pytest.raises(ValueError, match="same page"):
+        reader.build([TEXTS[2], TEXTS[2]], tmp_path / "out")
+    assert not (tmp_path / "out").exists()
 
 
 def test_plan_sounds_a_counted_e_and_drops_an_elided_one():
@@ -103,7 +135,7 @@ def test_syllable_pattern_has_one_mark_per_counted_syllable():
 
 def test_spoken_ipa_html_strikes_the_elided_schwa():
     out = reader.spoken_ipa_html(scan_line("The droghte of March"))
-    assert "ˈdrɔx.t<s>ə</s>" in out and out.startswith("ðə ")
+    assert "ˈdrɔxt<s>ə</s>" in out and out.startswith("ðə ")
 
 
 def test_committed_pages_match_a_fresh_build(tmp_path):

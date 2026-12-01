@@ -28,7 +28,7 @@ from . import speech
 from .corpus import CorpusLine
 from .middle_english import Lexicon, scan_line, validate
 from .middle_english.phonology import WORD_RE
-from .middle_english.scansion import ELIDED_H, ELIDED_VOWEL, Scansion
+from .middle_english.scansion import Scansion
 from .render import line_html
 
 TITLES = {
@@ -125,14 +125,13 @@ def read_line(line: CorpusLine, lexicon: Lexicon | None = None) -> ReadLine:
 
 
 def spoken_ipa_html(scan: Scansion) -> str:
-    """The line's IPA word by word, an elided final -e shown struck through."""
+    """The line's IPA word by word, each schwa the scansion does not count struck through."""
     words = []
     for w in scan.words:
-        elided = w.final_e in (ELIDED_VOWEL, ELIDED_H)
-        if speech.spoken_ipa(w.ipa, elided) != w.ipa:  # only the final schwa is silent
-            words.append(f"{html.escape(w.ipa[:-1])}<s>{html.escape(w.ipa[-1])}</s>")
-        else:
-            words.append(html.escape(w.ipa))
+        pieces = speech.spoken_pieces(w.ipa, w.syllables)
+        words.append(
+            "".join(f"<s>{html.escape(t)}</s>" if quiet else html.escape(t) for t, quiet in pieces)
+        )
     return " ".join(words)
 
 
@@ -156,7 +155,7 @@ def _examples(lines: list[ReadLine]) -> dict[str, str]:
     found: dict[str, str] = {}
     for line in lines:
         for raw, w in zip(WORD_RE.findall(line.text), line.scan.words, strict=True):
-            spoken = speech.spoken_ipa(w.ipa, w.final_e in (ELIDED_VOWEL, ELIDED_H))
+            spoken = speech.spoken_ipa(w.ipa, w.syllables)
             for seg in speech.parse_ipa(spoken):
                 found.setdefault(seg.symbol, raw)
     return found
@@ -271,9 +270,13 @@ def build(paths: list[Path], out_dir: Path, lexicon: Lexicon | None = None) -> d
 
     pages: dict[str, str] = {}
     entries: list[dict[str, object]] = []
-    for path in paths:
+    names = [STEMS.get(p.stem, p.stem) + ".html" for p in paths]
+    if "index.html" in names:
+        raise ValueError("a corpus file named 'index' would overwrite the index page; rename it")
+    if dupes := sorted({n for n in names if names.count(n) > 1}):
+        raise ValueError(f"two inputs would write the same page: {dupes}")
+    for path, name in zip(paths, names, strict=True):
         lines = parse_corpus(path.read_bytes(), path.stem)
-        name = STEMS.get(path.stem, path.stem) + ".html"
         title = TITLES.get(path.stem, path.stem)
         pages[name] = render_text(lines, title, path.name, lexicon)
         passed = sum(1 for line in lines if validate(scan_line(line.text, lexicon)).ok)

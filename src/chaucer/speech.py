@@ -6,7 +6,8 @@ which syllables are counted, where a final -e is sounded or elided, long against
 
 * :func:`parse_ipa` splits an IPA word into phones (``ː`` lengthens, ``ˈ`` marks the stressed
   syllable, ``.`` is a syllable break; ``tʃ`` and ``dʒ`` are affricates).
-* :func:`spoken_ipa` drops a final -e that the scansion validator elided.
+* :func:`spoken_ipa` silences schwas the scansion does not count (an elided final -e, or a
+  lexicon count such as ``loved`` as one syllable).
 * :func:`plan_line` turns a scanned line into a *plan*: a flat list of integers, three per segment
   (phone code, duration in 10 ms units, stress flag). The plan is the whole interface between the
   rules and the sound.
@@ -28,7 +29,6 @@ import wave
 from dataclasses import dataclass
 
 from .middle_english import Lexicon, scan_line
-from .middle_english.scansion import ELIDED_H, ELIDED_VOWEL
 
 SAMPLE_RATE = 11025
 NOTICE = (
@@ -151,15 +151,38 @@ def parse_ipa(ipa: str) -> list[Segment]:
     return out
 
 
-def spoken_ipa(ipa: str, elided: bool) -> str:
-    """The IPA as spoken in the line: an elided final -e loses its schwa syllable."""
-    if not elided or not ipa.endswith("ə"):
-        return ipa
-    head, sep, last = ipa.rpartition(".")
-    if not sep:
-        return ipa[:-1]
-    rest = last[:-1]  # consonants before the schwa join the previous syllable
-    return head + rest
+def spoken_pieces(ipa: str, counted: int) -> list[tuple[str, bool]]:
+    """Split ``ipa`` into ``(text, silent)`` pieces so it has ``counted`` syllables.
+
+    The scansion may count fewer syllables than the IPA shows: an elided final -e, or a lexicon
+    entry that sets a count without a pronunciation (``loved`` as one syllable). Unstressed schwas
+    are silenced from the end of the word until the counts agree; the consonants around a silenced
+    schwa join the syllable before it. A word with no schwa to silence is left as it is.
+    """
+    sylls = ipa.split(".")
+    excess = len(sylls) - counted
+    silent: set[int] = set()
+    for n in range(len(sylls) - 1, -1, -1):
+        if excess <= 0:
+            break
+        if "ə" in sylls[n] and not sylls[n].startswith("ˈ"):
+            silent.add(n)
+            excess -= 1
+    pieces: list[tuple[str, bool]] = []
+    for n, syl in enumerate(sylls):
+        if n and n not in silent:
+            pieces.append((".", False))
+        if n in silent:
+            head, _, tail = syl.rpartition("ə")
+            pieces += [(head, False), ("ə", True), (tail, False)]
+        else:
+            pieces.append((syl, False))
+    return [(t, quiet) for t, quiet in pieces if t]
+
+
+def spoken_ipa(ipa: str, counted: int) -> str:
+    """The IPA as spoken in the line, with ``counted`` syllables (see :func:`spoken_pieces`)."""
+    return "".join(t for t, quiet in spoken_pieces(ipa, counted) if not quiet)
 
 
 def plan_line(text: str, lexicon: Lexicon | None = None) -> list[int]:
@@ -168,7 +191,7 @@ def plan_line(text: str, lexicon: Lexicon | None = None) -> list[int]:
     gaps = _pauses_after_words(text, len(scan.words))
     plan: list[int] = []
     for n, word in enumerate(scan.words):
-        spoken = spoken_ipa(word.ipa, word.final_e in (ELIDED_VOWEL, ELIDED_H))
+        spoken = spoken_ipa(word.ipa, word.syllables)
         for seg in parse_ipa(spoken):
             phone = PHONES[CODE[seg.symbol]]
             if phone.kind == "vowel":
@@ -204,7 +227,17 @@ def phone_table() -> list[list[object]]:
 
 _BANDWIDTH = (90.0, 120.0, 160.0)
 _WEIGHT = (1.0, 0.6, 0.3)
-_VOICED_GAIN = {"vowel": 1.0, "nasal": 0.45, "liquid": 0.6, "glide": 0.55, "vfricative": 0.3}
+_VOICED_GAIN = {
+    "vowel": 1.0,
+    "nasal": 0.45,
+    "liquid": 0.6,
+    "glide": 0.55,
+    "vfricative": 0.3,
+    "vstop": 0.3,
+}
+# Obstruents are voiced with a low "voice bar", not with their noise centre as a formant.
+_VOICE_BAR = (250, 0, 0)
+_RESONANT = frozenset({"vowel", "nasal", "liquid", "glide"})
 _NOISE_GAIN = {"fricative": 0.5, "vfricative": 0.3, "aspirate": 0.25, "stop": 0.6, "vstop": 0.45}
 
 
@@ -226,15 +259,14 @@ def render_plan(plan: list[int], rate: int = SAMPLE_RATE) -> list[float]:
         ramp = max(1, rate // 125)  # 8 ms fade in and out
         harmonics = []
         if kind in _VOICED_GAIN:
+            formants = phone.formants if kind in _RESONANT else _VOICE_BAR
             h = 1
             while h * f0 < rate / 2 and h <= 40:
                 f = h * f0
                 amp = 0.0
                 for j in range(3):
-                    if phone.formants[j]:
-                        amp += _WEIGHT[j] * math.exp(
-                            -(((f - phone.formants[j]) / _BANDWIDTH[j]) ** 2)
-                        )
+                    if formants[j]:
+                        amp += _WEIGHT[j] * math.exp(-(((f - formants[j]) / _BANDWIDTH[j]) ** 2))
                 harmonics.append((2.0 * math.pi * f / rate, amp / math.sqrt(h)))
                 h += 1
         for i in range(n):
@@ -283,7 +315,9 @@ PLAYER_JS = """
 const SAMPLE_RATE = %(rate)d;
 const PHONES = %(phones)s;
 const BANDWIDTH = [90, 120, 160], WEIGHT = [1, 0.6, 0.3];
-const VOICED = {vowel: 1, nasal: 0.45, liquid: 0.6, glide: 0.55, vfricative: 0.3};
+const VOICED = {vowel: 1, nasal: 0.45, liquid: 0.6, glide: 0.55, vfricative: 0.3, vstop: 0.3};
+const RESONANT = {vowel: 1, nasal: 1, liquid: 1, glide: 1};
+const VOICE_BAR = [250, 0, 0];
 const NOISE = {fricative: 0.5, vfricative: 0.3, aspirate: 0.25, stop: 0.6, vstop: 0.45};
 function renderPlan(plan, rate) {
   rate = rate || SAMPLE_RATE;
@@ -300,12 +334,13 @@ function renderPlan(plan, rate) {
     const ramp = Math.max(1, Math.floor(rate / 125));
     const harmonics = [];
     if (kind in VOICED) {
+      const vf = kind in RESONANT ? formants : VOICE_BAR;
       for (let h = 1; h * f0 < rate / 2 && h <= 40; h++) {
         const f = h * f0;
         let amp = 0;
         for (let j = 0; j < 3; j++) {
-          if (formants[j]) {
-            const x = (f - formants[j]) / BANDWIDTH[j];
+          if (vf[j]) {
+            const x = (f - vf[j]) / BANDWIDTH[j];
             amp += WEIGHT[j] * Math.exp(-(x ** 2));
           }
         }
