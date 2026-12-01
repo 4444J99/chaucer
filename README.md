@@ -790,7 +790,7 @@ python scripts/check_tale_filters.py 22120-8.txt
 ## Verification status
 
 On 2026-12-01 `chaucer status` and `docs/STATUS.md` passed `ruff check .`, `ruff format --check .`
-and the full test suite locally on Python 3.11 with `PYTHONPATH=src python3 -m pytest -q`; the
+and all 660 tests locally on Python 3.11 with `PYTHONPATH=src python3 -m pytest -q`; the
 committed page equals a fresh render, and every committed report matches its text's checksum.
 
 On 2026-12-01 the failure-cause classifier passed `ruff check .`, `ruff format --check .` and all

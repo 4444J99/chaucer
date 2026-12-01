@@ -123,3 +123,18 @@ def test_cli_text_json_and_markdown(tmp_path, capsys):
 def test_cli_missing_root_is_an_error(tmp_path, capsys):
     assert main(["status", "--root", str(tmp_path)]) == 2
     assert "status: " in capsys.readouterr().err
+
+
+def test_data_is_read_from_the_requested_checkout(tmp_path):
+    root = tmp_path / "repo"
+    shutil.copytree(ROOT / "corpus", root / "corpus")
+    shutil.copytree(ROOT / "src" / "chaucer" / "data", root / "src" / "chaucer" / "data")
+    seed = root / "src/chaucer/data/glossary_seed.tsv"
+    rows = seed.read_text("utf-8").splitlines(keepends=True)
+    last = max(i for i, r in enumerate(rows) if r.strip() and not r.startswith("#"))
+    seed.write_text("".join(rows[:last] + rows[last + 1 :]), "utf-8")
+    s = status_mod.build_status(root)
+    assert (
+        s["glossary"]["seed_entries"]
+        == status_mod.build_status(ROOT)["glossary"]["seed_entries"] - 1
+    )

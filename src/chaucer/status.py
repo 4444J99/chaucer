@@ -48,6 +48,17 @@ CORPUS_WORKS: dict[str, tuple[str, ...]] = {
 }
 
 
+def _data(root: Path, name: str) -> Path | None:
+    """The data file in the checkout at ``root``, or None (use the packaged copy).
+
+    Reading the checkout's own ``src/chaucer/data`` keeps ``--root`` from mixing one checkout's
+    corpus with another installation's data. The lexicon and the validation criteria are code,
+    so they always come from the running installation.
+    """
+    path = root / "src" / "chaucer" / "data" / name
+    return path if path.is_file() else None
+
+
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -130,17 +141,17 @@ def _runs(root: Path) -> list[dict[str, Any]]:
 def build_status(root: Path | str = ".") -> dict[str, Any]:
     """Count the state of the project from the files under ``root`` (the repository)."""
     root = Path(root)
-    catalogue = orders_mod.load_catalogue()
+    catalogue = orders_mod.load_catalogue(_data(root, "tale_orders.json"))
     texts = _texts(root)
 
     glossary = json.loads((root / "corpus" / "glossary" / "glossary.json").read_text("utf-8"))
-    apparatus = apparatus_mod.load_apparatus()
-    variants = variants_mod.load_variants()
-    filters = filters_mod.load_filter_data(catalogue)
-    sources = sources_mod.load_sources_data(catalogue)
-    rdata = reconstruct_mod.load_data(catalogue)
+    apparatus = apparatus_mod.load_apparatus(_data(root, "apparatus.json"))
+    variants = variants_mod.load_variants(_data(root, "variants.json"))
+    filters = filters_mod.load_filter_data(catalogue, _data(root, "tale_filters.json"))
+    sources = sources_mod.load_sources_data(catalogue, _data(root, "sources_analogues.json"))
+    rdata = reconstruct_mod.load_data(catalogue, _data(root, "reconstruction.json"))
     ledger = reconstruct_mod.build_ledger(catalogue, rdata)
-    comp = compose_mod.load_composition(catalogue, rdata)
+    comp = compose_mod.load_composition(catalogue, rdata, _data(root, "composition.json"))
     runs = _runs(root)
 
     covered = {w for t in texts for w in t["works"]}
@@ -163,7 +174,7 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
         },
         "lexicon": {"entries": len(DEFAULT_LEXICON)},
         "glossary": {
-            "seed_entries": len(glossary_mod.load_seed()),
+            "seed_entries": len(glossary_mod.load_seed(_data(root, "glossary_seed.tsv"))),
             "forms": glossary["coverage"]["all"]["forms"],
             "glossed_forms": glossary["coverage"]["all"]["glossed_forms"],
             "tokens": glossary["coverage"]["all"]["tokens"],
