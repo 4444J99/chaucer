@@ -1,4 +1,5 @@
-"""The graded General Prologue course: coverage of every line, answers from the data."""
+"""The graded courses through the General Prologue and the Knight's Tale: coverage of every line,
+new words across both courses, answers from the data."""
 
 from __future__ import annotations
 
@@ -11,8 +12,9 @@ import pytest
 from chaucer import course as course_mod
 from chaucer import glossary as glossary_mod
 from chaucer import pronunciation as pron_mod
+from chaucer import rhyme as rhyme_mod
 from chaucer.cli import main
-from chaucer.corpus import parse_corpus
+from chaucer.corpus import parse_corpus, rhyme_pairs
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / course_mod.DEFAULT_CORPUS
@@ -156,7 +158,7 @@ def test_same_input_gives_the_same_bytes(course: dict) -> None:
 
 def test_committed_course_matches_a_fresh_build(course: dict) -> None:
     files = course_mod.render(course)
-    on_disk = sorted(p.name for p in COMMITTED.iterdir())
+    on_disk = sorted(p.name for p in COMMITTED.iterdir() if p.is_file())
     assert on_disk == sorted(files)
     for name, content in files.items():
         assert (COMMITTED / name).read_text("utf-8") == content, name
@@ -198,3 +200,297 @@ def test_cli_json(capsys: pytest.CaptureFixture[str]) -> None:
     )
     data = json.loads(capsys.readouterr().out)
     assert data["schema"] == course_mod.SCHEMA and data["totals"]["lines"] == 860
+
+
+# ---------------------------------------------------------------------------
+# The Knight's Tale course, continuing the General Prologue course
+# ---------------------------------------------------------------------------
+
+KNT = course_mod.TEXTS["knt"]
+KNT_CORPUS = ROOT / KNT.corpus
+KNT_REPORT = ROOT / KNT.report
+KNT_COMMITTED = ROOT / KNT.output
+
+
+@pytest.fixture(scope="module")
+def knt() -> dict:
+    return course_mod.build(text="knt", root=ROOT)
+
+
+@pytest.fixture(scope="module")
+def knt_lines() -> list:
+    return parse_corpus(KNT_CORPUS.read_bytes(), KNT_CORPUS.stem)
+
+
+def test_knt_every_line_is_in_exactly_one_lesson_in_order(knt: dict, knt_lines: list) -> None:
+    refs = [r["ref"] for lesson in knt["lessons"] for r in lesson["lines"]]
+    assert refs == [line.ref for line in knt_lines]
+    assert len(refs) == len(set(refs)) == 2250
+    assert refs[0] == "KnT.859" and refs[-1] == "KnT.3108"
+    for lesson in knt["lessons"]:
+        assert course_mod.MIN_LINES <= len(lesson["lines"]) <= course_mod.MAX_LINES
+        assert lesson["start"] == lesson["lines"][0]["ref"]
+        assert lesson["end"] == lesson["lines"][-1]["ref"]
+    assert [lesson["number"] for lesson in knt["lessons"]] == list(
+        range(1, len(knt["lessons"]) + 1)
+    )
+    assert knt["text"] == "knt" and knt["totals"]["lines"] == 2250
+
+
+def test_knt_lessons_follow_skeats_parts(knt: dict, knt_lines: list) -> None:
+    # Skeat's rubrics EXPLICIT PRIMA / SECUNDA / TERCIA PARS stand before A 1355, 1881, 2483.
+    assert [p for p, _t in course_mod.KNT_PARTS] == ["KnT.859", "KnT.1355", "KnT.1881", "KnT.2483"]
+    assert knt["parts"] == [
+        {"title": "Part One", "start": "KnT.859", "end": "KnT.1354"},
+        {"title": "Part Two", "start": "KnT.1355", "end": "KnT.1880"},
+        {"title": "Part Three", "start": "KnT.1881", "end": "KnT.2482"},
+        {"title": "Part Four", "start": "KnT.2483", "end": "KnT.3108"},
+    ]
+    assert "EXPLICIT PRIMA PARS" in knt["parts_source"]
+    starts = {lesson["start"] for lesson in knt["lessons"]}
+    ends = {lesson["end"] for lesson in knt["lessons"]}
+    for part in knt["parts"]:
+        assert part["start"] in starts and part["end"] in ends
+        inside = [x for x in knt["lessons"] if part["start"] <= x["start"] <= part["end"]]
+        assert all(x["title"].startswith(part["title"] + " (") for x in inside)
+
+
+def test_knt_cuts_close_a_rhyme_pair_at_a_sentence_end(knt: dict, knt_lines: list) -> None:
+    seconds = {b.ref for _a, b in rhyme_pairs(knt_lines)}
+    text = {line.ref: line.text for line in knt_lines}
+    mid = []
+    for lesson in knt["lessons"]:
+        assert lesson["end"] in seconds, lesson["end"]
+        if not course_mod.SENTENCE_END.search(text[lesson["end"]]):
+            mid.append(lesson["end"])
+    # Only where no sentence ends at a couplet close within MAX_LINES lines.
+    assert mid == ["KnT.1484", "KnT.1932", "KnT.2692", "KnT.2932"]
+    assert knt["mid_sentence_cuts"] == mid
+    assert (
+        "all but 4: KnT.1484, KnT.1932, KnT.2692, KnT.2932" in course_mod.render(knt)["index.html"]
+    )
+    for ref in mid:
+        lesson = next(x for x in knt["lessons"] if x["end"] == ref)
+        assert len(lesson["lines"]) >= course_mod.MIN_LINES
+
+
+@pytest.mark.parametrize("max_lines", [6, 12, 30, 60])
+def test_knt_cutting_respects_the_limit_for_any_size(knt_lines: list, max_lines: int) -> None:
+    ps = course_mod.passages(knt_lines, [], max_lines, course_mod.KNT_PARTS)
+    assert ps[0].start == 0 and ps[-1].end == len(knt_lines)
+    for a, b in itertools.pairwise(ps):
+        assert a.end == b.start
+    # min = max = 6 leaves no way at couplet closes, so the even-split cutting is used, as in GP
+    assert all(0 < p.end - p.start <= max(max_lines, course_mod.MIN_LINES * 2) for p in ps)
+    if max_lines >= 2 * course_mod.MIN_LINES:
+        assert all(course_mod.MIN_LINES <= p.end - p.start <= max_lines for p in ps)
+    starts = {p.start for p in ps}
+    assert {i for i, x in enumerate(knt_lines) if x.ref in dict(course_mod.KNT_PARTS)} <= starts
+
+
+def test_parts_must_be_in_the_text_and_in_order(knt_lines: list) -> None:
+    with pytest.raises(course_mod.CourseError, match="not in the text"):
+        course_mod.part_spans(knt_lines, (("KnT.859", "One"), ("KnT.9999", "Two")))
+    with pytest.raises(course_mod.CourseError, match="in order"):
+        course_mod.part_spans(knt_lines, (("KnT.1355", "Two"), ("KnT.859", "One")))
+    with pytest.raises(course_mod.CourseError, match="in order"):
+        course_mod.part_spans(knt_lines, (("KnT.1355", "Two"),))
+
+
+def test_sentence_cutting_without_a_way_returns_none(knt_lines: list) -> None:
+    passage = course_mod.Passage("P", 0, 40)
+    assert course_mod._cut_at_sentences(passage, set(), set(), 30) is None
+    assert course_mod._cut_at_sentences(passage, set(), set(), 40) == [passage]
+
+
+def test_knt_new_words_are_new_across_both_courses(course: dict, knt: dict) -> None:
+    seed = glossary_mod.load_seed()
+    gp_forms = {w["form"] for x in course["lessons"] for w in x["words"]["new"]}
+    seen = set(gp_forms)
+    introduced: list[str] = []
+    for lesson in knt["lessons"]:
+        passage = {f for r in lesson["lines"] for f in glossary_mod.words(r["text"])}
+        new = [w["form"] for w in lesson["words"]["new"]]
+        assert set(new) == passage - seen
+        assert not set(new) & gp_forms
+        known = sum(1 for r in lesson["lines"] for f in glossary_mod.words(r["text"]) if f in seen)
+        assert lesson["words"]["known_tokens"] == known
+        for w in lesson["words"]["new"]:
+            g = seed.get(w["form"])
+            if g is None:
+                assert w["status"] == glossary_mod.UNVERIFIED and w["gloss"] is None
+            else:
+                assert w["gloss"] == g.gloss
+        counts = [w["count_in_text"] for w in lesson["words"]["new"]]
+        assert counts == sorted(counts, reverse=True)
+        introduced += new
+        seen |= passage
+    assert len(introduced) == len(set(introduced))
+    knt_forms = {
+        f
+        for line in parse_corpus(KNT_CORPUS.read_bytes(), "k")
+        for f in glossary_mod.words(line.text)
+    }
+    assert set(introduced) == knt_forms - gp_forms
+    assert knt["lessons"][0]["words"]["known_share"] > 0.5  # the GP course's words are known
+    assert knt["continues"] == [
+        {
+            "text": "gp",
+            "forms": len(gp_forms),
+            "rules": course["totals"]["rules_used"],
+            "features": len(
+                {f["feature"] for x in course["lessons"] for f in x["metre"]["new_features"]}
+            ),
+        }
+    ]
+
+
+def test_knt_rules_and_features_are_new_across_both_courses(
+    course: dict, knt: dict, knt_lines: list
+) -> None:
+    _gp_forms, gp_rules, gp_features = course_mod.met_in(course)
+    _forms, rules, features = course_mod.met_in(knt)
+    assert not rules & gp_rules and not features & gp_features
+    assert rules <= {r.id for r in pron_mod.RULES}
+    used = {
+        rid for li in pron_mod.transcribe_text(knt_lines, []) for w in li.words for rid in w.rules
+    }
+    assert knt["totals"]["rules_used"] == len(used)
+    assert rules == used - gp_rules
+    for lesson in knt["lessons"]:
+        for r in lesson["pronunciation"]["new_rules"]:
+            row = next(x for x in lesson["lines"] if x["ref"] == r["example"]["ref"])
+            li = pron_mod.transcribe_line(row["text"], ref=row["ref"])
+            assert any(w.word == r["example"]["form"] and r["id"] in w.rules for w in li.words)
+        assert set(lesson["pronunciation"]["rules_again"]) <= gp_rules | rules
+
+
+def test_knt_ipa_is_the_committed_pronunciation(knt: dict) -> None:
+    rows = (ROOT / "corpus/ipa/knt.tsv").read_text("utf-8").splitlines()
+    committed = {r.split("\t")[0]: r.split("\t")[3] for r in rows[2:]}
+    assert len(committed) == 2250
+    for lesson in knt["lessons"]:
+        for r in lesson["lines"]:
+            assert r["ipa"] == committed[r["ref"]], r["ref"]
+
+
+def test_knt_metre_matches_the_committed_report(knt: dict) -> None:
+    report = {r["ref"]: r for r in json.loads(KNT_REPORT.read_text("utf-8"))["lines"]}
+    for lesson in knt["lessons"]:
+        m = lesson["metre"]
+        rows = [report[r["ref"]] for r in lesson["lines"]]
+        assert m["passed"] == sum(r["ok"] for r in rows)
+        assert m["masculine"] + m["feminine"] == m["passed"]
+        assert [f["ref"] for f in m["failing"]] == [r["ref"] for r in rows if not r["ok"]]
+        for f in m["failing"]:
+            assert f["cause"] == report[f["ref"]]["cause"]["cause"]
+    assert sum(x["metre"]["passed"] for x in knt["lessons"]) == sum(
+        r["ok"] for r in report.values()
+    )
+
+
+def test_knt_answers_come_from_the_data(knt: dict) -> None:
+    report = {r["ref"]: r for r in json.loads(KNT_REPORT.read_text("utf-8"))["lines"]}
+    seed = glossary_mod.load_seed()
+    rhymes = {
+        p["a"]["ref"]: p
+        for p in rhyme_mod.build([("knt", parse_corpus(KNT_CORPUS.read_bytes(), "k"))])["pairs"]
+    }
+    kinds = set()
+    for lesson in knt["lessons"]:
+        assert 4 <= len(lesson["questions"]) <= 7
+        refs = {r["ref"] for r in lesson["lines"]}
+        text = {r["ref"]: r["text"] for r in lesson["lines"]}
+        new = {w["form"] for w in lesson["words"]["new"]}
+        for q in lesson["questions"]:
+            assert q["ref"] in refs and q["answer"] and q["question"]
+            assert "None" not in q["answer"]
+            kinds.add(q["source"])
+            if q["source"] == "scansion report":
+                row = report[q["ref"]]
+                assert q["answer"] == f"{row['syllables']} syllables; a {row['kind']} ending."
+            elif q["source"] == "glossary seed":
+                form = q["question"].split("*")[1]
+                assert seed[form].gloss in q["answer"]
+            elif q["source"] == "scansion report (failure causes)":
+                assert report[q["ref"]]["cause"]["cause"] in q["answer"]
+            elif q["source"] == "pronunciation rules":
+                token = q["question"].split("*")[1]
+                li = pron_mod.transcribe_line(text[q["ref"]], ref=q["ref"])
+                w = next(w for w in li.words if w.word == token.lower())
+                assert q["answer"].startswith(f"[{w.ipa}]. ")
+                if not lesson["pronunciation"]["new_rules"]:
+                    assert w.word in new
+                    assert all(f"`{r}`" in q["answer"] for r in w.rules)
+            elif q["source"] == "rhyme index":
+                pr = rhymes[q["ref"]]
+                assert f"*{pr['b']['word']}* ({pr['b']['ref']})" in q["answer"]
+                if pr["sound"] is not None:
+                    assert f"on [{pr['sound']}]" in q["answer"]
+    assert kinds == {
+        "scansion report",
+        "scansion",
+        "glossary seed",
+        "pronunciation rules",
+        "rhyme index",
+        "scansion report (failure causes)",
+    }
+
+
+def test_knt_same_input_gives_the_same_bytes(knt: dict) -> None:
+    again = course_mod.build(text="knt", root=ROOT)
+    assert course_mod.render(knt) == course_mod.render(again)
+
+
+def test_knt_committed_course_matches_a_fresh_build(knt: dict) -> None:
+    files = course_mod.render(knt)
+    on_disk = sorted(p.name for p in KNT_COMMITTED.iterdir())
+    assert on_disk == sorted(files)
+    for name, content in files.items():
+        assert (KNT_COMMITTED / name).read_text("utf-8") == content, name
+
+
+def test_gp_course_is_unchanged_by_the_continuation(course: dict) -> None:
+    assert "continues" not in course and "parts" not in course
+    files = course_mod.render(course)
+    assert "Knight" not in files["index.html"] and "knt/" not in files["index.html"]
+    assert all("Knight's Tale" not in files[f] for f in files if f.startswith("lesson-"))
+
+
+def test_knt_pages_link_both_courses_the_reader_and_each_lesson(knt: dict) -> None:
+    files = course_mod.render(knt)
+    index = files["index.html"]
+    assert 'href="../index.html">Reading the General Prologue</a>' in index
+    assert "Reading the Knight&#x27;s Tale</b> (this course)" in index
+    for lesson in knt["lessons"]:
+        assert f'href="{course_mod.lesson_file(lesson["number"])}"' in index
+    first = files["lesson-01.html"]
+    assert '<a href="../index.html">&larr; The General Prologue</a>' in first
+    assert 'href="../../reader/knt.html#KnT.859"' in first
+    assert "In the KnT" in first and "The Knight&#x27;s Tale, KnT.859" in first
+    assert "@media print" in first and "break-before:page" in first
+    assert (ROOT / "corpus/reader/knt.html").is_file()
+    assert 'id="KnT.859"' in (ROOT / "corpus/reader/knt.html").read_text("utf-8")
+    last = files[course_mod.lesson_file(len(knt["lessons"]))]
+    assert "Lesson " + str(len(knt["lessons"]) - 1) in last
+
+
+def test_unknown_text_is_refused() -> None:
+    with pytest.raises(course_mod.CourseError, match="no course"):
+        course_mod.build(text="mil", root=ROOT)
+
+
+def test_cli_writes_the_knt_course(tmp_path: Path) -> None:
+    out = tmp_path / "knt"
+    assert main(["course", "--text", "knt", "-o", str(out)]) == 0
+    assert (out / "index.html").read_bytes() == (KNT_COMMITTED / "index.html").read_bytes()
+    assert (out / "lesson-01.html").read_bytes() == (KNT_COMMITTED / "lesson-01.html").read_bytes()
+    with pytest.raises(SystemExit):
+        main(["course", "--text", "nope"])
+
+
+def test_cli_knt_json(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["course", "--text", "knt", "--format", "json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["text"] == "knt" and data["totals"]["lines"] == 2250
+    assert data["continues"][0]["text"] == "gp"

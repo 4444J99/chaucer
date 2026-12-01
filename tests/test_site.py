@@ -56,6 +56,20 @@ def test_every_section_and_every_text_is_there(built: Path) -> None:
         assert (built / name).is_file()
 
 
+def test_both_reading_courses_are_in_the_site(built: Path) -> None:
+    home = (built / "index.html").read_text("utf-8")
+    assert 'href="course/index.html"' in home and 'href="course/knt/index.html"' in home
+    for course_dir in ("corpus/course", "corpus/course/knt"):
+        src = ROOT / course_dir
+        dest = built / course_dir.removeprefix("corpus/")
+        for f in src.iterdir():
+            if f.is_file():
+                assert (dest / f.name).is_file(), f
+    knt = (built / "course/knt/lesson-01.html").read_text("utf-8")
+    assert 'href="../../reader/knt.html#KnT.859"' in knt
+    assert 'href="../index.html"' in knt
+
+
 def test_committed_pages_are_copied_unchanged_apart_from_the_navigation(built: Path) -> None:
     nav = re.compile(
         r"<style>" + re.escape(site.NAV_CSS) + r"</style>|"
