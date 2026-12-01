@@ -106,12 +106,19 @@ def test_failures_list_every_failing_line_with_reasons(result):
             r["criterion"] == "vocabulary" for r in failing.get(x["ref"], {"fails": []})["fails"]
         )
         assert has == listed
+    for row in report["stress"]["measured"]["per_line"]:
+        listed = any(
+            r["criterion"] == "stress" for r in failing.get(row["ref"], {"fails": []})["fails"]
+        )
+        assert listed == (row["aligned"] and not row["ok"])
     for f in result["failures"]:
         assert f["fails"] and all(r["reason"] for r in f["fails"])
     assert result["failure_counts"] == fulltale.failure_counts(result["failures"])
-    # the numbers the README and the PR quote: after the revision (#84) no line fails
-    assert result["failure_counts"] == dict.fromkeys(fulltale.CRITERIA_ORDER, 0)
-    assert result["failures"] == []
+    # the numbers the README and the PR quote: after the revision (#84) no line fails any
+    # criterion but stress, which was added later (#86)
+    assert result["failure_counts"] == {**dict.fromkeys(fulltale.CRITERIA_ORDER, 0), "stress": 65}
+    assert len(result["failures"]) == 65
+    assert all({r["criterion"] for r in f["fails"]} == {"stress"} for f in result["failures"])
 
 
 def test_the_choice_of_pilgrim_is_the_longest_portrait_of_his_own(result):
@@ -199,7 +206,8 @@ NEW_TALES = {
         "lines": 202,
         "analogues": {"analogue:piers-plowman-b", "analogue:crede"},
         "portrait": "chaucer-gp-skeat:GP.529-GP.541",
-        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+        # every line passes every criterion but stress, which the composer does not select for
+        "failure_counts": {**dict.fromkeys(fulltale.CRITERIA_ORDER, 0), "stress": 68},
     },
     "carpenter.outbound-1.full": {
         "pilgrim": "carpenter",
@@ -207,7 +215,7 @@ NEW_TALES = {
         "lines": 204,
         "analogues": {"analogue:york-ark"},
         "portrait": "chaucer-gp-skeat:GP.361-GP.378",
-        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+        "failure_counts": {**dict.fromkeys(fulltale.CRITERIA_ORDER, 0), "stress": 56},
     },
 }
 
@@ -305,7 +313,7 @@ def test_cli_default_out_dir_is_the_tale_folder(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     args = ["reconstruct-full", "--tale", "carpenter.outbound-1.full"]
     assert main([*args, "--corpus-dir", str(ROOT / "corpus")]) == 0
-    assert "204 lines, 204 scan (100.00%); 0 fail" in capsys.readouterr().err
+    assert "204 lines, 204 scan (100.00%); 56 fail" in capsys.readouterr().err
     written = tmp_path / FULL_ROOT / "2026-12-01-carpenter"
     committed = ROOT / FULL_ROOT / "2026-12-01-carpenter"
     for path in committed.iterdir():

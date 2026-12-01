@@ -702,7 +702,17 @@ def _cmd_check_reconstruction(args: argparse.Namespace) -> int:
             verdict = (
                 f"ok ({line['kind']})" if line["ok"] else "FAIL: " + "; ".join(line["reasons"])
             )
+            st = line["stress"]
+            fit = "ok" if st["ok"] else ("unaligned" if not st["aligned"] else "MISFIT")
             out.append(f"{line['syllables']:>2}  {verdict}  | {line['text']}")
+            out.append(f"    stress {st['pattern']} {fit}: {st['detail']}")
+        if report["stress"] is not None:
+            st = report["stress"]
+            rate = "n/a" if st["fit_rate"] is None else f"{st['fit_rate']:.2%}"
+            out.append(
+                f"stress: {st['fit']}/{st['aligned']} aligned lines fit ({rate}); "
+                f"{st['unaligned']} unaligned (reported, not gated)"
+            )
         rendered = "\n".join(out) + "\n"
     try:
         _write(rendered, args.output)

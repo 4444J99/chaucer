@@ -13,13 +13,14 @@ For one missing slot of a pilgrim with no surviving tale, :func:`reconstruct_tal
    lines both pass the final -e scansion validator;
 4. writes the draft as a reconstruction file and scores it with
    :func:`chaucer.reconstruct.check_reconstruction`, the same gate any reconstruction must pass,
-   and with :func:`chaucer.validation.validate_passage` (metre, final -e, rhyme, vocabulary and
-   line length against the corpus, each reported on its own).
+   and with :func:`chaucer.validation.validate_passage` (metre, final -e, rhyme, vocabulary,
+   line length and stress against the corpus, each reported on its own).
 
 Nothing is random: the same slot, data and corpus give the same draft byte for byte. Every line
 carries the label ``machine reconstruction`` and the sources of its beat. The composer is a
 template engine, not a model of Chaucer's style; the verse it makes is formulaic, the validator
-checks syllable count and final -e only (not stress), and the analogue summaries are paraphrase.
+checks syllable count and final -e, the stress check uses the transcriber's heuristic word stress,
+and the analogue summaries are paraphrase.
 """
 
 from __future__ import annotations
@@ -676,8 +677,9 @@ def reconstruct_tale(
             "meter": check["summary"],
             "passage_validation": passage,
             "limits": (
-                "The validator checks syllable count and final -e only, not stress; "
-                "a line that passes is metrically countable, not good verse."
+                "The validator checks syllable count and final -e; the stress criterion checks "
+                "word stress by the transcriber's heuristic, with monosyllables free. A line "
+                "that passes is metrically countable, not good verse."
             ),
         },
         "file": text,
