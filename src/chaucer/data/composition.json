@@ -1,6 +1,6 @@
 {
   "schema": "chaucer.composition/1",
-  "description": "Inputs for the reconstruction composer: public-domain analogues (cited, with what was not checked), per-pilgrim evidence for the pilgrims with no surviving tale, how each analogue is adapted, and the couplet templates the composer fills. The analogue records are claims about sources; the adaptations and templates are machine composition choices and make no claim about Chaucer.",
+  "description": "Inputs for the reconstruction composer: public-domain analogues (cited, with what was not checked), per-pilgrim evidence for the pilgrims with no surviving tale and for the tellers who have one (portrait traits, models, and each surviving tale's range in the committed corpus), the verse form written for each form a surviving tale is in, how each analogue is adapted, and the couplet and rhyme-royal stanza templates the composer fills. The analogue records are claims about sources; the adaptations and templates are machine composition choices and make no claim about Chaucer.",
   "generator_name": "template composer chaucer.compose/1",
   "frame": {
     "first": "prologue",
@@ -115,6 +115,135 @@
       "locator": "the form of the collection (tale, then moralisation), not one tale",
       "uncertain": [
         "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume."
+      ]
+    },
+    {
+      "id": "sir-gawain",
+      "title": "Sir Gawayne and the Grene Knight",
+      "author": "anonymous (the poet of MS Cotton Nero A.x)",
+      "date": "late fourteenth century",
+      "edition": "Richard Morris (ed.), Sir Gawayne and the Green Knight: An Alliterative Romance-Poem, Early English Text Society, Original Series 4, London, 1864.",
+      "public_domain": "Fourteenth-century text in an edition published in 1864.",
+      "summary": "A green knight rides into Arthur's hall at New Year and offers a beheading game; Gawain strikes the blow and must seek him a year later. On the way he lodges with a lord who proposes an exchange of winnings while the lord's lady tempts him; Gawain keeps a green girdle she gives him, takes the return blow at the Green Chapel, is only nicked for the hidden girdle, and goes home ashamed of his fault.",
+      "locator": "the whole poem (four fitts)",
+      "uncertain": [
+        "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "The date of the poem is approximate."
+      ]
+    },
+    {
+      "id": "havelok",
+      "title": "The Lay of Havelok the Dane",
+      "author": "anonymous",
+      "date": "c. 1300",
+      "edition": "Walter W. Skeat (ed.), The Lay of Havelok the Dane, Early English Text Society, Extra Series 4, London, 1868.",
+      "public_domain": "Text of about 1300 in an edition published in 1868.",
+      "summary": "Havelok, heir of Denmark, is handed by the false regent Godard to the fisherman Grim to be drowned; Grim sees the signs of his royal birth, flees with him to England and raises him. Havelok works as a porter in a cook's service at Lincoln and is known for his strength; the false regent of England, Godrich, marries him to the heiress Goldborough to shame her; his birth is revealed, he wins back Denmark and England, and the traitors are punished.",
+      "locator": "the whole poem",
+      "uncertain": [
+        "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "The date of the poem is approximate."
+      ]
+    },
+    {
+      "id": "floris",
+      "title": "Floriz and Blauncheflur",
+      "author": "anonymous",
+      "date": "thirteenth century (the English version)",
+      "edition": "J. Rawson Lumby (ed.), King Horn, with Fragments of Floriz and Blauncheflur, and of the Assumption of Our Lady, Early English Text Society, Original Series 14, London, 1866.",
+      "public_domain": "Thirteenth-century text in an edition published in 1866.",
+      "summary": "Floris, a heathen king's son, and Blancheflour, the daughter of a Christian captive, grow up together and love each other; his parents sell her to merchants, who sell her to the Emir of Babylon. Floris follows her, wins over the porter of the Emir's tower at chess and with gifts, and is carried to her hidden in a basket of flowers; the lovers are discovered, their love moves the Emir to pardon them, and they are married.",
+      "locator": "the English romance as Lumby prints it",
+      "uncertain": [
+        "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "Which manuscripts Lumby prints, and how much of the opening each has lost, was not checked."
+      ]
+    },
+    {
+      "id": "sir-orfeo",
+      "title": "Sir Orfeo",
+      "author": "anonymous",
+      "date": "late thirteenth or early fourteenth century",
+      "edition": "Oskar Zielke (ed.), Sir Orfeo: ein englisches Feenmärchen aus dem Mittelalter, Breslau, 1880.",
+      "public_domain": "Medieval text in an edition published in 1880.",
+      "summary": "King Orfeo, a harper, loses his queen Heurodis to the king of fairy, who carries her off from under a tree; Orfeo leaves his kingdom to his steward and lives for years as a hermit in the wilderness. He follows a company of fairy ladies into the otherworld, harps before its king, wins back his wife as his reward, and comes home to find his steward true.",
+      "locator": "the whole lay",
+      "uncertain": [
+        "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "That the poem calls itself a Breton lay is recorded from the compiler's knowledge of the text and was not checked in Zielke's edition.",
+        "The date of the poem is approximate."
+      ]
+    },
+    {
+      "id": "dame-sirith",
+      "title": "Dame Sirith (Dame Siriz)",
+      "author": "anonymous",
+      "date": "thirteenth century",
+      "edition": "Thomas Wright (ed.), Anecdota Literaria: A Collection of Short Poems in English, Latin, and French, Illustrative of the Literature and History of England in the Thirteenth Century, London, 1844.",
+      "public_domain": "Thirteenth-century text in an edition published in 1844.",
+      "summary": "A clerk, Wilekin, woos a merchant's wife while her husband is away and is refused; he pays the old woman Dame Sirith, who feeds pepper and mustard to her little dog so that its eyes run, and tells the wife that the dog is her daughter, turned into a bitch for refusing a clerk. The frightened wife yields to the clerk.",
+      "locator": "the whole poem",
+      "uncertain": [
+        "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "That Wright prints the poem in this volume, from Oxford, Bodleian Library, MS Digby 86, is recorded from the compiler's knowledge and was not checked."
+      ]
+    },
+    {
+      "id": "reynard",
+      "title": "The History of Reynard the Fox",
+      "author": "William Caxton (translator, from the Dutch)",
+      "date": "1481",
+      "edition": "Edward Arber (ed.), The History of Reynard the Fox, translated and printed by William Caxton in 1481, The English Scholar's Library 1, London, 1878.",
+      "public_domain": "A translation printed in 1481, in a reprint published in 1878.",
+      "summary": "At the court of Noble the lion the beasts complain of Reynard the fox. Bruin the bear is sent to summon him and is trapped in a split oak by the promise of honey, and Tibert the cat is tricked in turn; Reynard is at last brought to court and condemned, and escapes the gallows with a tale of hidden treasure.",
+      "locator": "the opening episodes (the complaints, Bruin, Tibert and the first trial)",
+      "uncertain": [
+        "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "Caxton's work postdates Chaucer; it is used as a model of the beast fable, not as anything Chaucer knew."
+      ]
+    },
+    {
+      "id": "golden-legend-eustace",
+      "title": "The Golden Legend: the life of St Eustace (Placidas)",
+      "author": "Jacobus de Voragine; English translation printed by William Caxton",
+      "date": "c. 1260 (Latin); 1483 (Caxton's English)",
+      "edition": "F. S. Ellis (ed.), The Golden Legend or Lives of the Saints as Englished by William Caxton, The Temple Classics, 7 vols., London, 1900.",
+      "public_domain": "A thirteenth-century Latin text in a translation printed in 1483, edited in 1900.",
+      "summary": "Placidas, a Roman captain, sees the crucified Christ between the antlers of a stag he is hunting and is baptised with his household as Eustace. He loses his goods, then his wife, seized by a shipmaster, and his two sons, carried off by a lion and a wolf, and works as a hired labourer; recalled to command, he finds his wife and sons again, and the family die as martyrs for refusing to sacrifice to idols.",
+      "locator": "the life of St Eustace",
+      "uncertain": [
+        "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "In which of Ellis's seven volumes the life stands was not checked."
+      ]
+    },
+    {
+      "id": "golden-legend-theophilus",
+      "title": "The Golden Legend: the miracle of Theophilus",
+      "author": "Jacobus de Voragine; English translation printed by William Caxton",
+      "date": "c. 1260 (Latin); 1483 (Caxton's English)",
+      "edition": "F. S. Ellis (ed.), The Golden Legend or Lives of the Saints as Englished by William Caxton, The Temple Classics, 7 vols., London, 1900.",
+      "public_domain": "A thirteenth-century Latin text in a translation printed in 1483, edited in 1900.",
+      "summary": "Theophilus, a churchman who has lost his office, despairs and binds himself to the devil by a written charter to win it back; repenting, he prays to the Virgin, who brings the charter back from the devil, and he confesses and dies forgiven.",
+      "locator": "the miracle told in the chapter on the Nativity of Our Lady",
+      "uncertain": [
+        "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "That the miracle stands in the chapter on the Nativity of Our Lady, and in which volume of Ellis's edition, was not checked.",
+        "The legend's intermediary who brings Theophilus to the devil is left out of the adaptation."
+      ]
+    },
+    {
+      "id": "fall-of-princes",
+      "title": "The Fall of Princes",
+      "author": "John Lydgate",
+      "date": "1431-1438",
+      "edition": "John Lydgate, The Fall of Princis, printed by Richard Pynson, London, 1494.",
+      "public_domain": "A fifteenth-century poem in a printing of 1494.",
+      "summary": "Lydgate's English version, through Laurent de Premierfait's French, of Boccaccio's De casibus virorum illustrium: a long sequence of the falls of the famous, each told as Fortune raising someone high and casting them down, with envoys drawing the moral against pride.",
+      "locator": "the sequence of falls (nine books)",
+      "uncertain": [
+        "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+        "The printer and year of the first printing were recorded from the compiler's knowledge and not checked.",
+        "Lydgate wrote after Chaucer's death; the poem is used as a model of the tragedy of Fortune, not as anything Chaucer knew."
       ]
     }
   ],
@@ -434,6 +563,948 @@
       "links": "No link between tales in the Ellesmere order gives the Plowman a speaking part; he appears only in the General Prologue, as the Parson's brother."
     }
   ],
+  "tellers": [
+    {
+      "gp_order": 1,
+      "teller": "Knyght",
+      "mention": "KNIGHT",
+      "traits": [
+        {
+          "ref": "GP.72",
+          "quote": "gentil knight",
+          "fill": [
+            "a verray parfit gentil knyght",
+            "a gentil knyght"
+          ]
+        },
+        {
+          "ref": "GP.46",
+          "quote": "Trouthe and honour",
+          "fill": [
+            "ful of trouthe and honour",
+            "trewe of honour"
+          ]
+        },
+        {
+          "ref": "GP.69",
+          "quote": "meke as is a mayde",
+          "fill": [
+            "as meke as is a mayde",
+            "meke as a mayde"
+          ]
+        }
+      ],
+      "analogues": [
+        "havelok",
+        "sir-gawain"
+      ],
+      "tales": [
+        {
+          "work": "knight",
+          "text": "chaucer_knt_skeat",
+          "start": "KnT.859",
+          "end": "KnT.3108"
+        }
+      ],
+      "choice": "The catalogue's genre for The Knight's Tale is romance, so both models are romances: Sir Gawain, a knight's trouthe tested (his portrait, GP.46, has him love trouthe and honour), and Havelok, a dispossessed heir restored."
+    },
+    {
+      "gp_order": 2,
+      "teller": "Squyer",
+      "mention": "SQUYER",
+      "traits": [
+        {
+          "ref": "GP.80",
+          "quote": "lovyere",
+          "fill": [
+            "a lovyere and a lusty bacheler",
+            "a lusty bacheler"
+          ]
+        },
+        {
+          "ref": "GP.92",
+          "quote": "fresh as is the month of May",
+          "fill": [
+            "as fresh as is the month of May",
+            "fresh as May"
+          ]
+        },
+        {
+          "ref": "GP.99",
+          "quote": "Curteys he was",
+          "fill": [
+            "curteys and servisable",
+            "lowly and servisable"
+          ]
+        }
+      ],
+      "analogues": [
+        "sir-orfeo",
+        "floris"
+      ],
+      "tales": [
+        {
+          "work": "squire",
+          "text": "chaucer_sq_skeat",
+          "start": "SqT.9",
+          "end": "SqT.672"
+        }
+      ],
+      "choice": "The catalogue's genre for The Squire's Tale is romance and his portrait makes him a lover (GP.80), so both models are romances of love: Floris and Blancheflour, lovers parted and reunited, and Sir Orfeo, a king who wins back his wife."
+    },
+    {
+      "gp_order": 4,
+      "teller": "Prioresse",
+      "mention": "PRIORESSE",
+      "traits": [
+        {
+          "ref": "GP.119",
+          "quote": "simple and coy",
+          "fill": [
+            "of hir smyling ful simple and coy",
+            "ful simple and coy"
+          ]
+        },
+        {
+          "ref": "GP.143",
+          "quote": "charitable",
+          "fill": [
+            "so charitable and so pitous",
+            "ful charitable"
+          ]
+        },
+        {
+          "ref": "GP.150",
+          "quote": "tendre herte",
+          "fill": [
+            "al conscience and tendre herte",
+            "of tendre herte"
+          ]
+        }
+      ],
+      "analogues": [
+        "golden-legend-eustace",
+        "golden-legend-theophilus"
+      ],
+      "tales": [
+        {
+          "work": "prioress",
+          "text": "chaucer_pri_skeat",
+          "start": "PrT.1678",
+          "end": "PrT.1880"
+        }
+      ],
+      "choice": "The catalogue's genre for The Prioress's Tale is hagiography, and the tale is a miracle of the Virgin; the Theophilus miracle, in which the Virgin saves a sinner, keeps that kind, and the life of St Eustace keeps to the saint's life."
+    },
+    {
+      "gp_order": 5,
+      "teller": "Nonne",
+      "mention": "NONNE",
+      "traits": [
+        {
+          "ref": "GP.163",
+          "quote": "NONNE",
+          "fill": [
+            "another Nonne",
+            "the seconde Nonne"
+          ]
+        },
+        {
+          "ref": "GP.164",
+          "quote": "chapeleyne",
+          "fill": [
+            "the Prioresse chapeleyne",
+            "hir chapeleyne"
+          ]
+        }
+      ],
+      "analogues": [
+        "golden-legend-theophilus",
+        "golden-legend-eustace"
+      ],
+      "tales": [
+        {
+          "work": "second-nun",
+          "text": "chaucer_sn_skeat",
+          "start": "SNT.120",
+          "end": "SNT.553"
+        }
+      ],
+      "choice": "The catalogue's genre for The Second Nun's Tale is hagiography, a saint's life; both models come from the Golden Legend: the life of St Eustace and the miracle of Theophilus."
+    },
+    {
+      "gp_order": 6,
+      "teller": "Preest",
+      "mention": "PREEST",
+      "traits": [
+        {
+          "ref": "GP.164",
+          "quote": "PREESTES",
+          "fill": [
+            "oon of the preestes three",
+            "a preest of three"
+          ]
+        },
+        {
+          "ref": "GP.163",
+          "quote": "NONNE",
+          "fill": [
+            "that rood with the Nonne",
+            "with the Nonne"
+          ]
+        }
+      ],
+      "analogues": [
+        "gesta-romanorum",
+        "reynard"
+      ],
+      "tales": [
+        {
+          "work": "nuns-priest",
+          "text": "chaucer_npt_skeat",
+          "start": "NPT.4011",
+          "end": "NPT.4636"
+        }
+      ],
+      "choice": "The catalogue's genre for The Nun's Priest's Tale is beast fable, so the History of Reynard the Fox is one model; the Gesta Romanorum, moralised tales such as a priest might tell, is the other."
+    },
+    {
+      "gp_order": 9,
+      "teller": "Monk",
+      "mention": "MONK",
+      "traits": [
+        {
+          "ref": "GP.165",
+          "quote": "fair for the maistrye",
+          "fill": [
+            "a fair for the maistrye",
+            "a manly man"
+          ]
+        },
+        {
+          "ref": "GP.166",
+          "quote": "venerye",
+          "fill": [
+            "an out-rydere",
+            "a lovere of venerye"
+          ]
+        },
+        {
+          "ref": "GP.204",
+          "quote": "fair prelat",
+          "fill": [
+            "a fair prelat",
+            "a lord ful fat"
+          ]
+        }
+      ],
+      "analogues": [
+        "gesta-romanorum",
+        "fall-of-princes"
+      ],
+      "tales": [
+        {
+          "work": "monk",
+          "text": "chaucer_mk_skeat",
+          "start": "MkT.3181",
+          "end": "MkT.3956"
+        }
+      ],
+      "choice": "The Monk's Tale is a sequence of tragedies of Fortune (catalogue genre: exemplum), so Lydgate's Fall of Princes, the same kind of tragedy taken from Boccaccio's De casibus, is one model; the Gesta Romanorum, moralised exempla, is the other."
+    },
+    {
+      "gp_order": 10,
+      "teller": "Frere",
+      "mention": "FRERE",
+      "traits": [
+        {
+          "ref": "GP.208",
+          "quote": "wantown and a merye",
+          "fill": [
+            "a wantown and a merye",
+            "wantown and merye"
+          ]
+        },
+        {
+          "ref": "GP.209",
+          "quote": "limitour",
+          "fill": [
+            "a limitour",
+            "a ful solempne man"
+          ]
+        },
+        {
+          "ref": "GP.252",
+          "quote": "beste beggere",
+          "fill": [
+            "the beste beggere in his hous",
+            "a beggere"
+          ]
+        }
+      ],
+      "analogues": [
+        "gesta-romanorum",
+        "handlyng-synne"
+      ],
+      "tales": [
+        {
+          "work": "friar",
+          "text": "chaucer_fr_skeat",
+          "start": "FrT.1299",
+          "end": "FrT.1664"
+        }
+      ],
+      "choice": "The catalogue's genre for The Friar's Tale is exemplum, so both models are collections of exempla: Handlyng Synne and the Gesta Romanorum."
+    },
+    {
+      "gp_order": 11,
+      "teller": "Marchant",
+      "mention": "MARCHANT",
+      "traits": [
+        {
+          "ref": "GP.270",
+          "quote": "forked berd",
+          "fill": [
+            "a man with a forked berd",
+            "with a forked berd"
+          ]
+        },
+        {
+          "ref": "GP.274",
+          "quote": "solempnely",
+          "fill": [
+            "ful solempne of his speche",
+            "solempne of his speche"
+          ]
+        },
+        {
+          "ref": "GP.283",
+          "quote": "worthy man",
+          "fill": [
+            "a worthy man with-alle",
+            "a worthy man"
+          ]
+        }
+      ],
+      "analogues": [
+        "beryn",
+        "dame-sirith"
+      ],
+      "tales": [
+        {
+          "work": "merchant",
+          "text": "chaucer_mer_skeat",
+          "start": "MerT.1245",
+          "end": "MerT.2418"
+        }
+      ],
+      "choice": "The catalogue's genre for The Merchant's Tale is fabliau, a tale of a deceived husband; Dame Sirith keeps the fabliau of a merchant's wife, and the Tale of Beryn a merchant's son among false burgesses."
+    },
+    {
+      "gp_order": 12,
+      "teller": "Clerk",
+      "mention": "CLERK",
+      "traits": [
+        {
+          "ref": "GP.285",
+          "quote": "Oxenford",
+          "fill": [
+            "a clerk of Oxenford",
+            "of Oxenford"
+          ]
+        },
+        {
+          "ref": "GP.308",
+          "quote": "gladly teche",
+          "fill": [
+            "ful glad to lerne and teche",
+            "ful glad to lerne"
+          ]
+        },
+        {
+          "ref": "GP.307",
+          "quote": "moral vertu",
+          "fill": [
+            "souninge in moral vertu",
+            "of moral vertu"
+          ]
+        }
+      ],
+      "analogues": [
+        "gesta-romanorum",
+        "golden-legend-eustace"
+      ],
+      "tales": [
+        {
+          "work": "clerk",
+          "text": "chaucer_cl_skeat",
+          "start": "ClT.57",
+          "end": "ClT.1176"
+        }
+      ],
+      "choice": "The catalogue's genre for The Clerk's Tale is exemplum, a tale of patience tested; the life of St Eustace is another trial of patience through loss of goods, spouse and children, and the Gesta Romanorum another collection of moralised exempla."
+    },
+    {
+      "gp_order": 13,
+      "teller": "Sergeant",
+      "mention": "SERGEANT",
+      "traits": [
+        {
+          "ref": "GP.309",
+          "quote": "war and wys",
+          "fill": [
+            "war and wys",
+            "a sergeant war and wys"
+          ]
+        },
+        {
+          "ref": "GP.312",
+          "quote": "Discreet",
+          "fill": [
+            "discreet and of greet reverence",
+            "of greet reverence"
+          ]
+        }
+      ],
+      "analogues": [
+        "golden-legend-theophilus",
+        "golden-legend-eustace"
+      ],
+      "tales": [
+        {
+          "work": "man-of-law",
+          "text": "chaucer_ml_skeat",
+          "start": "MLT.134",
+          "end": "MLT.1162"
+        }
+      ],
+      "choice": "The catalogue's genre for The Man of Law's Tale is hagiography, the trials of a Christian at sea and in exile; the life of St Eustace keeps that kind of trial, and the miracle of Theophilus turns on a written charter, a lawyer's matter. Gower's tale of Apollonius is not used because the Man of Law's Introduction names it (MLI.81) among the cursed stories he will not rehearse (MLI.89)."
+    },
+    {
+      "gp_order": 14,
+      "teller": "Frankeleyn",
+      "mention": "FRANKELEYN",
+      "traits": [
+        {
+          "ref": "GP.332",
+          "quote": "dayesye",
+          "fill": [
+            "with berd as whyt as dayesye",
+            "whyt of berd"
+          ]
+        },
+        {
+          "ref": "GP.340",
+          "quote": "Seint Iulian",
+          "fill": [
+            "Seint Iulian in his contree",
+            "an housholdere"
+          ]
+        },
+        {
+          "ref": "GP.360",
+          "quote": "vavasour",
+          "fill": [
+            "a worthy vavasour",
+            "a vavasour"
+          ]
+        }
+      ],
+      "analogues": [
+        "floris",
+        "sir-orfeo"
+      ],
+      "tales": [
+        {
+          "work": "franklin",
+          "text": "chaucer_fkl_skeat",
+          "start": "FranT.729",
+          "end": "FranT.1624"
+        }
+      ],
+      "choice": "The Franklin's Tale is a Breton lay, as its prologue says (FranP.709-711; catalogue genre: romance); Sir Orfeo, a lay of a husband who keeps faith with his lost wife, keeps the form, and Floris and Blancheflour another romance of faithful love."
+    },
+    {
+      "gp_order": 20,
+      "teller": "Cook",
+      "mention": "COOK",
+      "traits": [
+        {
+          "ref": "GP.383",
+          "quote": "roste",
+          "fill": [
+            "a cook that koude roste",
+            "a cook of London"
+          ]
+        },
+        {
+          "ref": "GP.382",
+          "quote": "London ale",
+          "fill": [
+            "of London",
+            "a cook of London"
+          ]
+        }
+      ],
+      "analogues": [
+        "dame-sirith",
+        "gamelyn"
+      ],
+      "tales": [
+        {
+          "work": "cook",
+          "text": "chaucer_ck_skeat",
+          "start": "CkT.4365",
+          "end": "CkT.4422"
+        }
+      ],
+      "choice": "The Cook's Tale breaks off after 58 lines (catalogue genre: fabliau), so Dame Sirith, a short fabliau, is one model; the Tale of Gamelyn is the other, because it is copied after the Cook's Tale in some manuscripts (which ones was not checked; see the analogue's record)."
+    },
+    {
+      "gp_order": 21,
+      "teller": "Shipman",
+      "mention": "SHIPMAN",
+      "traits": [
+        {
+          "ref": "GP.395",
+          "quote": "good felawe",
+          "fill": [
+            "a good felawe",
+            "a felawe good"
+          ]
+        },
+        {
+          "ref": "GP.406",
+          "quote": "tempest",
+          "fill": [
+            "with many a tempest shake",
+            "of many a tempest"
+          ]
+        },
+        {
+          "ref": "GP.389",
+          "quote": "Dertemouthe",
+          "fill": [
+            "of Dertemouthe",
+            "fro Dertemouthe"
+          ]
+        }
+      ],
+      "analogues": [
+        "dame-sirith",
+        "beryn"
+      ],
+      "tales": [
+        {
+          "work": "shipman",
+          "text": "chaucer_shp_skeat",
+          "start": "ShipT.1191",
+          "end": "ShipT.1624"
+        }
+      ],
+      "choice": "The catalogue's genre for The Shipman's Tale is fabliau; the Tale of Beryn, a merchant's voyage to a town of cheats, keeps the sea and the trickery, and Dame Sirith the fabliau."
+    },
+    {
+      "gp_order": 22,
+      "teller": "Doctour",
+      "mention": "DOCTOUR",
+      "traits": [
+        {
+          "ref": "GP.422",
+          "quote": "parfit practisour",
+          "fill": [
+            "a verray parfit practisour",
+            "a practisour"
+          ]
+        },
+        {
+          "ref": "GP.414",
+          "quote": "astronomye",
+          "fill": [
+            "grounded in astronomye",
+            "a lerned man"
+          ]
+        },
+        {
+          "ref": "GP.444",
+          "quote": "gold in special",
+          "fill": [
+            "a lovere of gold",
+            "riche of gold"
+          ]
+        }
+      ],
+      "analogues": [
+        "handlyng-synne",
+        "gesta-romanorum"
+      ],
+      "tales": [
+        {
+          "work": "physician",
+          "text": "chaucer_phy_skeat",
+          "start": "PhyT.1",
+          "end": "PhyT.286"
+        }
+      ],
+      "choice": "The catalogue's genre for The Physician's Tale is exemplum, a Roman story with a moral; the Gesta Romanorum, moralised Roman tales, and Handlyng Synne, exempla, keep that kind."
+    },
+    {
+      "gp_order": 23,
+      "teller": "Wyf",
+      "mention": "WYF",
+      "traits": [
+        {
+          "ref": "GP.445",
+          "quote": "BATHE",
+          "fill": [
+            "a good wyf of bisyde Bathe",
+            "of bisyde Bathe"
+          ]
+        },
+        {
+          "ref": "GP.460",
+          "quote": "Housbondes",
+          "fill": [
+            "a wyf with housbondes fyve",
+            "a wedded wyf"
+          ]
+        },
+        {
+          "ref": "GP.474",
+          "quote": "laughe and carpe",
+          "fill": [
+            "ful glad to laughe and carpe",
+            "ful glad to carpe"
+          ]
+        }
+      ],
+      "analogues": [
+        "sir-orfeo",
+        "sir-gawain"
+      ],
+      "tales": [
+        {
+          "work": "wife-of-bath",
+          "text": "chaucer_wb_skeat",
+          "start": "WBT.857",
+          "end": "WBT.1264"
+        }
+      ],
+      "choice": "The catalogue's genre for The Wife of Bath's Tale is romance, an Arthurian tale; Sir Gawain keeps the Arthurian court and a knight's test, and Sir Orfeo, a husband and wife parted and restored, keeps her subject of marriage."
+    },
+    {
+      "gp_order": 24,
+      "teller": "Persoun",
+      "mention": "PERSOUN",
+      "traits": [
+        {
+          "ref": "GP.478",
+          "quote": "PERSOUN",
+          "fill": [
+            "a povre persoun of a toun",
+            "a povre persoun"
+          ]
+        },
+        {
+          "ref": "GP.484",
+          "quote": "pacient",
+          "fill": [
+            "in adversitee ful pacient",
+            "ful pacient"
+          ]
+        },
+        {
+          "ref": "GP.514",
+          "quote": "shepherde",
+          "fill": [
+            "a shepherde and no mercenarie",
+            "a shepherde"
+          ]
+        }
+      ],
+      "analogues": [
+        "piers-plowman-b",
+        "handlyng-synne"
+      ],
+      "tales": [
+        {
+          "work": "parson",
+          "text": "chaucer_pars_skeat",
+          "start": "ParsT.75",
+          "end": "ParsT.1080"
+        }
+      ],
+      "choice": "The Parson's Tale is a prose treatise on penance; Handlyng Synne, a treatise on the sins with exempla, keeps its matter, and Piers Plowman, an allegory of the ploughman, keeps his brother the Plowman (GP.529)."
+    },
+    {
+      "gp_order": 26,
+      "teller": "Reve",
+      "mention": "REVE",
+      "traits": [
+        {
+          "ref": "GP.587",
+          "quote": "colerik",
+          "fill": [
+            "a sclendre colerik man",
+            "colerik"
+          ]
+        },
+        {
+          "ref": "GP.614",
+          "quote": "carpenter",
+          "fill": [
+            "a wel good wrighte, a carpenter",
+            "a carpenter"
+          ]
+        },
+        {
+          "ref": "GP.619",
+          "quote": "Northfolk",
+          "fill": [
+            "of Northfolk",
+            "a man of Northfolk"
+          ]
+        }
+      ],
+      "analogues": [
+        "beryn",
+        "dame-sirith"
+      ],
+      "tales": [
+        {
+          "work": "reeve",
+          "text": "chaucer_rv_skeat",
+          "start": "RvT.3921",
+          "end": "RvT.4324"
+        }
+      ],
+      "choice": "The catalogue's genre for The Reeve's Tale is fabliau, a trick repaid; Dame Sirith and the Tale of Beryn are tales of trickery."
+    },
+    {
+      "gp_order": 27,
+      "teller": "Millere",
+      "mention": "MILLER",
+      "traits": [
+        {
+          "ref": "GP.545",
+          "quote": "stout carl",
+          "fill": [
+            "a stout carl for the nones",
+            "a stout carl"
+          ]
+        },
+        {
+          "ref": "GP.565",
+          "quote": "baggepype",
+          "fill": [
+            "a pyper with his baggepype",
+            "with his baggepype"
+          ]
+        },
+        {
+          "ref": "GP.560",
+          "quote": "Ianglere",
+          "fill": [
+            "a Ianglere and a goliardeys",
+            "a Ianglere"
+          ]
+        }
+      ],
+      "analogues": [
+        "beryn",
+        "dame-sirith"
+      ],
+      "tales": [
+        {
+          "work": "miller",
+          "text": "chaucer_mil_skeat",
+          "start": "MilT.3187",
+          "end": "MilT.3854"
+        }
+      ],
+      "choice": "The catalogue's genre for The Miller's Tale is fabliau, a clerk who wins a carpenter's wife; Dame Sirith is the fabliau of a clerk who wins a merchant's wife, and the Tale of Beryn a tale of trickery."
+    },
+    {
+      "gp_order": 28,
+      "teller": "Somnour",
+      "mention": "SOMNOUR",
+      "traits": [
+        {
+          "ref": "GP.624",
+          "quote": "cherubinnes face",
+          "fill": [
+            "with a fyr-reed cherubinnes face",
+            "fyr-reed of face"
+          ]
+        },
+        {
+          "ref": "GP.646",
+          "quote": "Questio quid iuris",
+          "fill": [
+            "ful of Latyn termes",
+            "a Latyn man"
+          ]
+        }
+      ],
+      "analogues": [
+        "dame-sirith",
+        "crede"
+      ],
+      "tales": [
+        {
+          "work": "summoner",
+          "text": "chaucer_sum_skeat",
+          "start": "SumT.1709",
+          "end": "SumT.2294"
+        }
+      ],
+      "choice": "The Summoner's Tale is a fabliau against a friar; Pierce the Ploughmans Crede is a satire against the friars, and Dame Sirith another fabliau."
+    },
+    {
+      "gp_order": 29,
+      "teller": "Pardoner",
+      "mention": "PARDONER",
+      "traits": [
+        {
+          "ref": "GP.670",
+          "quote": "Rouncival",
+          "fill": [
+            "a pardoner of Rouncival",
+            "of Rouncival"
+          ]
+        },
+        {
+          "ref": "GP.671",
+          "quote": "court of Rome",
+          "fill": [
+            "comen fro the court of Rome",
+            "fro Rome"
+          ]
+        },
+        {
+          "ref": "GP.708",
+          "quote": "noble ecclesiaste",
+          "fill": [
+            "a noble ecclesiaste",
+            "in chirche a noble ecclesiaste"
+          ]
+        }
+      ],
+      "analogues": [
+        "gesta-romanorum",
+        "handlyng-synne"
+      ],
+      "tales": [
+        {
+          "work": "pardoner",
+          "text": "chaucer_pard_skeat",
+          "start": "PardT.463",
+          "end": "PardT.968"
+        }
+      ],
+      "choice": "The Pardoner's Tale is an exemplum (catalogue genre) told inside his sermon (PardP.329-462); Handlyng Synne and the Gesta Romanorum are exempla of the same kind."
+    },
+    {
+      "gp_order": 30,
+      "teller": "Maunciple",
+      "mention": "MAUNCIPLE",
+      "traits": [
+        {
+          "ref": "GP.567",
+          "quote": "gentil MAUNCIPLE",
+          "fill": [
+            "a gentil maunciple of a temple",
+            "of a temple"
+          ]
+        },
+        {
+          "ref": "GP.569",
+          "quote": "bying of vitaille",
+          "fill": [
+            "wys in bying of vitaille",
+            "wys in his achat"
+          ]
+        }
+      ],
+      "analogues": [
+        "gesta-romanorum",
+        "reynard"
+      ],
+      "tales": [
+        {
+          "work": "manciple",
+          "text": "chaucer_mcp_skeat",
+          "start": "McT.105",
+          "end": "McT.362"
+        }
+      ],
+      "choice": "The catalogue's genre for The Manciple's Tale is beast fable, so the History of Reynard the Fox is one model; the Gesta Romanorum, moralised tales, is the other."
+    },
+    {
+      "gp_order": 31,
+      "teller": "pilgrim",
+      "mention": "pilgrim",
+      "traits": [
+        {
+          "ref": "GP.21",
+          "quote": "pilgrimage",
+          "fill": [
+            "redy to wenden on his pilgrimage",
+            "on pilgrimage"
+          ]
+        },
+        {
+          "ref": "GP.32",
+          "quote": "felawshipe",
+          "fill": [
+            "oon of hir felawshipe",
+            "of the felawshipe"
+          ]
+        }
+      ],
+      "analogues": [
+        "sir-gawain",
+        "gesta-romanorum"
+      ],
+      "tales": [
+        {
+          "work": "sir-thopas",
+          "text": "chaucer_th_skeat",
+          "start": "Thop.1902",
+          "end": "Thop.2108"
+        },
+        {
+          "work": "melibee",
+          "text": "chaucer_mel_skeat",
+          "start": "Mel.2157",
+          "end": "Mel.3078"
+        }
+      ],
+      "choice": "Chaucer the pilgrim tells Sir Thopas, a romance the Host stops (Thop.2108, MelP.2109), and Melibee, a prose treatise (catalogue genres: satire and treatise); Sir Gawain is a romance told in earnest, and the Gesta Romanorum moralised tales close to Melibee's counsel."
+    }
+  ],
+  "forms": {
+    "heroic_couplet": {
+      "compose": "heroic_couplet",
+      "reason": "The composer writes heroic couplets."
+    },
+    "rhyme_royal": {
+      "compose": "rhyme_royal",
+      "reason": "The composer writes rhyme-royal stanzas (ababbcc)."
+    },
+    "monk_stanza": {
+      "compose": "rhyme_royal",
+      "reason": "the composer has no templates for the Monk's eight-line stanza (ababbcbc), so it writes the nearest form it has, the seven-line rhyme-royal stanza (ababbcc) of the same decasyllabic line; the Monk's stanza is not followed"
+    },
+    "prose": {
+      "compose": "heroic_couplet",
+      "reason": "the composer writes verse only, so it writes heroic couplets, the form of most surviving tales; the prose of the surviving tale is not followed"
+    },
+    "tail_rhyme": {
+      "compose": "heroic_couplet",
+      "reason": "the composer has no tail-rhyme templates, and the Host stops Sir Thopas before it ends (Thop.2108; his words open the Prologue to Melibee at MelP.2109), so it writes heroic couplets, the form of most surviving tales; the tail-rhyme is not followed"
+    }
+  },
   "adaptations": [
     {
       "analogue": "piers-plowman-b",
@@ -1034,6 +2105,700 @@
           "gloss": "Moralisation: the emperor is read as Christ, the false knight as the fiend."
         }
       ]
+    },
+    {
+      "analogue": "sir-gawain",
+      "genre": "chivalric romance",
+      "fillers": {
+        "hero": [
+          "a knyght",
+          "a yong knyght",
+          "a gentil knyght"
+        ],
+        "place": [
+          "in Britayne",
+          "at Camelot",
+          "in Arthures hous"
+        ],
+        "trouble": [
+          "a strook",
+          "the axe",
+          "greet drede"
+        ],
+        "foe": [
+          "a grene knyght",
+          "the Grene Knyght"
+        ],
+        "helper": [
+          "a lord",
+          "a gentil lord"
+        ],
+        "deed": [
+          "kepe his trouthe",
+          "holde his biheste"
+        ],
+        "reward": [
+          "his lyf",
+          "a grene girdel"
+        ],
+        "virtue": [
+          "trewe",
+          "curteys",
+          "gentil"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A green knight comes to the king's hall at New Year."
+        },
+        {
+          "function": "hero",
+          "gloss": "A young knight takes up his challenge."
+        },
+        {
+          "function": "foe",
+          "gloss": "The green knight asks a blow for a blow, a year hence."
+        },
+        {
+          "function": "speech",
+          "gloss": "The knight is told to keep his word."
+        },
+        {
+          "function": "helper",
+          "gloss": "On his way a lord lodges him and offers an exchange of winnings."
+        },
+        {
+          "function": "test",
+          "gloss": "The lord's lady tempts him; he keeps his faith, all but a girdle."
+        },
+        {
+          "function": "reward",
+          "gloss": "At the green chapel he is only nicked, and keeps his life."
+        },
+        {
+          "function": "moral",
+          "gloss": "Keep your word, and own your fault."
+        }
+      ]
+    },
+    {
+      "analogue": "havelok",
+      "genre": "romance of the dispossessed heir",
+      "fillers": {
+        "hero": [
+          "a kinges sone",
+          "a yong prince",
+          "a yong knave"
+        ],
+        "place": [
+          "in Denemark",
+          "in Engelond"
+        ],
+        "trouble": [
+          "greet wrong",
+          "his fadres deeth",
+          "greet povertee"
+        ],
+        "foe": [
+          "a fals traytour",
+          "a fals stiward"
+        ],
+        "helper": [
+          "a fissher",
+          "a povre fissher"
+        ],
+        "deed": [
+          "swinke",
+          "bere burthens",
+          "swinke for his mete"
+        ],
+        "reward": [
+          "his lond",
+          "his crowne",
+          "his heritage"
+        ],
+        "virtue": [
+          "strong",
+          "trewe",
+          "meke"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A king dies and leaves his young son in a false guardian's keeping."
+        },
+        {
+          "function": "trouble",
+          "gloss": "The heir loses his father and his right."
+        },
+        {
+          "function": "foe",
+          "gloss": "The false guardian orders the child drowned."
+        },
+        {
+          "function": "helper",
+          "gloss": "A fisherman spares him and flees with him over the sea."
+        },
+        {
+          "function": "hero",
+          "gloss": "The heir grows up poor and strong, working for his bread."
+        },
+        {
+          "function": "test",
+          "gloss": "He keeps faith through his poverty."
+        },
+        {
+          "function": "turn",
+          "gloss": "His birth is shown and the traitor is undone."
+        },
+        {
+          "function": "reward",
+          "gloss": "He wins back his kingdom."
+        },
+        {
+          "function": "moral",
+          "gloss": "Truth comes to its right at last."
+        }
+      ]
+    },
+    {
+      "analogue": "floris",
+      "genre": "romance of lovers parted",
+      "fillers": {
+        "hero": [
+          "a kinges sone",
+          "a yong prince",
+          "a yong lovere"
+        ],
+        "place": [
+          "in Spayne",
+          "in a citee"
+        ],
+        "trouble": [
+          "greet love",
+          "his loves los",
+          "love-longinge"
+        ],
+        "foe": [
+          "a riche amyral",
+          "the amyral"
+        ],
+        "helper": [
+          "a porter",
+          "the porter"
+        ],
+        "deed": [
+          "pleye at the chesse",
+          "love his lady"
+        ],
+        "reward": [
+          "his love",
+          "his lady"
+        ],
+        "virtue": [
+          "trewe",
+          "curteys",
+          "hende"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A king's son and a captive's daughter grow up together."
+        },
+        {
+          "function": "hero",
+          "gloss": "He loves her truly."
+        },
+        {
+          "function": "trouble",
+          "gloss": "His parents sell her away, and he grieves."
+        },
+        {
+          "function": "helper",
+          "gloss": "A porter, won over at chess, helps him into the tower."
+        },
+        {
+          "function": "foe",
+          "gloss": "The emir who bought her finds the lovers together."
+        },
+        {
+          "function": "test",
+          "gloss": "Each offers to die for the other."
+        },
+        {
+          "function": "turn",
+          "gloss": "Their love moves the emir to pardon them."
+        },
+        {
+          "function": "reward",
+          "gloss": "The lovers are married."
+        },
+        {
+          "function": "moral",
+          "gloss": "True love is not lost."
+        }
+      ]
+    },
+    {
+      "analogue": "sir-orfeo",
+      "genre": "Breton lay",
+      "fillers": {
+        "hero": [
+          "a king",
+          "a gentil king",
+          "a harpour"
+        ],
+        "place": [
+          "in Engelond",
+          "in a citee"
+        ],
+        "trouble": [
+          "greet wo",
+          "his queenes los",
+          "his sorwe"
+        ],
+        "foe": [
+          "the king of fairye",
+          "the fairye king"
+        ],
+        "helper": [
+          "his stiward",
+          "a trewe stiward"
+        ],
+        "deed": [
+          "harpe",
+          "pleye on his harpe"
+        ],
+        "reward": [
+          "his queene",
+          "his wyf"
+        ],
+        "virtue": [
+          "trewe",
+          "pacient",
+          "meke"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A king who is a harper rules a fair land."
+        },
+        {
+          "function": "hero",
+          "gloss": "He harps better than any man."
+        },
+        {
+          "function": "foe",
+          "gloss": "The king of fairy carries off his queen."
+        },
+        {
+          "function": "trouble",
+          "gloss": "He leaves his kingdom and lives in the wilderness."
+        },
+        {
+          "function": "test",
+          "gloss": "He suffers years of hardship and keeps his love."
+        },
+        {
+          "function": "helper",
+          "gloss": "His harping wins him a hearing in the otherworld, and his steward keeps his kingdom."
+        },
+        {
+          "function": "turn",
+          "gloss": "The fairy king must keep his promise."
+        },
+        {
+          "function": "reward",
+          "gloss": "He leads his queen home and finds his steward true."
+        },
+        {
+          "function": "moral",
+          "gloss": "Patience and truth win back what is lost."
+        }
+      ]
+    },
+    {
+      "analogue": "dame-sirith",
+      "genre": "fabliau",
+      "fillers": {
+        "hero": [
+          "a clerk",
+          "a yong clerk",
+          "a sly clerk"
+        ],
+        "place": [
+          "in a toun",
+          "in Engelond"
+        ],
+        "trouble": [
+          "greet love",
+          "love-longinge",
+          "his folye"
+        ],
+        "foe": [
+          "the wyves daunger",
+          "hir daunger"
+        ],
+        "helper": [
+          "an old wyf",
+          "a wys old wyf"
+        ],
+        "deed": [
+          "wowe a wyf",
+          "speke faire"
+        ],
+        "reward": [
+          "his wil",
+          "his desyr"
+        ],
+        "virtue": [
+          "wys",
+          "war",
+          "sly"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A merchant goes on a journey and leaves his wife at home."
+        },
+        {
+          "function": "hero",
+          "gloss": "A clerk comes to woo her."
+        },
+        {
+          "function": "trouble",
+          "gloss": "He is sick with love."
+        },
+        {
+          "function": "foe",
+          "gloss": "She refuses him."
+        },
+        {
+          "function": "helper",
+          "gloss": "An old woman is paid to help him."
+        },
+        {
+          "function": "test",
+          "gloss": "She makes her dog weep with pepper and says it is a girl transformed."
+        },
+        {
+          "function": "turn",
+          "gloss": "The wife's refusal gives way to fear."
+        },
+        {
+          "function": "reward",
+          "gloss": "The clerk has his will."
+        },
+        {
+          "function": "moral",
+          "gloss": "Beware of old women's tales."
+        }
+      ]
+    },
+    {
+      "analogue": "reynard",
+      "genre": "beast fable",
+      "fillers": {
+        "hero": [
+          "a leoun",
+          "the king of bestes",
+          "a noble leoun"
+        ],
+        "place": [
+          "in a forest",
+          "in olde tyme"
+        ],
+        "trouble": [
+          "a pleynte",
+          "greet pleynte",
+          "greet wrong"
+        ],
+        "foe": [
+          "the fox",
+          "a fals fox"
+        ],
+        "helper": [
+          "the bere",
+          "a bere"
+        ],
+        "deed": [
+          "holde his court",
+          "kepe his lawe"
+        ],
+        "reward": [
+          "his right",
+          "his lawe"
+        ],
+        "virtue": [
+          "wys",
+          "war",
+          "rightful"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "The king of beasts holds his court."
+        },
+        {
+          "function": "hero",
+          "gloss": "He means to do every beast right."
+        },
+        {
+          "function": "trouble",
+          "gloss": "The beasts complain of wrongs."
+        },
+        {
+          "function": "foe",
+          "gloss": "The fox has done them all harm."
+        },
+        {
+          "function": "helper",
+          "gloss": "The bear is sent to summon the fox."
+        },
+        {
+          "function": "test",
+          "gloss": "The fox tricks the bear with honey in a split oak."
+        },
+        {
+          "function": "moral",
+          "gloss": "Beware a flatterer's fair words."
+        }
+      ]
+    },
+    {
+      "analogue": "golden-legend-eustace",
+      "genre": "saint's life",
+      "fillers": {
+        "hero": [
+          "a knyght",
+          "a Romayn knyght",
+          "a worthy knyght"
+        ],
+        "place": [
+          "in Rome",
+          "in olde Rome"
+        ],
+        "trouble": [
+          "greet los",
+          "povertee",
+          "greet wo"
+        ],
+        "foe": [
+          "a fals shipman",
+          "a shipman"
+        ],
+        "helper": [
+          "an hert",
+          "a whyt hert"
+        ],
+        "deed": [
+          "hunte",
+          "serve God"
+        ],
+        "reward": [
+          "his wyf",
+          "Goddes grace"
+        ],
+        "virtue": [
+          "pacient",
+          "trewe",
+          "meke"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A Roman captain lives in honour."
+        },
+        {
+          "function": "hero",
+          "gloss": "He is just and merciful, though not yet a Christian."
+        },
+        {
+          "function": "helper",
+          "gloss": "A stag he hunts bears the crucified Christ between its antlers."
+        },
+        {
+          "function": "trouble",
+          "gloss": "Baptised, he loses all his goods."
+        },
+        {
+          "function": "foe",
+          "gloss": "A shipmaster seizes his wife."
+        },
+        {
+          "function": "test",
+          "gloss": "He loses his sons too, and works as a hired man, and keeps his faith."
+        },
+        {
+          "function": "turn",
+          "gloss": "He is recalled to command."
+        },
+        {
+          "function": "reward",
+          "gloss": "He finds his wife and sons again."
+        },
+        {
+          "function": "moral",
+          "gloss": "Patience in loss is rewarded by God."
+        }
+      ]
+    },
+    {
+      "analogue": "golden-legend-theophilus",
+      "genre": "miracle of the Virgin",
+      "fillers": {
+        "hero": [
+          "a clerk",
+          "a worthy clerk",
+          "a preest"
+        ],
+        "place": [
+          "in a citee",
+          "in olde tyme"
+        ],
+        "trouble": [
+          "greet wo",
+          "despeir",
+          "greet los"
+        ],
+        "foe": [
+          "the feend",
+          "the false feend"
+        ],
+        "helper": [
+          "Oure Lady",
+          "Cristes moder"
+        ],
+        "deed": [
+          "serve his bisshop",
+          "serve Oure Lady"
+        ],
+        "reward": [
+          "mercy",
+          "Goddes grace"
+        ],
+        "virtue": [
+          "meke",
+          "trewe",
+          "good"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A churchman serves his bishop well."
+        },
+        {
+          "function": "hero",
+          "gloss": "He is humble and good."
+        },
+        {
+          "function": "trouble",
+          "gloss": "He loses his office and falls into despair."
+        },
+        {
+          "function": "foe",
+          "gloss": "He binds himself to the devil by a written charter."
+        },
+        {
+          "function": "helper",
+          "gloss": "Repenting, he prays to the Virgin."
+        },
+        {
+          "function": "speech",
+          "gloss": "She bids him trust in mercy."
+        },
+        {
+          "function": "turn",
+          "gloss": "She takes the charter back from the devil."
+        },
+        {
+          "function": "reward",
+          "gloss": "He confesses and dies forgiven."
+        },
+        {
+          "function": "moral",
+          "gloss": "No sinner should despair of mercy."
+        }
+      ]
+    },
+    {
+      "analogue": "fall-of-princes",
+      "genre": "tragedy of Fortune",
+      "fillers": {
+        "hero": [
+          "a mighty king",
+          "a prince",
+          "a riche king"
+        ],
+        "place": [
+          "in olde tyme",
+          "in a regne"
+        ],
+        "trouble": [
+          "Fortune",
+          "greet meschaunce",
+          "his fal"
+        ],
+        "foe": [
+          "his pryde",
+          "his owene pryde"
+        ],
+        "helper": [
+          "a wys clerk",
+          "a prophete"
+        ],
+        "deed": [
+          "governe his regne",
+          "lede his host"
+        ],
+        "reward": [
+          "his ende",
+          "his fal"
+        ],
+        "virtue": [
+          "meke",
+          "wys",
+          "war"
+        ]
+      },
+      "beats": [
+        {
+          "function": "opening",
+          "gloss": "A king rises high in Fortune's favour."
+        },
+        {
+          "function": "hero",
+          "gloss": "He rules a great realm."
+        },
+        {
+          "function": "foe",
+          "gloss": "Pride takes hold of him."
+        },
+        {
+          "function": "helper",
+          "gloss": "A wise man warns him."
+        },
+        {
+          "function": "speech",
+          "gloss": "The warning: be humble."
+        },
+        {
+          "function": "trouble",
+          "gloss": "Fortune turns and he falls."
+        },
+        {
+          "function": "moral",
+          "gloss": "Trust not in Fortune; be humble."
+        }
+      ]
     }
   ],
   "templates": [
@@ -1323,6 +3088,435 @@
       "lines": [
         "My tale is doon; I can [namore|no more] seye;",
         "Now lat another telle upon the weye."
+      ]
+    },
+    {
+      "id": "prologue-told-6",
+      "function": "prologue",
+      "scope": "told",
+      "lines": [
+        "This {teller} [tho |]bigan [anoon |]to seye,",
+        "[That was |Which was |]{trait}[, as we riden| as we ryde| ryding|,] [upon|by] the weye:"
+      ]
+    },
+    {
+      "id": "prologue-told-5",
+      "function": "prologue",
+      "scope": "told",
+      "lines": [
+        "[Than |]oure Hoste [bad|preyde] [the|this] {teller} [for |]to seye,",
+        "[That was |Which was |]{trait}[, as we riden| as we ryde| ryding|,] [upon|by] the weye:"
+      ]
+    },
+    {
+      "id": "prologue-told-4",
+      "function": "prologue",
+      "scope": "told",
+      "lines": [
+        "[Than |And than |]oure [goode |]Hoste [gan|bigan] [this|the] {teller} [for |]to preye,",
+        "[That was |Which was |]{trait}[, as we riden| as we ryde| ryding|,] [upon|by] the weye:"
+      ]
+    },
+    {
+      "id": "prologue-told-1",
+      "function": "prologue",
+      "scope": "told",
+      "lines": [
+        "[Than |]oure Hoste [gan|bigan] [another tale|a tale] [to |]preye;",
+        "And [this|the] {teller}, [that was |]{trait}, [gan|bigan] seye:"
+      ]
+    },
+    {
+      "id": "prologue-told-2",
+      "function": "prologue",
+      "scope": "told",
+      "lines": [
+        "Whan [that |]oure Hoste [hadde |]herd the tale [y-|]doon,",
+        "[This|The] {teller}, [that was |]{trait}, [bigan|gan] to speke [right |]anoon."
+      ]
+    },
+    {
+      "id": "prologue-told-3",
+      "function": "prologue",
+      "scope": "told",
+      "lines": [
+        "[Than |]oure Hoste [loked|lokede] on this {teller} [tho|than],",
+        "[That was |]{trait}, and [bad|preyde] [it |]telle [er we|ere we] [ferther |]go."
+      ]
+    },
+    {
+      "id": "prologue-rr-1",
+      "function": "prologue",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[Oure|The] Hoste [tho |][gan|bigan] [this|the] {teller} [for |]to preye",
+        "To telle [us |]another tale [right |]anoon;",
+        "[That was |Which was |]{trait}, and [gan|bigan] [anoon |]to seye:",
+        "\"Sires, [sith|syn] [that |]my [firste |]tale is doon and goon,",
+        "Yet wol I telle another [right |]as soone;",
+        "[And |]taketh it in gree, [al |]my sentence,",
+        "For I wol speke it [al |]with reverence.\""
+      ]
+    },
+    {
+      "id": "prologue-rr-2",
+      "function": "prologue",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "Whan [that |]oure Hoste [hadde |]seyd [right |]as him leste,",
+        "He [gan|bigan] to loke upon this {teller} [tho|than],",
+        "[That was |Which was |]{trait}, and preyde [it |]of the beste",
+        "To telle a tale [newe |]er that we ferther go.",
+        "\"[Gladly|Blithely],\" quod [this|the] {teller}, \"[that |]I wol do;",
+        "Though my tale [be|is] nat of greet plesaunce,",
+        "Yet taketh it [now |]in [good |]acceptaunce.\""
+      ]
+    },
+    {
+      "id": "prologue-rr-3",
+      "function": "prologue",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "This {teller} [tho |]bigan [anoon |]to seye,",
+        "[That was |Which was |]{trait}, [in this|in that|in] place:",
+        "\"Sires, [now |]herkneth what I [wol|shal] yow preye,",
+        "And herkneth me [a while |]of youre grace;",
+        "[My|A] tale [shal|wol] I telle [yow |]in [litel|short] space;",
+        "And taketh it in gree, [al |]my sentence,",
+        "For I wol speke it [al |]with reverence.\""
+      ]
+    },
+    {
+      "id": "opening-rr-1",
+      "function": "opening",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[Whilom |]{place}, as [olde|thise olde|the] bokes telle,",
+        "Ther [dwelte|lyved|was] {hero}, [a man |]of greet bountee,",
+        "[That|Which] was [wel |]loved of [alle |]folk that ther dwelle;",
+        "Of worldly good [ful |]litel thing hadde he,",
+        "But he was ful of vertu and pitee;",
+        "And in his herte he dradde God [ful |]moost,",
+        "And served Him with al his myght and goost."
+      ]
+    },
+    {
+      "id": "opening-rr-2",
+      "function": "opening",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[Now |]herkneth, lordinges, [herkneth, |]I yow preye,",
+        "Of {hero}[, that whilom was ful| that whilom was| that was ful| that was|] of fame:",
+        "{place} [he dwelte|dwelte he|he was], as I [dar wel |]seye,",
+        "And al the folk [ther |]knewe [wel |]his name;",
+        "In word ne dede was in him no blame;",
+        "And as the bokes [olde |]of him recorde,",
+        "He was a man of [good and |]trewe acorde."
+      ]
+    },
+    {
+      "id": "hero-rr-1",
+      "function": "hero",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[This man|He] was [ever |]{virtue} [of herte |]in al his lyf,",
+        "And lyved [ay |]in pees and [in |]honestee;",
+        "[He koude|Wel koude he|He kan] {deed} [wel |][right |]withouten stryf,",
+        "And never was he founde in vanitee;",
+        "Ful trewe he was, and of greet charitee,",
+        "And to the povre he yaf [ful |]of his good,",
+        "As he that [wel |]his Goddes lore understood."
+      ]
+    },
+    {
+      "id": "hero-rr-2",
+      "function": "hero",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[Ful wel|Wel] he koude {deed} [by the|al the|al] day,",
+        "And {virtue} was he, [sothly|trewely], as I gesse;",
+        "He nolde no wight harme in deed ne say,",
+        "But lyved [ever |]in [greet |]mekenesse;",
+        "In him was no pryde ne doublenesse;",
+        "And alle men that knewe him loved him wel,",
+        "For he was [trewe|stedefast] as [is |]the steel."
+      ]
+    },
+    {
+      "id": "trouble-rr-1",
+      "function": "trouble",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[But so|So] bifel [that |]{trouble} [cam|fil] him to,",
+        "That al his joye turned to distresse,",
+        "That he ne wiste what was best to do,",
+        "So was he bistad in hevinesse;",
+        "Allas! who may [telle|seye] his wrecchednesse?",
+        "He wepte and syked, and [ofte |]he [gan|bigan] to crye",
+        "To God for mercy, lest he sholde dye."
+      ]
+    },
+    {
+      "id": "trouble-rr-2",
+      "function": "trouble",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[Allas! |]{trouble} on him fil [so|ful] sore,",
+        "That of his joye him lafte but a lyte;",
+        "And day by day his sorwe wex [the |]more,",
+        "Ne mete ne reste him myghte delyte;",
+        "[So|Thus] Fortune gan him [for |]to smyte,",
+        "That in this world he nadde freend ne brother",
+        "That wolde him helpe, neither oon ne other."
+      ]
+    },
+    {
+      "id": "foe-rr-1",
+      "function": "foe",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[And |]on a day {foe} [him|with him] mette,",
+        "That was ful of malice and envye,",
+        "[That|And] on his harm [his|al his] herte hadde sette,",
+        "And thoughte [for |]to doon him vileinye;",
+        "With [many a |]fals word and flaterye",
+        "It [gan|bigan] to [plese|glose] him and to feyne,",
+        "But in his herte it mente him harm and peyne."
+      ]
+    },
+    {
+      "id": "foe-rr-2",
+      "function": "foe",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[Than |]cam {foe} with [a |]fals visage,",
+        "That koude [wel |]bothe flatere and feyne,",
+        "And thoghte to doon him harm and damage,",
+        "And for to bringe him [into|in] sorwe and peyne;",
+        "Allas! what helpeth it [for |]to pleyne?",
+        "For wikked folk ben redy to do wo,",
+        "And so it fil to him [ful |]sone also."
+      ]
+    },
+    {
+      "id": "helper-rr-1",
+      "function": "helper",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "Than cam {helper} [ridinge |ryding |]by the weye,",
+        "That saugh his wo, and rewed on his cas,",
+        "And to him spak, and thus [he gan|bigan] to seye:",
+        "\"Be glad, and thank God of his grete grace,",
+        "For I wol helpe thee [right |]in this place.\"",
+        "And so he dide, as I shal yow telle,",
+        "And bigan his sorwe for to quelle."
+      ]
+    },
+    {
+      "id": "helper-rr-2",
+      "function": "helper",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[By grace of God|By Goddes grace] {helper} [right |][tho |][ther |than |]was,",
+        "That herde of his compleynt and his distresse,",
+        "And hadde [greet |]pitee of his [hevy |]cas,",
+        "And him conforted in his hevinesse;",
+        "And with [greet |]wisdom and gentillesse",
+        "It shewed him how that he sholde do,",
+        "That he sholde be quit of al his wo."
+      ]
+    },
+    {
+      "id": "speech-rr-1",
+      "function": "speech",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "\"Be {virtue}[ ever| ay|],\" quod he, \"and [dred|drede] thee [right |]noght;",
+        "For God is [ever |]redy for to socoure",
+        "Hem that [han|hath] [ever |]in trouthe [ful |]wel wroght;",
+        "And if thou suffre [now |]this sorwe and stoure,",
+        "Thou shalt have joye [right |]in a litel houre;",
+        "For after wo comth blisse, as men may see,",
+        "As after reyn the sonne [cometh|comth], pardee.\""
+      ]
+    },
+    {
+      "id": "speech-rr-2",
+      "function": "speech",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "\"Thou shalt nat faile [if|so] thou be [ay |]trewe;",
+        "Kepe thy trouthe, and dred thee nat at al,",
+        "For after this shal come blisse newe;",
+        "And God shal kepe thee [ever |]from every thral.",
+        "[And |]be [thou |]{virtue} [alwey|ay], what so [that |]bifal;",
+        "For he that is [ay |]{virtue} unto the ende",
+        "[Shal|He shal] have his mede, [and |]God [wol |]him grace sende.\""
+      ]
+    },
+    {
+      "id": "test-rr-1",
+      "function": "test",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "Thus was he preved, as gold [is |]in the fyr,",
+        "And [ever|alwey] he kepte his trewe entente;",
+        "He chaunged nat his herte ne desyr",
+        "For al the sorwe that God [him |]hadde sent[e|];",
+        "Of his good trouthe he nolde [nat |]repente,",
+        "But as a man ful stedefast and wys,",
+        "He took it in pacience, I devys."
+      ]
+    },
+    {
+      "id": "test-rr-2",
+      "function": "test",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[Ful |]longe [tyme |]he suffred {trouble} and wo,",
+        "And many a sharp assay [ful |]hard to bere;",
+        "And yet his trouthe he nolde nat forgo",
+        "For al the peyne [ne|nor] for [al |]the fere;",
+        "Swich stedefast herte was in him there,",
+        "That for no wo [ne|nor] for no [wikked |]chaunce",
+        "He nolde chaunge his trewe governaunce."
+      ]
+    },
+    {
+      "id": "turn-rr-1",
+      "function": "turn",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "But atte laste, as [that |]God [wolde |][that |]it were,",
+        "Al his sorwe was turned [into|in] blisse;",
+        "{foe} [was shent and fledde|fledde awey|fledde] for fere,",
+        "And so it fil, God woot, ful wel ywis;",
+        "For trouthe is ay the beste, [and |]so it is;",
+        "And the folk that herde of this aventure",
+        "Thanked God of His grace and of His cure."
+      ]
+    },
+    {
+      "id": "turn-rr-2",
+      "function": "turn",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "But [atte laste |]Fortune [tho |]turned [hir|the] whele,",
+        "That er was [ful |]contrarie and unkinde,",
+        "And chaunged [for him |]al his wo to wele;",
+        "[And |]{foe} was [shent and |]left behinde,",
+        "Right as a man that is deef and blinde;",
+        "For God wol nat that trouthe be [ay |]oppressed,",
+        "But at the laste it shal be [wel |]redressed."
+      ]
+    },
+    {
+      "id": "reward-rr-1",
+      "function": "reward",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[And |]{reward} was yeven him therfore,",
+        "As it was skile, for al his bountee;",
+        "And lyved after in joye evermore,",
+        "In greet reste and in greet prosperitee,",
+        "With greet honour dwelling in his contree;",
+        "And at his ende his soule to God wente,",
+        "Ther as God is, that blisse hath to us sente."
+      ]
+    },
+    {
+      "id": "reward-rr-2",
+      "function": "reward",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "Thus hadde he {reward} [right |]at [the|his] [laste |]ende,",
+        "As he deserved hadde by his lyf,",
+        "As God to trewe folk wol ofte sende,",
+        "That kepen hem [ever |]from synne and [from |]stryf;",
+        "And longe he lyved after with his wyf",
+        "In joye and reste, as I yow [dar |]seye,",
+        "And God him broghte to blisse at his weye."
+      ]
+    },
+    {
+      "id": "moral-rr-1",
+      "function": "moral",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "Lo, lordinges, by this tale [may |]ye see",
+        "How God wol helpe alle [hem |]that ben trewe;",
+        "[And |]{virtue} folk ben [ay|evere] in Goddes gree;",
+        "Therfore I rede yow your lyf renewe,",
+        "And vyces for to flee and eschewe;",
+        "For he that is stedefast to the ende,",
+        "To him wol God His grace and mede sende."
+      ]
+    },
+    {
+      "id": "moral-rr-2",
+      "function": "moral",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[Now, goode men|Now, lordinges|Lordinges], [I preye yow, |]taketh hede:",
+        "Beth {virtue} [alwey|ay] in word and [eek |]in werke;",
+        "For God wol quyte [every|ech] man after his dede,",
+        "Bothe the lewed man and [eek |]the clerke;",
+        "Ther is no thing so privee ne so derke",
+        "That it ne shal be knowe at the laste;",
+        "Beth trewe, and holdeth ay your trouthe faste."
+      ]
+    },
+    {
+      "id": "close-rr-1",
+      "function": "close",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "[And |]thus [endeth|is ended] my tale, as I yow highte;",
+        "I preye God that He yow kepe and spede,",
+        "And bringe us alle to hevene [that is |]brighte,",
+        "Ther joye is and reste withouten drede;",
+        "And now lat [another|som oother] telle, as is [the |]nede,",
+        "For I have told al that I kan seye;",
+        "God kepe yow that ryden by the weye."
+      ]
+    },
+    {
+      "id": "close-rr-2",
+      "function": "close",
+      "form": "rhyme_royal",
+      "scope": "told",
+      "lines": [
+        "Now have I told [my tale|], and I am do;",
+        "And if ther be ought that may yow displese,",
+        "Wyte it nat me, for I mente it nat so;",
+        "And if ther be ought that may yow plese,",
+        "Thanketh [God|Crist] that sente yow this ese;",
+        "And God us bringe [alle |]ther [as |]we shul go,",
+        "And kepe yow alle fro synne and wo."
       ]
     }
   ]

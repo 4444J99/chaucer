@@ -1,16 +1,22 @@
-"""Reconstruction pipeline, step 2: compose a labelled draft for a pilgrim who has no tale.
+"""Reconstruction pipeline, step 2: compose a labelled draft for any missing slot.
 
-For one missing slot of a pilgrim with no surviving tale, :func:`reconstruct_tale`
+For one missing slot of the Host's plan, :func:`reconstruct_tale`
 
-1. assembles the evidence (:func:`dossier`): the pilgrim's General Prologue portrait quoted from
+1. assembles the evidence (:func:`dossier`): the teller's General Prologue portrait quoted from
    the corpus, the portrait lines the draft draws on, every other corpus line that names the
-   pilgrim, what the data records about links between tales, and the public-domain analogues
-   chosen for the pilgrim, each with its edition and what was not checked;
+   teller, what is known about links between tales, and the public-domain analogues chosen for
+   the teller, each with its edition and what was not checked. For a teller with a surviving tale
+   it also cites that tale by its range in the committed corpus text, the other parts of that
+   text (the prologues and links, by range), and the tale's entries in
+   ``data/sources_analogues.json``;
 2. plans a tale (:func:`plan_tale`): the analogue for this slot gives the beats, framed by a
-   prologue drawn from the portrait and a closing couplet;
-3. composes a draft (:func:`compose`): each beat is one couplet, filled from templates in
-   ``data/composition.json`` and chosen, deterministically, as the first combination whose two
-   lines both pass the final -e scansion validator;
+   prologue drawn from the portrait and a close. The verse form follows the teller's surviving
+   tale where the composer writes that form (heroic couplet or rhyme royal); otherwise the
+   ``forms`` table of the composition data names the form used instead and why, and the plan
+   records both;
+3. composes a draft (:func:`compose`): each beat is one couplet or one rhyme-royal stanza, filled
+   from templates in ``data/composition.json`` and chosen, deterministically, as the first
+   combination whose lines all pass the final -e scansion validator;
 4. writes the draft as a reconstruction file and scores it with
    :func:`chaucer.reconstruct.check_reconstruction`, the same gate any reconstruction must pass,
    and with :func:`chaucer.validation.validate_passage` (metre, final -e, rhyme, vocabulary,
@@ -30,13 +36,14 @@ import hashlib
 import itertools
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
 from typing import Any
 
 from . import validation
-from .corpus import CorpusLine
+from .corpus import CorpusLine, parse_corpus, part_of, runs
+from .corpus import _parse as _parse_rows
 from .middle_english import Lexicon, scan_line, validate
 from .orders import TaleOrderCatalogue
 from .reconstruct import (
@@ -44,11 +51,13 @@ from .reconstruct import (
     ReconstructionData,
     ReconstructionError,
     Slot,
+    Teller,
     check_reconstruction,
     portrait_lines,
     slot_form,
     verify_against_corpus,
 )
+from .sources import SourcesData, load_sources_data
 
 SCHEMA = "chaucer.composition/1"
 DRAFT_SCHEMA = "chaucer.reconstruction-draft/1"
@@ -68,6 +77,12 @@ FUNCTIONS = (
     "close",
 )
 FILLER_SLOTS = ("hero", "place", "trouble", "foe", "helper", "deed", "reward", "virtue")
+COUPLET_FORM = "heroic_couplet"
+# The verse forms the composer writes, and the lines in one template (a couplet or a stanza).
+COMPOSED_FORMS = {COUPLET_FORM: 2, "rhyme_royal": 7}
+# Who a template serves: every teller, or only tellers who have already told a tale (a
+# ``told`` prologue says so). A teller with a surviving tale opens with a ``told`` prologue.
+SCOPES = ("any", "told")
 _FIELD = re.compile(r"\{(\w+)\}")
 _CHOICE = re.compile(r"\[([^\[\]]*)\]")
 MAX_COMBINATIONS = 20000
@@ -114,6 +129,38 @@ class PilgrimProfile:
 
 
 @dataclass(frozen=True)
+class TaleRange:
+    """A surviving tale's lines in one committed corpus text (``corpus/<text>.txt``)."""
+
+    work: str
+    text: str
+    start: str
+    end: str
+
+    @property
+    def source_id(self) -> str:
+        """The source id a reconstruction cites it by: ``<text>:<start>-<end>``."""
+        return f"{self.text}:{self.start}-{self.end}"
+
+
+@dataclass(frozen=True)
+class TellerProfile(PilgrimProfile):
+    """Evidence and composition settings for a teller who has a surviving tale."""
+
+    tales: tuple[TaleRange, ...]
+    choice: str
+
+
+@dataclass(frozen=True)
+class FormChoice:
+    """The form the composer writes for a teller whose surviving tale is in ``recorded``."""
+
+    recorded: str
+    composed: str
+    reason: str
+
+
+@dataclass(frozen=True)
 class Beat:
     """One step of an analogue's plot, rendered as one couplet."""
 
@@ -133,11 +180,13 @@ class Adaptation:
 
 @dataclass(frozen=True)
 class Template:
-    """A couplet with ``{field}`` slots and ``[a|b]`` choices; the rhyme words are fixed."""
+    """A couplet or stanza with ``{field}`` slots and ``[a|b]`` choices; rhyme words are fixed."""
 
     id: str
     function: str
-    lines: tuple[str, str]
+    lines: tuple[str, ...]
+    form: str = COUPLET_FORM
+    scope: str = "any"
 
 
 @dataclass(frozen=True)
@@ -150,6 +199,14 @@ class CompositionData:
     adaptations: dict[str, Adaptation]
     templates: tuple[Template, ...]
     sha256: str
+    tellers: dict[int, TellerProfile] = field(default_factory=dict)
+    forms: dict[str, FormChoice] = field(default_factory=dict)
+
+    def profile(self, gp_order: int | None) -> PilgrimProfile | None:
+        """The profile of the teller at ``gp_order``, with a surviving tale or not."""
+        if gp_order is None:
+            return None
+        return self.pilgrims.get(gp_order) or self.tellers.get(gp_order)
 
 
 # --------------------------------------------------------------------------- loading
@@ -212,14 +269,8 @@ def validate_composition(
     # Pilgrims the composer may serve: in the catalogue with no surviving tale, not the Host.
     taleless = {p.gp_order: p.pilgrim for p in catalogue.unassigned_pilgrims}
     taleless.pop(data.host_gp_order, None)
-    pilgrims: dict[int, PilgrimProfile] = {}
-    for n, p in enumerate(_objects(raw, "pilgrims", "data")):
-        where = f"pilgrims[{n}]"
-        order = p.get("gp_order")
-        if not isinstance(order, int) or isinstance(order, bool) or order not in taleless:
-            raise CompositionError(f"{where}.gp_order must be a pilgrim with no surviving tale")
-        if order in pilgrims:
-            raise CompositionError(f"{where}: duplicate gp_order {order}")
+
+    def profile_fields(p: dict[str, Any], where: str) -> tuple[Any, ...]:
         traits = []
         for k, t in enumerate(_objects(p, "traits", where)):
             tw = f"{where}.traits[{k}]"
@@ -228,23 +279,79 @@ def validate_composition(
         for aid in ids:
             if aid not in analogues:
                 raise CompositionError(f"{where}: unknown analogue {aid!r}")
-        pilgrims[order] = PilgrimProfile(
-            order, _s(p, "teller", where), _s(p, "mention", where), tuple(traits), ids,
-            _s(p, "links", where),
-        )  # fmt: skip
+        return _s(p, "teller", where), _s(p, "mention", where), tuple(traits), ids
+
+    pilgrims: dict[int, PilgrimProfile] = {}
+    for n, p in enumerate(_objects(raw, "pilgrims", "data")):
+        where = f"pilgrims[{n}]"
+        order = p.get("gp_order")
+        if not isinstance(order, int) or isinstance(order, bool) or order not in taleless:
+            raise CompositionError(f"{where}.gp_order must be a pilgrim with no surviving tale")
+        if order in pilgrims:
+            raise CompositionError(f"{where}: duplicate gp_order {order}")
+        pilgrims[order] = PilgrimProfile(order, *profile_fields(p, where), _s(p, "links", where))
     if missing := sorted(set(taleless) - set(pilgrims)):
         raise CompositionError(f"no pilgrim profile for gp_order {missing}")
+
+    # Tellers with a surviving tale (General Prologue pilgrims only; not the Host).
+    told: dict[int, set[str]] = {}
+    for work in catalogue.works.values():
+        if work.kind == "tale" and work.gp_order is not None:
+            told.setdefault(work.gp_order, set()).add(work.id)
+    told.pop(data.host_gp_order, None)
+    tellers: dict[int, TellerProfile] = {}
+    for n, p in enumerate(_objects(raw, "tellers", "data")):
+        where = f"tellers[{n}]"
+        order = p.get("gp_order")
+        if not isinstance(order, int) or isinstance(order, bool) or order not in told:
+            raise CompositionError(f"{where}.gp_order must be a pilgrim with a surviving tale")
+        if order in tellers:
+            raise CompositionError(f"{where}: duplicate gp_order {order}")
+        if order not in data.portraits:
+            raise CompositionError(f"{where}: gp_order {order} has no portrait in the data")
+        ranges = []
+        for k, t in enumerate(_objects(p, "tales", where)):
+            tw = f"{where}.tales[{k}]"
+            ranges.append(
+                TaleRange(
+                    _s(t, "work", tw), _s(t, "text", tw), _s(t, "start", tw), _s(t, "end", tw)
+                )
+            )
+        if sorted(r.work for r in ranges) != sorted(told[order]):
+            raise CompositionError(
+                f"{where}.tales must cite exactly the surviving tales {sorted(told[order])}"
+            )
+        links = (
+            "The links are read from the committed corpus: every part of the text(s) holding "
+            + ", ".join(r.work for r in ranges)
+            + " other than the tale itself, each cited by its range."
+        )
+        tellers[order] = TellerProfile(
+            order, *profile_fields(p, where), links, tuple(ranges), _s(p, "choice", where)
+        )
+    if missing := sorted(set(told) - set(tellers)):
+        raise CompositionError(f"no teller profile for gp_order {missing}")
 
     templates: list[Template] = []
     for n, t in enumerate(_objects(raw, "templates", "data")):
         where = f"templates[{n}]"
         lines = _strings(t, "lines", where)
         function = _s(t, "function", where)
-        if len(lines) != 2:
-            raise CompositionError(f"{where}: a template is one couplet (two lines)")
+        form = t.get("form", COUPLET_FORM)
+        if form not in COMPOSED_FORMS:
+            raise CompositionError(f"{where}.form must be one of {sorted(COMPOSED_FORMS)}")
+        if len(lines) != COMPOSED_FORMS[form]:
+            raise CompositionError(
+                f"{where}: a {form} template is one couplet (two lines)"
+                if form == COUPLET_FORM
+                else f"{where}: a {form} template is one stanza ({COMPOSED_FORMS[form]} lines)"
+            )
         if function not in FUNCTIONS:
             raise CompositionError(f"{where}.function must be one of {FUNCTIONS}")
-        template = Template(_s(t, "id", where), function, (lines[0], lines[1]))
+        scope = t.get("scope", "any")
+        if scope not in SCOPES:
+            raise CompositionError(f"{where}.scope must be one of {SCOPES}")
+        template = Template(_s(t, "id", where), function, tuple(lines), form, scope)
         allowed = {"teller", "trait"} if function == "prologue" else set(FILLER_SLOTS)
         if unknown := sorted(template_fields(template) - allowed):
             raise CompositionError(f"{where}: unknown fields {unknown}")
@@ -257,6 +364,33 @@ def validate_composition(
     have = {t.function for t in templates}
     if missing_fn := [f for f in ("prologue", "close") if f not in have]:
         raise CompositionError(f"no template for {missing_fn}")
+
+    # The form written for each verse form a surviving tale is in.
+    forms: dict[str, FormChoice] = {}
+    raw_forms = raw.get("forms")
+    if not isinstance(raw_forms, dict):
+        raise CompositionError("data.forms must map each recorded verse form to a choice")
+    recorded = {w.verse_form for w in catalogue.works.values() if w.kind == "tale"}
+    if missing_forms := sorted(recorded - set(raw_forms)):
+        raise CompositionError(f"data.forms gives no choice for {missing_forms}")
+    for name, choice in sorted(raw_forms.items()):
+        where = f"forms.{name}"
+        composed = _s(choice, "compose", where)
+        if composed not in COMPOSED_FORMS:
+            raise CompositionError(f"{where}.compose must be one of {sorted(COMPOSED_FORMS)}")
+        if name in COMPOSED_FORMS and composed != name:
+            raise CompositionError(f"{where}: the composer writes {name}, so it follows it")
+        forms[name] = FormChoice(name, composed, _s(choice, "reason", where))
+    for composed in sorted({c.composed for c in forms.values()} | {COUPLET_FORM}):
+        for function in ("prologue", "close"):
+            if not any(t.form == composed and t.function == function for t in templates):
+                raise CompositionError(f"no {composed} template for {function}")
+        if not any(
+            t.form == composed and t.function == "prologue" and t.scope == "told" for t in templates
+        ):
+            raise CompositionError(f"no {composed} prologue template with scope 'told'")
+    if any(t.form != COUPLET_FORM and t.scope != "told" for t in templates):
+        raise CompositionError("only tellers with a surviving tale get stanzas: scope 'told'")
 
     adaptations: dict[str, Adaptation] = {}
     for n, a in enumerate(_objects(raw, "adaptations", "data")):
@@ -274,9 +408,12 @@ def validate_composition(
             function = _s(b, "function", bw)
             if function in ("prologue", "close") or function not in have:
                 raise CompositionError(f"{bw}.function {function!r} has no template")
+            for composed in sorted({c.composed for c in forms.values()} | {COUPLET_FORM}):
+                if not any(t.form == composed and t.function == function for t in templates):
+                    raise CompositionError(f"{bw}.function {function!r} has no {composed} template")
             beats.append(Beat(function, _s(b, "gloss", bw)))
         adaptations[aid] = Adaptation(aid, _s(a, "genre", where), fillers, tuple(beats))
-    for profile in pilgrims.values():
+    for profile in [*pilgrims.values(), *tellers.values()]:
         for aid in profile.analogues:
             if aid not in adaptations:
                 raise CompositionError(f"analogue {aid!r} has no adaptation")
@@ -287,6 +424,8 @@ def validate_composition(
         adaptations,
         tuple(templates),
         hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        tellers,
+        forms,
     )
 
 
@@ -302,14 +441,40 @@ def load_composition(
 
 
 def analogue_sources(comp: CompositionData) -> dict[str, str]:
-    """``analogue:<id>`` source ids and their edition citations, for the checker."""
-    return {ANALOGUE_PREFIX + a.id: a.edition for a in comp.analogues.values()}
+    """Source ids the composer cites beyond the catalogue and the General Prologue, for the
+    checker: ``analogue:<id>`` with its edition, and each surviving tale's corpus range
+    (``<text>:<start>-<end>``, a committed corpus text) with what it is."""
+    out = {ANALOGUE_PREFIX + a.id: a.edition for a in comp.analogues.values()}
+    for profile in comp.tellers.values():
+        for tale in profile.tales:
+            out[tale.source_id] = (
+                f"{tale.work}: lines {tale.start}-{tale.end} of corpus/{tale.text}.txt"
+            )
+    return out
+
+
+def verify_tale_ranges(comp: CompositionData, texts: dict[str, list[CorpusLine]]) -> None:
+    """Raise unless every surviving tale's range is a run of lines in its committed text."""
+    for profile in comp.tellers.values():
+        for tale in profile.tales:
+            if tale.text not in texts:
+                raise CompositionError(f"{tale.work}: corpus text {tale.text!r} is not loaded")
+            refs = [line.ref for line in texts[tale.text]]
+            if tale.start not in refs or tale.end not in refs:
+                raise CompositionError(f"{tale.source_id}: not a range of corpus/{tale.text}.txt")
+            if refs.index(tale.end) < refs.index(tale.start):
+                raise CompositionError(f"{tale.source_id}: the range ends before it starts")
+
+
+def tale_texts(comp: CompositionData) -> list[str]:
+    """The committed corpus texts (file stems) the tellers' surviving tales are cited in."""
+    return sorted({t.text for p in comp.tellers.values() for t in p.tales})
 
 
 def verify_traits(comp: CompositionData, lines: list[CorpusLine]) -> None:
     """Raise unless every trait line exists in the corpus and contains its quoted word."""
     by_ref = {line.ref: line.text for line in lines}
-    for profile in comp.pilgrims.values():
+    for profile in [*comp.pilgrims.values(), *comp.tellers.values()]:
         for trait in profile.traits:
             text = by_ref.get(trait.ref)
             if text is None or trait.quote not in text:
@@ -337,6 +502,90 @@ def _span(data: ReconstructionData, start: str, end: str) -> str:
     return f"{data.corpus_id}:{start}" if start == end else f"{data.corpus_id}:{start}-{end}"
 
 
+def load_texts(corpus_dir: Path, stems: list[str]) -> dict[str, list[CorpusLine]]:
+    """Every row (verse and prose) of each committed corpus text named, in file order."""
+    return {
+        stem: _parse_rows((Path(corpus_dir) / f"{stem}.txt").read_bytes(), stem) for stem in stems
+    }
+
+
+def _forms_for(
+    catalogue: TaleOrderCatalogue, comp: CompositionData, teller: Teller
+) -> tuple[str, str, str]:
+    """``(composed form, recorded form, reason)`` for a reconstruction for ``teller``."""
+    recorded, reason = slot_form(catalogue, teller)
+    if not teller.tales:
+        return recorded, recorded, reason
+    choice = comp.forms[recorded]
+    if choice.composed == recorded:
+        return recorded, recorded, f"{reason}, which the composer follows"
+    return choice.composed, recorded, f"{reason} is {recorded}; {choice.reason}"
+
+
+def _surviving_tales(
+    catalogue: TaleOrderCatalogue,
+    profile: TellerProfile,
+    texts: dict[str, list[CorpusLine]],
+    sources: SourcesData,
+) -> dict[str, Any]:
+    """The teller's surviving tales by corpus range, the links around them, and their sources."""
+    tales, links, cited = [], [], []
+    for tale in profile.tales:
+        work = catalogue.works[tale.work]
+        rows = texts[tale.text]
+        refs = [row.ref for row in rows]
+        first, last = refs.index(tale.start), refs.index(tale.end)
+        tales.append(
+            {
+                "work": work.id,
+                "title": work.title,
+                "verse_form": work.verse_form,
+                "source": tale.source_id,
+                "lines": last - first + 1,
+                "first_line": {"ref": rows[first].ref, "text": rows[first].text},
+                "last_line": {"ref": rows[last].ref, "text": rows[last].text},
+            }
+        )
+        inside = set(refs[first : last + 1])
+        for part, run in runs([row for row in rows if row.ref not in inside]):
+            links.append(
+                {
+                    "text": tale.text,
+                    "part": part,
+                    "source": f"{tale.text}:{run[0].ref}-{run[-1].ref}",
+                    "lines": len(run),
+                    "first_line": {"ref": run[0].ref, "text": run[0].text},
+                }
+            )
+        entry = sources.tales.get(tale.work)
+        cited.append(
+            {
+                "work": tale.work,
+                "title": work.title,
+                "notes": [] if entry is None else [n.text for n in entry.notes],
+                "entries": []
+                if entry is None
+                else [
+                    {
+                        "id": e.id,
+                        "author": e.author,
+                        "work": e.work,
+                        "language": e.language,
+                        "date": e.date,
+                        "relationship": e.relationship,
+                        "part": e.part,
+                        "citations": [
+                            {"source_id": c.source_id, "locator": c.locator} for c in e.citations
+                        ],
+                        "uncertain": list(e.uncertain),
+                    }
+                    for e in entry.entries
+                ],
+            }
+        )
+    return {"tales": tales, "links": links, "sources_analogues": cited}
+
+
 def dossier(
     catalogue: TaleOrderCatalogue,
     data: ReconstructionData,
@@ -344,15 +593,21 @@ def dossier(
     ledger: Ledger,
     slot: Slot,
     lines: list[CorpusLine],
+    texts: dict[str, list[CorpusLine]] | None = None,
+    sources: SourcesData | None = None,
 ) -> dict[str, Any]:
-    """The source evidence for ``slot``: portrait, traits, mentions, links and analogues."""
+    """The source evidence for ``slot``: portrait, traits, mentions, links and analogues.
+
+    For a teller with a surviving tale, ``texts`` must hold the committed corpus texts the tale
+    is cited in (see :func:`load_texts`); ``sources`` defaults to the packaged sources data.
+    """
     teller = slot.teller
-    if teller.gp_order is None or teller.gp_order not in comp.pilgrims:
+    profile = comp.profile(teller.gp_order)
+    if profile is None:
         raise CompositionError(
-            f"{teller.name} has a surviving tale or no profile; the composer serves "
-            f"pilgrims with no tale: {sorted(_taleless_keys(ledger, comp))}"
+            f"{teller.name} has no profile in the composition data; the composer serves "
+            f"{sorted(served_keys(ledger, comp))}"
         )
-    profile = comp.pilgrims[teller.gp_order]
     portrait = data.portraits[teller.gp_order]
     quoted = portrait_lines(portrait, lines)
     inside = {line.ref for line in quoted}
@@ -365,8 +620,8 @@ def dossier(
     by_ref = {line.ref: line.text for line in lines}
     rnd = ledger.plan.slots.index((slot.leg, slot.round))
     analogue_id = profile.analogues[rnd % len(profile.analogues)]
-    form, form_reason = slot_form(catalogue, teller)
-    return {
+    form, recorded, form_reason = _forms_for(catalogue, comp, teller)
+    out = {
         "teller": {"key": teller.key, "name": teller.name, "gp_order": teller.gp_order},
         "portrait": {
             "source": _span(data, portrait.start, portrait.end),
@@ -387,10 +642,38 @@ def dossier(
         "analogues": [_analogue_dict(comp.analogues[a]) for a in profile.analogues],
         "analogue_for_slot": analogue_id,
     }
+    if isinstance(profile, TellerProfile):
+        if texts is None or any(t.text not in texts for t in profile.tales):
+            raise CompositionError(
+                f"{teller.name} has a surviving tale: the corpus texts "
+                f"{sorted(t.text for t in profile.tales)} are needed to cite it"
+            )
+        verify_tale_ranges(
+            CompositionData(comp.generator_name, {}, {}, {}, (), "", {teller.gp_order: profile}),
+            texts,
+        )
+        if sources is None:
+            sources = load_sources_data(catalogue)
+        told = _surviving_tales(catalogue, profile, texts, sources)
+        out["links_scope"] = (
+            "Computed from the committed corpus text of each surviving tale: its parts other "
+            "than the tale itself (prologues, links, envoys), each by range."
+        )
+        out["link_parts"] = told["links"]
+        out["model_verse_form"] = recorded
+        out["surviving_tales"] = told["tales"]
+        out["sources_analogues"] = told["sources_analogues"]
+        out["analogue_choice"] = profile.choice
+    return out
 
 
 def _taleless_keys(ledger: Ledger, comp: CompositionData) -> set[str]:
     return {t.key for t in ledger.tellers if t.gp_order in comp.pilgrims}
+
+
+def served_keys(ledger: Ledger, comp: CompositionData) -> set[str]:
+    """The tellers in ``ledger`` the composer has a profile for, with or without a tale."""
+    return {t.key for t in ledger.tellers if comp.profile(t.gp_order) is not None}
 
 
 def _analogue_dict(a: Analogue) -> dict[str, Any]:
@@ -412,19 +695,22 @@ def plan_tale(
     data: ReconstructionData, comp: CompositionData, slot: Slot, evidence: dict[str, Any]
 ) -> dict[str, Any]:
     """Beats for the tale: a portrait prologue, the analogue's beats, and a closing couplet."""
-    profile = comp.pilgrims[slot.teller.gp_order]  # type: ignore[index]
+    profile = comp.profile(slot.teller.gp_order)
+    assert profile is not None  # dossier() has refused a teller with no profile
     adaptation = comp.adaptations[evidence["analogue_for_slot"]]
     analogue_src = ANALOGUE_PREFIX + adaptation.analogue
     seed = _seed(slot.id)
     trait = _rotate(profile.traits, seed)[0]
-    beats = [
-        {
-            "function": "prologue",
-            "gloss": f"The {profile.teller} is introduced from the portrait ({trait.ref}).",
-            "sources": [_span(data, trait.ref, trait.ref)],
-            "trait": trait.ref,
-        }
-    ]
+    gloss = f"The {profile.teller} is introduced from the portrait ({trait.ref})."
+    sources = [_span(data, trait.ref, trait.ref)]
+    if isinstance(profile, TellerProfile):
+        told = "; ".join(f"{t['title']} ({t['source']})" for t in evidence["surviving_tales"])
+        gloss = (
+            f"The {profile.teller} is introduced from the portrait ({trait.ref}) as a teller "
+            f"who has already told {told}."
+        )
+        sources += [t.source_id for t in profile.tales]
+    beats = [{"function": "prologue", "gloss": gloss, "sources": sources, "trait": trait.ref}]
     beats += [
         {"function": b.function, "gloss": b.gloss, "sources": [analogue_src]}
         for b in adaptation.beats
@@ -438,12 +724,16 @@ def plan_tale(
     )
     for n, beat in enumerate(beats, start=1):
         beat["n"] = n
-    return {
+    plan = {
         "analogue": adaptation.analogue,
         "genre": adaptation.genre,
         "verse_form": evidence["verse_form"],
         "beats": beats,
     }
+    if "model_verse_form" in evidence:
+        plan["model_verse_form"] = evidence["model_verse_form"]
+        plan["verse_form_reason"] = evidence["verse_form_reason"]
+    return plan
 
 
 # --------------------------------------------------------------------------- composition
@@ -499,21 +789,34 @@ def _couplet(
     seed: int,
     lexicon: Lexicon | None,
     known: set[str],
-) -> tuple[tuple[str, str], dict[str, str]] | None:
-    """The first filling of ``template`` whose two lines both scan, or ``None``."""
+) -> tuple[tuple[str, ...], dict[str, str]] | None:
+    """The first filling of ``template`` whose lines all scan, or ``None``.
+
+    The template is a couplet or a stanza; the name is kept from when it was always a couplet.
+    """
     names = sorted(template_fields(template))
     pools = [_rotate(fields[name], seed + i) for i, name in enumerate(names)]
     for count, combo in enumerate(itertools.product(*pools)):
         if count >= MAX_COMBINATIONS:
             break
         values = dict(zip(names, combo, strict=True))
-        first = _first_scanning(_fill(template.lines[0], values), lexicon, known)
-        if first is None:
-            continue
-        second = _first_scanning(_fill(template.lines[1], values), lexicon, known)
-        if second is not None:
-            return (first, second), values
+        made: list[str] = []
+        for line in template.lines:
+            text = _first_scanning(_fill(line, values), lexicon, known)
+            if text is None:
+                break
+            made.append(text)
+        else:
+            return tuple(made), values
     return None
+
+
+def _serves(template: Template, profile: PilgrimProfile) -> bool:
+    """A ``told`` template serves only a teller with a surviving tale, whose prologue must be
+    one (it says the teller has told a tale before); every other template serves anyone."""
+    if not isinstance(profile, TellerProfile):
+        return template.scope == "any"
+    return template.function != "prologue" or template.scope == "told"
 
 
 def compose(
@@ -522,11 +825,17 @@ def compose(
     plan: dict[str, Any],
     corpus_lines: list[CorpusLine],
     lexicon: Lexicon | None = None,
+    texts: dict[str, list[CorpusLine]] | None = None,
 ) -> list[dict[str, Any]]:
-    """One couplet per beat, every line scanned; deterministic for a given slot and data."""
-    profile = comp.pilgrims[slot.teller.gp_order]  # type: ignore[index]
+    """One couplet (or stanza) per beat, every line scanned; deterministic for a slot and data."""
+    profile = comp.profile(slot.teller.gp_order)
+    assert profile is not None  # dossier() has refused a teller with no profile
     adaptation = comp.adaptations[plan["analogue"]]
+    form = plan["verse_form"] if plan["verse_form"] in COMPOSED_FORMS else COUPLET_FORM
     known = {_normalise(line.text) for line in corpus_lines}
+    if isinstance(profile, TellerProfile):  # nor a line of the teller's own surviving tale's text
+        for tale in profile.tales:
+            known |= {_normalise(line.text) for line in (texts or {}).get(tale.text, [])}
     seed = _seed(slot.id)
     used: set[str] = set()
     out: list[dict[str, Any]] = []
@@ -535,7 +844,11 @@ def compose(
         if beat["function"] == "prologue":
             trait = next(t for t in profile.traits if t.ref == beat["trait"])
             fields = {"teller": (profile.teller,), "trait": trait.fill}
-        candidates = [t for t in comp.templates if t.function == beat["function"]]
+        candidates = [
+            t
+            for t in comp.templates
+            if t.function == beat["function"] and t.form == form and _serves(t, profile)
+        ]
         fresh = [t for t in candidates if t.id not in used] or candidates
         chosen = None
         for template in _rotate(fresh, seed + beat["n"]):
@@ -545,8 +858,8 @@ def compose(
                 break
         if chosen is None:
             raise CompositionError(
-                f"no template for beat {beat['n']} ({beat['function']}) gives a couplet that "
-                f"scans with the {adaptation.analogue} fillers"
+                f"no {form} template for beat {beat['n']} ({beat['function']}) gives lines "
+                f"that scan with the {adaptation.analogue} fillers"
             )
         template, couplet, values = chosen
         used.add(template.id)
@@ -572,13 +885,15 @@ def compose(
 
 def choose_slot(ledger: Ledger, comp: CompositionData, pilgrim: str, slot_id: str | None) -> Slot:
     """The slot to reconstruct: ``slot_id``, or the pilgrim's first missing slot."""
-    serviceable = sorted(_taleless_keys(ledger, comp))
+    serviceable = sorted(served_keys(ledger, comp))
     if pilgrim not in serviceable:
         raise CompositionError(
-            f"pilgrim {pilgrim!r} is not a teller without a tale under this counting rule; "
-            f"expected one of {serviceable}"
+            f"pilgrim {pilgrim!r} is not a teller the composer serves under this counting rule "
+            f"(a General Prologue pilgrim with a profile); expected one of {serviceable}"
         )
     own = [s for s in ledger.missing if s.teller.key == pilgrim]
+    if not own:
+        raise CompositionError(f"{pilgrim} has no missing slot under plan {ledger.plan.id}")
     if slot_id is None:
         return min(own, key=lambda s: ledger.plan.slots.index((s.leg, s.round)))
     for s in own:
@@ -615,8 +930,16 @@ def render_file(
         f"{made_on.isoformat()}",
         f"# sources: {', '.join(sources)}",
         f"# notice: {data.label_notice}",
-        f"# model: {plan['analogue']} ({plan['genre']}); verse form {plan['verse_form']}",
+        f"# model: {plan['analogue']} ({plan['genre']}); verse form {plan['verse_form']}"
+        + (
+            f" (the surviving tale is in {plan['model_verse_form']})"
+            if plan.get("model_verse_form", plan["verse_form"]) != plan["verse_form"]
+            else ""
+        ),
     ]
+    if plan["verse_form"] != COUPLET_FORM:
+        parts = sorted({part_of(x["ref"]) for x in lines})
+        out.append(f"# form: {plan['verse_form']} {' '.join(parts)}")
     for beat in plan["beats"]:
         out.append("")
         out.append(
@@ -637,21 +960,27 @@ def reconstruct_tale(
     slot_id: str | None = None,
     made_on: dt.date | None = None,
     lexicon: Lexicon | None = None,
+    texts: dict[str, list[CorpusLine]] | None = None,
+    sources: SourcesData | None = None,
 ) -> dict[str, Any]:
-    """Evidence, plan, draft and score for one missing slot of a pilgrim with no tale."""
+    """Evidence, plan, draft and score for one missing slot.
+
+    ``texts`` (committed corpus texts by file stem, see :func:`load_texts`) is needed for a
+    teller with a surviving tale, whose tale the evidence cites by range.
+    """
     verify_against_corpus(data, corpus_lines)
     verify_traits(comp, corpus_lines)
     slot = choose_slot(ledger, comp, pilgrim, slot_id)
     made_on = made_on or schedule_date(data, ledger, slot)
-    evidence = dossier(catalogue, data, comp, ledger, slot, corpus_lines)
+    evidence = dossier(catalogue, data, comp, ledger, slot, corpus_lines, texts, sources)
     plan = plan_tale(data, comp, slot, evidence)
-    lines = compose(comp, slot, plan, corpus_lines, lexicon)
+    lines = compose(comp, slot, plan, corpus_lines, lexicon, texts)
     text = render_file(data, comp, ledger, slot, plan, lines, made_on)
     check = check_reconstruction(
         text, catalogue, data, corpus_lines, lexicon, extra_sources=analogue_sources(comp)
     )
     passage = validation.validate_passage(
-        [CorpusLine(x["ref"], x["text"]) for x in lines],
+        parse_corpus(text.encode("utf-8"), "draft"),
         validation.profile_corpus(corpus_lines, lexicon),
         lexicon,
         data.corpus_id,
@@ -674,6 +1003,7 @@ def reconstruct_tale(
             "check": "chaucer check-reconstruction",
             "accepted": True,
             "sources_resolved": check["sources"],
+            "form": check["form"],
             "meter": check["summary"],
             "passage_validation": passage,
             "limits": (
@@ -698,12 +1028,24 @@ def format_draft_text(result: dict[str, Any]) -> str:
     out += [f"  {x['ref']:<8} {x['text']}" for x in ev["portrait"]["lines"]]
     out.append("Mentions outside the portrait:")
     out += [f"  {x['ref']:<8} {x['text']}" for x in ev["mentions_outside_portrait"]] or ["  none"]
-    out += ["Links:", f"  {ev['links']}", f"  ({ev['links_scope']})", "Analogues:"]
+    out += ["Links:", f"  {ev['links']}"]
+    out += [f"  {x['source']} ({x['lines']} lines)" for x in ev.get("link_parts", [])]
+    out += [f"  ({ev['links_scope']})"]
+    for t in ev.get("surviving_tales", []):
+        out.append(f"Surviving tale: {t['title']}, {t['source']} ({t['lines']} lines)")
+    for t in ev.get("sources_analogues", []):
+        out.append(f"Sources and analogues of {t['title']} (data/sources_analogues.json):")
+        out += [
+            f"  {e['id']}: {e['author']}, {e['work']} ({e['relationship']})" for e in t["entries"]
+        ] or ["  none recorded"]
+    out += ["Analogues:"]
     for a in ev["analogues"]:
         mark = "*" if a["id"] == ev["analogue_for_slot"] else " "
         out.append(f" {mark}{a['source_id']}: {a['title']} ({a['date']}); {a['edition']}")
     plan = result["tale_plan"]
     out += ["", f"Plan after {plan['analogue']} ({plan['genre']}), {plan['verse_form']}:"]
+    if "verse_form_reason" in plan:
+        out.append(f"  Verse form: {plan['verse_form_reason']}")
     out += [f"  {b['n']:>2}. {b['function']:<9} {b['gloss']}" for b in plan["beats"]]
     out += ["", "Draft (every line machine reconstruction):"]
     for x in result["lines"]:
@@ -712,10 +1054,16 @@ def format_draft_text(result: dict[str, Any]) -> str:
         out.append(f"  {x['ref']:<6} {s['syllables']:>2} {verdict:<13} {x['text']}")
         out.append(f"  {'':<6}    [machine reconstruction; {', '.join(x['sources'])}]")
     meter = result["score"]["meter"]
+    scanned = sum(1 for x in result["lines"] if x["scansion"]["ok"])
+    gate = (
+        f"{meter['passed']}/{meter['total']} lines scan ({meter['pass_rate']:.2%})"
+        if meter
+        else f"no meter gate for the slot's recorded form ({result['score']['form']}); "
+        f"{scanned}/{len(result['lines'])} lines scan"
+    )
     out += [
         "",
-        f"Score: accepted by check-reconstruction; {meter['passed']}/{meter['total']} lines "
-        f"scan ({meter['pass_rate']:.2%}).",
+        f"Score: accepted by check-reconstruction; {gate}.",
         result["score"]["limits"],
         "Passage validation against the corpus (separate criteria, no combined score):",
     ]

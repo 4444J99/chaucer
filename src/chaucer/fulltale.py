@@ -39,6 +39,7 @@ The same data, corpus and lexicon give the same folder byte for byte (:func:`wri
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 import hashlib
 import html
@@ -458,10 +459,7 @@ def build(
         "beats": plan["beats"],
     }
     # the file header names this writer and the SHA-256 of the full-tale data it read
-    file_comp = CompositionData(
-        full.generator_name, comp.analogues, comp.pilgrims, comp.adaptations, comp.templates,
-        full.sha256,
-    )  # fmt: skip
+    file_comp = dataclasses.replace(comp, generator_name=full.generator_name, sha256=full.sha256)
     made_on = dt.date.fromisoformat(tale.made_on)
     text = render_file(data, file_comp, ledger, slot, file_plan, lines, made_on)
     text = text.replace("(composition data sha256", "(full-tale data sha256", 1)

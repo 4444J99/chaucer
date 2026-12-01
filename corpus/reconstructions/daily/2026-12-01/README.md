@@ -5,7 +5,7 @@
 Every line in `draft.txt` is machine reconstruction made by `template composer chaucer.compose/1`. None of it is Chaucer's text and none of it is the owner's writing.
 
 - Pilgrim: Yeoman (Knight's servant) (`yeoman-knights-servant`), slot `yeoman-knights-servant.outbound-1`
-- Chosen from the date: day 1 of the schedule from 2026-12-01, slot 1 of 36 among the pilgrims with no surviving tale (cycle 1).
+- Chosen from the date: day 1 of the schedule from 2026-12-01, slot 1 of 101 among the missing slots the composer serves (cycle 1).
 - Model: gest-robyn-hode (outlaw romance), heroic_couplet
 - check-reconstruction: accepted; 22/22 lines scan (100.00%)
 
