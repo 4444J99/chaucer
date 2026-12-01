@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 from pathlib import Path
 
 import pytest
@@ -93,6 +94,23 @@ def test_troilus_reader_is_built_and_cites_its_own_edition(built: Path) -> None:
     assert 'id="TC1.1"' in (built / "other/reader/tc1.html").read_text("utf-8")
     # The printable Troilus glossary's link to the reader resolves in the site.
     assert 'href="../reader/tc1.html"' in (built / "other/glossary/tc1.html").read_text("utf-8")
+
+
+def test_troilus_and_short_poem_stanzas_are_in_the_link_check(built: Path, tmp_path: Path) -> None:
+    short = (built / "other/reader/short.html").read_text("utf-8")
+    tc1 = (built / "other/reader/tc1.html").read_text("utf-8")
+    assert 'id="stanza-TC1.1"' in tc1 and 'href="#stanza-TC1.1"' in tc1
+    assert 'href="#stanza-Fort.1"' in short and 'id="stanza-Purse.22"' in short
+    home = (built / "index.html").read_text("utf-8")
+    assert "each stanza named by its form" in home
+    # a broken stanza link on the Troilus / short-poem reader is a link-check problem
+    copy = tmp_path / "site"
+    shutil.copytree(built, copy)
+    page = copy / "other/reader/short.html"
+    page.write_text(short.replace('href="#stanza-Fort.1"', 'href="#stanza-Fort.2"', 1), "utf-8")
+    problems = site.check(copy).problems
+    assert len(problems) == 1
+    assert problems[0].startswith("other/reader/short.html:") and "#stanza-Fort.2" in problems[0]
 
 
 def test_new_pages_link_line_references_to_the_reader(built: Path) -> None:

@@ -684,7 +684,8 @@ def render_home(
             "every line of every Tales text with its IPA, final "
             "-e, syllable pattern, verdict and synthesised playback; select a word for its gloss, "
             "other lines, rhyme and scansion. Troilus Book I and the short poems are in "
-            '<a href="other/reader/index.html">their own reader</a>.',
+            '<a href="other/reader/index.html">their own reader</a>, each stanza named by its '
+            "form with its rhyme scheme marked from the rhyme index.",
         ),
         (
             "glossary/index.html",
