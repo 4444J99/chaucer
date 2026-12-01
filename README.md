@@ -42,7 +42,8 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Cited language and narrative filters over a tale order (genre, verse form, teller's estate, link evidence, completeness) | `chaucer.order_filters`, `src/chaucer/data/tale_filters.json` | implemented |
 | Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (one entry: GP.252b/c) |
 | Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (32 General Prologue units) |
-| Passage validation (five separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
+| Passage validation (six separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
+| Stress check (word stress against the iambic line and its cited variations; corpus baseline) | `chaucer.stress` | implemented (transcriber's heuristic stress) |
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
 | Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
@@ -82,7 +83,8 @@ Rules, applied per line:
 3. a line-final -e is kept and gives the feminine ending;
 4. the line must total 10 syllables, or 11 with a schwa-final last word.
 
-It validates syllable count and final -e behaviour. It does not verify the stress pattern.
+It validates syllable count and final -e behaviour. It does not verify the stress pattern; the
+separate `stress` criterion of `validate-passage` does (see "Validation: stress" below).
 Only plain -e is elided; `-es -ed -en -eth` always count. Lines needing syncope or a homograph
 choice take a lexicon entry (the General Prologue fixture does this for `ye`, "eye").
 
@@ -1001,7 +1003,7 @@ Skeat's reports; no manuscript was consulted directly.
 
 `chaucer validate-passage FILE` scores a Middle English verse passage (plain lines, or
 `ref<TAB>text` rows; `-` reads stdin) against a reference corpus (default
-`corpus/chaucer_gp_skeat.txt`, `--corpus` to change) on five criteria, each reported separately
+`corpus/chaucer_gp_skeat.txt`, `--corpus` to change) on six criteria, each reported separately
 with its score, counts, the same measurement on the corpus, and what it can and cannot show:
 
 | Criterion | Score | Corpus baseline |
@@ -1011,9 +1013,50 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
+| `stress` | share of pentameter lines of 9-11 syllables whose word stress fits an allowed template | 0.6832 (509 of 745 aligned lines); 0.6416 over the 25 Canterbury texts |
 
 There is no combined score, and lines identical to corpus lines are flagged first. None of the
 criteria measures authorship or quality; `--format json` gives the full report.
+
+#### Validation: stress
+
+`chaucer.stress` asks of each pentameter line what the syllable count cannot: can its word stress
+sit on five alternating beats? It takes the validator's own scansion (the same syllables, the same
+-e decisions) and marks every counted syllable from the stress the transcriber already assigns
+(lexicon, then unstressed prefix, then Romance ending, else initial): the stressed syllable of a
+polysyllable is stressed; a schwa syllable or one next to the stress is unstressed; a monosyllable
+is free, and so is a full syllable two or more away from its word's stress (it may take a
+secondary beat, as in *Caun-ter-bu-ry*). A line fits when one template puts no stressed syllable
+on an off-beat and no unstressed one on a beat. The templates, each with its source:
+
+| Allowance | Beats (from 0) | Example | Source |
+|-----------|----------------|---------|--------|
+| iambic | 1 3 5 7 9 | GP.3 *And bathed every veyne in swich licour* | Davis; ten Brink |
+| initial inversion | 0 3 5 7 9 | GP.105 *Under his belt he bar ful thriftily* | Davis; ten Brink (the reversed first foot) |
+| headless (9 syllables) | 0 2 4 6 8 | GP.294 *Twenty bokes, clad in blak or reed* | Davis; ten Brink; as `chaucer.failures` recognises it |
+| broken-backed (9 syllables) | 1 3 4 6 8 or 1 3 5 6 8, the clash across a word boundary | KnT.1322, KnT.2091 | Davis; ten Brink; as `chaucer.failures` recognises it |
+| feminine ending | any ten-syllable template plus an unstressed eleventh | GP.1 *Whan that Aprille with his shoures sote* | Davis; ten Brink |
+
+Sources: Norman Davis, "Language and Versification", in *The Riverside Chaucer*, gen. ed. Larry D.
+Benson, 3rd ed. (Boston: Houghton Mifflin, 1987); Bernhard ten Brink, *The Language and Metre of
+Chaucer*, 2nd ed. rev. Friedrich Kluge, trans. M. Bentinck Smith (London: Macmillan, 1901), the
+part on metre; and, for leaving syllables away from the main stress free, Morris Halle and Samuel
+Jay Keyser, "Chaucer and the Study of Prosody", *College English* 28 (1966): 187-219.
+**uncertain**: the page numbers in Davis, the section numbers in ten Brink and the page range of
+Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN` records this).
+
+Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
+reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
+judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,500 aligned, 9,303 fit (0.6416: 8,580
+iambic, 622 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 509 of 745
+(0.6832). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
+the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
+*vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
+baseline. `validate-passage` reports the criterion with each line's pattern (`/` stressed, `x`
+unstressed, `.` free), its allowance or its conflicts; `check-reconstruction` reports the same per
+line and in all, without gating on it.
 
 ### Hengwrt and Ellesmere: the General Prologue collated
 
@@ -1269,7 +1312,8 @@ runs them all). `corpus/reconstructions/plowman.outbound-1.txt` and `.json` are 
 checks they equal a fresh run.
 
 What this is not: a template engine writes formulaic verse, not Chaucer's; the validator checks
-syllable count and final -e, not stress, so a line that passes is countable, not good; the
+syllable count and final -e, and the stress check uses heuristic word stress, so a line that
+passes is countable, not good; the
 analogue summaries are paraphrase; and pilgrims who have a surviving tale (their second and
 homeward slots) are not served yet. Still open: those tellers; the owner's ask that each
 original pass through all ten filters at least once (one filter per cycle of the schedule; the
@@ -1288,9 +1332,12 @@ made, each by the same pipeline and instruments:
 
 | Tale | Pilgrim | Folder | Lines | Scan | Fail any criterion |
 |------|---------|--------|-------|------|--------------------|
-| `yeoman-knights-servant.outbound-1.full` | the Knight's Yeoman | `2026-12-01/` | 220 | 220 | 0 |
-| `plowman.outbound-1.full` | the Plowman | `2026-12-01-plowman/` | 202 | 202 | 0 |
-| `carpenter.outbound-1.full` | the Carpenter (a guildsman) | `2026-12-01-carpenter/` | 204 | 204 | 0 |
+| `yeoman-knights-servant.outbound-1.full` | the Knight's Yeoman | `2026-12-01/` | 220 | 220 | 65 |
+| `plowman.outbound-1.full` | the Plowman | `2026-12-01-plowman/` | 202 | 202 | 68 |
+| `carpenter.outbound-1.full` | the Carpenter (a guildsman) | `2026-12-01-carpenter/` | 204 | 204 | 56 |
+
+Every failing line in the three folders fails only the `stress` criterion, which was added after
+the tales were written (see "Validation: stress").
 
 #### The Knight's Yeoman
 
@@ -1315,8 +1362,9 @@ first is kept and reported. Here every line scans with its first reading.
 resolved and no verbatim General Prologue line, with 220 of 220 lines scanning. No line copies
 any of the 25 committed texts. The draft is also put through `validate-passage` against all 25
 texts (17,397 verse lines). The scores are metre 1.0000, final -e 1.0000, rhyme attestation
-1.0000, vocabulary 1.0000 and line length 0.7761, with no combined score, and `failures.json`
-lists no line:
+1.0000, vocabulary 1.0000, line length 0.7761 and stress 0.7045 (the corpus: 0.6416), with no
+combined score. `failures.json` lists the 65 lines that misfit the stress criterion and no other
+failure:
 
 | Criterion | A line fails when | Lines |
 |-----------|-------------------|-------|
@@ -1325,6 +1373,7 @@ lists no line:
 | `rhyme` | its couplet is not a rhyme pair anywhere in the corpus, or the transcriber's IPA does not rhyme the two words | 0 |
 | `vocabulary` | it uses a word form the corpus never uses | 0 |
 | `line_length` | its word count is outside the corpus mean plus or minus two standard deviations | 0 |
+| `stress` | it has 9 to 11 syllables and its word stress fits no allowed template (see "Validation: stress") | 65 |
 
 The first draft failed 118 lines (final -e 5, rhyme 94, vocabulary 54): rhyme pairs the
 transcriber's IPA makes but Chaucer never uses as a couplet, and forms the corpus never has
@@ -1386,14 +1435,17 @@ IPA also rhymes, and every word form occurs in the corpus. The scores:
 | `rhyme` | 1.0000 | 0 | 1.0000 | 0 |
 | `vocabulary` | 1.0000 | 0 | 1.0000 | 0 |
 | `line_length` | 0.8253 | 0 | 0.8065 | 0 |
+| `stress` | 0.6634 | 68 | 0.7255 | 56 |
 
 The `line_length` score is one minus the distance between the passage's syllables-per-line
 distribution and the corpus's, in which many lines fail the validator; a passage where every line
 scans cannot match that spread, so the score is below 1. No line of either tale has a word count
 outside the corpus mean plus or minus two standard deviations, which is what makes a line fail
-the criterion, and `failures.json` in each folder records the counts and lists no line. Passing
-every criterion does not make the verse good or Chaucerian: the validator counts syllables and
-final -e and does not check stress, and attested rhymes and words are attested, not well used.
+the criterion. The couplets were not written against the `stress` criterion, which came later:
+68 Plowman lines and 56 Carpenter lines misfit it, which `failures.json` in each folder lists;
+both tales' fit rates (0.6634, 0.7255) are at or above the corpus's own 0.6416. Passing every
+criterion would not make the verse good or Chaucerian: the stress check rests on the
+transcriber's heuristic word stress, and attested rhymes and words are attested, not well used.
 Adding these tales changed the SHA-256 of `full_tales.json`, which the Yeoman's draft header and
 `validation.json` record, so those two files were regenerated; nothing else in that folder
 changed.
@@ -1414,7 +1466,8 @@ nothing chosen by hand:
 3. **Validate.** The draft is checked *as written*, not from the composer's memory:
    `check-reconstruction` (label, provenance, sources, no corpus line copied, final -e scansion
    per line) and `validate-passage` against the General Prologue (metre, final -e, rhyme
-   attestation, vocabulary attestation, line length; each reported alone, no combined score).
+   attestation, vocabulary attestation, line length, stress; each reported alone, no combined
+   score).
    A refusal exits 2; `--min-pass-rate` makes a meter shortfall exit 1.
 4. **Write** `DIR/YYYY-MM-DD/`:
 
@@ -1450,7 +1503,7 @@ sample, the daily runs and the full-length tales) and re-runs the validation ins
 as written, with one corpus for all: `check-reconstruction` (a refused file has every line
 failing as `refused`), a verbatim check against every committed text (`verbatim`), and
 `validate-passage` against the 25 Canterbury texts with the full-tale line failures (`metre`,
-`final_e`, `rhyme`, `vocabulary`, `line_length`). A line passes when it fails none of them.
+`final_e`, `rhyme`, `vocabulary`, `line_length`, `stress`). A line passes when it fails none of them.
 [`docs/RECONSTRUCTION_SCOREBOARD.md`](docs/RECONSTRUCTION_SCOREBOARD.md) is one page: per
 pilgrim the lines in all, passing and failing by reason (a line failing two reasons counts under
 both), the same per file, and the ten weakest lines (most distinct reasons first, then file and
@@ -1739,6 +1792,18 @@ and `validation.json` were regenerated for the new `full_tales.json` SHA-256 (no
 those folders changed), and `docs/RECONSTRUCTION_SCOREBOARD.md` was regenerated (`docs/STATUS.md`
 is unchanged). In headless Chromium at 390 px the Yeoman's `index.html` showed no horizontal
 scroll, no script errors and no network requests.
+
+On 2026-12-01 the stress criterion (`chaucer.stress`, the sixth `validate-passage` criterion)
+passed `ruff check .`, `ruff format --check .` and all 1206 tests with
+`PYTHONPATH=src python3 -m pytest -q` (Python 3.11). The corpus baseline was computed over the 25
+Canterbury texts (17,190 pentameter lines, 14,500 aligned, 9,303 fit: 0.6416) and the hand-picked
+lines in `tests/test_stress.py` (GP.1, GP.3, GP.105, GP.294, GP.405, GP.532, KnT.1322, KnT.2091)
+fit the templates their standard scansions give. Regenerated with the project's commands: the
+sample (`reconstruct-tale --pilgrim plowman`), the 2026-12-01 daily folder, the three full-tale
+folders (`reconstruct-full --tale ...`, after the revised Yeoman's tale of #84; their
+`failures.json` now list stress misfits only: 65, 68 and 56 lines), `docs/RECONSTRUCTION_SCOREBOARD.md` and `docs/STATUS.md`. The page and section numbers
+of Davis, ten Brink and Halle and Keyser were not checked against the printed volumes and are
+recorded as uncertain.
 
 On 2026-12-01 the Hengwrt / Ellesmere collation passed `ruff check .`, `ruff format --check .`
 and all 1135 tests locally on Python 3.11 (`pytest`). Both transcriptions were proofed against all

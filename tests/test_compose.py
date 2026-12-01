@@ -154,7 +154,7 @@ def test_the_checker_resolves_analogue_sources_only_when_told_them():
 def test_the_draft_is_also_scored_by_passage_validation():
     pv = _tale()["score"]["passage_validation"]
     assert [c["id"] for c in pv["criteria"]] == [
-        "metre", "final_e", "rhyme", "vocabulary", "line_length"
+        "metre", "final_e", "rhyme", "vocabulary", "line_length", "stress"
     ]  # fmt: skip
     assert pv["combined_score"] is None and pv["verbatim_corpus_lines"] == []
     assert next(c for c in pv["criteria"] if c["id"] == "metre")["score"] == 1.0

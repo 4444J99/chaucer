@@ -4,6 +4,7 @@
     "line_length": 0,
     "metre": 0,
     "rhyme": 0,
+    "stress": 65,
     "vocabulary": 0
   },
   "definitions": {
@@ -11,11 +12,663 @@
     "line_length": "a word count outside the corpus mean plus or minus two standard deviations",
     "metre": "the final -e validator rejects the line",
     "rhyme": "the couplet's pair is not a rhyme pair in the corpus, or the transcriber's IPA does not make the words rhyme (both lines are listed)",
+    "stress": "a line of nine to eleven syllables whose word stress fits no allowed template (iambic, initial inversion, headless, broken-backed, feminine ending)",
     "vocabulary": "a word form the corpus never uses"
   },
   "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments)",
   "label": "machine reconstruction",
-  "lines": [],
+  "lines": [
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'Whilom' at off-beat position 1; unstressed syllable of 'Whilom' at beat position 2; stressed syllable of 'forest' at off-beat position 7; unstressed syllable of 'forest' at beat position 8"
+        }
+      ],
+      "ref": "MR.9",
+      "text": "Whilom ther dwelte in a forest a man,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'bestes' at beat position 8; stressed syllable of 'bestes' at off-beat position 9"
+        }
+      ],
+      "ref": "MR.13",
+      "text": "He knew the deer, and every bestes kinde,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'Pecok' at off-beat position 1; unstressed syllable of 'Pecok' at beat position 2; stressed syllable of 'arwes' at off-beat position 3; unstressed syllable of 'arwes' at beat position 4"
+        }
+      ],
+      "ref": "MR.17",
+      "text": "Pecok arwes, ful sharp and kene and bright,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'under' at off-beat position 3; unstressed syllable of 'under' at beat position 4"
+        }
+      ],
+      "ref": "MR.18",
+      "text": "He bar under his belt, ful fair and light;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'archer' at off-beat position 3; unstressed syllable of 'archer' at beat position 4; stressed syllable of 'wene' at off-beat position 9; unstressed syllable of 'wene' at beat position 10"
+        }
+      ],
+      "ref": "MR.24",
+      "text": "A bettre archer was ther noon, I wene."
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'wolde' at off-beat position 3; unstressed syllable of 'wolde' at beat position 4"
+        }
+      ],
+      "ref": "MR.26",
+      "text": "That he wolde nat dyne by no weye"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'come' at off-beat position 5; unstressed syllable of 'come' at beat position 6"
+        }
+      ],
+      "ref": "MR.27",
+      "text": "Til som gest were come, by Goddes word,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'above' at beat position 8; stressed syllable of 'above' at off-beat position 9; unstressed syllable of 'above' at beat position 10"
+        }
+      ],
+      "ref": "MR.29",
+      "text": "\"For god, that sit in hevene above,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'upon' at off-beat position 7; unstressed syllable of 'upon' at beat position 8"
+        }
+      ],
+      "ref": "MR.32",
+      "text": "With him that cometh first upon the way.\""
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'unto' at off-beat position 7; unstressed syllable of 'unto' at beat position 8"
+        }
+      ],
+      "ref": "MR.36",
+      "text": "And bring me som good gest unto my mete;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'upon' at off-beat position 7; unstressed syllable of 'upon' at beat position 8"
+        }
+      ],
+      "ref": "MR.41",
+      "text": "Ther saugh he come a knight upon the way,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'allone' at off-beat position 3; unstressed syllable of 'allone' at beat position 4"
+        }
+      ],
+      "ref": "MR.42",
+      "text": "That rood allone, and sory was and gray;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'allone' at off-beat position 5; unstressed syllable of 'allone' at beat position 6"
+        }
+      ],
+      "ref": "MR.58",
+      "text": "Why that ye ryde allone in swich degree.\""
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'estat' at off-beat position 5; unstressed syllable of 'estat' at beat position 6"
+        }
+      ],
+      "ref": "MR.61",
+      "text": "A knight of greet estat; and for his sake"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'wedde' at off-beat position 7; unstressed syllable of 'wedde' at beat position 8; stressed syllable of 'take' at off-beat position 9; unstressed syllable of 'take' at beat position 10"
+        }
+      ],
+      "ref": "MR.62",
+      "text": "I moste al my lond to wedde take"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'abbot' at off-beat position 3; unstressed syllable of 'abbot' at beat position 4"
+        }
+      ],
+      "ref": "MR.63",
+      "text": "To an abbot, for foure hundred pound,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'moste' at off-beat position 3; unstressed syllable of 'moste' at beat position 4"
+        }
+      ],
+      "ref": "MR.64",
+      "text": "That I moste paye, or lese al my ground."
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'alway' at off-beat position 9; unstressed syllable of 'alway' at beat position 10"
+        }
+      ],
+      "ref": "MR.66",
+      "text": "And but I do, my lond is lost alway;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'have' at off-beat position 3; unstressed syllable of 'have' at beat position 4; stressed syllable of 'frendes' at off-beat position 7; unstressed syllable of 'frendes' at beat position 8"
+        }
+      ],
+      "ref": "MR.68",
+      "text": "And I have lost my frendes and men."
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'Hastow' at off-beat position 1; unstressed syllable of 'Hastow' at beat position 2; stressed syllable of 'Wilkin' at off-beat position 7; unstressed syllable of 'Wilkin' at beat position 8"
+        }
+      ],
+      "ref": "MR.73",
+      "text": "\"Hastow no borwe,\" quod Wilkin, \"wol stonde"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'bettre' at off-beat position 5; unstressed syllable of 'bettre' at beat position 6"
+        }
+      ],
+      "ref": "MR.79",
+      "text": "I axe no bettre borwe in this lond;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'Foure' at off-beat position 1; unstressed syllable of 'Foure' at beat position 2; stressed syllable of 'hundred' at off-beat position 3; unstressed syllable of 'hundred' at beat position 4"
+        }
+      ],
+      "ref": "MR.83",
+      "text": "Foure hundred pound he leyde on the bord,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'upon' at off-beat position 7; unstressed syllable of 'upon' at beat position 8"
+        }
+      ],
+      "ref": "MR.84",
+      "text": "And Wilkin seyde, \"Sire, upon my word,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'within' at off-beat position 5; unstressed syllable of 'within' at beat position 6"
+        }
+      ],
+      "ref": "MR.87",
+      "text": "Paye it agayn within a twelf-month day;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'alway' at off-beat position 9; unstressed syllable of 'alway' at beat position 10"
+        }
+      ],
+      "ref": "MR.88",
+      "text": "And if ye may nat, god yow spede alway.\""
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'spores' at off-beat position 5; unstressed syllable of 'spores' at beat position 6"
+        }
+      ],
+      "ref": "MR.92",
+      "text": "And botes, and spores of gold, and wyn."
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'allone' at off-beat position 5; unstressed syllable of 'allone' at beat position 6"
+        }
+      ],
+      "ref": "MR.93",
+      "text": "\"And for ye ryde allone, and that is shame,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'grene' at off-beat position 7; unstressed syllable of 'grene' at beat position 8; stressed syllable of 'dale' at off-beat position 9; unstressed syllable of 'dale' at beat position 10"
+        }
+      ],
+      "ref": "MR.98",
+      "text": "That stood ful riche in a grene dale."
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'Sire' at off-beat position 1; unstressed syllable of 'Sire' at beat position 2; stressed syllable of 'come' at off-beat position 7; unstressed syllable of 'come' at beat position 8"
+        }
+      ],
+      "ref": "MR.107",
+      "text": "\"Sire,\" quod he, \"I am come this day.\""
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'peny' at off-beat position 3; unstressed syllable of 'peny' at beat position 4"
+        }
+      ],
+      "ref": "MR.109",
+      "text": "Not a peny; I preye yow of grace"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'respyt' at beat position 4; stressed syllable of 'respyt' at off-beat position 5"
+        }
+      ],
+      "ref": "MR.110",
+      "text": "To yeve me respyt for a litel space.\""
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'seye' at off-beat position 9; unstressed syllable of 'seye' at beat position 10"
+        }
+      ],
+      "ref": "MR.111",
+      "text": "\"Nay,\" quod he, \"thy lond is myn, I seye;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'awey' at off-beat position 7; unstressed syllable of 'awey' at beat position 8"
+        }
+      ],
+      "ref": "MR.114",
+      "text": "And caste his povre cote awey ful light;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'have' at off-beat position 3; unstressed syllable of 'have' at beat position 4; stressed syllable of 'more' at off-beat position 7; unstressed syllable of 'more' at beat position 8"
+        }
+      ],
+      "ref": "MR.120",
+      "text": "I wolde have yeve yow more, pardee.\""
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'any' at beat position 8; stressed syllable of 'any' at off-beat position 9"
+        }
+      ],
+      "ref": "MR.121",
+      "text": "The abbot sat as stille as any stoon,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'alway' at off-beat position 9; unstressed syllable of 'alway' at beat position 10"
+        }
+      ],
+      "ref": "MR.126",
+      "text": "He rood hoom to his wyf, that wepte alway;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'therfore' at off-beat position 5; unstressed syllable of 'therfore' at beat position 6"
+        }
+      ],
+      "ref": "MR.140",
+      "text": "The kinges deer; therfore him hated he."
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'prisoun' at beat position 6; stressed syllable of 'prisoun' at off-beat position 7"
+        }
+      ],
+      "ref": "MR.142",
+      "text": "And bringe him to my prisoun with a gyle;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'contree' at beat position 4; stressed syllable of 'contree' at off-beat position 5"
+        }
+      ],
+      "ref": "MR.145",
+      "text": "Thurgh al the contree was it cryed wyde,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'Cristofre' at beat position 4; unstressed syllable of 'any' at beat position 8; stressed syllable of 'any' at off-beat position 9"
+        }
+      ],
+      "ref": "MR.154",
+      "text": "A Cristofre, that shoon as any light;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'manere' at off-beat position 9; unstressed syllable of 'manere' at beat position 10"
+        }
+      ],
+      "ref": "MR.155",
+      "text": "He kneled doun, and preyde in his manere,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'Cristofre' at beat position 4"
+        }
+      ],
+      "ref": "MR.156",
+      "text": "\"Seint Cristofre, that art to me so dere,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'baar' at off-beat position 3; unstressed syllable of 'baar' at beat position 4"
+        }
+      ],
+      "ref": "MR.158",
+      "text": "As thou baar Crist on thy bak, right so;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'many' at off-beat position 5; unstressed syllable of 'many' at beat position 6"
+        }
+      ],
+      "ref": "MR.162",
+      "text": "At the prikke, and many a straunge stood;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'withouten' at off-beat position 7; unstressed syllable of 'withouten' at beat position 8"
+        }
+      ],
+      "ref": "MR.164",
+      "text": "And leet his arwe flee withouten fere,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'prikke' at off-beat position 9; unstressed syllable of 'prikke' at beat position 10"
+        }
+      ],
+      "ref": "MR.165",
+      "text": "And smoot the yerde amidde of the prikke;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'shirreve' at beat position 4"
+        }
+      ],
+      "ref": "MR.169",
+      "text": "The shirreve bad, \"Tak him, every man!\""
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'upon' at off-beat position 5; unstressed syllable of 'upon' at beat position 6"
+        }
+      ],
+      "ref": "MR.170",
+      "text": "And al his men upon him faste ran;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'Wilkin' at off-beat position 1; unstressed syllable of 'Wilkin' at beat position 2; stressed syllable of 'there' at off-beat position 9; unstressed syllable of 'there' at beat position 10"
+        }
+      ],
+      "ref": "MR.171",
+      "text": "Wilkin with swerd and bokeler stood there,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'Unto' at off-beat position 1; unstressed syllable of 'Unto' at beat position 2; stressed syllable of 'affray' at off-beat position 9; unstressed syllable of 'affray' at beat position 10"
+        }
+      ],
+      "ref": "MR.176",
+      "text": "Unto the knight, and tolde him the affray."
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'unto' at off-beat position 3; unstressed syllable of 'unto' at beat position 4"
+        }
+      ],
+      "ref": "MR.178",
+      "text": "\"By god, unto the toun now wol I gon;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'echon' at off-beat position 9; unstressed syllable of 'echon' at beat position 10"
+        }
+      ],
+      "ref": "MR.181",
+      "text": "He armed him, and al his men echon,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'prisoun' at beat position 4; stressed syllable of 'prisoun' at off-beat position 5"
+        }
+      ],
+      "ref": "MR.183",
+      "text": "He brak the prisoun gate, and took him oute,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'biforn' at off-beat position 3; unstressed syllable of 'biforn' at beat position 4"
+        }
+      ],
+      "ref": "MR.186",
+      "text": "And broght biforn the king, and al was done;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'shirreve' at off-beat position 7; unstressed syllable of 'shirreve' at beat position 8"
+        }
+      ],
+      "ref": "MR.187",
+      "text": "The king herde al, how the shirreve wroghte,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'yeman' at off-beat position 7; unstressed syllable of 'yeman' at beat position 8"
+        }
+      ],
+      "ref": "MR.188",
+      "text": "And how by gyle the yeman he soghte;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'office' at beat position 6; stressed syllable of 'office' at off-beat position 7"
+        }
+      ],
+      "ref": "MR.189",
+      "text": "He made him lese his office and his lond,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'Wilkin' at off-beat position 7; unstressed syllable of 'Wilkin' at beat position 8"
+        }
+      ],
+      "ref": "MR.194",
+      "text": "And twyes as muche, and Wilkin it broghte;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'Wilkin' at off-beat position 3; unstressed syllable of 'Wilkin' at beat position 4"
+        }
+      ],
+      "ref": "MR.195",
+      "text": "\"Nay,\" quod Wilkin, \"I wol but that I lente;"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'prisoun' at beat position 6; stressed syllable of 'prisoun' at off-beat position 7"
+        }
+      ],
+      "ref": "MR.197",
+      "text": "For whan I lay in prisoun, prively"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'also' at off-beat position 3; unstressed syllable of 'also' at beat position 4"
+        }
+      ],
+      "ref": "MR.203",
+      "text": "And lond also, and kepte him as his man,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'ryde' at off-beat position 9; unstressed syllable of 'ryde' at beat position 10"
+        }
+      ],
+      "ref": "MR.205",
+      "text": "And wher-so-ever that the knight shal ryde,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'within' at off-beat position 5; unstressed syllable of 'within' at beat position 6"
+        }
+      ],
+      "ref": "MR.214",
+      "text": "Was shent, and that within a litel whyle."
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'abyde' at beat position 8; stressed syllable of 'abyde' at off-beat position 9; unstressed syllable of 'abyde' at beat position 10"
+        }
+      ],
+      "ref": "MR.215",
+      "text": "Be trewe, and in your trouthe ay abyde,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'companye' at beat position 6; stressed syllable of 'companye' at off-beat position 7"
+        }
+      ],
+      "ref": "MR.218",
+      "text": "God save al this companye, every man!"
+    }
+  ],
   "made_on": "2026-12-01",
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
   "schema": "chaucer.full-reconstruction/1",

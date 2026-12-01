@@ -30,6 +30,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
+from . import stress as stress_mod
 from .corpus import CorpusError, CorpusLine, parse_corpus
 from .middle_english import Lexicon, scan_line, validate
 from .orders import TaleOrderCatalogue, Work
@@ -680,6 +681,7 @@ def check_reconstruction(
     form, _ = slot_form(catalogue, slot.teller)
     scanned = form in PENTAMETER_FORMS
     results = []
+    stress_checks: list[stress_mod.StressCheck] = []
     for line in verse:
         if (ref := known.get(_normalise(line.text))) is not None:
             raise ReconstructionError(f"{line.ref} copies {ref} verbatim")
@@ -687,6 +689,8 @@ def check_reconstruction(
             continue
         scan = scan_line(line.text, lexicon)
         result = validate(scan)
+        check = stress_mod.check_scan(scan)
+        stress_checks.append(check)
         results.append(
             {
                 "ref": line.ref,
@@ -695,6 +699,7 @@ def check_reconstruction(
                 "ok": result.ok,
                 "kind": result.kind,
                 "reasons": list(result.reasons),
+                "stress": {**check.to_dict(), "detail": stress_mod.describe(check)},
             }
         )
     passed = sum(1 for r in results if r["ok"])
@@ -720,6 +725,7 @@ def check_reconstruction(
         "form": form,
         "lines_checked": len(verse),
         "summary": meter,
+        "stress": stress_mod.tally(stress_checks) if scanned else None,
         "lines": results,
     }
 
