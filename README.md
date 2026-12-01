@@ -37,6 +37,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for a pilgrim with no tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, synthesised playback, phoneme key) | `chaucer.reader`, `chaucer.speech` | implemented (mechanical approximation) |
+| Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.59% of tokens) |
 
 ### Transcriber
 
@@ -100,6 +101,8 @@ chaucer variants --witness Hl --editions-differ --format json
 chaucer validate-passage passage.txt                      # or - for stdin
 chaucer read-aloud corpus/chaucer_{gp,knt,mil,rv,ck,ml}_skeat.txt -o corpus/reader
 chaucer speak "Whan that Aprille with his shoures soote" -o gp1.wav
+chaucer glossary -o corpus/glossary          # printable glossary per text, plus glossary.json
+chaucer gloss Whan droghte                   # gloss (if sure) and every line a form occurs on
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -136,6 +139,32 @@ LINE -o FILE.wav` writes the Python rendering as 16-bit mono WAV at 11,025 Hz. *
 approximation**: not a recording or a reconstruction of any speaker, and it makes no claim about
 intonation. It lets you hear syllable count, vowel length and what happens to final -e. A test
 checks that the committed pages equal a fresh build.
+
+### Glossary
+
+`chaucer glossary` builds a glossary over every committed corpus text (by default the six in
+`corpus/`: GP, KnT, MilP/MilT, RvP/RvT, CkP/CkT and the Man of Law). It lists every distinct word form, normalised the way
+the transcriber normalises it, with every line the form occurs on. A form gets a lemma, a part of
+speech (left empty where the form serves more than one) and a modern English gloss **only** when
+`src/chaucer/data/glossary_seed.tsv` lists it. The seed holds function words and well-known
+Middle English vocabulary that the compiler was sure of. Every other form is marked
+`needs verification` and has no gloss: nothing is guessed. A form with homographs in the corpus
+(*dede* "deed; dead", *heer* "hair; here", *rote* "root; rote (a stringed instrument)") lists
+every attested sense and leaves lemma and part of speech empty. The seed has 659 forms. They are 12.07%
+of the 5,459 distinct forms but cover 75.59% of the 43,937 word tokens (GP 73.83%, KnT 78.90%,
+Miller 77.24%, Reeve 71.38%, Cook 73.32%, Man of Law 71.52%). The JSON and every page report
+these shares.
+
+- `corpus/glossary/glossary.json`: all entries, one per line, with occurrences and coverage.
+- `corpus/glossary/{gp,knt,mil,rv,ck,ml}.html`: a printable glossary per text (print stylesheet included),
+  with every form, its gloss or the verification mark, and the refs of every line it occurs on.
+- `chaucer gloss WORD...`: a lookup for any spelling that normalises to a corpus form. It gives
+  the gloss (or says the form needs verification) and the lines; `--format json` gives the entry.
+- In the read-aloud pages, hovering over a word shows its gloss and tapping a word shows it in a
+  bar at the foot of the page. Each page embeds only the glosses for its own forms.
+
+To add a gloss, add a row to the seed once you are sure of it, then rerun `chaucer glossary` and
+`chaucer read-aloud`. Tests check the committed files against a fresh build.
 
 ### Corpus ingestion
 
@@ -578,7 +607,8 @@ entry per text, with the pass totals of its report.
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
 | `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |
 | `reconstructions/daily/2026-12-01/` | `reconstruct --daily --date 2026-12-01`: draft, evidence, validation and summary for that day (machine reconstruction); daily pull requests add one folder each |
-| `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, playback, phoneme key |
+| `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, playback, phoneme key, glosses on hover or tap |
+| `glossary/glossary.json`, `glossary/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html` | `chaucer glossary`: every form with its lines, glossed where sure, printable per text |
 
 ## scripts/
 
@@ -677,6 +707,9 @@ Ruff checks and all 428 tests locally on Python 3.11.18 with `PYTHONPATH=src pyt
 On 2026-12-01 the read-aloud reader passed both Ruff checks and all 462 tests locally on Python
 3.11.18. Its JavaScript player matched the Python renderer under Node 22, and in headless Chromium
 the GP page played line GP.1 with no script errors and no network requests.
+On 2026-12-01 the glossary passed both Ruff checks and all 533 tests locally on Python 3.11.18.
+In headless Chromium at phone width, hovering over GP.1 *Whan* showed its gloss and tapping
+GP.2 *droghte* showed the needs-verification bar, with no script errors.
 
 On 2026-12-01 the variants apparatus and passage validation passed both Ruff checks and all 312
 tests locally on Python 3.11.18. The rebuild script reproduced `variants.json` byte for byte from
