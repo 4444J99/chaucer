@@ -78,6 +78,8 @@ def test_duplicate_text_ids_are_refused():
     lines = _texts()[0][1]
     with pytest.raises(glossary.GlossaryError, match="same text id"):
         glossary.build([("gp", lines), ("gp", lines)], glossary.load_seed())
+    with pytest.raises(glossary.GlossaryError, match="reserved"):
+        glossary.build([("all", lines), ("gp", lines)], glossary.load_seed())
 
 
 def test_glossary_page_links_to_its_reader_page_url_encoded(built):

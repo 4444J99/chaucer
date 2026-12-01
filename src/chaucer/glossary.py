@@ -87,6 +87,8 @@ def build(texts: list[tuple[str, list[CorpusLine]]], seed: dict[str, Gloss]) -> 
     ids = [text_id for text_id, _ in texts]
     if dupes := sorted({t for t in ids if ids.count(t) > 1}):
         raise GlossaryError(f"two inputs have the same text id: {dupes}")
+    if "all" in ids:  # coverage["all"] holds the totals over every text
+        raise GlossaryError("text id 'all' is reserved for the overall coverage; rename the file")
     entries: dict[str, dict[str, Any]] = {}
     for text_id, lines in texts:
         for line in lines:
