@@ -13,6 +13,7 @@ from pathlib import Path
 from . import apparatus as apparatus_mod
 from . import compose as compose_mod
 from . import corpus as corpus_mod
+from . import daily as daily_mod
 from . import manifest as manifest_mod
 from . import orders as orders_mod
 from . import practice as practice_mod
@@ -26,6 +27,7 @@ from . import variants as variants_mod
 from .middle_english import entries_from_json, scan_line, transcribe_text, validate
 
 DEFAULT_CORPUS = "corpus/chaucer_gp_skeat.txt"
+DEFAULT_DAILY_DIR = "corpus/reconstructions/daily"
 
 
 def _load_lexicon(path: str | None):
@@ -410,6 +412,52 @@ def _cmd_reconstruct_tale(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_reconstruct(args: argparse.Namespace) -> int:
+    if not args.daily:
+        print("reconstruct: give --daily (the only mode so far)", file=sys.stderr)
+        return 2
+    try:
+        catalogue, data = _reconstruct_inputs(args)
+        comp = compose_mod.load_composition(
+            catalogue, data, Path(args.composition) if args.composition else None
+        )
+        corpus_path = Path(args.corpus)
+        corpus_bytes = corpus_path.read_bytes()
+        lines = corpus_mod.parse_corpus(corpus_bytes, corpus_path.stem)
+        lexicon = _load_lexicon(args.lexicon)
+        ledger = reconstruct_mod.build_ledger(catalogue, data, args.plan, args.counting, args.order)
+        date = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
+        files = daily_mod.daily_run(
+            catalogue,
+            data,
+            comp,
+            ledger,
+            lines,
+            date,
+            corpus_path.name,
+            hashlib.sha256(corpus_bytes).hexdigest(),
+            lexicon,
+        )
+        folder = Path(args.out_dir) / date.isoformat()
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, content in files.items():
+            (folder / name).write_text(content, "utf-8")
+    except (OSError, ValueError, OverflowError, AttributeError, TypeError) as exc:
+        print(f"reconstruct: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    report = json.loads(files[daily_mod.VALIDATION_FILE])
+    meter = report["check"]["summary"]
+    scanned = f"{meter['passed']}/{meter['total']} lines scan" if meter else "no meter gate"
+    print(
+        f"{folder}: {report['slot']} ({scanned}); every line labelled {report['label']}",
+        file=sys.stderr,
+    )
+    if args.min_pass_rate is not None and meter and meter["pass_rate"] < args.min_pass_rate:
+        print(f"pass rate below --min-pass-rate {args.min_pass_rate}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _cmd_check_reconstruction(args: argparse.Namespace) -> int:
     if args.min_pass_rate is not None and not 0 <= args.min_pass_rate <= 1:
         print("check-reconstruction: --min-pass-rate must be between 0 and 1", file=sys.stderr)
@@ -655,7 +703,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--output", "-o", help="write output here instead of stdout")
     ap.set_defaults(func=_cmd_apparatus)
 
-    def _reconstruct_common(sp: argparse.ArgumentParser) -> None:
+    def _reconstruct_common(sp: argparse.ArgumentParser, output: bool = True) -> None:
         sp.add_argument("--plan", default="four-tales", help="four-tales (default) or one-tale")
         sp.add_argument(
             "--counting",
@@ -667,7 +715,8 @@ def build_parser() -> argparse.ArgumentParser:
         )
         sp.add_argument("--catalogue", help="custom tale-orders JSON file")
         sp.add_argument("--data", help="custom reconstruction JSON file")
-        sp.add_argument("--output", "-o", help="write output here instead of stdout")
+        if output:
+            sp.add_argument("--output", "-o", help="write output here instead of stdout")
 
     rp = sub.add_parser(
         "reconstruct-plan",
@@ -721,6 +770,28 @@ def build_parser() -> argparse.ArgumentParser:
         "json: everything",
     )
     rt.set_defaults(func=_cmd_reconstruct_tale)
+
+    rd = sub.add_parser(
+        "reconstruct",
+        help="--daily: the day's labelled reconstruction, validated, in a dated folder",
+    )
+    _reconstruct_common(rd, output=False)
+    rd.add_argument(
+        "--daily",
+        action="store_true",
+        help="pick the next pilgrim without a tale from the date and write its folder",
+    )
+    rd.add_argument("--date", help="YYYY-MM-DD (default: today)")
+    rd.add_argument(
+        "--out-dir",
+        default=DEFAULT_DAILY_DIR,
+        help=f"parent of the dated folder (default {DEFAULT_DAILY_DIR})",
+    )
+    rd.add_argument("--composition", help="custom composition JSON file")
+    rd.add_argument("--corpus", default=DEFAULT_CORPUS, help=f"default {DEFAULT_CORPUS}")
+    rd.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    rd.add_argument("--min-pass-rate", type=float, help="exit 1 if the meter pass rate is lower")
+    rd.set_defaults(func=_cmd_reconstruct)
 
     va = sub.add_parser(
         "variants",
