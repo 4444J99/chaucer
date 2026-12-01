@@ -48,6 +48,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.18% of tokens) |
 | Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (70 entries over 24 tales; 10 pilgrims) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
+| Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV) | `chaucer.vocabulary` | implemented (Ellesmere order committed) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 | Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per tale) | `chaucer.pronunciation`, `corpus/ipa/` | implemented (19,337 lines, 78.83% covered) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
@@ -134,6 +135,8 @@ chaucer pronounce                           # writes corpus/ipa/: cited IPA for 
 chaucer pronounce --line "Whan that Aprille with his shoures sote"   # one line, with each word's rules
 chaucer glossary -o corpus/glossary          # printable glossary per text, plus glossary.json
 chaucer gloss Whan droghte                   # gloss (if sure) and every line a form occurs on
+chaucer vocabulary                           # writes corpus/vocabulary/: a study list per tale
+chaucer vocabulary --order hengwrt --format text --top 5   # another order, in the terminal
 chaucer rhyme-index -o corpus/rhyme         # every rhyme pair by sound, with final -e evidence
 chaucer rhymes were nose                     # a word's rhyme sound, pairs and -e evidence
 chaucer rhyme-evidence                       # the lexicon's final -e decisions against the rhymes
@@ -265,6 +268,52 @@ these shares.
 
 To add a gloss, add a row to the seed once you are sure of it, then rerun `chaucer glossary` and
 `chaucer read-aloud`. Tests check the committed files against a fresh build.
+
+### Vocabulary by frequency: a study list per tale
+
+`chaucer vocabulary` (by default over the 25 committed texts, read in the Ellesmere order) gives
+each text the words a reader most needs on reaching it: every word form the text uses that no
+earlier text in the chosen order used, ranked by its frequency in the text (ties alphabetical).
+Each row carries the form's gloss from the glossary (lemma, part of speech and modern English
+sense where the seed is sure of them, otherwise *needs verification* and no gloss), its count in
+the text, the ref of its first line in the text (its first attestation in that reading order) and
+*known*: the share of the text's tokens a reader knows after learning the list down to that row.
+`--order` takes any order in the tale-order catalogue (`ellesmere`, `bradshaw-skeat`,
+`bradshaw-shift`, `hengwrt`, `hengwrt-reconstructed`, `harley-7334`). A text takes the place of
+the first of its catalogue works the order lists (prologues and links go with their tale, the
+Retraction with the Parson); a text the order does not list (the Hengwrt orders have no Canon's
+Yeoman) follows the placed texts and is marked as not placed. It writes to `corpus/vocabulary/`:
+
+- `vocabulary.json`: the order and its citations, and per text the counts and every listed form;
+- `<text>.tsv`: one text's list (`rank`, `form`, `count`, `lemma`, `pos`, `gloss`, `status`,
+  `first_ref`, `cumulative_share`);
+- `<text>.html`: the printable list (print stylesheet, no scripts), linked to the text's glossary
+  page, and `index.html`: every text in reading order with the size of its list.
+
+`--format text` (with `--top N`) or `--format json` prints instead. Everything is read from the
+glossary, so the lists cannot disagree with it: forms are the glossary's normalised forms (not
+lemmas, so *knyght* and *knyghtes* are separate rows), and each form is listed exactly once, under
+the first text in the order that uses it. In the Ellesmere order:
+
+| # | Text | Tokens | Known from earlier texts | New forms | Glossed |
+|---|------|--------|--------------------------|-----------|---------|
+| 1 | General Prologue | 6,768 | 0.00% | 1,798 | 524 |
+| 2 | Knight's Tale | 17,437 | 76.59% | 1,994 | 126 |
+| 3 | Miller | 5,887 | 86.43% | 526 | 9 |
+| 4 | Reeve | 3,896 | 87.76% | 364 | 0 |
+| 6 | Man of Law | 9,162 | 88.65% | 705 | 0 |
+| 7 | Wife of Bath | 10,131 | 92.68% | 602 | 0 |
+| 10 | Clerk | 9,496 | 93.84% | 420 | 0 |
+| 25 | Parson and Retraction | 563 | 96.80% | 17 | 0 |
+
+(every text is in `index.html`). From the Miller on, more than 86% of each text's tokens are forms
+met earlier, and its list is mostly names (*Nicholas*, *Absolon*, *Custance*, *Grisilde*) and
+words the seed does not gloss: the seed's 659 forms are all met by the end of the Miller's Tale
+(it was not extended for the later texts), so from the Reeve on no new form has a gloss yet. Adding seed rows and
+rerunning `chaucer glossary` and `chaucer vocabulary` fills them in. Tests check that every row
+agrees with its glossary entry (count, lemma, part of speech, gloss, status, first line), that
+each corpus form is listed once under the first text that uses it, the ranking and totals, and the
+committed files against a fresh build.
 
 ### Rhyme index and the rhyme evidence for final -e
 
@@ -1138,6 +1187,7 @@ entry per text, with the pass totals of its report.
 | `reconstructions/full/2026-12-01/` | `reconstruct-full`: the Knight's Yeoman's full reconstruction (220 lines), with evidence, plan, scansion, validation, every failing line, and `index.html` |
 | `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, playback, phoneme key, glosses on hover or tap |
 | `glossary/glossary.json`, `glossary/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `chaucer glossary`: every form with its lines, glossed where sure, printable per text |
+| `vocabulary/vocabulary.json`, `vocabulary/index.html`, `vocabulary/gp.html` / `gp.tsv` ... `pars.html` / `pars.tsv` (one pair per text) | `chaucer vocabulary`: a study list per text in the Ellesmere order, the forms new there by frequency, with gloss, first line and cumulative known share |
 | `rhyme/rhyme_index.json`, `rhyme/index.html` | `chaucer rhyme-index`: every rhyme pair with its lines by rhyme sound, flagged -e-dependent pairs, and the lexicon's final -e decisions checked against the rhymes |
 | `ipa/report.md`, `ipa/pronunciation_report.json`, `ipa/conflicts.tsv`, `ipa/gp.tsv` ... `ipa/pars.tsv` (one per text) | `chaucer pronounce`: a cited IPA line for every corpus line, the rules and their sources, every conflict, and the coverage per tale |
 
@@ -1236,6 +1286,11 @@ python scripts/check_tale_filters.py 22120-8.txt
 ```
 
 ## Verification status
+
+On 2026-12-01 the vocabulary study lists passed `ruff check .`, `ruff format --check .` and all
+1002 tests locally on Python 3.11 with `PYTHONPATH=src pytest -q`. Every committed list agrees
+with a fresh glossary build; in headless Chromium at phone width (390 px) `corpus/vocabulary/`
+`index.html` and `knt.html` showed no horizontal scroll and no script errors.
 
 On 2026-12-01 Fragments VI-X (Skeat's Groups C, B from B.1191, G, H and I) passed `ruff check .`,
 `ruff format --check .` and all 907 tests locally on Python 3.11 with
