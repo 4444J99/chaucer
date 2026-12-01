@@ -109,15 +109,9 @@ def test_failures_list_every_failing_line_with_reasons(result):
     for f in result["failures"]:
         assert f["fails"] and all(r["reason"] for r in f["fails"])
     assert result["failure_counts"] == fulltale.failure_counts(result["failures"])
-    # the numbers the README and the PR quote
-    assert result["failure_counts"] == {
-        "metre": 0,
-        "final_e": 5,
-        "rhyme": 94,
-        "vocabulary": 54,
-        "line_length": 0,
-    }
-    assert len(result["failures"]) == 118
+    # the numbers the README and the PR quote: after the revision (#84) no line fails
+    assert result["failure_counts"] == dict.fromkeys(fulltale.CRITERIA_ORDER, 0)
+    assert result["failures"] == []
 
 
 def test_the_choice_of_pilgrim_is_the_longest_portrait_of_his_own(result):
