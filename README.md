@@ -526,7 +526,7 @@ On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11,
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
 On 2026-12-01 the reconstruction pipeline with its second step (`reconstruct-tale`) passed both
 Ruff checks and all 428 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`.
-On 2026-12-01 the read-aloud reader passed both Ruff checks and all 448 tests locally on Python
+On 2026-12-01 the read-aloud reader passed both Ruff checks and all 462 tests locally on Python
 3.11.18. Its JavaScript player matched the Python renderer under Node 22, and in headless Chromium
 the GP page played line GP.1 with no script errors and no network requests.
 
