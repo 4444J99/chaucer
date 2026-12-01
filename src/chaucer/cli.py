@@ -1,7 +1,7 @@
 """Command line: transcribe, scan, corpus ingest/failure causes/triage/render, practice-sheet,
 manifest, tale orders, apparatus, variant readings, passage validation, reconstruction,
-glossary, sources and analogues of the tales, rhyme index, metrical profile, the cited IPA line
-for every corpus line, and the status of the whole project."""
+glossary, vocabulary study lists per tale, sources and analogues of the tales, rhyme index,
+metrical profile, the cited IPA line for every corpus line, and the status of the whole project."""
 
 from __future__ import annotations
 
@@ -36,6 +36,7 @@ from . import status as status_mod
 from . import triage as triage_mod
 from . import validation as validation_mod
 from . import variants as variants_mod
+from . import vocabulary as vocabulary_mod
 from .middle_english import entries_from_json, scan_line, transcribe_text, validate
 
 DEFAULT_CORPUS = "corpus/chaucer_gp_skeat.txt"
@@ -794,6 +795,51 @@ def _cmd_glossary(args: argparse.Namespace) -> int:
     return 0
 
 
+def _vocabulary(paths: list[str], seed: str | None, order: str) -> dict:
+    works_by_text: dict[str, tuple[str, ...]] = {}
+    titles: dict[str, str] = {}
+    for p in paths:
+        path = Path(p)
+        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        if path.stem not in status_mod.CORPUS_WORKS:
+            raise vocabulary_mod.VocabularyError(
+                f"{path}: no catalogue works are recorded for this text, so no order can place it"
+            )
+        works_by_text[stem] = status_mod.CORPUS_WORKS[path.stem]
+        titles[stem] = reader_mod.TITLES.get(path.stem, path.stem)
+    return vocabulary_mod.build(
+        _glossary(paths, seed), orders_mod.load_catalogue(), order, works_by_text, titles
+    )
+
+
+def _cmd_vocabulary(args: argparse.Namespace) -> int:
+    try:
+        vocab = _vocabulary(args.paths, args.seed, args.order)
+        if args.format == "text":
+            sys.stdout.write(vocabulary_mod.format_text(vocab, args.top))
+            return 0
+        if args.format == "json":
+            sys.stdout.write(vocabulary_mod.dumps(vocab))
+            return 0
+        out = Path(args.output)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "vocabulary.json").write_text(vocabulary_mod.dumps(vocab), "utf-8")
+        (out / "index.html").write_text(vocabulary_mod.render_index(vocab), "utf-8")
+        for t in vocab["texts"]:
+            page = vocabulary_mod.render_text_page(vocab, t["text"])
+            (out / f"{t['text']}.html").write_text(page, "utf-8")
+            (out / f"{t['text']}.tsv").write_text(vocabulary_mod.render_tsv(t), "utf-8")
+    except (OSError, ValueError) as exc:  # OrderError, VocabularyError, GlossaryError
+        print(f"vocabulary: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"{len(vocab['texts'])} study lists in the {vocab['order']['id']} order, "
+        f"{sum(t['new_forms'] for t in vocab['texts'])} forms in all",
+        file=sys.stderr,
+    )
+    return 0
+
+
 def _cmd_gloss(args: argparse.Namespace) -> int:
     try:
         g = _glossary(args.corpus, args.seed)
@@ -1419,6 +1465,29 @@ def build_parser() -> argparse.ArgumentParser:
     gs.add_argument("--seed", help="seed glossary TSV (default: packaged)")
     gs.add_argument("--format", choices=["text", "json"], default="text")
     gs.set_defaults(func=_cmd_gloss)
+
+    vo = sub.add_parser(
+        "vocabulary",
+        help="study list per tale: forms new in a tale order, by frequency, gloss, first line",
+    )
+    vo.add_argument(
+        "paths", nargs="*", default=corpora, help="corpus files (default: every committed text)"
+    )
+    vo.add_argument(
+        "--order",
+        default=vocabulary_mod.DEFAULT_ORDER,
+        help=f"tale order id from the catalogue (default: {vocabulary_mod.DEFAULT_ORDER})",
+    )
+    vo.add_argument("--output", "-o", default="corpus/vocabulary", help="output directory")
+    vo.add_argument("--seed", help="seed glossary TSV (default: packaged)")
+    vo.add_argument(
+        "--format",
+        choices=["files", "text", "json"],
+        default="files",
+        help="files (default): write JSON, TSV and HTML to --output; text or json: print instead",
+    )
+    vo.add_argument("--top", type=int, default=10, help="forms shown per text with --format text")
+    vo.set_defaults(func=_cmd_vocabulary)
 
     so = sub.add_parser(
         "sources",
