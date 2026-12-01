@@ -56,10 +56,29 @@ def test_parse_ipa_reads_length_stress_and_affricates():
         ("ˈɛvr", 1, "ˈɛvr"),
         ("a.ˈprɪl.lə", 2, "a.ˈprɪll"),
         ("ˈbaː.tʃə", 1, "ˈbaːtʃ"),
+        ("rɛ.ˈvə", 2, "rɛ.ˈvə"),  # a stressed schwa is kept unless the scansion elided it
     ],
 )
 def test_spoken_ipa_silences_only_uncounted_unstressed_schwas(ipa, counted, spoken):
     assert speech.spoken_ipa(ipa, counted) == spoken
+
+
+def test_an_elided_final_e_is_silent_even_when_marked_stressed():
+    assert speech.spoken_ipa("rɛ.ˈvə", 1, elided=True) == "rɛv"
+    line = "The Reve and the Millere"
+    scan = scan_line(line)
+    reve = scan.words[1]
+    assert speech.is_elided(reve)
+    assert "<s>ə</s>" in reader.spoken_ipa_html(scan).split()[1]
+    codes = speech.plan_line(line)[0::3]
+    assert sum(speech.PHONES[c].kind == "vowel" for c in codes) == scan.syllables == 7
+
+
+def test_index_links_are_url_encoded(tmp_path):
+    odd = tmp_path / "a#b.txt"
+    odd.write_text("X.1\tWhan that Aprille with his shoures soote\n", "utf-8")
+    pages = reader.build([odd], tmp_path / "out")
+    assert 'href="a%23b.html"' in pages["index.html"] and (tmp_path / "out" / "a#b.html").exists()
 
 
 def test_playback_follows_a_count_only_lexicon_entry():
@@ -169,7 +188,9 @@ def test_pages_are_offline_and_complete():
     index = (PAGES / "index.html").read_text("utf-8")
     for href in ("gp.html", "knt.html", "mil.html", "rv.html", "ck.html", "ml.html"):
         assert f'href="{href}"' in index
-    assert "674 (78.37%)" in index
+    report = json.loads((ROOT / "corpus" / "chaucer_gp_skeat.report.json").read_text("utf-8"))
+    passed, rate = report["summary"]["passed"], report["summary"]["pass_rate"]
+    assert f"{passed} ({rate:.2%})" in index  # the same totals as the committed report
 
 
 def test_rhyme_royal_stanzas_open_with_a_rule_on_the_reader_page():

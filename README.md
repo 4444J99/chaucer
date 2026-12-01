@@ -571,12 +571,11 @@ note must be found verbatim (whitespace squashed) or the script aborts.
 ## Verification status
 
 On 2026-12-01 the Reeve's, Cook's and Man of Law's corpora and stanza handling passed
-`ruff check .`, `ruff format --check .` and all 510 tests locally on Python 3.11.18 with
+`ruff check .`, `ruff format --check .` and all 513 tests locally on Python 3.11.18 with
 `PYTHONPATH=src python3 -m pytest -q`. The upstream file's SHA-256 matched the manifest; the
 three new extractions equal the committed verse rows, and the `gp`, `knt` and `mil` extractions
 still reproduce theirs unchanged. Every report, triage file, report page and reader page was
-regenerated (the reader pages on `main` predated the General Prologue lexicon pass and are now
-current; the General Prologue, Knight's and Miller's verdicts and totals are unchanged).
+regenerated (the General Prologue, Knight's and Miller's verdicts and totals are unchanged).
 
 On 2026-12-01 the General Prologue lexicon pass (twelve entries, 652 -> 674 lines) passed
 `ruff check .`, `ruff format --check .` and all 439 tests locally on Python 3.11.18 with
@@ -594,7 +593,7 @@ On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11,
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
 On 2026-12-01 the reconstruction pipeline with its second step (`reconstruct-tale`) passed both
 Ruff checks and all 428 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`.
-On 2026-12-01 the read-aloud reader passed both Ruff checks and all 448 tests locally on Python
+On 2026-12-01 the read-aloud reader passed both Ruff checks and all 462 tests locally on Python
 3.11.18. Its JavaScript player matched the Python renderer under Node 22, and in headless Chromium
 the GP page played line GP.1 with no script errors and no network requests.
 

@@ -23,6 +23,7 @@ import html
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import quote
 
 from . import speech
 from .corpus import CorpusLine
@@ -135,7 +136,7 @@ def spoken_ipa_html(scan: Scansion) -> str:
     """The line's IPA word by word, each schwa the scansion does not count struck through."""
     words = []
     for w in scan.words:
-        pieces = speech.spoken_pieces(w.ipa, w.syllables)
+        pieces = speech.spoken_pieces(w.ipa, w.syllables, speech.is_elided(w))
         words.append(
             "".join(f"<s>{html.escape(t)}</s>" if quiet else html.escape(t) for t, quiet in pieces)
         )
@@ -162,7 +163,7 @@ def _examples(lines: list[ReadLine]) -> dict[str, str]:
     found: dict[str, str] = {}
     for line in lines:
         for raw, w in zip(WORD_RE.findall(line.text), line.scan.words, strict=True):
-            spoken = speech.spoken_ipa(w.ipa, w.syllables)
+            spoken = speech.spoken_ipa(w.ipa, w.syllables, speech.is_elided(w))
             for seg in speech.parse_ipa(spoken):
                 found.setdefault(seg.symbol, raw)
     return found
@@ -262,7 +263,7 @@ def render_index(entries: list[dict[str, object]]) -> str:
     ]
     for e in entries:
         parts.append(
-            f'<tr><td><a href="{esc(str(e["href"]), quote=True)}">{esc(str(e["title"]))}</a>'
+            f'<tr><td><a href="{esc(quote(str(e["href"])), quote=True)}">{esc(str(e["title"]))}</a>'
             f"</td><td>{e['lines']}</td><td>{e['passed']} ({e['rate']})</td></tr>"
         )
     parts += [
