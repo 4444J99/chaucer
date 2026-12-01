@@ -16,11 +16,11 @@ Passage validation against the whole committed corpus (17397 lines; each criteri
 | Criterion | Score | Lines failing |
 |-----------|-------|---------------|
 | `metre` | 1.0000 | 0 |
-| `final_e` | 0.9936 | 5 |
-| `rhyme` | 0.5818 | 94 |
-| `vocabulary` | 0.9692 | 54 |
-| `line_length` | 0.7715 | 0 |
+| `final_e` | 1.0000 | 0 |
+| `rhyme` | 1.0000 | 0 |
+| `vocabulary` | 1.0000 | 0 |
+| `line_length` | 0.7761 | 0 |
 
-118 of 220 lines fail at least one criterion; `failures.json` lists each with its reasons. The validator checks syllable count and final -e only, not stress; rhyme and vocabulary scores measure attestation in the corpus, not quality; no criterion measures authorship.
+0 of 220 lines fail at least one criterion; `failures.json` lists each with its reasons. The validator checks syllable count and final -e only, not stress; rhyme and vocabulary scores measure attestation in the corpus, not quality; no criterion measures authorship.
 
 Files: `index.html` (readable page), `draft.txt` (the labelled reconstruction), `evidence.json` (evidence and the choice of pilgrim), `plan.json` (episodes and sources), `scansion.json` (every line scanned), `validation.json` (check-reconstruction and passage validation), `failures.json` (every failing line with the reason).

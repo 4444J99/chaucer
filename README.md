@@ -1262,7 +1262,7 @@ made, each by the same pipeline and instruments:
 
 | Tale | Pilgrim | Folder | Lines | Scan | Fail any criterion |
 |------|---------|--------|-------|------|--------------------|
-| `yeoman-knights-servant.outbound-1.full` | the Knight's Yeoman | `2026-12-01/` | 220 | 220 | 118 |
+| `yeoman-knights-servant.outbound-1.full` | the Knight's Yeoman | `2026-12-01/` | 220 | 220 | 0 |
 | `plowman.outbound-1.full` | the Plowman | `2026-12-01-plowman/` | 202 | 202 | 0 |
 | `carpenter.outbound-1.full` | the Carpenter (a guildsman) | `2026-12-01-carpenter/` | 204 | 204 | 0 |
 
@@ -1288,21 +1288,27 @@ first is kept and reported. Here every line scans with its first reading.
 **Checks.** The draft as written passes `check-reconstruction`: label, provenance, sources
 resolved and no verbatim General Prologue line, with 220 of 220 lines scanning. No line copies
 any of the 25 committed texts. The draft is also put through `validate-passage` against all 25
-texts (17,397 verse lines). The scores are metre 1.0000, final -e 0.9936, rhyme attestation
-0.5818, vocabulary 0.9692 and line length 0.7715, with no combined score. `failures.json` lists
-the 118 lines that fail at least one criterion, with the reason for each:
+texts (17,397 verse lines). The scores are metre 1.0000, final -e 1.0000, rhyme attestation
+1.0000, vocabulary 1.0000 and line length 0.7761, with no combined score, and `failures.json`
+lists no line:
 
 | Criterion | A line fails when | Lines |
 |-----------|-------------------|-------|
 | `metre` | the final -e validator rejects it | 0 |
-| `final_e` | a word is spelt with or without -e where the corpus has only the other spelling | 5 |
-| `rhyme` | its couplet is not a rhyme pair anywhere in the corpus, or the transcriber's IPA does not rhyme the two words | 94 |
-| `vocabulary` | it uses a word form the corpus never uses (proper names such as *Wilkins*, *Barnesdale*; words such as *shillinges*, *payment*) | 54 |
+| `final_e` | a word is spelt with or without -e where the corpus has only the other spelling | 0 |
+| `rhyme` | its couplet is not a rhyme pair anywhere in the corpus, or the transcriber's IPA does not rhyme the two words | 0 |
+| `vocabulary` | it uses a word form the corpus never uses | 0 |
 | `line_length` | its word count is outside the corpus mean plus or minus two standard deviations | 0 |
 
-The rhyme count is mostly attestation. Most of the pairs rhyme by the transcriber's IPA but are
-not pairs that Chaucer used in these texts. One pair, *mercy / I*, rhymes in Chaucer's usage but
-not in the transcriber's IPA. None of these criteria measures quality or authorship.
+The first draft failed 118 lines (final -e 5, rhyme 94, vocabulary 54): rhyme pairs the
+transcriber's IPA makes but Chaucer never uses as a couplet, and forms the corpus never has
+(*Barnesdale*, *Hobbe*, *shillinges*, *payment*, *justice*). The 67 couplets with a failing line
+were rewritten against the instruments, as the Plowman's and the Carpenter's were: every rhyme
+pair is one Chaucer uses as a couplet in the 25 texts and that the transcriber's IPA also rhymes,
+and every word form occurs in the corpus. The servant is now *Perkin* and the abbot's guest a
+man of law, since *Hobbe* and *justice* are not corpus forms (and *iustice*, which is, the
+transcriber reads with a vowel *i*), and the story, its 28 episodes, their sources and the
+220-line length are unchanged. None of these criteria measures quality or authorship.
 
 | File | Content |
 |------|---------|
@@ -1688,6 +1694,15 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-01 the revised Knight's Yeoman full reconstruction (#84) passed `ruff check .`,
+`ruff format --check .` and all 1185 tests locally on Python 3.13 with `PYTHONPATH=src pytest -q`.
+`chaucer reconstruct-full` reports 220 of 220 lines scanning and 0 failing any criterion; the
+folder was built twice and matched byte for byte. The Plowman's and the Carpenter's draft headers
+and `validation.json` were regenerated for the new `full_tales.json` SHA-256 (nothing else in
+those folders changed), and `docs/RECONSTRUCTION_SCOREBOARD.md` was regenerated (`docs/STATUS.md`
+is unchanged). In headless Chromium at 390 px the Yeoman's `index.html` showed no horizontal
+scroll, no script errors and no network requests.
 
 On 2026-12-01 the Hengwrt / Ellesmere collation passed `ruff check .`, `ruff format --check .`
 and all 1135 tests locally on Python 3.11 (`pytest`). Both transcriptions were proofed against all
