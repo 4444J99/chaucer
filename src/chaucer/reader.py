@@ -25,12 +25,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote
 
+from . import glossary as glossary_mod
 from . import speech
 from .corpus import CorpusLine
 from .middle_english import Lexicon, scan_line, validate
-from .middle_english.phonology import WORD_RE
-from .middle_english.scansion import Scansion
-from .render import line_html
+from .middle_english.phonology import WORD_RE, normalize
+from .middle_english.scansion import ABSENT, Scansion
+from .render import RenderError, _word_html
 
 TITLES = {
     "chaucer_gp_skeat": "The General Prologue",
@@ -68,6 +69,9 @@ cursor:pointer}
 button.play:hover{border-color:var(--accent)}
 .e-sounded,.w-sounded{background:var(--sound);border-radius:2px}
 .e-lineend,.w-lineend{background:var(--lineend);border-radius:2px}
+.w{cursor:help}.w:hover{text-decoration:underline dotted}
+#gloss{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 16px;
+background:var(--accent);color:var(--bg);font-size:.95rem;z-index:2}
 .e-elided,.w-elided,.ipa s{text-decoration:line-through;color:var(--muted)}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{padding:4px 8px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
@@ -77,6 +81,25 @@ th,td{padding:4px 8px;border-top:1px solid var(--rule);text-align:left;vertical-
 """
 
 _SCRIPT = """
+const tip = document.getElementById("gloss");
+function norm(s) {
+  s = s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  s = s.replace(/[þð]/g, "th").replace(/æ/g, "ae").replace(/^ȝ/, "y").replace(/ȝ/g, "gh");
+  return s.replace(/[^a-z]/g, "");
+}
+function glossOf(w) {
+  const k = norm(w.textContent);
+  return GLOSS[k] || (k + ": not yet glossed (needs verification)");
+}
+document.addEventListener("mouseover", (e) => {
+  const w = e.target.closest(".w");
+  if (w && !w.title) w.title = glossOf(w);
+});
+document.addEventListener("click", (e) => {
+  const w = e.target.closest(".w");
+  if (w) { tip.textContent = glossOf(w); tip.hidden = false; }
+  else if (!e.target.closest("#gloss")) tip.hidden = true;
+});
 let ctx = null;
 function play(plan) {
   const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -176,19 +199,59 @@ def _head(title: str) -> list[str]:
     ]
 
 
+def glossed_line_html(text: str, scan: Scansion) -> str:
+    """``text`` with each final -e marked (as in the report page) and each word in a gloss span."""
+    matches = list(WORD_RE.finditer(text))
+    if len(matches) != len(scan.words):
+        raise RenderError(f"{text!r}: {len(matches)} words in text, {len(scan.words)} scanned")
+    out: list[str] = []
+    cursor = 0
+    for match, word in zip(matches, scan.words, strict=True):
+        out.append(html.escape(text[cursor : match.start()]))
+        raw = match.group(0)
+        inner = html.escape(raw) if word.final_e == ABSENT else _word_html(raw, word.final_e)
+        out.append(f'<span class="w">{inner}</span>')
+        cursor = match.end()
+    out.append(html.escape(text[cursor:]))
+    return "".join(out)
+
+
 def render_text(
-    lines: list[CorpusLine], title: str, source: str, lexicon: Lexicon | None = None
+    lines: list[CorpusLine],
+    title: str,
+    source: str,
+    lexicon: Lexicon | None = None,
+    glosses: dict[str, str] | None = None,
+    glossary_href: str | None = None,
 ) -> str:
-    """One self-contained reader page for a corpus text."""
+    """One self-contained reader page for a corpus text.
+
+    ``glosses`` maps normalised forms to their gloss text; a word shows its gloss on hover, or in a
+    bar at the foot of the page when tapped. A form without one says it needs verification.
+    """
     esc = html.escape
     read = [read_line(line, lexicon) for line in lines]
     passed = sum(1 for r in read if r.ok)
+    glosses = glosses or {}
+    forms = {normalize(w) for line in lines for w in WORD_RE.findall(line.text)}
+    page_glosses = {f: glosses[f] for f in sorted(forms) if f in glosses}
+    tokens = [normalize(w) for line in lines for w in WORD_RE.findall(line.text)]
+    glossed = sum(1 for t in tokens if t in page_glosses)
+    gloss_link = (
+        f' · <a href="{esc(glossary_href, quote=True)}">Printable glossary</a>'
+        if glossary_href
+        else ""
+    )
     parts = _head(f"Read aloud: {title}")
     parts += [
         f"<h1>{esc(title)}</h1>",
         f'<p class="muted">{esc(source)}: {len(read)} lines, {passed} pass the final -e '
         f"scansion validator ({passed / len(read):.2%}). "
-        '<a href="index.html">All texts</a> · <a href="#key">Phoneme key</a></p>',
+        '<a href="index.html">All texts</a> · <a href="#key">Phoneme key</a>'
+        f"{gloss_link}</p>",
+        f'<p class="muted">Glosses: hover over a word, or tap it. {glossed} of {len(tokens)} '
+        f"word tokens ({glossed / len(tokens):.2%}) have a gloss; the rest are marked as needing "
+        "verification, and none is guessed.</p>",
         f'<p class="notice">{esc(speech.NOTICE)}</p>',
         '<p class="muted">Final -e: <span class="e-sounded">e</span> counted, '
         '<span class="e-elided">e</span> elided, <span class="e-lineend">e</span> kept at the '
@@ -207,7 +270,7 @@ def render_text(
             f'data-plan="{_plan_attr(r.plan)}">▶</button>'
             f'<span class="ref">{esc(r.ref)} <span class="v" title="{title_attr}">'
             f"{verdict}</span></span>"
-            f'<span class="text">{line_html(r.text, r.scan)}</span>'
+            f'<span class="text">{glossed_line_html(r.text, r.scan)}</span>'
             f'<span class="ipa">{spoken_ipa_html(r.scan)}</span>'
             f'<span class="pat">{esc(syllable_pattern(r.scan))}</span>'
             + (f'<span class="why">{esc("; ".join(r.reasons))}</span>' if r.reasons else "")
@@ -233,7 +296,10 @@ def render_text(
         )
     parts += [
         "</tbody></table></div>",
-        f"<script>{speech.player_js()}{_SCRIPT}</script>",
+        '<div id="gloss" role="status" hidden></div>',
+        "<script>const GLOSS = "
+        + json.dumps(page_glosses, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        + f";{speech.player_js()}{_SCRIPT}</script>",
         "</main></body></html>",
     ]
     return "\n".join(parts) + "\n"
@@ -265,8 +331,17 @@ def render_index(entries: list[dict[str, object]]) -> str:
     return "\n".join(parts) + "\n"
 
 
-def build(paths: list[Path], out_dir: Path, lexicon: Lexicon | None = None) -> dict[str, str]:
-    """Render a page per corpus file plus ``index.html``; returns ``{file name: html}``."""
+def build(
+    paths: list[Path],
+    out_dir: Path,
+    lexicon: Lexicon | None = None,
+    seed: dict[str, glossary_mod.Gloss] | None = None,
+) -> dict[str, str]:
+    """Render a page per corpus file plus ``index.html``; returns ``{file name: html}``.
+
+    Glosses come from the seed glossary (packaged by default) over all the given files; each page
+    links to ``../glossary/<page>``, the printable glossary ``chaucer glossary`` writes.
+    """
     from .corpus import parse_corpus
 
     pages: dict[str, str] = {}
@@ -276,10 +351,18 @@ def build(paths: list[Path], out_dir: Path, lexicon: Lexicon | None = None) -> d
         raise ValueError("a corpus file named 'index' would overwrite the index page; rename it")
     if dupes := sorted({n for n in names if names.count(n) > 1}):
         raise ValueError(f"two inputs would write the same page: {dupes}")
-    for path, name in zip(paths, names, strict=True):
-        lines = parse_corpus(path.read_bytes(), path.stem)
+    texts = [
+        (n.removesuffix(".html"), parse_corpus(p.read_bytes(), p.stem))
+        for p, n in zip(paths, names, strict=True)
+    ]
+    glosses = glossary_mod.gloss_map(
+        glossary_mod.build(texts, glossary_mod.load_seed() if seed is None else seed)
+    )
+    for (path, name), (_, lines) in zip(zip(paths, names, strict=True), texts, strict=True):
         title = TITLES.get(path.stem, path.stem)
-        pages[name] = render_text(lines, title, path.name, lexicon)
+        pages[name] = render_text(
+            lines, title, path.name, lexicon, glosses, f"../glossary/{quote(name)}"
+        )
         passed = sum(1 for line in lines if validate(scan_line(line.text, lexicon)).ok)
         entries.append(
             {

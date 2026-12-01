@@ -14,6 +14,7 @@ from . import apparatus as apparatus_mod
 from . import compose as compose_mod
 from . import corpus as corpus_mod
 from . import daily as daily_mod
+from . import glossary as glossary_mod
 from . import manifest as manifest_mod
 from . import orders as orders_mod
 from . import practice as practice_mod
@@ -558,6 +559,59 @@ def _cmd_read_aloud(args: argparse.Namespace) -> int:
     return 0
 
 
+def _glossary(paths: list[str], seed: str | None) -> dict:
+    texts = []
+    for p in paths:
+        path = Path(p)
+        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        texts.append((stem, corpus_mod.parse_corpus(path.read_bytes(), path.stem)))
+    return glossary_mod.build(texts, glossary_mod.load_seed(Path(seed) if seed else None))
+
+
+def _cmd_glossary(args: argparse.Namespace) -> int:
+    try:
+        g = _glossary(args.paths, args.seed)
+        out = Path(args.output)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "glossary.json").write_text(glossary_mod.dumps(g), "utf-8")
+        for p in args.paths:
+            path = Path(p)
+            stem = reader_mod.STEMS.get(path.stem, path.stem)
+            title = reader_mod.TITLES.get(path.stem, path.stem)
+            page = glossary_mod.render_text_glossary(g, stem, title)
+            (out / f"{stem}.html").write_text(page, "utf-8")
+    except (OSError, ValueError) as exc:
+        print(f"glossary: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    cov = g["coverage"]["all"]
+    print(
+        f"{cov['glossed_forms']}/{cov['forms']} forms ({cov['form_share']:.2%}), "
+        f"{cov['glossed_tokens']}/{cov['tokens']} tokens ({cov['token_share']:.2%}) glossed; "
+        f"the rest are marked '{glossary_mod.UNVERIFIED}'",
+        file=sys.stderr,
+    )
+    return 0
+
+
+def _cmd_gloss(args: argparse.Namespace) -> int:
+    try:
+        g = _glossary(args.corpus, args.seed)
+    except (OSError, ValueError) as exc:
+        print(f"gloss: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    status = 0
+    for word in args.words:
+        entry = glossary_mod.lookup(g, word)
+        if entry is None:
+            print(f"{word}: not in the corpus", file=sys.stderr)
+            status = 1
+        elif args.format == "json":
+            sys.stdout.write(glossary_mod.dumps(entry))
+        else:
+            sys.stdout.write(glossary_mod.format_entry(entry))
+    return status
+
+
 def _cmd_speak(args: argparse.Namespace) -> int:
     try:
         Path(args.output).write_bytes(speech_mod.speak(args.text, _load_lexicon(args.lexicon)))
@@ -839,6 +893,28 @@ def build_parser() -> argparse.ArgumentParser:
     ra.add_argument("--output", "-o", default="corpus/reader", help="output directory")
     ra.add_argument("--lexicon", help="JSON file of extra lexicon entries")
     ra.set_defaults(func=_cmd_read_aloud)
+
+    corpora = [
+        "corpus/chaucer_gp_skeat.txt",
+        "corpus/chaucer_knt_skeat.txt",
+        "corpus/chaucer_mil_skeat.txt",
+    ]
+    gl = sub.add_parser(
+        "glossary", help="glossary of every corpus word form: printable page per text, plus JSON"
+    )
+    gl.add_argument("paths", nargs="*", default=corpora, help="corpus files (default: all three)")
+    gl.add_argument("--output", "-o", default="corpus/glossary", help="output directory")
+    gl.add_argument("--seed", help="seed glossary TSV (default: packaged)")
+    gl.set_defaults(func=_cmd_glossary)
+
+    gs = sub.add_parser("gloss", help="look up words: gloss (if sure) and every line they occur on")
+    gs.add_argument("words", nargs="+")
+    gs.add_argument(
+        "--corpus", nargs="+", default=corpora, help="corpus files (default: all three)"
+    )
+    gs.add_argument("--seed", help="seed glossary TSV (default: packaged)")
+    gs.add_argument("--format", choices=["text", "json"], default="text")
+    gs.set_defaults(func=_cmd_gloss)
 
     sp = sub.add_parser(
         "speak", help="render one line to a WAV file (mechanical formant approximation)"
