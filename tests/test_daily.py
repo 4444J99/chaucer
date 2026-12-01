@@ -104,7 +104,7 @@ def test_every_draft_line_is_labelled_sourced_and_validated_from_the_written_fil
     assert report["check"]["summary"]["passed"] == report["check"]["summary"]["total"]
     assert report["draft_sha256"] == hashlib.sha256(files["draft.txt"].encode()).hexdigest()
     ids = [c["id"] for c in report["passage"]["criteria"]]
-    assert ids == ["metre", "final_e", "rhyme", "vocabulary", "line_length"]
+    assert ids == ["metre", "final_e", "rhyme", "vocabulary", "line_length", "stress"]
     assert report["passage"]["combined_score"] is None
     assert report["passage"]["passage"]["lines"] == len(lines)
     assert report["passage"]["corpus"]["file"] == CORPUS.name

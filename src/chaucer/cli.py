@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from . import __version__
 from . import apparatus as apparatus_mod
 from . import collation as collation_mod
 from . import compose as compose_mod
@@ -703,7 +704,17 @@ def _cmd_check_reconstruction(args: argparse.Namespace) -> int:
             verdict = (
                 f"ok ({line['kind']})" if line["ok"] else "FAIL: " + "; ".join(line["reasons"])
             )
+            st = line["stress"]
+            fit = "ok" if st["ok"] else ("unaligned" if not st["aligned"] else "MISFIT")
             out.append(f"{line['syllables']:>2}  {verdict}  | {line['text']}")
+            out.append(f"    stress {st['pattern']} {fit}: {st['detail']}")
+        if report["stress"] is not None:
+            st = report["stress"]
+            rate = "n/a" if st["fit_rate"] is None else f"{st['fit_rate']:.2%}"
+            out.append(
+                f"stress: {st['fit']}/{st['aligned']} aligned lines fit ({rate}); "
+                f"{st['unaligned']} unaligned (reported, not gated)"
+            )
         rendered = "\n".join(out) + "\n"
     try:
         _write(rendered, args.output)
@@ -1282,6 +1293,9 @@ def _cmd_speak(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the ``chaucer`` command."""
     parser = argparse.ArgumentParser(prog="chaucer", description=__doc__)
+    parser.add_argument(
+        "--version", action="version", version=f"chaucer {__version__}", help="print the version"
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     t = sub.add_parser("transcribe", help="Middle English text to syllabified IPA")

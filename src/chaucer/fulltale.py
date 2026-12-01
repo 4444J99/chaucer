@@ -22,16 +22,17 @@ Chaucer's text or the project owner's writing, and every file says so.
 4. **Check and score.** :func:`chaucer.reconstruct.check_reconstruction` (label, provenance,
    sources, no verbatim General Prologue line, scansion per line), a verbatim check against
    every committed corpus text, and :func:`chaucer.validation.validate_passage` against the
-   whole committed corpus (metre, final -e, rhyme, vocabulary, line length; no combined
-   score).
+   whole committed corpus (metre, final -e, rhyme, vocabulary, line length, stress; no
+   combined score).
 5. **Failures.** Every line that fails a criterion, with the criterion and the reason.
 
 Line-level failures are defined from the passage report: ``metre`` (the validator rejects the
 line), ``final_e`` (a word spelt with or without -e where the corpus only has the other
 spelling), ``rhyme`` (the couplet's rhyme pair is not a rhyme pair anywhere in the corpus, or
 the transcriber's IPA does not make the two words rhyme), ``vocabulary`` (a word form the corpus
-never uses) and ``line_length`` (more or fewer words than the corpus mean plus or minus two
-standard deviations). None of these measures quality or authorship.
+never uses), ``line_length`` (more or fewer words than the corpus mean plus or minus two
+standard deviations) and ``stress`` (a line of nine to eleven syllables whose word stress fits no
+allowed template: see :mod:`chaucer.stress`). None of these measures quality or authorship.
 
 The same data, corpus and lexicon give the same folder byte for byte (:func:`write_folder`).
 """
@@ -85,7 +86,7 @@ VALIDATION_FILE = "validation.json"
 FAILURES_FILE = "failures.json"
 PAGE_FILE = "index.html"
 README_FILE = "README.md"
-CRITERIA_ORDER = ("metre", "final_e", "rhyme", "vocabulary", "line_length")
+CRITERIA_ORDER = ("metre", "final_e", "rhyme", "vocabulary", "line_length", "stress")
 _REF = re.compile(r"^GP\.\d+[a-z]?(?:-GP\.\d+[a-z]?)?$")
 _FOLDER = re.compile(r"^\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?$")
 
@@ -397,6 +398,9 @@ def line_failures(
                     f"(two standard deviations: {low:.2f} to {high:.2f})",
                 }
             )
+    for row in crit["stress"]["measured"]["per_line"]:
+        if row["aligned"] and not row["ok"]:
+            reasons[row["ref"]].append({"criterion": "stress", "reason": row["detail"]})
     order = {c: i for i, c in enumerate(CRITERIA_ORDER)}
     out = []
     for x in lines:
@@ -542,7 +546,8 @@ def render_readme(result: dict[str, Any]) -> str:
         "",
         f"{len(result['failures'])} of {len(result['lines'])} lines fail at least one criterion; "
         f"`{FAILURES_FILE}` lists each with its reasons. The validator checks syllable count and "
-        "final -e only, not stress; rhyme and vocabulary scores measure attestation in the "
+        "final -e; the stress criterion checks word stress against the allowed templates, by the "
+        "transcriber's heuristic stress; rhyme and vocabulary scores measure attestation in the "
         "corpus, not quality; no criterion measures authorship.",
         "",
         f"Files: `{PAGE_FILE}` (readable page), `{DRAFT_FILE}` (the labelled reconstruction), "
@@ -736,6 +741,9 @@ def folder_files(result: dict[str, Any]) -> dict[str, str]:
                     "vocabulary": "a word form the corpus never uses",
                     "line_length": "a word count outside the corpus mean plus or minus two "
                     "standard deviations",
+                    "stress": "a line of nine to eleven syllables whose word stress fits no "
+                    "allowed template (iambic, initial inversion, headless, broken-backed, "
+                    "feminine ending)",
                 },
                 "counts": result["failure_counts"],
                 "lines": result["failures"],

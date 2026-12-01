@@ -1,7 +1,7 @@
 """Evidence-based checks for a Middle English verse passage, each reported on its own.
 
 :func:`validate_passage` measures a passage against a reference corpus (by default Skeat's
-General Prologue) on five separate criteria. Each criterion has its own score in ``[0, 1]`` (or
+General Prologue) on six separate criteria. Each criterion has its own score in ``[0, 1]`` (or
 ``None`` when the passage gives it nothing to measure), the counts behind the score, the same
 measurement on the reference corpus for comparison, and two fixed statements: what the
 criterion can show and what it cannot. There is deliberately no combined score: the criteria
@@ -18,6 +18,9 @@ measure different things, none of them measures authorship, and averaging them w
 4. ``vocabulary``: the share of word tokens whose spelling occurs in the corpus.
 5. ``line_length``: the distribution of syllables per line (from the validator) against the
    corpus distribution, plus words per line.
+6. ``stress``: whether each pentameter line's word stress (from the transcriber; monosyllables
+   free) fits the iambic line or an allowed variation (initial inversion, headless,
+   broken-backed, feminine ending): see :mod:`chaucer.stress`.
 
 Passage lines that are identical to corpus lines are listed first: such lines score perfectly on
 every criterion by construction, so a reader must know about them before reading any score.
@@ -32,6 +35,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 
+from . import stress as stress_mod
 from .corpus import STANZAIC, CorpusLine, rhyme_pairs
 from .middle_english import Lexicon, analyze, scan_line, validate
 from .middle_english.phonology import WORD_RE, normalize
@@ -56,9 +60,10 @@ CRITERIA: dict[str, dict[str, str]] = {
             "rejects is a line whose syllable count needs a reading the rules do not make."
         ),
         "cannot_show": (
-            "It does not check stress or the iambic pattern, caesura, or headless and "
-            "broken-backed lines. It counts syllables from spelling, so a line can pass with "
-            "an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. "
+            "It does not check stress or the iambic pattern (the separate stress criterion "
+            "does), caesura, or headless and broken-backed lines. It counts syllables from "
+            "spelling, so a line can pass with an ungrammatical -e and fail on a word that "
+            "needs syncope or a lexicon entry. "
             "More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), "
             "so a failure is not evidence of a bad line and a pass is not evidence of a good one."
         ),
@@ -132,6 +137,28 @@ CRITERIA: dict[str, dict[str, str]] = {
             "distribution with no other resemblance to the corpus."
         ),
     },
+    "stress": {
+        "title": "Stress (alternating pattern against word stress)",
+        "score": (
+            "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic "
+            "line, an initial inversion, a headless or broken-backed line, or a feminine ending"
+        ),
+        "can_show": (
+            "Whether each line's lexical stresses (the transcriber's: lexicon, then unstressed "
+            "prefix, then Romance ending, else initial; monosyllables free) can sit on the beats "
+            "of an allowed template with no stressed syllable on an off-beat and no schwa or "
+            "stress-adjacent syllable on a beat, and which allowance (iambic, initial inversion, "
+            "headless, broken-backed; Davis in the Riverside Chaucer, ten Brink) it needs."
+        ),
+        "cannot_show": (
+            "The transcriber's stress is a heuristic: it misses unmarked prefixes (bigan) and "
+            "stresses Romance words one way where Chaucer uses both (honour, vertu). Free "
+            "monosyllables make the check permissive, and lines the validator counts outside 9 to "
+            "11 syllables are unaligned and not scored. About a third of Chaucer's own aligned "
+            "lines do not fit (see corpus_baseline), so a misfit is not evidence of a bad line "
+            "and a fit is not evidence of a good one."
+        ),
+    },
 }
 
 
@@ -153,6 +180,7 @@ class CorpusProfile:
     sounded_e_per_line: float
     ipa_rhyme_agreement: float
     verbatim: dict[tuple[str, ...], str]
+    stress: dict[str, Any]
 
 
 def words(text: str) -> list[str]:
@@ -216,6 +244,7 @@ def profile_corpus(lines: list[CorpusLine], lexicon: Lexicon | None = None) -> C
     passed = 0
     sounded = 0
     verbatim: dict[tuple[str, ...], str] = {}
+    stress_checks: list[stress_mod.StressCheck] = []
     for line in lines:
         ws = words(line.text)
         forms.update(ws)
@@ -225,6 +254,8 @@ def profile_corpus(lines: list[CorpusLine], lexicon: Lexicon | None = None) -> C
         syllables[scan.syllables] += 1
         passed += validate(scan, line.feet).ok
         sounded += sum(1 for w in scan.words if w.final_e == PRONOUNCED)
+        if line.feet == 5:
+            stress_checks.append(stress_mod.check_scan(scan))
     pairs: set[frozenset[str]] = set()
     rhyme_words: set[str] = set()
     agree = 0
@@ -247,6 +278,7 @@ def profile_corpus(lines: list[CorpusLine], lexicon: Lexicon | None = None) -> C
         sounded / len(lines),
         agree / len(couplets) if couplets else 0.0,
         verbatim,
+        stress_mod.tally(stress_checks),
     )
 
 
@@ -406,6 +438,27 @@ def _line_length(passage: list[CorpusLine], profile: CorpusProfile, lexicon: Lex
     )
 
 
+def _stress(passage: list[CorpusLine], profile: CorpusProfile, lexicon: Lexicon | None):
+    rows = []
+    checks = []
+    for line in passage:
+        if line.feet != 5:
+            continue
+        check = stress_mod.check_scan(scan_line(line.text, lexicon))
+        checks.append(check)
+        rows.append({"ref": line.ref, **check.to_dict(), "detail": stress_mod.describe(check)})
+    counts = stress_mod.tally(checks)
+    return _criterion(
+        "stress",
+        counts["fit_rate"],
+        {**counts, "per_line": rows},
+        {
+            k: profile.stress[k]
+            for k in ("lines", "aligned", "fit", "fit_rate", "feminine", "allowances")
+        },
+    )
+
+
 def validate_passage(
     passage: list[CorpusLine],
     profile: CorpusProfile,
@@ -433,6 +486,7 @@ def validate_passage(
             _rhyme(passage, profile, lexicon),
             _vocabulary(passage, profile),
             _line_length(passage, profile, lexicon),
+            _stress(passage, profile, lexicon),
         ],
         "combined_score": None,
         "combined_score_note": (
@@ -516,6 +570,15 @@ def format_text(report: dict[str, Any]) -> str:
                 f"   words per line {m['words_per_line_mean']}; corpus "
                 f"{b['words_per_line_mean']} (sd {b['words_per_line_stdev']})"
             )
+        elif c["id"] == "stress":
+            rate = "n/a" if b["fit_rate"] is None else f"{b['fit_rate']:.4f}"
+            out.append(
+                f"   {m['fit']}/{m['aligned']} aligned lines fit ({m['unaligned']} unaligned); "
+                f"corpus {b['fit']}/{b['aligned']} ({rate})"
+            )
+            for r in m["per_line"]:
+                verdict = "ok" if r["ok"] else ("unaligned" if not r["aligned"] else "MISFIT")
+                out.append(f"     {r['ref']}: {r['pattern']} {verdict}: {r['detail']}")
         out.append(f"   can show: {c['can_show']}")
         out.append(f"   cannot show: {c['cannot_show']}")
     out.append("")

@@ -11,7 +11,7 @@ each, as written, with one corpus for all:
 * a verbatim check against every committed corpus text (``verbatim``);
 * :func:`chaucer.validation.validate_passage` against the whole committed corpus (the 25
   Canterbury texts), with the line-level failures of :func:`chaucer.fulltale.line_failures`
-  (``metre``, ``final_e``, ``rhyme``, ``vocabulary``, ``line_length``).
+  (``metre``, ``final_e``, ``rhyme``, ``vocabulary``, ``line_length``, ``stress``).
 
 A line *passes* when it fails none of these. Per pilgrim the page gives the lines in all, the
 lines passing, and the lines failing for each named reason (a line failing for two reasons is
@@ -51,6 +51,9 @@ DEFINITIONS = {
     "vocabulary": "it uses a word form the corpus never uses",
     "line_length": "its word count is outside the corpus mean plus or minus two standard "
     "deviations",
+    "stress": "it has nine to eleven syllables and its word stress (the transcriber's, "
+    "monosyllables free) fits no allowed template: iambic, initial inversion, headless, "
+    "broken-backed, feminine ending",
 }
 
 
@@ -219,7 +222,11 @@ def build(root: Path, ctx: Context) -> dict[str, Any]:
         "schema": SCHEMA,
         "label": ctx.data.label,
         "notice": ctx.data.label_notice,
-        "corpus": {"texts": list(ctx.texts), "lines": len(ctx.profile.lines)},
+        "corpus": {
+            "texts": list(ctx.texts),
+            "lines": len(ctx.profile.lines),
+            "stress_fit_rate": ctx.profile.stress["fit_rate"],
+        },
         "definitions": {r: DEFINITIONS[r] for r in REASONS},
         "totals": {"files": len(files), **_counts(every)},
         "pilgrims": by_pilgrim,
@@ -264,7 +271,8 @@ def render_markdown(board: dict[str, Any]) -> str:
         f"Canterbury texts ({board['corpus']['lines']:,} verse lines). A line passes when it "
         "fails no reason below; a line failing for two reasons is counted under both. None of "
         "the reasons measures quality or authorship: the validator counts syllables and final "
-        "-e, not stress.",
+        "-e, and the stress check uses the transcriber's heuristic word stress "
+        f"(Chaucer's own aligned lines fit {_rate(board['corpus']['stress_fit_rate'])}).",
         "",
         f"**{t['files']} files, {t['lines']} {MODERN} lines: {t['passing']} pass, "
         f"{t['failing']} fail ({_rate(t['pass_rate'])} pass).**",
