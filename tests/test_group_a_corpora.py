@@ -1,5 +1,6 @@
-"""Every committed Skeat corpus (Group A, Group B's Man of Law, and Groups D, E and F): provenance,
-refs, forms, per-part pass rates, and artefacts equal to fresh renders."""
+"""Every committed Skeat corpus (Groups A to I, the whole Canterbury Tales): provenance, refs,
+forms (couplets, rhyme royal, sixain, the Monk's stanza, tail-rhyme and prose), per-part pass
+rates, and artefacts equal to fresh renders."""
 
 from __future__ import annotations
 
@@ -99,7 +100,81 @@ TEXTS = [
         "fkl",
         "FranW.673",
     ),
+    ("chaucer-phy-skeat", "chaucer_phy_skeat", [("PhyT", 1, 286)], "phy", "PhyT.1"),
+    (
+        "chaucer-pard-skeat",
+        "chaucer_pard_skeat",
+        [("PardW", 287, 328), ("PardP", 329, 462), ("PardT", 463, 968)],
+        "pard",
+        "PardW.287",
+    ),
+    ("chaucer-shp-skeat", "chaucer_shp_skeat", [("ShipT", 1191, 1624)], "shp", "ShipT.1191"),
+    (
+        "chaucer-pri-skeat",
+        "chaucer_pri_skeat",
+        [("PriW", 1625, 1642), ("PrP", 1643, 1677), ("PrT", 1678, 1880)],
+        "pri",
+        "PriW.1625",
+    ),
+    (
+        "chaucer-th-skeat",
+        "chaucer_th_skeat",
+        [("ThP", 1881, 1901), ("Thop", 1902, 2108)],
+        "th",
+        "ThP.1881",
+    ),
+    (
+        "chaucer-mel-skeat",
+        "chaucer_mel_skeat",
+        [("MelP", 2109, 2156), ("Mel", 2157, 3078)],
+        "mel",
+        "MelP.2109",
+    ),
+    (
+        "chaucer-mk-skeat",
+        "chaucer_mk_skeat",
+        [("MkP", 3079, 3180), ("MkT", 3181, 3956)],
+        "mk",
+        "MkP.3079",
+    ),
+    (
+        "chaucer-npt-skeat",
+        "chaucer_npt_skeat",
+        [("NPP", 3957, 4010), ("NPT", 4011, 4636), ("NPE", 4637, 4652)],
+        "npt",
+        "NPP.3957",
+    ),
+    (
+        "chaucer-sn-skeat",
+        "chaucer_sn_skeat",
+        [("SNP", 1, 119), ("SNT", 120, 553)],
+        "sn",
+        "SNP.1",
+    ),
+    (
+        "chaucer-cy-skeat",
+        "chaucer_cy_skeat",
+        [("CYP", 554, 719), ("CYT", 720, 1481)],
+        "cy",
+        "CYP.554",
+    ),
+    (
+        "chaucer-mcp-skeat",
+        "chaucer_mcp_skeat",
+        [("McP", 1, 104), ("McT", 105, 362)],
+        "mcp",
+        "McP.1",
+    ),
+    (
+        "chaucer-pars-skeat",
+        "chaucer_pars_skeat",
+        [("ParsP", 1, 74), ("ParsT", 75, 1080), ("Ret", 1081, 1092)],
+        "pars",
+        "ParsP.1",
+    ),
 ]
+# parts in prose: in the corpus file and its refs, but not scanned
+PROSE_PARTS = {"Mel", "ParsT", "Ret"}
 IDS = [t[0] for t in TEXTS]
 
 
@@ -117,7 +192,9 @@ def test_manifest_lists_exactly_the_committed_texts():
 
 @pytest.mark.parametrize(("corpus_id", "stem", "ranges", "section", "start"), TEXTS, ids=IDS)
 def test_refs_are_skeats_line_numbers_in_order(corpus_id, stem, ranges, section, start):
-    lines = corpus.parse_corpus(_path(stem, ".txt").read_bytes(), stem)
+    data = _path(stem, ".txt").read_bytes()
+    # every prose part follows the verse in its file, so verse refs then prose refs is file order
+    lines = corpus.parse_corpus(data, stem) + corpus.parse_prose(data, stem)
     numbered = [ln.ref for ln in lines if re.fullmatch(r"[A-Za-z]+\.\d+", ln.ref)]
     expected = [f"{p}.{n}" for p, first, last in ranges for n in range(first, last + 1)]
     assert numbered == expected
@@ -206,6 +283,18 @@ def test_pass_rates_per_text():
         "chaucer-mer-skeat": (843, 1228),
         "chaucer-sq-skeat": (494, 672),
         "chaucer-fkl-skeat": (622, 952),
+        "chaucer-phy-skeat": (222, 286),
+        "chaucer-pard-skeat": (480, 682),
+        "chaucer-shp-skeat": (323, 434),
+        "chaucer-pri-skeat": (206, 256),
+        "chaucer-th-skeat": (188, 228),
+        "chaucer-mel-skeat": (41, 48),
+        "chaucer-mk-skeat": (658, 878),
+        "chaucer-npt-skeat": (492, 696),
+        "chaucer-sn-skeat": (398, 553),
+        "chaucer-cy-skeat": (692, 928),
+        "chaucer-mcp-skeat": (258, 362),
+        "chaucer-pars-skeat": (59, 74),
     }
 
 
@@ -262,6 +351,45 @@ PARTS = {
         "FranP": ("heroic_couplet", 14, 20),
         "FranT": ("heroic_couplet", 581, 896),
     },
+    "chaucer_phy_skeat": {"PhyT": ("heroic_couplet", 222, 286)},
+    "chaucer_pard_skeat": {
+        "PardW": ("heroic_couplet", 25, 42),
+        "PardP": ("heroic_couplet", 104, 134),
+        "PardT": ("heroic_couplet", 351, 506),
+    },
+    "chaucer_shp_skeat": {"ShipT": ("heroic_couplet", 323, 434)},
+    "chaucer_pri_skeat": {
+        "PriW": ("heroic_couplet", 15, 18),
+        "PrP": ("rhyme_royal", 28, 35, 5, 0),
+        "PrT": ("rhyme_royal", 163, 203, 29, 6),
+    },
+    "chaucer_th_skeat": {
+        "ThP": ("rhyme_royal", 18, 21, 3, 1),
+        "Thop": ("tail_rhyme", 170, 207, 32, 7),
+    },
+    "chaucer_mel_skeat": {"MelP": ("heroic_couplet", 41, 48)},
+    "chaucer_mk_skeat": {
+        "MkP": ("heroic_couplet", 76, 102),
+        "MkT": ("monk_stanza", 582, 776, 97, 12),
+    },
+    "chaucer_npt_skeat": {
+        "NPP": ("heroic_couplet", 33, 54),
+        "NPT": ("heroic_couplet", 446, 626),
+        "NPE": ("heroic_couplet", 13, 16),
+    },
+    "chaucer_sn_skeat": {
+        "SNP": ("rhyme_royal", 81, 119, 17, 3),
+        "SNT": ("rhyme_royal", 317, 434, 62, 9),
+    },
+    "chaucer_cy_skeat": {
+        "CYP": ("heroic_couplet", 128, 166),
+        "CYT": ("heroic_couplet", 564, 762),
+    },
+    "chaucer_mcp_skeat": {
+        "McP": ("heroic_couplet", 75, 104),
+        "McT": ("heroic_couplet", 183, 258),
+    },
+    "chaucer_pars_skeat": {"ParsP": ("heroic_couplet", 59, 74)},
 }
 
 
@@ -277,8 +405,15 @@ def test_pass_rate_per_part(corpus_id, stem, ranges, section, start):
         assert part["pass_rate"] == round(part["passed"] / part["total"], 4)
     assert got == PARTS[stem]
     assert [(p["first"], p["last"]) for p in report["parts"]] == [
-        (f"{prefix}.{first}", f"{prefix}.{last}") for prefix, first, last in ranges
+        (f"{prefix}.{first}", f"{prefix}.{last}")
+        for prefix, first, last in ranges
+        if prefix not in PROSE_PARTS
     ] or stem == "chaucer_gp_skeat"
+    assert [(p["part"], p["first"], p["last"], p["lines"]) for p in report.get("prose", [])] == [
+        (prefix, f"{prefix}.{first}", f"{prefix}.{last}", last - first + 1)
+        for prefix, first, last in ranges
+        if prefix in PROSE_PARTS
+    ]
     assert sum(p["total"] for p in report["parts"]) == report["summary"]["total"]
 
 
@@ -470,15 +605,27 @@ def test_extraction_sections_cover_the_committed_texts():
     assert set(script.SECTIONS) == {section for *_, section, _ in TEXTS}
     assert {s.first for s in script.SECTIONS.values()} == {
         1,
+        287,
+        554,
         673,
         859,
+        1191,
         1213,
         1265,
+        1625,
         1665,
+        1881,
+        2109,
+        3079,
         3109,
         3855,
+        3957,
         4325,
     }
+    assert script.form_rows("mk") == ["# form: monk_stanza MkT"]
+    assert script.form_rows("th") == ["# form: rhyme_royal ThP", "# form: tail_rhyme Thop"]
+    assert script.form_rows("pars") == ["# form: prose ParsT Ret"]
+    assert script.form_rows("mel") == ["# form: prose Mel"]
     assert script.form_rows("ml") == ["# form: rhyme_royal MLP MLT"]
     assert script.form_rows("cl") == ["# form: rhyme_royal ClT", "# form: sixain ClEnv"]
     cl = _path("chaucer_cl_skeat", ".txt").read_text("utf-8").splitlines()
@@ -619,3 +766,230 @@ def test_extraction_drops_lead_glosses_and_rows_of_points_and_opens_at_a_rubric(
         ("FranW.674", "And gentilly I preise wel thy wit,'"),
         ("FranW.675", "Quod the Frankeleyn, 'considering thy youthe,"),
     ]
+
+
+def _lines(stem: str) -> list[corpus.CorpusLine]:
+    return corpus.parse_corpus(_path(stem, ".txt").read_bytes(), stem)
+
+
+def test_monks_tale_is_read_in_eight_line_stanzas():
+    """The Monk's stanza rhymes ababbcbc: lines 1 and 3, and 6 and 8, end alike in nearly every
+    stanza and lines 1 and 2 almost never, which a slipped count would not keep up for 97
+    stanzas (the four b-lines share their last two letters in 72, spelling aside)."""
+    ends = _stanza_ends("chaucer_mk_skeat", "monk_stanza")
+    assert len(ends) == 97
+    a_rhyme = sum(e[1] == e[3] for e in ends.values())
+    b_rhyme = sum(e[2] == e[4] == e[5] == e[7] for e in ends.values())
+    c_rhyme = sum(e[6] == e[8] for e in ends.values())
+    cross = sum(e[1] == e[2] for e in ends.values()) + sum(e[3] == e[4] for e in ends.values())
+    assert (a_rhyme, b_rhyme, c_rhyme, cross) == (90, 72, 94, 4)
+    lines = _lines("chaucer_mk_skeat")
+    by_ref = {ln.ref: ln for ln in lines}
+    assert by_ref["MkP.3180"].form == "heroic_couplet"
+    assert (by_ref["MkT.3181"].stanza, by_ref["MkT.3181"].stanza_line) == (1, 1)
+    assert (by_ref["MkT.3956"].stanza, by_ref["MkT.3956"].stanza_line) == (97, 8)
+    pairs = [(a.ref, b.ref) for a, b in corpus.rhyme_pairs(lines) if a.ref.startswith("MkT.")]
+    assert pairs[:5] == [
+        ("MkT.3181", "MkT.3183"),
+        ("MkT.3182", "MkT.3184"),
+        ("MkT.3184", "MkT.3185"),
+        ("MkT.3185", "MkT.3187"),
+        ("MkT.3186", "MkT.3188"),
+    ]
+    assert len(pairs) == 5 * 97
+
+
+def test_sir_thopas_is_tail_rhyme_scanned_by_its_own_metre():
+    lines = _lines("chaucer_th_skeat")
+    by_ref = {ln.ref: ln for ln in lines}
+    thop = [ln for ln in lines if ln.ref.startswith("Thop.")]
+    assert len(thop) == 207 and {ln.form for ln in thop} == {"tail_rhyme"}
+    assert max(ln.stanza for ln in thop) == 32
+    # the opening stanza: tetrameter couplets capped by trimeter tails, aabaab
+    first = [by_ref[f"Thop.{n}"] for n in range(1902, 1908)]
+    assert [ln.feet for ln in first] == [4, 4, 3, 4, 4, 3]
+    assert {ln.scheme for ln in first} == {"aabaab"}
+    # B.1980-1986: a bob ("In toune;", one foot) rhymes with the last tail ("doune")
+    assert by_ref["Thop.1983"].text == "In toune;" and by_ref["Thop.1983"].feet == 1
+    pairs = {(a.ref, b.ref) for a, b in corpus.rhyme_pairs(lines)}
+    assert ("Thop.1983", "Thop.1986") in pairs and ("Thop.1982", "Thop.1984") in pairs
+    # the Host stops the tale at "Til on a day----": a broken stanza, its last line unrhymed
+    last = by_ref["Thop.2108"]
+    assert last.text == "Til on a day----" and (last.stanza, last.stanza_line) == (32, 4)
+    assert not any("Thop.2108" in p for p in pairs)
+    # each line is tested against its own metre, not pentameter
+    report = json.loads(_path("chaucer_th_skeat", ".report.json").read_text("utf-8"))
+    rows = {r["ref"]: r for r in report["lines"]}
+    assert rows["Thop.1902"]["feet"] == 4 and rows["Thop.1902"]["ok"]
+    assert rows["Thop.1902"]["syllables"] == 8
+    assert rows["Thop.1983"]["feet"] == 1 and rows["Thop.1983"]["syllables"] in (2, 3)
+    assert rows["Thop.2108"]["reasons"] == ["4 syllables; tetrameter needs 8 or feminine 9"]
+    assert "feet" not in rows["ThP.1881"]
+    page = _path("chaucer_th_skeat", ".report.html").read_text("utf-8")
+    assert "· tetrameter</span>" in page and "masculine (10, 8, 6, 2)" in page
+
+
+def test_prose_is_kept_with_skeats_numbers_and_not_scanned():
+    data = _path("chaucer_pars_skeat", ".txt").read_bytes()
+    prose = corpus.parse_prose(data, "chaucer_pars_skeat")
+    assert len(prose) == 1018 and {ln.form for ln in prose} == {"prose"}
+    by_ref = {ln.ref: ln.text for ln in prose}
+    assert by_ref["ParsT.75"].startswith("Our swete lord god of hevene, that no man wole perisse")
+    # Skeat's page numbers set inside the text are gone; his editorial brackets stay
+    assert not any(re.search(r"\[\d+\]", t) or "/" in t or "§" in t for t in by_ref.values())
+    # the three restored line-ends: each line ends where the printed numbers require
+    assert by_ref["ParsT.339"].endswith("and moeved in his flesh to sinne.")
+    assert by_ref["ParsT.951"].endswith("the beste remedie is to withdrawe the fyr.")
+    assert by_ref["ParsT.1066"].endswith("him semeth thanne tymely y-nough to come to shrifte.")
+    assert by_ref["Ret.1092"].endswith("_Qui cum patre, &c._")
+    verse = corpus.parse_corpus(data, "chaucer_pars_skeat")
+    assert [ln.ref for ln in verse] == [f"ParsP.{n}" for n in range(1, 75)]
+    report = json.loads(_path("chaucer_pars_skeat", ".report.json").read_text("utf-8"))
+    assert report["summary"]["total"] == 74
+    assert not any(r["ref"].startswith(("ParsT.", "Ret.")) for r in report["lines"])
+    assert [(p["part"], p["lines"]) for p in report["prose"]] == [("ParsT", 1006), ("Ret", 12)]
+    assert all(p["reason"] == corpus.PROSE_REASON for p in report["prose"])
+    assert "excluded from verse scansion" in corpus.PROSE_REASON
+    mel = json.loads(_path("chaucer_mel_skeat", ".report.json").read_text("utf-8"))
+    assert mel["prose"][0]["first"] == "Mel.2157" and mel["prose"][0]["words"] > 16000
+    page = _path("chaucer_mel_skeat", ".report.html").read_text("utf-8")
+    assert "Prose, not scanned" in page and "excluded from verse scansion" in page
+    # prose has no rhymes and no reader lines: only the verse Prologue is read
+    reader_page = (ROOT / "corpus" / "reader" / "mel.html").read_text("utf-8")
+    assert "MelP.2109" in reader_page and "Mel.2157" not in reader_page
+
+
+def test_fragments_vi_to_x_keep_skeats_text_and_drop_his_apparatus():
+    def text(stem: str, ref: str) -> str:
+        return next(ln.text for ln in _lines(stem) if ln.ref == ref)
+
+    whole = {stem: _path(stem, ".txt").read_text("utf-8") for _, stem, *_ in TEXTS}
+    # the spurious Doctor's Prologue that Skeat's note quotes after the NPT Epilogue
+    assert "'Ye, let that passen,' quod our Hoste" not in whole["chaucer_npt_skeat"]
+    assert text("chaucer_npt_skeat", "NPE.4652") == "Seide to another, as ye shullen here."
+    # Skeat's notes on numbering and on Tyrwhitt's order are not lines
+    assert "Numbered in continuation" not in whole["chaucer_pard_skeat"]
+    assert "NERO _follows in_" not in whole["chaucer_mk_skeat"]
+    # C.365 is printed "565" and is numbered by its place
+    assert text("chaucer_pard_skeat", "PardP.365") == "His bestes and his stoor shal multiplye."
+    # the Prioress's Latin rubric is not a line; her Prologue opens the rhyme royal
+    assert text("chaucer_pri_skeat", "PrP.1643") == "O Lord our lord, thy name how merveillous"
+    # a heading "HEADING:" with a colon (the Manciple's) is apparatus like "HEADING."
+    assert text("chaucer_mcp_skeat", "McP.20") == "This cook, that was ful pale and no-thing reed,"
+
+
+PROSE_SAMPLE = """\
+PROLOGUE TO MELIBEUS.
+
+  'No more of this, for goddes dignitee,'
+  Quod oure hoste, 'for thou makest me                        2
+
+HERE BIGINNETH CHAUCERS TALE OF MELIBEE.
+
+§ 1. A yong man called Melibeus. / Upon a day [200] bifel. /
+
+    2. Cp. Ln. Foure.
+
+[221] § 2. Thre of his olde foos han it espyed. / And betten his wyf
+Prudence and his doghter. /6 And wenten awey. Whan Melibeus came /8
+
+THE MONK'S PROLOGUE.
+"""
+
+
+def _prose_section(script, **kw):
+    return script.Section(
+        "PROLOGUE TO MELIBEUS.",
+        "THE MONK'S PROLOGUE.",
+        1,
+        "MelP",
+        {"HERE BIGINNETH CHAUCERS TALE OF MELIBEE.": "Mel"},
+        prose=frozenset({"Mel"}),
+        **kw,
+    )
+
+
+def test_extraction_reads_prose_lines_and_restores_a_recorded_lost_line_end():
+    script = _script()
+    script.SECTIONS["sample"] = _prose_section(
+        script, slashes=frozenset({"And wenten awey.|Whan Melibeus came"})
+    )
+    try:
+        rows = script.extract(PROSE_SAMPLE, "sample")
+    finally:
+        del script.SECTIONS["sample"]
+    assert rows == [
+        ("MelP.1", "'No more of this, for goddes dignitee,'"),
+        ("MelP.2", "Quod oure hoste, 'for thou makest me"),
+        ("Mel.3", "A yong man called Melibeus."),
+        ("Mel.4", "Upon a day bifel."),
+        ("Mel.5", "Thre of his olde foos han it espyed."),
+        ("Mel.6", "And betten his wyf Prudence and his doghter."),
+        ("Mel.7", "And wenten awey."),
+        ("Mel.8", "Whan Melibeus came"),
+    ]
+
+
+def test_extraction_aborts_on_a_prose_count_that_misses_a_printed_number():
+    script = _script()
+    lost = "And wenten awey.|Whan Melibeus came"
+    try:
+        # without the recorded lost line-end the printed /8 closes only the seventh line
+        script.SECTIONS["sample"] = _prose_section(script)
+        with pytest.raises(SystemExit, match="prose line count 7 != printed number 8"):
+            script.extract(PROSE_SAMPLE, "sample")
+        # a recorded lost line-end that the text does not contain aborts too
+        script.SECTIONS["sample"] = _prose_section(
+            script, slashes=frozenset({lost, "no such|words"})
+        )
+        with pytest.raises(SystemExit, match="lost line-ends not found"):
+            script.extract(PROSE_SAMPLE, "sample")
+    finally:
+        del script.SECTIONS["sample"]
+
+
+TAIL_SAMPLE = """\
+SIR THOPAS.
+
+  Listeth, lordes, in good entent,
+  And I wol telle verrayment
+    Of mirthe and of solas;
+  Al of a knyght was fair and gent
+  In bataille and in tourneyment,
+    His name was sir Thopas.
+
+  An elf-queen wol I love, y-wis,
+  For in this world no womman is
+    Worthy to be my make                                 [T. 13722
+                  In toune;                              [T. 13722
+  Alle othere wommen I forsake,                          [T. 13723
+  And to an elf-queen I me take
+    By dale and eek by doune!'
+
+PROLOGUE TO MELIBEUS.
+"""
+
+
+def test_extraction_reads_tail_rhyme_feet_from_the_indent():
+    script = _script()
+    section = script.Section(
+        "SIR THOPAS.",
+        "PROLOGUE TO MELIBEUS.",
+        1,
+        "Thop",
+        tail_rhyme={"Thop": ("aabaab", "aabcbbc")},
+    )
+    script.SECTIONS["sample"] = section
+    try:
+        rows = script.extract(TAIL_SAMPLE, "sample")
+        stanzas = script.stanza_rows(TAIL_SAMPLE, "sample")
+        assert script.form_rows("sample") == ["# form: tail_rhyme Thop"]
+        script.SECTIONS["sample"] = script.Section(
+            "SIR THOPAS.", "PROLOGUE TO MELIBEUS.", 1, "Thop", tail_rhyme={"Thop": ("aabaab",)}
+        )
+        with pytest.raises(SystemExit, match="more stanzas than"):
+            script.extract(TAIL_SAMPLE, "sample")
+    finally:
+        del script.SECTIONS["sample"]
+    assert rows[9] == ("Thop.10", "In toune;")
+    assert stanzas == ["# stanza: Thop.1 aabaab 443443", "# stanza: Thop.7 aabcbbc 4431443"]

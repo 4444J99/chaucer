@@ -462,31 +462,33 @@ def candidate_repairs(scan: Scansion, lexicon: Lexicon | None = None) -> list[Re
     return out
 
 
-def _scans(n: int, feminine: bool) -> bool:
-    return n == 10 or (n == 11 and feminine)
+def _scans(n: int, feminine: bool, feet: int = 5) -> bool:
+    return n == 2 * feet or (n == 2 * feet + 1 and feminine)
 
 
-def _best_repairs(scan: Scansion, repairs: list[Repair]) -> list[tuple[Repair, ...]]:
+def _best_repairs(scan: Scansion, repairs: list[Repair], feet: int = 5) -> list[tuple[Repair, ...]]:
     """All smallest repair sets (at most one repair per word) that make the line scan."""
     for size in range(1, MAX_REPAIRS + 1):
         found = []
         for combo in combinations(repairs, size):
             if len({r.word_index for r in combo}) != size:
                 continue
-            if _scans(scan.syllables + sum(r.delta for r in combo), scan.feminine_ending):
+            if _scans(scan.syllables + sum(r.delta for r in combo), scan.feminine_ending, feet):
                 found.append(combo)
         if found:
             return found
     return []
 
 
-def _variant_evidence(text: str, ref: str | None, variants: Any, lex: Lexicon) -> list[str]:
+def _variant_evidence(
+    text: str, ref: str | None, variants: Any, lex: Lexicon, feet: int = 5
+) -> list[str]:
     evidence: list[str] = []
     if "[" in text or "]" in text:
         evidence.append("Skeat prints part of the line in square brackets (editorial)")
         stripped = re.sub(r"\[[^\]]*\]", "", text)
         stripped = re.sub(r"\s+", " ", stripped).strip()
-        if "[" not in stripped and stripped != text and validate(scan_line(stripped, lex)).ok:
+        if "[" not in stripped and stripped != text and validate(scan_line(stripped, lex), feet).ok:
             evidence.append(f"without the bracketed words it scans: {stripped!r}")
     if ref is None or variants is None:
         return evidence
@@ -496,7 +498,7 @@ def _variant_evidence(text: str, ref: str | None, variants: Any, lex: Lexicon) -
         if entry.ref != ref:
             continue
         for edition in entry.editions:
-            if edition.line != text and validate(scan_line(edition.line, lex)).ok:
+            if edition.line != text and validate(scan_line(edition.line, lex), feet).ok:
                 evidence.append(
                     f"{entry.id}: {edition.witness} prints {edition.line!r}, which scans"
                 )
@@ -507,7 +509,7 @@ def _variant_evidence(text: str, ref: str | None, variants: Any, lex: Lexicon) -
             alt = reading.text if reading.kind == "reading" else ""
             new = re.sub(pattern, lambda _m, alt=alt: alt, text, count=1, flags=re.IGNORECASE)
             new = re.sub(r"\s+", " ", new).strip()
-            if new != text and validate(scan_line(new, lex)).ok:
+            if new != text and validate(scan_line(new, lex), feet).ok:
                 shown = repr(alt) if alt else "nothing"
                 evidence.append(
                     f"{entry.id}: {', '.join(reading.witnesses)} read {shown} for "
@@ -522,19 +524,25 @@ def _choose(best: list[tuple[Repair, ...]]) -> tuple[Repair, ...]:
 
 
 def diagnose(
-    text: str, ref: str | None = None, lexicon: Lexicon | None = None, variants: Any = None
+    text: str,
+    ref: str | None = None,
+    lexicon: Lexicon | None = None,
+    variants: Any = None,
+    feet: int = 5,
 ) -> Diagnosis | None:
     """The cause of a failing line, or ``None`` when the validator accepts it.
 
     ``variants`` is a loaded :class:`chaucer.variants.VariantSet` (or ``None`` to skip that
-    evidence); its readings are consulted for ``ref``.
+    evidence); its readings are consulted for ``ref``. ``feet`` is the line's metre (5 for
+    pentameter; a tail-rhyme line has 4, 3 or 1): repairs are tested against it, and the
+    headless and broken-backed patterns, which are pentameter variants, apply only at 5.
     """
     lex = merge(lexicon)
     scan = scan_line(text, lex)
-    if validate(scan).ok:
+    if validate(scan, feet).ok:
         return None
     n = scan.syllables
-    best = _best_repairs(scan, candidate_repairs(scan, lex))
+    best = _best_repairs(scan, candidate_repairs(scan, lex), feet)
     possible = sorted({r.category for combo in best for r in combo}, key=CAUSES.index)
     chosen = _choose(best) if best else ()
     by_repair = chosen[0].category if chosen else None
@@ -543,12 +551,12 @@ def diagnose(
         others = tuple(c for c in possible if c != cause)
         return Diagnosis(cause, n, evidence, repairs, others)
 
-    variant = _variant_evidence(text, ref, variants, lex)
+    variant = _variant_evidence(text, ref, variants, lex, feet)
     if variant:
         return result(VARIANT, tuple(variant))
-    if by_repair in (LEXICON, FINAL_E) and n < 10:
+    if by_repair in (LEXICON, FINAL_E) and n < 2 * feet:
         return result(by_repair, tuple(r.describe() for r in chosen), chosen)
-    pattern = nine_syllable_pattern(scan, text)
+    pattern = nine_syllable_pattern(scan, text) if feet == 5 else None
     if pattern is not None:
         return result(pattern[0], (pattern[1],))
     if by_repair is None:

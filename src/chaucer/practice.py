@@ -88,7 +88,7 @@ def _row_svg(text: str | None) -> str:
 
 def _block(line: CorpusLine, lexicon: Lexicon | None) -> str:
     scan = scan_line(line.text, lexicon)
-    verdict = validate(scan)
+    verdict = validate(scan, line.feet)
     state = (
         f'<span class="ok">ok {html.escape(str(verdict.kind))}</span>'
         if verdict.ok

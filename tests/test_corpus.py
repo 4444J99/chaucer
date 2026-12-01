@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from chaucer import corpus, manifest
+from chaucer import corpus, manifest, render
 from chaucer.cli import main
 
 ROOT = Path(__file__).parent.parent
@@ -399,3 +399,115 @@ def test_bad_form_rows_are_rejected(data, message):
 def test_comments_that_only_mention_forms_are_not_form_rows():
     lines = corpus.parse_corpus(b"# Format: ref<TAB>text\n# the form row below\nA.1\tx\n")
     assert [ln.form for ln in lines] == ["heroic_couplet"]
+
+
+TAIL = (
+    "# form: tail_rhyme T\n"
+    "# stanza: T.1 aab 443\n"
+    "# stanza: T.4 aabcbbc 4431443\n"
+    "T.1\tListeth, lordes, in good entent,\n"
+    "T.2\tAnd I wol telle verrayment\n"
+    "T.3\tOf mirthe and of solas;\n"
+    "T.4\tAn elf-queen wol I love, y-wis,\n"
+    "T.5\tFor in this world no womman is\n"
+    "T.6\tWorthy to be my make\n"
+    "T.7\tIn toune;\n"
+    "T.8\tAlle othere wommen I forsake,\n"
+    "T.9\tAnd to an elf-queen I me take\n"
+    "T.10\tBy dale and eek by doune!'\n"
+)
+
+
+def test_tail_rhyme_stanzas_carry_scheme_feet_and_pairs():
+    lines = corpus.parse_corpus(TAIL.encode())
+    assert [ln.feet for ln in lines] == [4, 4, 3, 4, 4, 3, 1, 4, 4, 3]
+    assert [(ln.stanza, ln.stanza_line) for ln in lines][2:4] == [(1, 3), (2, 1)]
+    assert lines[6].scheme == "aabcbbc"
+    pairs = [(a.ref, b.ref) for a, b in corpus.rhyme_pairs(lines)]
+    assert pairs == [
+        ("T.1", "T.2"),
+        ("T.4", "T.5"),
+        ("T.6", "T.8"),
+        ("T.8", "T.9"),
+        ("T.7", "T.10"),
+    ]
+    report = corpus.ingest(TAIL.encode(), "t.txt", "t")
+    rows = {r["ref"]: r for r in report["lines"]}
+    assert rows["T.1"]["feet"] == 4 and rows["T.1"]["syllables"] == 8 and rows["T.1"]["ok"]
+    assert rows["T.7"]["feet"] == 1
+    assert report["parts"][0]["form"] == "tail_rhyme" and report["parts"][0]["stanzas"] == 2
+
+
+@pytest.mark.parametrize(
+    ("text", "message"),
+    [
+        (TAIL.replace("# stanza: T.1 aab 443\n", ""), "opens at 'T.1' with no stanza"),
+        (TAIL.replace("aab 443", "aabb 4434"), "has 3 lines, its scheme 'aabb' 4"),
+        (TAIL.replace("aabcbbc 4431443", "aabcbbca 44314434"), "last stanza"),
+        (TAIL.replace("aab 443", "aab 44"), "malformed stanza row"),
+        (TAIL + "# stanza: T.99 aa 44\n", "not a line of the corpus"),
+        (TAIL.replace("# form: tail_rhyme T\n", ""), "not in a tail-rhyme part"),
+        (TAIL.replace("T.4 aabcbbc 4431443", "T.3 aabcbbc 4431443"), "has 2 lines"),
+    ],
+)
+def test_tail_rhyme_stanza_rows_must_cover_the_part_exactly(text, message):
+    with pytest.raises(corpus.CorpusError, match=message):
+        corpus.parse_corpus(text.encode())
+
+
+PROSE = (
+    "# form: prose P\n"
+    "V.1\tWhan that Aprille with his shoures sote\n"
+    "V.2\tThe droghte of Marche hath perced to the rote,\n"
+    "P.3\tA yong man called Melibeus, mighty and riche, bigat a doghter.\n"
+    "P.4\tUpon a day bifel, that he is went in-to the feeldes him to pleye.\n"
+)
+
+
+def test_prose_parts_are_kept_apart_and_not_scanned():
+    data = PROSE.encode()
+    assert [ln.ref for ln in corpus.parse_corpus(data)] == ["V.1", "V.2"]
+    assert [(ln.ref, ln.form) for ln in corpus.parse_prose(data)] == [
+        ("P.3", "prose"),
+        ("P.4", "prose"),
+    ]
+    report = corpus.ingest(data, "p.txt", "p")
+    assert report["summary"]["total"] == 2
+    assert [r["ref"] for r in report["lines"]] == ["V.1", "V.2"]
+    assert report["prose"] == [
+        {
+            "part": "P",
+            "first": "P.3",
+            "last": "P.4",
+            "lines": 2,
+            "words": 25,
+            "reason": corpus.PROSE_REASON,
+        }
+    ]
+    page = render.render_report(report)
+    assert "Prose, not scanned" in page and "Melibeus" not in page
+    # a corpus that is all prose has no verse to scan
+    with pytest.raises(corpus.CorpusError, match="no verse lines"):
+        corpus.parse_corpus(b"# form: prose P\nP.1\tA yong man.\n")
+    # a verse-only report carries no prose block, so earlier reports are unchanged
+    assert "prose" not in corpus.ingest(b"V.1\tx\n", "v.txt", "v")
+
+
+def test_monk_stanza_pairs_follow_ababbcbc():
+    rows = "".join(f"M.{n}\tline {n}\n" for n in range(1, 9))
+    lines = corpus.parse_corpus(("# form: monk_stanza M\n" + rows).encode())
+    pairs = [(a.ref, b.ref) for a, b in corpus.rhyme_pairs(lines)]
+    assert pairs == [("M.1", "M.3"), ("M.2", "M.4"), ("M.4", "M.5"), ("M.5", "M.7"), ("M.6", "M.8")]
+    with pytest.raises(corpus.CorpusError, match="8-line monk_stanza"):
+        corpus.parse_corpus(("# form: monk_stanza M\n" + rows + "M.9\tline 9\n").encode())
+
+
+def test_validate_takes_the_metre_in_feet():
+    from chaucer.middle_english import scan_line, validate
+
+    scan = scan_line("Listeth, lordes, in good entent,")
+    assert scan.syllables == 8
+    assert validate(scan, 4).ok and not validate(scan).ok
+    assert validate(scan).reasons == ("8 syllables; pentameter needs 10 or feminine 11",)
+    assert validate(scan, 3).reasons == ("8 syllables; trimeter needs 6 or feminine 7",)
+    assert validate(scan_line("In toune;"), 1).ok

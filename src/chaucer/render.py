@@ -12,6 +12,11 @@ A report with more than one part, or a stanzaic part, also gets a table of pass 
 each stanza's first line opens with a heavier rule and its stanza number, so the page reads in
 stanzas where the text is written in them.
 
+A tail-rhyme line (Sir Thopas) carries its metre, which its badge names, since it is tested
+against its own feet rather than pentameter. A report with prose parts (Melibee, the Parson's
+Tale) lists them in a table of their own with the reason they are not scanned; their lines are
+not on the page.
+
 A report that classifies its failures (``causes``) also gets a table of the failing lines by
 cause, with the lines under each; every failing line shows its cause and evidence, and a
 headless or broken-backed line is badged valid with a note instead of FAIL.
@@ -35,6 +40,7 @@ from .middle_english.scansion import (
     ELIDED_H,
     ELIDED_VOWEL,
     LINE_END,
+    METRES,
     PRONOUNCED,
     Scansion,
 )
@@ -223,10 +229,11 @@ def _line_row(row: dict[str, Any], lexicon: Lexicon | None) -> str:
     if row.get("stanza_line") == 1:
         state += " stanza-start"
         stanza = f'<span class="st">stanza {row["stanza"]}</span>'
+    metre = f" · {METRES.get(row['feet'], str(row['feet']) + ' feet')}" if "feet" in row else ""
     parts = [
         f'<div class="line {state}">',
         f'<span class="ref">{html.escape(row["ref"])}{stanza}</span>',
-        f'<span class="badge">{badge} · {row["syllables"]}</span>',
+        f'<span class="badge">{badge} · {row["syllables"]}{html.escape(metre)}</span>',
         f'<span class="text">{line_html(row["text"], scan)}</span>',
     ]
     parts.extend(f'<span class="reason">{html.escape(reason)}</span>' for reason in row["reasons"])
@@ -288,6 +295,28 @@ def _causes_table(causes: dict[str, Any], failed: int) -> str:
     )
 
 
+def _prose_table(prose: list[dict[str, Any]]) -> str:
+    rows = [
+        "<tr>"
+        + "".join(
+            f"<td>{c}</td>"
+            for c in (
+                html.escape(p["part"]),
+                f"{html.escape(p['first'])}–{html.escape(p['last'])}",
+                f"{p['lines']} lines, {p['words']} words",
+                html.escape(p["reason"]),
+            )
+        )
+        + "</tr>"
+        for p in prose
+    ]
+    return (
+        '<div class="parts"><h2>Prose, not scanned</h2><div class="scroll"><table>'
+        "<thead><tr><th>Part</th><th>Lines</th><th>Size</th><th>Why it is left out</th></tr>"
+        f"</thead><tbody>{''.join(rows)}</tbody></table></div></div>"
+    )
+
+
 def render_report(report: dict[str, Any], lexicon: Lexicon | None = None) -> str:
     """Return the HTML page for a corpus report mapping."""
     if not isinstance(report, dict) or report.get("schema") != SCHEMA:
@@ -309,6 +338,10 @@ def render_report(report: dict[str, Any], lexicon: Lexicon | None = None) -> str
         raise RenderError("report parts do not add up to its lines")
     show_parts = len(parts) > 1 or any("stanzas" in p for p in parts)
     kinds = Counter(r["kind"] for r in rows if r["ok"])
+    # tail-rhyme lines are tested against their own metre, so the counts name every length
+    feet = sorted({r.get("feet", 5) for r in rows}, reverse=True)
+    even = ", ".join(str(2 * f) for f in feet)
+    odd = ", ".join(str(2 * f + 1) for f in feet)
     percent = f"{100 * summary['passed'] / summary['total']:.2f}"
     title = f"Scansion report: {source['file']}"
     legend = (
@@ -331,8 +364,9 @@ def render_report(report: dict[str, Any], lexicon: Lexicon | None = None) -> str
         '<div class="stats">',
         f'<div class="stat"><b>{percent}%</b><span>{summary["passed"]} of '
         f"{summary['total']} lines pass</span></div>",
-        f'<div class="stat"><b>{kinds.get("masculine", 0)}</b><span>masculine (10)</span></div>',
-        f'<div class="stat"><b>{kinds.get("feminine", 0)}</b><span>feminine (11)</span></div>',
+        f'<div class="stat"><b>{kinds.get("masculine", 0)}</b>'
+        f"<span>masculine ({even})</span></div>",
+        f'<div class="stat"><b>{kinds.get("feminine", 0)}</b><span>feminine ({odd})</span></div>',
         f'<div class="stat"><b>{summary["failed"]}</b><span>fail</span></div>',
         *(
             [
@@ -345,6 +379,7 @@ def render_report(report: dict[str, Any], lexicon: Lexicon | None = None) -> str
         "</div>",
         f'<div class="meter"><i style="width:{percent}%"></i></div>',
         *([_parts_table(parts)] if show_parts else []),
+        *([_prose_table(report["prose"])] if report.get("prose") else []),
         *([_causes_table(report["causes"], summary["failed"])] if report.get("causes") else []),
         f'<div class="hist"><h2>Syllables per line</h2>\n{_histogram(rows)}</div>',
         f'<div class="legend"><h2>Final -e</h2>{legend}</div>',

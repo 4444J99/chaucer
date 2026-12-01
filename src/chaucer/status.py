@@ -52,6 +52,18 @@ CORPUS_WORKS: dict[str, tuple[str, ...]] = {
     "chaucer_mer_skeat": ("merchant",),
     "chaucer_sq_skeat": ("squire",),
     "chaucer_fkl_skeat": ("franklin",),
+    "chaucer_phy_skeat": ("physician",),
+    "chaucer_pard_skeat": ("pardoner",),
+    "chaucer_shp_skeat": ("shipman",),
+    "chaucer_pri_skeat": ("prioress",),
+    "chaucer_th_skeat": ("sir-thopas",),
+    "chaucer_mel_skeat": ("melibee",),
+    "chaucer_mk_skeat": ("monk",),
+    "chaucer_npt_skeat": ("nuns-priest",),
+    "chaucer_sn_skeat": ("second-nun",),
+    "chaucer_cy_skeat": ("canons-yeoman",),
+    "chaucer_mcp_skeat": ("manciple",),
+    "chaucer_pars_skeat": ("parson", "retraction"),
 }
 
 
@@ -95,6 +107,11 @@ def _texts(root: Path) -> list[dict[str, Any]]:
                 "passed": summary["passed"],
                 "total": summary["total"],
                 "pass_rate": summary["pass_rate"],
+                # prose parts are in the text but not scanned; "lines" counts verse only
+                "prose": [
+                    {"part": p["part"], "lines": p["lines"], "reason": p["reason"]}
+                    for p in report.get("prose", [])
+                ],
                 "valid": summary.get("valid"),
                 "valid_rate": summary.get("valid_rate"),
                 "causes": (
@@ -187,6 +204,7 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
             "texts": len(texts),
             "lines": sum(t["lines"] for t in texts),
             "passed": sum(t["passed"] for t in texts),
+            "prose_lines": sum(p["lines"] for t in texts for p in t["prose"]),
             "works_covered": [w.id for w in works if w.id in covered],
             "works_missing": [w.id for w in works if w.id not in covered],
             "works_total": len(works),
@@ -287,9 +305,14 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             f"Lexicon of {s['lexicon']['entries']} explicit entries for irregular words.",
         ],
         "lacks": [
-            f"Corpus texts for {len(missing_titles)} of {corpus['works_total']} catalogue works: "
-            + ", ".join(missing_titles)
-            + ".",
+            *(
+                [
+                    f"Corpus texts for {len(missing_titles)} of {corpus['works_total']} catalogue "
+                    "works: " + ", ".join(missing_titles) + "."
+                ]
+                if missing_titles
+                else []
+            ),
             f"Playback: {speech_mod.NOTICE}",
             f"{s['glossary']['forms'] - s['glossary']['glossed_forms']:,} corpus forms have no "
             "gloss yet.",
@@ -404,6 +427,17 @@ def render_markdown(s: dict[str, Any]) -> str:
         "",
         f"The corpus covers {len(c['works_covered'])} of the {c['works_total']} catalogue works.",
         "",
+    ]
+    prose = [(t, p) for t in s["texts"] for p in t["prose"]]
+    if prose:
+        out += [
+            f"Lines and pass counts are verse only. {c['prose_lines']:,} prose lines are in the "
+            "corpus but not scanned: "
+            + "; ".join(f"{p['part']} in {t['title']} ({p['lines']:,} lines)" for t, p in prose)
+            + f". Reason: {prose[0][1]['reason']}.",
+            "",
+        ]
+    out += [
         "### Failure causes",
         "",
     ]

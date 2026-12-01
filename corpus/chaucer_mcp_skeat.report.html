@@ -1,0 +1,2148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scansion report: chaucer_mcp_skeat.txt</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f0; --fg: #2a2520; --muted: #6f665b; --rule: #ddd5c6;
+  --ok: #2f6b3a; --bad: #a3342b; --accent: #7a4a1e; --bar: #b9a88a;
+  --sound: #d6ebd2; --lineend: #cfe0f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a17; --fg: #ebe4d6; --muted: #a39a8b; --rule: #3b362e;
+    --ok: #7fc48b; --bad: #e57f74; --accent: #d9a872; --bar: #6b604b;
+    --sound: #274a2d; --lineend: #23405e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px 64px; background: var(--bg); color: var(--fg);
+  font: 16px/1.5 Georgia, "Iowan Old Style", serif;
+}
+main { max-width: 860px; margin: 0 auto; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
+.meta { color: var(--muted); font-size: 0.85rem; word-break: break-all; }
+.stats { display: flex; flex-wrap: wrap; gap: 24px; margin: 20px 0 8px; }
+.stat b { display: block; font-size: 1.8rem; line-height: 1.1; }
+.stat span { color: var(--muted); font-size: 0.85rem; }
+.meter { height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--ok); }
+.hist { margin: 20px 0; }
+.hist h2, .legend h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.hrow { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.hrow .n { width: 2.5em; text-align: right; color: var(--muted); }
+.hrow .bar { height: 12px; background: var(--bar); border-radius: 2px; }
+.hrow.good .bar { background: var(--ok); }
+.hrow .c { color: var(--muted); }
+.legend { margin: 16px 0; font-size: 0.9rem; }
+.legend span.k { margin-right: 14px; white-space: nowrap; }
+.filters { display: flex; gap: 8px; margin: 20px 0 8px; }
+.filters label {
+  padding: 4px 12px; border: 1px solid var(--rule); border-radius: 14px;
+  cursor: pointer; font-size: 0.9rem;
+}
+#f-all:checked ~ .filters label[for="f-all"],
+#f-pass:checked ~ .filters label[for="f-pass"],
+#f-fail:checked ~ .filters label[for="f-fail"] {
+  background: var(--accent); color: var(--bg); border-color: var(--accent);
+}
+.filters-radio { position: absolute; opacity: 0; pointer-events: none; }
+#f-pass:checked ~ .lines .line.fail { display: none; }
+#f-fail:checked ~ .lines .line.pass,
+#f-fail:checked ~ .lines .line.valid { display: none; }
+.line {
+  display: grid; grid-template-columns: 4.6em 8.5em 1fr; gap: 4px 12px;
+  padding: 7px 0; border-top: 1px solid var(--rule); align-items: baseline;
+}
+.ref { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.badge { font-size: 0.8rem; font-weight: bold; white-space: nowrap; }
+.pass .badge { color: var(--ok); }
+.fail .badge { color: var(--bad); }
+.text { font-size: 1.05rem; }
+.reason { grid-column: 3; color: var(--bad); font-size: 0.85rem; }
+.valid .badge { color: var(--accent); }
+.cause { grid-column: 3; color: var(--muted); font-size: 0.85rem; }
+.cause b { color: var(--fg); font-weight: normal; font-style: italic; }
+.valid .reason { color: var(--muted); }
+.causes { margin: 16px 0; font-size: 0.9rem; }
+.causes h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.causes table { border-collapse: collapse; width: 100%; }
+.causes th, .causes td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums; vertical-align: top;
+}
+.causes details { color: var(--muted); font-size: 0.8rem; }
+.causes summary { cursor: pointer; }
+.e-sounded { background: var(--sound); border-radius: 2px; }
+.e-lineend { background: var(--lineend); border-radius: 2px; }
+.e-elided { text-decoration: line-through; color: var(--muted); }
+.w-sounded { background: var(--sound); border-radius: 2px; }
+.w-lineend { background: var(--lineend); border-radius: 2px; }
+.w-elided { text-decoration: line-through; color: var(--muted); }
+.parts { margin: 16px 0; font-size: 0.9rem; }
+.parts h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.parts table { border-collapse: collapse; width: 100%; }
+.parts th, .parts td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.scroll { overflow-x: auto; }
+.line.stanza-start { border-top: 3px double var(--rule); margin-top: 10px; }
+.st { display: block; color: var(--muted); font-size: 0.75rem; }
+@media (max-width: 520px) {
+  .line { grid-template-columns: 3.6em 1fr; }
+  .reason, .cause { grid-column: 1 / -1; }
+  .text { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body><main>
+<h1>Scansion report: chaucer_mcp_skeat.txt</h1>
+<p class="meta">sha256 5d6683b092fcf1b75818d67692cbece05f519e94bb41d5bf7fa71bbfacbd5441</p>
+<div class="stats">
+<div class="stat"><b>71.27%</b><span>258 of 362 lines pass</span></div>
+<div class="stat"><b>135</b><span>masculine (10)</span></div>
+<div class="stat"><b>123</b><span>feminine (11)</span></div>
+<div class="stat"><b>104</b><span>fail</span></div>
+<div class="stat"><b>0</b><span>of them headless or broken-backed (valid)</span></div>
+</div>
+<div class="meter"><i style="width:71.27%"></i></div>
+<div class="parts"><h2>Per part</h2><div class="scroll"><table><thead><tr><th>Part</th><th>Lines</th><th>Form</th><th>Pass</th><th>Rate</th></tr></thead><tbody><tr><td>McP</td><td>McP.1–McP.104</td><td>heroic couplet</td><td>75 of 104</td><td>72.12%</td></tr><tr><td>McT</td><td>McT.105–McT.362</td><td>heroic couplet</td><td>183 of 258</td><td>70.93%</td></tr></tbody></table></div></div>
+<div class="causes"><h2>Why the 104 failing lines fail</h2><div class="scroll"><table><thead><tr><th>Cause</th><th>Lines</th><th>Counted as</th><th>What it means</th></tr></thead><tbody><tr><td>final e</td><td>52</td><td>failure</td><td>a final -e decision (a counted -e unsounded, or an -e elided before h sounded)<details><summary>52 lines</summary>McP.1, McP.6, McP.7, McP.12, McP.15, McP.29, McP.38, McP.46, McP.56, McP.59, McP.63, McP.65, McP.77, McP.79, McP.82, McP.86, McP.92, McP.102, McT.118, McT.134, McT.149, McT.157, McT.187, McT.192, McT.201, McT.219, McT.221, McT.225, McT.240, McT.241, McT.242, McT.247, McT.257, McT.258, McT.263, McT.264, McT.266, McT.284, McT.296, McT.304, McT.318, McT.319, McT.322, McT.323, McT.325, McT.328, McT.329, McT.330, McT.341, McT.346, McT.359, McT.362</details></td></tr><tr><td>elision</td><td>30</td><td>failure</td><td>an elision or syncope not applied by the validator<details><summary>30 lines</summary>McP.4, McP.21, McP.55, McP.95, McP.96, McP.98, McT.105, McT.111, McT.119, McT.121, McT.127, McT.128, McT.131, McT.143, McT.147, McT.168, McT.170, McT.189, McT.191, McT.205, McT.218, McT.220, McT.230, McT.236, McT.268, McT.297, McT.326, McT.335, McT.358, McT.360</details></td></tr><tr><td>lexicon</td><td>13</td><td>failure</td><td>a word missing from the lexicon (rule-split vowel sequence or proper name)<details><summary>13 lines</summary>McP.42, McP.84, McT.132, McT.144, McT.145, McT.185, McT.197, McT.217, McT.250, McT.282, McT.343, McT.348, McT.350</details></td></tr><tr><td>headless</td><td>0</td><td>valid (not a failure)</td><td>headless line: first unstressed syllable missing (valid)</td></tr><tr><td>broken backed</td><td>0</td><td>valid (not a failure)</td><td>broken-backed line: unstressed syllable missing at the caesura (valid)</td></tr><tr><td>variant</td><td>0</td><td>failure</td><td>a likely scribal or editorial variant</td></tr><tr><td>irregular</td><td>9</td><td>failure</td><td>genuinely irregular: no small set of changes makes it scan<details><summary>9 lines</summary>McP.36, McP.76, McP.101, McT.206, McT.215, McT.224, McT.301, McT.302, McT.347</details></td></tr></tbody></table></div></div>
+<div class="hist"><h2>Syllables per line</h2>
+<div class="hrow"><span class="n">9</span><span class="bar" style="width:3.1%"></span><span class="c">5</span></div>
+<div class="hrow good"><span class="n">10</span><span class="bar" style="width:82.8%"></span><span class="c">135</span></div>
+<div class="hrow good"><span class="n">11</span><span class="bar" style="width:100.0%"></span><span class="c">163</span></div>
+<div class="hrow"><span class="n">12</span><span class="bar" style="width:35.0%"></span><span class="c">57</span></div>
+<div class="hrow"><span class="n">13</span><span class="bar" style="width:1.2%"></span><span class="c">2</span></div></div>
+<div class="legend"><h2>Final -e</h2><span class="k"><span class="e-sounded">e</span> final -e counted</span><span class="k"><span class="e-elided">e</span> elided before a vowel or weak h</span><span class="k"><span class="e-lineend">e</span> line-final, kept (feminine ending)</span></div>
+<input class="filters-radio" type="radio" name="f" id="f-all" checked>
+<input class="filters-radio" type="radio" name="f" id="f-pass">
+<input class="filters-radio" type="radio" name="f" id="f-fail">
+<div class="filters"><label for="f-all">all</label><label for="f-pass">pass or valid</label><label for="f-fail">fail</label></div>
+<div class="lines">
+<div class="line fail">
+<span class="ref">McP.1</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Wit<span class="e-sounded" title="final -e counted">e</span> ye nat wher ther stant a litel toun</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Wite&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.2</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Which that y-cleped is Bob-up-and-doun,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.3</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Under the Blee, in Caunterbury wey<span class="e-lineend" title="line-final -e kept">e</span>?</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.4</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Ther gan our host<span class="e-sounded" title="final -e counted">e</span> for to Iap<span class="e-elided" title="final -e elided before a vowel">e</span> and pley<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;to&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.5</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;sirs, what! Dun is in the myr<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.6</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Is ther no man, for preyer<span class="e-sounded" title="final -e counted">e</span> ne for hyr<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;preyere&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.7</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That wol awak<span class="e-elided" title="final -e elided before a vowel">e</span> our felaw<span class="e-sounded" title="final -e counted">e</span> heer bihind<span class="e-lineend" title="line-final -e kept">e</span>?</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;felawe&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.8</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">A theef might<span class="e-elided" title="final -e elided before weak h">e</span> him ful lightly robb<span class="e-elided" title="final -e elided before a vowel">e</span> and bind<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.9</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">See how he nappeth! see, for cokkes bones,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.10</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">As he wol fall<span class="e-sounded" title="final -e counted">e</span> from his hors at ones.</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.11</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Is that a cook of Londoun, with meschaunc<span class="e-lineend" title="line-final -e kept">e</span>?</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.12</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Do him com<span class="e-sounded" title="final -e counted">e</span> forth, he knoweth his penaunc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;come&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.13</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For he shal tell<span class="e-elided" title="final -e elided before a vowel">e</span> a tal<span class="e-sounded" title="final -e counted">e</span>, by my fey!</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.14</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Al-though it be nat worth a botel hey.</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.15</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Awak<span class="e-sounded" title="final -e counted">e</span>, thou cook,&#x27; quod he, &#x27;god yeve thee sorw<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Awake&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.16</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">What eyleth thee to slep<span class="e-sounded" title="final -e counted">e</span> by the morw<span class="e-lineend" title="line-final -e kept">e</span>?</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.17</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Hastow had fleen al night, or artow dronk<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.18</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Or hastow with som quen<span class="e-elided" title="final -e elided before a vowel">e</span> al night y-swonk<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.19</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">So that thou mayst nat holden up thyn heed?&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.20</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">This cook, that was ful pal<span class="e-elided" title="final -e elided before a vowel">e</span> and no-thing reed,</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.21</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Seyd<span class="e-sounded" title="final -e counted">e</span> to our host, &#x27;so god my soul<span class="e-sounded" title="final -e counted">e</span> bless<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;to&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.22</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">As ther is fall<span class="e-elided" title="final -e elided before a vowel">e</span> on me swich heviness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.23</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Noot I nat why, that me were lever slep<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McP.24</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Than the best<span class="e-sounded" title="final -e counted">e</span> galoun wyn in Chep<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.25</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Wel,&#x27; quod the mauncipl<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;if it may doon es<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McP.26</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To thee, sir cook, and to no wight disples<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McP.27</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Which that heer rydeth in this company<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.28</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And that our host wol, of his curteisy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.29</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">I wol as now excus<span class="e-sounded" title="final -e counted">e</span> thee of thy tal<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;excuse&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.30</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For, in good feith, thy visag<span class="e-elided" title="final -e elided before a vowel">e</span> is ful pal<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.31</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thyn yën daswen eek, as that me thinketh,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.32</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And wel I woot, thy breeth ful sour<span class="e-sounded" title="final -e counted">e</span> stinketh,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.33</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That sheweth wel thou art not wel disposed;</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.34</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of me, certein, thou shalt nat been y-glosed.</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.35</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Se how he ganeth, lo, this dronken wight,</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.36</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">As though he wold<span class="e-elided" title="final -e elided before a vowel">e</span> us swolw<span class="e-elided" title="final -e elided before a vowel">e</span> anon-right.</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.37</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Hold cloos thy mouth, man, by thy fader kin!</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.38</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">The devel of hell<span class="e-sounded" title="final -e counted">e</span> sett<span class="e-elided" title="final -e elided before weak h">e</span> his foot ther-in!</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;helle&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.39</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thy cursed breeth infect<span class="e-sounded" title="final -e counted">e</span> wol us all<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.40</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Fy, stinking swyn, fy! foul<span class="e-sounded" title="final -e counted">e</span> moot thee fall<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.41</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A! taketh heed, sirs, of this lusty man.</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.42</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Now, swet<span class="e-sounded" title="final -e counted">e</span> sir, wol ye Iusten att<span class="e-sounded" title="final -e counted">e</span> fan?</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iusten&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; leave the final -e of &#x27;swete&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.43</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther-to me thinketh ye been wel y-shap<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.44</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">I trow<span class="e-sounded" title="final -e counted">e</span> that ye dronken han wyn ap<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.45</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And that is whan men pleyen with a straw.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.46</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And with this spech<span class="e-sounded" title="final -e counted">e</span> the cook wex wrooth and wraw,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;speche&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.47</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And on the mauncipl<span class="e-elided" title="final -e elided before weak h">e</span> he gan nodd<span class="e-sounded" title="final -e counted">e</span> fast<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McP.48</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For lakk<span class="e-elided" title="final -e elided before a vowel">e</span> of spech<span class="e-elided" title="final -e elided before a vowel">e</span>, and doun the hors him cast<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.49</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Wher as he lay, til that men up him took;</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.50</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">This was a fayr chivachee of a cook!</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.51</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Allas! he nadd<span class="e-sounded" title="final -e counted">e</span> hold<span class="e-elided" title="final -e elided before weak h">e</span> him by his ladel!</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.52</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And, er that he agayn were in his sadel,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.53</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ther was greet showving both<span class="e-sounded" title="final -e counted">e</span> to and fro,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.54</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To lift<span class="e-elided" title="final -e elided before weak h">e</span> him up, and muchel car<span class="e-elided" title="final -e elided before a vowel">e</span> and wo,</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.55</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">So unweldy was this sory palled gost.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;palled&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.56</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And to the mauncipl<span class="e-sounded" title="final -e counted">e</span> thann<span class="e-sounded" title="final -e counted">e</span> spak our host,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;maunciple&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.57</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;By-caus<span class="e-sounded" title="final -e counted">e</span> drink hath dominacioun</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.58</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Upon this man, by my savacioun</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.59</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">I trow<span class="e-elided" title="final -e elided before weak h">e</span> he lewedly wold<span class="e-sounded" title="final -e counted">e</span> tell<span class="e-elided" title="final -e elided before weak h">e</span> his tal<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;wolde&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.60</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For, were it wyn, or old or moysty al<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.61</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That he hath dronk<span class="e-elided" title="final -e elided before weak h">e</span>, he speketh in his nose,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.62</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And fneseth fast<span class="e-elided" title="final -e elided before a vowel">e</span>, and eek he hath the pos<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.63</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">He hath also to do mor<span class="e-sounded" title="final -e counted">e</span> than y-nough</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;more&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.64</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To kep<span class="e-elided" title="final -e elided before weak h">e</span> him and his capel out of slough;</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.65</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And, if he fall<span class="e-sounded" title="final -e counted">e</span> from his capel eft-son<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;falle&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.66</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Than shul we all<span class="e-elided" title="final -e elided before weak h">e</span> hav<span class="e-elided" title="final -e elided before a vowel">e</span> y-nough to don<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.67</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">In lifting up his hevy dronken cors.</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.68</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Tell<span class="e-elided" title="final -e elided before a vowel">e</span> on thy tal<span class="e-elided" title="final -e elided before a vowel">e</span>, of him mak<span class="e-elided" title="final -e elided before a vowel">e</span> I no fors.</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.69</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But yet, mauncipl<span class="e-elided" title="final -e elided before a vowel">e</span>, in feith thou art to nyc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.70</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thus openly reprev<span class="e-elided" title="final -e elided before weak h">e</span> him of his vyc<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.71</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Another day he wol, peraventur<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.72</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Reclaym<span class="e-sounded" title="final -e counted">e</span> thee, and bring<span class="e-sounded" title="final -e counted">e</span> thee to lur<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.73</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">I men<span class="e-elided" title="final -e elided before weak h">e</span>, he spek<span class="e-sounded" title="final -e counted">e</span> wol of smal<span class="e-sounded" title="final -e counted">e</span> thinges,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.74</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">As for to pinchen at thy rekeninges,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.75</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That wer not honest<span class="e-elided" title="final -e elided before a vowel">e</span>, if it cam to preef.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.76</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;No,&#x27; quod the mauncipl<span class="e-sounded" title="final -e counted">e</span>, &#x27;that were a greet mescheef!</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 12 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.77</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">So might<span class="e-elided" title="final -e elided before weak h">e</span> he lightly bring<span class="e-sounded" title="final -e counted">e</span> me in the snar<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;bringe&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.78</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Yet hadd<span class="e-elided" title="final -e elided before a vowel">e</span> I lever payen for the mar<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">McP.79</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Which he rit on, than he shold<span class="e-sounded" title="final -e counted">e</span> with me stryv<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sholde&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.80</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">I wol nat wratth<span class="e-elided" title="final -e elided before weak h">e</span> him, al-so mot<span class="e-elided" title="final -e elided before a vowel">e</span> I thryv<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.81</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That that I spak, I seyd<span class="e-elided" title="final -e elided before a vowel">e</span> it in my bourd<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.82</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">And wit<span class="e-sounded" title="final -e counted">e</span> ye what? I hav<span class="e-sounded" title="final -e counted">e</span> heer, in a gourd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;wite&#x27; unsounded; leave the final -e of &#x27;have&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.83</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">A draught of wyn, ye, of a ryp<span class="e-sounded" title="final -e counted">e</span> grap<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.84</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And right anon ye shul seen a good Iap<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iape&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.85</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">This cook shal drink<span class="e-sounded" title="final -e counted">e</span> ther-of, if I may;</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.86</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Up peyn<span class="e-elided" title="final -e elided before a vowel">e</span> of deeth, he wol nat sey<span class="e-sounded" title="final -e counted">e</span> me nay!&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;seye&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.87</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And certeinly, to tellen as it was,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.88</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Of this vessel the cook drank fast<span class="e-elided" title="final -e elided before a vowel">e</span>, allas!</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.89</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">What neded him? he drank y-nough biforn.</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.90</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And whan he hadd<span class="e-sounded" title="final -e counted">e</span> pouped in this horn,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.91</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To the mauncipl<span class="e-elided" title="final -e elided before weak h">e</span> he took the gourd<span class="e-elided" title="final -e elided before a vowel">e</span> agayn;</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.92</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And of that drink<span class="e-sounded" title="final -e counted">e</span> the cook was wonder fayn,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;drinke&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.93</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And thanked him in swich wys<span class="e-elided" title="final -e elided before a vowel">e</span> as he coud<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.94</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Than gan our host to laughen wonder loud<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.95</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And seyd<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;I see wel, it is necessari<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;necessarie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.96</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Wher that we goon, good drink we with us cari<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;carie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.97</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For that wol turn<span class="e-sounded" title="final -e counted">e</span> rancour and dises<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">McP.98</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Tacord and lov<span class="e-elided" title="final -e elided before a vowel">e</span>, and many a wrong apes<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.99</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">O thou Bachus, y-blessed be thy nam<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.100</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That so canst turnen ernest in-to gam<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.101</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">Worship and thank be to thy deitee!</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line fail">
+<span class="ref">McP.102</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Of that mater<span class="e-sounded" title="final -e counted">e</span> ye get<span class="e-sounded" title="final -e counted">e</span> na-mor<span class="e-elided" title="final -e elided before a vowel">e</span> of me.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;matere&#x27; unsounded; leave the final -e of &#x27;gete&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.103</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Tel on thy tal<span class="e-sounded" title="final -e counted">e</span>, mauncipl<span class="e-elided" title="final -e elided before a vowel">e</span>, I thee prey<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McP.104</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Wel, sir,&#x27; quod he, &#x27;now herkneth what I sey<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.105</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Whan Phebus dwelled her<span class="e-elided" title="final -e elided before a vowel">e</span> in this erth<span class="e-elided" title="final -e elided before a vowel">e</span> adoun,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;dwelled&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.106</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">As old<span class="e-sounded" title="final -e counted">e</span> bokes maken mencioun,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.107</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He was the most<span class="e-sounded" title="final -e counted">e</span> lusty bachiler</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.108</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">In al this world, and eek the best<span class="e-elided" title="final -e elided before a vowel">e</span> archer;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.109</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He slow Phitoun, the serpent, as he lay</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.110</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Sleping<span class="e-elided" title="final -e elided before a vowel">e</span> agayn the sonn<span class="e-elided" title="final -e elided before a vowel">e</span> upon a day;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.111</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And many another nobl<span class="e-sounded" title="final -e counted">e</span> worthy ded<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.112</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He with his bow<span class="e-sounded" title="final -e counted">e</span> wroght<span class="e-elided" title="final -e elided before a vowel">e</span>, as men may red<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.113</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Pleyen he coud<span class="e-elided" title="final -e elided before a vowel">e</span> on every minstralcy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.114</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And singen, that it was a melody<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.115</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To heren of his cler<span class="e-sounded" title="final -e counted">e</span> vois the soun.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.116</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Certes the king of Thebes, Amphioun,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.117</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That with his singing walled that citee,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.118</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Coud<span class="e-sounded" title="final -e counted">e</span> never singen half so wel as he.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Coude&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.119</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Therto he was the semeliest<span class="e-sounded" title="final -e counted">e</span> man</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;Therto&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.120</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That is or was, sith that the world bigan.</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.121</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">What nedeth it his fetures to discryv<span class="e-lineend" title="line-final -e kept">e</span>?</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;nedeth&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.122</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For in this world was noon so fair on lyv<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.123</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He was ther-with fulfild of gentilless<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.124</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of honour, and of parfit worthiness<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.125</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This Phebus, that was flour of bachelry<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.126</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">As wel in fredom as in chivalry<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.127</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">For his desport, in sign<span class="e-elided" title="final -e elided before a vowel">e</span> eek of victori<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;victorie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.128</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Of Phitoun, so as telleth us the stori<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;storie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.129</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Was wont to beren in his hand a bow<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.130</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Now had this Phebus in his hous a crow<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.131</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Which in a cag<span class="e-elided" title="final -e elided before weak h">e</span> he fostred many a day,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.132</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And taught<span class="e-elided" title="final -e elided before a vowel">e</span> it speken, as men tech<span class="e-elided" title="final -e elided before a vowel">e</span> a Iay.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iay&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.133</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Whyt was this crow<span class="e-elided" title="final -e elided before a vowel">e</span>, as is a snow-whyt swan,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.134</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And countrefet<span class="e-sounded" title="final -e counted">e</span> the spech<span class="e-elided" title="final -e elided before a vowel">e</span> of every man</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;countrefete&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.135</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He coud<span class="e-sounded" title="final -e counted">e</span>, whan he shold<span class="e-sounded" title="final -e counted">e</span> tell<span class="e-elided" title="final -e elided before a vowel">e</span> a tal<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.136</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther-with in al this world no nightingal<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McT.137</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ne coud<span class="e-sounded" title="final -e counted">e</span>, by an hondred thousand deel,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.138</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Singen so wonder merily and weel.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.139</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Now had this Phebus in his hous a wyf,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.140</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Which that he loved<span class="e-sounded" title="final -e counted">e</span> mor<span class="e-sounded" title="final -e counted">e</span> than his lyf,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.141</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And night and day did<span class="e-elided" title="final -e elided before a vowel">e</span> ever his diligenc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McT.142</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Hir for to ples<span class="e-elided" title="final -e elided before a vowel">e</span>, and doon hir reverenc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.143</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Sav<span class="e-elided" title="final -e elided before a vowel">e</span> only, if the soth<span class="e-sounded" title="final -e counted">e</span> that I shal sayn,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;only&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.144</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Ialous he was, and wold<span class="e-elided" title="final -e elided before weak h">e</span> hav<span class="e-sounded" title="final -e counted">e</span> hept hir fayn;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Ialous&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; leave the final -e of &#x27;have&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.145</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">For him were looth by-iaped for to be.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;iaped&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.146</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And so is every wight in swich degree;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.147</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">But al in ydel, for it availleth noght.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;ydel&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.148</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A good wyf, that is clen<span class="e-elided" title="final -e elided before a vowel">e</span> of werk and thoght,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.149</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Shold<span class="e-sounded" title="final -e counted">e</span> nat been kept in noon await, certayn;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Sholde&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.150</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And trewely, the labour is in vayn</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.151</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To kep<span class="e-elided" title="final -e elided before a vowel">e</span> a shrew<span class="e-sounded" title="final -e counted">e</span>, for it wol nat be.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.152</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">This hold<span class="e-elided" title="final -e elided before a vowel">e</span> I for a verray nycetee,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.153</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To spill<span class="e-sounded" title="final -e counted">e</span> labour, for to kep<span class="e-sounded" title="final -e counted">e</span> wyves;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.154</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thus writen old<span class="e-sounded" title="final -e counted">e</span> clerkes in hir lyves.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.155</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But now to purpos, as I first bigan:</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.156</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">This worthy Phebus dooth all that he can</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.157</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">To plesen hir, wening<span class="e-sounded" title="final -e counted">e</span> by swich plesaunc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;weninge&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.158</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And for his manhed<span class="e-elided" title="final -e elided before a vowel">e</span> and his governaunc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.159</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That no man shold<span class="e-elided" title="final -e elided before weak h">e</span> han put him from hir grac<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.160</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But god it woot, ther may no man embrac<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McT.161</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">As to destreyn<span class="e-elided" title="final -e elided before a vowel">e</span> a thing, which that natur<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McT.162</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Hath naturelly set in a creatur<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.163</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Tak any brid, and put it in a cag<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.164</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And do al thyn entent<span class="e-elided" title="final -e elided before a vowel">e</span> and thy corag<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McT.165</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To fostr<span class="e-elided" title="final -e elided before a vowel">e</span> it tendrely with met<span class="e-elided" title="final -e elided before a vowel">e</span> and drink<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.166</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of all<span class="e-sounded" title="final -e counted">e</span> deyntees that thou canst bithink<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.167</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And keep it al-so clenly as thou may;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.168</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Al-though his cag<span class="e-elided" title="final -e elided before a vowel">e</span> of gold be never so gay,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;never&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.169</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Yet hath this brid, by twenty thousand fold,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.170</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Lever in a forest, that is rud<span class="e-elided" title="final -e elided before a vowel">e</span> and cold,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;Lever&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.171</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Gon et<span class="e-sounded" title="final -e counted">e</span> wormes and swich wrecchedness<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.172</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For ever this brid wol doon his bisiness<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McT.173</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To escap<span class="e-elided" title="final -e elided before a vowel">e</span> out of his cag<span class="e-elided" title="final -e elided before a vowel">e</span>, if he may;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.174</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">His libertee this brid desireth ay.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.175</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Lat tak<span class="e-elided" title="final -e elided before a vowel">e</span> a cat, and fostr<span class="e-elided" title="final -e elided before weak h">e</span> him wel with milk,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.176</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And tendr<span class="e-sounded" title="final -e counted">e</span> flesh, and mak<span class="e-elided" title="final -e elided before weak h">e</span> his couch<span class="e-elided" title="final -e elided before a vowel">e</span> of silk,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.177</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And lat him seen a mous go by the wal;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.178</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Anon he weyveth milk, and flesh, and al,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.179</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And every deyntee that is in that hous,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.180</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Swich appetyt hath he to et<span class="e-elided" title="final -e elided before a vowel">e</span> a mous.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.181</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Lo, her<span class="e-elided" title="final -e elided before weak h">e</span> hath lust his dominacioun,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.182</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And appetyt flemeth discrecioun.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.183</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">A she-wolf hath also a vileins kind<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.184</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The lewedest<span class="e-sounded" title="final -e counted">e</span> wolf that she may find<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.185</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Or leest of reputacion wol she tak<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;reputacion&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.186</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">In tym<span class="e-sounded" title="final -e counted">e</span> whan hir lust to han a mak<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.187</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">All<span class="e-sounded" title="final -e counted">e</span> thise ensamples spek<span class="e-elided" title="final -e elided before a vowel">e</span> I by thise men</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Alle&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.188</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That been untrew<span class="e-elided" title="final -e elided before a vowel">e</span>, and no-thing by wommen.</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.189</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">For men han ever a likerous appetyt</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;likerous&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.190</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">On lower thing to parfourn<span class="e-elided" title="final -e elided before weak h">e</span> hir delyt</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.191</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Than on hir wyves, be they never so fair<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;wyves&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.192</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Ne never so trew<span class="e-sounded" title="final -e counted">e</span>, ne so debonair<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;trewe&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.193</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Flesh is so newefangel, with meschaunc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.194</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That we ne conn<span class="e-elided" title="final -e elided before a vowel">e</span> in no-thing han plesaunc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McT.195</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That souneth in-to vertu any whyl<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.196</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This Phebus, which that thoght<span class="e-elided" title="final -e elided before a vowel">e</span> upon no gyl<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.197</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Deceyved was, for al his Iolitee;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iolitee&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.198</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For under him another hadd<span class="e-sounded" title="final -e counted">e</span> she,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.199</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A man of litel reputacioun,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.200</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Noght worth to Phebus in comparisoun.</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.201</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">The mor<span class="e-sounded" title="final -e counted">e</span> harm is; it happeth oft<span class="e-sounded" title="final -e counted">e</span> so,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;more&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.202</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Of which ther cometh muchel harm and wo.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.203</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And so bifel, whan Phebus was absent,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.204</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">His wyf anon hath for hir lemman sent,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.205</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Hir lemman? certes, this is a knavish spech<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;certes&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.206</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">Foryeveth it me, and that I yow bisech<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 13 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.207</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The wys<span class="e-sounded" title="final -e counted">e</span> Plato seith, as ye may red<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.208</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The word mot ned<span class="e-elided" title="final -e elided before a vowel">e</span> accord<span class="e-sounded" title="final -e counted">e</span> with the ded<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.209</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">If men shal tell<span class="e-sounded" title="final -e counted">e</span> proprely a thing,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.210</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The word mot cosin be to the werking.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.211</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">I am a boistous man, right thus sey<span class="e-elided" title="final -e elided before a vowel">e</span> I,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.212</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ther nis no differenc<span class="e-sounded" title="final -e counted">e</span>, trewely,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.213</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Bitwix<span class="e-elided" title="final -e elided before a vowel">e</span> a wyf that is of heigh degree,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.214</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">If of hir body dishonest she be,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.215</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">And a povr<span class="e-sounded" title="final -e counted">e</span> wench<span class="e-elided" title="final -e elided before a vowel">e</span>, other than this--</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.216</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">If it so be, they werk<span class="e-sounded" title="final -e counted">e</span> both<span class="e-elided" title="final -e elided before a vowel">e</span> amis--</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.217</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">But that the gentil<span class="e-elided" title="final -e elided before a vowel">e</span>, in estaat abov<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;estaat&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.218</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">She shal be cleped his lady, as in lov<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;lady&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.219</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And for that other is a povr<span class="e-sounded" title="final -e counted">e</span> womman,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;povre&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.220</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">She shal be cleped his wench<span class="e-elided" title="final -e elided before a vowel">e</span>, or his lemman.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;cleped&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.221</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And, god it wool, myn owen<span class="e-sounded" title="final -e counted">e</span> der<span class="e-sounded" title="final -e counted">e</span> brother,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;owene&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.222</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Men leyn that oon as low<span class="e-elided" title="final -e elided before a vowel">e</span> as lyth that other.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.223</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Right so, bitwix<span class="e-elided" title="final -e elided before a vowel">e</span> a titlelees tiraunt</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.224</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">And an outlaw<span class="e-elided" title="final -e elided before a vowel">e</span>, or a theef erraunt,</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.225</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">The sam<span class="e-elided" title="final -e elided before a vowel">e</span> I sey<span class="e-sounded" title="final -e counted">e</span>, ther is no differenc<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;seye&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.226</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To Alisaundr<span class="e-sounded" title="final -e counted">e</span> told was this sentenc<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.227</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That, for the tyrant is of gretter might,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.228</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">By forc<span class="e-elided" title="final -e elided before a vowel">e</span> of meynee for to sleen doun-right,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.229</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And brennen hous and hoom, and mak<span class="e-elided" title="final -e elided before a vowel">e</span> al plain,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.230</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Lo! therfor is he cleped a capitain;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;cleped&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.231</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And, for the outlaw<span class="e-elided" title="final -e elided before weak h">e</span> hath but smal meynee,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.232</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And may nat doon so greet an harm as he,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.233</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ne bring<span class="e-elided" title="final -e elided before a vowel">e</span> a contree to so greet mescheef,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.234</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Men clepen him an outlaw<span class="e-elided" title="final -e elided before a vowel">e</span> or a theef.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.235</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But, for I am a man noght textuel,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.236</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">I wol noght tell<span class="e-elided" title="final -e elided before a vowel">e</span> of textes never a del;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;textes&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.237</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">I wol go to my tal<span class="e-elided" title="final -e elided before a vowel">e</span>, as I bigan.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.238</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Whan Phebus wyf had sent for hir lemman,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.239</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Anon they wroghten al hir lust volag<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.240</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">The whyt<span class="e-sounded" title="final -e counted">e</span> crow<span class="e-sounded" title="final -e counted">e</span>, that heng ay in the cag<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;whyte&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.241</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Biheld hir werk, and seyd<span class="e-sounded" title="final -e counted">e</span> never a word.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;seyde&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.242</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And whan that hoom was com<span class="e-sounded" title="final -e counted">e</span> Phebus, the lord,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;come&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.243</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">This crow<span class="e-sounded" title="final -e counted">e</span> sang &#x27;cokkow! cokkow! cokkow!&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.244</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;What, brid?&#x27; quod Phebus, &#x27;what song singestow?</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.245</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ne were thow wont so merily to sing<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McT.246</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That to myn hert<span class="e-elided" title="final -e elided before a vowel">e</span> it was a reioising<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">McT.247</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">To her<span class="e-sounded" title="final -e counted">e</span> thy vois? allas! what song is this?&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;here&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.248</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;By god,&#x27; quod he, &#x27;I sing<span class="e-sounded" title="final -e counted">e</span> nat amis;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.249</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Phebus,&#x27; quod he, &#x27;for al thy worthiness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.250</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">For al thy beautee and thy gentiless<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;beautee&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.251</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For al thy song and al thy minstralcy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.252</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For al thy waiting, blered is thyn yë</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.253</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With oon of litel reputacioun,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.254</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Noght worth to thee, as in comparisoun,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.255</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The mountanc<span class="e-elided" title="final -e elided before a vowel">e</span> of a gnat; so mot<span class="e-elided" title="final -e elided before a vowel">e</span> I thryv<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.256</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For on thy bed thy wyf I saugh him swyv<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.257</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">What wol ye mor<span class="e-sounded" title="final -e counted">e</span>? the crow<span class="e-elided" title="final -e elided before a vowel">e</span> anon him told<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;more&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.258</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">By sadd<span class="e-sounded" title="final -e counted">e</span> tokenes and by wordes bold<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sadde&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.259</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">How that his wyf had doon hir lechery<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.260</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Him to gret sham<span class="e-elided" title="final -e elided before a vowel">e</span> and to gret vileiny<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.261</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And told<span class="e-elided" title="final -e elided before weak h">e</span> him oft<span class="e-elided" title="final -e elided before weak h">e</span>, he saugh it with his yën.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.262</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This Phebus gan aweyward for to wryen,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.263</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Him thought<span class="e-elided" title="final -e elided before weak h">e</span> his sorweful hert<span class="e-sounded" title="final -e counted">e</span> brast a-two;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;herte&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.264</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">His bow<span class="e-elided" title="final -e elided before weak h">e</span> he bent<span class="e-elided" title="final -e elided before a vowel">e</span>, and sett<span class="e-sounded" title="final -e counted">e</span> ther-inn<span class="e-elided" title="final -e elided before a vowel">e</span> a flo,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sette&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.265</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And in his ir<span class="e-elided" title="final -e elided before weak h">e</span> his wyf thann<span class="e-elided" title="final -e elided before weak h">e</span> hath he slayn.</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.266</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">This is theffect, ther is na-mor<span class="e-sounded" title="final -e counted">e</span> to sayn;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;more&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.267</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For sorw<span class="e-elided" title="final -e elided before a vowel">e</span> of which he brak his minstralcy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.268</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Both<span class="e-sounded" title="final -e counted">e</span> harp<span class="e-elided" title="final -e elided before a vowel">e</span>, and lut<span class="e-elided" title="final -e elided before a vowel">e</span>, and gitern<span class="e-elided" title="final -e elided before a vowel">e</span>, and sautry<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;sautrye&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.269</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And eek he brak his arwes and his bow<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.270</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And after that, thus spak he to the crow<span class="e-lineend" title="line-final -e kept">e</span>:</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.271</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Traitour,&#x27; quod he, &#x27;with tong<span class="e-elided" title="final -e elided before a vowel">e</span> of scorpioun,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.272</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thou hast me broght to my confusioun!</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.273</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Allas! that I was wroght! why ner<span class="e-elided" title="final -e elided before a vowel">e</span> I deed?</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.274</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">O der<span class="e-sounded" title="final -e counted">e</span> wyf, o gemm<span class="e-elided" title="final -e elided before a vowel">e</span> of lustiheed,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.275</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That were to me so sad and eek so trew<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.276</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Now lystow deed, with fac<span class="e-sounded" title="final -e counted">e</span> pal<span class="e-elided" title="final -e elided before a vowel">e</span> of hew<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.277</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ful giltelees, that dorst<span class="e-elided" title="final -e elided before a vowel">e</span> I swer<span class="e-elided" title="final -e elided before a vowel">e</span>, y-wis!</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.278</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">O rakel hand, to doon so foul<span class="e-elided" title="final -e elided before a vowel">e</span> amis!</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.279</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">O troubl<span class="e-sounded" title="final -e counted">e</span> wit, o ir<span class="e-sounded" title="final -e counted">e</span> recchelees,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.280</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That unavysed smytest giltelees!</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.281</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">O wantrust, ful of fals suspecioun,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.282</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Wher<span class="e-sounded" title="final -e counted">e</span> was thy wit and thy discrecioun?</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;discrecioun&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.283</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">O every man, be-war of rakelness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.284</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Ne trow<span class="e-sounded" title="final -e counted">e</span> no-thing with-outen strong witness<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;trowe&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.285</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Smyt nat to son<span class="e-elided" title="final -e elided before a vowel">e</span>, er that ye witen why,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.286</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And beeth avysed wel and sobrely</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.287</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Er ye doon any execucioun,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.288</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Up-on your ir<span class="e-sounded" title="final -e counted">e</span>, for suspecioun.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.289</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Allas! a thousand folk hath rakel ir<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">McT.290</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Fully fordoon, and broght hem in the mir<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.291</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Allas! for sorw<span class="e-elided" title="final -e elided before a vowel">e</span> I wol my-selven slee!&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.292</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And to the crow<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;o fals<span class="e-sounded" title="final -e counted">e</span> theef!&#x27; seyd<span class="e-elided" title="final -e elided before weak h">e</span> he,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.293</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;I wol thee quyt<span class="e-elided" title="final -e elided before a vowel">e</span> anon thy fals<span class="e-sounded" title="final -e counted">e</span> tal<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.294</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou song<span class="e-sounded" title="final -e counted">e</span> whylom lyk a nightingal<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.295</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Now shaltow, fals<span class="e-sounded" title="final -e counted">e</span> theef, thy song forgon,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.296</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And eek thy whyt<span class="e-sounded" title="final -e counted">e</span> fetheres everichon,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;whyte&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.297</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Ne never in al thy lyf ne shaltou spek<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;never&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.298</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thus shal men on a traitour been awrek<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.299</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thou and thyn of-spring ever shul be blak<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.300</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ne never swet<span class="e-sounded" title="final -e counted">e</span> nois<span class="e-sounded" title="final -e counted">e</span> shul ye mak<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.301</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">But ever cry<span class="e-elided" title="final -e elided before a vowel">e</span> agayn tempest and rayn,</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.302</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">In tokening<span class="e-sounded" title="final -e counted">e</span> that thurgh thee my wyf is slayn.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 12 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.303</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And to the crow<span class="e-elided" title="final -e elided before weak h">e</span> he stirt<span class="e-elided" title="final -e elided before a vowel">e</span>, and that anon,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.304</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And pulled his whyt<span class="e-sounded" title="final -e counted">e</span> fetheres everichon,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;whyte&#x27; unsounded; syncopate an unstressed syllable of &#x27;pulled&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.305</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And mad<span class="e-elided" title="final -e elided before weak h">e</span> him blak, and reft<span class="e-elided" title="final -e elided before weak h">e</span> him al his song,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.306</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And eek his spech<span class="e-elided" title="final -e elided before a vowel">e</span>, and out at dor<span class="e-elided" title="final -e elided before weak h">e</span> him slong</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.307</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Un-to the devel, which I him bitak<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.308</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And for this caas ben all<span class="e-sounded" title="final -e counted">e</span> crowes blak<span class="e-lineend" title="line-final -e kept">e</span>.--</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.309</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Lordings, by this ensampl<span class="e-elided" title="final -e elided before a vowel">e</span> I yow prey<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.310</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Beth war, and taketh kep<span class="e-sounded" title="final -e counted">e</span> what I sey<span class="e-lineend" title="line-final -e kept">e</span>:</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.311</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ne telleth never no man in your lyf</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.312</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">How that another man hath dight his wyf;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.313</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He wol yow haten mortally, certeyn.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.314</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Daun Salomon, as wys<span class="e-sounded" title="final -e counted">e</span> clerkes seyn,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.315</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Techeth a man to kep<span class="e-elided" title="final -e elided before weak h">e</span> his tong<span class="e-sounded" title="final -e counted">e</span> wel;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.316</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But as I seyd<span class="e-elided" title="final -e elided before a vowel">e</span>, I am noght textuel.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.317</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But nathelees, thus taught<span class="e-sounded" title="final -e counted">e</span> me my dam<span class="e-lineend" title="line-final -e kept">e</span>:</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.318</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;My son<span class="e-sounded" title="final -e counted">e</span>, thenk on the crow<span class="e-elided" title="final -e elided before a vowel">e</span>, a goddes nam<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sone&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.319</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">My son<span class="e-sounded" title="final -e counted">e</span>, keep wel thy tong<span class="e-elided" title="final -e elided before a vowel">e</span> and keep thy freend.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sone&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.320</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A wikked tong<span class="e-elided" title="final -e elided before a vowel">e</span> is wors<span class="e-sounded" title="final -e counted">e</span> than a feend.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.321</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">My son<span class="e-sounded" title="final -e counted">e</span>, from a feend men may hem bless<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.322</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">My son<span class="e-sounded" title="final -e counted">e</span>, god of his endelees goodness<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sone&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.323</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Walled a tong<span class="e-sounded" title="final -e counted">e</span> with teeth and lippes ek<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;tonge&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.324</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For man shold<span class="e-elided" title="final -e elided before weak h">e</span> him avys<span class="e-sounded" title="final -e counted">e</span> what he spek<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.325</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">My son<span class="e-sounded" title="final -e counted">e</span>, ful oft<span class="e-sounded" title="final -e counted">e</span>, for to much<span class="e-sounded" title="final -e counted">e</span> spech<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sone&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.326</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Hath many a man ben spilt, as clerkes tech<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.327</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But for a litel spech<span class="e-elided" title="final -e elided before a vowel">e</span> avysely</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.328</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Is no men shent, to spek<span class="e-sounded" title="final -e counted">e</span> generally.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;speke&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.329</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">My son<span class="e-sounded" title="final -e counted">e</span>, thy tong<span class="e-sounded" title="final -e counted">e</span> sholdestow restreyn<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sone&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.330</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">At all<span class="e-sounded" title="final -e counted">e</span> tym<span class="e-sounded" title="final -e counted">e</span>, but whan thou doost thy peyn<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;alle&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.331</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To spek<span class="e-elided" title="final -e elided before a vowel">e</span> of god, in honour and preyer<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.332</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The first<span class="e-sounded" title="final -e counted">e</span> vertu, son<span class="e-elided" title="final -e elided before a vowel">e</span>, if thou wolt ler<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.333</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Is to restreyn<span class="e-elided" title="final -e elided before a vowel">e</span> and kep<span class="e-sounded" title="final -e counted">e</span> wel thy tong<span class="e-lineend" title="line-final -e kept">e</span>.--</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.334</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thus lern<span class="e-sounded" title="final -e counted">e</span> children whan that they ben yong<span class="e-lineend" title="line-final -e kept">e</span>.--</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.335</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">My son<span class="e-elided" title="final -e elided before a vowel">e</span>, of muchel speking yvel-avysed,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;muchel&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.336</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther lass<span class="e-sounded" title="final -e counted">e</span> speking hadd<span class="e-elided" title="final -e elided before a vowel">e</span> y-nough suffysed,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.337</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Comth muchel harm, thus was me told and taught.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.338</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">In muchel spech<span class="e-sounded" title="final -e counted">e</span> sinn<span class="e-sounded" title="final -e counted">e</span> wanteth naught.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.339</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Wostow wher-of a rakel tong<span class="e-sounded" title="final -e counted">e</span> serveth?</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.340</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Right as a swerd forcutteth and forkerveth</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.341</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">An arm a-two, my der<span class="e-sounded" title="final -e counted">e</span> son<span class="e-sounded" title="final -e counted">e</span>, right so</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;dere&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.342</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">A tong<span class="e-sounded" title="final -e counted">e</span> cutteth frendship al a-two.</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.343</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">A Iangler is to god abhominabl<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iangler&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.344</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Reed Salomon, so wys and honurabl<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.345</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Reed David in his psalmes, reed Senekk<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.346</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">My son<span class="e-sounded" title="final -e counted">e</span>, spek nat, but with thyn heed thou bekk<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sone&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.347</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Dissimul<span class="e-elided" title="final -e elided before a vowel">e</span> as thou were deef, if that thou her<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 12 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.348</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">A Iangler spek<span class="e-elided" title="final -e elided before a vowel">e</span> of perilous mater<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iangler&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.349</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The Fleming seith, and lern<span class="e-elided" title="final -e elided before a vowel">e</span> it, if thee lest<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.350</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That litel Iangling causeth muchel rest<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iangling&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.351</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">My son<span class="e-elided" title="final -e elided before a vowel">e</span>, if thou no wikked word hast seyd,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.352</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thee thar nat dred<span class="e-sounded" title="final -e counted">e</span> for to be biwreyd;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.353</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But he that hath misseyd, I dar wel sayn,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.354</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He may by no wey clep<span class="e-elided" title="final -e elided before weak h">e</span> his word agayn.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.355</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thing that is seyd, is seyd; and forth it gooth,</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.356</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Though him repent<span class="e-elided" title="final -e elided before a vowel">e</span>, or be him leef or looth.</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.357</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He is his thral to whom that he hath sayd</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.358</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">A tal<span class="e-elided" title="final -e elided before a vowel">e</span>, of which he is now yvel apayd.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;yvel&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.359</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">My son<span class="e-sounded" title="final -e counted">e</span>, be war, and be non auctour new<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sone&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.360</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Of tydinges, whether they ben fals<span class="e-elided" title="final -e elided before a vowel">e</span> or trew<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;tydinges&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">McT.361</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Wher-so thou com<span class="e-elided" title="final -e elided before a vowel">e</span>, amonges hy<span class="e-elided" title="final -e elided before a vowel">e</span> or low<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">McT.362</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Kep<span class="e-sounded" title="final -e counted">e</span> wel thy tong<span class="e-elided" title="final -e elided before a vowel">e</span>, and thenk up-on the crow<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Kepe&#x27; unsounded</span>
+</div>
+</div>
+</main></body>
+</html>

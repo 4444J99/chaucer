@@ -1,0 +1,3997 @@
+{
+  "causes": {
+    "broken_backed": {
+      "count": 0,
+      "description": "broken-backed line: unstressed syllable missing at the caesura (valid)",
+      "recognised": true,
+      "refs": []
+    },
+    "elision": {
+      "count": 16,
+      "description": "an elision or syncope not applied by the validator",
+      "recognised": false,
+      "refs": [
+        "PriW.1633",
+        "PrP.1653",
+        "PrP.1667",
+        "PrT.1679",
+        "PrT.1682",
+        "PrT.1684",
+        "PrT.1687",
+        "PrT.1698",
+        "PrT.1741",
+        "PrT.1755",
+        "PrT.1767",
+        "PrT.1782",
+        "PrT.1791",
+        "PrT.1793",
+        "PrT.1810",
+        "PrT.1880"
+      ]
+    },
+    "final_e": {
+      "count": 15,
+      "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
+      "recognised": false,
+      "refs": [
+        "PrP.1643",
+        "PrP.1660",
+        "PrP.1665",
+        "PrP.1670",
+        "PrP.1672",
+        "PrT.1683",
+        "PrT.1721",
+        "PrT.1762",
+        "PrT.1765",
+        "PrT.1795",
+        "PrT.1803",
+        "PrT.1822",
+        "PrT.1841",
+        "PrT.1843",
+        "PrT.1852"
+      ]
+    },
+    "headless": {
+      "count": 0,
+      "description": "headless line: first unstressed syllable missing (valid)",
+      "recognised": true,
+      "refs": []
+    },
+    "irregular": {
+      "count": 3,
+      "description": "genuinely irregular: no small set of changes makes it scan",
+      "recognised": false,
+      "refs": [
+        "PriW.1625",
+        "PrT.1733",
+        "PrT.1744"
+      ]
+    },
+    "lexicon": {
+      "count": 16,
+      "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
+      "recognised": false,
+      "refs": [
+        "PriW.1629",
+        "PrT.1693",
+        "PrT.1749",
+        "PrT.1760",
+        "PrT.1763",
+        "PrT.1772",
+        "PrT.1789",
+        "PrT.1808",
+        "PrT.1814",
+        "PrT.1819",
+        "PrT.1826",
+        "PrT.1828",
+        "PrT.1834",
+        "PrT.1842",
+        "PrT.1868",
+        "PrT.1875"
+      ]
+    },
+    "variant": {
+      "count": 0,
+      "description": "a likely scribal or editorial variant",
+      "recognised": false,
+      "refs": []
+    }
+  },
+  "lines": [
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PriW.1625",
+      "syllables": 12,
+      "text": "'Wel seyd, by _corpus dominus_,' quod our hoste,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1626",
+      "syllables": 11,
+      "text": "'Now longe moot thou sayle by the coste,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1627",
+      "syllables": 10,
+      "text": "Sir gentil maister, gentil marineer!"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1628",
+      "syllables": 10,
+      "text": "God yeve this monk a thousand last quad yeer!"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable",
+          "syncopate an unstressed syllable of 'felawes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iape",
+            "word_index": 8
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'felawes'",
+            "kind": "syncope",
+            "word": "felawes",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PriW.1629",
+      "syllables": 13,
+      "text": "A ha! felawes! beth ware of swiche a Iape!"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1630",
+      "syllables": 11,
+      "text": "The monk putte in the mannes hood an ape,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1631",
+      "syllables": 10,
+      "text": "And in his wyves eek, by seint Austin!"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1632",
+      "syllables": 10,
+      "text": "Draweth no monkes more un-to your in."
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'over'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'over'",
+            "kind": "syncope",
+            "word": "over",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PriW.1633",
+      "syllables": 12,
+      "text": "But now passe over, and lat us seke aboute,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1634",
+      "syllables": 11,
+      "text": "Who shal now telle first, of al this route,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1635",
+      "syllables": 11,
+      "text": "Another tale;' and with that word he sayde,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1636",
+      "syllables": 11,
+      "text": "As curteisly as it had been a mayde,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1637",
+      "syllables": 11,
+      "text": "'My lady Prioresse, by your leve,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1638",
+      "syllables": 11,
+      "text": "So that I wiste I sholde yow nat greve,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1639",
+      "syllables": 11,
+      "text": "I wolde demen that ye tellen sholde"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1640",
+      "syllables": 11,
+      "text": "A tale next, if so were that ye wolde."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1641",
+      "syllables": 11,
+      "text": "Now wol ye vouche-sauf, my lady dere?'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PriW.1642",
+      "syllables": 11,
+      "text": "'Gladly,' quod she, and seyde as ye shal here."
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'name' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'name' unsounded",
+            "kind": "unsound_final_e",
+            "word": "name",
+            "word_index": 5
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "PrP.1643",
+      "stanza": 1,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "O Lord our lord, thy name how merveillous"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1644",
+      "stanza": 1,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "Is in this large worlde y-sprad--quod she:--"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1645",
+      "stanza": 1,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "For noght only thy laude precious"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1646",
+      "stanza": 1,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "Parfourned is by men of dignitee,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1647",
+      "stanza": 1,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "But by the mouth of children thy bountee"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1648",
+      "stanza": 1,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Parfourned is, for on the brest soukinge"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1649",
+      "stanza": 1,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Som tyme shewen they thyn heryinge."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1650",
+      "stanza": 2,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "Wherfor in laude, as I best can or may,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1651",
+      "stanza": 2,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "Of thee, and of the whyte lily flour"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1652",
+      "stanza": 2,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "Which that thee bar, and is a mayde alway,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "storie",
+            "word_index": 3
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "PrP.1653",
+      "stanza": 2,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "To telle a storie I wol do my labour;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1654",
+      "stanza": 2,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "Not that I may encresen hir honour;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1655",
+      "stanza": 2,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "For she hir-self is honour, and the rote"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1656",
+      "stanza": 2,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Of bountee, next hir sone, and soules bote.--"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1657",
+      "stanza": 3,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "O moder mayde! o mayde moder free!"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1658",
+      "stanza": 3,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "O bush unbrent, brenninge in Moyses sighte,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1659",
+      "stanza": 3,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "That ravisedest doun fro the deitee,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'humblesse' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'humblesse' unsounded",
+            "kind": "unsound_final_e",
+            "word": "humblesse",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrP.1660",
+      "stanza": 3,
+      "stanza_line": 4,
+      "syllables": 12,
+      "text": "Thurgh thyn humblesse, the goost that in thalighte,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1661",
+      "stanza": 3,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "Of whos vertu, whan he thyn herte lighte,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1662",
+      "stanza": 3,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Conceived was the fadres sapience,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1663",
+      "stanza": 3,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Help me to telle it in thy reverence!"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1664",
+      "stanza": 4,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "Lady! thy bountee, thy magnificence,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'grete' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'grete' unsounded",
+            "kind": "unsound_final_e",
+            "word": "grete",
+            "word_index": 4
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "PrP.1665",
+      "stanza": 4,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "Thy vertu, and thy grete humilitee"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1666",
+      "stanza": 4,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "Ther may no tonge expresse in no science;"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'lady' before the next word's vowel or weak h",
+          "leave the final -e of 'tyme' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'lady' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "lady",
+            "word_index": 3
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'tyme' unsounded",
+            "kind": "unsound_final_e",
+            "word": "tyme",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrP.1667",
+      "stanza": 4,
+      "stanza_line": 4,
+      "syllables": 12,
+      "text": "For som-tyme, lady, er men praye to thee,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1668",
+      "stanza": 4,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "Thou goost biforn of thy benignitee,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1669",
+      "stanza": 4,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "And getest us the light, thurgh thy preyere,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sone' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sone' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sone",
+            "word_index": 6
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrP.1670",
+      "stanza": 4,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "To gyden us un-to thy sone so dere."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1671",
+      "stanza": 5,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "My conning is so wayk, o blisful quene,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'declare' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'declare' unsounded",
+            "kind": "unsound_final_e",
+            "word": "declare",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrP.1672",
+      "stanza": 5,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "For to declare thy grete worthinesse,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1673",
+      "stanza": 5,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "That I ne may the weighte nat sustene,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1674",
+      "stanza": 5,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "But as a child of twelf monthe old, or lesse,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1675",
+      "stanza": 5,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "That can unnethes any word expresse,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1676",
+      "stanza": 5,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Right so fare I, and therfor I yow preye,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrP.1677",
+      "stanza": 5,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Gydeth my song that I shal of yow seye."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1678",
+      "stanza": 1,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "Ther was in Asie, in a greet citee,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'Iewerye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'Iewerye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "Iewerye",
+            "word_index": 4
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1679",
+      "stanza": 1,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "Amonges cristen folk, a Iewerye,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1680",
+      "stanza": 1,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "Sustened by a lord of that contree"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1681",
+      "stanza": 1,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "For foule usure and lucre of vilanye,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 4
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1682",
+      "stanza": 1,
+      "stanza_line": 5,
+      "syllables": 12,
+      "text": "Hateful to Crist and to his companye;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'strete' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'strete' unsounded",
+            "kind": "unsound_final_e",
+            "word": "strete",
+            "word_index": 3
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1683",
+      "stanza": 1,
+      "stanza_line": 6,
+      "syllables": 12,
+      "text": "And thurgh the strete men mighte ryde or wende,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'open'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'open'",
+            "kind": "syncope",
+            "word": "open",
+            "word_index": 5
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1684",
+      "stanza": 1,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "For it was free, and open at either ende."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1685",
+      "stanza": 2,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "A litel scole of cristen folk ther stood"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1686",
+      "stanza": 2,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "Doun at the ferther ende, in which ther were"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'Children'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'Children'",
+            "kind": "syncope",
+            "word": "Children",
+            "word_index": 0
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "PrT.1687",
+      "stanza": 2,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "Children an heep, y-comen of cristen blood,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1688",
+      "stanza": 2,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "That lerned in that scole yeer by yere"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1689",
+      "stanza": 2,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "Swich maner doctrine as men used there,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1690",
+      "stanza": 2,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "This is to seyn, to singen and to rede,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1691",
+      "stanza": 2,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "As smale children doon in hir childhede."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1692",
+      "stanza": 3,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "Among thise children was a widwes sone,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'clergeon': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'clergeon': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "clergeon",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1693",
+      "stanza": 3,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "A litel clergeon, seven yeer of age,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1694",
+      "stanza": 3,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "That day by day to scole was his wone,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1695",
+      "stanza": 3,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "And eek also, wher-as he saugh thimage"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1696",
+      "stanza": 3,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "Of Cristes moder, hadde he in usage,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1697",
+      "stanza": 3,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "As him was taught, to knele adoun and seye"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'Marie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'Marie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "Marie",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1698",
+      "stanza": 3,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "His _Ave Marie_, as he goth by the weye."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1699",
+      "stanza": 4,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "Thus hath this widwe hir litel sone y-taught"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1700",
+      "stanza": 4,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "Our blisful lady, Cristes moder dere,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1701",
+      "stanza": 4,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "To worshipe ay, and he forgat it naught,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1702",
+      "stanza": 4,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "For sely child wol alday sone lere;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1703",
+      "stanza": 4,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "But ay, whan I remembre on this matere,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1704",
+      "stanza": 4,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Seint Nicholas stant ever in my presence,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1705",
+      "stanza": 4,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "For he so yong to Crist did reverence."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1706",
+      "stanza": 5,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "This litel child, his litel book lerninge,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1707",
+      "stanza": 5,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "As he sat in the scole at his prymer,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1708",
+      "stanza": 5,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "He _Alma redemptoris_ herde singe,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1709",
+      "stanza": 5,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "As children lerned hir antiphoner;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1710",
+      "stanza": 5,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "And, as he dorste, he drough him ner and ner,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1711",
+      "stanza": 5,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "And herkned ay the wordes and the note,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1712",
+      "stanza": 5,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Til he the firste vers coude al by rote."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1713",
+      "stanza": 6,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "Noght wiste he what this Latin was to seye,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1714",
+      "stanza": 6,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "For he so yong and tendre was of age;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1715",
+      "stanza": 6,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "But on a day his felaw gan he preye"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1716",
+      "stanza": 6,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "Texpounden him this song in his langage,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1717",
+      "stanza": 6,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "Or telle him why this song was in usage;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1718",
+      "stanza": 6,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "This preyde he him to construe and declare"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1719",
+      "stanza": 6,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Ful ofte tyme upon his knowes bare."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1720",
+      "stanza": 7,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "His felaw, which that elder was than he,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'have' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 6
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1721",
+      "stanza": 7,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "Answerde him thus: 'this song, I have herd seye,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1722",
+      "stanza": 7,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "Was maked of our blisful lady free,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1723",
+      "stanza": 7,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "Hir to salue, and eek hir for to preye"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1724",
+      "stanza": 7,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "To been our help and socour whan we deye."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1725",
+      "stanza": 7,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "I can no more expounde in this matere;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1726",
+      "stanza": 7,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "I lerne song, I can but smal grammere.'"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1727",
+      "stanza": 8,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "'And is this song maked in reverence"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1728",
+      "stanza": 8,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "Of Cristes moder?' seyde this innocent;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1729",
+      "stanza": 8,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "'Now certes, I wol do my diligence"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1730",
+      "stanza": 8,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "To conne it al, er Cristemasse is went;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1731",
+      "stanza": 8,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "Though that I for my prymer shal be shent,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1732",
+      "stanza": 8,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "And shal be beten thryës in an houre,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1733",
+      "stanza": 8,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "I wol it conne, our lady for to honoure.'"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1734",
+      "stanza": 9,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "His felaw taughte him homward prively,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1735",
+      "stanza": 9,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "Fro day to day, til he coude it by rote,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1736",
+      "stanza": 9,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "And than he song it wel and boldely"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1737",
+      "stanza": 9,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "Fro word to word, acording with the note;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1738",
+      "stanza": 9,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "Twyës a day it passed thurgh his throte,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1739",
+      "stanza": 9,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "To scoleward and homward whan he wente;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1740",
+      "stanza": 9,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "On Cristes moder set was his entente."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'the' before the next word's vowel or weak h",
+          "'Iewerye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "the",
+            "word_index": 6
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'Iewerye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "Iewerye",
+            "word_index": 7
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1741",
+      "stanza": 10,
+      "stanza_line": 1,
+      "syllables": 13,
+      "text": "As I have seyd, thurgh-out the Iewerye"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1742",
+      "stanza": 10,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "This litel child, as he cam to and fro,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1743",
+      "stanza": 10,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "Ful merily than wolde he singe, and crye"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "9 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "9 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1744",
+      "stanza": 10,
+      "stanza_line": 4,
+      "syllables": 9,
+      "text": "_O Alma redemptoris_ ever-mo."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1745",
+      "stanza": 10,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "The swetnes hath his herte perced so"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1746",
+      "stanza": 10,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Of Cristes moder, that, to hir to preye,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1747",
+      "stanza": 10,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "He can nat stinte of singing by the weye."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1748",
+      "stanza": 11,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "Our firste fo, the serpent Sathanas,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iewes",
+            "word_index": 3
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "PrT.1749",
+      "stanza": 11,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "That hath in Iewes herte his waspes nest,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1750",
+      "stanza": 11,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "Up swal, and seide, 'o Hebraik peple, allas!"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1751",
+      "stanza": 11,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "Is this to yow a thing that is honest,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1752",
+      "stanza": 11,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "That swich a boy shal walken as him lest"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1753",
+      "stanza": 11,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "In your despyt, and singe of swich sentence,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1754",
+      "stanza": 11,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Which is agayn your lawes reverence?'"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'the' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "the",
+            "word_index": 3
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1755",
+      "stanza": 12,
+      "stanza_line": 1,
+      "syllables": 12,
+      "text": "Fro thennes forth the Iewes han conspyred"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1756",
+      "stanza": 12,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "This innocent out of this world to chace;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1757",
+      "stanza": 12,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "An homicyde ther-to han they hyred,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1758",
+      "stanza": 12,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "That in an aley hadde a privee place;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1759",
+      "stanza": 12,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "And as the child gan for-by for to pace,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iew': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iew': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iew",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1760",
+      "stanza": 12,
+      "stanza_line": 6,
+      "syllables": 12,
+      "text": "This cursed Iew him hente and heeld him faste,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1761",
+      "stanza": 12,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "And kitte his throte, and in a pit him caste."
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'seye' unsounded",
+          "leave the final -e of 'wardrobe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'seye' unsounded",
+            "kind": "unsound_final_e",
+            "word": "seye",
+            "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'wardrobe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "wardrobe",
+            "word_index": 5
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1762",
+      "stanza": 13,
+      "stanza_line": 1,
+      "syllables": 13,
+      "text": "I seye that in a wardrobe they him threwe"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iewes",
+            "word_index": 3
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1763",
+      "stanza": 13,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "Wher-as these Iewes purgen hir entraille."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1764",
+      "stanza": 13,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "O cursed folk of Herodes al newe,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'entente' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'entente' unsounded",
+            "kind": "unsound_final_e",
+            "word": "entente",
+            "word_index": 4
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1765",
+      "stanza": 13,
+      "stanza_line": 4,
+      "syllables": 12,
+      "text": "What may your yvel entente yow availle?"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1766",
+      "stanza": 13,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "Mordre wol out, certein, it wol nat faille,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'namely'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'namely'",
+            "kind": "syncope",
+            "word": "namely",
+            "word_index": 1
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1767",
+      "stanza": 13,
+      "stanza_line": 6,
+      "syllables": 12,
+      "text": "And namely ther thonour of god shal sprede,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1768",
+      "stanza": 13,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "The blood out cryeth on your cursed dede."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1769",
+      "stanza": 14,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "'O martir, souded to virginitee,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1770",
+      "stanza": 14,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "Now maystou singen, folwing ever in oon"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1771",
+      "stanza": 14,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "The whyte lamb celestial,' quod she,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 6
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "PrT.1772",
+      "stanza": 14,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "'Of which the grete evangelist, seint Iohn,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1773",
+      "stanza": 14,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "In Pathmos wroot, which seith that they that goon"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1774",
+      "stanza": 14,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Biforn this lamb, and singe a song al newe,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1775",
+      "stanza": 14,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "That never, fleshly, wommen they ne knewe.'"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1776",
+      "stanza": 15,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "This povre widwe awaiteth al that night"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1777",
+      "stanza": 15,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "After hir litel child, but he cam noght;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1778",
+      "stanza": 15,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "For which, as sone as it was dayes light,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1779",
+      "stanza": 15,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "With face pale of drede and bisy thoght,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1780",
+      "stanza": 15,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "She hath at scole and elles-wher him soght,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1781",
+      "stanza": 15,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Til finally she gan so fer espye"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'the' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "the",
+            "word_index": 6
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1782",
+      "stanza": 15,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "That he last seyn was in the Iewerye."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1783",
+      "stanza": 16,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "With modres pitee in hir brest enclosed,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1784",
+      "stanza": 16,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "She gooth, as she were half out of hir minde,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1785",
+      "stanza": 16,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "To every place wher she hath supposed"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1786",
+      "stanza": 16,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "By lyklihede hir litel child to finde;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1787",
+      "stanza": 16,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "And ever on Cristes moder meke and kinde"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1788",
+      "stanza": 16,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "She cryde, and atte laste thus she wroghte,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iewes",
+            "word_index": 3
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1789",
+      "stanza": 16,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "Among the cursed Iewes she him soghte."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1790",
+      "stanza": 17,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "She frayneth and she preyeth pitously"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'To' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'To' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "To",
+            "word_index": 0
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1791",
+      "stanza": 17,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "To every Iew that dwelte in thilke place,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1792",
+      "stanza": 17,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "To telle hir, if hir child wente oght for-by."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'Iesu' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'Iesu' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "Iesu",
+            "word_index": 4
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1793",
+      "stanza": 17,
+      "stanza_line": 4,
+      "syllables": 12,
+      "text": "They seyde, 'nay'; but Iesu, of his grace,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1794",
+      "stanza": 17,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "Yaf in hir thought, inwith a litel space,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sone' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sone' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sone",
+            "word_index": 6
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1795",
+      "stanza": 17,
+      "stanza_line": 6,
+      "syllables": 12,
+      "text": "That in that place after hir sone she cryde,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1796",
+      "stanza": 17,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Wher he was casten in a pit bisyde."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1797",
+      "stanza": 18,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "O grete god, that parfournest thy laude"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1798",
+      "stanza": 18,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "By mouth of innocents, lo heer thy might!"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1799",
+      "stanza": 18,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "This gemme of chastitee, this emeraude,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1800",
+      "stanza": 18,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "And eek of martirdom the ruby bright,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1801",
+      "stanza": 18,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "Ther he with throte y-corven lay upright,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1802",
+      "stanza": 18,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "He '_Alma redemptoris_' gan to singe"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'loude' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'loude' unsounded",
+            "kind": "unsound_final_e",
+            "word": "loude",
+            "word_index": 1
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1803",
+      "stanza": 18,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "So loude, that al the place gan to ringe."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1804",
+      "stanza": 19,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "The Cristen folk, that thurgh the strete wente,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1805",
+      "stanza": 19,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "In coomen, for to wondre up-on this thing,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1806",
+      "stanza": 19,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "And hastily they for the provost sente;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1807",
+      "stanza": 19,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "He cam anon with-outen tarying,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'herieth': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'herieth': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "herieth",
+            "word_index": 1
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "PrT.1808",
+      "stanza": 19,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "And herieth Crist that is of heven king,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1809",
+      "stanza": 19,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "And eek his moder, honour of mankinde,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'the' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "the",
+            "word_index": 3
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1810",
+      "stanza": 19,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "And after that, the Iewes leet he binde,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1811",
+      "stanza": 20,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "This child with pitous lamentacioun"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1812",
+      "stanza": 20,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "Up-taken was, singing his song alway;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1813",
+      "stanza": 20,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "And with honour of greet processioun"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'carien': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'carien': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "carien",
+            "word_index": 1
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "PrT.1814",
+      "stanza": 20,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "They carien him un-to the nexte abbay."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1815",
+      "stanza": 20,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "His moder swowning by the bere lay;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1816",
+      "stanza": 20,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Unnethe might the peple that was there"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1817",
+      "stanza": 20,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "This newe Rachel bringe fro his bere."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1818",
+      "stanza": 21,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "With torment and with shamful deth echon"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iewes",
+            "word_index": 4
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1819",
+      "stanza": 21,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "This provost dooth thise Iewes for to sterve"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1820",
+      "stanza": 21,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "That of this mordre wiste, and that anon;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1821",
+      "stanza": 21,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "He nolde no swich cursednesse observe."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'have' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1822",
+      "stanza": 21,
+      "stanza_line": 5,
+      "syllables": 12,
+      "text": "Yvel shal have, that yvel wol deserve."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1823",
+      "stanza": 21,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Therfor with wilde hors he dide hem drawe,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1824",
+      "stanza": 21,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "And after that he heng hem by the lawe."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1825",
+      "stanza": 22,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "Up-on his here ay lyth this innocent"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'chief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'chief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "chief",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1826",
+      "stanza": 22,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "Biforn the chief auter, whyl masse laste,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1827",
+      "stanza": 22,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "And after that, the abbot with his covent"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'burien': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'burien': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "burien",
+            "word_index": 5
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1828",
+      "stanza": 22,
+      "stanza_line": 4,
+      "syllables": 12,
+      "text": "Han sped hem for to burien him ful faste;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1829",
+      "stanza": 22,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "And whan they holy water on him caste,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1830",
+      "stanza": 22,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Yet spak this child, whan spreynd was holy water,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1831",
+      "stanza": 22,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "And song--'_O Alma redemptoris mater_!'"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1832",
+      "stanza": 23,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "This abbot, which that was an holy man"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1833",
+      "stanza": 23,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "As monkes been, or elles oghten be,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'coniure': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'coniure': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "coniure",
+            "word_index": 4
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "PrT.1834",
+      "stanza": 23,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "This yonge child to coniure he bigan,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1835",
+      "stanza": 23,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "And seyde, 'o dere child, I halse thee,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1836",
+      "stanza": 23,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "In vertu of the holy Trinitee,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1837",
+      "stanza": 23,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Tel me what is thy cause for to singe,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1838",
+      "stanza": 23,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Sith that thy throte is cut, to my seminge?'"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1839",
+      "stanza": 24,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "'My throte is cut un-to my nekke-boon,'"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1840",
+      "stanza": 24,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "Seyde this child, 'and, as by wey of kinde,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'have' unsounded",
+          "leave the final -e of 'longe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 2
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'longe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "longe",
+            "word_index": 5
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1841",
+      "stanza": 24,
+      "stanza_line": 3,
+      "syllables": 12,
+      "text": "I sholde have deyed, ye, longe tyme agoon,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iesu",
+            "word_index": 1
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1842",
+      "stanza": 24,
+      "stanza_line": 4,
+      "syllables": 12,
+      "text": "But Iesu Crist, as ye in bokes finde,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'glorie' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'glorie' unsounded",
+            "kind": "unsound_final_e",
+            "word": "glorie",
+            "word_index": 3
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1843",
+      "stanza": 24,
+      "stanza_line": 5,
+      "syllables": 12,
+      "text": "Wil that his glorie laste and be in minde,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1844",
+      "stanza": 24,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "And, for the worship of his moder dere,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1845",
+      "stanza": 24,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Yet may I singe \"_O Alma_\" loude and clere."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1846",
+      "stanza": 25,
+      "stanza_line": 1,
+      "syllables": 11,
+      "text": "This welle of mercy, Cristes moder swete,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1847",
+      "stanza": 25,
+      "stanza_line": 2,
+      "syllables": 11,
+      "text": "I lovede alwey, as after my conninge;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1848",
+      "stanza": 25,
+      "stanza_line": 3,
+      "syllables": 11,
+      "text": "And whan that I my lyf sholde forlete,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1849",
+      "stanza": 25,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "To me she cam, and bad me for to singe"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1850",
+      "stanza": 25,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "This antem verraily in my deyinge,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1851",
+      "stanza": 25,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "As ye han herd, and, whan that I had songe,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'thoughte' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'thoughte' unsounded",
+            "kind": "unsound_final_e",
+            "word": "thoughte",
+            "word_index": 1
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1852",
+      "stanza": 25,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "Me thoughte, she leyde a greyn up-on my tonge."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1853",
+      "stanza": 26,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "Wherfor I singe, and singe I moot certeyn"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1854",
+      "stanza": 26,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "In honour of that blisful mayden free,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1855",
+      "stanza": 26,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "Til fro my tonge of-taken is the greyn;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1856",
+      "stanza": 26,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "And afterward thus seyde she to me,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1857",
+      "stanza": 26,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "\"My litel child, now wol I fecche thee"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1858",
+      "stanza": 26,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Whan that the greyn is fro thy tonge y-take;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1859",
+      "stanza": 26,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Be nat agast, I wol thee nat forsake.\"'"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1860",
+      "stanza": 27,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "This holy monk, this abbot, him mene I,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1861",
+      "stanza": 27,
+      "stanza_line": 2,
+      "syllables": 10,
+      "text": "His tonge out-caughte, and took a-wey the greyn,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1862",
+      "stanza": 27,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "And he yaf up the goost ful softely."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1863",
+      "stanza": 27,
+      "stanza_line": 4,
+      "syllables": 10,
+      "text": "And whan this abbot had this wonder seyn,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1864",
+      "stanza": 27,
+      "stanza_line": 5,
+      "syllables": 10,
+      "text": "His salte teres trikled doun as reyn,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1865",
+      "stanza": 27,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "And gruf he fil al plat up-on the grounde,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1866",
+      "stanza": 27,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "And stille he lay as he had been y-bounde."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1867",
+      "stanza": 28,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "The covent eek lay on the pavement"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'herien': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'herien': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "herien",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1868",
+      "stanza": 28,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "Weping, and herien Cristes moder dere,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1869",
+      "stanza": 28,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "And after that they ryse, and forth ben went,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1870",
+      "stanza": 28,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "And toke awey this martir fro his bere,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1871",
+      "stanza": 28,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "And in a tombe of marbul-stones clere"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1872",
+      "stanza": 28,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "Enclosen they his litel body swete;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1873",
+      "stanza": 28,
+      "stanza_line": 7,
+      "syllables": 11,
+      "text": "Ther he is now, god leve us for to mete."
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1874",
+      "stanza": 29,
+      "stanza_line": 1,
+      "syllables": 10,
+      "text": "O yonge Hugh of Lincoln, slayn also"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iewes",
+            "word_index": 2
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1875",
+      "stanza": 29,
+      "stanza_line": 2,
+      "syllables": 12,
+      "text": "With cursed Iewes, as it is notable,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1876",
+      "stanza": 29,
+      "stanza_line": 3,
+      "syllables": 10,
+      "text": "For it nis but a litel whyle ago;"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1877",
+      "stanza": 29,
+      "stanza_line": 4,
+      "syllables": 11,
+      "text": "Preye eek for us, we sinful folk unstable,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1878",
+      "stanza": 29,
+      "stanza_line": 5,
+      "syllables": 11,
+      "text": "That, of his mercy, god so merciable"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "PrT.1879",
+      "stanza": 29,
+      "stanza_line": 6,
+      "syllables": 11,
+      "text": "On us his grete mercy multiplye,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'Marye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'Marye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "Marye",
+            "word_index": 5
+          }
+        ]
+      },
+      "form": "rhyme_royal",
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "PrT.1880",
+      "stanza": 29,
+      "stanza_line": 7,
+      "syllables": 12,
+      "text": "For reverence of his moder Marye. Amen."
+    }
+  ],
+  "parts": [
+    {
+      "failed": 3,
+      "first": "PriW.1625",
+      "form": "heroic_couplet",
+      "last": "PriW.1642",
+      "part": "PriW",
+      "pass_rate": 0.8333,
+      "passed": 15,
+      "total": 18
+    },
+    {
+      "failed": 7,
+      "first": "PrP.1643",
+      "form": "rhyme_royal",
+      "last": "PrP.1677",
+      "part": "PrP",
+      "pass_rate": 0.8,
+      "passed": 28,
+      "stanzas": 5,
+      "stanzas_all_pass": 0,
+      "total": 35
+    },
+    {
+      "failed": 40,
+      "first": "PrT.1678",
+      "form": "rhyme_royal",
+      "last": "PrT.1880",
+      "part": "PrT",
+      "pass_rate": 0.803,
+      "passed": 163,
+      "stanzas": 29,
+      "stanzas_all_pass": 6,
+      "total": 203
+    }
+  ],
+  "schema": "chaucer.corpus-report/1",
+  "source": {
+    "file": "chaucer_pri_skeat.txt",
+    "sha256": "bb81082d4deedbe92e19706f8962b45d56034085a44ce8a4498673396567f4ee"
+  },
+  "summary": {
+    "failed": 50,
+    "failed_excluding_recognised": 50,
+    "pass_rate": 0.8047,
+    "passed": 206,
+    "recognised": 0,
+    "total": 256,
+    "valid": 206,
+    "valid_rate": 0.8047
+  }
+}

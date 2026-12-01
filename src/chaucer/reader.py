@@ -47,6 +47,18 @@ TITLES = {
     "chaucer_mer_skeat": "The Merchant's Prologue, Tale and Epilogue",
     "chaucer_sq_skeat": "The Squire's Prologue and Tale",
     "chaucer_fkl_skeat": "The Franklin's Prologue and Tale",
+    "chaucer_phy_skeat": "The Physician's Tale",
+    "chaucer_pard_skeat": "The Pardoner's Introduction, Prologue and Tale",
+    "chaucer_shp_skeat": "The Shipman's Tale",
+    "chaucer_pri_skeat": "The Prioress's Prologue and Tale",
+    "chaucer_th_skeat": "The Prologue to Sir Thopas and Sir Thopas",
+    "chaucer_mel_skeat": "The Prologue to Melibee and the Tale of Melibee",
+    "chaucer_mk_skeat": "The Monk's Prologue and Tale",
+    "chaucer_npt_skeat": "The Nun's Priest's Prologue, Tale and Epilogue",
+    "chaucer_sn_skeat": "The Second Nun's Prologue and Tale",
+    "chaucer_cy_skeat": "The Canon's Yeoman's Prologue and Tale",
+    "chaucer_mcp_skeat": "The Manciple's Prologue and Tale",
+    "chaucer_pars_skeat": "The Parson's Prologue and Tale and the Retraction",
 }
 STEMS = {
     "chaucer_gp_skeat": "gp",
@@ -62,6 +74,18 @@ STEMS = {
     "chaucer_mer_skeat": "mer",
     "chaucer_sq_skeat": "sq",
     "chaucer_fkl_skeat": "fkl",
+    "chaucer_phy_skeat": "phy",
+    "chaucer_pard_skeat": "pard",
+    "chaucer_shp_skeat": "shp",
+    "chaucer_pri_skeat": "pri",
+    "chaucer_th_skeat": "th",
+    "chaucer_mel_skeat": "mel",
+    "chaucer_mk_skeat": "mk",
+    "chaucer_npt_skeat": "npt",
+    "chaucer_sn_skeat": "sn",
+    "chaucer_cy_skeat": "cy",
+    "chaucer_mcp_skeat": "mcp",
+    "chaucer_pars_skeat": "pars",
 }
 
 _CSS = """
@@ -157,7 +181,7 @@ class ReadLine:
 def read_line(line: CorpusLine, lexicon: Lexicon | None = None) -> ReadLine:
     """Scan, validate and plan one corpus line."""
     scan = scan_line(line.text, lexicon)
-    verdict = validate(scan)
+    verdict = validate(scan, line.feet)
     return ReadLine(
         line.ref,
         line.text,
@@ -387,7 +411,7 @@ def build(
         pages[name] = render_text(
             lines, title, path.name, lexicon, glosses, f"../glossary/{quote(name)}"
         )
-        passed = sum(1 for line in lines if validate(scan_line(line.text, lexicon)).ok)
+        passed = sum(1 for line in lines if validate(scan_line(line.text, lexicon), line.feet).ok)
         entries.append(
             {
                 "href": name,

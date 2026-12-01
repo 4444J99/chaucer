@@ -1,0 +1,3206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scansion report: chaucer_sn_skeat.txt</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f0; --fg: #2a2520; --muted: #6f665b; --rule: #ddd5c6;
+  --ok: #2f6b3a; --bad: #a3342b; --accent: #7a4a1e; --bar: #b9a88a;
+  --sound: #d6ebd2; --lineend: #cfe0f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a17; --fg: #ebe4d6; --muted: #a39a8b; --rule: #3b362e;
+    --ok: #7fc48b; --bad: #e57f74; --accent: #d9a872; --bar: #6b604b;
+    --sound: #274a2d; --lineend: #23405e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px 64px; background: var(--bg); color: var(--fg);
+  font: 16px/1.5 Georgia, "Iowan Old Style", serif;
+}
+main { max-width: 860px; margin: 0 auto; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
+.meta { color: var(--muted); font-size: 0.85rem; word-break: break-all; }
+.stats { display: flex; flex-wrap: wrap; gap: 24px; margin: 20px 0 8px; }
+.stat b { display: block; font-size: 1.8rem; line-height: 1.1; }
+.stat span { color: var(--muted); font-size: 0.85rem; }
+.meter { height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--ok); }
+.hist { margin: 20px 0; }
+.hist h2, .legend h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.hrow { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.hrow .n { width: 2.5em; text-align: right; color: var(--muted); }
+.hrow .bar { height: 12px; background: var(--bar); border-radius: 2px; }
+.hrow.good .bar { background: var(--ok); }
+.hrow .c { color: var(--muted); }
+.legend { margin: 16px 0; font-size: 0.9rem; }
+.legend span.k { margin-right: 14px; white-space: nowrap; }
+.filters { display: flex; gap: 8px; margin: 20px 0 8px; }
+.filters label {
+  padding: 4px 12px; border: 1px solid var(--rule); border-radius: 14px;
+  cursor: pointer; font-size: 0.9rem;
+}
+#f-all:checked ~ .filters label[for="f-all"],
+#f-pass:checked ~ .filters label[for="f-pass"],
+#f-fail:checked ~ .filters label[for="f-fail"] {
+  background: var(--accent); color: var(--bg); border-color: var(--accent);
+}
+.filters-radio { position: absolute; opacity: 0; pointer-events: none; }
+#f-pass:checked ~ .lines .line.fail { display: none; }
+#f-fail:checked ~ .lines .line.pass,
+#f-fail:checked ~ .lines .line.valid { display: none; }
+.line {
+  display: grid; grid-template-columns: 4.6em 8.5em 1fr; gap: 4px 12px;
+  padding: 7px 0; border-top: 1px solid var(--rule); align-items: baseline;
+}
+.ref { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.badge { font-size: 0.8rem; font-weight: bold; white-space: nowrap; }
+.pass .badge { color: var(--ok); }
+.fail .badge { color: var(--bad); }
+.text { font-size: 1.05rem; }
+.reason { grid-column: 3; color: var(--bad); font-size: 0.85rem; }
+.valid .badge { color: var(--accent); }
+.cause { grid-column: 3; color: var(--muted); font-size: 0.85rem; }
+.cause b { color: var(--fg); font-weight: normal; font-style: italic; }
+.valid .reason { color: var(--muted); }
+.causes { margin: 16px 0; font-size: 0.9rem; }
+.causes h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.causes table { border-collapse: collapse; width: 100%; }
+.causes th, .causes td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums; vertical-align: top;
+}
+.causes details { color: var(--muted); font-size: 0.8rem; }
+.causes summary { cursor: pointer; }
+.e-sounded { background: var(--sound); border-radius: 2px; }
+.e-lineend { background: var(--lineend); border-radius: 2px; }
+.e-elided { text-decoration: line-through; color: var(--muted); }
+.w-sounded { background: var(--sound); border-radius: 2px; }
+.w-lineend { background: var(--lineend); border-radius: 2px; }
+.w-elided { text-decoration: line-through; color: var(--muted); }
+.parts { margin: 16px 0; font-size: 0.9rem; }
+.parts h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.parts table { border-collapse: collapse; width: 100%; }
+.parts th, .parts td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.scroll { overflow-x: auto; }
+.line.stanza-start { border-top: 3px double var(--rule); margin-top: 10px; }
+.st { display: block; color: var(--muted); font-size: 0.75rem; }
+@media (max-width: 520px) {
+  .line { grid-template-columns: 3.6em 1fr; }
+  .reason, .cause { grid-column: 1 / -1; }
+  .text { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body><main>
+<h1>Scansion report: chaucer_sn_skeat.txt</h1>
+<p class="meta">sha256 524197ea794af7da989d06eae7882ab134b5702d17907b6bfd58d90f1a6c99b5</p>
+<div class="stats">
+<div class="stat"><b>71.97%</b><span>398 of 553 lines pass</span></div>
+<div class="stat"><b>126</b><span>masculine (10)</span></div>
+<div class="stat"><b>272</b><span>feminine (11)</span></div>
+<div class="stat"><b>155</b><span>fail</span></div>
+<div class="stat"><b>0</b><span>of them headless or broken-backed (valid)</span></div>
+</div>
+<div class="meter"><i style="width:71.97%"></i></div>
+<div class="parts"><h2>Per part</h2><div class="scroll"><table><thead><tr><th>Part</th><th>Lines</th><th>Form</th><th>Pass</th><th>Rate</th><th>Stanzas passing in every line</th></tr></thead><tbody><tr><td>SNP</td><td>SNP.1–SNP.119</td><td>rhyme royal</td><td>81 of 119</td><td>68.07%</td><td>3 of 17</td></tr><tr><td>SNT</td><td>SNT.120–SNT.553</td><td>rhyme royal</td><td>317 of 434</td><td>73.04%</td><td>9 of 62</td></tr></tbody></table></div></div>
+<div class="causes"><h2>Why the 155 failing lines fail</h2><div class="scroll"><table><thead><tr><th>Cause</th><th>Lines</th><th>Counted as</th><th>What it means</th></tr></thead><tbody><tr><td>final e</td><td>49</td><td>failure</td><td>a final -e decision (a counted -e unsounded, or an -e elided before h sounded)<details><summary>49 lines</summary>SNP.24, SNP.43, SNP.45, SNP.86, SNP.91, SNP.92, SNP.99, SNP.100, SNP.104, SNP.107, SNT.121, SNT.138, SNT.141, SNT.147, SNT.153, SNT.159, SNT.182, SNT.211, SNT.215, SNT.229, SNT.238, SNT.271, SNT.278, SNT.296, SNT.297, SNT.300, SNT.316, SNT.317, SNT.321, SNT.324, SNT.333, SNT.336, SNT.360, SNT.366, SNT.379, SNT.382, SNT.383, SNT.395, SNT.412, SNT.417, SNT.430, SNT.460, SNT.481, SNT.492, SNT.502, SNT.539, SNT.542, SNT.544, SNT.545</details></td></tr><tr><td>elision</td><td>54</td><td>failure</td><td>an elision or syncope not applied by the validator<details><summary>54 lines</summary>SNP.4, SNP.5, SNP.9, SNP.27, SNP.28, SNP.32, SNP.34, SNP.35, SNP.44, SNP.46, SNP.48, SNP.60, SNP.66, SNP.80, SNP.85, SNP.87, SNP.96, SNP.97, SNP.114, SNT.120, SNT.122, SNT.160, SNT.176, SNT.209, SNT.212, SNT.216, SNT.218, SNT.220, SNT.231, SNT.239, SNT.267, SNT.269, SNT.270, SNT.280, SNT.284, SNT.285, SNT.287, SNT.288, SNT.303, SNT.311, SNT.339, SNT.356, SNT.363, SNT.364, SNT.369, SNT.404, SNT.429, SNT.462, SNT.467, SNT.488, SNT.507, SNT.508, SNT.510, SNT.546</details></td></tr><tr><td>lexicon</td><td>46</td><td>failure</td><td>a word missing from the lexicon (rule-split vowel sequence or proper name)<details><summary>46 lines</summary>SNP.26, SNP.47, SNP.75, SNP.95, SNP.103, SNP.111, SNP.115, SNT.161, SNT.189, SNT.191, SNT.193, SNT.194, SNT.196, SNT.198, SNT.208, SNT.235, SNT.244, SNT.248, SNT.253, SNT.262, SNT.266, SNT.275, SNT.277, SNT.307, SNT.350, SNT.359, SNT.362, SNT.389, SNT.405, SNT.407, SNT.408, SNT.409, SNT.410, SNT.413, SNT.422, SNT.427, SNT.428, SNT.435, SNT.463, SNT.466, SNT.487, SNT.497, SNT.524, SNT.540, SNT.548, SNT.550</details></td></tr><tr><td>headless</td><td>0</td><td>valid (not a failure)</td><td>headless line: first unstressed syllable missing (valid)</td></tr><tr><td>broken backed</td><td>0</td><td>valid (not a failure)</td><td>broken-backed line: unstressed syllable missing at the caesura (valid)</td></tr><tr><td>variant</td><td>0</td><td>failure</td><td>a likely scribal or editorial variant</td></tr><tr><td>irregular</td><td>6</td><td>failure</td><td>genuinely irregular: no small set of changes makes it scan<details><summary>6 lines</summary>SNP.49, SNP.79, SNT.340, SNT.341, SNT.388, SNT.431</details></td></tr></tbody></table></div></div>
+<div class="hist"><h2>Syllables per line</h2>
+<div class="hrow"><span class="n">9</span><span class="bar" style="width:0.9%"></span><span class="c">3</span></div>
+<div class="hrow good"><span class="n">10</span><span class="bar" style="width:38.8%"></span><span class="c">126</span></div>
+<div class="hrow good"><span class="n">11</span><span class="bar" style="width:100.0%"></span><span class="c">325</span></div>
+<div class="hrow"><span class="n">12</span><span class="bar" style="width:25.8%"></span><span class="c">84</span></div>
+<div class="hrow"><span class="n">13</span><span class="bar" style="width:4.3%"></span><span class="c">14</span></div>
+<div class="hrow"><span class="n">14</span><span class="bar" style="width:0.3%"></span><span class="c">1</span></div></div>
+<div class="legend"><h2>Final -e</h2><span class="k"><span class="e-sounded">e</span> final -e counted</span><span class="k"><span class="e-elided">e</span> elided before a vowel or weak h</span><span class="k"><span class="e-lineend">e</span> line-final, kept (feminine ending)</span></div>
+<input class="filters-radio" type="radio" name="f" id="f-all" checked>
+<input class="filters-radio" type="radio" name="f" id="f-pass">
+<input class="filters-radio" type="radio" name="f" id="f-fail">
+<div class="filters"><label for="f-all">all</label><label for="f-pass">pass or valid</label><label for="f-fail">fail</label></div>
+<div class="lines">
+<div class="line pass stanza-start">
+<span class="ref">SNP.1<span class="st">stanza 1</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The ministr<span class="e-elided" title="final -e elided before a vowel">e</span> and the noric<span class="e-elided" title="final -e elided before a vowel">e</span> un-to vyces,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.2</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Which that men clep<span class="e-elided" title="final -e elided before a vowel">e</span> in English ydelness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.3</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That porter of the gat<span class="e-elided" title="final -e elided before a vowel">e</span> is of delyces,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.4</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">To eschu<span class="e-elided" title="final -e elided before a vowel">e</span>, and by hir contrari<span class="e-elided" title="final -e elided before weak h">e</span> hir oppress<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;To&#x27; before the next word&#x27;s vowel or weak h; &#x27;contrarie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.5</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That is to seyn, by leveful bisiness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;leveful&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.6</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Wel oghten we to doon al our entent<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.7</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Lest that the feend thurgh ydelness<span class="e-elided" title="final -e elided before a vowel">e</span> us hent<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.8<span class="st">stanza 2</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For he, that with his thousand cordes sly<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.9</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Continuelly us waiteth to biclapp<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;Continuelly&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.10</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Whan he may man in ydelness<span class="e-elided" title="final -e elided before a vowel">e</span> espy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.11</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He can so lightly cacch<span class="e-elided" title="final -e elided before weak h">e</span> him in his trapp<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.12</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Til that a man be hent right by the lapp<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.13</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He nis nat war the feend hath him in hond<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.14</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Wel ought<span class="e-elided" title="final -e elided before a vowel">e</span> us werch<span class="e-elided" title="final -e elided before a vowel">e</span>, and ydelnes withstond<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.15<span class="st">stanza 3</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And though men dradden never for to dy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.16</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Yet seen men wel by reson doutelees,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.17</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That ydelness<span class="e-elided" title="final -e elided before a vowel">e</span> is roten slogardy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.18</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Of which ther never comth no good encrees;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.19</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And seen, that slouth<span class="e-elided" title="final -e elided before weak h">e</span> hir holdeth in a lees</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.20</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Only to slep<span class="e-elided" title="final -e elided before a vowel">e</span>, and for to et<span class="e-elided" title="final -e elided before a vowel">e</span> and drink<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.21</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And to devouren al that othere swink<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.22<span class="st">stanza 4</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And for to putt<span class="e-elided" title="final -e elided before a vowel">e</span> us fro swich ydelness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.23</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That caus<span class="e-elided" title="final -e elided before a vowel">e</span> is of so greet confusioun,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.24</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">I hav<span class="e-sounded" title="final -e counted">e</span> heer doon my feithful bisiness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;have&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.25</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">After the legend<span class="e-elided" title="final -e elided before a vowel">e</span>, in translacioun</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.26</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Right of thy glorious lyf and passioun,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;glorious&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.27</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Thou with thy gerland wroght of ros<span class="e-elided" title="final -e elided before a vowel">e</span> and lili<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;lilie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.28</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Thee men<span class="e-elided" title="final -e elided before a vowel">e</span> I, mayd<span class="e-elided" title="final -e elided before a vowel">e</span> and martir, seint Cecili<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;Cecilie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.29<span class="st">stanza 5</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And thou that flour of virgines art all<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.30</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of whom that Bernard list so wel to wryt<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.31</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To thee at my biginning first I call<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.32</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Thou comfort of us wrecches, do me endyt<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;wrecches&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.33</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thy maydens deeth, that wan thurgh hir meryt<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.34</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">The eternal lyf, and of the feend victori<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;The&#x27; before the next word&#x27;s vowel or weak h; &#x27;victorie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.35</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">As man may after reden in hir stori<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;storie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.36<span class="st">stanza 6</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou mayd<span class="e-elided" title="final -e elided before a vowel">e</span> and mooder, doghter of thy son<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.37</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou well<span class="e-elided" title="final -e elided before a vowel">e</span> of mercy, sinful soules cur<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.38</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">In whom that god, for bountee, chees to won<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.39</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou humbl<span class="e-elided" title="final -e elided before a vowel">e</span>, and heigh over every creatur<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.40</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou nobledest so ferforth our natur<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.41</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That no desdeyn the maker hadd<span class="e-elided" title="final -e elided before a vowel">e</span> of kind<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.42</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">His son<span class="e-elided" title="final -e elided before a vowel">e</span> in blod<span class="e-elided" title="final -e elided before a vowel">e</span> and flesh to cloth<span class="e-elided" title="final -e elided before a vowel">e</span> and wind<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNP.43<span class="st">stanza 7</span></span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Withinn<span class="e-sounded" title="final -e counted">e</span> the cloistr<span class="e-sounded" title="final -e counted">e</span> blisful of thy sydes</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Withinne&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.44</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Took mannes shap the eternal lov<span class="e-elided" title="final -e elided before a vowel">e</span> and pees,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;the&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.45</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">That of the tryn<span class="e-sounded" title="final -e counted">e</span> compas lord and gyd<span class="e-elided" title="final -e elided before a vowel">e</span> is,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;tryne&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.46</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Whom erth<span class="e-elided" title="final -e elided before a vowel">e</span> and see and heven, out of relees,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;heven&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.47</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Ay herien; and thou, virgin wemmelees,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;herien&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.48</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Bar of thy body, and dweltest mayden pur<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;body&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.49</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">The creatour of every creatur<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.50<span class="st">stanza 8</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Assembled is in thee magnificenc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.51</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With mercy, goodness<span class="e-elided" title="final -e elided before a vowel">e</span>, and with swich pitee</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.52</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That thou, that art the sonn<span class="e-elided" title="final -e elided before a vowel">e</span> of excellenc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.53</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Nat only helpest hem that preyen thee,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.54</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But oft<span class="e-sounded" title="final -e counted">e</span> tym<span class="e-elided" title="final -e elided before a vowel">e</span>, of thy benignitee,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.55</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ful frely, er that men thyn help bisech<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.56</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou goost biforn, and art hir lyves lech<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.57<span class="st">stanza 9</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Now help, thou mek<span class="e-elided" title="final -e elided before a vowel">e</span> and blisful fayr<span class="e-sounded" title="final -e counted">e</span> mayd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.58</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Me, flemed wrecch<span class="e-elided" title="final -e elided before a vowel">e</span>, in this desert of gall<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.59</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Think on the womman Cananee, that sayd<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.60</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That whelpes eten somm<span class="e-elided" title="final -e elided before a vowel">e</span> of the crommes all<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;whelpes&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.61</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That from hir lordes tabl<span class="e-sounded" title="final -e counted">e</span> been y-fall<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.62</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And though that I, unworthy son<span class="e-elided" title="final -e elided before a vowel">e</span> of Ev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.63</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Be sinful, yet accept<span class="e-sounded" title="final -e counted">e</span> my bilev<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.64<span class="st">stanza 10</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And, for that feith is deed with-outen werkes,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.65</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">So for to werken yif me wit and spac<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.66</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">That I be quit fro thennes that most derk is!</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;thennes&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.67</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">O thou, that art so fayr and ful of grac<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.68</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Be myn advocat in that heigh<span class="e-sounded" title="final -e counted">e</span> plac<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.69</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther-as withouten end<span class="e-elided" title="final -e elided before a vowel">e</span> is song<span class="e-elided" title="final -e elided before a vowel">e</span> &#x27;Osann<span class="e-lineend" title="line-final -e kept">e</span>,&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.70</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou Cristes mooder, doghter der<span class="e-elided" title="final -e elided before a vowel">e</span> of Ann<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.71<span class="st">stanza 11</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And of thy light my soul<span class="e-elided" title="final -e elided before a vowel">e</span> in prison light<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.72</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That troubled is by the contagioun</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.73</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of my body, and also by the wight<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.74</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Of erthly lust<span class="e-elided" title="final -e elided before a vowel">e</span> and fals affeccioun;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.75</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">O haven of refut, o salvacioun</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;salvacioun&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.76</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of hem that been in sorw<span class="e-elided" title="final -e elided before a vowel">e</span> and in distress<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.77</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Now help, for to my werk I wol me dress<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.78<span class="st">stanza 12</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Yet prey<span class="e-elided" title="final -e elided before a vowel">e</span> I yow that reden that I wryt<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.79</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">Foryev<span class="e-sounded" title="final -e counted">e</span> me, that I do no diligenc<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 13 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.80</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">This ilk<span class="e-sounded" title="final -e counted">e</span> stori<span class="e-sounded" title="final -e counted">e</span> subtilly to endyt<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;to&#x27; before the next word&#x27;s vowel or weak h; leave the final -e of &#x27;ilke&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.81</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For both hav<span class="e-elided" title="final -e elided before a vowel">e</span> I the wordes and sentenc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.82</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of him that at the seintes reverenc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.83</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The stori<span class="e-sounded" title="final -e counted">e</span> wroot, and folw<span class="e-elided" title="final -e elided before weak h">e</span> hir legend<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.84</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And prey yow, that ye wol my werk amend<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNP.85<span class="st">stanza 13</span></span>
+<span class="badge">FAIL · 12</span>
+<span class="text">First wold<span class="e-elided" title="final -e elided before a vowel">e</span> I yow the nam<span class="e-elided" title="final -e elided before a vowel">e</span> of seint Cecili<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;Cecilie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.86</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Expoun<span class="e-elided" title="final -e elided before a vowel">e</span>, as men may in hir stori<span class="e-sounded" title="final -e counted">e</span> see,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;storie&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.87</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">It is to sey<span class="e-elided" title="final -e elided before a vowel">e</span> in English &#x27;hevenes lili<span class="e-lineend" title="line-final -e kept">e</span>,&#x27;</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;lilie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye); syncopate an unstressed syllable of &#x27;hevenes&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.88</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For pur<span class="e-sounded" title="final -e counted">e</span> chastness<span class="e-elided" title="final -e elided before a vowel">e</span> of virginitee;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.89</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Or, for she whytness<span class="e-elided" title="final -e elided before weak h">e</span> hadd<span class="e-elided" title="final -e elided before a vowel">e</span> of honestee,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.90</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And gren<span class="e-elided" title="final -e elided before a vowel">e</span> of conscienc<span class="e-elided" title="final -e elided before a vowel">e</span>, and of good fam<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.91</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">The sol<span class="e-sounded" title="final -e counted">e</span> savour, &#x27;lili<span class="e-sounded" title="final -e counted">e</span>&#x27; was hir nam<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sole&#x27; unsounded</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNP.92<span class="st">stanza 14</span></span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Or Cecil<span class="e-elided" title="final -e elided before a vowel">e</span> is to sey<span class="e-sounded" title="final -e counted">e</span> &#x27;the wey to blind<span class="e-lineend" title="line-final -e kept">e</span>,&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;seye&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.93</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For she ensampl<span class="e-sounded" title="final -e counted">e</span> was by good teching<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.94</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Or elles Cecil<span class="e-elided" title="final -e elided before a vowel">e</span>, as I writen find<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.95</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">Is ioyned, by a maner conioining<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;ioyned&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; &#x27;conioininge&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.96</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">Of &#x27;heven<span class="e-elided" title="final -e elided before a vowel">e</span>&#x27; and &#x27;Lia&#x27;; and heer, in figuring<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;Lia&#x27; before the next word&#x27;s vowel or weak h; syncopate an unstressed syllable of &#x27;hevene&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.97</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">The &#x27;heven&#x27; is set for thoght of holiness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;heven&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.98</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And &#x27;Lia&#x27; for hir lasting bisiness<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNP.99<span class="st">stanza 15</span></span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Cecil<span class="e-sounded" title="final -e counted">e</span> may eek be seyd in this maner<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Cecile&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.100</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;Wanting of blindness<span class="e-sounded" title="final -e counted">e</span>,&#x27; for hir gret<span class="e-sounded" title="final -e counted">e</span> light</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;blindnesse&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.101</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of sapienc<span class="e-elided" title="final -e elided before a vowel">e</span>, and for hir thewes cler<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.102</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Or elles, lo! this maydens nam<span class="e-sounded" title="final -e counted">e</span> bright</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.103</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Of &#x27;heven<span class="e-elided" title="final -e elided before a vowel">e</span>&#x27; and &#x27;leos&#x27; comth, for which by right</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;leos&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.104</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Men might<span class="e-elided" title="final -e elided before weak h">e</span> hir wel &#x27;the heven of pepl<span class="e-sounded" title="final -e counted">e</span>&#x27; call<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;peple&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.105</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ensampl<span class="e-elided" title="final -e elided before a vowel">e</span> of god<span class="e-elided" title="final -e elided before a vowel">e</span> and wys<span class="e-sounded" title="final -e counted">e</span> werkes all<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.106<span class="st">stanza 16</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For &#x27;leos&#x27; &#x27;pepl<span class="e-elided" title="final -e elided before a vowel">e</span>&#x27; in English is to sey<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.107</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And right as men may in the heven<span class="e-sounded" title="final -e counted">e</span> see</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;hevene&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.108</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The sonn<span class="e-elided" title="final -e elided before a vowel">e</span> and mon<span class="e-elided" title="final -e elided before a vowel">e</span> and sterres every wey<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.109</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Right so men gostly, in this mayden free,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.110</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Seyen of feith the magnanimitee,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.111</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And eek the cleerness<span class="e-sounded" title="final -e counted">e</span> hool of sapienc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;sapience&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.112</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And sondry werkes, bright<span class="e-elided" title="final -e elided before a vowel">e</span> of excellenc<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNP.113<span class="st">stanza 17</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And right so as thise philosophres wryt<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.114</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That heven is swift and round and eek brenning<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;heven&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNP.115</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Right so was fayr<span class="e-sounded" title="final -e counted">e</span> Cecili<span class="e-sounded" title="final -e counted">e</span> the whyt<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Cecilie&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.116</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ful swift and bisy ever in good werking<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.117</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And round and hool in good persevering<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.118</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And brenning ever in charitee ful bright<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNP.119</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Now hav<span class="e-elided" title="final -e elided before a vowel">e</span> I yow declared what she hight<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.120<span class="st">stanza 1</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">This mayden bright Cecili<span class="e-elided" title="final -e elided before a vowel">e</span>, as hir lyf seith,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · &#x27;Cecilie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.121</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Was comen of Romayns, and of nobl<span class="e-sounded" title="final -e counted">e</span> kind<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;noble&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.122</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And from hir cradel up fostred in the feith</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;cradel&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.123</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of Crist, and bar his gospel in hir mind<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.124</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">She never cessed, as I writen find<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.125</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of hir preyer<span class="e-elided" title="final -e elided before a vowel">e</span>, and god to lov<span class="e-elided" title="final -e elided before a vowel">e</span> and dred<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.126</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Biseking him to kep<span class="e-elided" title="final -e elided before weak h">e</span> hir maydenhed<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.127<span class="st">stanza 2</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And when this mayden shold<span class="e-elided" title="final -e elided before a vowel">e</span> unto a man</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.128</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Y-wedded be, that was ful yong of ag<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.129</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Which that y-cleped was Valerian,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.130</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And day was comen of hir mariag<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.131</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">She, ful devout and humbl<span class="e-elided" title="final -e elided before a vowel">e</span> in hir corag<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.132</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Under hir rob<span class="e-elided" title="final -e elided before a vowel">e</span> of gold, that sat ful fayr<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.133</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Had next hir flesh y-clad hir in an heyr<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.134<span class="st">stanza 3</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And whyl the organs maden melody<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.135</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To god alon<span class="e-elided" title="final -e elided before a vowel">e</span> in hert<span class="e-sounded" title="final -e counted">e</span> thus sang she;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.136</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;O lord, my soul<span class="e-elided" title="final -e elided before a vowel">e</span> and eek my body gy<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.137</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Unwemmed, lest that I confounded be:&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.138</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And, for his lov<span class="e-sounded" title="final -e counted">e</span> that deyd<span class="e-elided" title="final -e elided before a vowel">e</span> upon a tree,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;love&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.139</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Every second<span class="e-elided" title="final -e elided before a vowel">e</span> or thridd<span class="e-sounded" title="final -e counted">e</span> day she fast<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.140</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ay bidding<span class="e-elided" title="final -e elided before a vowel">e</span> in hir orisons ful fast<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.141<span class="st">stanza 4</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">The night cam, and to bedd<span class="e-sounded" title="final -e counted">e</span> most<span class="e-sounded" title="final -e counted">e</span> she gon</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;bedde&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.142</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">With hir housbond<span class="e-elided" title="final -e elided before a vowel">e</span>, as oft<span class="e-elided" title="final -e elided before a vowel">e</span> is the maner<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.143</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And prively to him she seyd<span class="e-elided" title="final -e elided before a vowel">e</span> anon,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.144</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;O swet<span class="e-elided" title="final -e elided before a vowel">e</span> and wel biloved spous<span class="e-sounded" title="final -e counted">e</span> der<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.145</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther is a conseil, and ye wold<span class="e-elided" title="final -e elided before a vowel">e</span> it her<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.146</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Which that right fain I wold<span class="e-elided" title="final -e elided before a vowel">e</span> unto yow sey<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.147</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">So that ye swer<span class="e-sounded" title="final -e counted">e</span> ye shul me nat biwrey<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;swere&#x27; unsounded</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.148<span class="st">stanza 5</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Valerian gan fast<span class="e-elided" title="final -e elided before a vowel">e</span> unto hir swer<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.149</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That for no cas, ne thing that might<span class="e-sounded" title="final -e counted">e</span> be,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.150</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He shold<span class="e-sounded" title="final -e counted">e</span> never-mo biwreyen her<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.151</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And thann<span class="e-elided" title="final -e elided before a vowel">e</span> at erst to him thus seyd<span class="e-sounded" title="final -e counted">e</span> she,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.152</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;I hav<span class="e-elided" title="final -e elided before a vowel">e</span> an angel which that loveth me,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.153</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That with greet lov<span class="e-sounded" title="final -e counted">e</span>, wher-so I wak<span class="e-elided" title="final -e elided before a vowel">e</span> or slep<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;love&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.154</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Is redy ay my body for to kep<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.155<span class="st">stanza 6</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And if that he may felen, out of dred<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.156</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That ye me touch<span class="e-elided" title="final -e elided before a vowel">e</span> or lov<span class="e-elided" title="final -e elided before a vowel">e</span> in vileiny<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.157</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He right anon wol slee yow with the ded<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.158</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And in your yowth<span class="e-sounded" title="final -e counted">e</span> thus ye shulden dy<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.159</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And if that ye in clen<span class="e-sounded" title="final -e counted">e</span> lov<span class="e-sounded" title="final -e counted">e</span> me gy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;clene&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.160</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">He wol yow loven as me, for your clenness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;loven&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.161</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And shewen yow his Ioy<span class="e-elided" title="final -e elided before a vowel">e</span> and his brightness<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Ioye&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.162<span class="st">stanza 7</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Valerian, corrected as god wold<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.163</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Answerd<span class="e-elided" title="final -e elided before a vowel">e</span> agayn, &#x27;if I shal trusten thee,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.164</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Lat me that angel se, and him bihold<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.165</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And if that it a verray angel be,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.166</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Than wol I doon as thou hast preyed me;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.167</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And if thou lov<span class="e-elided" title="final -e elided before a vowel">e</span> another man, for soth<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.168</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Right with this swerd than wol I slee yow both<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.169<span class="st">stanza 8</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Cecil<span class="e-elided" title="final -e elided before a vowel">e</span> answerd<span class="e-elided" title="final -e elided before a vowel">e</span> anon right in this wys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.170</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;If that yow list, the angel shul ye see,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.171</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">So that ye trow<span class="e-elided" title="final -e elided before a vowel">e</span> on Crist and yow baptys<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.172</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Goth forth to Via Apia,&#x27; quod she,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.173</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;That fro this toun ne stant but myles three,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.174</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And, to the povr<span class="e-sounded" title="final -e counted">e</span> folkes that ther dwell<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.175</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Sey hem right thus, as that I shal yow tell<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.176<span class="st">stanza 9</span></span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Tell<span class="e-elided" title="final -e elided before weak h">e</span> hem that I, Cecil<span class="e-sounded" title="final -e counted">e</span>, yow to hem sent<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;to&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.177</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To shewen yow the god<span class="e-elided" title="final -e elided before a vowel">e</span> Urban the old<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.178</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For secree nedes and for good entent<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.179</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And whan that ye seint Urban han bihold<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.180</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Tell<span class="e-elided" title="final -e elided before weak h">e</span> him the wordes which<span class="e-elided" title="final -e elided before a vowel">e</span> I to yow told<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.181</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And whan that he hath purged yow fro sinn<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.182</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Thann<span class="e-sounded" title="final -e counted">e</span> shul ye see that angel, er ye twinn<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Thanne&#x27; unsounded</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.183<span class="st">stanza 10</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Valerian is to the plac<span class="e-elided" title="final -e elided before a vowel">e</span> y-gon,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.184</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And right as him was taught by his lerning<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.185</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He fond this holy old<span class="e-elided" title="final -e elided before a vowel">e</span> Urban anon</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.186</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Among the seintes buriels loting<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.187</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And he anon, with-outen tarying<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.188</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Did<span class="e-elided" title="final -e elided before weak h">e</span> his messag<span class="e-elided" title="final -e elided before a vowel">e</span>; and whan that he it told<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.189</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Urban for Ioy<span class="e-elided" title="final -e elided before weak h">e</span> his hondes gan up hold<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Ioye&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.190<span class="st">stanza 11</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The teres from his yën leet he fall<span class="e-lineend" title="line-final -e kept">e</span>--</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.191</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;Almighty lord, o Iesu Crist,&#x27; quod he,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iesu&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.192</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Sower of chast conseil, herd<span class="e-elided" title="final -e elided before a vowel">e</span> of us all<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.193</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">The fruit of thilk<span class="e-sounded" title="final -e counted">e</span> seed of chastitee</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;fruit&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.194</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">That thou hast sow<span class="e-elided" title="final -e elided before a vowel">e</span> in Cecil<span class="e-sounded" title="final -e counted">e</span>, tak to thee!</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Cecile&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.195</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Lo, lyk a bisy bee, with-outen gyl<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.196</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Thee serveth ay thyn owen<span class="e-sounded" title="final -e counted">e</span> thral Cecil<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Cecile&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.197<span class="st">stanza 12</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For thilk<span class="e-sounded" title="final -e counted">e</span> spous<span class="e-sounded" title="final -e counted">e</span>, that she took but now</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.198</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Ful lyk a fiers leoun, she sendeth her<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;fiers&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.199</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">As mek<span class="e-elided" title="final -e elided before a vowel">e</span> as ever was any lamb, to yow!&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.200</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And with that word<span class="e-elided" title="final -e elided before a vowel">e</span>, anon ther gan apper<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.201</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">An old man, clad in whyt<span class="e-sounded" title="final -e counted">e</span> clothes cler<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.202</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That hadd<span class="e-elided" title="final -e elided before a vowel">e</span> a book with lettr<span class="e-elided" title="final -e elided before a vowel">e</span> of gold<span class="e-elided" title="final -e elided before a vowel">e</span> in hond<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.203</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And gan biforn Valerian to stond<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.204<span class="st">stanza 13</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Valerian as deed fil doun for dred<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.205</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Whan he him saugh, and he up hent<span class="e-elided" title="final -e elided before weak h">e</span> him tho,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.206</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And on his book right thus he gan to red<span class="e-lineend" title="line-final -e kept">e</span>--</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.207</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Oo Lord, oo feith, oo god with-outen mo,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.208</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Oo Cristendom, and fader of all<span class="e-elided" title="final -e elided before a vowel">e</span> also,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Cristendom&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.209</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">Aboven all<span class="e-elided" title="final -e elided before a vowel">e</span> and over al everywher<span class="e-lineend" title="line-final -e kept">e</span>&#x27;--</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;Aboven&#x27;; syncopate an unstressed syllable of &#x27;over&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.210</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thise wordes al with gold y-writen were.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.211<span class="st">stanza 14</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Whan this was rad, than seyd<span class="e-sounded" title="final -e counted">e</span> this old<span class="e-sounded" title="final -e counted">e</span> man,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;seyde&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.212</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;Levestow this thing or no? sey ye or nay.&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;Levestow&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.213</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;I lev<span class="e-elided" title="final -e elided before a vowel">e</span> al this thing,&#x27; quod Valerian,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.214</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;For sother thing than this, I dar wel say,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.215</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Under the heven<span class="e-sounded" title="final -e counted">e</span> no wight think<span class="e-sounded" title="final -e counted">e</span> may.&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;hevene&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.216</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">Tho vanisshed the old<span class="e-sounded" title="final -e counted">e</span> man, he nist<span class="e-sounded" title="final -e counted">e</span> wher<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;the&#x27; before the next word&#x27;s vowel or weak h; leave the final -e of &#x27;olde&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.217</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And pop<span class="e-elided" title="final -e elided before a vowel">e</span> Urban him cristened right ther<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.218<span class="st">stanza 15</span></span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Valerian goth hoom, and fint Cecili<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;Cecilie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.219</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">With-inn<span class="e-elided" title="final -e elided before weak h">e</span> his chambr<span class="e-sounded" title="final -e counted">e</span> with an angel stond<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.220</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">This angel hadd<span class="e-elided" title="final -e elided before a vowel">e</span> of roses and of lili<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;lilie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.221</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Corones two, the which he bar in hond<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.222</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And first to Cecil<span class="e-elided" title="final -e elided before a vowel">e</span>, as I understond<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.223</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He yaf that oon, and after gan he tak<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.224</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That other to Valerian, hir mak<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.225<span class="st">stanza 16</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;With body clen<span class="e-elided" title="final -e elided before a vowel">e</span> and with unwemmed thoght</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.226</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Kepeth ay wel thise corones,&#x27; quod he;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.227</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Fro Paradys to yow hav<span class="e-elided" title="final -e elided before a vowel">e</span> I hem broght,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.228</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ne never-mo ne shal they roten be,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.229</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Ne les<span class="e-sounded" title="final -e counted">e</span> her sot<span class="e-sounded" title="final -e counted">e</span> savour, trusteth me;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;lese&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.230</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ne never wight shal seen hem with his yë,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.231</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">But he be chaast and hat<span class="e-sounded" title="final -e counted">e</span> <span class="w-lineend" title="line-final -e kept">vileinyë</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · &#x27;vileinyë&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.232<span class="st">stanza 17</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And thou, Valerian, for thou so son<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.233</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Assentedest to good conseil also,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.234</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Sey what thee list, and thou shalt han thy bon<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.235</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;I hav<span class="e-elided" title="final -e elided before a vowel">e</span> a brother,&#x27; quod Valerian tho,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Valerian&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.236</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;That in this world I lov<span class="e-sounded" title="final -e counted">e</span> no man so.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.237</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">I pray yow that my brother may han grac<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.238</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">To know<span class="e-sounded" title="final -e counted">e</span> the trouth<span class="e-elided" title="final -e elided before a vowel">e</span>, as I do in this plac<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;knowe&#x27; unsounded</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.239<span class="st">stanza 18</span></span>
+<span class="badge">FAIL · 12</span>
+<span class="text">The angel seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;god lyketh thy request<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;The&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.240</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And both<span class="e-sounded" title="final -e counted">e</span>, with the palm of martirdom,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.241</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ye shullen com<span class="e-elided" title="final -e elided before a vowel">e</span> unto his blisful fest<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.242</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And with that word Tiburc<span class="e-elided" title="final -e elided before weak h">e</span> his brother com.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.243</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And whan that he the savour undernom</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.244</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Which that the roses and the lilies cast<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;lilies&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.245</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">With-inn<span class="e-elided" title="final -e elided before weak h">e</span> his hert<span class="e-elided" title="final -e elided before weak h">e</span> he gan to wondr<span class="e-sounded" title="final -e counted">e</span> fast<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.246<span class="st">stanza 19</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And seyd<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;I wondr<span class="e-sounded" title="final -e counted">e</span>, this tym<span class="e-elided" title="final -e elided before a vowel">e</span> of the yeer,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.247</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Whennes that sot<span class="e-sounded" title="final -e counted">e</span> savour cometh so</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.248</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Of ros<span class="e-elided" title="final -e elided before a vowel">e</span> and lilies that I smell<span class="e-sounded" title="final -e counted">e</span> heer.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;lilies&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.249</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For though I hadd<span class="e-elided" title="final -e elided before weak h">e</span> hem in myn hondes two,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.250</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The savour might<span class="e-elided" title="final -e elided before a vowel">e</span> in me no depper go.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.251</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The sot<span class="e-sounded" title="final -e counted">e</span> smel that in myn hert<span class="e-elided" title="final -e elided before a vowel">e</span> I find<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.252</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Hath chaunged me al in another kind<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.253<span class="st">stanza 20</span></span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Valerian seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;two corones han we,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Valerian&#x27;: the rules split a vowel sequence into two syllables; leave the final -e of &#x27;seyde&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.254</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Snow-whyt<span class="e-elided" title="final -e elided before a vowel">e</span> and ros<span class="e-sounded" title="final -e counted">e</span>-reed, that shynen cler<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.255</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Which<span class="e-sounded" title="final -e counted">e</span> that thyn yën han no might to see;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.256</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And as thou smellest hem thurgh my preyer<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.257</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">So shaltow seen hem, lev<span class="e-sounded" title="final -e counted">e</span> brother der<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.258</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">If it so be thou wolt, withouten slouth<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.259</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Bilev<span class="e-elided" title="final -e elided before a vowel">e</span> aright and knowen verray trouth<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.260<span class="st">stanza 21</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Tiburc<span class="e-elided" title="final -e elided before a vowel">e</span> answerd<span class="e-sounded" title="final -e counted">e</span>, &#x27;seistow this to me</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.261</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">In soothness<span class="e-elided" title="final -e elided before a vowel">e</span>, or in dreem I herkn<span class="e-sounded" title="final -e counted">e</span> this?&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.262</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;In dremes,&#x27; quod Valerian, &#x27;han we be</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Valerian&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.263</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Unto this tym<span class="e-sounded" title="final -e counted">e</span>, brother myn, y-wis.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.264</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But now at erst in trouth<span class="e-elided" title="final -e elided before a vowel">e</span> our dwelling is.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.265</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;How woostow this,&#x27; quod Tiburc<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;in what wys<span class="e-lineend" title="line-final -e kept">e</span>?&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.266</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Quod Valerian, &#x27;that shal I thee devys<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Valerian&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.267<span class="st">stanza 22</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">The angel of god hath me the trouth<span class="e-elided" title="final -e elided before a vowel">e</span> y-taught</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;The&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.268</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Which thou shalt seen, if that thou wolt reney<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.269</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">The ydoles and be clen<span class="e-elided" title="final -e elided before a vowel">e</span>, and elles naught.&#x27;--</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;The&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.270</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And of the miracl<span class="e-elided" title="final -e elided before a vowel">e</span> of thise corones twey<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;corones&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.271</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Seint Ambros<span class="e-elided" title="final -e elided before a vowel">e</span> in his prefac<span class="e-sounded" title="final -e counted">e</span> list to sey<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;preface&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.272</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Solempnely this nobl<span class="e-sounded" title="final -e counted">e</span> doctour der<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.273</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Commendeth it, and seith in this maner<span class="e-lineend" title="line-final -e kept">e</span>:</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.274<span class="st">stanza 23</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The palm of martirdom for to receyv<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.275</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Seint<span class="e-sounded" title="final -e counted">e</span> Cecil<span class="e-sounded" title="final -e counted">e</span>, fulfild of goddes yift<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Cecile&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.276</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The world and eek hir chambr<span class="e-sounded" title="final -e counted">e</span> gan she weyv<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.277</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Witnes Tyburces and Valerians shrift<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Tyburces&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.278</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">To which<span class="e-sounded" title="final -e counted">e</span> god of his bountee wold<span class="e-sounded" title="final -e counted">e</span> shift<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;whiche&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.279</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Corones two of floures wel smelling<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.280</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And mad<span class="e-elided" title="final -e elided before weak h">e</span> his angel hem the corones bring<span class="e-lineend" title="line-final -e kept">e</span>:</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;angel&#x27;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.281<span class="st">stanza 24</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The mayd<span class="e-elided" title="final -e elided before weak h">e</span> hath broght thise men to bliss<span class="e-elided" title="final -e elided before a vowel">e</span> abov<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.282</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The world hath wist what it is worth, certeyn,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.283</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Devocioun of chastitee to lov<span class="e-lineend" title="line-final -e kept">e</span>.--</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.284</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Tho shewed<span class="e-elided" title="final -e elided before weak h">e</span> him Cecil<span class="e-elided" title="final -e elided before a vowel">e</span> al open and pleyn</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;open&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.285</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">That all<span class="e-elided" title="final -e elided before a vowel">e</span> ydoles nis but a thing in veyn;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;ydoles&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.286</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For they been domb<span class="e-elided" title="final -e elided before a vowel">e</span>, and therto they been dev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.287</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And charged him his ydoles for to lev<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;charged&#x27;</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.288<span class="st">stanza 25</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;Who so that troweth nat this, a best<span class="e-elided" title="final -e elided before weak h">e</span> he is,&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;troweth&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.289</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Quod tho Tiburc<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;if that I shal nat ly<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.290</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And she gan kiss<span class="e-elided" title="final -e elided before weak h">e</span> his brest, that herd<span class="e-sounded" title="final -e counted">e</span> this,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.291</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And was ful glad he coud<span class="e-sounded" title="final -e counted">e</span> trouth<span class="e-elided" title="final -e elided before a vowel">e</span> espy<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.292</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;This day I tak<span class="e-sounded" title="final -e counted">e</span> thee for myn ally<span class="e-lineend" title="line-final -e kept">e</span>,&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.293</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Seyd<span class="e-sounded" title="final -e counted">e</span> this blisful fayr<span class="e-sounded" title="final -e counted">e</span> mayd<span class="e-sounded" title="final -e counted">e</span> der<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.294</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And after that she seyd<span class="e-elided" title="final -e elided before a vowel">e</span> as ye may her<span class="e-lineend" title="line-final -e kept">e</span>:</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.295<span class="st">stanza 26</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Lo, right so as the lov<span class="e-elided" title="final -e elided before a vowel">e</span> of Crist,&#x27; quod she,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.296</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">&#x27;Mad<span class="e-sounded" title="final -e counted">e</span> me thy brotheres wyf, right in that wys<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Made&#x27; unsounded; syncopate an unstressed syllable of &#x27;brotheres&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.297</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Anon for myn ally<span class="e-sounded" title="final -e counted">e</span> heer tak<span class="e-elided" title="final -e elided before a vowel">e</span> I thee,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;allye&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.298</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Sin that thou wolt thyn ydoles despys<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.299</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Go with thy brother now, and thee baptys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.300</span>
+<span class="badge">FAIL · 14</span>
+<span class="text">And mak<span class="e-sounded" title="final -e counted">e</span> thee clen<span class="e-sounded" title="final -e counted">e</span>; so that thou mow<span class="e-sounded" title="final -e counted">e</span> bihold<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">14 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;make&#x27; unsounded; leave the final -e of &#x27;clene&#x27; unsounded; leave the final -e of &#x27;mowe&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.301</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The angels fac<span class="e-elided" title="final -e elided before a vowel">e</span> of which thy brother told<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.302<span class="st">stanza 27</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Tiburc<span class="e-elided" title="final -e elided before a vowel">e</span> answerd<span class="e-elided" title="final -e elided before a vowel">e</span> and seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;brother der<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.303</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">First tel me whider I shal, and to what man?&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;whider&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.304</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;To whom?&#x27; quod he, &#x27;com forth with right good cher<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.305</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">I wol thee led<span class="e-elided" title="final -e elided before a vowel">e</span> unto the pop<span class="e-elided" title="final -e elided before a vowel">e</span> Urban.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.306</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Til Urban? brother myn Valerian,&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.307</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Quod tho Tiburc<span class="e-sounded" title="final -e counted">e</span>, &#x27;woltow me thider led<span class="e-lineend" title="line-final -e kept">e</span>?</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Tiburce&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.308</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Me thinketh that it were a wonder ded<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.309<span class="st">stanza 28</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ne menestow nat Urban,&#x27; quod he tho,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.310</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;That is so oft<span class="e-sounded" title="final -e counted">e</span> dampned to be deed,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.311</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And woneth in halkes alwey to and fro,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;to&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.312</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And dar nat ones putt<span class="e-sounded" title="final -e counted">e</span> forth his heed?</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.313</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Men shold<span class="e-elided" title="final -e elided before weak h">e</span> him brennen in a fyr so reed</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.314</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">If he were found<span class="e-elided" title="final -e elided before a vowel">e</span>, or that men might<span class="e-elided" title="final -e elided before weak h">e</span> him spy<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.315</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And we also, to ber<span class="e-elided" title="final -e elided before weak h">e</span> him company<span class="e-lineend" title="line-final -e kept">e</span>--</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.316<span class="st">stanza 29</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And whyl we seken thilk<span class="e-sounded" title="final -e counted">e</span> divinitee</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;thilke&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.317</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">That is y-hid in heven<span class="e-sounded" title="final -e counted">e</span> prively,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;hevene&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.318</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Algat<span class="e-elided" title="final -e elided before a vowel">e</span> y-brend in this world shul we be!&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.319</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To whom Cecil<span class="e-elided" title="final -e elided before a vowel">e</span> answerd<span class="e-sounded" title="final -e counted">e</span> boldely,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.320</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Men mighten dreden wel and skilfully</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.321</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">This lyf to les<span class="e-sounded" title="final -e counted">e</span>, myn owen<span class="e-sounded" title="final -e counted">e</span> der<span class="e-sounded" title="final -e counted">e</span> brother,</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;lese&#x27; unsounded; leave the final -e of &#x27;owene&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.322</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">If this were living<span class="e-elided" title="final -e elided before a vowel">e</span> only and non other.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.323<span class="st">stanza 30</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But ther is better lyf in other plac<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.324</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">That never shal be lost, ne dred<span class="e-sounded" title="final -e counted">e</span> thee noght,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;drede&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.325</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Which goddes son<span class="e-elided" title="final -e elided before a vowel">e</span> us told<span class="e-sounded" title="final -e counted">e</span> thurgh his grac<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.326</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That fadres son<span class="e-elided" title="final -e elided before weak h">e</span> hath all<span class="e-sounded" title="final -e counted">e</span> thinges wroght;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.327</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And al that wroght is with a skilful thoght,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.328</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The goost, that fro the fader gan preced<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.329</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Hath sowled hem, withouten any dred<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.330<span class="st">stanza 31</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">By word and by miracl<span class="e-sounded" title="final -e counted">e</span> goddes son<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.331</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Whan he was in this world, declared her<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.332</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That ther was other lyf ther men may won<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.333</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">To whom answerd<span class="e-sounded" title="final -e counted">e</span> Tiburc<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;o suster der<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;answerde&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.334</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ne seydestow right now in this maner<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.335</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ther nis but o god, lord in soothfastness<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.336</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And now of three how maystow ber<span class="e-sounded" title="final -e counted">e</span> witness<span class="e-lineend" title="line-final -e kept">e</span>?&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;bere&#x27; unsounded</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.337<span class="st">stanza 32</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;That shal I tell<span class="e-sounded" title="final -e counted">e</span>,&#x27; quod she, &#x27;er I go.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.338</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Right as a man hath sapiences three,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.339</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Memori<span class="e-elided" title="final -e elided before a vowel">e</span>, engyn, and intellect also,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · &#x27;Memorie&#x27;: its i/y is a glide before the unsounded final -e (be-rye, car-ye)</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.340</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">So, in o being of divinitee,</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.341</span>
+<span class="badge">FAIL · 9</span>
+<span class="text">Three persones may ther right wel be.&#x27;</span>
+<span class="reason">9 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 9 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.342</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Tho gan she him ful bisily to prech<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.343</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Of Cristes com<span class="e-elided" title="final -e elided before a vowel">e</span> and of his peynes tech<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.344<span class="st">stanza 33</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And many pointes of his passioun;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.345</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">How goddes son<span class="e-elided" title="final -e elided before a vowel">e</span> in this world was withhold<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.346</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To doon mankind<span class="e-sounded" title="final -e counted">e</span> pleyn remissioun,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.347</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That was y-bound<span class="e-elided" title="final -e elided before a vowel">e</span> in sinn<span class="e-elided" title="final -e elided before a vowel">e</span> and cares cold<span class="e-lineend" title="line-final -e kept">e</span>:</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.348</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Al this thing she unto Tiburc<span class="e-sounded" title="final -e counted">e</span> told<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.349</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And after this Tiburc<span class="e-elided" title="final -e elided before a vowel">e</span>, in good entent<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.350</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">With Valerian to pop<span class="e-elided" title="final -e elided before a vowel">e</span> Urban he went<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Valerian&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.351<span class="st">stanza 34</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That thanked god; and with glad hert<span class="e-elided" title="final -e elided before a vowel">e</span> and light</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.352</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He cristned him, and mad<span class="e-elided" title="final -e elided before weak h">e</span> him in that plac<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.353</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Parfit in his lerning<span class="e-sounded" title="final -e counted">e</span>, goddes knight.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.354</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And after this Tiburc<span class="e-sounded" title="final -e counted">e</span> gat swich grac<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.355</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That every day he saugh, in tym<span class="e-elided" title="final -e elided before a vowel">e</span> and spac<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.356</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">The angel of god; and every maner bon<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;The&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.357</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That he god axed, it was sped ful son<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.358<span class="st">stanza 35</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">It were ful hard by ordr<span class="e-sounded" title="final -e counted">e</span> for to seyn</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.359</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">How many wondres Iesus for hem wroght<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iesus&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.360</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">But att<span class="e-sounded" title="final -e counted">e</span> last<span class="e-sounded" title="final -e counted">e</span>, to tellen short and pleyn,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;atte&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.361</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The sergeants of the toun of Rom<span class="e-elided" title="final -e elided before weak h">e</span> hem soght<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.362</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">And hem biforn Almach<span class="e-sounded" title="final -e counted">e</span> the prefect broght<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Almache&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.363</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Which hem apposed, and knew al hir entent<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;apposed&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.364</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">And to the imag<span class="e-elided" title="final -e elided before a vowel">e</span> of Iupiter hem sent<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;the&#x27; before the next word&#x27;s vowel or weak h; &#x27;Iupiter&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.365<span class="st">stanza 36</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;who so wol nat sacrifys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.366</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Swap of his heed, this is my sentenc<span class="e-sounded" title="final -e counted">e</span> her<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sentence&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.367</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Anon thise martirs that I yow devys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.368</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Oon Maximus, that was an officer<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.369</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Of the prefectes and his corniculer<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;prefectes&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.370</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Hem hent<span class="e-elided" title="final -e elided before a vowel">e</span>; and whan he forth the seintes ladd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.371</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Him-self he weep, for pitee that he hadd<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.372<span class="st">stanza 37</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Whan Maximus had herd the seintes lor<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.373</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">He gat him of the tormentoures lev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.374</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And ladd<span class="e-elided" title="final -e elided before weak h">e</span> hem to his hous without<span class="e-sounded" title="final -e counted">e</span> mor<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.375</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And with hir preching, er that it were ev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.376</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">They gonnen fro the tormentours to rev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.377</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And fro Maxim<span class="e-elided" title="final -e elided before a vowel">e</span>, and fro his folk echon<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.378</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The fals<span class="e-sounded" title="final -e counted">e</span> feith, to trow<span class="e-elided" title="final -e elided before a vowel">e</span> in god allon<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.379<span class="st">stanza 38</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Cecili<span class="e-sounded" title="final -e counted">e</span> cam, whan it was woxen night,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Cecilie&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.380</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">With preestes that hem cristned all<span class="e-elided" title="final -e elided before a vowel">e</span> y-fer<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.381</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And afterward, whan day was woxen light,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.382</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Cecil<span class="e-elided" title="final -e elided before weak h">e</span> hem seyd<span class="e-sounded" title="final -e counted">e</span> with a ful sobr<span class="e-sounded" title="final -e counted">e</span> cher<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;seyde&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.383</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;Now, Cristes owen<span class="e-sounded" title="final -e counted">e</span> knightes lev<span class="e-elided" title="final -e elided before a vowel">e</span> and der<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;owene&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.384</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Cast<span class="e-elided" title="final -e elided before a vowel">e</span> all<span class="e-elided" title="final -e elided before a vowel">e</span> awey the werkes of derkness<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.385</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And armeth yow in armur<span class="e-elided" title="final -e elided before a vowel">e</span> of brightness<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.386<span class="st">stanza 39</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ye han for soth<span class="e-elided" title="final -e elided before a vowel">e</span> y-doon a greet bataill<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.387</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Your cours is doon, your feith han ye conserved,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.388</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Goth to the coron<span class="e-elided" title="final -e elided before a vowel">e</span> of lyf that may nat faill<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 12 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.389</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">The rightful Iug<span class="e-sounded" title="final -e counted">e</span>, which that ye han served,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iuge&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.390</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Shall yeve it yow, as ye han it deserved.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.391</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And whan this thing was seyd as I devys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.392</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Men ladd<span class="e-elided" title="final -e elided before weak h">e</span> hem forth to doon the sacrifys<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.393<span class="st">stanza 40</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But whan they weren to the plac<span class="e-sounded" title="final -e counted">e</span> broght,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.394</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To tellen shortly the conclusioun,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.395</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">They nold<span class="e-elided" title="final -e elided before a vowel">e</span> encens<span class="e-sounded" title="final -e counted">e</span> ne sacrific<span class="e-sounded" title="final -e counted">e</span> right noght,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;encense&#x27; unsounded; leave the final -e of &#x27;sacrifice&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.396</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But on hir knees they setten hem adoun</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.397</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With humbl<span class="e-sounded" title="final -e counted">e</span> hert<span class="e-elided" title="final -e elided before a vowel">e</span> and sad devocioun,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.398</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And losten both<span class="e-elided" title="final -e elided before weak h">e</span> hir hedes in the plac<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.399</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Hir soules wenten to the king of grac<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.400<span class="st">stanza 41</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This Maximus, that saugh this thing bityd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.401</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With pitous teres told<span class="e-elided" title="final -e elided before a vowel">e</span> it anon-right,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.402</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That he hir soules saugh to heven glyd<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.403</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With angels ful of cleerness<span class="e-elided" title="final -e elided before a vowel">e</span> and of light,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.404</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And with his word converted many a wight;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;many&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.405</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">For which Almachius did<span class="e-elided" title="final -e elided before weak h">e</span> him so to-bet<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Almachius&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.406</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">With whipp<span class="e-elided" title="final -e elided before a vowel">e</span> of leed, til he his lyf gan let<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.407<span class="st">stanza 42</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Cecil<span class="e-elided" title="final -e elided before weak h">e</span> him took and buried him anoon</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;buried&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.408</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">By Tiburc<span class="e-elided" title="final -e elided before a vowel">e</span> and Valerian softely,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Valerian&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.409</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Withinn<span class="e-elided" title="final -e elided before weak h">e</span> hir burying-plac<span class="e-elided" title="final -e elided before a vowel">e</span>, under the stoon.</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;burying&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.410</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And after this Almachius hastily</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Almachius&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.411</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Bad his ministres fecchen openly</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.412</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Cecil<span class="e-sounded" title="final -e counted">e</span>, so that she might<span class="e-elided" title="final -e elided before a vowel">e</span> in his presenc<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Cecile&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.413</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Doon sacrifyc<span class="e-elided" title="final -e elided before a vowel">e</span>, and Iupiter encens<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iupiter&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.414<span class="st">stanza 43</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But they, converted at hir wys<span class="e-sounded" title="final -e counted">e</span> lor<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.415</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Wepten ful sor<span class="e-elided" title="final -e elided before a vowel">e</span>, and yaven ful credenc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.416</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Unto hir word, and cryden mor<span class="e-elided" title="final -e elided before a vowel">e</span> and mor<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.417</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;Crist, goddes son<span class="e-sounded" title="final -e counted">e</span> withouten differenc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;sone&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.418</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Is verray god, this is al our sentenc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.419</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That hath so good a servant him to serv<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.420</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This with o voys we trowen, thogh we sterv<span class="e-lineend" title="line-final -e kept">e</span>!&#x27;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.421<span class="st">stanza 44</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Almachius, that herd<span class="e-elided" title="final -e elided before a vowel">e</span> of this doing<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.422</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">Bad fecchen Cecil<span class="e-sounded" title="final -e counted">e</span>, that he might hir see,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Cecile&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.423</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And alderfirst, lo! this was his axing<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.424</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;What maner womman artow?&#x27; tho quod he.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.425</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;I am a gentil womman born,&#x27; quod she.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.426</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;I ax<span class="e-sounded" title="final -e counted">e</span> thee,&#x27; quod he, &#x27;thogh it thee grev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.427</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Of thy religioun and of thy bilev<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;religioun&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.428<span class="st">stanza 45</span></span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;Ye han bigonn<span class="e-sounded" title="final -e counted">e</span> your question folily,&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;question&#x27;: the rules split a vowel sequence into two syllables; leave the final -e of &#x27;bigonne&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.429</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Quod she, &#x27;that wolden two answeres conclud<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;wolden&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.430</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">In oo demand<span class="e-sounded" title="final -e counted">e</span>; ye axed lewedly.&#x27;</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;demande&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.431</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Almach<span class="e-elided" title="final -e elided before a vowel">e</span> answerd<span class="e-elided" title="final -e elided before a vowel">e</span> unto that similitud<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>irregular</b> · 12 syllables; no set of up to 3 single-syllable repairs scans</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.432</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Of whennes comth thyn answering so rud<span class="e-lineend" title="line-final -e kept">e</span>?&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.433</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Of whennes?&#x27; quod she, whan that she was freyned,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.434</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Of conscienc<span class="e-elided" title="final -e elided before a vowel">e</span> and of good feith unfeyned.&#x27;</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.435<span class="st">stanza 46</span></span>
+<span class="badge">FAIL · 13</span>
+<span class="text">Almachius seyd<span class="e-sounded" title="final -e counted">e</span>, &#x27;ne takestow non hed<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Almachius&#x27;: the rules split a vowel sequence into two syllables; leave the final -e of &#x27;seyde&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.436</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Of my power?&#x27; and she answerd<span class="e-elided" title="final -e elided before weak h">e</span> him this--</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.437</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Your might,&#x27; quod she, &#x27;ful litel is to dred<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.438</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">For every mortal mannes power nis</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.439</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But lyk a bladdr<span class="e-sounded" title="final -e counted">e</span>, ful of wind, y-wis.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.440</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For with a nedles poynt, whan it is blow<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.441</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">May al the boost of it be leyd ful low<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.442<span class="st">stanza 47</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Ful wrongfully bigonn<span class="e-sounded" title="final -e counted">e</span> thou,&#x27; quod he,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.443</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;And yet in wrong is thy perseveraunc<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.444</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Wostow nat how our mighty princes free</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.445</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Han thus comanded and maad ordinaunc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.446</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That every cristen wight shal han penaunc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.447</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But-if that he his cristendom withsey<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.448</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And goon al quit, if he wol it reney<span class="e-lineend" title="line-final -e kept">e</span>?&#x27;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.449<span class="st">stanza 48</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;Your princes erren, as your nobley dooth,&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.450</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Quod tho Cecil<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;and with a wood sentenc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.451</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ye mak<span class="e-elided" title="final -e elided before a vowel">e</span> us gilty, and it is nat sooth;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.452</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For ye, that knowen wel our innocenc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.453</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For as much<span class="e-elided" title="final -e elided before a vowel">e</span> as we doon a reverenc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.454</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To Crist, and for we ber<span class="e-elided" title="final -e elided before a vowel">e</span> a cristen nam<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.455</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ye putt<span class="e-elided" title="final -e elided before a vowel">e</span> on us a crym<span class="e-elided" title="final -e elided before a vowel">e</span>, and eek a blam<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.456<span class="st">stanza 49</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">But we that knowen thilk<span class="e-sounded" title="final -e counted">e</span> nam<span class="e-sounded" title="final -e counted">e</span> so</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.457</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For vertuous, we may it nat withsey<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.458</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Almach<span class="e-elided" title="final -e elided before a vowel">e</span> answerd<span class="e-sounded" title="final -e counted">e</span>, &#x27;chees oon of thise two,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.459</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Do sacrifyc<span class="e-elided" title="final -e elided before a vowel">e</span>, or cristendom reney<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.460</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That thou mow<span class="e-sounded" title="final -e counted">e</span> now escapen by that wey<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;mowe&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.461</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">At which the holy blisful fayr<span class="e-sounded" title="final -e counted">e</span> mayd<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.462</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Gan for to laugh<span class="e-elided" title="final -e elided before a vowel">e</span>, and to the Iug<span class="e-sounded" title="final -e counted">e</span> seyd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;the&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.463<span class="st">stanza 50</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;O Iug<span class="e-sounded" title="final -e counted">e</span>, confus in thy nycetee,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iuge&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.464</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Woltow that I reney<span class="e-elided" title="final -e elided before a vowel">e</span> innocenc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.465</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To mak<span class="e-sounded" title="final -e counted">e</span> me a wikked wight?&#x27; quod she;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.466</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;Lo! he dissimuleth her<span class="e-elided" title="final -e elided before a vowel">e</span> in audienc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;audience&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.467</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">He stareth and woodeth in his advertenc<span class="e-lineend" title="line-final -e kept">e</span>!&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;stareth&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.468</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To whom Almachius, &#x27;unsely wrecch<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.469</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Ne woostow nat how far my might may strecch<span class="e-lineend" title="line-final -e kept">e</span>?</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.470<span class="st">stanza 51</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Han noght our mighty princes to me yeven,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.471</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ye, both<span class="e-sounded" title="final -e counted">e</span> power and auctoritee</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.472</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To maken folk to dyen or to liven?</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.473</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Why spekestow so proudly than to me?&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.474</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">&#x27;I spek<span class="e-sounded" title="final -e counted">e</span> noght but stedfastly,&#x27; quod she,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.475</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Nat proudly, for I sey<span class="e-elided" title="final -e elided before a vowel">e</span>, as for my syd<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.476</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">We haten deedly thilk<span class="e-sounded" title="final -e counted">e</span> vyc<span class="e-elided" title="final -e elided before a vowel">e</span> of pryd<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.477<span class="st">stanza 52</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And if thou dred<span class="e-sounded" title="final -e counted">e</span> nat a sooth to her<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.478</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Than wol I shew<span class="e-elided" title="final -e elided before a vowel">e</span> al openly, by right,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.479</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That thou hast maad a ful gret lesing her<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.480</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thou seyst, thy princes han thee yeven might</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.481</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Both<span class="e-sounded" title="final -e counted">e</span> for to sleen and for to quiken a wight;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;Bothe&#x27; unsounded; syncopate an unstressed syllable of &#x27;quiken&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.482</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou, that ne mayst but only lyf birev<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.483</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou hast non other power ne no lev<span class="e-lineend" title="line-final -e kept">e</span>!</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.484<span class="st">stanza 53</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But thou mayst seyn, thy princes han thee maked</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.485</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ministr<span class="e-elided" title="final -e elided before a vowel">e</span> of deeth; for if thou spek<span class="e-elided" title="final -e elided before a vowel">e</span> of mo,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.486</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Thou lyest, for thy power is ful naked.&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.487</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">&#x27;Do wey thy boldnes,&#x27; seyd<span class="e-elided" title="final -e elided before a vowel">e</span> Almachius tho,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Almachius&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.488</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">&#x27;And sacrifyc<span class="e-sounded" title="final -e counted">e</span> to our goddes, er thou go;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;to&#x27; before the next word&#x27;s vowel or weak h; leave the final -e of &#x27;sacrifyce&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.489</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">I recch<span class="e-sounded" title="final -e counted">e</span> nat what wrong that thou me profr<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.490</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For I can suffr<span class="e-elided" title="final -e elided before a vowel">e</span> it as a philosophr<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.491<span class="st">stanza 54</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But thilk<span class="e-sounded" title="final -e counted">e</span> wronges may I nat endur<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.492</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That thou spekest of our goddes her<span class="e-sounded" title="final -e counted">e</span>,&#x27; quod he.</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;here&#x27; unsounded; syncopate an unstressed syllable of &#x27;spekest&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.493</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Cecil<span class="e-elided" title="final -e elided before a vowel">e</span> answered<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;o nyc<span class="e-sounded" title="final -e counted">e</span> creatur<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.494</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thou seydest no word sin thou spak to me</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.495</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">That I ne knew therwith thy nycetee;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.496</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And that thou were, in every maner wys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.497</span>
+<span class="badge">FAIL · 13</span>
+<span class="text">A lewed officer and a veyn Iustys<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+<span class="reason">13 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Iustyse&#x27;: Skeat&#x27;s initial I for J is read by the rules as a vowel syllable; syncopate an unstressed syllable of &#x27;lewed&#x27;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.498<span class="st">stanza 55</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Ther lakketh no-thing to thyn utter yën</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.499</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That thou nart blind, for thing that we seen all<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.500</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That it is stoon, that men may wel espyen,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.501</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That ilk<span class="e-sounded" title="final -e counted">e</span> stoon a god thou wolt it call<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.502</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">I red<span class="e-sounded" title="final -e counted">e</span> thee, lat thyn hand upon it fall<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;rede&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.503</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And tast<span class="e-elided" title="final -e elided before a vowel">e</span> it wel, and stoon thou shalt it find<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.504</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Sin that thou seest nat with thyn yën blind<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.505<span class="st">stanza 56</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">It is a sham<span class="e-sounded" title="final -e counted">e</span> that the pepl<span class="e-sounded" title="final -e counted">e</span> shal</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.506</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">So scorn<span class="e-sounded" title="final -e counted">e</span> thee, and laugh<span class="e-elided" title="final -e elided before a vowel">e</span> at thy foly<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.507</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">For comunly men woot it wel overal,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;overal&#x27;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.508</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That mighty god is in his hevenes hy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · syncopate an unstressed syllable of &#x27;hevenes&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.509</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And thise images, wel thou mayst espy<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.510</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">To thee ne to hem-self mow<span class="e-sounded" title="final -e counted">e</span> nought profyt<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;to&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.511</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For in effect they been nat worth a myt<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.512<span class="st">stanza 57</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thise wordes and swich<span class="e-elided" title="final -e elided before a vowel">e</span> othere seyd<span class="e-sounded" title="final -e counted">e</span> she,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.513</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And he weex wroth, and bad men shold<span class="e-elided" title="final -e elided before weak h">e</span> hir led<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.514</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Hom til hir hous, &#x27;and in hir hous,&#x27; quod he,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.515</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">&#x27;Brenn<span class="e-elided" title="final -e elided before weak h">e</span> hir right in a bath of flambes red<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.516</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And as he bad, right so was doon in ded<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.517</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For in a bath they gonn<span class="e-elided" title="final -e elided before weak h">e</span> hir fast<span class="e-sounded" title="final -e counted">e</span> shetten,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.518</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And night and day greet fyr they under betten.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.519<span class="st">stanza 58</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The long<span class="e-sounded" title="final -e counted">e</span> night and eek a day also,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.520</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">For al the fyr and eek the bathes het<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.521</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">She sat al cold, and feled<span class="e-sounded" title="final -e counted">e</span> no wo,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.522</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">It mad<span class="e-elided" title="final -e elided before weak h">e</span> hir nat a drop<span class="e-sounded" title="final -e counted">e</span> for to swet<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.523</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But in that bath hir lyf she most<span class="e-sounded" title="final -e counted">e</span> let<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.524</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">For he, Almachius, with ful wikk<span class="e-elided" title="final -e elided before a vowel">e</span> entent<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Almachius&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.525</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">To sleen hir in the bath his sond<span class="e-sounded" title="final -e counted">e</span> sent<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.526<span class="st">stanza 59</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Three strokes in the nekk<span class="e-elided" title="final -e elided before weak h">e</span> he smoot hir tho,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.527</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The tormentour, but for no maner chaunc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.528</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He might<span class="e-sounded" title="final -e counted">e</span> noght smyt<span class="e-elided" title="final -e elided before a vowel">e</span> al hir nekk<span class="e-elided" title="final -e elided before a vowel">e</span> a-two;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.529</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And for ther was that tym<span class="e-elided" title="final -e elided before a vowel">e</span> an ordinaunc<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.530</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">That no man shold<span class="e-sounded" title="final -e counted">e</span> doon man swich penaunc<span class="e-lineend" title="line-final -e kept">e</span></span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.531</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">The ferth<span class="e-sounded" title="final -e counted">e</span> strook to smyten, soft<span class="e-elided" title="final -e elided before a vowel">e</span> or sor<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.532</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">This tormentour ne dorst<span class="e-sounded" title="final -e counted">e</span> do na-mor<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.533<span class="st">stanza 60</span></span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">But half-deed, with hir nekk<span class="e-elided" title="final -e elided before a vowel">e</span> y-corven ther<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.534</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">He left<span class="e-elided" title="final -e elided before weak h">e</span> hir ly<span class="e-elided" title="final -e elided before a vowel">e</span>, and on his wey is went.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.535</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">The cristen folk, which that about<span class="e-elided" title="final -e elided before weak h">e</span> hir were,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.536</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">With shetes han the blood ful fair<span class="e-elided" title="final -e elided before a vowel">e</span> y-hent.</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.537</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Thre dayes lived she in this torment,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.538</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">And never cessed hem the feith to tech<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.539</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">That she hadd<span class="e-sounded" title="final -e counted">e</span> fostred, hem she gan to prech<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;hadde&#x27; unsounded</span>
+</div>
+<div class="line fail stanza-start">
+<span class="ref">SNT.540<span class="st">stanza 61</span></span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And hem she yaf hir moebles and hir thing,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;moebles&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.541</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">And to the pop<span class="e-elided" title="final -e elided before a vowel">e</span> Urban bitook hem tho,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.542</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">And seyd<span class="e-elided" title="final -e elided before a vowel">e</span>, &#x27;I axed this at heven<span class="e-sounded" title="final -e counted">e</span> king,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;hevene&#x27; unsounded</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.543</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">To han respyt three dayes and na-mo,</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.544</span>
+<span class="badge">FAIL · 11</span>
+<span class="text">To recomend<span class="e-sounded" title="final -e counted">e</span> to yow, er that I go,</span>
+<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;recomende&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.545</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Thise soules, lo! and that I might<span class="e-sounded" title="final -e counted">e</span> do werch<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>final e</b> · leave the final -e of &#x27;mighte&#x27; unsounded</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.546</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Her<span class="e-elided" title="final -e elided before a vowel">e</span> of myn hous perpetuelly a cherch<span class="e-lineend" title="line-final -e kept">e</span>.&#x27;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>elision</b> · elide the vowel of &#x27;perpetuelly&#x27; before the next word&#x27;s vowel or weak h</span>
+</div>
+<div class="line pass stanza-start">
+<span class="ref">SNT.547<span class="st">stanza 62</span></span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Seint Urban, with his deknes, prively</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.548</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">The body fett<span class="e-elided" title="final -e elided before a vowel">e</span>, and buried it by night<span class="e-lineend" title="line-final -e kept">e</span></span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;buried&#x27;: the rules split a vowel sequence into two syllables</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.549</span>
+<span class="badge">ok masculine · 10</span>
+<span class="text">Among his othere seintes honestly.</span>
+</div>
+<div class="line fail">
+<span class="ref">SNT.550</span>
+<span class="badge">FAIL · 12</span>
+<span class="text">Hir hous the chirch<span class="e-elided" title="final -e elided before a vowel">e</span> of seint Cecili<span class="e-sounded" title="final -e counted">e</span> hight<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+<span class="reason">12 syllables; pentameter needs 10 or feminine 11</span>
+<span class="cause">cause: <b>lexicon</b> · &#x27;Cecilie&#x27;: proper name with no lexicon entry; its count varies</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.551</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Seint Urban halwed it, as he wel might<span class="e-lineend" title="line-final -e kept">e</span>;</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.552</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">In which, into this day, in nobl<span class="e-sounded" title="final -e counted">e</span> wys<span class="e-lineend" title="line-final -e kept">e</span>,</span>
+</div>
+<div class="line pass">
+<span class="ref">SNT.553</span>
+<span class="badge">ok feminine · 11</span>
+<span class="text">Men doon to Crist and to his seint servys<span class="e-lineend" title="line-final -e kept">e</span>.</span>
+</div>
+</div>
+</main></body>
+</html>
