@@ -121,7 +121,7 @@ a non-positive count exits 2.
 ### Corpus pass rate and triage
 
 `corpus/chaucer_gp_skeat.txt` is Skeat's General Prologue (860 lines). The committed report
-records the validator's verdict per line (648/860 pass, 75.35%) and the manifest carries the
+records the validator's verdict per line (652/860 pass, 75.81%) and the manifest carries the
 same totals; tests fail if either drifts. Source threads record `ingest` with 0 lines and a
 reason because their bodies are not locally recoverable, so there is no per-thread pass rate.
 
@@ -132,8 +132,10 @@ against the edition before it is added. `were` with no final -e was the first
 candidate and is now a lexicon entry (631 -> 643 lines). Counting `ever` as one syllable adds
 five more passing lines (GP.50, 335, 588, 622 and 732). GP.832 passes with either reading.
 Skeat describes this contraction in his [note on B.277](https://www.gutenberg.org/files/43016/43016-h/43016-h.htm).
-The first candidate in the refreshed triage is `many` (8 fixed, 2 broken). The first that
-breaks nothing is `loved` (syncope, 4 fixed).
+`loved` as one syllable (Skeat prints the disyllabic preterite as `lovede`, so the spelling
+marks the difference) adds four more (GP.206, 334, 533, 634). The first candidate in the
+refreshed triage is `many` (8 fixed, 2 broken). The first that breaks nothing is now `lordinges`
+(syncope, 3 fixed).
 
 ### Edition-linked apparatus
 
