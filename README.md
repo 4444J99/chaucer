@@ -1365,7 +1365,7 @@ reconstruction's validation (its corpus baseline now covers all 25 texts) and `d
 were regenerated; `chaucer manifest --check` passes.
 
 On 2026-12-01 the Plowman's and the Carpenter's full reconstructions passed `ruff check .`,
-`ruff format --check .` and all 933 tests locally on Python 3.11 with `pytest`. Each folder
+`ruff format --check .` and all 1015 tests locally on Python 3.11 with `pytest`. Each folder
 was built twice and matched byte for byte. In headless Chromium at phone width (390 px), both
 `index.html` pages showed no horizontal scroll and no script errors. `docs/STATUS.md` was
 regenerated.
