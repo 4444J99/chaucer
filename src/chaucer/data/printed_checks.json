@@ -1,0 +1,1283 @@
+{
+  "schema": "chaucer.printed-checks/1",
+  "description": "Every recorded uncertainty in tale_orders.json (orders and their sources) and in the entries and notes of sources_analogues.json, checked against public-domain printed volumes fetched at a pinned URL and SHA-256. Each check quotes the volume verbatim (whitespace squashed) with the line range of the pinned file it is on. Outcomes: 'confirmed' (the printed text confirms the claim; the uncertainty is removed), 'corrected' (the entry was changed to what the printed text says; the uncertainty is removed or narrowed to 'replacement'), 'kept' (no pinned volume settles it; 'settle_with' names the volume that would, and 'replacement', if present, is the uncertainty's new wording), 'added' (a pinned volume contradicts a claim that was not flagged; 'replacement' is the uncertainty added), 'new-entry' (an entry added from the printed text). corpus/printed/ holds the quoted lines of each pinned file, so the tests can check every quotation without the network; scripts/check_printed_sources.py checks them against the full pinned files.",
+  "volumes": [
+    {
+      "id": "skeat-1900-vol3",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 3, The House of Fame; The Legend of Good Women; The Treatise on the Astrolabe; with an Account of the Sources of the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900. Read from Project Gutenberg #45027 via GITenberg, file 45027-8.txt (ISO-8859-1) at commit 9ead5bfaf5c9ccd615f8cf221a30362a13824b05, retrieved 2026-12-01. Quotes keep the transcription's markup: _x_ is italic.",
+      "url": "https://raw.githubusercontent.com/GITenberg/Chaucer-s-Works-Volume-3--of-7-on-the-Astrolabe--The-Sources-of-the-Canterbury-Tales_45027/9ead5bfaf5c9ccd615f8cf221a30362a13824b05/45027-8.txt",
+      "encoding": "iso-8859-1",
+      "sha256": "f78324b7d398b6d18b2d6e6247e9b14aeff6b3297044beaa732dfbb890ffa104",
+      "excerpt": "corpus/printed/skeat-1900-vol3.txt"
+    },
+    {
+      "id": "skeat-1900-vol4",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900: Introduction and textual footnotes. Read from Project Gutenberg #22120 via GITenberg, file 22120-8.txt (ISO-8859-1) at commit 1e7f4c2ef672531d0676159202f2f9e2520e174c, retrieved 2026-12-01 (the file the corpus and scripts/check_tale_filters.py already pin).",
+      "url": "https://raw.githubusercontent.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120/1e7f4c2ef672531d0676159202f2f9e2520e174c/22120-8.txt",
+      "encoding": "iso-8859-1",
+      "sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+      "excerpt": "corpus/printed/skeat-1900-vol4.txt"
+    },
+    {
+      "id": "skeat-1900-vol5",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900. Read from Project Gutenberg #43016 via GITenberg, file 43016-8.txt (ISO-8859-1) at commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, retrieved 2026-12-01 (the file scripts/build_gp_variants.py already pins).",
+      "url": "https://raw.githubusercontent.com/GITenberg/Chaucer-s-Works-Volume-5--of-7----Notes-to-the-Canterbury-Tales_43016/f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5/43016-8.txt",
+      "encoding": "iso-8859-1",
+      "sha256": "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab",
+      "excerpt": "corpus/printed/skeat-1900-vol5.txt"
+    },
+    {
+      "id": "furnivall-1868",
+      "citation": "Frederick J. Furnivall, A Temporary Preface to the Six-Text Edition of Chaucer's Canterbury Tales, Part I, London: Chaucer Society, 1868. Read from the Internet Archive's OCR text of the University of California copy (item temporarypreface00furnrich, file temporarypreface00furnrich_djvu.txt, UTF-8), retrieved 2026-12-01. Quotes are the OCR text with whitespace squashed; page numbers are the running heads the OCR keeps.",
+      "url": "https://archive.org/download/temporarypreface00furnrich/temporarypreface00furnrich_djvu.txt",
+      "encoding": "utf-8",
+      "sha256": "7a1ad20b1433ad95fc4f1a671d16b89925297f2c1e54b1e1cd4472b98fab4519",
+      "excerpt": "corpus/printed/furnivall-1868.txt"
+    },
+    {
+      "id": "macaulay-1900",
+      "citation": "G. C. Macaulay (ed.), The English Works of John Gower, vol. I, Early English Text Society, extra series 81, London: Kegan Paul, Trench, Trübner, 1900: Introduction. Read from the Internet Archive's OCR text of the Harvard copy (item englishworksjoh02macagoog, file englishworksjoh02macagoog_djvu.txt, UTF-8), retrieved 2026-12-01. Quotes are the OCR text with whitespace squashed.",
+      "url": "https://archive.org/download/englishworksjoh02macagoog/englishworksjoh02macagoog_djvu.txt",
+      "encoding": "utf-8",
+      "sha256": "afc99bd5cbd3830c69e5c1faaaa9326b24eef8127f718660fc3f4960e86ad45e",
+      "excerpt": "corpus/printed/macaulay-1900.txt"
+    }
+  ],
+  "checks": [
+    {
+      "target": "tale_orders:sources.benson-1987",
+      "uncertainty": "Page references were not checked against the printed volume when this catalogue was compiled.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "No public-domain volume reaches the Riverside's pagination.",
+      "settle_with": "The printed Riverside Chaucer (1987), pp. 5, 772, 796, 1118-1121: in copyright."
+    },
+    {
+      "target": "tale_orders:sources.furnivall-1868",
+      "uncertainty": "Page references were not checked against the printed volume when this catalogue was compiled.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "furnivall-1868",
+          "locator": "running head, p. 9",
+          "lines": [
+            500,
+            500
+          ],
+          "quote": "§ 3. ARRANGEMENT OF THE TALES AND THEIR PARTS. 9"
+        },
+        {
+          "volume": "furnivall-1868",
+          "locator": "running head, p. 44",
+          "lines": [
+            2832,
+            2832
+          ],
+          "quote": "44 § 3. NUMBERING OF THE LINES OF EACH GROUP."
+        },
+        {
+          "volume": "furnivall-1868",
+          "locator": "running head, p. 45",
+          "lines": [
+            2876,
+            2876
+          ],
+          "quote": "§ 4. I. SPECIALTIES OF THE ELLESMERE MS. 45"
+        }
+      ],
+      "finding": "Pages 9-44 are exactly § 3, the arrangement of the tales; § 4 begins on p. 45. The Bradshaw shift is on p. 22 and the move of Group C on p. 25 (see the bradshaw-skeat order)."
+    },
+    {
+      "target": "tale_orders:sources.furnivall-1869",
+      "uncertainty": "Page references were not checked against the printed volume when this catalogue was compiled.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "The Six-Text Print was not fetched in this pass.",
+      "settle_with": "F. J. Furnivall (ed.), A Six-Text Print of Chaucer's Canterbury Tales (Chaucer Society, 1868-1877), Group A, preliminary pages: public domain and scanned on the Internet Archive, but not fetched or pinned in this pass."
+    },
+    {
+      "target": "tale_orders:sources.manly-rickert-1940",
+      "uncertainty": "Page references were not checked against the printed volume when this catalogue was compiled.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "No public-domain volume reaches Manly and Rickert's pagination.",
+      "settle_with": "John M. Manly and Edith Rickert, The Text of the Canterbury Tales, vol. II (Chicago, 1940), pp. 478-479, 495-499: not a public-domain volume that could be fetched at a pinned URL."
+    },
+    {
+      "target": "tale_orders:orders.ellesmere",
+      "uncertainty": "The manuscript date is given as c. 1405-1410; published datings vary within roughly the first decade of the fifteenth century.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol4",
+          "locator": "Introduction, § 2, no. 40",
+          "lines": [
+            449,
+            450
+          ],
+          "quote": "The 'Ellesmere' MS., in the possession of the Earl of Ellesmere; denoted by E."
+        }
+      ],
+      "finding": "Skeat describes the manuscript and its order but does not date it.",
+      "settle_with": "John M. Manly and Edith Rickert, The Text of the Canterbury Tales, vol. I (Descriptions of the Manuscripts), Chicago, 1940: not a public-domain volume that could be fetched at a pinned URL."
+    },
+    {
+      "target": "tale_orders:orders.ellesmere",
+      "uncertainty": "That Tyrwhitt's edition (1775-78) prints the tales in exactly this sequence was not verified when this catalogue was compiled.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol4",
+          "locator": "Introduction, § 6, p. xxiii",
+          "lines": [
+            879,
+            883
+          ],
+          "quote": "Tyrwhitt's order of the Tales is as follows[11]:--Prologue, Knight, Miller, Reeve, Cook--Man of Lawe--Wife, Friar, Somnour--Clerk, Merchant--Squire, Franklin--Doctor (Physician), Pardoner--Shipman, Prioress, Sir Thopas, Melibeus, Monk[12], Nun's Priest--Second Nun, Canon's Yeoman--Manciple--Parson."
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 7",
+          "lines": [
+            20151,
+            20152
+          ],
+          "quote": "his result is as follows: viz. Groups A, B (_a_), D, E, F, C, B (_b_), G, H, I."
+        }
+      ],
+      "finding": "Skeat lists Tyrwhitt's order tale by tale: it is this sequence from the Prologue to the Parson. Skeat's list stops at the Parson; his footnote 12 adds only that Tyrwhitt prints the Monk's 'modern instances' at the end of that tale."
+    },
+    {
+      "target": "tale_orders:orders.bradshaw-skeat",
+      "uncertainty": "This catalogue attributes the move of Fragment VII (Group B2) after Fragment II to Henry Bradshaw as reported by Furnivall (1868); it does not attribute the placement of Group C (Fragment VI) before Group D (Fragment III) to a named scholar, because that attribution was not verified.",
+      "outcome": "corrected",
+      "evidence": [
+        {
+          "volume": "furnivall-1868",
+          "locator": "§ 3, p. 22",
+          "lines": [
+            1303,
+            1304
+          ],
+          "quote": "It was reserved for Mr Bradshaw (on the receipt of my Trial-Tables, which he rebelled against,) to make this"
+        },
+        {
+          "volume": "furnivall-1868",
+          "locator": "§ 3, p. 25",
+          "lines": [
+            1457,
+            1459
+          ],
+          "quote": "turning the Wife, Friar, and Sompnour, into Fragment 5 and Group D. This then I propose to do"
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 6",
+          "lines": [
+            20043,
+            20044
+          ],
+          "quote": "It is copied from Dr. Furnivall's Preface, with the mere addition of the dates."
+        }
+      ],
+      "finding": "Both moves are now attributed. Furnivall reports Bradshaw's move of the Shipman's fragment on p. 22, and on p. 25 he proposes, in his own name, to put the Doctor's and Pardoner's tales (Group C) before the Wife, Friar and Summoner (Group D). Skeat says his scheme of Groups is copied from Furnivall's Preface. The uncertainty is removed and the order's notes now say so."
+    },
+    {
+      "target": "tale_orders:orders.bradshaw-shift",
+      "uncertainty": "Derived order: no edition cited in this catalogue is claimed to print exactly this sequence; it applies the Bradshaw shift to the Ellesmere order so the effect of that one move can be compared on its own.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "furnivall-1868",
+          "locator": "§ 3, pp. 24-25",
+          "lines": [
+            1404,
+            1405
+          ],
+          "quote": "If then these 3 Tales are thought sufficient for the 10 miles between Eochester and Sittingbourne, we must make them"
+        }
+      ],
+      "finding": "This is a statement of method, not an unchecked claim. Furnivall considers leaving the Wife's group directly after the Shipman's fragment, but he does not adopt it and does not print the sequence.",
+      "settle_with": "No volume: the order is built by this catalogue, not reported from one."
+    },
+    {
+      "target": "tale_orders:orders.hengwrt",
+      "uncertainty": "The manuscript date is given as c. 1400-1410; published datings vary.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol4",
+          "locator": "Introduction, § 2, no. 41",
+          "lines": [
+            470,
+            472
+          ],
+          "quote": "it is really of the A-type, though the Tales are strangely misplaced, and the Canon's Yeoman's Tale is missing."
+        }
+      ],
+      "finding": "Skeat describes the manuscript but does not date it.",
+      "settle_with": "John M. Manly and Edith Rickert, The Text of the Canterbury Tales, vol. I (Descriptions of the Manuscripts), Chicago, 1940: not a public-domain volume that could be fetched at a pinned URL."
+    },
+    {
+      "target": "tale_orders:orders.hengwrt",
+      "uncertainty": "The identification of the Hengwrt scribe as Adam Pinkhurst is a scholarly proposal (Mooney 2006) that has been disputed; it is not settled fact.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "The proposal postdates every public-domain volume.",
+      "settle_with": "Linne R. Mooney, 'Chaucer's Scribe', Speculum 81 (2006), and the replies to it: in copyright."
+    },
+    {
+      "target": "tale_orders:orders.hengwrt",
+      "uncertainty": "Hengwrt's final leaves are lost and the Parson's Tale breaks off, so whether the Retraction was ever copied in Hengwrt cannot be determined.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol4",
+          "locator": "Introduction, § 2, no. 25",
+          "lines": [
+            376,
+            377
+          ],
+          "quote": "A large part of the Parson's Tale, after I 550, being lost from the Hengwrt MS., the gap is supplied, in the Six-text, from this MS. and Addit. 5140."
+        }
+      ],
+      "finding": "Skeat confirms the loss: the Parson's Tale is lost from Hengwrt after I 550. The statement moves from the uncertainty list to the order's notes, with this citation."
+    },
+    {
+      "target": "tale_orders:orders.hengwrt-reconstructed",
+      "uncertainty": "The sequence follows the published account of Manly and Rickert's presumed original Hengwrt order; it was not re-checked against the cited pages of their vol. II when this catalogue was compiled.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "The reconstruction is Manly and Rickert's own; no earlier public-domain volume prints it.",
+      "settle_with": "John M. Manly and Edith Rickert, The Text of the Canterbury Tales, vol. II (Chicago, 1940), pp. 478-479, 495-499."
+    },
+    {
+      "target": "tale_orders:orders.harley-7334",
+      "uncertainty": "The placement of Fragment VIII (Second Nun, Canon's Yeoman) before Fragment VI (Physician, Pardoner) was not verified against the manuscript or a printed collation when this catalogue was compiled.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol4",
+          "locator": "Introduction, § 2, no. 1",
+          "lines": [
+            210,
+            211
+          ],
+          "quote": "of the B-type, the best example is the Harleian MS. 7334"
+        },
+        {
+          "volume": "skeat-1900-vol4",
+          "locator": "Introduction, § 7",
+          "lines": [
+            902,
+            902
+          ],
+          "quote": "B.--Places 8 before 6. Order: 1, 2, 3, 4, 5, 8, 6, 7, 9."
+        },
+        {
+          "volume": "furnivall-1868",
+          "locator": "§ 3, p. 24, footnote (Bradshaw)",
+          "lines": [
+            1411,
+            1412
+          ],
+          "quote": "Second Nonne and Chanons Yenian shunted down late."
+        }
+      ],
+      "finding": "Skeat's B-type, whose best example he names as Harley 7334, places his division 8 (Second Nun, Canon's Yeoman) before 6 (Doctor, Pardoner) and otherwise keeps the A-type (Ellesmere) order, which is this sequence. Bradshaw's note in Furnivall, contrasting the Ellesmere order with Harley 7334, says the same of the Ellesmere side. This is Skeat's printed account of the manuscript, not a fresh collation of it."
+    },
+    {
+      "target": "tale_orders:orders.harley-7334",
+      "uncertainty": "The manuscript is dated only as early fifteenth century.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol4",
+          "locator": "Introduction, § 2, no. 1",
+          "lines": [
+            203,
+            204
+          ],
+          "quote": "Harl. 7334; denoted here by HL. By Tyrwhitt called 'C.' A MS of the B-type (see below). Printed in full for the Chaucer Society, 1885."
+        }
+      ],
+      "finding": "Skeat describes the manuscript but does not date it.",
+      "settle_with": "John M. Manly and Edith Rickert, The Text of the Canterbury Tales, vol. I (Descriptions of the Manuscripts), Chicago, 1940: not a public-domain volume that could be fetched at a pinned URL."
+    },
+    {
+      "target": "sources_analogues:tales.miller.heile-van-beersele",
+      "uncertainty": "The dating of the text, as against its manuscript, was not checked; it is given here as a range.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Miller's Tale (vol. 3, § 24) does not mention the Middle Dutch analogue.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.miller.masuccio-29",
+      "outcome": "added",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 24",
+          "lines": [
+            20789,
+            20790
+          ],
+          "quote": "in an Italian novel, viz. in novel no. 49 in the collection by Massuccio di Salerno, who flourished about 1470"
+        }
+      ],
+      "finding": "The printed volume numbers the novella 49, the entry 29. Neither numbering could be checked against an edition of Masuccio, so the entry keeps 29 and records the disagreement.",
+      "replacement": "The novella's number was not checked: Skeat (1900, vol. 3, § 24), after Köhler, gives it as no. 49, against no. 29 here.",
+      "settle_with": "An edition of Masuccio's Novellino (for example Settembrini's, Naples 1874) or Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.reeve.gombert",
+      "outcome": "added",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 26",
+          "lines": [
+            20847,
+            20848
+          ],
+          "quote": "occurs in another French Fabliau, by Jean de Boves, entitled De Gombert et des Deux Clers."
+        }
+      ],
+      "finding": "The printed volume names a different author. The entry keeps Jean Bodel, as in the cited modern notes, and records the disagreement.",
+      "replacement": "The attribution was not checked: Skeat (1900, vol. 3, § 26) names the author as Jean de Boves, against Jean Bodel here.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.reeve.decameron-9-6",
+      "uncertainty": "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 26",
+          "lines": [
+            20828,
+            20830
+          ],
+          "quote": "This story resembles one which occurs in Boccaccio's Decamerone, Day 9, Nov. 6; but this only proves that both are derived from a common source"
+        }
+      ],
+      "finding": "Skeat confirms the novella's number and treats it as an analogue, not a source.",
+      "settle_with": "A dispute needs both sides in print. Skeat (vol. 3) gives one side only and denies that Chaucer read the Decameron; the other side is in the modern notes. Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.reeve.bispel-twee-clerken",
+      "uncertainty": "This analogue and its date were recorded from the compiler's knowledge of the modern collections and were not checked against the cited notes.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 26",
+          "lines": [
+            20878,
+            20878
+          ],
+          "quote": "Besides these, two German versions of the story occur in MSS."
+        }
+      ],
+      "finding": "Skeat's account lists French, Italian, English, German and Latin versions but not the Middle Dutch one.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.cook.notes[1]",
+      "uncertainty": "The number of manuscripts that carry Gamelyn was not checked and is not given.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 29",
+          "lines": [
+            20928,
+            20929
+          ],
+          "quote": "This Tale is, of course, not Chaucer's, and is never found in MSS. of the A-type"
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 29",
+          "lines": [
+            20940,
+            20941
+          ],
+          "quote": "As the Tale is found in several of the MSS., I have printed it in the Appendix to vol. iv."
+        }
+      ],
+      "finding": "Skeat confirms that Gamelyn is not Chaucer's and is absent from the A-type manuscripts, but says only 'several of the MSS.'; his list of manuscripts notes Gamelyn one by one and gives no total.",
+      "settle_with": "John M. Manly and Edith Rickert, The Text of the Canterbury Tales, vol. I (Descriptions of the Manuscripts), Chicago, 1940: not a public-domain volume that could be fetched at a pinned URL."
+    },
+    {
+      "target": "sources_analogues:tales.man-of-law.trevet-cronicles",
+      "uncertainty": "The chronicle's date of completion is given as an approximation.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 37",
+          "lines": [
+            21328,
+            21330
+          ],
+          "quote": "Their common original is found in the Life of Constance, as narrated in the Anglo-Norman Chronicle of Nicholas Trivet, written about A.D. 1334."
+        }
+      ],
+      "finding": "Skeat gives the same date, 'about A.D. 1334', and the same relationship (the common original of Chaucer and Gower). The entry now cites him."
+    },
+    {
+      "target": "sources_analogues:tales.man-of-law.gower-constance",
+      "uncertainty": "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, ii. Date and Circumstances, p. xxi",
+          "lines": [
+            1916,
+            1918
+          ],
+          "quote": "in its earliest form bears upon the face of it the date 1390 (Prol. 331 margin)"
+        },
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, p. xxi",
+          "lines": [
+            1918,
+            1919
+          ],
+          "quote": "we have no reason to doubt that this was the year in which it was first completed"
+        },
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, p. xxii",
+          "lines": [
+            1979,
+            1979
+          ],
+          "quote": "scripts of the first recension bear the date 1390 at the place cited"
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 38",
+          "lines": [
+            21469,
+            21469
+          ],
+          "quote": "(_b_) Gower's first edition; ab. 1382-5."
+        }
+      ],
+      "finding": "Macaulay's edition confirms 1390 as the date of the first recension. Skeat (vol. 3, § 38) follows Pauli and dates Gower's first edition 'ab. 1382-5'; Macaulay rejects that dating by name (Pauli, Hales) on the evidence of the dated manuscripts, so the entry keeps c. 1390."
+    },
+    {
+      "target": "sources_analogues:tales.man-of-law.gower-constance",
+      "uncertainty": "Reading MLI.77-85 as aimed at Gower is a scholarly interpretation, not something the text states.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 38",
+          "lines": [
+            21487,
+            21489
+          ],
+          "quote": "perhaps we may here see some reason for the seemingly undue asperity with which, in his revised edition, he refers to Gower's performance; see B 77-89, and the notes."
+        }
+      ],
+      "finding": "The reading is now attributed: Skeat reads B 77-89 (MLI.77-89 in the corpus) as aimed at Gower. The corpus-evidence note names him."
+    },
+    {
+      "target": "sources_analogues:tales.man-of-law.de-miseria-ml",
+      "uncertainty": "Which stanzas of the Tale draw on the De miseria was not checked line by line and none are listed.",
+      "outcome": "corrected",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 36",
+          "lines": [
+            21294,
+            21295
+          ],
+          "quote": "It thus becomes evident that this Prologue is closely related to the inserted stanzas in B 421-7, 771-7, 925-31, and 1135-41."
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, footnote 107",
+          "lines": [
+            25601,
+            25603
+          ],
+          "quote": "All adapted from his early work, Of the Wretched Engendering of Mankinde; see p. 407. The four stanzas are: B 421-7, 771-7, 925-31, and 1135-41."
+        }
+      ],
+      "finding": "Skeat lists the four stanzas of the Tale adapted from the De miseria. The entry's locator now names them."
+    },
+    {
+      "target": "sources_analogues:tales.wife-of-bath.rose-vieille",
+      "uncertainty": "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 57",
+          "lines": [
+            22897,
+            22899
+          ],
+          "quote": "such as the Roman de la Rose; Valerius ad Rufinum de non ducenda uxore; and particularly, Hieronymus contra Iouinianum."
+        }
+      ],
+      "finding": "Skeat (quoting Tyrwhitt) confirms the Roman de la Rose among the Prologue's sources but gives no date.",
+      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.wife-of-bath.dissuasio-valerii",
+      "uncertainty": "The decade of composition is approximate.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 57",
+          "lines": [
+            22910,
+            22911
+          ],
+          "quote": "Tanner (from Wood's MS. Coll) attributes it to Walter Map (Bib. Brit., v. MAP)."
+        }
+      ],
+      "finding": "Skeat (quoting Tyrwhitt) confirms the attribution to Walter Map but gives no date.",
+      "settle_with": "M. R. James (ed.), Walter Map, De Nugis Curialium, Anecdota Oxoniensia, Oxford, 1914, Introduction: not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.wife-of-bath.gower-florent",
+      "uncertainty": "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, ii. Date and Circumstances, p. xxi",
+          "lines": [
+            1916,
+            1918
+          ],
+          "quote": "in its earliest form bears upon the face of it the date 1390 (Prol. 331 margin)"
+        },
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, p. xxi",
+          "lines": [
+            1918,
+            1919
+          ],
+          "quote": "we have no reason to doubt that this was the year in which it was first completed"
+        },
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, p. xxii",
+          "lines": [
+            1979,
+            1979
+          ],
+          "quote": "scripts of the first recension bear the date 1390 at the place cited"
+        }
+      ],
+      "finding": "Macaulay's edition confirms 1390 as the date of the first recension. Skeat (vol. 3, § 38) follows Pauli and dates Gower's first edition 'ab. 1382-5'; Macaulay rejects that dating by name (Pauli, Hales) on the evidence of the dated manuscripts, so the entry keeps c. 1390."
+    },
+    {
+      "target": "sources_analogues:tales.wife-of-bath.purgatorio-7",
+      "uncertainty": "The Commedia's dates of composition are approximate.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "None of the pinned volumes dates the Commedia.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.friar.devil-and-advocate",
+      "uncertainty": "Individual versions, their authors and their dates were not checked; the entry records the tale type, not a single text.",
+      "outcome": "corrected",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 60",
+          "lines": [
+            23032,
+            23033
+          ],
+          "quote": "and again in Originals and Analogues, Chaucer Soc., 1872, p. 105, from MS. Cotton, Cleop. D. 8, leaf 110"
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 60",
+          "lines": [
+            23063,
+            23065
+          ],
+          "quote": "It is entitled 'De Aduocato et Diabolo,' and was taken from the printed Promptuarium Exemplorum, compiled in the early part of the fifteenth century."
+        }
+      ],
+      "finding": "Skeat names two versions: the Latin narratio in MS. Cotton Cleopatra D. viii, and 'De Aduocato et Diabolo' from Herolt's Promptuarium Exemplorum. The entry's note now names them; the narrower uncertainty that remains is about their dates.",
+      "replacement": "The dates of the two versions Skeat names were not checked beyond his statement that the Promptuarium was compiled early in the fifteenth century; the entry still records the tale type, not a single text.",
+      "settle_with": "F. J. Furnivall, E. Brock and W. A. Clouston (eds.), Originals and Analogues of Some of Chaucer's Canterbury Tales (Chaucer Society, 1872-1887), pp. 105-106: public domain, not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.summoner.vescie-a-prestre",
+      "uncertainty": "The date is approximate.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 62",
+          "lines": [
+            23094,
+            23096
+          ],
+          "quote": "It is entitled Li Dis de la Vescie a Prestre, the Story of the Priest's Bladder, and was written by Jakes de Basiu, or Baisieux."
+        }
+      ],
+      "finding": "Skeat confirms the attribution but gives no date.",
+      "settle_with": "Originals and Analogues (Chaucer Society, 1875), p. 137, or Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.summoner.cistercian-vision",
+      "uncertainty": "The exact chapter of the Dialogus and the date were not checked.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Summoner's Tale (vol. 3, § 62) does not mention the vision.",
+      "settle_with": "Joseph Strange (ed.), Caesarius of Heisterbach, Dialogus miraculorum, Cologne, 1851: public domain, not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.summoner.cistercian-vision",
+      "uncertainty": "The parody reading is a scholarly interpretation.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "No pinned volume makes the reading, so it cannot be attributed to a named scholar here.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.clerk.livre-griseldis",
+      "uncertainty": "The French translation's date is approximate.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat (vol. 3, § 64) knew the Ménagier's French prose version but not Le Livre Griseldis as a source; it was identified later.",
+      "settle_with": "J. Burke Severs, The Literary Relationships of Chaucer's Clerkes Tale (New Haven, 1942): in copyright."
+    },
+    {
+      "target": "sources_analogues:tales.clerk.decameron-10-10",
+      "uncertainty": "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 64",
+          "lines": [
+            23159,
+            23160
+          ],
+          "quote": "It is the very last tale--the tenth tale of the tenth day--in the Decamerone, written shortly after the year 1348."
+        }
+      ],
+      "finding": "Skeat confirms the novella's number and that Chaucer followed Petrarch's Latin, not Boccaccio.",
+      "settle_with": "A dispute needs both sides in print. Skeat (vol. 3) gives one side only and denies that Chaucer read the Decameron; the other side is in the modern notes. Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.merchant.decameron-7-9",
+      "uncertainty": "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 66",
+          "lines": [
+            23404,
+            23405
+          ],
+          "quote": "Hence it is evidently the source of the similar story in Boccaccio's Decamerone, Day 7, Nov. 9"
+        }
+      ],
+      "finding": "Skeat confirms the novella's number and derives it from the Comoedia Lydiae, not from Chaucer's source.",
+      "settle_with": "A dispute needs both sides in print. Skeat (vol. 3) gives one side only and denies that Chaucer read the Decameron; the other side is in the modern notes. Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.merchant.comoedia-lydiae",
+      "uncertainty": "The attribution and date were not checked.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 66",
+          "lines": [
+            23399,
+            23400
+          ],
+          "quote": "A third Latin 'Pear-tree' story occurs in the Comoedia Lydiae, by Matthieu de Vendôme"
+        }
+      ],
+      "finding": "The printed volume names a different author. The entry keeps the attribution of the cited modern notes and records the disagreement.",
+      "replacement": "The attribution and date were not checked: Skeat (1900, vol. 3, § 66) gives the poem to Matthew of Vendôme, against the attribution to Arnulf of Orléans here.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.merchant.miroir-de-mariage",
+      "uncertainty": "The date range is approximate.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Merchant's Tale (vol. 3, § 66) does not mention Deschamps.",
+      "settle_with": "Gaston Raynaud (ed.), Œuvres complètes d'Eustache Deschamps, vol. XI (Société des anciens textes français, 1903), Introduction: not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.merchant.de-raptu-proserpinae",
+      "uncertainty": "How far Chaucer used Claudian beyond naming him was not checked; the entry is marked disputed for that reason.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Merchant's Tale (vol. 3, § 66) does not discuss Claudian.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.squire.meliacin",
+      "uncertainty": "The date and its listing in the cited notes were not checked.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Squire's Tale (vol. 3, § 68) discusses Cléomadès but not Méliacin.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.squire.cleomades",
+      "outcome": "added",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 68",
+          "lines": [
+            23967,
+            23968
+          ],
+          "quote": "was written by a poet named Adenet surnamed le Roi, a native of Brabant, between the years 1275 and 1283"
+        }
+      ],
+      "finding": "The printed volume confirms the author and gives an earlier date range. The entry keeps c. 1285 and records the disagreement.",
+      "replacement": "The date was not checked: Skeat (1900, vol. 3, § 68), after Keightley, dates the poem between 1275 and 1283, against c. 1285 here.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.franklin.filocolo-4",
+      "uncertainty": "That Chaucer used the Filocolo rather than a lost intermediary is the majority view, not a certainty.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 71",
+          "lines": [
+            24138,
+            24139
+          ],
+          "quote": "a fact which shews at once that Chaucer did not adopt the story from the Italian, as some have inconsiderately assumed."
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, footnote 160",
+          "lines": [
+            25775,
+            25776
+          ],
+          "quote": "It had previously appeared in the fifth book of his Philocopo, a juvenile work."
+        }
+      ],
+      "finding": "The printed volume takes the minority side. That confirms the claim is disputed, and the uncertainty now records Skeat's view and his book number.",
+      "replacement": "That Chaucer used the Filocolo rather than a lost intermediary is the majority view, not a certainty: Skeat (1900, vol. 3, § 71) held that Chaucer took the story from a Breton lay and not from the Italian, and placed it in the fifth book of the Philocopo.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.franklin.decameron-10-5",
+      "uncertainty": "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 71",
+          "lines": [
+            24139,
+            24140
+          ],
+          "quote": "It must be said once more, that Chaucer does not seem to have read the Decamerone."
+        }
+      ],
+      "finding": "Skeat gives one side of the dispute: Chaucer did not read the Decameron.",
+      "settle_with": "A dispute needs both sides in print. Skeat (vol. 3) gives one side only and denies that Chaucer read the Decameron; the other side is in the modern notes. Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.physician.rose-virginia",
+      "uncertainty": "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 53",
+          "lines": [
+            22432,
+            22433
+          ],
+          "quote": "Although he appeals to Livy as his author, he really follows the account in Le Roman de la Rose, ll. 5613-82"
+        }
+      ],
+      "finding": "Skeat confirms the Roman de la Rose as the source, but gives no date.",
+      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.physician.livy-3",
+      "uncertainty": "The date of Book III is approximate.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 53",
+          "lines": [
+            22525,
+            22526
+          ],
+          "quote": "It is to be regretted that Chaucer was unacquainted with Livy's version"
+        }
+      ],
+      "finding": "Skeat denies that Chaucer used Livy, which supports the entry's 'disputed'; he gives no date for Book III.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.physician.gower-virginia",
+      "uncertainty": "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, ii. Date and Circumstances, p. xxi",
+          "lines": [
+            1916,
+            1918
+          ],
+          "quote": "in its earliest form bears upon the face of it the date 1390 (Prol. 331 margin)"
+        },
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, p. xxi",
+          "lines": [
+            1918,
+            1919
+          ],
+          "quote": "we have no reason to doubt that this was the year in which it was first completed"
+        },
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, p. xxii",
+          "lines": [
+            1979,
+            1979
+          ],
+          "quote": "scripts of the first recension bear the date 1390 at the place cited"
+        }
+      ],
+      "finding": "Macaulay's edition confirms 1390 as the date of the first recension. Skeat (vol. 3, § 38) follows Pauli and dates Gower's first edition 'ab. 1382-5'; Macaulay rejects that dating by name (Pauli, Hales) on the evidence of the dated manuscripts, so the entry keeps c. 1390."
+    },
+    {
+      "target": "sources_analogues:tales.pardoner.rose-faus-semblant",
+      "uncertainty": "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "None of the pinned volumes dates Jean de Meun's continuation.",
+      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.pardoner.novellino-treasure",
+      "uncertainty": "The novella's number differs between editions and is not given.",
+      "outcome": "corrected",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 56",
+          "lines": [
+            22608,
+            22609
+          ],
+          "quote": "the former is from the edition of 1525, with the title Le Ciento Novelle Antike, where it appears as Nov. lxxxiii."
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 56",
+          "lines": [
+            22623,
+            22624
+          ],
+          "quote": "The other version is from the edition of 1572, entitled Libro di Novelle, et di bel Parlar Gentile; where it is Nov. lxxxii."
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 56 (quoting Dunlop)",
+          "lines": [
+            22598,
+            22599
+          ],
+          "quote": "The collection was made towards the end of the thirteenth century"
+        }
+      ],
+      "finding": "Skeat gives the number in two editions: Nov. lxxxiii in Le Ciento Novelle Antike (1525) and Nov. lxxxii in the Libro di Novelle (1572), the closer version. He also confirms the late thirteenth-century date. The entry now gives both numbers."
+    },
+    {
+      "target": "sources_analogues:tales.shipman.decameron-8-1",
+      "uncertainty": "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 40",
+          "lines": [
+            21837,
+            21838
+          ],
+          "quote": "It is not at all likely that Chaucer took this from the Decamerone, which he seems never to have read."
+        }
+      ],
+      "finding": "Skeat confirms the novella (Day 8, Nov. 1) and gives one side of the dispute.",
+      "settle_with": "A dispute needs both sides in print. Skeat (vol. 3) gives one side only and denies that Chaucer read the Decameron; the other side is in the modern notes. Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.shipman.decameron-8-2",
+      "uncertainty": "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Shipman's Tale (vol. 3, § 40) names Day 8, Nov. 1 only.",
+      "settle_with": "A dispute needs both sides in print. Skeat (vol. 3) gives one side only and denies that Chaucer read the Decameron; the other side is in the modern notes. Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.prioress.miracle-boy-singer",
+      "uncertainty": "Individual versions were not checked; the entry records the tale type.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "The versions were not checked one by one in this pass.",
+      "settle_with": "Originals and Analogues (Chaucer Society, 1872-1887), which prints versions of the miracle: public domain, not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.prioress.paradiso-33-prioress",
+      "uncertainty": "Whether the Prioress's Prologue draws on Dante is not settled.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Prioress's Tale (vol. 3, § 42) does not raise Dante.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.sir-thopas.libeaus-desconus",
+      "uncertainty": "The attribution to Thomas Chestre is not certain.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "None of the pinned volumes discusses the attribution.",
+      "settle_with": "Max Kaluza (ed.), Libeaus Desconus (Altenglische Bibliothek 5, Leipzig, 1890), Introduction: public domain, not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.sir-thopas.auchinleck-ms",
+      "uncertainty": "Whether Chaucer read this manuscript is not established.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "The question was raised after every public-domain volume.",
+      "settle_with": "Laura Hibbard Loomis, 'Chaucer and the Auchinleck MS' (1940): in copyright."
+    },
+    {
+      "target": "sources_analogues:tales.melibee.livre-de-mellibee",
+      "uncertainty": "Renaud's date is given only as after 1336.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 46",
+          "lines": [
+            22068,
+            22070
+          ],
+          "quote": "Le Livre de Melibee is likewise not an original work, but an adaptation, with some omissions and alterations, probably made by Jean de Meun"
+        }
+      ],
+      "finding": "The printed volume confirms the French Livre as Chaucer's source but names a different translator. The entry keeps Renaud de Louens and records the disagreement.",
+      "replacement": "Renaud's date is given only as after 1336. Skeat (1900, vol. 3, § 46) attributes the French version to Jean de Meun ('probably'); the attribution to Renaud de Louens is the cited modern notes'.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.monk.de-casibus",
+      "uncertainty": "The heading is not in every manuscript.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol4",
+          "locator": "B 3181, heading and footnote",
+          "lines": [
+            12006,
+            12006
+          ],
+          "quote": "HEADING. _From_ E. (E. Heere). 3188. E. Pt. of; _rest_ by."
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 48",
+          "lines": [
+            22110,
+            22112
+          ],
+          "quote": "It is formed on the model of Boccaccio's book De Casibus Virorum Illustrium, the title of which is actually retained in the rubric printed at p. 244 of vol. iv."
+        }
+      ],
+      "finding": "Skeat prints the heading from Ellesmere and does not say which other manuscripts have it.",
+      "settle_with": "The Six-Text Print (Chaucer Society), Group B, at the head of the Monk's Tale: public domain, not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.monk.rose-monk",
+      "uncertainty": "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 48",
+          "lines": [
+            22188,
+            22189
+          ],
+          "quote": "since the stories of Nero and Croesus are both taken from the Romaunt of the Rose"
+        }
+      ],
+      "finding": "Skeat confirms the Roman de la Rose as the source of Nero and Croesus, but gives no date.",
+      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.nuns-priest.renart-branch-2",
+      "uncertainty": "The branch's date is approximate.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 50",
+          "lines": [
+            22259,
+            22260
+          ],
+          "quote": "An early version of the Tale occurs in a short fable by Marie de France, afterwards amplified in the old French Roman du Renart."
+        }
+      ],
+      "finding": "Skeat confirms the Roman de Renart and Marie's fable as versions but dates neither.",
+      "settle_with": "Ernest Martin (ed.), Le Roman de Renart (Strasbourg, 1882-1887), Introduction: public domain, not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.nuns-priest.renart-le-contrefait",
+      "uncertainty": "The date range and authorship are approximate.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Nun's Priest's Tale (vol. 3, § 50) does not mention Renart le Contrefait.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.nuns-priest.reinhart-fuchs",
+      "uncertainty": "The date is approximate.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Nun's Priest's Tale (vol. 3, § 50) does not mention Reinhart Fuchs.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.second-nun.passio-caeciliae",
+      "uncertainty": "The dating of the Passio and the identity of the abridgement were not checked.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 72",
+          "lines": [
+            24351,
+            24352
+          ],
+          "quote": "his translation better agrees with another Latin Life of St. Cecilia, derived from Simeon Metaphrastes."
+        }
+      ],
+      "finding": "The printed volume confirms a second Latin source besides the Legenda aurea but identifies it differently. The entry keeps the identification of the cited modern study and records the disagreement.",
+      "replacement": "The dating of the Passio and the identity of the abridgement were not checked: Skeat (1900, vol. 3, § 72), after Kölbing, identifies Chaucer's second Latin source as a life of St Cecilia derived from Simeon Metaphrastes.",
+      "settle_with": "Sherry L. Reames, 'The Sources of Chaucer's \"Second Nun's Tale\"', Modern Philology 76 (1978): in copyright."
+    },
+    {
+      "target": "sources_analogues:tales.canons-yeoman.arnaldus-rosarium",
+      "uncertainty": "Attribution, title and date of the treatise are all uncertain.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol5",
+          "locator": "note to G 1429",
+          "lines": [
+            24954,
+            24955
+          ],
+          "quote": "_Rosarie_, i. e. Rosarium Philosophorum, the name of a treatise on alchemy by Arnoldus de Villa Nova; Theat. Chem. iv. 514."
+        },
+        {
+          "volume": "skeat-1900-vol5",
+          "locator": "note to G 1428",
+          "lines": [
+            24936,
+            24936
+          ],
+          "quote": "born about A. D. 1235, died A. D. 1314."
+        }
+      ],
+      "finding": "Skeat identifies the Rosarie as the Rosarium Philosophorum printed under Arnold's name in the Theatrum Chemicum, and gives Arnold's dates. That is one editor's identification of a treatise whose attribution is still questioned, so the uncertainty stays.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.canons-yeoman.senior-tabula",
+      "uncertainty": "The date of the Latin translation was not checked.",
+      "outcome": "kept",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol5",
+          "locator": "note to G 1450 (quoting Tyrwhitt)",
+          "lines": [
+            25013,
+            25014
+          ],
+          "quote": "under this title, Senioris Zadith fil. Hamuelis Tabula Chemica."
+        }
+      ],
+      "finding": "Skeat (quoting Tyrwhitt) confirms the identification but does not date the translation.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.manciple.ovide-moralise",
+      "uncertainty": "The date is approximate.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Manciple's Tale (vol. 3, § 75) does not mention the Ovide moralisé.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+    },
+    {
+      "target": "sources_analogues:tales.manciple.gower-phebus",
+      "uncertainty": "The Confessio Amantis was revised over several years; c. 1390 is the usual date of the first recension.",
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, ii. Date and Circumstances, p. xxi",
+          "lines": [
+            1916,
+            1918
+          ],
+          "quote": "in its earliest form bears upon the face of it the date 1390 (Prol. 331 margin)"
+        },
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, p. xxi",
+          "lines": [
+            1918,
+            1919
+          ],
+          "quote": "we have no reason to doubt that this was the year in which it was first completed"
+        },
+        {
+          "volume": "macaulay-1900",
+          "locator": "Introduction, p. xxii",
+          "lines": [
+            1979,
+            1979
+          ],
+          "quote": "scripts of the first recension bear the date 1390 at the place cited"
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 75",
+          "lines": [
+            24877,
+            24877
+          ],
+          "quote": "Gower's story is in his Confessio Amantis, bk. iii"
+        }
+      ],
+      "finding": "Macaulay's edition confirms 1390 as the date of the first recension. Skeat (vol. 3, § 38) follows Pauli and dates Gower's first edition 'ab. 1382-5'; Macaulay rejects that dating by name (Pauli, Hales) on the evidence of the dated manuscripts, so the entry keeps c. 1390."
+    },
+    {
+      "target": "sources_analogues:tales.manciple.voir-dit",
+      "uncertainty": "The date is approximate.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "Skeat's account of the Manciple's Tale (vol. 3, § 75) does not mention Machaut.",
+      "settle_with": "Paulin Paris (ed.), Le Livre du Voir-Dit de Guillaume de Machaut (Société des bibliophiles françois, 1875), Introduction: public domain, not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.parson.summa-de-paenitentia",
+      "uncertainty": "The date range is approximate.",
+      "outcome": "kept",
+      "evidence": [],
+      "finding": "None of the pinned volumes dates Raymond's Summa.",
+      "settle_with": "Kate O. Petersen, The Sources of the Parson's Tale (Boston, 1901): public domain, not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.parson.notes[0]",
+      "outcome": "added",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 77",
+          "lines": [
+            24929,
+            24932
+          ],
+          "quote": "It is now known that this Tale is little else than an adaptation (with alterations, omissions, and additions, as usual with Chaucer) of a French treatise by Frère Lorens, entitled La Somme des Vices et des Vertus, written in 1279."
+        }
+      ],
+      "finding": "The printed volume, which predates Petersen (1901), gives a different source. The note keeps the later view and records Skeat's.",
+      "replacement": "Skeat (1900, vol. 3, § 77), before Petersen's study, took the tale to be an adaptation of Frère Lorens's Somme des Vices et des Vertus (1279); the compilation view here is Petersen's and the cited notes'.",
+      "settle_with": "Kate O. Petersen, The Sources of the Parson's Tale (Boston, 1901): public domain, not fetched in this pass."
+    },
+    {
+      "target": "sources_analogues:tales.cook.ayenbite-rotten-apple",
+      "outcome": "new-entry",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol5",
+          "locator": "note to A 4406",
+          "lines": [
+            8224,
+            8225
+          ],
+          "quote": "In Hazlitt's Proverbs we find; 'The rotten apple injures its neighbour.' Cf. G. 964."
+        },
+        {
+          "volume": "skeat-1900-vol5",
+          "locator": "note to A 4406",
+          "lines": [
+            8227,
+            8228
+          ],
+          "quote": "In the Ayenbite of Inwyt, p. 205, we are bidden to avoid bad company, because a rotten apple rots the sound ones, if left among them."
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Notes to the Legend of Good Women, Prologue, note to l. 69 (quoting Skeat's note to Piers Plowman)",
+          "lines": [
+            15666,
+            15667
+          ],
+          "quote": "the Kentish Ayenbite of Inwyt, ed. Morris, p. 269; written A.D. 1340."
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 77",
+          "lines": [
+            24932,
+            24933
+          ],
+          "quote": "The English work by Dan Michel of Northgate, usually known by the title of The Ayenbite of Inwyt"
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 28",
+          "lines": [
+            20914,
+            20915
+          ],
+          "quote": "This Tale, as found in all the MSS., is a mere fragment, extending to only 58 lines"
+        }
+      ],
+      "finding": "The Cook's Tale had no entry. Skeat's note to A 4406 gives the Ayenbite of Inwyt (1340, Kentish) as an earlier English use of the Cook's rotten-apple proverb (CkT.4406-4407). It is recorded as an analogue of those two lines, not of the story: the tale's note still says no source or analogue of the story is known, and now cites Skeat for the 58 lines. The author is named in Skeat's account of the Parson's Tale."
+    }
+  ]
+}
