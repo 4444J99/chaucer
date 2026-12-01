@@ -1006,18 +1006,22 @@ def _cmd_course(args: argparse.Namespace) -> int:
     try:
         seed = glossary_mod.load_seed(Path(args.seed)) if args.seed else None
         lexicon = _load_lexicon(args.lexicon)
-        course = course_mod.build(args.corpus, args.report, lexicon, seed, args.max_lines)
+        spec = course_mod.text_spec(args.text)
+        output = args.output or spec.output
+        course = course_mod.build(
+            args.corpus, args.report, lexicon, seed, args.max_lines, text=args.text
+        )
         if args.format == "json":
             _emit(course_mod.dumps(course), None)
             return 0
-        course_mod.write(course_mod.render(course, lexicon), args.output)
+        course_mod.write(course_mod.render(course, lexicon), output)
     except (OSError, ValueError, KeyError) as exc:
         print(f"course: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     t = course["totals"]
     print(
         f"course: {t['lessons']} lessons over {t['lines']} lines, {t['questions']} questions; "
-        f"wrote {args.output}"
+        f"wrote {output}"
     )
     return 0
 
@@ -1777,12 +1781,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     co = sub.add_parser(
         "course",
-        help="a graded reading course through the General Prologue: printable lessons with new "
-        "words, pronunciation and metrical points, and self-check questions",
+        help="a graded reading course through the General Prologue or the Knight's Tale: "
+        "printable lessons with new words, pronunciation and metrical points, and self-check "
+        "questions",
     )
-    co.add_argument("--corpus", default=course_mod.DEFAULT_CORPUS, help="General Prologue corpus")
-    co.add_argument("--report", default=course_mod.DEFAULT_REPORT, help="its scansion report")
-    co.add_argument("--output", "-o", default=course_mod.DEFAULT_OUTPUT, help="output directory")
+    co.add_argument(
+        "--text",
+        choices=list(course_mod.TEXTS),
+        default=course_mod.TEXT_ID,
+        help="gp: the General Prologue (corpus/course/); knt: the Knight's Tale, continuing the "
+        "GP course (corpus/course/knt/) (default: gp)",
+    )
+    co.add_argument("--corpus", help="the text's corpus (default: its committed file)")
+    co.add_argument("--report", help="its scansion report (default: the committed report)")
+    co.add_argument("--output", "-o", help="output directory (default: the text's course dir)")
     co.add_argument(
         "--max-lines",
         type=int,

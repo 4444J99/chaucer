@@ -1,15 +1,20 @@
-"""A graded reading course through the General Prologue, generated from the project's data.
+"""A graded reading course through the General Prologue and the Knight's Tale, generated from
+the project's data.
 
-:func:`build` splits the General Prologue into short passages and makes one lesson of each, in
-the order of the poem, so that the course covers every line exactly once. Passages follow the
-pilgrim portraits recorded in ``src/chaucer/data/reconstruction.json`` (the narrative between
-them makes passages of its own); a passage longer than :data:`MAX_LINES` is cut at the end of a
-sentence nearest an even split, falling back to the end of a couplet. Each lesson holds:
+:func:`build` splits a text (:data:`TEXTS`) into short passages and makes one lesson of each, in
+the order of the poem, so that the course covers every line exactly once. In the General
+Prologue the passages follow the pilgrim portraits recorded in
+``src/chaucer/data/reconstruction.json`` (the narrative between them makes passages of its own);
+in the Knight's Tale they follow Skeat's four parts (:data:`KNT_PARTS`). A passage longer than
+:data:`MAX_LINES` is cut at the end of a sentence that closes a rhyme pair nearest an even split,
+falling back to the end of a couplet. The Knight's Tale course continues the General Prologue
+course: every word form, pronunciation rule and metrical feature the General Prologue uses counts
+as met, so its lessons introduce only what is new after it. Each lesson holds:
 
 - the passage, every line with its final -e marked as the validator reads it and its IPA from
-  the cited pronunciation rules (the same IPA as ``corpus/ipa/gp.tsv``);
+  the cited pronunciation rules (the same IPA as ``corpus/ipa/gp.tsv`` and ``knt.tsv``);
 - the **new words**: every word form of the passage that no earlier lesson used, by frequency in
-  the whole General Prologue (the frequency list of ``chaucer vocabulary``), with the glossary's
+  the whole text (the frequency list of ``chaucer vocabulary``), with the glossary's
   lemma, part of speech and gloss where the seed is sure of them and *needs verification*
   otherwise; nothing is guessed;
 - the **pronunciation points**: every rule of :mod:`chaucer.pronunciation` that the passage uses
@@ -26,7 +31,8 @@ sentence nearest an even split, falling back to the end of a couplet. Each lesso
 Everything is computed from the corpus file, the seed glossary, the lexicon, the pronunciation
 rules, the rhyme pairing and the committed scansion report; the output has no timestamps, so the
 same input gives the same bytes. :func:`write` writes ``index.html``, one printable page per
-lesson and ``course.json``.
+lesson and ``course.json``: the General Prologue course in ``corpus/course/``, the Knight's Tale
+course in ``corpus/course/knt/``.
 """
 
 from __future__ import annotations
@@ -40,7 +46,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from importlib import resources
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import quote
 
@@ -104,6 +110,68 @@ _KIND_TEXT = {
 
 class CourseError(ValueError):
     """Raised when the course cannot be built from the data."""
+
+
+# Skeat's four parts of the Knight's Tale: (first line, title). He closes each part with a
+# rubric, "EXPLICIT PRIMA PARS.   SEQUITUR PARS SECUNDA." before A 1355, "EXPLICIT SECUNDA PARS.
+# SEQUITUR PARS TERCIA." before A 1881 and "EXPLICIT TERCIA PARS.   SEQUITUR PARS QUARTA." before
+# A 2483 (Skeat, vol. 4, 1900, read in Project Gutenberg #22120, file 22120-8.txt, the SHA-256
+# the corpus header records; the extraction drops the rubrics).
+KNT_PARTS: tuple[tuple[str, str], ...] = (
+    ("KnT.859", "Part One"),
+    ("KnT.1355", "Part Two"),
+    ("KnT.1881", "Part Three"),
+    ("KnT.2483", "Part Four"),
+)
+KNT_PARTS_SOURCE = (
+    "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, 2nd ed., 1900: the "
+    "rubrics EXPLICIT PRIMA PARS, SECUNDA PARS and TERCIA PARS before A 1355, A 1881 and A 2483 "
+    "(read in Project Gutenberg #22120, 22120-8.txt)"
+)
+
+
+@dataclass(frozen=True)
+class CourseText:
+    """A text with a course: where its data is, how it is named and what it continues."""
+
+    id: str
+    name: str  # as in a sentence: "the General Prologue"
+    short: str  # a column heading: "In the GP"
+    corpus: str
+    report: str
+    output: str
+    reader: str  # the reader page, relative to the output directory
+    parts: tuple[tuple[str, str], ...] = ()  # (first ref, title); empty: the GP portraits
+    after: tuple[str, ...] = ()  # courses whose words, rules and features count as met
+
+    @property
+    def title(self) -> str:
+        """The name at the start of a sentence."""
+        return self.name[0].upper() + self.name[1:]
+
+
+TEXTS: dict[str, CourseText] = {
+    "gp": CourseText(
+        id="gp",
+        name="the General Prologue",
+        short="GP",
+        corpus=DEFAULT_CORPUS,
+        report=DEFAULT_REPORT,
+        output=DEFAULT_OUTPUT,
+        reader="../reader/gp.html",
+    ),
+    "knt": CourseText(
+        id="knt",
+        name="the Knight's Tale",
+        short="KnT",
+        corpus="corpus/chaucer_knt_skeat.txt",
+        report="corpus/chaucer_knt_skeat.report.json",
+        output="corpus/course/knt",
+        reader="../../reader/knt.html",
+        parts=KNT_PARTS,
+        after=("gp",),
+    ),
+}
 
 
 @dataclass(frozen=True)
@@ -215,18 +283,96 @@ def _cut(
     ]
 
 
+def _cut_at_sentences(
+    passage: Passage, ends: set[int], sentence_ends: set[int], max_lines: int
+) -> list[Passage] | None:
+    """``passage`` cut at closes of rhyme pairs (``ends``) into parts of :data:`MIN_LINES` to
+    ``max_lines`` lines, with as few cuts as can be outside a sentence end, then as few parts as
+    that allows, then as even as they can be (least squared distance from an even split, the
+    earlier cut on a tie); None when no such cutting exists."""
+    n = passage.end - passage.start
+    if n <= max_lines:
+        return [passage]
+    stops = [*sorted(c for c in ends if passage.start < c < passage.end), passage.end]
+
+    def mid(c: int) -> int:  # a cut that is not at a sentence end
+        return int(c != passage.end and c not in sentence_ends)
+
+    def reach(c: int) -> list[int]:
+        return [a for a in [passage.start, *stops] if MIN_LINES <= c - a <= max_lines]
+
+    # least (mid-sentence cuts, parts) to reach each stop
+    least: dict[int, tuple[int, int]] = {passage.start: (0, 0)}
+    for c in stops:
+        options = [(least[a][0] + mid(c), least[a][1] + 1) for a in reach(c) if a in least]
+        if options:
+            least[c] = min(options)
+    if passage.end not in least:
+        return None
+    bad, parts = least[passage.end]
+    size = n / parts
+    # best[k][c]: (mid-sentence cuts, cost, previous cut) of the best k parts ending at c
+    best: list[dict[int, tuple[int, float, int]]] = [{passage.start: (0, 0.0, -1)}]
+    for _k in range(parts):
+        step: dict[int, tuple[int, float, int]] = {}
+        for c in stops:
+            options = [
+                (b + mid(c), cost + (c - a - size) ** 2, a)
+                for a in reach(c)
+                if a in best[-1]
+                for b, cost, _prev in [best[-1][a]]
+            ]
+            if options:
+                step[c] = min(options)
+        best.append(step)
+    if best[-1][passage.end][0] != bad:  # pragma: no cover - the counts above guarantee it
+        raise CourseError(f"{passage.title}: cutting failed")
+    cuts = [passage.end]
+    for k in range(parts, 0, -1):
+        cuts.append(best[k][cuts[-1]][2])
+    cuts.reverse()
+    return [
+        Passage(f"{passage.title} ({k + 1} of {parts})", a, b)
+        for k, (a, b) in enumerate(itertools.pairwise(cuts))
+    ]
+
+
+def part_spans(lines: list[CorpusLine], parts: tuple[tuple[str, str], ...]) -> list[Passage]:
+    """One span per part, from its first line to the line before the next part's."""
+    index = {line.ref: i for i, line in enumerate(lines)}
+    starts: list[int] = []
+    for ref, title in parts:
+        if ref not in index:
+            raise CourseError(f"part {title!r}: {ref} not in the text")
+        starts.append(index[ref])
+    if not starts or starts[0] != 0 or starts != sorted(set(starts)):
+        raise CourseError("the parts must start at the first line and follow in order")
+    ends = [*starts[1:], len(lines)]
+    return [Passage(t, a, b) for (_r, t), a, b in zip(parts, starts, ends, strict=True)]
+
+
 def passages(
-    lines: list[CorpusLine], portraits: list[dict[str, Any]], max_lines: int = MAX_LINES
+    lines: list[CorpusLine],
+    portraits: list[dict[str, Any]],
+    max_lines: int = MAX_LINES,
+    parts: tuple[tuple[str, str], ...] = (),
 ) -> list[Passage]:
-    """The course's passages: the portraits and the narrative between them, cut to size."""
+    """The course's passages, cut to size: the ``parts`` when given, each cut at closes of rhyme
+    pairs with as few cuts outside a sentence end as ``max_lines`` allows; else the portraits and
+    the narrative between them, cut nearest an even split."""
     if max_lines < MIN_LINES:
         raise CourseError(f"max_lines must be at least {MIN_LINES}")
     seconds = {b.ref for _a, b in rhyme_pairs(lines)}
     pair_ends = {i + 1 for i, line in enumerate(lines) if line.ref in seconds}
     sentence_ends = {i + 1 for i, line in enumerate(lines) if SENTENCE_END.search(line.text)}
     out: list[Passage] = []
-    for p in _spans(lines, portraits):
-        out += _cut(p, pair_ends, sentence_ends, max_lines)
+    if not parts:
+        for p in _spans(lines, portraits):
+            out += _cut(p, pair_ends, sentence_ends, max_lines)
+        return out
+    for p in part_spans(lines, parts):
+        sentences = _cut_at_sentences(p, pair_ends, sentence_ends, max_lines)
+        out += sentences or _cut(p, pair_ends, sentence_ends, max_lines)
     return out
 
 
@@ -254,15 +400,39 @@ def _report_lines(report: dict[str, Any], lines: list[CorpusLine]) -> dict[str, 
     return rows
 
 
+def met_in(course: dict[str, Any]) -> tuple[set[str], set[str], set[str]]:
+    """The word forms, pronunciation rules and metrical features ``course`` introduces."""
+    lessons = course["lessons"]
+    return (
+        {w["form"] for x in lessons for w in x["words"]["new"]},
+        {r["id"] for x in lessons for r in x["pronunciation"]["new_rules"]},
+        {f["feature"] for x in lessons for f in x["metre"]["new_features"]},
+    )
+
+
+def text_spec(text: str) -> CourseText:
+    """The :class:`CourseText` named ``text``."""
+    if text not in TEXTS:
+        raise CourseError(f"no course for {text!r}; choose from {', '.join(TEXTS)}")
+    return TEXTS[text]
+
+
 def build(
-    corpus_path: Path | str = DEFAULT_CORPUS,
-    report_path: Path | str = DEFAULT_REPORT,
+    corpus_path: Path | str | None = None,
+    report_path: Path | str | None = None,
     lexicon: Lexicon | None = None,
     seed: dict[str, glossary_mod.Gloss] | None = None,
     max_lines: int = MAX_LINES,
+    text: str = TEXT_ID,
+    root: Path | str = ".",
 ) -> dict[str, Any]:
-    """The whole course as data (see the module docstring)."""
-    corpus_path, report_path = Path(corpus_path), Path(report_path)
+    """The whole course through ``text`` as data (see the module docstring). Paths default to
+    the text's committed files under ``root``; a course that continues another builds that one
+    from its committed files under ``root`` to know what was met there."""
+    spec = text_spec(text)
+    root = Path(root)
+    corpus_path = Path(corpus_path) if corpus_path is not None else root / spec.corpus
+    report_path = Path(report_path) if report_path is not None else root / spec.report
     data = corpus_path.read_bytes()
     lines = parse_corpus(data, corpus_path.stem)
     if not lines:
@@ -273,17 +443,27 @@ def build(
     rows = _report_lines(report, lines)
     lex = merge(lexicon)
     seed = glossary_mod.load_seed() if seed is None else seed
-    gloss = glossary_mod.build([(TEXT_ID, lines)], seed)
+    gloss = glossary_mod.build([(spec.id, lines)], seed)
     entries = {e["form"]: e for e in gloss["entries"]}
     ipa_lines = pron_mod.transcribe_text(lines, [], lex)
-    rhymes = rhyme_mod.build([(TEXT_ID, lines)], lex)["pairs"]
+    rhymes = rhyme_mod.build([(spec.id, lines)], lex)["pairs"]
     rhyme_by_ref = {p["a"]["ref"]: p for p in rhymes}
     scans = [scan_line(line.text, lex) for line in lines]
-    chosen = passages(lines, load_portraits(), max_lines)
+    chosen = passages(lines, [] if spec.parts else load_portraits(), max_lines, spec.parts)
 
     seen_forms: set[str] = set()
     seen_rules: set[str] = set()
     seen_features: set[str] = set()
+    used_rules: set[str] = set()
+    before: list[dict[str, Any]] = []
+    for prior in spec.after:
+        forms, rules, feats = met_in(build(lexicon=lexicon, seed=seed, text=prior, root=root))
+        before.append(
+            {"text": prior, "forms": len(forms), "rules": len(rules), "features": len(feats)}
+        )
+        seen_forms |= forms
+        seen_rules |= rules
+        seen_features |= feats
     lessons: list[dict[str, Any]] = []
     for number, p in enumerate(chosen, start=1):
         span = range(p.start, p.end)
@@ -428,30 +608,56 @@ def build(
             },
         }
         lesson["questions"] = _questions(
-            lines, span, scans, rows, ipa_lines, new_words, new_rules, pairs, failing
+            lines,
+            span,
+            scans,
+            rows,
+            ipa_lines,
+            new_words,
+            new_rules,
+            pairs,
+            failing,
+            continued=bool(spec.after),
         )
         lessons.append(lesson)
         seen_forms |= set(counts)
         seen_rules |= set(rule_examples)
+        used_rules |= set(rule_examples)
         seen_features |= set(features)
     covered = [r["ref"] for lesson in lessons for r in lesson["lines"]]
     if covered != [line.ref for line in lines]:  # pragma: no cover - guarded by passages()
         raise CourseError("the lessons do not cover every line once, in order")
-    return {
+    course: dict[str, Any] = {
         "schema": SCHEMA,
-        "text": TEXT_ID,
+        "text": spec.id,
         "source": {
             "file": corpus_path.name,
             "sha256": hashlib.sha256(data).hexdigest(),
             "report": report_path.name,
         },
         "max_lines": max_lines,
+    }
+    if spec.parts:
+        course["parts"] = [
+            {"title": t, "start": lines[p.start].ref, "end": lines[p.end - 1].ref}
+            for (_r, t), p in zip(spec.parts, part_spans(lines, spec.parts), strict=True)
+        ]
+        course["parts_source"] = KNT_PARTS_SOURCE
+        last = {lines[p.end - 1].ref for p in part_spans(lines, spec.parts)}
+        course["mid_sentence_cuts"] = [
+            x["end"]
+            for x in lessons
+            if x["end"] not in last and not SENTENCE_END.search(x["lines"][-1]["text"])
+        ]
+    if before:
+        course["continues"] = before
+    return course | {
         "totals": {
             "lessons": len(lessons),
             "lines": len(lines),
             "forms": len(entries),
             "glossed_forms": sum(1 for e in entries.values() if e["status"] == glossary_mod.SEEDED),
-            "rules_used": len(seen_rules),
+            "rules_used": len(used_rules),
             "rules": len(pron_mod.RULES),
             "questions": sum(len(lesson["questions"]) for lesson in lessons),
         },
@@ -471,8 +677,11 @@ def _questions(
     new_rules: list[dict[str, Any]],
     pairs: list[dict[str, Any]],
     failing: list[dict[str, Any]],
+    continued: bool = False,
 ) -> list[dict[str, Any]]:
-    """Self-check questions with answers read off the lesson's data."""
+    """Self-check questions with answers read off the lesson's data. In a course that continues
+    another, where most rules were met before, a passage with no new rule is asked instead for
+    the transcription of its first new word that a rule beyond the lexicon spells out."""
     out: list[dict[str, Any]] = []
 
     def ask(question: str, answer: str, ref: str, source: str) -> None:
@@ -532,14 +741,38 @@ def _questions(
             ex["ref"],
             "pronunciation rules",
         )
+    elif continued:
+        fresh = {w["form"] for w in new_words}
+        for i in span:
+            raw = WORD_RE.findall(lines[i].text)
+            hit = next(
+                (
+                    (token, w)
+                    for token, w in zip(raw, ipa_lines[i].words, strict=True)
+                    if w.word in fresh and set(w.rules) - {"lexicon", "monosyllable"}
+                ),
+                None,
+            )
+            if hit is not None:
+                token, w = hit
+                ask(
+                    f"How is *{token}*, new in {lines[i].ref}, pronounced? Which rules give it?",
+                    f"[{w.ipa}]. Rules: {', '.join(f'`{r}`' for r in w.rules)}.",
+                    lines[i].ref,
+                    "pronunciation rules",
+                )
+                break
     # 6. a rhyme
     if pairs:
         pr = pairs[0]
         ask(
             f"Which word rhymes with *{pr['a']['word']}* ({pr['a']['ref']})? What kind of rhyme "
             "is it?",
-            f"*{pr['b']['word']}* ({pr['b']['ref']}), on [{pr['sound']}]: "
-            f"{_KIND_TEXT[pr['kind']]}.",
+            f"*{pr['b']['word']}* ({pr['b']['ref']})"
+            # the General Prologue course is kept byte for byte; it prints [None] for a pair
+            # the transcription gives no rhyme sound
+            + (f", on [{pr['sound']}]" if pr["sound"] is not None or not continued else "")
+            + f": {_KIND_TEXT[pr['kind']]}.",
             pr["a"]["ref"],
             "rhyme index",
         )
@@ -627,24 +860,27 @@ def lesson_file(number: int) -> str:
     return f"lesson-{number:02d}.html"
 
 
-def _reader(ref: str) -> str:
-    return f"../reader/gp.html#{quote(ref, safe='.')}"
+def _reader(spec: CourseText, ref: str) -> str:
+    return f"{spec.reader}#{quote(ref, safe='.')}"
 
 
 def render_lesson(course: dict[str, Any], number: int, lexicon: Lexicon | None = None) -> str:
     """One printable lesson page."""
     esc = html.escape
+    spec = text_spec(course["text"])
     lessons = course["lessons"]
     lesson = lessons[number - 1]
     total = len(lessons)
     w, pr, me = lesson["words"], lesson["pronunciation"], lesson["metre"]
     lex = merge(lexicon)
     pager = ['<nav class="pager">']
-    pager.append(
-        f'<a href="{lesson_file(number - 1)}">&larr; Lesson {number - 1}</a>'
-        if number > 1
-        else "<span></span>"
-    )
+    if number > 1:
+        pager.append(f'<a href="{lesson_file(number - 1)}">&larr; Lesson {number - 1}</a>')
+    elif spec.after:
+        prior = text_spec(spec.after[-1])
+        pager.append(f'<a href="{_course_href(spec, prior)}">&larr; {esc(prior.title)}</a>')
+    else:
+        pager.append("<span></span>")
     pager.append('<a href="index.html">All lessons</a>')
     pager.append(
         f'<a href="{lesson_file(number + 1)}">Lesson {number + 1} &rarr;</a>'
@@ -655,11 +891,13 @@ def render_lesson(course: dict[str, Any], number: int, lexicon: Lexicon | None =
     body = list(pager)
     body += [
         f"<h1>Lesson {number}: {esc(lesson['title'])}</h1>",
-        f'<p class="muted">The General Prologue, {esc(lesson["start"])}&ndash;'
+        f'<p class="muted">{esc(spec.title)}, {esc(lesson["start"])}&ndash;'
         f"{esc(lesson['end'])} ({me['lines']} lines). Lesson {number} of {total}. "
         f"{w['known_tokens']} of {w['tokens']} words "
-        f"({_share(w['known_share'])}) are forms met in earlier lessons; {len(w['new'])} forms "
-        f'are new. Read the lines in the <a href="{_reader(lesson["start"])}">read-aloud '
+        f"({_share(w['known_share'])}) are forms met in earlier lessons"
+        + "".join(f" (or in the course through {esc(text_spec(t).name)})" for t in spec.after)
+        + f"; {len(w['new'])} forms "
+        f'are new. Read the lines in the <a href="{_reader(spec, lesson["start"])}">read-aloud '
         "reader</a> to hear them.</p>",
         "<h2>The passage</h2>",
         '<p class="muted">Final -e: <span class="e-sounded">e</span> sounded, '
@@ -680,10 +918,10 @@ def render_lesson(course: dict[str, Any], number: int, lexicon: Lexicon | None =
     if w["new"]:
         body += [
             '<p class="muted">Every form this passage uses that no earlier lesson did, most '
-            "frequent in the General Prologue first. A gloss is given only where the "
+            f"frequent in {esc(spec.name)} first. A gloss is given only where the "
             "glossary's seed is sure of it; the rest are marked <em>needs verification</em>.</p>",
             '<div class="scroll"><table><thead><tr><th>Form</th><th>Gloss</th>'
-            "<th>Here</th><th>In the GP</th><th>First</th></tr></thead><tbody>",
+            f"<th>Here</th><th>In the {esc(spec.short)}</th><th>First</th></tr></thead><tbody>",
         ]
         for nw in w["new"]:
             if nw["status"] == glossary_mod.SEEDED:
@@ -783,9 +1021,59 @@ def _share(x: float | None) -> str:
     return "-" if x is None else f"{x:.2%}"
 
 
+def _lessons_table(course: dict[str, Any]) -> list[str]:
+    """The index's table of lessons and the note on the text and sources."""
+    esc = html.escape
+    out = [
+        '<div class="scroll"><table><thead><tr><th>Lesson</th><th>Passage</th><th>Lines</th>'
+        "<th>New forms</th><th>Words known</th><th>New rules</th><th>Scan</th></tr></thead>"
+        "<tbody>"
+    ]
+    for lesson in course["lessons"]:
+        n = lesson["number"]
+        out.append(
+            f'<tr><td class="n">{n}</td><td><a href="{lesson_file(n)}">'
+            f"{esc(lesson['title'])}</a></td><td>{esc(lesson['start'])}&ndash;"
+            f'{esc(lesson["end"])}</td><td class="n">{len(lesson["words"]["new"])}</td>'
+            f'<td class="n">{_share(lesson["words"]["known_share"])}</td>'
+            f'<td class="n">{len(lesson["pronunciation"]["new_rules"])}</td>'
+            f'<td class="n">{lesson["metre"]["passed"]}/{lesson["metre"]["lines"]}</td></tr>'
+        )
+    out.append("</tbody></table></div>")
+    out.append(
+        '<p class="muted">Text: W. W. Skeat (ed.), 1900, via Project Gutenberg #22120 '
+        f"(<code>{esc(course['source']['file'])}</code>, SHA-256 "
+        f"<code>{esc(course['source']['sha256'][:16])}&hellip;</code>). Pronunciation sources: "
+        + "; ".join(esc(c) for c in course["sources"].values())
+        + "</p>"
+    )
+    return out
+
+
+def _course_href(here: CourseText, there: CourseText) -> str:
+    """The index page of the course through ``there``, from the directory of ``here``."""
+    up = PurePosixPath(here.output).relative_to(DEFAULT_OUTPUT)
+    back = "../" * len(up.parts)
+    down = PurePosixPath(there.output).relative_to(DEFAULT_OUTPUT).as_posix()
+    return back + ("" if down == "." else down + "/") + "index.html"
+
+
+def _courses_html(here: CourseText) -> str:
+    """The list of every course, this one unlinked."""
+    items = []
+    for spec in TEXTS.values():
+        label = f"Reading {html.escape(spec.name)}"
+        if spec.id == here.id:
+            items.append(f"<li><b>{label}</b> (this course)</li>")
+        else:
+            items.append(f'<li><a href="{_course_href(here, spec)}">{label}</a></li>')
+    return "<h2>The courses</h2><ol>" + "".join(items) + "</ol>"
+
+
 def render_index(course: dict[str, Any]) -> str:
     """The course's contents page."""
-    esc = html.escape
+    if course["text"] != TEXT_ID:
+        return _render_continued_index(course)
     t = course["totals"]
     body = [
         "<h1>Reading the General Prologue: a graded course</h1>",
@@ -802,29 +1090,64 @@ def render_index(course: dict[str, Any]) -> str:
         "<code>chaucer course</code> from the corpus, the glossary seed, the lexicon, the "
         "pronunciation rules, the rhyme pairs and the committed scansion report; print any "
         "page (the answers start on a new sheet).</p>",
-        '<div class="scroll"><table><thead><tr><th>Lesson</th><th>Passage</th><th>Lines</th>'
-        "<th>New forms</th><th>Words known</th><th>New rules</th><th>Scan</th></tr></thead>"
-        "<tbody>",
+        *_lessons_table(course),
     ]
-    for lesson in course["lessons"]:
-        n = lesson["number"]
-        body.append(
-            f'<tr><td class="n">{n}</td><td><a href="{lesson_file(n)}">'
-            f"{esc(lesson['title'])}</a></td><td>{esc(lesson['start'])}&ndash;"
-            f'{esc(lesson["end"])}</td><td class="n">{len(lesson["words"]["new"])}</td>'
-            f'<td class="n">{_share(lesson["words"]["known_share"])}</td>'
-            f'<td class="n">{len(lesson["pronunciation"]["new_rules"])}</td>'
-            f'<td class="n">{lesson["metre"]["passed"]}/{lesson["metre"]["lines"]}</td></tr>'
-        )
-    body.append("</tbody></table></div>")
-    body.append(
-        '<p class="muted">Text: W. W. Skeat (ed.), 1900, via Project Gutenberg #22120 '
-        f"(<code>{esc(course['source']['file'])}</code>, SHA-256 "
-        f"<code>{esc(course['source']['sha256'][:16])}&hellip;</code>). Pronunciation sources: "
-        + "; ".join(esc(c) for c in course["sources"].values())
-        + "</p>"
-    )
     return _page("Reading the General Prologue", body)
+
+
+def _render_continued_index(course: dict[str, Any]) -> str:
+    """The contents page of a course that continues another (the Knight's Tale)."""
+    esc = html.escape
+    spec = text_spec(course["text"])
+    t = course["totals"]
+    new_forms = sum(len(x["words"]["new"]) for x in course["lessons"])
+    new_rules = sum(len(x["pronunciation"]["new_rules"]) for x in course["lessons"])
+    before = "; ".join(
+        f"{c['forms']:,} word forms, {c['rules']} pronunciation rules and {c['features']} "
+        f"metrical features met in the course through {esc(text_spec(c['text']).name)}"
+        for c in course.get("continues", [])
+    )
+    body = [
+        f"<h1>Reading {esc(spec.name)}: a graded course</h1>",
+        f"<p>{t['lessons']} short lessons through all {t['lines']:,} lines of {esc(spec.name)}, "
+        "in order, continuing the course through "
+        + " and ".join(esc(text_spec(a).name) for a in spec.after)
+        + ". The passages follow Skeat's parts of the tale, each cut where a rhyme pair closes, "
+        f"at the end of a sentence wherever one falls within {course['max_lines']} lines ("
+        + (
+            f"all but {mid}: " + ", ".join(esc(r) for r in course["mid_sentence_cuts"])
+            if (mid := len(course.get("mid_sentence_cuts", [])))
+            else "every cut"
+        )
+        + "); each lesson gives the passage's new words with their "
+        "glosses, the pronunciation rules it uses for the first time, its metrical points, and "
+        "questions to check yourself, with answers read off the project's data. Everything met "
+        f"in the earlier course counts as met here ({before}), so a lesson introduces only what "
+        "is new after it.</p>",
+        f'<p class="muted">{t["forms"]:,} word forms in {esc(spec.name)}, {new_forms:,} of them '
+        f"new after the earlier course; {t['glossed_forms']:,} of the tale's forms glossed by "
+        f"the seed glossary (the rest are marked needs verification); {t['rules_used']} of the "
+        f"{t['rules']} pronunciation rules, {new_rules} of them new here; {t['questions']} "
+        "questions. Generated by <code>chaucer course --text "
+        f"{esc(spec.id)}</code> from the corpus, the glossary seed, the lexicon, the "
+        "pronunciation rules, the rhyme pairs and the committed scansion report; print any "
+        "page (the answers start on a new sheet).</p>",
+        _courses_html(spec),
+    ]
+    if course.get("parts"):
+        body.append("<h2>Parts</h2><ul>")
+        for part in course["parts"]:
+            first = next(x["number"] for x in course["lessons"] if x["start"] == part["start"])
+            body.append(
+                f'<li><a href="{lesson_file(first)}">{esc(part["title"])}</a>: '
+                f"{esc(part['start'])}&ndash;{esc(part['end'])}</li>"
+            )
+        body.append(f'</ul><p class="muted">Parts: {esc(course["parts_source"])}.</p>')
+    body += [
+        "<h2>Lessons</h2>",
+        *_lessons_table(course),
+    ]
+    return _page(f"Reading {spec.title}", body)
 
 
 def render(course: dict[str, Any], lexicon: Lexicon | None = None) -> dict[str, str]:
