@@ -18,6 +18,7 @@ from . import compose as compose_mod
 from . import corpus as corpus_mod
 from . import daily as daily_mod
 from . import failures as failures_mod
+from . import fulltale as fulltale_mod
 from . import glossary as glossary_mod
 from . import manifest as manifest_mod
 from . import order_filters as filters_mod
@@ -37,6 +38,8 @@ from .middle_english import entries_from_json, scan_line, transcribe_text, valid
 
 DEFAULT_CORPUS = "corpus/chaucer_gp_skeat.txt"
 DEFAULT_DAILY_DIR = "corpus/reconstructions/daily"
+DEFAULT_FULL_TALE = "yeoman-knights-servant.outbound-1.full"
+DEFAULT_FULL_DIR = "corpus/reconstructions/full/2026-12-01"
 
 
 def _load_lexicon(path: str | None):
@@ -527,6 +530,64 @@ def _cmd_reconstruct_tale(args: argparse.Namespace) -> int:
     print(
         f"{result['slot']['id']}: {meter['passed']}/{meter['total']} lines scan "
         f"({meter['pass_rate']:.2%}); every line labelled {result['label']}",
+        file=sys.stderr,
+    )
+    return 0
+
+
+def full_tale_result(
+    tale_id: str = DEFAULT_FULL_TALE,
+    corpus_dir: Path = Path("corpus"),
+    full_path: Path | None = None,
+    lexicon_path: str | None = None,
+) -> dict:
+    """Build a full reconstruction from the packaged data and the committed corpus texts."""
+    catalogue = orders_mod.load_catalogue()
+    data = reconstruct_mod.load_data(catalogue)
+    comp = compose_mod.load_composition(catalogue, data)
+    full = fulltale_mod.load_full_tales(comp, full_path)
+    sources = sources_mod.load_sources_data(catalogue)
+    ledger = reconstruct_mod.build_ledger(catalogue, data, "four-tales", "portraits", None)
+    corpus = {
+        stem: corpus_mod.parse_corpus((corpus_dir / f"{stem}.txt").read_bytes(), stem)
+        for stem in reader_mod.STEMS
+    }
+    return fulltale_mod.build(
+        catalogue,
+        data,
+        comp,
+        full,
+        sources,
+        ledger,
+        corpus["chaucer_gp_skeat"],
+        corpus,
+        tale_id,
+        _load_lexicon(lexicon_path),
+    )
+
+
+def _cmd_reconstruct_full(args: argparse.Namespace) -> int:
+    try:
+        result = full_tale_result(
+            args.tale,
+            Path(args.corpus_dir),
+            Path(args.data) if args.data else None,
+            args.lexicon,
+        )
+        if args.format == "json":
+            _write(fulltale_mod._dumps({k: v for k, v in result.items()}), args.output)
+        else:
+            written = fulltale_mod.write_folder(result, Path(args.out_dir))
+            for path in written:
+                print(path)
+    except (OSError, ValueError) as exc:
+        print(f"reconstruct-full: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    meter = result["check"]["summary"]
+    print(
+        f"{result['tale']}: {meter['total']} lines, {meter['passed']} scan "
+        f"({meter['pass_rate']:.2%}); {len(result['failures'])} fail at least one criterion; "
+        f"every line labelled {result['label']}",
         file=sys.stderr,
     )
     return 0
@@ -1151,6 +1212,27 @@ def build_parser() -> argparse.ArgumentParser:
     rd.add_argument("--lexicon", help="JSON file of extra lexicon entries")
     rd.add_argument("--min-pass-rate", type=float, help="exit 1 if the meter pass rate is lower")
     rd.set_defaults(func=_cmd_reconstruct)
+
+    rf = sub.add_parser(
+        "reconstruct-full",
+        help="a full-length labelled reconstruction (200+ lines) with evidence, plan, "
+        "scansion, validation and every failing line, in a dated folder",
+    )
+    rf.add_argument("--tale", default=DEFAULT_FULL_TALE, help=f"default {DEFAULT_FULL_TALE}")
+    rf.add_argument("--data", help="custom full-tale JSON file")
+    rf.add_argument("--corpus-dir", default="corpus", help="folder of the committed corpus texts")
+    rf.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    rf.add_argument(
+        "--out-dir", default=DEFAULT_FULL_DIR, help=f"folder to write (default {DEFAULT_FULL_DIR})"
+    )
+    rf.add_argument(
+        "--format",
+        choices=["folder", "json"],
+        default="folder",
+        help="folder: write the dated folder (default); json: everything to stdout or -o",
+    )
+    rf.add_argument("--output", "-o", help="with --format json: write here instead of stdout")
+    rf.set_defaults(func=_cmd_reconstruct_full)
 
     va = sub.add_parser(
         "variants",
