@@ -1,5 +1,5 @@
-"""Every committed Skeat corpus (Group A, and Group B's Man of Law): provenance, refs, forms,
-per-part pass rates, and artefacts equal to fresh renders."""
+"""Every committed Skeat corpus (Group A, Group B's Man of Law, and Groups D, E and F): provenance,
+refs, forms, per-part pass rates, and artefacts equal to fresh renders."""
 
 from __future__ import annotations
 
@@ -49,6 +49,55 @@ TEXTS = [
         [("MLI", 1, 98), ("MLP", 99, 133), ("MLT", 134, 1162), ("MLE", 1163, 1190)],
         "ml",
         "MLI.1",
+    ),
+    (
+        "chaucer-wb-skeat",
+        "chaucer_wb_skeat",
+        [("WBP", 1, 856), ("WBT", 857, 1264)],
+        "wb",
+        "WBP.1",
+    ),
+    (
+        "chaucer-fr-skeat",
+        "chaucer_fr_skeat",
+        [("FrP", 1265, 1298), ("FrT", 1299, 1664)],
+        "fr",
+        "FrP.1265",
+    ),
+    (
+        "chaucer-sum-skeat",
+        "chaucer_sum_skeat",
+        [("SumP", 1665, 1708), ("SumT", 1709, 2294)],
+        "sum",
+        "SumP.1665",
+    ),
+    (
+        "chaucer-cl-skeat",
+        "chaucer_cl_skeat",
+        [("ClP", 1, 56), ("ClT", 57, 1176), ("ClEnv", 1177, 1212)],
+        "cl",
+        "ClP.1",
+    ),
+    (
+        "chaucer-mer-skeat",
+        "chaucer_mer_skeat",
+        [("MerP", 1213, 1244), ("MerT", 1245, 2418), ("MerE", 2419, 2440)],
+        "mer",
+        "MerP.1213",
+    ),
+    (
+        "chaucer-sq-skeat",
+        "chaucer_sq_skeat",
+        [("SqP", 1, 8), ("SqT", 9, 672)],
+        "sq",
+        "SqP.1",
+    ),
+    (
+        "chaucer-fkl-skeat",
+        "chaucer_fkl_skeat",
+        [("FranW", 673, 708), ("FranP", 709, 728), ("FranT", 729, 1624)],
+        "fkl",
+        "FranW.673",
     ),
 ]
 IDS = [t[0] for t in TEXTS]
@@ -150,6 +199,13 @@ def test_pass_rates_per_text():
         "chaucer-rv-skeat": (351, 470),
         "chaucer-ck-skeat": (71, 98),
         "chaucer-ml-skeat": (841, 1190),
+        "chaucer-wb-skeat": (849, 1264),
+        "chaucer-fr-skeat": (276, 400),
+        "chaucer-sum-skeat": (456, 630),
+        "chaucer-cl-skeat": (985, 1212),
+        "chaucer-mer-skeat": (843, 1228),
+        "chaucer-sq-skeat": (494, 672),
+        "chaucer-fkl-skeat": (622, 952),
     }
 
 
@@ -174,6 +230,37 @@ PARTS = {
         "MLP": ("rhyme_royal", 22, 35, 5, 0),
         "MLT": ("rhyme_royal", 732, 1029, 147, 11),
         "MLE": ("heroic_couplet", 19, 28),
+    },
+    "chaucer_wb_skeat": {
+        "WBP": ("heroic_couplet", 566, 856),
+        "WBT": ("heroic_couplet", 283, 408),
+    },
+    "chaucer_fr_skeat": {
+        "FrP": ("heroic_couplet", 26, 34),
+        "FrT": ("heroic_couplet", 250, 366),
+    },
+    "chaucer_sum_skeat": {
+        "SumP": ("heroic_couplet", 31, 44),
+        "SumT": ("heroic_couplet", 425, 586),
+    },
+    "chaucer_cl_skeat": {
+        "ClP": ("heroic_couplet", 50, 56),
+        "ClT": ("rhyme_royal", 907, 1120, 160, 32),
+        "ClEnv": ("sixain", 28, 36, 6, 1),
+    },
+    "chaucer_mer_skeat": {
+        "MerP": ("heroic_couplet", 26, 32),
+        "MerT": ("heroic_couplet", 802, 1174),
+        "MerE": ("heroic_couplet", 15, 22),
+    },
+    "chaucer_sq_skeat": {
+        "SqP": ("heroic_couplet", 4, 8),
+        "SqT": ("heroic_couplet", 490, 664),
+    },
+    "chaucer_fkl_skeat": {
+        "FranW": ("heroic_couplet", 27, 36),
+        "FranP": ("heroic_couplet", 14, 20),
+        "FranT": ("heroic_couplet", 581, 896),
     },
 }
 
@@ -227,19 +314,68 @@ def test_man_of_law_rhyme_royal_is_read_in_stanzas():
     assert "stanza" not in rows["MLI.1"] and "form" not in rows["MLI.1"]
 
 
-def test_every_rhyme_royal_stanza_ends_in_a_rhyming_couplet():
-    """Lines 6 and 7 of each stanza share their final letters far more often than lines 5 and 6
-    do, which they would not if the stanza count had slipped by a line anywhere."""
-    lines = corpus.parse_corpus(_path("chaucer_ml_skeat", ".txt").read_bytes(), "ml")
+def _stanza_ends(stem: str, form: str) -> dict[tuple[str, int], dict[int, str]]:
+    lines = corpus.parse_corpus(_path(stem, ".txt").read_bytes(), stem)
     ends: dict[tuple[str, int], dict[int, str]] = {}
     for ln in lines:
-        if ln.stanza is not None:
+        if ln.form == form:
             word = re.findall(r"[A-Za-zë]+", ln.text)[-1].lower()
             ends.setdefault((ln.ref.split(".")[0], ln.stanza), {})[ln.stanza_line] = word[-2:]
+    return ends
+
+
+@pytest.mark.parametrize(
+    ("stem", "stanzas", "min_couplet", "max_cross"),
+    [("chaucer_ml_skeat", 152, 140, 15), ("chaucer_cl_skeat", 160, 145, 16)],
+)
+def test_every_rhyme_royal_stanza_ends_in_a_rhyming_couplet(stem, stanzas, min_couplet, max_cross):
+    """Lines 6 and 7 of each stanza share their final letters far more often than lines 5 and 6
+    do, which they would not if the stanza count had slipped by a line anywhere."""
+    ends = _stanza_ends(stem, "rhyme_royal")
     couplet = sum(e[6] == e[7] for e in ends.values())
     cross = sum(e[5] == e[6] for e in ends.values())
-    assert len(ends) == 152
-    assert couplet >= 140 and cross <= 15
+    assert len(ends) == stanzas
+    assert couplet >= min_couplet and cross <= max_cross
+
+
+def test_clerks_envoy_is_six_sixains_on_three_rhymes():
+    """Lenvoy de Chaucer rhymes ababcb in every stanza, and Chaucer keeps the same three rhymes
+    (-ence, -aille, -inde) through all six; a slipped count would break both."""
+    ends = _stanza_ends("chaucer_cl_skeat", "sixain")
+    assert sorted(ends) == [("ClEnv", n) for n in range(1, 7)]
+    for e in ends.values():
+        assert (e[1], e[2], e[3], e[4], e[5], e[6]) == ("ce", "le", "ce", "le", "de", "le")
+    lines = corpus.parse_corpus(_path("chaucer_cl_skeat", ".txt").read_bytes(), "cl")
+    pairs = [(a.ref, b.ref) for a, b in corpus.rhyme_pairs(lines) if a.ref.startswith("ClEnv.")]
+    assert pairs[:3] == [
+        ("ClEnv.1177", "ClEnv.1179"),
+        ("ClEnv.1178", "ClEnv.1180"),
+        ("ClEnv.1180", "ClEnv.1182"),
+    ]
+    assert len(pairs) == 18
+    by_ref = {ln.ref: ln for ln in lines}
+    assert (by_ref["ClT.1176"].stanza, by_ref["ClT.1176"].stanza_line) == (160, 7)
+    assert (by_ref["ClEnv.1212"].stanza, by_ref["ClEnv.1212"].stanza_line) == (6, 6)
+    assert by_ref["ClP.56"].form == "heroic_couplet"
+
+
+def test_new_groups_keep_skeats_text_and_drop_his_apparatus():
+    def text(stem: str, ref: str) -> str:
+        lines = corpus.parse_corpus(_path(stem, ".txt").read_bytes(), stem)
+        return next(ln.text for ln in lines if ln.ref == ref)
+
+    # the margin gloss _Auctor_ is not part of E.995
+    assert text("chaucer_cl_skeat", "ClT.995") == "'O stormy peple! unsad and ever untrewe!"
+    # the rejected stanza of the Host's words, quoted in the apparatus, is not in the text
+    assert "This worthy Clerk, whan ended was his tale," not in _path(
+        "chaucer_cl_skeat", ".txt"
+    ).read_text("utf-8")
+    # the Squire's Tale stops where the manuscripts fail; the row of points is not a line
+    assert text("chaucer_sq_skeat", "SqT.672") == "Til that the god Mercurius hous the slye--"
+    # the Franklin's words to the Squire open the Franklin's text
+    assert text("chaucer_fkl_skeat", "FranW.673") == "'In feith, Squier, thou hast thee wel y-quit,"
+    # Skeat's bracketed editorial insertions are kept
+    assert text("chaucer_fr_skeat", "FrT.1647") == "After the text of Crist [and] Poul and Iohn"
 
 
 def _script():
@@ -332,8 +468,21 @@ def test_extraction_aborts_on_an_unrecorded_misprint():
 def test_extraction_sections_cover_the_committed_texts():
     script = _script()
     assert set(script.SECTIONS) == {section for *_, section, _ in TEXTS}
-    assert {s.first for s in script.SECTIONS.values()} == {1, 859, 3109, 3855, 4325}
+    assert {s.first for s in script.SECTIONS.values()} == {
+        1,
+        673,
+        859,
+        1213,
+        1265,
+        1665,
+        3109,
+        3855,
+        4325,
+    }
     assert script.form_rows("ml") == ["# form: rhyme_royal MLP MLT"]
+    assert script.form_rows("cl") == ["# form: rhyme_royal ClT", "# form: sixain ClEnv"]
+    cl = _path("chaucer_cl_skeat", ".txt").read_text("utf-8").splitlines()
+    assert "# form: rhyme_royal ClT" in cl and "# form: sixain ClEnv" in cl
     assert script.form_rows("rv") == []
     ml = _path("chaucer_ml_skeat", ".txt").read_text("utf-8")
     assert "# form: rhyme_royal MLP MLT" in ml.splitlines()
@@ -426,3 +575,47 @@ def test_extraction_aborts_on_a_broken_stanza_count_or_a_missing_dropped_paragra
             script.extract(no_link, "sample")
     finally:
         del script.SECTIONS["sample"]
+
+
+# Group E and F layout: a margin gloss at the head of a line, a row of points where a tale breaks
+# off, and a section that opens at an indented rubric rather than a flush heading.
+GLOSS_SAMPLE = """\
+THE SQUIERES TALE.
+
+  Appollo whirleth up his char so hye,                   [T. _om._
+  Til that the god Mercurius hous the slye--             [T. _om._
+      .    .    .    .    .                                      .
+
+  HERE FOLWEN THE WORDES OF THE FRANKELIN TO THE SQUIER,
+  AND THE WORDES OF THE HOST TO THE FRANKELIN.
+
+  _Auctor_. 'In feith, Squier, thou hast thee wel y-quit,
+  And gentilly I preise wel thy wit,'
+  Quod the Frankeleyn, 'considering thy youthe,                675
+
+GROUP G.
+"""
+
+
+def test_extraction_drops_lead_glosses_and_rows_of_points_and_opens_at_a_rubric():
+    script = _script()
+    script.SECTIONS["sq_sample"] = script.Section(
+        "THE SQUIERES TALE.",
+        "HERE FOLWEN THE WORDES OF THE FRANKELIN TO THE SQUIER,",
+        671,
+        "SqT",
+    )
+    script.SECTIONS["fkl_sample"] = script.Section(
+        "HERE FOLWEN THE WORDES OF THE FRANKELIN TO THE SQUIER,", "GROUP G.", 673, "FranW"
+    )
+    try:
+        sq = script.extract(GLOSS_SAMPLE, "sq_sample")
+        fkl = script.extract(GLOSS_SAMPLE, "fkl_sample")
+    finally:
+        del script.SECTIONS["sq_sample"], script.SECTIONS["fkl_sample"]
+    assert [r for r, _ in sq] == ["SqT.671", "SqT.672"]
+    assert fkl == [
+        ("FranW.673", "'In feith, Squier, thou hast thee wel y-quit,"),
+        ("FranW.674", "And gentilly I preise wel thy wit,'"),
+        ("FranW.675", "Quod the Frankeleyn, 'considering thy youthe,"),
+    ]

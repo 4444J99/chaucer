@@ -8,7 +8,7 @@ re-scan must reproduce the report's syllable count or :class:`RenderError` is ra
 example when the report was made with a lexicon that is not passed again).
 
 A report with more than one part, or a stanzaic part, also gets a table of pass rates per part
-(with, for a rhyme-royal part, its stanza count and how many stanzas pass in every line), and
+(with, for a stanzaic part, its stanza count and how many stanzas pass in every line), and
 each stanza's first line opens with a heavier rule and its stanza number, so the page reads in
 stanzas where the text is written in them.
 

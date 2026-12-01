@@ -8,8 +8,9 @@ Input format, one verse line per row; blank rows and rows starting with ``#`` ar
 
 A row ``# form: FORM PART...`` declares that the parts named (a part is the ref up to its first
 ``.`` or ``:``, so ``MLT`` for ``MLT.134``) are in a stanzaic form. Undeclared parts are heroic
-couplets. The one stanzaic form is ``rhyme_royal``: seven-line stanzas rhyming ababbcc, counted
-from each part's first line, so a declared part must be a whole number of stanzas.
+couplets. The stanzaic forms are ``rhyme_royal`` (seven-line stanzas rhyming ababbcc) and
+``sixain`` (six-line stanzas rhyming ababcb, the Clerk's Envoy), counted from each part's first
+line, so a declared part must be a whole number of stanzas.
 
 The report is deterministic: no timestamps, sorted keys, and a SHA-256 of the input bytes so a
 report can be tied to the exact corpus file. The validator is run unchanged; failures are
@@ -30,7 +31,7 @@ from .middle_english import Lexicon, scan_line, validate
 SCHEMA = "chaucer.corpus-report/1"
 COUPLET = "heroic_couplet"
 # form -> rhyme scheme of one unit; the unit's length is the scheme's length
-SCHEMES = {COUPLET: "aa", "rhyme_royal": "ababbcc"}
+SCHEMES = {COUPLET: "aa", "rhyme_royal": "ababbcc", "sixain": "ababcb"}
 STANZAIC = frozenset(SCHEMES) - {COUPLET}
 FORM_ROW = re.compile(r"^#\s*form:\s*(?P<form>\S+)(?P<parts>(?:\s+\S+)*)\s*$")
 
@@ -163,7 +164,8 @@ def rhyme_pairs(lines: list[CorpusLine]) -> list[tuple[CorpusLine, CorpusLine]]:
     """Pairs of lines that rhyme by their form's scheme, in order.
 
     A couplet gives one pair; a rhyme-royal stanza (ababbcc) gives four: lines 1-3, 2-4, 4-5
-    and 6-7, each line paired with the next line on the same rhyme.
+    and 6-7, and a sixain (ababcb) three: lines 1-3, 2-4 and 4-6, each line paired with the next
+    line on the same rhyme.
     """
     pairs: list[tuple[CorpusLine, CorpusLine]] = []
     for unit in rhyme_units(lines):

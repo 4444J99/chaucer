@@ -19,7 +19,8 @@ from chaucer.corpus import parse_corpus
 from chaucer.middle_english import scan_line, transcribe_text
 
 ROOT = Path(__file__).parent.parent
-TEXTS = [ROOT / "corpus" / f"chaucer_{s}_skeat.txt" for s in ("gp", "knt", "mil", "rv", "ck", "ml")]
+STEMS = ("gp", "knt", "mil", "rv", "ck", "ml", "wb", "fr", "sum", "cl", "mer", "sq", "fkl")
+TEXTS = [ROOT / "corpus" / f"chaucer_{s}_skeat.txt" for s in STEMS]
 PAGES = ROOT / "corpus" / "reader"
 GP1 = "Whan that Aprille with his shoures soote"
 
@@ -159,15 +160,7 @@ def test_spoken_ipa_html_strikes_the_elided_schwa():
 
 def test_committed_pages_match_a_fresh_build(tmp_path):
     pages = reader.build(TEXTS, tmp_path)
-    assert sorted(pages) == [
-        "ck.html",
-        "gp.html",
-        "index.html",
-        "knt.html",
-        "mil.html",
-        "ml.html",
-        "rv.html",
-    ]
+    assert sorted(pages) == sorted([f"{s}.html" for s in STEMS] + ["index.html"])
     for name, page in pages.items():
         assert (PAGES / name).read_text("utf-8") == page, name
 
@@ -186,7 +179,7 @@ def test_pages_are_offline_and_complete():
     keyed = set(re.findall(r"</button></td><td>([^<]+)</td>", gp))
     assert used <= keyed
     index = (PAGES / "index.html").read_text("utf-8")
-    for href in ("gp.html", "knt.html", "mil.html", "rv.html", "ck.html", "ml.html"):
+    for href in (f"{s}.html" for s in STEMS):
         assert f'href="{href}"' in index
     report = json.loads((ROOT / "corpus" / "chaucer_gp_skeat.report.json").read_text("utf-8"))
     passed, rate = report["summary"]["passed"], report["summary"]["pass_rate"]
@@ -202,6 +195,15 @@ def test_rhyme_royal_stanzas_open_with_a_rule_on_the_reader_page():
         or 'class="line fail st" id="MLT.134"' in page
     )
     assert ' st" id="MLI.1"' not in page and ' st" id="MLT.135"' not in page
+
+
+def test_clerks_tale_and_envoy_open_each_stanza_with_a_rule():
+    page = (PAGES / "cl.html").read_text("utf-8")
+    # 160 rhyme-royal stanzas in the Tale and 6 sixains in the Envoy; the Prologue is couplets
+    assert page.count('<div class="line ok st"') + page.count('<div class="line fail st"') == 166
+    for ref in ("ClT.57", "ClEnv.1177", "ClEnv.1207"):
+        assert f' st" id="{ref}"' in page
+    assert ' st" id="ClP.1"' not in page and ' st" id="ClEnv.1178"' not in page
 
 
 def test_cli_read_aloud_and_speak(tmp_path, capsys):
