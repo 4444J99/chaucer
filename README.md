@@ -41,6 +41,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.59% of tokens) |
 | Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (70 entries over 24 tales; 10 pilgrims) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
+| Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 
 ### Transcriber
 
@@ -121,6 +122,9 @@ chaucer read-aloud corpus/chaucer_{gp,knt,mil,rv,ck,ml}_skeat.txt -o corpus/read
 chaucer speak "Whan that Aprille with his shoures soote" -o gp1.wav
 chaucer glossary -o corpus/glossary          # printable glossary per text, plus glossary.json
 chaucer gloss Whan droghte                   # gloss (if sure) and every line a form occurs on
+chaucer rhyme-index -o corpus/rhyme         # every rhyme pair by sound, with final -e evidence
+chaucer rhymes were nose                     # a word's rhyme sound, pairs and -e evidence
+chaucer rhyme-evidence                       # the lexicon's final -e decisions against the rhymes
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -183,6 +187,59 @@ these shares.
 
 To add a gloss, add a row to the seed once you are sure of it, then rerun `chaucer glossary` and
 `chaucer read-aloud`. Tests check the committed files against a fresh build.
+
+### Rhyme index and the rhyme evidence for final -e
+
+`chaucer rhyme-index` (by default over the six committed texts) lists every rhyme pair with its two
+lines: couplet lines 1-2, 3-4, ... of each part, and in the Man of Law's rhyme royal each stanza's
+ababbcc pairs 1-3, 2-4, 4-5 and 6-7. Pairs are grouped by rhyme sound, the transcriber's rhyme
+used by `validate-passage` (last full vowel onward, IPA without stress or length marks), so the
+grouping is only as good as the transcription. It writes `corpus/rhyme/rhyme_index.json` (one pair
+per line) and `corpus/rhyme/index.html` (self-contained, no scripts, printable).
+
+A rhyme word has a final -e question when its spelling ends in -e after another vowel or the
+lexicon gives it one; it is then read both ways, -e sounded (a closing schwa) and -e silent. Each
+pair is `feminine` (rhymes as transcribed on a closing schwa: GP.1-2 *sote / rote*), `masculine`
+(as transcribed, no schwa: GP.3-4 *licour / flour*), `e_dependent` (rhymes only with a final -e
+read the other way from the transcription, flagged `rhymes_if_e_sounded` and/or
+`rhymes_if_e_silent`, with each repair named), or `no_ipa_rhyme` (no reading matches; listed
+apart, never forced into a group).
+
+| Text | Pairs | Feminine | Masculine | -e dependent | No IPA rhyme |
+|------|-------|----------|-----------|--------------|--------------|
+| All six texts | 2883 | 1366 | 1254 | 8 | 255 |
+
+Chaucer's rhymes are the standard evidence for his final -e: words that had one rhyme with each
+other, not with words that never did. The index bears that out. Of the 2628 pairs that rhyme (as
+transcribed or with an -e read the other way), 1374 join two words with a final -e, 1254 join two
+words without one, and **none** joins a word with a final -e to a word without. The 255 unmatched
+pairs are mostly vowel length or quality the transcriber guesses differently on the two sides
+(*aryse / servyse*), and a few words whose spelling hides an -e (GP.9-10 *melodye / ye*, "eye").
+
+`chaucer rhyme-evidence` sets this evidence against every lexicon entry that decides a final -e
+for a word spelt with one. Partners that have an -e and rhyme with both sounded count for the
+-e; partners with none that rhyme only if it is silent count against; self-rhymes (GP.17-18 *seke
+/ seke*) and unmatched pairs are not counted. Result: `melodye` (-e sounded) **agrees**: it rhymes
+with *Emelye*, *companye*, *sautrye* and *lye* (KnT.871-872, KnT.2565-2566, KnT.3097-3098,
+MilT.3213-3214, MilT.3305-3306, MilT.3651-3652, RvT.4167-4168). Two entries **conflict**:
+
+- `were` (-e silent) rhymes only with -e words: *gere* (GP.351-352, KnT.1015-1016), *finistere*
+  (GP.407-408), *spere* (KnT.2549-2550, KnT.2947-2948), *bere* (KnT.2899-2900).
+- `nose` (-e silent) rhymes only with -e words: *hose* (RvT.3933-3934), *pose* (RvT.4151-4152).
+
+Neither entry was changed. The lexicon is changed only when the rhyme evidence is unambiguous:
+every usable rhyme points one way, from at least two different partners, and reversing the entry
+breaks no line that scans now. Both conflicts fail the last test. Reversing `were` breaks 45
+lines, among them GP.59, 68, 74 and 81, which Skeat cites for the clipped -e (*Notes*,
+Introduction § 21); reversing `nose` breaks GP.123, GP.152 (Skeat's § 21 example) and KnT.2167.
+The rhymes speak for the line end, where Chaucer sounds these -e's; the entries record the
+clipping Skeat describes in medial position, before a consonant. A single global entry cannot
+carry both, as with the context-dependent readings listed under triage. The other eight entries
+(`aprille`, `hope`, `lovede`, `othere`, `thise`, `welcome`, `yeve`, `yonge`) never stand in rhyme
+in these texts, and thirteen entries (`every`, `loved`, `lordinges`...) concern words with no
+final -e in the spelling, which rhyme cannot test. Tests pin every number here and check the
+committed JSON and page against a fresh build. `chaucer rhymes WORD...` looks up a word's rhyme
+sound, its pairs and its -e evidence (`--format json`).
 
 ### Corpus ingestion
 
@@ -722,6 +779,7 @@ entry per text, with the pass totals of its report.
 | `reconstructions/daily/2026-12-01/` | `reconstruct --daily --date 2026-12-01`: draft, evidence, validation and summary for that day (machine reconstruction); daily pull requests add one folder each |
 | `reader/index.html`, `reader/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html` | `read-aloud` pages: per-line IPA, final -e, syllable pattern, verdict, playback, phoneme key, glosses on hover or tap |
 | `glossary/glossary.json`, `glossary/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html` | `chaucer glossary`: every form with its lines, glossed where sure, printable per text |
+| `rhyme/rhyme_index.json`, `rhyme/index.html` | `chaucer rhyme-index`: every rhyme pair with its lines by rhyme sound, flagged -e-dependent pairs, and the lexicon's final -e decisions checked against the rhymes |
 
 ## scripts/
 
@@ -790,8 +848,14 @@ python scripts/check_tale_filters.py 22120-8.txt
 ## Verification status
 
 On 2026-12-01 `chaucer status` and `docs/STATUS.md` passed `ruff check .`, `ruff format --check .`
-and all 660 tests locally on Python 3.11 with `PYTHONPATH=src python3 -m pytest -q`; the
+and all 674 tests (after merging the rhyme index) locally on Python 3.11 with
+`PYTHONPATH=src python3 -m pytest -q`; the
 committed page equals a fresh render, and every committed report matches its text's checksum.
+
+On 2026-12-01 the rhyme index passed `ruff check .`, `ruff format --check .` and all 664 tests
+locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`. No other committed artefact
+changed (the lexicon is unchanged). In headless Chromium at phone width (390 px) the rhyme page
+showed no horizontal scroll and no script errors.
 
 On 2026-12-01 the failure-cause classifier passed `ruff check .`, `ruff format --check .` and all
 612 tests locally on Python 3.11.18 with `PYTHONPATH=src python3 -m pytest -q`, after all six
