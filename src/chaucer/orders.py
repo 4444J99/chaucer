@@ -1245,17 +1245,38 @@ def diff_orders(
     its position and its preceding work in each order. Ties prefer keeping blocks that
     come earlier in ``first_id``, so the result is deterministic.
     """
-    if grouping not in GROUPINGS:
-        raise OrderError(f"unknown grouping {grouping!r}; expected one of {list(GROUPINGS)}")
     first = get_order(catalogue, first_id)
     second = get_order(catalogue, second_id)
-    first_rank = {wid: rank for rank, wid in enumerate(first.sequence, start=1)}
-    second_rank = {wid: rank for rank, wid in enumerate(second.sequence, start=1)}
-    only_first = tuple(wid for wid in first.sequence if wid not in second_rank)
-    only_second = tuple(wid for wid in second.sequence if wid not in first_rank)
+    return diff_sequences(catalogue, first_id, first.sequence, second_id, second.sequence, grouping)
 
-    shared_first = [wid for wid in first.sequence if wid in second_rank]
-    shared_second = [wid for wid in second.sequence if wid in first_rank]
+
+def diff_sequences(
+    catalogue: TaleOrderCatalogue,
+    first_id: str,
+    first_sequence: Sequence[str],
+    second_id: str,
+    second_sequence: Sequence[str],
+    grouping: str = "fragment",
+) -> OrderDiff:
+    """Diff two sequences of catalogue works as :func:`diff_orders` diffs whole orders.
+
+    Ranks in the result are 1-based positions in the given sequences, so a filtered view
+    of an order can be compared with another filtered view.
+    """
+    if grouping not in GROUPINGS:
+        raise OrderError(f"unknown grouping {grouping!r}; expected one of {list(GROUPINGS)}")
+    first_seq = tuple(first_sequence)
+    second_seq = tuple(second_sequence)
+    for wid in (*first_seq, *second_seq):
+        if wid not in catalogue.works:
+            raise OrderError(f"unknown work {wid!r}")
+    first_rank = {wid: rank for rank, wid in enumerate(first_seq, start=1)}
+    second_rank = {wid: rank for rank, wid in enumerate(second_seq, start=1)}
+    only_first = tuple(wid for wid in first_seq if wid not in second_rank)
+    only_second = tuple(wid for wid in second_seq if wid not in first_rank)
+
+    shared_first = [wid for wid in first_seq if wid in second_rank]
+    shared_second = [wid for wid in second_seq if wid in first_rank]
     pos_second = {wid: idx for idx, wid in enumerate(shared_second)}
 
     tiles: list[list[str]] = []
@@ -1304,8 +1325,8 @@ def diff_orders(
                 first_end=f_end,
                 second_start=s_start,
                 second_end=s_end,
-                first_after=_before(first.sequence, f_start),
-                second_after=_before(second.sequence, s_start),
+                first_after=_before(first_seq, f_start),
+                second_after=_before(second_seq, s_start),
                 moved=idx not in kept,
             )
         )

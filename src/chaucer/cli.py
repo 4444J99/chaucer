@@ -15,6 +15,7 @@ from . import compose as compose_mod
 from . import corpus as corpus_mod
 from . import daily as daily_mod
 from . import manifest as manifest_mod
+from . import order_filters as filters_mod
 from . import orders as orders_mod
 from . import practice as practice_mod
 from . import reader as reader_mod
@@ -216,11 +217,55 @@ def _cmd_compare_orders(args: argparse.Namespace) -> int:
     return 0
 
 
+def _tale_order_filtered(args: argparse.Namespace, catalogue: orders_mod.TaleOrderCatalogue) -> str:
+    data = filters_mod.load_filter_data(
+        catalogue, Path(args.filter_data) if args.filter_data else None
+    )
+    if args.list_filters:
+        return filters_mod.format_vocabularies_text(catalogue, data)
+    filters = filters_mod.FilterSet.from_lists(
+        genre=args.genre,
+        verse_form=args.verse_form,
+        estate=args.estate,
+        completeness=args.completeness,
+        link=args.link,
+    )
+    filters_mod.validate_filters(data, filters)
+    if args.format == "html":
+        return filters_mod.render_filters_html(
+            catalogue, data, args.orders or None, filters, args.group_by
+        )
+    if len(args.orders) == 1:
+        view = filters_mod.filter_order(catalogue, data, args.orders[0], filters)
+        if args.format == "json":
+            return filters_mod.dumps(filters_mod.filtered_order_to_dict(data, view))
+        return filters_mod.format_filtered_order_text(data, view, args.group_by)
+    if len(args.orders) == 2:
+        fdiff = filters_mod.diff_filtered(
+            catalogue, data, args.orders[0], args.orders[1], filters, args.group_by
+        )
+        if args.format == "json":
+            return filters_mod.dumps(filters_mod.filtered_diff_to_dict(data, fdiff))
+        return filters_mod.format_filtered_diff_text(fdiff)
+    raise orders_mod.OrderError(
+        "with filters, give one order id to print it or two to compare them "
+        "(--format html takes any number, or none for all orders)"
+    )
+
+
 def _cmd_tale_order(args: argparse.Namespace) -> int:
     try:
         cat_path = Path(args.catalogue) if args.catalogue else None
         catalogue = orders_mod.load_catalogue(cat_path)
-        if not args.orders:
+        filtered = (
+            args.list_filters
+            or args.annotate
+            or args.format == "html"
+            or any((args.genre, args.verse_form, args.estate, args.completeness, args.link))
+        )
+        if filtered:
+            rendered = _tale_order_filtered(args, catalogue)
+        elif not args.orders:
             width = max(len(oid) for oid in catalogue.orders)
             rendered = "".join(
                 f"{order.id:<{width}}  {order.kind:<24}  {order.name}\n"
@@ -687,7 +732,32 @@ def build_parser() -> argparse.ArgumentParser:
         help="label runs by Ellesmere fragment (I-X) or Chaucer Society group (A-I)",
     )
     to.add_argument("--catalogue", help="custom tale-orders JSON file")
-    to.add_argument("--format", choices=["text", "json"], default="text")
+    to.add_argument("--filter-data", help="custom tale-filters JSON file")
+    fg = to.add_argument_group(
+        "filters",
+        "repeat a flag for alternatives (--genre fabliau --genre romance); different flags "
+        "must all hold. --list-filters prints every value with its meaning.",
+    )
+    fg.add_argument("--genre", action="append", help="romance, fabliau, saints-life, sermon, ...")
+    fg.add_argument(
+        "--verse-form",
+        action="append",
+        help="rhyming-couplets, rhyme-royal, eight-line-stanza, tail-rhyme, prose",
+    )
+    fg.add_argument("--estate", action="append", help="teller's estate: nobility, clergy, ...")
+    fg.add_argument("--completeness", action="append", help="finished, unfinished or interrupted")
+    fg.add_argument(
+        "--link",
+        action="append",
+        help="link evidence in this order: joined, joined-before, joined-after, variant, floating",
+    )
+    fg.add_argument(
+        "--annotate",
+        action="store_true",
+        help="print classes and links for every work without filtering",
+    )
+    fg.add_argument("--list-filters", action="store_true", help="list filter values and exit")
+    to.add_argument("--format", choices=["text", "json", "html"], default="text")
     to.add_argument("--output", "-o", help="write output here instead of stdout")
     to.set_defaults(func=_cmd_tale_order)
 
