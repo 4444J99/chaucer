@@ -74,7 +74,7 @@ def test_every_line_is_labelled_with_its_sources_and_nothing_is_attributed(resul
 def test_no_line_copies_any_committed_corpus_text(result):
     assert result["verbatim_in_any_corpus_text"] == []
     assert result["validation"]["verbatim_corpus_lines"] == []
-    assert len(result["validation"]["corpus"]["texts"]) == 13
+    assert len(result["validation"]["corpus"]["texts"]) == 25
 
 
 def test_the_check_resolves_every_source(result):
@@ -112,12 +112,12 @@ def test_failures_list_every_failing_line_with_reasons(result):
     # the numbers the README and the PR quote
     assert result["failure_counts"] == {
         "metre": 0,
-        "final_e": 10,
-        "rhyme": 110,
-        "vocabulary": 73,
+        "final_e": 5,
+        "rhyme": 94,
+        "vocabulary": 54,
         "line_length": 0,
     }
-    assert len(result["failures"]) == 137
+    assert len(result["failures"]) == 118
 
 
 def test_the_choice_of_pilgrim_is_the_longest_portrait_of_his_own(result):

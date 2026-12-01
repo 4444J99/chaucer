@@ -1,0 +1,1018 @@
+{
+  "causes": {
+    "broken_backed": {
+      "count": 0,
+      "description": "broken-backed line: unstressed syllable missing at the caesura (valid)",
+      "recognised": true,
+      "refs": []
+    },
+    "elision": {
+      "count": 4,
+      "description": "an elision or syncope not applied by the validator",
+      "recognised": false,
+      "refs": [
+        "ParsP.6",
+        "ParsP.14",
+        "ParsP.21",
+        "ParsP.26"
+      ]
+    },
+    "final_e": {
+      "count": 7,
+      "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
+      "recognised": false,
+      "refs": [
+        "ParsP.2",
+        "ParsP.15",
+        "ParsP.18",
+        "ParsP.24",
+        "ParsP.25",
+        "ParsP.53",
+        "ParsP.54"
+      ]
+    },
+    "headless": {
+      "count": 0,
+      "description": "headless line: first unstressed syllable missing (valid)",
+      "recognised": true,
+      "refs": []
+    },
+    "irregular": {
+      "count": 0,
+      "description": "genuinely irregular: no small set of changes makes it scan",
+      "recognised": false,
+      "refs": []
+    },
+    "lexicon": {
+      "count": 4,
+      "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
+      "recognised": false,
+      "refs": [
+        "ParsP.39",
+        "ParsP.48",
+        "ParsP.50",
+        "ParsP.51"
+      ]
+    },
+    "variant": {
+      "count": 0,
+      "description": "a likely scribal or editorial variant",
+      "recognised": false,
+      "refs": []
+    }
+  },
+  "lines": [
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.1",
+      "syllables": 11,
+      "text": "By that the maunciple hadde his tale al ended,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sonne' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sonne' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sonne",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.2",
+      "syllables": 12,
+      "text": "The sonne fro the south lyne was descended"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.3",
+      "syllables": 11,
+      "text": "So lowe, that he nas nat, to my sighte,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.4",
+      "syllables": 10,
+      "text": "Degreës nyne and twenty as in highte."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.5",
+      "syllables": 11,
+      "text": "Foure of the clokke it was tho, as I gesse;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'eleven'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'eleven'",
+            "kind": "syncope",
+            "word": "eleven",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.6",
+      "syllables": 12,
+      "text": "For eleven foot, or litel more or lesse,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.7",
+      "syllables": 11,
+      "text": "My shadwe was at thilke tyme, as there,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.8",
+      "syllables": 10,
+      "text": "Of swich feet as my lengthe parted were"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.9",
+      "syllables": 10,
+      "text": "In six feet equal of proporcioun."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.10",
+      "syllables": 10,
+      "text": "Ther-with the mones exaltacioun,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.11",
+      "syllables": 11,
+      "text": "I mene Libra, alwey gan ascende,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.12",
+      "syllables": 11,
+      "text": "As we were entringe at a thropes ende;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.13",
+      "syllables": 11,
+      "text": "For which our host, as he was wont to gye,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "companye",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.14",
+      "syllables": 12,
+      "text": "As in this caas, our Ioly companye,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'wyse' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'wyse' unsounded",
+            "kind": "unsound_final_e",
+            "word": "wyse",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ParsP.15",
+      "syllables": 11,
+      "text": "Seyde in this wyse, 'lordings everichoon,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.16",
+      "syllables": 10,
+      "text": "Now lakketh us no tales mo than oon."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.17",
+      "syllables": 10,
+      "text": "Fulfild is my sentence and my decree;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'trowe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'trowe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "trowe",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ParsP.18",
+      "syllables": 11,
+      "text": "I trowe that we han herd of ech degree."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.19",
+      "syllables": 11,
+      "text": "Almost fulfild is al myn ordinaunce;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.20",
+      "syllables": 11,
+      "text": "I prey to god, so yeve him right good chaunce,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ParsP.21",
+      "syllables": 11,
+      "text": "That telleth this tale to us lustily."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.22",
+      "syllables": 10,
+      "text": "Sir preest,' quod he, 'artow a vicary?"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.23",
+      "syllables": 10,
+      "text": "Or art a person? sey sooth, by thy fey!"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'breke' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'breke' unsounded",
+            "kind": "unsound_final_e",
+            "word": "breke",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ParsP.24",
+      "syllables": 11,
+      "text": "Be what thou be, ne breke thou nat our pley;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'save' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'save' unsounded",
+            "kind": "unsound_final_e",
+            "word": "save",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.25",
+      "syllables": 12,
+      "text": "For every man, save thou, hath told his tale,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'Unbokel'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'Unbokel'",
+            "kind": "syncope",
+            "word": "Unbokel",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.26",
+      "syllables": 12,
+      "text": "Unbokel, and shewe us what is in thy male;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.27",
+      "syllables": 11,
+      "text": "For trewely, me thinketh, by thy chere,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.28",
+      "syllables": 11,
+      "text": "Thou sholdest knitte up wel a greet matere."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.29",
+      "syllables": 11,
+      "text": "Tel us a tale anon, for cokkes bones!'"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.30",
+      "syllables": 10,
+      "text": "This Persone him answerde, al at ones,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.31",
+      "syllables": 10,
+      "text": "'Thou getest fable noon y-told for me;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.32",
+      "syllables": 10,
+      "text": "For Paul, that wryteth unto Timothee,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.33",
+      "syllables": 11,
+      "text": "Repreveth hem that weyven soothfastnesse,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.34",
+      "syllables": 11,
+      "text": "And tellen fables and swich wrecchednesse."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.35",
+      "syllables": 10,
+      "text": "Why sholde I sowen draf out of my fest,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.36",
+      "syllables": 10,
+      "text": "Whan I may sowen whete, if that me lest?"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.37",
+      "syllables": 11,
+      "text": "For which I seye, if that yow list to here"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.38",
+      "syllables": 11,
+      "text": "Moralitee and vertuous matere,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'audience': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'audience': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "audience",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.39",
+      "syllables": 12,
+      "text": "And thanne that ye wol yeve me audience,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.40",
+      "syllables": 11,
+      "text": "I wol ful fayn, at Cristes reverence,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.41",
+      "syllables": 10,
+      "text": "Do yow plesaunce leefful, as I can."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.42",
+      "syllables": 10,
+      "text": "But trusteth wel, I am a Southren man,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.43",
+      "syllables": 11,
+      "text": "I can nat geste--rum, ram, ruf--by lettre,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.44",
+      "syllables": 11,
+      "text": "Ne, god wot, rym holde I but litel bettre;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.45",
+      "syllables": 11,
+      "text": "And therfor, if yow list, I wol nat glose."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.46",
+      "syllables": 11,
+      "text": "I wol yow telle a mery tale in prose"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.47",
+      "syllables": 11,
+      "text": "To knitte up al this feeste, and make an ende."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iesu",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.48",
+      "syllables": 12,
+      "text": "And Iesu, for his grace, wit me sende"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.49",
+      "syllables": 11,
+      "text": "To shewe yow the wey, in this viage,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'glorious': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'glorious': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "glorious",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.50",
+      "syllables": 12,
+      "text": "Of thilke parfit glorious pilgrimage"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Ierusalem': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Ierusalem': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Ierusalem",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ParsP.51",
+      "syllables": 11,
+      "text": "That highte Ierusalem celestial."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.52",
+      "syllables": 10,
+      "text": "And, if ye vouche-sauf, anon I shal"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'tale' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'tale' unsounded",
+            "kind": "unsound_final_e",
+            "word": "tale",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.53",
+      "syllables": 12,
+      "text": "Biginne upon my tale, for whiche I preye"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Telle' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Telle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Telle",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ParsP.54",
+      "syllables": 12,
+      "text": "Telle your avys, I can no bettre seye."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.55",
+      "syllables": 10,
+      "text": "But nathelees, this meditacioun"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.56",
+      "syllables": 10,
+      "text": "I putte it ay under correccioun"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.57",
+      "syllables": 10,
+      "text": "Of clerkes, for I am nat textual;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.58",
+      "syllables": 10,
+      "text": "I take but the sentens, trusteth wel."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.59",
+      "syllables": 10,
+      "text": "Therfor I make protestacioun"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.60",
+      "syllables": 10,
+      "text": "That I wol stonde to correccioun.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.61",
+      "syllables": 11,
+      "text": "Up-on this word we han assented sone,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.62",
+      "syllables": 11,
+      "text": "For, as us semed, it was for to done,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.63",
+      "syllables": 11,
+      "text": "To enden in som vertuous sentence,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.64",
+      "syllables": 11,
+      "text": "And for to yeve him space and audience;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.65",
+      "syllables": 11,
+      "text": "And bede our host he sholde to him seye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.66",
+      "syllables": 11,
+      "text": "That alle we to telle his tale him preye."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.67",
+      "syllables": 11,
+      "text": "Our host hadde the wordes for us alle:--"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.68",
+      "syllables": 11,
+      "text": "'Sir preest,' quod he, 'now fayre yow bifalle!"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.69",
+      "syllables": 11,
+      "text": "Sey what yow list, and we wol gladly here'--"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.70",
+      "syllables": 11,
+      "text": "And with that word he seyde in this manere--"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.71",
+      "syllables": 10,
+      "text": "'Telleth,' quod he, 'your meditacioun."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.72",
+      "syllables": 10,
+      "text": "But hasteth yow, the sonne wol adoun;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.73",
+      "syllables": 11,
+      "text": "Beth fructuous, and that in litel space,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ParsP.74",
+      "syllables": 11,
+      "text": "And to do wel god sende yow his grace!'"
+    }
+  ],
+  "parts": [
+    {
+      "failed": 15,
+      "first": "ParsP.1",
+      "form": "heroic_couplet",
+      "last": "ParsP.74",
+      "part": "ParsP",
+      "pass_rate": 0.7973,
+      "passed": 59,
+      "total": 74
+    }
+  ],
+  "prose": [
+    {
+      "first": "ParsT.75",
+      "last": "ParsT.1080",
+      "lines": 1006,
+      "part": "ParsT",
+      "reason": "prose, not verse: excluded from verse scansion (the validator tests metrical lines, and a prose line has no metre to test)",
+      "words": 29938
+    },
+    {
+      "first": "Ret.1081",
+      "last": "Ret.1092",
+      "lines": 12,
+      "part": "Ret",
+      "reason": "prose, not verse: excluded from verse scansion (the validator tests metrical lines, and a prose line has no metre to test)",
+      "words": 343
+    }
+  ],
+  "schema": "chaucer.corpus-report/1",
+  "source": {
+    "file": "chaucer_pars_skeat.txt",
+    "sha256": "1192011e51948075a185f9bca6805550d220f1b4deeea425ae830d2a63a3feb3"
+  },
+  "summary": {
+    "failed": 15,
+    "failed_excluding_recognised": 15,
+    "pass_rate": 0.7973,
+    "passed": 59,
+    "recognised": 0,
+    "total": 74,
+    "valid": 59,
+    "valid_rate": 0.7973
+  }
+}

@@ -1,0 +1,6138 @@
+{
+  "causes": {
+    "broken_backed": {
+      "count": 0,
+      "description": "broken-backed line: unstressed syllable missing at the caesura (valid)",
+      "recognised": true,
+      "refs": []
+    },
+    "elision": {
+      "count": 26,
+      "description": "an elision or syncope not applied by the validator",
+      "recognised": false,
+      "refs": [
+        "ShipT.1191",
+        "ShipT.1228",
+        "ShipT.1233",
+        "ShipT.1241",
+        "ShipT.1260",
+        "ShipT.1329",
+        "ShipT.1334",
+        "ShipT.1342",
+        "ShipT.1355",
+        "ShipT.1363",
+        "ShipT.1371",
+        "ShipT.1419",
+        "ShipT.1452",
+        "ShipT.1465",
+        "ShipT.1484",
+        "ShipT.1488",
+        "ShipT.1500",
+        "ShipT.1505",
+        "ShipT.1549",
+        "ShipT.1559",
+        "ShipT.1562",
+        "ShipT.1580",
+        "ShipT.1592",
+        "ShipT.1613",
+        "ShipT.1618",
+        "ShipT.1624"
+      ]
+    },
+    "final_e": {
+      "count": 45,
+      "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
+      "recognised": false,
+      "refs": [
+        "ShipT.1195",
+        "ShipT.1203",
+        "ShipT.1220",
+        "ShipT.1232",
+        "ShipT.1249",
+        "ShipT.1268",
+        "ShipT.1276",
+        "ShipT.1291",
+        "ShipT.1299",
+        "ShipT.1301",
+        "ShipT.1310",
+        "ShipT.1319",
+        "ShipT.1336",
+        "ShipT.1365",
+        "ShipT.1375",
+        "ShipT.1376",
+        "ShipT.1386",
+        "ShipT.1387",
+        "ShipT.1390",
+        "ShipT.1398",
+        "ShipT.1405",
+        "ShipT.1406",
+        "ShipT.1410",
+        "ShipT.1427",
+        "ShipT.1454",
+        "ShipT.1466",
+        "ShipT.1469",
+        "ShipT.1476",
+        "ShipT.1483",
+        "ShipT.1506",
+        "ShipT.1510",
+        "ShipT.1524",
+        "ShipT.1536",
+        "ShipT.1553",
+        "ShipT.1554",
+        "ShipT.1570",
+        "ShipT.1583",
+        "ShipT.1596",
+        "ShipT.1602",
+        "ShipT.1604",
+        "ShipT.1610",
+        "ShipT.1614",
+        "ShipT.1615",
+        "ShipT.1616",
+        "ShipT.1621"
+      ]
+    },
+    "headless": {
+      "count": 0,
+      "description": "headless line: first unstressed syllable missing (valid)",
+      "recognised": true,
+      "refs": []
+    },
+    "irregular": {
+      "count": 4,
+      "description": "genuinely irregular: no small set of changes makes it scan",
+      "recognised": false,
+      "refs": [
+        "ShipT.1352",
+        "ShipT.1404",
+        "ShipT.1408",
+        "ShipT.1593"
+      ]
+    },
+    "lexicon": {
+      "count": 36,
+      "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
+      "recognised": false,
+      "refs": [
+        "ShipT.1193",
+        "ShipT.1198",
+        "ShipT.1221",
+        "ShipT.1248",
+        "ShipT.1258",
+        "ShipT.1279",
+        "ShipT.1288",
+        "ShipT.1322",
+        "ShipT.1343",
+        "ShipT.1346",
+        "ShipT.1348",
+        "ShipT.1349",
+        "ShipT.1377",
+        "ShipT.1399",
+        "ShipT.1411",
+        "ShipT.1415",
+        "ShipT.1422",
+        "ShipT.1445",
+        "ShipT.1472",
+        "ShipT.1486",
+        "ShipT.1498",
+        "ShipT.1502",
+        "ShipT.1504",
+        "ShipT.1509",
+        "ShipT.1512",
+        "ShipT.1527",
+        "ShipT.1532",
+        "ShipT.1533",
+        "ShipT.1534",
+        "ShipT.1538",
+        "ShipT.1539",
+        "ShipT.1545",
+        "ShipT.1557",
+        "ShipT.1577",
+        "ShipT.1601",
+        "ShipT.1620"
+      ]
+    },
+    "variant": {
+      "count": 0,
+      "description": "a likely scribal or editorial variant",
+      "recognised": false,
+      "refs": []
+    }
+  },
+  "lines": [
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'dwelled'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'dwelled'",
+            "kind": "syncope",
+            "word": "dwelled",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1191",
+      "syllables": 11,
+      "text": "A marchant whylom dwelled at Seint Denys,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1192",
+      "syllables": 10,
+      "text": "That riche was, for which men helde him wys;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'beautee': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'beautee': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "beautee",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1193",
+      "syllables": 11,
+      "text": "A wyf he hadde of excellent beautee,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1194",
+      "syllables": 10,
+      "text": "And compaignable and revelous was she,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'more' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'more' unsounded",
+            "kind": "unsound_final_e",
+            "word": "more",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1195",
+      "syllables": 12,
+      "text": "Which is a thing that causeth more dispence"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1196",
+      "syllables": 11,
+      "text": "Than worth is al the chere and reverence"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1197",
+      "syllables": 11,
+      "text": "That men hem doon at festes and at daunces;"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'salutaciouns': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'salutaciouns': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "salutaciouns",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1198",
+      "syllables": 12,
+      "text": "Swiche salutaciouns and contenaunces"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1199",
+      "syllables": 10,
+      "text": "Passen as dooth a shadwe up-on the wal."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1200",
+      "syllables": 10,
+      "text": "But wo is him that payen moot for al;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1201",
+      "syllables": 11,
+      "text": "The sely housbond, algate he mot paye;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1202",
+      "syllables": 11,
+      "text": "He moot us clothe, and he moot us arraye,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1203",
+      "syllables": 11,
+      "text": "Al for his owene worship richely,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1204",
+      "syllables": 10,
+      "text": "In which array we daunce Iolily."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1205",
+      "syllables": 11,
+      "text": "And if that he noght may, par-aventure,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1206",
+      "syllables": 11,
+      "text": "Or elles, list no swich dispence endure,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1207",
+      "syllables": 10,
+      "text": "But thinketh it is wasted and y-lost,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1208",
+      "syllables": 10,
+      "text": "Than moot another payen for our cost,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1209",
+      "syllables": 10,
+      "text": "Or lene us gold, and that is perilous."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1210",
+      "syllables": 10,
+      "text": "This noble Marchant heeld a worthy hous,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1211",
+      "syllables": 10,
+      "text": "For which he hadde alday so greet repair"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1212",
+      "syllables": 10,
+      "text": "For his largesse, and for his wyf was fair,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1213",
+      "syllables": 11,
+      "text": "That wonder is; but herkneth to my tale."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1214",
+      "syllables": 11,
+      "text": "Amonges alle his gestes, grete and smale,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1215",
+      "syllables": 10,
+      "text": "Ther was a monk, a fair man and a bold,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1216",
+      "syllables": 10,
+      "text": "I trowe of thritty winter he was old,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1217",
+      "syllables": 11,
+      "text": "That ever in oon was drawing to that place."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1218",
+      "syllables": 11,
+      "text": "This yonge monk, that was so fair of face,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1219",
+      "syllables": 10,
+      "text": "Aqueinted was so with the gode man,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'firste' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'firste' unsounded",
+            "kind": "unsound_final_e",
+            "word": "firste",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1220",
+      "syllables": 11,
+      "text": "Sith that hir firste knoweliche bigan,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'famulier': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'famulier': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "famulier",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1221",
+      "syllables": 11,
+      "text": "That in his hous as famulier was he"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1222",
+      "syllables": 10,
+      "text": "As it possible is any freend to be."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1223",
+      "syllables": 10,
+      "text": "And for as muchel as this gode man"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1224",
+      "syllables": 10,
+      "text": "And eek this monk, of which that I bigan,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1225",
+      "syllables": 11,
+      "text": "Were bothe two y-born in o village,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1226",
+      "syllables": 11,
+      "text": "The monk him claimeth as for cosinage;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1227",
+      "syllables": 10,
+      "text": "And he again, he seith nat ones nay,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'fowel'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'fowel'",
+            "kind": "syncope",
+            "word": "fowel",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1228",
+      "syllables": 11,
+      "text": "But was as glad ther-of as fowel of day;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1229",
+      "syllables": 11,
+      "text": "For to his herte it was a greet plesaunce."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1230",
+      "syllables": 11,
+      "text": "Thus been they knit with eterne alliaunce,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1231",
+      "syllables": 11,
+      "text": "And ech of hem gan other for tassure"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'bretherhede' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'bretherhede' unsounded",
+            "kind": "unsound_final_e",
+            "word": "bretherhede",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1232",
+      "syllables": 12,
+      "text": "Of bretherhede, whyl that hir lyf may dure."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'namely' before the next word's vowel or weak h",
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'namely' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "namely",
+            "word_index": 5
+          },
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1233",
+      "syllables": 13,
+      "text": "Free was daun Iohn, and namely of dispence,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1234",
+      "syllables": 11,
+      "text": "As in that hous; and ful of diligence"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1235",
+      "syllables": 11,
+      "text": "To doon plesaunce, and also greet costage."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1236",
+      "syllables": 11,
+      "text": "He noght forgat to yeve the leeste page"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1237",
+      "syllables": 10,
+      "text": "In al that hous; but, after hir degree,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1238",
+      "syllables": 10,
+      "text": "He yaf the lord, and sitthe al his meynee,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1239",
+      "syllables": 10,
+      "text": "When that he cam, som maner honest thing;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1240",
+      "syllables": 10,
+      "text": "For which they were as glad of his coming"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'fowel'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'fowel'",
+            "kind": "syncope",
+            "word": "fowel",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1241",
+      "syllables": 12,
+      "text": "As fowel is fayn, whan that the sonne up-ryseth."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1242",
+      "syllables": 11,
+      "text": "Na more of this as now, for it suffyseth."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1243",
+      "syllables": 10,
+      "text": "But so bifel, this marchant on a day"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1244",
+      "syllables": 10,
+      "text": "Shoop him to make redy his array"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1245",
+      "syllables": 11,
+      "text": "Toward the toun of Brugges for to fare,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1246",
+      "syllables": 11,
+      "text": "To byën ther a porcioun of ware;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1247",
+      "syllables": 10,
+      "text": "For which he hath to Paris sent anon"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1248",
+      "syllables": 11,
+      "text": "A messager, and preyed hath daun Iohn"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sholde' unsounded",
+          "leave the final -e of 'come' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sholde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sholde",
+            "word_index": 2
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'come' unsounded",
+            "kind": "unsound_final_e",
+            "word": "come",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1249",
+      "syllables": 13,
+      "text": "That he sholde come to Seint Denys to pleye"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1250",
+      "syllables": 11,
+      "text": "With him and with his wyf a day or tweye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1251",
+      "syllables": 11,
+      "text": "Er he to Brugges wente, in alle wyse."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1252",
+      "syllables": 11,
+      "text": "This noble monk, of which I yow devyse,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1253",
+      "syllables": 11,
+      "text": "Hath of his abbot, as him list, licence,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1254",
+      "syllables": 11,
+      "text": "By-cause he was a man of heigh prudence,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1255",
+      "syllables": 11,
+      "text": "And eek an officer, out for to ryde,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1256",
+      "syllables": 11,
+      "text": "To seen hir graunges and hir bernes wyde;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1257",
+      "syllables": 10,
+      "text": "And un-to Seint Denys he comth anon."
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 8
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1258",
+      "syllables": 11,
+      "text": "Who was so welcome as my lord daun Iohn,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1259",
+      "syllables": 11,
+      "text": "Our dere cosin, ful of curteisye?"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'Malvesye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'Malvesye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "Malvesye",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1260",
+      "syllables": 12,
+      "text": "With him broghte he a Iubbe of Malvesye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1261",
+      "syllables": 11,
+      "text": "And eek another, ful of fyn Vernage,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1262",
+      "syllables": 11,
+      "text": "And volatyl, as ay was his usage."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1263",
+      "syllables": 11,
+      "text": "And thus I lete hem ete and drinke and pleye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1264",
+      "syllables": 11,
+      "text": "This marchant and this monk, a day or tweye."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1265",
+      "syllables": 11,
+      "text": "The thridde day, this marchant up aryseth,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1266",
+      "syllables": 11,
+      "text": "And on his nedes sadly him avyseth,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1267",
+      "syllables": 10,
+      "text": "And up in-to his countour-hous goth he"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'rekene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'rekene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "rekene",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1268",
+      "syllables": 11,
+      "text": "To rekene with him-self, as wel may be,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1269",
+      "syllables": 10,
+      "text": "Of thilke yeer, how that it with him stood,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1270",
+      "syllables": 10,
+      "text": "And how that he despended hadde his good;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1271",
+      "syllables": 10,
+      "text": "And if that he encressed were or noon."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1272",
+      "syllables": 10,
+      "text": "His bokes and his bagges many oon"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1273",
+      "syllables": 10,
+      "text": "He leith biforn him on his counting-bord;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1274",
+      "syllables": 10,
+      "text": "Ful riche was his tresor and his hord,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1275",
+      "syllables": 11,
+      "text": "For which ful faste his countour-dore he shette;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'nolde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'nolde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "nolde",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1276",
+      "syllables": 12,
+      "text": "And eek he nolde that no man sholde him lette"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1277",
+      "syllables": 11,
+      "text": "Of his accountes, for the mene tyme;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1278",
+      "syllables": 11,
+      "text": "And thus he sit til it was passed pryme."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1279",
+      "syllables": 11,
+      "text": "Daun Iohn was risen in the morwe also,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1280",
+      "syllables": 10,
+      "text": "And in the gardin walketh to and fro,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1281",
+      "syllables": 10,
+      "text": "And hath his thinges seyd ful curteisly."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1282",
+      "syllables": 10,
+      "text": "This gode wyf cam walking prively"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1283",
+      "syllables": 11,
+      "text": "In-to the gardin, ther he walketh softe,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1284",
+      "syllables": 11,
+      "text": "And him saleweth, as she hath don ofte."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1285",
+      "syllables": 11,
+      "text": "A mayde child cam in hir companye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1286",
+      "syllables": 11,
+      "text": "Which as hir list she may governe and gye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1287",
+      "syllables": 11,
+      "text": "For yet under the yerde was the mayde."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1288",
+      "syllables": 12,
+      "text": "'O dere cosin myn, daun Iohn,' she sayde,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1289",
+      "syllables": 11,
+      "text": "'What eyleth yow so rathe for to ryse?'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1290",
+      "syllables": 11,
+      "text": "'Nece,' quod he, 'it oghte y-nough suffyse"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Fyve' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Fyve' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Fyve",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1291",
+      "syllables": 11,
+      "text": "Fyve houres for to slepe up-on a night,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1292",
+      "syllables": 10,
+      "text": "But it were for an old appalled wight,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1293",
+      "syllables": 11,
+      "text": "As been thise wedded men, that lye and dare"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1294",
+      "syllables": 11,
+      "text": "As in a forme sit a wery hare,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1295",
+      "syllables": 11,
+      "text": "Were al for-straught with houndes grete and smale."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1296",
+      "syllables": 11,
+      "text": "But dere nece, why be ye so pale?"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1297",
+      "syllables": 10,
+      "text": "I trowe certes that our gode man"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1298",
+      "syllables": 10,
+      "text": "Hath yow laboured sith the night bigan,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'nede' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'nede' unsounded",
+            "kind": "unsound_final_e",
+            "word": "nede",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1299",
+      "syllables": 11,
+      "text": "That yow were nede to resten hastily?'"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1300",
+      "syllables": 10,
+      "text": "And with that word he lough ful merily,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1301",
+      "syllables": 11,
+      "text": "And of his owene thought he wex al reed."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1302",
+      "syllables": 10,
+      "text": "This faire wyf gan for to shake hir heed,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1303",
+      "syllables": 10,
+      "text": "And seyde thus, 'ye, god wot al,' quod she;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1304",
+      "syllables": 10,
+      "text": "'Nay, cosin myn, it stant nat so with me."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1305",
+      "syllables": 10,
+      "text": "For, by that god that yaf me soule and lyf,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1306",
+      "syllables": 10,
+      "text": "In al the reme of France is ther no wyf"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1307",
+      "syllables": 10,
+      "text": "That lasse lust hath to that sory pley."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1308",
+      "syllables": 10,
+      "text": "For I may singe \"allas\" and \"weylawey,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1309",
+      "syllables": 10,
+      "text": "That I was born,\" but to no wight,' quod she,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'telle' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'telle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "telle",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1310",
+      "syllables": 11,
+      "text": "'Dar I nat telle how that it stant with me."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1311",
+      "syllables": 11,
+      "text": "Wherfore I thinke out of this land to wende,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1312",
+      "syllables": 11,
+      "text": "Or elles of my-self to make an ende,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1313",
+      "syllables": 11,
+      "text": "So ful am I of drede and eek of care.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1314",
+      "syllables": 11,
+      "text": "This monk bigan up-on this wyf to stare,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1315",
+      "syllables": 11,
+      "text": "And seyde, 'allas, my nece, god forbede"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1316",
+      "syllables": 11,
+      "text": "That ye, for any sorwe or any drede,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1317",
+      "syllables": 11,
+      "text": "Fordo your-self; but telleth me your grief;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1318",
+      "syllables": 11,
+      "text": "Paraventure I may, in your meschief,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'therfore' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'therfore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "therfore",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1319",
+      "syllables": 11,
+      "text": "Conseille or helpe, and therfore telleth me"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1320",
+      "syllables": 10,
+      "text": "Al your anoy, for it shal been secree;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1321",
+      "syllables": 10,
+      "text": "For on my porthors here I make an ooth,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'lief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'lief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "lief",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1322",
+      "syllables": 11,
+      "text": "That never in my lyf, for lief ne looth,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1323",
+      "syllables": 11,
+      "text": "Ne shal I of no conseil yow biwreye.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1324",
+      "syllables": 11,
+      "text": "'The same agayn to yow,' quod she, 'I seye;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1325",
+      "syllables": 11,
+      "text": "By god and by this porthors, I yow swere,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1326",
+      "syllables": 11,
+      "text": "Though men me wolde al in-to peces tere,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1327",
+      "syllables": 11,
+      "text": "Ne shal I never, for to goon to helle,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1328",
+      "syllables": 11,
+      "text": "Biwreye a word of thing that ye me telle,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'ne' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'ne' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "ne",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1329",
+      "syllables": 12,
+      "text": "Nat for no cosinage ne alliance,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1330",
+      "syllables": 11,
+      "text": "But verraily, for love and affiance.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1331",
+      "syllables": 11,
+      "text": "Thus been they sworn, and heer-upon they kiste,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1332",
+      "syllables": 11,
+      "text": "And ech of hem tolde other what hem liste."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1333",
+      "syllables": 11,
+      "text": "'Cosin,' quod she, 'if that I hadde a space,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'namely' before the next word's vowel or weak h",
+          "leave the final -e of 'have' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'namely' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "namely",
+            "word_index": 5
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1334",
+      "syllables": 13,
+      "text": "As I have noon, and namely in this place,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1335",
+      "syllables": 10,
+      "text": "Than wolde I telle a legende of my lyf,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'have' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1336",
+      "syllables": 11,
+      "text": "What I have suffred sith I was a wyf"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1337",
+      "syllables": 10,
+      "text": "With myn housbonde, al be he your cosyn.'"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1338",
+      "syllables": 10,
+      "text": "'Nay,' quod this monk, 'by god and seint Martyn,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1339",
+      "syllables": 10,
+      "text": "He is na more cosin un-to me"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1340",
+      "syllables": 10,
+      "text": "Than is this leef that hangeth on the tree!"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1341",
+      "syllables": 11,
+      "text": "I clepe him so, by Seint Denys of Fraunce,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'To' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'To' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "To",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1342",
+      "syllables": 12,
+      "text": "To have the more cause of aqueintaunce"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1343",
+      "syllables": 11,
+      "text": "Of yow, which I have loved specially"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1344",
+      "syllables": 10,
+      "text": "Aboven alle wommen sikerly;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1345",
+      "syllables": 10,
+      "text": "This swere I yow on my professioun."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'grief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'grief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "grief",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1346",
+      "syllables": 11,
+      "text": "Telleth your grief, lest that he come adoun,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1347",
+      "syllables": 10,
+      "text": "And hasteth yow, and gooth your wey anon.'"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+          "leave the final -e of 'dere' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 8
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'dere' unsounded",
+            "kind": "unsound_final_e",
+            "word": "dere",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1348",
+      "syllables": 12,
+      "text": "'My dere love,' quod she, 'o my daun Iohn,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'lief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'lief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "lief",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1349",
+      "syllables": 12,
+      "text": "Ful lief were me this conseil for to hyde,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1350",
+      "syllables": 11,
+      "text": "But out it moot, I may namore abyde."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1351",
+      "syllables": 10,
+      "text": "Myn housbond is to me the worste man"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "9 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "9 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1352",
+      "syllables": 9,
+      "text": "That ever was, sith that the world bigan."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1353",
+      "syllables": 10,
+      "text": "But sith I am a wyf, it sit nat me"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1354",
+      "syllables": 10,
+      "text": "To tellen no wight of our privetee,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'ne' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'ne' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "ne",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1355",
+      "syllables": 12,
+      "text": "Neither a bedde, ne in non other place;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1356",
+      "syllables": 11,
+      "text": "God shilde I sholde it tellen, for his grace!"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1357",
+      "syllables": 11,
+      "text": "A wyf ne shal nat seyn of hir housbonde"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1358",
+      "syllables": 11,
+      "text": "But al honour, as I can understonde;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1359",
+      "syllables": 10,
+      "text": "Save un-to yow thus muche I tellen shal;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1360",
+      "syllables": 10,
+      "text": "As help me god, he is noght worth at al"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1361",
+      "syllables": 11,
+      "text": "In no degree the value of a flye."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1362",
+      "syllables": 11,
+      "text": "But yet me greveth most his nigardye;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'wommen'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'wommen'",
+            "kind": "syncope",
+            "word": "wommen",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1363",
+      "syllables": 11,
+      "text": "And wel ye woot that wommen naturelly"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1364",
+      "syllables": 10,
+      "text": "Desyren thinges sixe, as wel as I."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'wolde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'wolde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "wolde",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1365",
+      "syllables": 11,
+      "text": "They wolde that hir housbondes sholde be"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1366",
+      "syllables": 10,
+      "text": "Hardy, and wyse, and riche, and ther-to free,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1367",
+      "syllables": 11,
+      "text": "And buxom to his wyf, and fresh a-bedde."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1368",
+      "syllables": 11,
+      "text": "But, by that ilke lord that for us bledde,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1369",
+      "syllables": 11,
+      "text": "For his honour, my-self for to arraye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1370",
+      "syllables": 11,
+      "text": "A Sonday next, I moste nedes paye"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'hundred'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'hundred'",
+            "kind": "syncope",
+            "word": "hundred",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1371",
+      "syllables": 11,
+      "text": "An hundred frankes, or elles am I lorn."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1372",
+      "syllables": 10,
+      "text": "Yet were me lever that I were unborn"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1373",
+      "syllables": 11,
+      "text": "Than me were doon a sclaundre or vileinye;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1374",
+      "syllables": 11,
+      "text": "And if myn housbond eek it mighte espye,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'nere' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'nere' unsounded",
+            "kind": "unsound_final_e",
+            "word": "nere",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1375",
+      "syllables": 12,
+      "text": "I nere but lost, and therfore I yow preye"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Lene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Lene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Lene",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1376",
+      "syllables": 12,
+      "text": "Lene me this somme, or elles moot I deye."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+          "leave the final -e of 'seye' unsounded",
+          "leave the final -e of 'lene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'seye' unsounded",
+            "kind": "unsound_final_e",
+            "word": "seye",
+            "word_index": 3
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'lene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "lene",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "14 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1377",
+      "syllables": 14,
+      "text": "Daun Iohn, I seye, lene me thise hundred frankes;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1378",
+      "syllables": 11,
+      "text": "Pardee, I wol nat faille yow my thankes,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1379",
+      "syllables": 11,
+      "text": "If that yow list to doon that I yow praye."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1380",
+      "syllables": 11,
+      "text": "For at a certein day I wol yow paye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1381",
+      "syllables": 11,
+      "text": "And doon to yow what plesance and servyce"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1382",
+      "syllables": 11,
+      "text": "That I may doon, right as yow list devyse."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1383",
+      "syllables": 11,
+      "text": "And but I do, god take on me vengeance"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1384",
+      "syllables": 11,
+      "text": "As foul as ever had Geniloun of France!'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1385",
+      "syllables": 11,
+      "text": "This gentil monk answerde in this manere;"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1386",
+      "syllables": 12,
+      "text": "'Now, trewely, myn owene lady dere,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'have' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1387",
+      "syllables": 12,
+      "text": "I have,' quod he, 'on yow so greet a routhe,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1388",
+      "syllables": 11,
+      "text": "That I yow swere and plighte yow my trouthe,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1389",
+      "syllables": 11,
+      "text": "That whan your housbond is to Flaundres fare,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'delivere' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'delivere' unsounded",
+            "kind": "unsound_final_e",
+            "word": "delivere",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1390",
+      "syllables": 12,
+      "text": "I wol delivere yow out of this care;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1391",
+      "syllables": 11,
+      "text": "For I wol bringe yow an hundred frankes.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1392",
+      "syllables": 11,
+      "text": "And with that word he caughte hir by the flankes,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1393",
+      "syllables": 11,
+      "text": "And hir embraceth harde, and kiste hir ofte."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1394",
+      "syllables": 11,
+      "text": "'Goth now your wey,' quod he, 'al stille and softe,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1395",
+      "syllables": 10,
+      "text": "And lat us dyne as sone as that ye may;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1396",
+      "syllables": 10,
+      "text": "For by my chilindre it is pryme of day."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1397",
+      "syllables": 10,
+      "text": "Goth now, and beeth as trewe as I shal be.'"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'forbede' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'forbede' unsounded",
+            "kind": "unsound_final_e",
+            "word": "forbede",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1398",
+      "syllables": 11,
+      "text": "'Now, elles god forbede, sire,' quod she,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iolif': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iolif': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iolif",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1399",
+      "syllables": 12,
+      "text": "And forth she gooth, as Iolif as a pye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1400",
+      "syllables": 11,
+      "text": "And bad the cokes that they sholde hem hye,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1401",
+      "syllables": 10,
+      "text": "So that men mighte dyne, and that anon."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1402",
+      "syllables": 10,
+      "text": "Up to hir housbonde is this wyf y-gon,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1403",
+      "syllables": 10,
+      "text": "And knokketh at his countour boldely."
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "9 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "9 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1404",
+      "syllables": 9,
+      "text": "'_Qui la_?' quod he. 'Peter! it am I,'"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sire' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sire' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sire",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1405",
+      "syllables": 12,
+      "text": "Quod she, 'what, sire, how longe wol ye faste?"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'longe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'longe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "longe",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1406",
+      "syllables": 12,
+      "text": "How longe tyme wol ye rekene and caste"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1407",
+      "syllables": 11,
+      "text": "Your sommes, and your bokes, and your thinges?"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "15 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "15 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1408",
+      "syllables": 15,
+      "text": "The devel have part of alle swiche rekeninges!"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1409",
+      "syllables": 11,
+      "text": "Ye have y-nough, pardee, of goddes sonde;"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Come' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Come' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Come",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1410",
+      "syllables": 12,
+      "text": "Come doun to-day, and lat your bagges stonde."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1411",
+      "syllables": 11,
+      "text": "Ne be ye nat ashamed that daun Iohn"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1412",
+      "syllables": 10,
+      "text": "Shal fasting al this day elenge goon?"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1413",
+      "syllables": 11,
+      "text": "What! lat us here a messe, and go we dyne.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1414",
+      "syllables": 11,
+      "text": "'Wyf,' quod this man, 'litel canstow devyne"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'curious': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'curious': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "curious",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1415",
+      "syllables": 12,
+      "text": "The curious bisinesse that we have."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1416",
+      "syllables": 11,
+      "text": "For of us chapmen, al-so god me save,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1417",
+      "syllables": 11,
+      "text": "And by that lord that cleped is Seint Yve,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1418",
+      "syllables": 11,
+      "text": "Scarsly amonges twelve ten shul thryve,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1419",
+      "syllables": 12,
+      "text": "Continuelly, lastinge un-to our age."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1420",
+      "syllables": 11,
+      "text": "We may wel make chere and good visage,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1421",
+      "syllables": 10,
+      "text": "And dryve forth the world as it may be,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'estaat': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'estaat': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "estaat",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1422",
+      "syllables": 11,
+      "text": "And kepen our estaat in privetee,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1423",
+      "syllables": 11,
+      "text": "Til we be deed, or elles that we pleye"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1424",
+      "syllables": 11,
+      "text": "A pilgrimage, or goon out of the weye."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1425",
+      "syllables": 10,
+      "text": "And therfor have I greet necessitee"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1426",
+      "syllables": 10,
+      "text": "Up-on this queinte world tavyse me;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'evermore' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'evermore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "evermore",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1427",
+      "syllables": 12,
+      "text": "For evermore we mote stonde in drede"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1428",
+      "syllables": 11,
+      "text": "Of hap and fortune in our chapmanhede."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1429",
+      "syllables": 10,
+      "text": "To Flaundres wol I go to-morwe at day,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1430",
+      "syllables": 10,
+      "text": "And come agayn, as sone as ever I may."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1431",
+      "syllables": 11,
+      "text": "For which, my dere wyf, I thee biseke,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1432",
+      "syllables": 11,
+      "text": "As be to every wight buxom and meke,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1433",
+      "syllables": 10,
+      "text": "And for to kepe our good be curious,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1434",
+      "syllables": 10,
+      "text": "And honestly governe wel our hous."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1435",
+      "syllables": 11,
+      "text": "Thou hast y-nough, in every maner wyse,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1436",
+      "syllables": 11,
+      "text": "That to a thrifty houshold may suffyse."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1437",
+      "syllables": 11,
+      "text": "Thee lakketh noon array ne no vitaille,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1438",
+      "syllables": 11,
+      "text": "Of silver in thy purs shaltow nat faille.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1439",
+      "syllables": 11,
+      "text": "And with that word his countour-dore he shette,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1440",
+      "syllables": 11,
+      "text": "And doun he gooth, no lenger wolde he lette,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1441",
+      "syllables": 10,
+      "text": "But hastily a messe was ther seyd,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1442",
+      "syllables": 10,
+      "text": "And spedily the tables were y-leyd,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1443",
+      "syllables": 11,
+      "text": "And to the diner faste they hem spedde;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1444",
+      "syllables": 11,
+      "text": "And richely this monk the chapman fedde."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1445",
+      "syllables": 11,
+      "text": "At-after diner daun Iohn sobrely"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1446",
+      "syllables": 10,
+      "text": "This chapman took a-part, and prively"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1447",
+      "syllables": 10,
+      "text": "He seyde him thus, 'cosyn, it standeth so,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1448",
+      "syllables": 10,
+      "text": "That wel I see to Brugges wol ye go."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1449",
+      "syllables": 11,
+      "text": "God and seint Austin spede yow and gyde!"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1450",
+      "syllables": 11,
+      "text": "I prey yow, cosin, wysly that ye ryde;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1451",
+      "syllables": 11,
+      "text": "Governeth yow also of your diete"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'Atemprely' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'Atemprely' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "Atemprely",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1452",
+      "syllables": 12,
+      "text": "Atemprely, and namely in this hete."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1453",
+      "syllables": 11,
+      "text": "Bitwix us two nedeth no strange fare;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Fare' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Fare' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Fare",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1454",
+      "syllables": 12,
+      "text": "Fare-wel, cosyn; god shilde yow fro care."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1455",
+      "syllables": 10,
+      "text": "If any thing ther be by day or night,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1456",
+      "syllables": 10,
+      "text": "If it lye in my power and my might,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1457",
+      "syllables": 11,
+      "text": "That ye me wol comande in any wyse,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1458",
+      "syllables": 11,
+      "text": "It shal be doon, right as ye wol devyse."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1459",
+      "syllables": 10,
+      "text": "O thing, er that ye goon, if it may be,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1460",
+      "syllables": 10,
+      "text": "I wolde prey yow; for to lene me"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1461",
+      "syllables": 11,
+      "text": "An hundred frankes, for a wyke or tweye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1462",
+      "syllables": 11,
+      "text": "For certein beestes that I moste beye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1463",
+      "syllables": 11,
+      "text": "To store with a place that is oures."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1464",
+      "syllables": 10,
+      "text": "God help me so, I wolde it were youres!"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'surely' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'surely' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "surely",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1465",
+      "syllables": 11,
+      "text": "I shal nat faille surely of my day,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'myle' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'myle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "myle",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1466",
+      "syllables": 11,
+      "text": "Nat for a thousand frankes, a myle-way."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1467",
+      "syllables": 11,
+      "text": "But lat this thing be secree, I yow preye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1468",
+      "syllables": 11,
+      "text": "For yet to-night thise beestes moot I beye;"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'fare' unsounded",
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'fare' unsounded",
+            "kind": "unsound_final_e",
+            "word": "fare",
+            "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1469",
+      "syllables": 13,
+      "text": "And fare-now wel, myn owene cosin dere,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1470",
+      "syllables": 11,
+      "text": "Graunt mercy of your cost and of your chere.'"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1471",
+      "syllables": 10,
+      "text": "This noble marchant gentilly anon"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1472",
+      "syllables": 11,
+      "text": "Answerde, and seyde, 'o cosin myn, daun Iohn,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1473",
+      "syllables": 11,
+      "text": "Now sikerly this is a smal requeste;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1474",
+      "syllables": 11,
+      "text": "My gold is youres, whan that it yow leste."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1475",
+      "syllables": 11,
+      "text": "And nat only my gold, but my chaffare;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Take' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Take' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Take",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1476",
+      "syllables": 12,
+      "text": "Take what yow list, god shilde that ye spare."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1477",
+      "syllables": 10,
+      "text": "But o thing is, ye knowe it wel y-nogh,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1478",
+      "syllables": 10,
+      "text": "Of chapmen, that hir moneye is hir plogh."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1479",
+      "syllables": 11,
+      "text": "We may creaunce whyl we have a name,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1480",
+      "syllables": 11,
+      "text": "But goldlees for to be, it is no game."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1481",
+      "syllables": 11,
+      "text": "Paye it agayn whan it lyth in your ese;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1482",
+      "syllables": 11,
+      "text": "After my might ful fayn wolde I yow plese.'"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'fette' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'fette' unsounded",
+            "kind": "unsound_final_e",
+            "word": "fette",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1483",
+      "syllables": 11,
+      "text": "Thise hundred frankes he fette forth anon,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'prively' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'prively' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "prively",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1484",
+      "syllables": 11,
+      "text": "And prively he took hem to daun Iohn."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1485",
+      "syllables": 11,
+      "text": "No wight in al this world wiste of this lone,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+          "leave the final -e of 'Savinge' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 5
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Savinge' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Savinge",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1486",
+      "syllables": 13,
+      "text": "Savinge this marchant and daun Iohn allone."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1487",
+      "syllables": 11,
+      "text": "They drinke, and speke, and rome a whyle and pleye,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1488",
+      "syllables": 12,
+      "text": "Til that daun Iohn rydeth to his abbeye."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1489",
+      "syllables": 11,
+      "text": "The morwe cam, and forth this marchant rydeth"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1490",
+      "syllables": 11,
+      "text": "To Flaundres-ward; his prentis wel him gydeth,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1491",
+      "syllables": 10,
+      "text": "Til he cam in-to Brugges merily."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1492",
+      "syllables": 10,
+      "text": "Now gooth this marchant faste and bisily"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1493",
+      "syllables": 11,
+      "text": "Aboute his nede, and byeth and creaunceth."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1494",
+      "syllables": 11,
+      "text": "He neither pleyeth at the dees ne daunceth;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1495",
+      "syllables": 11,
+      "text": "But as a marchant, shortly for to telle,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1496",
+      "syllables": 11,
+      "text": "He let his lyf, and there I lete him dwelle."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1497",
+      "syllables": 10,
+      "text": "The Sonday next this Marchant was agon,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1498",
+      "syllables": 11,
+      "text": "To Seint Denys y-comen is daun Iohn,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1499",
+      "syllables": 11,
+      "text": "With crowne and berd all fresh and newe y-shave."
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'litel'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'litel'",
+            "kind": "syncope",
+            "word": "litel",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1500",
+      "syllables": 12,
+      "text": "In al the hous ther nas so litel a knave,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1501",
+      "syllables": 10,
+      "text": "Ne no wight elles, that he nas ful fayn,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1502",
+      "syllables": 11,
+      "text": "For that my lord daun Iohn was come agayn."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1503",
+      "syllables": 10,
+      "text": "And shortly to the point right for to gon,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1504",
+      "syllables": 11,
+      "text": "This faire wyf accorded with daun Iohn,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'hundred'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'hundred'",
+            "kind": "syncope",
+            "word": "hundred",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1505",
+      "syllables": 11,
+      "text": "That for thise hundred frankes he sholde al night"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "sound the final -e of 'Have' (elided before h by the rules)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": 1,
+            "detail": "sound the final -e of 'Have' (elided before h by the rules)",
+            "kind": "sound_final_e",
+            "word": "Have",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "9 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1506",
+      "syllables": 9,
+      "text": "Have hir in his armes bolt-upright;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1507",
+      "syllables": 11,
+      "text": "And this acord parfourned was in dede."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1508",
+      "syllables": 11,
+      "text": "In mirthe al night a bisy lyf they lede"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1509",
+      "syllables": 11,
+      "text": "Til it was day, that daun Iohn wente his way,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'fare' unsounded",
+          "leave the final -e of 'have' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'fare' unsounded",
+            "kind": "unsound_final_e",
+            "word": "fare",
+            "word_index": 4
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1510",
+      "syllables": 12,
+      "text": "And bad the meynee 'fare-wel, have good day!'"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1511",
+      "syllables": 10,
+      "text": "For noon of hem, ne no wight in the toun,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1512",
+      "syllables": 11,
+      "text": "Hath of daun Iohn right no suspecioun."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1513",
+      "syllables": 11,
+      "text": "And forth he rydeth hoom to his abbeye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1514",
+      "syllables": 11,
+      "text": "Or where him list; namore of him I seye."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1515",
+      "syllables": 11,
+      "text": "This marchant, whan that ended was the faire,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1516",
+      "syllables": 11,
+      "text": "To Seint Denys he gan for to repaire,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1517",
+      "syllables": 11,
+      "text": "And with his wyf he maketh feste and chere,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1518",
+      "syllables": 11,
+      "text": "And telleth hir that chaffare is so dere,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1519",
+      "syllables": 11,
+      "text": "That nedes moste he make a chevisaunce."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1520",
+      "syllables": 11,
+      "text": "For he was bounde in a reconissaunce"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1521",
+      "syllables": 10,
+      "text": "To paye twenty thousand sheeld anon."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1522",
+      "syllables": 10,
+      "text": "For which this marchant is to Paris gon,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1523",
+      "syllables": 11,
+      "text": "To borwe of certein frendes that he hadde"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'somme' unsounded",
+          "syncopate an unstressed syllable of 'frankes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'somme' unsounded",
+            "kind": "unsound_final_e",
+            "word": "somme",
+            "word_index": 4
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'frankes'",
+            "kind": "syncope",
+            "word": "frankes",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1524",
+      "syllables": 13,
+      "text": "A certein frankes; and somme with him he ladde."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1525",
+      "syllables": 10,
+      "text": "And whan that he was come in-to the toun,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1526",
+      "syllables": 10,
+      "text": "For greet chertee and greet affeccioun,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1527",
+      "syllables": 12,
+      "text": "Un-to daun Iohn he gooth him first, to pleye;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1528",
+      "syllables": 11,
+      "text": "Nat for to axe or borwe of him moneye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1529",
+      "syllables": 11,
+      "text": "But for to wite and seen of his welfare,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1530",
+      "syllables": 11,
+      "text": "And for to tellen him of his chaffare,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1531",
+      "syllables": 11,
+      "text": "As freendes doon whan they ben met y-fere."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1532",
+      "syllables": 12,
+      "text": "Daun Iohn him maketh feste and mery chere;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1533",
+      "syllables": 11,
+      "text": "And he him tolde agayn ful specially,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'graciously': the rules split a vowel sequence into two syllables",
+          "leave the final -e of 'hadde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'graciously': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "graciously",
+            "word_index": 7
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'hadde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hadde",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1534",
+      "syllables": 12,
+      "text": "How he hadde wel y-boght and graciously,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1535",
+      "syllables": 11,
+      "text": "Thanked be god, al hool his marchandyse."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Save' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Save' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Save",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1536",
+      "syllables": 12,
+      "text": "Save that he moste, in alle maner wyse,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1537",
+      "syllables": 11,
+      "text": "Maken a chevisaunce, as for his beste,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Ioye",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1538",
+      "syllables": 12,
+      "text": "And thanne he sholde been in Ioye and reste."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1539",
+      "syllables": 11,
+      "text": "Daun Iohn answerde, 'certes, I am fayn"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1540",
+      "syllables": 10,
+      "text": "That ye in hele ar comen hoom agayn."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1541",
+      "syllables": 11,
+      "text": "And if that I were riche, as have I blisse,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1542",
+      "syllables": 11,
+      "text": "Of twenty thousand sheeld shold ye nat misse,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1543",
+      "syllables": 10,
+      "text": "For ye so kindely this other day"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1544",
+      "syllables": 10,
+      "text": "Lente me gold; and as I can and may,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iame",
+            "word_index": 8
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1545",
+      "syllables": 12,
+      "text": "I thanke yow, by god and by seint Iame!"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1546",
+      "syllables": 11,
+      "text": "But nathelees I took un-to our dame,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1547",
+      "syllables": 10,
+      "text": "Your wyf at hoom, the same gold ageyn"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1548",
+      "syllables": 10,
+      "text": "Upon your bench; she woot it wel, certeyn,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'tokenes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'tokenes'",
+            "kind": "syncope",
+            "word": "tokenes",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1549",
+      "syllables": 12,
+      "text": "By certein tokenes that I can hir telle."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1550",
+      "syllables": 11,
+      "text": "Now, by your leve, I may no lenger dwelle,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1551",
+      "syllables": 10,
+      "text": "Our abbot wol out of this toun anon;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1552",
+      "syllables": 10,
+      "text": "And in his companye moot I gon."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Grete' unsounded",
+          "leave the final -e of 'dame' unsounded",
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Grete' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Grete",
+            "word_index": 0
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'dame' unsounded",
+            "kind": "unsound_final_e",
+            "word": "dame",
+            "word_index": 3
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "14 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1553",
+      "syllables": 14,
+      "text": "Grete wel our dame, myn owene nece swete,"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'fare' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'fare' unsounded",
+            "kind": "unsound_final_e",
+            "word": "fare",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1554",
+      "syllables": 12,
+      "text": "And fare-wel, dere cosin, til we mete!'"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1555",
+      "syllables": 10,
+      "text": "This Marchant, which that was ful war and wys,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1556",
+      "syllables": 10,
+      "text": "Creaunced hath, and payd eek in Parys,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Lumbardes': proper name with no lexicon entry; its count varies"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Lumbardes': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Lumbardes",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1557",
+      "syllables": 11,
+      "text": "To certeyn Lumbardes, redy in hir hond,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1558",
+      "syllables": 10,
+      "text": "The somme of gold, and gat of hem his bond;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'mery' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'mery' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "mery",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1559",
+      "syllables": 11,
+      "text": "And hoom he gooth, mery as a papeiay."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1560",
+      "syllables": 10,
+      "text": "For wel he knew he stood in swich array,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1561",
+      "syllables": 11,
+      "text": "That nedes moste he winne in that viage"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'frankes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'frankes'",
+            "kind": "syncope",
+            "word": "frankes",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1562",
+      "syllables": 12,
+      "text": "A thousand frankes above al his costage."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1563",
+      "syllables": 11,
+      "text": "His wyf ful redy mette him atte gate,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1564",
+      "syllables": 11,
+      "text": "As she was wont of old usage algate,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1565",
+      "syllables": 11,
+      "text": "And al that night in mirthe they bisette;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1566",
+      "syllables": 11,
+      "text": "For he was riche and cleerly out of dette."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1567",
+      "syllables": 11,
+      "text": "Whan it was day, this marchant gan embrace"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1568",
+      "syllables": 11,
+      "text": "His wyf al newe, and kiste hir on hir face,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1569",
+      "syllables": 10,
+      "text": "And up he gooth and maketh it ful tough."
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Namore' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Namore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Namore",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1570",
+      "syllables": 11,
+      "text": "'Namore,' quod she, 'by god, ye have y-nough!'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1571",
+      "syllables": 11,
+      "text": "And wantounly agayn with him she pleyde;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1572",
+      "syllables": 11,
+      "text": "Til, atte laste, that this Marchant seyde,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1573",
+      "syllables": 10,
+      "text": "'By god,' quod he, 'I am a litel wrooth"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1574",
+      "syllables": 10,
+      "text": "With yow, my wyf, al-thogh it be me looth."
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1575",
+      "syllables": 11,
+      "text": "And woot ye why? by god, as that I gesse,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1576",
+      "syllables": 11,
+      "text": "That ye han maad a maner straungenesse"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1577",
+      "syllables": 11,
+      "text": "Bitwixen me and my cosyn daun Iohn."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1578",
+      "syllables": 10,
+      "text": "Ye sholde han warned me, er I had gon,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1579",
+      "syllables": 11,
+      "text": "That he yow hadde an hundred frankes payed"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'tokene'",
+          "syncopate an unstressed syllable of 'yvel'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'tokene'",
+            "kind": "syncope",
+            "word": "tokene",
+            "word_index": 2
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'yvel'",
+            "kind": "syncope",
+            "word": "yvel",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1580",
+      "syllables": 13,
+      "text": "By redy tokene; and heeld him yvel apayed,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1581",
+      "syllables": 11,
+      "text": "For that I to him spak of chevisaunce,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1582",
+      "syllables": 11,
+      "text": "Me semed so, as by his contenaunce."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'hevene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'hevene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hevene",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1583",
+      "syllables": 11,
+      "text": "But nathelees, by god our hevene king,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1584",
+      "syllables": 10,
+      "text": "I thoghte nat to axe of him no-thing."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1585",
+      "syllables": 10,
+      "text": "I prey thee, wyf, ne do namore so;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1586",
+      "syllables": 10,
+      "text": "Tel me alwey, er that I fro thee go,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1587",
+      "syllables": 11,
+      "text": "If any dettour hath in myn absence"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1588",
+      "syllables": 11,
+      "text": "Y-payëd thee; lest, thurgh thy necligence,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1589",
+      "syllables": 11,
+      "text": "I mighte him axe a thing that he hath payed.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1590",
+      "syllables": 11,
+      "text": "This wyf was nat afered nor affrayed,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1591",
+      "syllables": 10,
+      "text": "But boldely she seyde, and that anon:"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'Marie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+          "leave the final -e of 'defye' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'Marie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "Marie",
+            "word_index": 0
+          },
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iohn",
+            "word_index": 7
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'defye' unsounded",
+            "kind": "unsound_final_e",
+            "word": "defye",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1592",
+      "syllables": 13,
+      "text": "'Marie, I defye the false monk, daun Iohn!"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "14 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "14 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1593",
+      "syllables": 14,
+      "text": "I kepe nat of hise tokenes never a deel;"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1594",
+      "syllables": 10,
+      "text": "He took me certein gold, that woot I weel!"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1595",
+      "syllables": 11,
+      "text": "What! yvel thedom on his monkes snoute!"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'wende' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'wende' unsounded",
+            "kind": "unsound_final_e",
+            "word": "wende",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1596",
+      "syllables": 12,
+      "text": "For, god it woot, I wende, withouten doute,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1597",
+      "syllables": 10,
+      "text": "That he had yeve it me bycause of yow,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1598",
+      "syllables": 10,
+      "text": "To doon ther-with myn honour and my prow,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1599",
+      "syllables": 11,
+      "text": "For cosinage, and eek for bele chere"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1600",
+      "syllables": 11,
+      "text": "That he hath had ful ofte tymes here."
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'disioint': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'disioint': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "disioint",
+            "word_index": 8
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1601",
+      "syllables": 11,
+      "text": "But sith I see I stonde in this disioint,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'answere' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'answere' unsounded",
+            "kind": "unsound_final_e",
+            "word": "answere",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1602",
+      "syllables": 11,
+      "text": "I wol answere yow shortly, to the point."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1603",
+      "syllables": 10,
+      "text": "Ye han mo slakker dettours than am I!"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'paye' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'paye' unsounded",
+            "kind": "unsound_final_e",
+            "word": "paye",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1604",
+      "syllables": 11,
+      "text": "For I wol paye yow wel and redily"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1605",
+      "syllables": 11,
+      "text": "Fro day to day; and, if so be I faille,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1606",
+      "syllables": 11,
+      "text": "I am your wyf; score it up-on my taille,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1607",
+      "syllables": 10,
+      "text": "And I shal paye, as sone as ever I may."
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1608",
+      "syllables": 10,
+      "text": "For, by my trouthe, I have on myn array,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1609",
+      "syllables": 10,
+      "text": "And nat on wast, bistowed every deel."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'have' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1610",
+      "syllables": 11,
+      "text": "And for I have bistowed it so weel"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1611",
+      "syllables": 11,
+      "text": "For your honour, for goddes sake, I seye,"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1612",
+      "syllables": 11,
+      "text": "As be nat wrooth, but lat us laughe and pleye."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'body' before the next word's vowel or weak h",
+          "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'body' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "body",
+            "word_index": 4
+          },
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Ioly",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "13 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1613",
+      "syllables": 13,
+      "text": "Ye shal my Ioly body have to wedde;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'paye' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'paye' unsounded",
+            "kind": "unsound_final_e",
+            "word": "paye",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1614",
+      "syllables": 12,
+      "text": "By god, I wol nat paye yow but a-bedde."
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1615",
+      "syllables": 12,
+      "text": "Forgive it me, myn owene spouse dere;"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Turne' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Turne' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Turne",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1616",
+      "syllables": 12,
+      "text": "Turne hiderward and maketh bettre chere.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1617",
+      "syllables": 11,
+      "text": "This marchant saugh ther was no remedye,"
+    },
+    {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'folye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'folye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "folye",
+            "word_index": 8
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1618",
+      "syllables": 12,
+      "text": "And, for to chyde, it nere but greet folye,"
+    },
+    {
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1619",
+      "syllables": 10,
+      "text": "Sith that the thing may nat amended be."
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'foryeve': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'foryeve': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "foryeve",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "ref": "ShipT.1620",
+      "syllables": 11,
+      "text": "'Now, wyf,' he seyde, 'and I foryeve it thee;"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'namore' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'namore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "namore",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1621",
+      "syllables": 12,
+      "text": "But, by thy lyf, ne be namore so large;"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1622",
+      "syllables": 11,
+      "text": "Keep bet our good, this yeve I thee in charge.'"
+    },
+    {
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
+      "ref": "ShipT.1623",
+      "syllables": 11,
+      "text": "Thus endeth now my tale, and god us sende"
+    },
+    {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "ref": "ShipT.1624",
+      "syllables": 12,
+      "text": "Taling y-nough un-to our lyves ende. Amen."
+    }
+  ],
+  "parts": [
+    {
+      "failed": 111,
+      "first": "ShipT.1191",
+      "form": "heroic_couplet",
+      "last": "ShipT.1624",
+      "part": "ShipT",
+      "pass_rate": 0.7442,
+      "passed": 323,
+      "total": 434
+    }
+  ],
+  "schema": "chaucer.corpus-report/1",
+  "source": {
+    "file": "chaucer_shp_skeat.txt",
+    "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
+  },
+  "summary": {
+    "failed": 111,
+    "failed_excluding_recognised": 111,
+    "pass_rate": 0.7442,
+    "passed": 323,
+    "recognised": 0,
+    "total": 434,
+    "valid": 323,
+    "valid_rate": 0.7442
+  }
+}

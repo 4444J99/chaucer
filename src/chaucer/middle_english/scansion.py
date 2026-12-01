@@ -136,20 +136,32 @@ def scan_line(line: str, lexicon: Lexicon | None = None) -> Scansion:
     return Scansion(line, tuple(scanned), total, feminine)
 
 
-def validate(scansion: Scansion) -> Validation:
-    """Check a scanned line against decasyllabic (10 or feminine 11) pentameter."""
+METRES = {1: "monometer", 3: "trimeter", 4: "tetrameter", 5: "pentameter"}
+
+
+def validate(scansion: Scansion, feet: int = 5) -> Validation:
+    """Check a scanned line against its metre: ``2 * feet`` syllables, or one more with a
+    feminine ending. The default is decasyllabic (10 or feminine 11) pentameter; tail-rhyme
+    lines are tetrameter (8 or 9), trimeter tails (6 or 7) and one-foot bobs (2 or 3)."""
     n = scansion.syllables
-    if n == 10:
+    target = 2 * feet
+    metre = METRES.get(feet, f"{feet}-foot verse")
+    if n == target:
         return Validation(True, n, "masculine", ())
-    if n == 11:
+    if n == target + 1:
         if scansion.feminine_ending:
             return Validation(True, n, "feminine", ())
         return Validation(
-            False, n, None, ("11 syllables but the last word has no unstressed schwa ending",)
+            False,
+            n,
+            None,
+            (f"{n} syllables but the last word has no unstressed schwa ending",),
         )
-    return Validation(False, n, None, (f"{n} syllables; pentameter needs 10 or feminine 11",))
+    return Validation(
+        False, n, None, (f"{n} syllables; {metre} needs {target} or feminine {target + 1}",)
+    )
 
 
-def validate_line(line: str, lexicon: Lexicon | None = None) -> Validation:
+def validate_line(line: str, lexicon: Lexicon | None = None, feet: int = 5) -> Validation:
     """Scan and validate in one step."""
-    return validate(scan_line(line, lexicon))
+    return validate(scan_line(line, lexicon), feet)

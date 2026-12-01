@@ -1,4 +1,4 @@
-"""Extract verse lines of Groups A, B, D, E and F of Skeat's Canterbury Tales text.
+"""Extract the text of every Group (A to I) of Skeat's Canterbury Tales, verse and prose.
 
 Input is the Project Gutenberg #22120 plain-text file (``22120-8.txt``, ISO-8859-1,
 Skeat, *The Complete Works of Geoffrey Chaucer*, vol. 4, Clarendon Press, 1900).
@@ -45,8 +45,45 @@ Sections (Skeat numbers Group A continuously, so refs carry his Group A line num
   and ``FranT.729``-``FranT.1624``. Skeat prints the Words under the Squire's Tale, so this
   section opens at their indented rubric.
 
+- ``phy``: Group C, the Physician's Tale, refs ``PhyT.1``-``PhyT.286``;
+- ``pard``: the Words of the Host to the Physician and the Pardoner, the Pardoner's Prologue
+  and Tale, refs ``PardW.287``-``PardW.328``, ``PardP.329``-``PardP.462`` and
+  ``PardT.463``-``PardT.968`` (C.365 is printed "565");
+- ``shp``: Group B from B.1191, the Shipman's Tale, refs ``ShipT.1191``-``ShipT.1624``;
+- ``pri``: the Host's words to the Shipman and the Prioress, her Prologue and Tale, refs
+  ``PriW.1625``-``PriW.1642`` then ``PrP.1643``-``PrP.1677`` and ``PrT.1678``-``PrT.1880`` (both
+  rhyme royal);
+- ``th``: the Prologue to Sir Thopas (rhyme royal), refs ``ThP.1881``-``ThP.1901``, and Sir Thopas,
+  refs ``Thop.1902``-``Thop.2108``, in tail-rhyme: the script holds each stanza's rhyme scheme
+  (:data:`THOPAS`), reads each line's feet from Skeat's indent and prints a ``# stanza:`` row per
+  stanza;
+- ``mel``: the Prologue to Melibee, refs ``MelP.2109``-``MelP.2156``, and the Tale of Melibee in
+  prose, refs ``Mel.2157``-``Mel.3078``;
+- ``mk``: the Monk's Prologue and Tale, refs ``MkP.3079``-``MkP.3180`` then
+  ``MkT.3181``-``MkT.3956`` in eight-line stanzas rhyming ababbcbc (``# form: monk_stanza MkT``);
+- ``npt``: the Nun's Priest's Prologue, Tale and Epilogue, refs ``NPP.3957``-``NPP.4010``,
+  ``NPT.4011``-``NPT.4636`` and ``NPE.4637``-``NPE.4652`` (the spurious Doctor's Prologue Skeat's
+  note quotes is dropped);
+- ``sn``: Group G, the Second Nun's Prologue and Tale, refs ``SNP.1``-``SNP.119`` then
+  ``SNT.120``-``SNT.553`` (both rhyme royal);
+- ``cy``: the Canon's Yeoman's Prologue and Tale, refs ``CYP.554``-``CYP.719`` then
+  ``CYT.720``-``CYT.1481``;
+- ``mcp``: Group H, the Manciple's Prologue and Tale, refs ``McP.1``-``McP.104`` then
+  ``McT.105``-``McT.362``;
+- ``pars``: Group I, the Parson's Prologue, refs ``ParsP.1``-``ParsP.74``, and in prose the
+  Parson's Tale, refs ``ParsT.75``-``ParsT.1080``, and the Retraction, refs
+  ``Ret.1081``-``Ret.1092``.
+
+Prose (``mel``, ``pars``): Skeat prints it flush with the margin in numbered paragraphs and ends
+each numbered line with "/", printing the number after every fifth. Each row is one such line,
+counted and checked against every printed number; the "/", the paragraph numbers and his page
+numbers set in the text are removed. A ``# form: prose`` row declares the parts, which the corpus
+tools keep but do not scan. Where the transcription loses a "/" the section records the words
+either side of it (``slashes``) and the script restores it, aborting if one is not found.
+
 Usage: python scripts/extract_skeat_gp.py PATH/TO/22120-8.txt SECTION > rows.txt
-(SECTION is one of gp, knt, mil, rv, ck, ml, wb, fr, sum, cl, mer, sq, fkl; default gp)
+(SECTION is one of gp, knt, mil, rv, ck, ml, wb, fr, sum, cl, mer, sq, fkl, phy, pard, shp, pri,
+th, mel, mk, npt, sn, cy, mcp, pars; default gp)
 """
 
 from __future__ import annotations
@@ -75,7 +112,39 @@ class Section:
     drop: frozenset[str] = frozenset()
     # ref prefixes in a stanzaic form, as prefix -> (form name, lines per stanza)
     stanzas: dict[str, tuple[str, int]] = field(default_factory=dict)
+    # ref prefixes in tail-rhyme, as prefix -> the rhyme scheme of each of its stanzas in order
+    # (Skeat prints each stanza as a paragraph; lengths vary with the bob lines)
+    tail_rhyme: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    # ref prefixes in prose: Skeat ends each numbered prose line with "/" and prints its number
+    # after every fifth
+    prose: frozenset[str] = frozenset()
+    # a prose line-end "/" the transcription lost, as the words either side of it; each must be
+    # found exactly once in the section's prose, or extraction aborts
+    slashes: frozenset[str] = frozenset()
 
+
+# Sir Thopas, stanza by stanza as Skeat paragraphs it (B.1902-2108). Most stanzas are six lines,
+# two tetrameter couplets each capped by a trimeter tail (aabaab, or aabccb when the couplets
+# differ); five run to seven or ten lines with a one-foot bob that rhymes with the next tail.
+# The last breaks off at "Til on a day----" when the Host stops the tale, so its last line
+# rhymes with nothing. Where a tail could rhyme on -ee/-y only by eye (B.2083 "free", 2084
+# "chivalry") the couplets are taken as different rhymes.
+THOPAS: tuple[str, ...] = (
+    *("aabaab",) * 13,
+    "aabcbbc",  # B.1980: the bob "In toune" rhymes with the last tail, "doune"
+    "aabaabcaac",  # B.1987
+    "aabaabcddc",  # B.1997
+    "aabccbdccd",  # B.2007
+    "aabccb",  # B.2017
+    *("aabaab",) * 4,  # B.2023-2046
+    "aabccb",  # B.2047
+    "aabccb",  # B.2053
+    "aabaab",  # B.2059
+    "aabccb",  # B.2065
+    "aabccbdeed",  # B.2071: the first fit ends
+    *("aabccb",) * 4,  # B.2081-2104, the second fit
+    "aabc",  # B.2105: broken off
+)
 
 SECTIONS = {
     "gp": Section("GROUP A. THE PROLOGUE.", "THE KNIGHTES TALE.", 1, "GP"),
@@ -194,6 +263,124 @@ SECTIONS = {
         "FranW",
         {"THE FRANKLIN'S PROLOGUE.": "FranP", "HERE BIGINNETH THE FRANKELEYNS TALE.": "FranT"},
     ),
+    "phy": Section(
+        "GROUP C.",
+        "WORDS OF THE HOST.",
+        1,
+        "PhyT",
+    ),
+    "pard": Section(
+        "WORDS OF THE HOST.",
+        "GROUP D.",
+        287,
+        "PardW",
+        {"THE PROLOGUE OF THE PARDONERS TALE.": "PardP", "THE PARDONERS TALE.": "PardT"},
+        # "His bestes and his stoor shal multiplye." is printed 565: it is the fifth line after
+        # the printed 360 and five before the printed 370, so it is 365
+        misprints=frozenset({(565, 365)}),
+        # Skeat's note under the Tale's heading
+        # Skeat's notes under the Tale's heading and after its colophon
+        drop=frozenset(
+            {"(_Numbered in continuation of the preceding_.)", "(_For_ T. 12903, _see_ p. 165)."}
+        ),
+    ),
+    "shp": Section(
+        "THE SHIPMANNES TALE.",
+        "THE PRIORESS'S PROLOGUE",
+        1191,
+        "ShipT",
+    ),
+    "pri": Section(
+        "THE PRIORESS'S PROLOGUE",
+        "PROLOGUE TO SIR THOPAS.",
+        1625,
+        "PriW",
+        {
+            "THE PROLOGE OF THE PRIORESSES TALE.": "PrP",
+            "HERE BIGINNETH THE PRIORESSES TALE.": "PrT",
+        },
+        stanzas={"PrP": ("rhyme_royal", 7), "PrT": ("rhyme_royal", 7)},
+    ),
+    "th": Section(
+        "PROLOGUE TO SIR THOPAS.",
+        "PROLOGUE TO MELIBEUS.",
+        1881,
+        "ThP",
+        {"HERE BIGINNETH CHAUCERS TALE OF THOPAS.": "Thop"},
+        stanzas={"ThP": ("rhyme_royal", 7)},
+        tail_rhyme={"Thop": THOPAS},
+    ),
+    "mel": Section(
+        "PROLOGUE TO MELIBEUS.",
+        "THE MONK'S PROLOGUE.",
+        2109,
+        "MelP",
+        {"HERE BIGINNETH CHAUCERS TALE OF MELIBEE.": "Mel"},
+        prose=frozenset({"Mel"}),
+    ),
+    "mk": Section(
+        "THE MONK'S PROLOGUE.",
+        "THE PROLOGUE OF THE NONNE PRESTES TALE.",
+        3079,
+        "MkP",
+        {"HERE BIGINNETH THE MONKES TALE, DE CASIBUS VIRORUM ILLUSTRIUM.": "MkT"},
+        # Skeat's note on where Tyrwhitt places the Nero stanzas
+        drop=frozenset({"(NERO _follows in_ T.; _see_ p. 259.)"}),
+        # the Monk's Tale is in eight-line stanzas rhyming ababbcbc
+        stanzas={"MkT": ("monk_stanza", 8)},
+    ),
+    "npt": Section(
+        "THE PROLOGUE OF THE NONNE PRESTES TALE.",
+        "GROUP C.",
+        3957,
+        "NPP",
+        {"THE NONNE PREESTES TALE.": "NPT", "EPILOGUE TO THE NONNE PREESTES TALE.": "NPE"},
+        # after the Epilogue Skeat's note quotes Tyrwhitt's spurious Doctor's Prologue
+        drop=frozenset({"'Ye, let that passen,' quod our Hoste, 'as now."}),
+    ),
+    "sn": Section(
+        "GROUP G.",
+        "THE CANON'S YEOMAN'S PROLOGUE",
+        1,
+        "SNP",
+        {"HERE BIGINNETH THE SECONDE NONNES TALE, OF THE LYF OF SEINTE CECILE.": "SNT"},
+        stanzas={"SNP": ("rhyme_royal", 7), "SNT": ("rhyme_royal", 7)},
+    ),
+    "cy": Section(
+        "THE CANON'S YEOMAN'S PROLOGUE",
+        "GROUP H",
+        554,
+        "CYP",
+        {"THE CHANOUNS YEMANNES TALE.": "CYT"},
+    ),
+    "mcp": Section(
+        "GROUP H",
+        "GROUP I.",
+        1,
+        "McP",
+        {"THE MAUNCIPLES TALE.": "McT"},
+    ),
+    "pars": Section(
+        "GROUP I.",
+        "HERE IS ENDED THE BOOK OF THE TALES OF CAUNTERBURY, COMPILED BY GEFFREY",
+        1,
+        "ParsP",
+        {
+            "HERE BIGINNETH THE PERSONES TALE.": "ParsT",
+            "HERE TAKETH THE MAKERE OF THIS BOOK HIS LEVE.": "Ret",
+        },
+        prose=frozenset({"ParsT", "Ret"}),
+        slashes=frozenset(
+            {
+                # I.339 ends at "to sinne." (the printed /340 is the fourth "/" after /336)
+                "moeved in his flesh to sinne.|And this thing may nat faille",
+                # I.951 ends at "the fyr." (the printed /955 is the fourth "/" after /950)
+                "beste remedie is to withdrawe the fyr.|Slepinge longe in greet quiete",
+                # I.1066 ends at "to shrifte." (the printed /1070 is the fourth "/" after /1065)
+                "y-nough to come to shrifte.|Another is, surquidrie",
+            }
+        ),
+    ),
 }
 PAGE_MARK = re.compile(r"^\s*\[\d+: T\. \d+-\d+\.\]\s*$")
 # Verse is separated from right-margin matter by a gap of three or more spaces. The margin holds
@@ -214,6 +401,9 @@ NOT_VERSE = (
     "HERE IS ENDED",
     "HERE FOLWEN",
     "HEADING.",
+    "HEADING:",
+    "HEADING;",
+    "NOTE.",
     "QUOTATION",
     "COLOPHON",
     "*",
@@ -222,7 +412,64 @@ NOT_VERSE = (
 )
 
 
+# Skeat's page numbers inside a prose paragraph ("For [200] sothe") or before its first word
+INLINE_PAGE = re.compile(r"\[\d+\]\s*")
+# a prose paragraph's number ("§ 1.")
+SECTION_NO = re.compile(r"^\u00a7\s*\d+\.\s*")
+# the end of a numbered prose line: "/" and, after every fifth, its number
+PROSE_END = re.compile(r"/(\d*)")
+
+
 def extract(text: str, section: str = "gp") -> list[tuple[str, str]]:
+    """The section's text as ``(ref, text)`` rows, verse and prose, in order."""
+    return _extract(text, section)[0]
+
+
+def stanza_rows(text: str, section: str) -> list[str]:
+    """The ``# stanza:`` rows for the section's tail-rhyme stanzas: first ref, scheme, feet."""
+    return [f"# stanza: {ref} {scheme} {feet}" for ref, scheme, feet in _extract(text, section)[1]]
+
+
+def _feet(raw: str) -> int:
+    """Feet of a tail-rhyme line from Skeat's indent: tetrameter at the margin, the trimeter
+    tail indented a little further, the one-foot bob far in."""
+    indent = len(raw) - len(raw.lstrip(" "))
+    if indent >= 10:
+        return 1
+    return 3 if indent >= 4 else 4
+
+
+def _prose(
+    para: list[str], n: int, prefix: str, slashes: frozenset[str], found: set[str]
+) -> tuple[list[tuple[str, str]], int]:
+    """Split a prose paragraph into Skeat's numbered lines, checking his printed numbers."""
+    joined = " ".join(INLINE_PAGE.sub("", ln.strip()) for ln in para if not PAGE_MARK.match(ln))
+    joined = SECTION_NO.sub("", joined.strip())
+    for gap in slashes:
+        # "A B|C D" marks a lost "/" between "A B" and "C D"
+        words = gap.replace("|", " ")
+        if words in joined:
+            if gap in found or joined.count(words) != 1:
+                raise SystemExit(f"{prefix}: lost line-end {gap!r} found more than once")
+            found.add(gap)
+            joined = joined.replace(words, gap.replace("|", " / "))
+    rows: list[tuple[str, str]] = []
+    pos = 0
+    for m in PROSE_END.finditer(joined):
+        body = re.sub(r"\s+", " ", joined[pos : m.start()]).strip()
+        pos = m.end()
+        if not body:
+            raise SystemExit(f"{prefix}: empty prose line after {n}: {joined[:60]!r}")
+        n += 1
+        if m.group(1) and int(m.group(1)) != n:
+            raise SystemExit(f"prose line count {n} != printed number {m.group(1)}: {body!r}")
+        rows.append((f"{prefix}.{n}", body))
+    if joined[pos:].strip():
+        raise SystemExit(f"{prefix}: prose paragraph does not end at a '/': {joined[pos:]!r}")
+    return rows, n
+
+
+def _extract(text: str, section: str) -> tuple[list[tuple[str, str]], list[tuple[str, str, str]]]:
     spec = SECTIONS[section]
     lines = text.replace("\r\n", "\n").split("\n")
     # a section opens at a heading flush with the margin; failing that, at an indented rubric
@@ -250,6 +497,10 @@ def extract(text: str, section: str = "gp") -> list[tuple[str, str]]:
     # per stanzaic prefix: its line count so far and the positions that open a source paragraph
     stanza_count: dict[str, int] = {}
     para_starts: dict[str, set[int]] = {}
+    # tail-rhyme stanzas found: (first ref, scheme, feet)
+    tails: list[tuple[str, str, str]] = []
+    tail_seen: dict[str, int] = {}
+    slashes_found: set[str] = set()
     for para in paras:
         para = [ln for ln in para if not PAGE_MARK.match(ln)]
         if not para:
@@ -257,8 +508,18 @@ def extract(text: str, section: str = "gp") -> list[tuple[str, str]]:
         # the gloss is not part of the line, like the glosses in the right margin
         para[0] = LEAD_GLOSS.sub(r"\1", para[0])
         first = para[0].strip()
-        if len(para) == 1 and first in spec.retitle:
-            prefix = spec.retitle[first]
+        # a page number before a rubric ("[644] HERE TAKETH ...") is not part of it
+        heading = INLINE_PAGE.sub("", first) if first.startswith("[") else first
+        if len(para) == 1 and heading in spec.retitle:
+            prefix = spec.retitle[heading]
+            continue
+        if prefix in spec.prose:
+            # Skeat prints prose flush with the margin, sometimes after a page number; an
+            # indented paragraph is apparatus, and rubrics and Latin headings are not the text
+            if para[0].startswith(" ") or heading.startswith(NOT_VERSE) or heading.isupper():
+                continue
+            rows_p, n = _prose(para, n, prefix, spec.slashes, slashes_found)
+            verse.extend(rows_p)
             continue
         if first.startswith(NOT_VERSE) or first == first.upper():
             continue
@@ -286,6 +547,18 @@ def extract(text: str, section: str = "gp") -> list[tuple[str, str]]:
         if prefix in spec.stanzas:
             para_starts.setdefault(prefix, set()).add(stanza_count.get(prefix, 0))
             stanza_count[prefix] = stanza_count.get(prefix, 0) + len(rows)
+        if prefix in spec.tail_rhyme:
+            k = tail_seen.get(prefix, 0)
+            tail_seen[prefix] = k + 1
+            schemes = spec.tail_rhyme[prefix]
+            if k >= len(schemes):
+                raise SystemExit(f"{prefix}: more stanzas than the {len(schemes)} schemes given")
+            if len(schemes[k]) != len(rows):
+                raise SystemExit(
+                    f"{prefix}: stanza {k + 1} has {len(rows)} lines, scheme {schemes[k]!r}"
+                )
+            feet = "".join(str(_feet(raw.split("\n")[0])) for *_, raw in rows)
+            tails.append((f"{prefix}.{n + 1}", schemes[k], feet))
         for body, printed, suffix, ln in rows:
             if suffix:
                 # Skeat's bracketed spurious lines (e.g. "252 b") sit outside the count
@@ -299,6 +572,16 @@ def extract(text: str, section: str = "gp") -> list[tuple[str, str]]:
             verse.append((f"{prefix}.{n}", body))
     if dropped != spec.drop:
         raise SystemExit(f"recorded non-text paragraphs not found: {sorted(spec.drop - dropped)}")
+    for stanzaic, schemes in spec.tail_rhyme.items():
+        if tail_seen.get(stanzaic, 0) != len(schemes):
+            raise SystemExit(
+                f"{stanzaic}: {tail_seen.get(stanzaic, 0)} stanzas, {len(schemes)} schemes given"
+            )
+    if slashes_found != spec.slashes:
+        raise SystemExit(f"lost line-ends not found: {sorted(spec.slashes - slashes_found)}")
+    for prose in spec.prose:
+        if not any(ref.startswith(f"{prose}.") for ref, _ in verse):
+            raise SystemExit(f"{prose}: no prose lines found")
     for stanzaic, (form, size) in spec.stanzas.items():
         total = stanza_count.get(stanzaic, 0)
         if not total or total % size:
@@ -313,14 +596,19 @@ def extract(text: str, section: str = "gp") -> list[tuple[str, str]]:
         if starts != {0} and starts != bounds:
             missing = sorted(bounds - starts)[0]
             raise SystemExit(f"{stanzaic}: the stanza at line offset {missing} opens no paragraph")
-    return verse
+    return verse, tails
 
 
 def form_rows(section: str) -> list[str]:
     """The ``# form:`` directive rows a corpus file for ``section`` carries, one per form."""
+    spec = SECTIONS[section]
     by_form: dict[str, list[str]] = {}
-    for prefix, (form, _size) in SECTIONS[section].stanzas.items():
+    for prefix, (form, _size) in spec.stanzas.items():
         by_form.setdefault(form, []).append(prefix)
+    for prefix in spec.tail_rhyme:
+        by_form.setdefault("tail_rhyme", []).append(prefix)
+    for prefix in sorted(spec.prose):
+        by_form.setdefault("prose", []).append(prefix)
     return [f"# form: {form} {' '.join(prefixes)}" for form, prefixes in by_form.items()]
 
 
@@ -330,6 +618,8 @@ def main() -> int:
     if section not in SECTIONS:
         raise SystemExit(f"unknown section {section!r}; choose from {sorted(SECTIONS)}")
     for row in form_rows(section):
+        print(row)
+    for row in stanza_rows(raw, section):
         print(row)
     for ref, body in extract(raw, section):
         print(f"{ref}\t{body}")

@@ -1,8 +1,9 @@
 """Rhyme index over the committed corpus, and what the rhymes say about final -e.
 
 Every rhyme pair (couplet lines 1-2, 3-4, ... of each part; in a rhyme-royal part the stanza's
-ababbcc pairs 1-3, 2-4, 4-5, 6-7, and in a sixain its ababcb pairs 1-3, 2-4, 4-6, from
-:func:`chaucer.corpus.rhyme_pairs`) is listed with its two
+ababbcc pairs 1-3, 2-4, 4-5, 6-7, in a sixain its ababcb pairs 1-3, 2-4, 4-6, in the Monk's
+stanza its ababbcbc pairs 1-3, 2-4, 4-5, 5-7, 6-8, and in a tail-rhyme stanza the pairs of its
+declared scheme, from :func:`chaucer.corpus.rhyme_pairs`; prose has none) is listed with its two
 lines and grouped by rhyme sound. The sound is the transcriber's rhyme
 (:func:`chaucer.validation.rhyme_key`: the last full vowel and everything after it, IPA without
 stress or length marks), so the grouping inherits the transcriber's limits.
@@ -192,7 +193,9 @@ def build(
         "texts": ids,
         "method": {
             "pairs": "couplets by part; rhyme royal by its ababbcc scheme (1-3, 2-4, 4-5, 6-7); "
-            "sixain by its ababcb scheme (1-3, 2-4, 4-6)",
+            "sixain by its ababcb scheme (1-3, 2-4, 4-6); the Monk's stanza by its ababbcbc "
+            "scheme (1-3, 2-4, 4-5, 5-7, 6-8); tail-rhyme by each stanza's declared scheme; "
+            "prose is not paired",
             "sound": "transcriber's rhyme: last full vowel onward, IPA without stress or length",
             "final_e": "a word has a final -e question if its spelling ends in -e after another "
             "vowel or the lexicon gives it one; it is read with the -e sounded and silent",
@@ -312,8 +315,8 @@ def _scan_effect(
     for line in lines:
         if word not in words(line.text):
             continue
-        before = validate(scan_line(line.text, lex)).ok
-        after = validate(scan_line(line.text, flipped)).ok
+        before = validate(scan_line(line.text, lex), line.feet).ok
+        after = validate(scan_line(line.text, flipped), line.feet).ok
         if before and not after:
             breaks.append(line.ref)
         elif after and not before:

@@ -81,8 +81,23 @@ def test_four_asks_each_have_and_lack(status):
     for a in asks:
         assert a["has"] and a["lacks"]
     read_aloud = asks[0]
-    missing = len(status["corpus"]["works_missing"])
-    assert any(f"Corpus texts for {missing} of" in x for x in read_aloud["lacks"])
+    # every catalogue work has a corpus text, so the read-aloud ask no longer lacks any
+    assert status["corpus"]["works_missing"] == []
+    assert len(status["corpus"]["works_covered"]) == status["corpus"]["works_total"] == 26
+    assert not any("Corpus texts for" in x for x in read_aloud["lacks"])
+
+
+def test_prose_is_counted_apart_from_the_verse(status):
+    texts = {t["stem"]: t for t in status["texts"]}
+    assert [(p["part"], p["lines"]) for p in texts["chaucer_mel_skeat"]["prose"]] == [("Mel", 922)]
+    assert [(p["part"], p["lines"]) for p in texts["chaucer_pars_skeat"]["prose"]] == [
+        ("ParsT", 1006),
+        ("Ret", 12),
+    ]
+    assert texts["chaucer_mel_skeat"]["lines"] == 48 and texts["chaucer_pars_skeat"]["lines"] == 74
+    assert status["corpus"]["prose_lines"] == 1940
+    page = status_mod.render_markdown(status)
+    assert "1,940 prose lines are in the corpus but not scanned" in page
 
 
 def test_status_follows_the_data(tmp_path):

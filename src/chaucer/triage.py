@@ -26,7 +26,7 @@ VARIANTS = ("no_final_e", "syncope")
 
 
 def _passing(lines: list[CorpusLine], lexicon: Lexicon) -> set[str]:
-    return {ln.ref for ln in lines if validate_line(ln.text, lexicon).ok}
+    return {ln.ref for ln in lines if validate_line(ln.text, lexicon, ln.feet).ok}
 
 
 def _variant_entry(word: str, base: Lexicon, variant: str) -> LexEntry | None:

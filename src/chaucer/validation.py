@@ -223,7 +223,7 @@ def profile_corpus(lines: list[CorpusLine], lexicon: Lexicon | None = None) -> C
         verbatim.setdefault(tuple(ws), line.ref)
         scan = scan_line(line.text, lexicon)
         syllables[scan.syllables] += 1
-        passed += validate(scan).ok
+        passed += validate(scan, line.feet).ok
         sounded += sum(1 for w in scan.words if w.final_e == PRONOUNCED)
     pairs: set[frozenset[str]] = set()
     rhyme_words: set[str] = set()
@@ -272,7 +272,7 @@ def _metre(passage: list[CorpusLine], profile: CorpusProfile, lexicon: Lexicon |
     rows = []
     for line in passage:
         scan = scan_line(line.text, lexicon)
-        verdict = validate(scan)
+        verdict = validate(scan, line.feet)
         rows.append(
             {
                 "ref": line.ref,

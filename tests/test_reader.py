@@ -19,7 +19,33 @@ from chaucer.corpus import parse_corpus
 from chaucer.middle_english import scan_line, transcribe_text
 
 ROOT = Path(__file__).parent.parent
-STEMS = ("gp", "knt", "mil", "rv", "ck", "ml", "wb", "fr", "sum", "cl", "mer", "sq", "fkl")
+STEMS = (
+    "gp",
+    "knt",
+    "mil",
+    "rv",
+    "ck",
+    "ml",
+    "wb",
+    "fr",
+    "sum",
+    "cl",
+    "mer",
+    "sq",
+    "fkl",
+    "phy",
+    "pard",
+    "shp",
+    "pri",
+    "th",
+    "mel",
+    "mk",
+    "npt",
+    "sn",
+    "cy",
+    "mcp",
+    "pars",
+)
 TEXTS = [ROOT / "corpus" / f"chaucer_{s}_skeat.txt" for s in STEMS]
 PAGES = ROOT / "corpus" / "reader"
 GP1 = "Whan that Aprille with his shoures soote"
