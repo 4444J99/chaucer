@@ -35,6 +35,7 @@ from . import printed as printed_mod
 from . import pronunciation as pronunciation_mod
 from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
+from . import regenerate as regenerate_mod
 from . import render as render_mod
 from . import rhyme as rhyme_mod
 from . import scoreboard as scoreboard_mod
@@ -1318,6 +1319,29 @@ def _cmd_speak(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_regenerate(args: argparse.Namespace) -> int:
+    if args.list:
+        print(regenerate_mod.render_table(regenerate_mod.steps(args.root)), end="")
+        return 0
+
+    def progress(name: str) -> None:
+        print(f"regenerate: {name}", file=sys.stderr)
+
+    try:
+        result = regenerate_mod.run(args.root, write=not args.check, progress=progress)
+    except (OSError, ValueError, KeyError, regenerate_mod.RegenerateError) as exc:
+        print(f"regenerate: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    for line in result.lines():
+        print(line)
+    n = len(result.lines())
+    if args.check:
+        print(f"regenerate --check: {n} file(s) differ from a fresh build")
+        return 0 if result.ok else 1
+    print(f"regenerate: {n} file(s) written or removed")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the ``chaucer`` command."""
     parser = argparse.ArgumentParser(prog="chaucer", description=__doc__)
@@ -1965,6 +1989,24 @@ def build_parser() -> argparse.ArgumentParser:
     re_.add_argument("--lexicon", help="JSON file of extra lexicon entries")
     re_.add_argument("--format", choices=["text", "json"], default="text")
     re_.set_defaults(func=_cmd_rhyme_evidence)
+
+    rg = sub.add_parser(
+        "regenerate",
+        help="rebuild every committed generated artefact in dependency order "
+        "(--check: list what differs, write nothing)",
+    )
+    rg.add_argument("--root", default=".", help="repository root (default: current directory)")
+    rg.add_argument(
+        "--check",
+        action="store_true",
+        help="exit 1 and list the files that differ from a fresh build, without writing",
+    )
+    rg.add_argument(
+        "--list",
+        action="store_true",
+        help="print the table of artefacts, commands and tests (as in CLAUDE.md) and exit",
+    )
+    rg.set_defaults(func=_cmd_regenerate)
 
     sp = sub.add_parser(
         "speak", help="render one line to a WAV file (mechanical formant approximation)"
