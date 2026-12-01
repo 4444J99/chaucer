@@ -19,7 +19,7 @@ from chaucer.corpus import parse_corpus
 from chaucer.middle_english import scan_line, transcribe_text
 
 ROOT = Path(__file__).parent.parent
-TEXTS = [ROOT / "corpus" / f"chaucer_{s}_skeat.txt" for s in ("gp", "knt", "mil")]
+TEXTS = [ROOT / "corpus" / f"chaucer_{s}_skeat.txt" for s in ("gp", "knt", "mil", "rv", "ck", "ml")]
 PAGES = ROOT / "corpus" / "reader"
 GP1 = "Whan that Aprille with his shoures soote"
 
@@ -140,7 +140,15 @@ def test_spoken_ipa_html_strikes_the_elided_schwa():
 
 def test_committed_pages_match_a_fresh_build(tmp_path):
     pages = reader.build(TEXTS, tmp_path)
-    assert sorted(pages) == ["gp.html", "index.html", "knt.html", "mil.html"]
+    assert sorted(pages) == [
+        "ck.html",
+        "gp.html",
+        "index.html",
+        "knt.html",
+        "mil.html",
+        "ml.html",
+        "rv.html",
+    ]
     for name, page in pages.items():
         assert (PAGES / name).read_text("utf-8") == page, name
 
@@ -159,9 +167,20 @@ def test_pages_are_offline_and_complete():
     keyed = set(re.findall(r"</button></td><td>([^<]+)</td>", gp))
     assert used <= keyed
     index = (PAGES / "index.html").read_text("utf-8")
-    for href in ("gp.html", "knt.html", "mil.html"):
+    for href in ("gp.html", "knt.html", "mil.html", "rv.html", "ck.html", "ml.html"):
         assert f'href="{href}"' in index
-    assert "652 (75.81%)" in index
+    assert "674 (78.37%)" in index
+
+
+def test_rhyme_royal_stanzas_open_with_a_rule_on_the_reader_page():
+    page = (PAGES / "ml.html").read_text("utf-8")
+    # 5 stanzas in the Prologue and 147 in the Tale; the couplet parts get no stanza rule
+    assert page.count('<div class="line ok st"') + page.count('<div class="line fail st"') == 152
+    assert (
+        '<div class="line ok st" id="MLT.134">' in page
+        or 'class="line fail st" id="MLT.134"' in page
+    )
+    assert ' st" id="MLI.1"' not in page and ' st" id="MLT.135"' not in page
 
 
 def test_cli_read_aloud_and_speak(tmp_path, capsys):

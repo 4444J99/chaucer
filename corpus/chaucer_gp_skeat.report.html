@@ -69,6 +69,16 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 .w-sounded { background: var(--sound); border-radius: 2px; }
 .w-lineend { background: var(--lineend); border-radius: 2px; }
 .w-elided { text-decoration: line-through; color: var(--muted); }
+.parts { margin: 16px 0; font-size: 0.9rem; }
+.parts h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--muted); }
+.parts table { border-collapse: collapse; width: 100%; }
+.parts th, .parts td {
+  text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.scroll { overflow-x: auto; }
+.line.stanza-start { border-top: 3px double var(--rule); margin-top: 10px; }
+.st { display: block; color: var(--muted); font-size: 0.75rem; }
 @media (max-width: 520px) {
   .line { grid-template-columns: 3.6em 1fr; }
   .reason { grid-column: 1 / -1; }

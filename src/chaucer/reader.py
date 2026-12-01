@@ -35,11 +35,17 @@ TITLES = {
     "chaucer_gp_skeat": "The General Prologue",
     "chaucer_knt_skeat": "The Knight's Tale",
     "chaucer_mil_skeat": "The Miller's Prologue and Tale",
+    "chaucer_rv_skeat": "The Reeve's Prologue and Tale",
+    "chaucer_ck_skeat": "The Cook's Prologue and Tale",
+    "chaucer_ml_skeat": "The Man of Law's Introduction, Prologue, Tale and Epilogue",
 }
 STEMS = {
     "chaucer_gp_skeat": "gp",
     "chaucer_knt_skeat": "knt",
     "chaucer_mil_skeat": "mil",
+    "chaucer_rv_skeat": "rv",
+    "chaucer_ck_skeat": "ck",
+    "chaucer_ml_skeat": "ml",
 }
 
 _CSS = """
@@ -56,6 +62,7 @@ a{color:var(--accent)}.muted{color:var(--muted);font-size:.9rem}
 .line{display:grid;grid-template-columns:2.2em 6.6em 1fr;gap:2px 10px;padding:8px 0;
 border-top:1px solid var(--rule);align-items:baseline}
 .ref{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.line.st{border-top:3px double var(--rule);margin-top:10px}
 .text{font-size:1.05rem}.ipa,.pat,.why{grid-column:3;font-size:.9rem}
 .ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Noto Serif",serif}
 .pat{color:var(--muted);letter-spacing:.15em;font-family:ui-monospace,Menlo,monospace}
@@ -196,8 +203,11 @@ def render_text(
         "on its place in the line and is not checked). The validator counts syllables; it does "
         "not check stress.</p>",
     ]
-    for r in read:
+    for line, r in zip(lines, read, strict=True):
         cls = "ok" if r.ok else "fail"
+        if line.stanza_line == 1:
+            # the first line of a rhyme-royal stanza: a heavier rule marks the break
+            cls += " st"
         verdict = f"{r.scan.syllables} ✓" if r.ok else f"{r.scan.syllables} ✗"
         title_attr = esc(r.kind or "; ".join(r.reasons), quote=True)
         parts.append(
