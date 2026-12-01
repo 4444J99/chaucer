@@ -760,14 +760,14 @@ def _cmd_sources(args: argparse.Namespace) -> int:
             languages=args.language or (),
             certain_only=args.certain_only,
         )
+        if args.format == "json":
+            text = sources_mod.dumps(sources_mod.view_to_dict(data, view))
+        else:
+            text = sources_mod.format_view_text(data, view)
+        _emit(text, args.output)
     except (OSError, ValueError) as exc:
         print(f"sources: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
-    if args.format == "json":
-        text = sources_mod.dumps(sources_mod.view_to_dict(data, view))
-    else:
-        text = sources_mod.format_view_text(data, view)
-    _emit(text, args.output)
     return 0
 
 
@@ -775,14 +775,14 @@ def _cmd_pilgrim_evidence(args: argparse.Namespace) -> int:
     try:
         data = sources_mod.load_sources_data(path=args.data)
         found = sources_mod.find_pilgrims(data, args.names)
+        if args.format == "json":
+            text = sources_mod.dumps(sources_mod.pilgrims_to_dict(found))
+        else:
+            text = sources_mod.format_pilgrims_text(found)
+        _emit(text, args.output)
     except (OSError, ValueError) as exc:
         print(f"pilgrim-evidence: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
-    if args.format == "json":
-        text = sources_mod.dumps(sources_mod.pilgrims_to_dict(found))
-    else:
-        text = sources_mod.format_pilgrims_text(found)
-    _emit(text, args.output)
     return 0
 
 

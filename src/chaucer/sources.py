@@ -250,8 +250,11 @@ def _tale(
 ) -> TaleSources:
     where = f"tales.{work_id}"
     raw = _obj(raw, where, {"notes", "entries"}, {"entries"})
+    notes_raw = raw.get("notes", [])
+    if not isinstance(notes_raw, list):
+        raise OrderError(f"{where}.notes must be an array")
     notes = []
-    for i, n in enumerate(raw.get("notes", [])):
+    for i, n in enumerate(notes_raw):
         nw = f"{where}.notes[{i}]"
         n = _obj(n, nw, {"text", "citations", "uncertain"}, {"text", "citations"})
         notes.append(

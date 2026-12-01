@@ -232,6 +232,7 @@ def _broken(mutate) -> dict:
             "missing \\['language'\\]",
         ),
         (lambda r: r["tales"]["cook"].pop("notes"), "needs entries or a cited note"),
+        (lambda r: r["tales"]["cook"].__setitem__("notes", None), "notes must be an array"),
         (lambda r: r["pilgrims"].pop(), "unassigned pilgrims"),
         (
             lambda r: r["pilgrims"][0]["general_prologue"][0].__setitem__("ref", "KnT.900"),
@@ -318,3 +319,11 @@ def test_cli_pilgrim_evidence(capsys):
     assert view["schema"] == src.PILGRIM_VIEW_SCHEMA
     assert len(view["pilgrims"]) == 10
     assert main(["pilgrim-evidence", "Wife"]) == 2
+
+
+def test_cli_output_to_a_missing_directory_is_a_clean_error(tmp_path, capsys):
+    missing = tmp_path / "no-such-dir" / "out.txt"
+    assert main(["sources", "knight", "-o", str(missing)]) == 2
+    assert "sources: FileNotFoundError" in capsys.readouterr().err
+    assert main(["pilgrim-evidence", "host", "-o", str(missing)]) == 2
+    assert "pilgrim-evidence: FileNotFoundError" in capsys.readouterr().err

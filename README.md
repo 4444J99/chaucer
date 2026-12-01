@@ -782,7 +782,7 @@ phone width the General Prologue report page showed its cause table and the vali
 GP.294 with no script errors.
 
 On 2026-12-01 the sources-and-analogues data passed `ruff check .`, `ruff format --check .` and
-all 648 tests (after merging the failure-cause classifier) locally on Python 3.11 with
+all 650 tests (after merging the failure-cause classifier) locally on Python 3.11 with
 `PYTHONPATH=src python3 -m pytest -q`; `chaucer sources
 --check` found all 106 corpus quotations verbatim on their lines and no silent pilgrim named in
 the links. The scholarly claims were compiled from the cited works' standard accounts and were not
