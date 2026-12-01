@@ -186,7 +186,9 @@ def test_spoken_ipa_html_strikes_the_elided_schwa():
 
 def test_committed_pages_match_a_fresh_build(tmp_path):
     pages = reader.build(TEXTS, tmp_path)
-    assert sorted(pages) == sorted([f"{s}.html" for s in STEMS] + ["index.html", "unglossed.tsv"])
+    variants = ["gp-variants.html"]  # the General Prologue's Hengwrt / Ellesmere view
+    expected = [f"{s}.html" for s in STEMS] + ["index.html", "unglossed.tsv", *variants]
+    assert sorted(pages) == sorted(expected)
     for name, page in pages.items():
         assert (PAGES / name).read_text("utf-8") == page, name
 

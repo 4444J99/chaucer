@@ -1,0 +1,1988 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variants: The General Prologue</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf7f0;--fg:#2a2520;--muted:#6f665b;--rule:#ddd5c6;
+--ok:#2f6b3a;--bad:#a3342b;--accent:#7a4a1e;--sound:#d6ebd2;--lineend:#cfe0f3}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--fg:#ebe4d6;--muted:#a39a8b;
+--rule:#3b362e;--ok:#7fc48b;--bad:#e57f74;--accent:#d9a872;--sound:#274a2d;--lineend:#23405e}}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 64px;background:var(--bg);color:var(--fg);
+font:16px/1.5 Georgia,"Iowan Old Style",serif}
+main{max-width:900px;margin:0 auto}h1,h2{color:var(--accent)}h1{margin:0 0 4px}
+a{color:var(--accent)}.muted{color:var(--muted);font-size:.9rem}
+.notice{padding:8px 14px;border-left:3px solid var(--accent);font-size:.92rem}
+.line{display:grid;grid-template-columns:2.2em 6.6em 1fr;gap:2px 10px;padding:8px 0;
+border-top:1px solid var(--rule);align-items:baseline}
+.ref{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.line.st{border-top:3px double var(--rule);margin-top:10px}
+.text{font-size:1.05rem}.mgloss,.ipa,.pat,.why{grid-column:3;font-size:.9rem}
+.mgloss{font-size:.92rem;font-style:italic;color:var(--muted)}
+.ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Noto Serif",serif}
+.pat{color:var(--muted);letter-spacing:.15em;font-family:ui-monospace,Menlo,monospace}
+.v{font-size:.8rem;font-weight:bold;white-space:nowrap}.ok .v{color:var(--ok)}
+.fail .v,.why{color:var(--bad)}
+button.play{font:inherit;font-size:.9rem;line-height:1;padding:4px 7px;
+border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--fg);
+cursor:pointer}
+button.play:hover{border-color:var(--accent)}
+.e-sounded,.w-sounded{background:var(--sound);border-radius:2px}
+.e-lineend,.w-lineend{background:var(--lineend);border-radius:2px}
+.w{cursor:pointer}.w:hover{text-decoration:underline dotted}
+.w:focus{outline:2px solid var(--accent);outline-offset:1px}
+.w.sel{outline:2px solid var(--accent);background:var(--rule)}
+#gloss{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 16px;max-height:50vh;
+overflow-y:auto;background:var(--accent);color:var(--bg);font-size:.95rem;z-index:2;
+overflow-wrap:anywhere}
+#gloss p{margin:2px 0}#gloss a{color:inherit}#gloss ol{margin:2px 0;padding-left:1.6em}
+#gloss s{opacity:.7}#gloss .close{float:right;font:inherit;font-size:.85rem;color:inherit;
+background:transparent;border:1px solid currentColor;border-radius:6px;padding:2px 8px;
+margin:0 0 4px 8px;cursor:pointer}
+#show-gloss{margin:0 6px 12px 0;vertical-align:middle;cursor:pointer}
+label[for="show-gloss"]{display:inline-block;margin:0 0 12px;font-size:.92rem;cursor:pointer}
+#show-gloss:not(:checked) ~ .line .mgloss{display:none}
+.e-elided,.w-elided,.ipa s{text-decoration:line-through;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:4px 8px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+@media (max-width:520px){.line{grid-template-columns:2.2em 1fr}
+.text,.mgloss,.ipa,.pat,.why{grid-column:2}.v{grid-column:2}}
+
+.var{border-top:1px solid var(--rule);padding:6px 0 10px}
+.var h2{font-size:1rem;margin:4px 0}
+.wits{display:grid;grid-template-columns:3.6em 1fr;gap:2px 10px}
+.sig{color:var(--muted);font-size:.85rem}.wt{font-size:1.02rem}
+.units{margin:6px 0;padding-left:1.2em;font-size:.92rem}
+tr.ok .v{color:var(--ok)}tr.fail .v{color:var(--bad)}
+</style></head><body><main>
+<h1>Hengwrt and Ellesmere: The General Prologue</h1>
+<p class="muted"><a href="gp.html">Read the text</a> · <a href="index.html">All texts</a></p>
+<p>108 of 860 lines differ in substance between the Ellesmere (E) and Hengwrt (Hg) manuscripts: 115 variation units (39 lexical, 40 grammatical form, 24 addition / omission, 8 word order, 4 whole line). Skeat's text, the corpus, follows E in 70, Hg in 40 and neither in 5. Each witness's readings change the validator's pass/fail verdict on 25 lines and the rhyme on 2.</p>
+<p class="notice">Spelling, word division, an optional final -e or -n, a y- prefix and numerals in figures are not counted as variants. Scansion: Skeat's line, then the same line with each witness's substantive readings put in (its spelling otherwise kept), each scanned by the final -e validator, which counts syllables and does not check stress. Rhyme: the last word against its partner line's, classified as on the rhyme pages; <i>no ipa rhyme</i> can be the transcriber's guess at a vowel rather than a true failure.</p>
+<p class="muted">Sources: F. J. Furnivall (ed.), The Ellesmere MS. of Chaucer&#x27;s Canterbury Tales, Part I, Chaucer Society, First Series, London: N. Trübner, 1868 (General Prologue, pp. 1-25); F. J. Furnivall (ed.), The Hengwrt MS. of Chaucer&#x27;s Canterbury Tales, Part I, Chaucer Society, First Series, London: N. Trübner, 1868 (General Prologue, pp. 1-25). Transcribed from the scans and proofed page by page.</p>
+<section class="var" id="GP.23">
+<h2><a href="gp.html#GP.23">GP.23</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">At nyght / were come / in to that hostelrye</span>
+<span class="sig">Hg</span><span class="wt">At nyght was come / in to that hostelrye</span>
+<span class="sig">Skeat</span><span class="wt">At night was come in-to that hostelrye</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>were</q>, Hg <q>was</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.24 <q>companye</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>At night was come in-to that hostelrye</td><td class="v">11 ✓</td><td>hostelrye: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>At night were come in-to that hostelrye</td><td class="v">11 ✓</td><td>hostelrye: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>At night was come in-to that hostelrye</td><td class="v">11 ✓</td><td>hostelrye: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.49">
+<h2><a href="gp.html#GP.49">GP.49</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">As wel in cristendom / as in Hethenesse</span>
+<span class="sig">Hg</span><span class="wt">As wel in cristendom / as hethenesse</span>
+<span class="sig">Skeat</span><span class="wt">As wel in Cristendom as hethenesse,</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>in</q>, Hg <q><i>(nothing)</i></q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.50 <q>worthinesse</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>As wel in Cristendom as hethenesse</td><td class="v">11 ✓</td><td>hethenesse: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>As wel in Cristendom as in hethenesse</td><td class="v">12 ✗</td><td>hethenesse: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>As wel in Cristendom as hethenesse</td><td class="v">11 ✓</td><td>hethenesse: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.57">
+<h2><a href="gp.html#GP.57">GP.57</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Of Algezir / and riden in Belmarye</span>
+<span class="sig">Hg</span><span class="wt">At Algizir / and ryden in Belmarye</span>
+<span class="sig">Skeat</span><span class="wt">Of Algezir, and riden in Belmarye.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>Of</q>, Hg <q>At</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.58 <q>Satalye</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Of Algezir and riden in Belmarye</td><td class="v">12 ✗</td><td>Belmarye: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>Of Algezir and riden in Belmarye</td><td class="v">12 ✗</td><td>Belmarye: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>At Algezir and riden in Belmarye</td><td class="v">12 ✗</td><td>Belmarye: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.70">
+<h2><a href="gp.html#GP.70">GP.70</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He neuere yet / no vileynye ne sayde</span>
+<span class="sig">Hg</span><span class="wt">Ne neuere yet no vileynye he sayde</span>
+<span class="sig">Skeat</span><span class="wt">He never yet no vileinye ne sayde</span>
+</div>
+<ul class="units">
+<li><b>word order</b>: E <q>He neuere yet no vileynye ne</q>, Hg <q>Ne neuere yet no vileynye he</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.69 <q>mayde</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>He never yet no vileinye ne sayde</td><td class="v">12 ✗</td><td>sayde: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>He never yet no vileinye ne sayde</td><td class="v">12 ✗</td><td>sayde: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Ne never yet no vileinye he sayde</td><td class="v">11 ✓</td><td>sayde: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.74">
+<h2><a href="gp.html#GP.74">GP.74</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">His hors weren goode / but he was nat gay</span>
+<span class="sig">Hg</span><span class="wt">Hise hors weere goode / but he ne was nat gay</span>
+<span class="sig">Skeat</span><span class="wt">His hors were gode, but he was nat gay.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q><i>(nothing)</i></q>, Hg <q>ne</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.73 <q>array</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>His hors were gode but he was nat gay</td><td class="v">10 ✓</td><td>gay: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>His hors were gode but he was nat gay</td><td class="v">10 ✓</td><td>gay: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>His hors were gode but he ne was nat gay</td><td class="v">11 ✗</td><td>gay: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.82">
+<h2><a href="gp.html#GP.82">GP.82</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Of twenty yeer of Age / he was I gesse</span>
+<span class="sig">Hg</span><span class="wt">Of xx yeer / he was of age I gesse</span>
+<span class="sig">Skeat</span><span class="wt">Of twenty yeer of age he was, I gesse.</span>
+</div>
+<ul class="units">
+<li><b>word order</b>: E <q>of Age he was</q>, Hg <q>he was of age</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.81 <q>presse</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Of twenty yeer of age he was I gesse</td><td class="v">11 ✓</td><td>gesse: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Of twenty yeer of age he was I gesse</td><td class="v">11 ✓</td><td>gesse: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Of twenty yeer he was of age I gesse</td><td class="v">11 ✓</td><td>gesse: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.87">
+<h2><a href="gp.html#GP.87">GP.87</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And born hym weel / as of so litel space</span>
+<span class="sig">Hg</span><span class="wt">And born hym wel / as in so litel space</span>
+<span class="sig">Skeat</span><span class="wt">And born him wel, as of so litel space,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>of</q>, Hg <q>in</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.88 <q>grace</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And born him wel as of so litel space</td><td class="v">11 ✓</td><td>space: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>And born him wel as of so litel space</td><td class="v">11 ✓</td><td>space: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And born him wel as in so litel space</td><td class="v">11 ✓</td><td>space: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.92">
+<h2><a href="gp.html#GP.92">GP.92</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He was as fressh / as in the Monthe of May</span>
+<span class="sig">Hg</span><span class="wt">He was as fressh / as is the Monthe of May</span>
+<span class="sig">Skeat</span><span class="wt">He was as fresh as is the month of May.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>in</q>, Hg <q>is</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.91 <q>day</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>He was as fresh as is the month of May</td><td class="v">10 ✓</td><td>May: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>He was as fresh as in the month of May</td><td class="v">10 ✓</td><td>May: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>He was as fresh as is the month of May</td><td class="v">10 ✓</td><td>May: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.95">
+<h2><a href="gp.html#GP.95">GP.95</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He koude songes make / and wel endite</span>
+<span class="sig">Hg</span><span class="wt">He koude songes wel make / and endite</span>
+<span class="sig">Skeat</span><span class="wt">He coude songes make and wel endyte,</span>
+</div>
+<ul class="units">
+<li><b>word order</b>: E <q>make and wel</q>, Hg <q>wel make and</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.96 <q>wryte</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>He coude songes make and wel endyte</td><td class="v">11 ✓</td><td>endyte: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>He coude songes make and wel endyte</td><td class="v">11 ✓</td><td>endyte: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>He coude songes wel make and endyte</td><td class="v">11 ✓</td><td>endyte: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.101">
+<h2><a href="gp.html#GP.101">GP.101</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">A Yeman hadde he / and seruantz namo</span>
+<span class="sig">Hg</span><span class="wt">A Yeman he hadde / and seruantz namo</span>
+<span class="sig">Skeat</span><span class="wt">A YEMAN hadde he, and servaunts namo</span>
+</div>
+<ul class="units">
+<li><b>word order</b>: E <q>hadde he</q>, Hg <q>he hadde</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.102 <q>so</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>A YEMAN hadde he and servaunts namo</td><td class="v">10 ✓</td><td>namo: no ipa rhyme</td></tr>
+<tr class="ok"><td>with E</td><td>A YEMAN hadde he and servaunts namo</td><td class="v">10 ✓</td><td>namo: no ipa rhyme</td></tr>
+<tr class="ok"><td>with Hg</td><td>A YEMAN he hadde and servaunts namo</td><td class="v">10 ✓</td><td>namo: no ipa rhyme</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.110">
+<h2><a href="gp.html#GP.110">GP.110</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Of woodecraft / wel koude he al the vsage</span>
+<span class="sig">Hg</span><span class="wt">Of wodecraft / koude he wel al the vsage</span>
+<span class="sig">Skeat</span><span class="wt">Of wode-craft wel coude he al the usage.</span>
+</div>
+<ul class="units">
+<li><b>word order</b>: E <q>wel koude he</q>, Hg <q>koude he wel</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.109 <q>visage</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Of wode-craft wel coude he al the usage</td><td class="v">12 ✗</td><td>usage: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>Of wode-craft wel coude he al the usage</td><td class="v">12 ✗</td><td>usage: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Of wode-craft coude he wel al the usage</td><td class="v">12 ✗</td><td>usage: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.131">
+<h2><a href="gp.html#GP.131">GP.131</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That no drope / ne fille vp on hire brist</span>
+<span class="sig">Hg</span><span class="wt">That no drope / fille vp on hir brist</span>
+<span class="sig">Skeat</span><span class="wt">That no drope ne fille up-on hir brest.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>ne</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.132 <q>lest</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>That no drope ne fille up-on hir brest</td><td class="v">10 ✓</td><td>brest: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>That no drope ne fille up-on hir brest</td><td class="v">10 ✓</td><td>brest: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>That no drope fille up-on hir brest</td><td class="v">9 ✗</td><td>brest: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.132">
+<h2><a href="gp.html#GP.132">GP.132</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">In curteisie was set ful muchel hir list</span>
+<span class="sig">Hg</span><span class="wt">In curteisye / was set muchel hir list</span>
+<span class="sig">Skeat</span><span class="wt">In curteisye was set ful muche hir lest.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>ful</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.131 <q>brest</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>In curteisye was set ful muche hir lest</td><td class="v">11 ✗</td><td>lest: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>In curteisye was set ful muche hir lest</td><td class="v">11 ✗</td><td>lest: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>In curteisye was set muche hir lest</td><td class="v">10 ✓</td><td>lest: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.140">
+<h2><a href="gp.html#GP.140">GP.140</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Of Court and to been estatlich of manere</span>
+<span class="sig">Hg</span><span class="wt">Of Court and been estatlich of manere</span>
+<span class="sig">Skeat</span><span class="wt">Of court, and been estatlich of manere,</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>to</q>, Hg <q><i>(nothing)</i></q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.139 <q>chere</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Of court and been estatlich of manere</td><td class="v">11 ✓</td><td>manere: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>Of court and to been estatlich of manere</td><td class="v">12 ✗</td><td>manere: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Of court and been estatlich of manere</td><td class="v">11 ✓</td><td>manere: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.144">
+<h2><a href="gp.html#GP.144">GP.144</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">She wolde wepe / if that she saugh a Mous</span>
+<span class="sig">Hg</span><span class="wt">She wolde wepe / if þat she sawe a Mous</span>
+<span class="sig">Skeat</span><span class="wt">She wolde wepe, if that she sawe a mous</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>saugh</q>, Hg <q>sawe</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.143 <q>pitous</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>She wolde wepe if that she sawe a mous</td><td class="v">10 ✓</td><td>mous: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>She wolde wepe if that she saugh a mous</td><td class="v">10 ✓</td><td>mous: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>She wolde wepe if that she sawe a mous</td><td class="v">10 ✓</td><td>mous: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.148">
+<h2><a href="gp.html#GP.148">GP.148</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">But soore wepte she / if any of hem were deed</span>
+<span class="sig">Hg</span><span class="wt">But soore wepte she / if oon of hem weere deed</span>
+<span class="sig">Skeat</span><span class="wt">But sore weep she if oon of hem were deed,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>any</q>, Hg <q>oon</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.147 <q>wastel-breed</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>But sore weep she if oon of hem were deed</td><td class="v">11 ✗</td><td>deed: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>But sore weep she if any of hem were deed</td><td class="v">12 ✗</td><td>deed: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>But sore weep she if oon of hem were deed</td><td class="v">11 ✗</td><td>deed: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.161">
+<h2><a href="gp.html#GP.161">GP.161</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">On which / ther was first write a crowned A</span>
+<span class="sig">Hg</span><span class="wt">On which / was first writen / a crowned A</span>
+<span class="sig">Skeat</span><span class="wt">On which ther was first write a crowned A,</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>ther</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.162 <q>omnia</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>On which ther was first write a crowned A</td><td class="v">10 ✓</td><td>A: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>On which ther was first write a crowned A</td><td class="v">10 ✓</td><td>A: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>On which was first write a crowned A</td><td class="v">9 ✗</td><td>A: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.170">
+<h2><a href="gp.html#GP.170">GP.170</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Gynglen / in a whistlynge wynd als cleere</span>
+<span class="sig">Hg</span><span class="wt">Gyngle in a whistlynge wynd / as cleere</span>
+<span class="sig">Skeat</span><span class="wt">Ginglen in a whistling wind as clere,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>als</q>, Hg <q>as</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.169 <q>here</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Ginglen in a whistling wind as clere</td><td class="v">10 ✓</td><td>clere: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Ginglen in a whistling wind als clere</td><td class="v">10 ✓</td><td>clere: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Ginglen in a whistling wind as clere</td><td class="v">10 ✓</td><td>clere: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.172">
+<h2><a href="gp.html#GP.172">GP.172</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Ther as this lord / was kepere of the Celle</span>
+<span class="sig">Hg</span><span class="wt">There as this lord / is kepere of the selle</span>
+<span class="sig">Skeat</span><span class="wt">Ther as this lord was keper of the celle.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>was</q>, Hg <q>is</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.171 <q>chapel-belle</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Ther as this lord was keper of the celle</td><td class="v">11 ✓</td><td>celle: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Ther as this lord was keper of the celle</td><td class="v">11 ✓</td><td>celle: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Ther as this lord is keper of the celle</td><td class="v">11 ✓</td><td>celle: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.177">
+<h2><a href="gp.html#GP.177">GP.177</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He yaf nat of that text a pulled hen</span>
+<span class="sig">Hg</span><span class="wt">He yaf noght of that text a pulled hen</span>
+<span class="sig">Skeat</span><span class="wt">He yaf nat of that text a pulled hen,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.178 <q>men</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>He yaf nat of that text a pulled hen</td><td class="v">10 ✓</td><td>hen: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>He yaf nat of that text a pulled hen</td><td class="v">10 ✓</td><td>hen: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>He yaf noght of that text a pulled hen</td><td class="v">10 ✓</td><td>hen: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.178">
+<h2><a href="gp.html#GP.178">GP.178</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That seith / that hunters beth nat hooly men</span>
+<span class="sig">Hg</span><span class="wt">That seith / þat hunterys been none holy men</span>
+<span class="sig">Skeat</span><span class="wt">That seith, that hunters been nat holy men;</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>beth nat</q>, Hg <q>been none</q>; Skeat follows neither.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.177 <q>hen</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>That seith that hunters been nat holy men</td><td class="v">10 ✓</td><td>men: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>That seith that hunters beth nat holy men</td><td class="v">10 ✓</td><td>men: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>That seith that hunters been none holy men</td><td class="v">11 ✗</td><td>men: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.188">
+<h2><a href="gp.html#GP.188">GP.188</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Lat Austyn / haue his owene swynk / to him reserued</span>
+<span class="sig">Hg</span><span class="wt">Lat Austyn heue his swynk to hym reserued</span>
+<span class="sig">Skeat</span><span class="wt">Lat Austin have his swink to him reserved.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>owene</q>, Hg <q><i>(nothing)</i></q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.187 <q>served</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Lat Austin have his swink to him reserved</td><td class="v">11 ✓</td><td>reserved: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>Lat Austin have his owene swink to him reserved</td><td class="v">14 ✗</td><td>reserved: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Lat Austin have his swink to him reserved</td><td class="v">11 ✓</td><td>reserved: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.199">
+<h2><a href="gp.html#GP.199">GP.199</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And eek his face / as it hadde been enoynt</span>
+<span class="sig">Hg</span><span class="wt">And eek his face / as he hadde been enoynt</span>
+<span class="sig">Skeat</span><span class="wt">And eek his face, as he had been anoint.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>it</q>, Hg <q>he</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.200 <q>point</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And eek his face as he had been anoint</td><td class="v">10 ✓</td><td>anoint: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>And eek his face as it had been anoint</td><td class="v">10 ✓</td><td>anoint: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And eek his face as he had been anoint</td><td class="v">10 ✓</td><td>anoint: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.205">
+<h2><a href="gp.html#GP.205">GP.205</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He was nat pale / as a forpyned goost</span>
+<span class="sig">Hg</span><span class="wt">He was nat paale / as is a forpyned goost</span>
+<span class="sig">Skeat</span><span class="wt">He was nat pale as a for-pyned goost.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q><i>(nothing)</i></q>, Hg <q>is</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.206 <q>roost</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>He was nat pale as a for-pyned goost</td><td class="v">10 ✓</td><td>goost: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>He was nat pale as a for-pyned goost</td><td class="v">10 ✓</td><td>goost: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>He was nat pale as is a for-pyned goost</td><td class="v">11 ✗</td><td>goost: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.207">
+<h2><a href="gp.html#GP.207">GP.207</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">His palfrey / was as broun as is a berye</span>
+<span class="sig">Hg</span><span class="wt">His palfrey / was as broun as any berye</span>
+<span class="sig">Skeat</span><span class="wt">His palfrey was as broun as is a berye.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>is a</q>, Hg <q>any</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.208 <q>merye</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>His palfrey was as broun as is a berye</td><td class="v">12 ✗</td><td>berye: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>His palfrey was as broun as is a berye</td><td class="v">12 ✗</td><td>berye: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>His palfrey was as broun as any berye</td><td class="v">12 ✗</td><td>berye: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.211">
+<h2><a href="gp.html#GP.211">GP.211</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">So muchel of daliaunce / and fair langage</span>
+<span class="sig">Hg</span><span class="wt">So muche of daliaunce / and fair langage</span>
+<span class="sig">Skeat</span><span class="wt">So muche of daliaunce and fair langage.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>muchel</q>, Hg <q>muche</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.212 <q>mariage</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>So muche of daliaunce and fair langage</td><td class="v">11 ✓</td><td>langage: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>So muchel of daliaunce and fair langage</td><td class="v">12 ✗</td><td>langage: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>So muche of daliaunce and fair langage</td><td class="v">11 ✓</td><td>langage: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.212">
+<h2><a href="gp.html#GP.212">GP.212</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He hadde maad / ful many a mariage</span>
+<span class="sig">Hg</span><span class="wt">He hadde maked / ful many a mariage</span>
+<span class="sig">Skeat</span><span class="wt">He hadde maad ful many a mariage</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>maad</q>, Hg <q>maked</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.211 <q>langage</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>He hadde maad ful many a mariage</td><td class="v">12 ✗</td><td>mariage: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>He hadde maad ful many a mariage</td><td class="v">12 ✗</td><td>mariage: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>He hadde maked ful many a mariage</td><td class="v">13 ✗</td><td>mariage: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.215">
+<h2><a href="gp.html#GP.215">GP.215</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And wel biloued / and famulier was he</span>
+<span class="sig">Hg</span><span class="wt">fful wel biloued / and famylier was hee</span>
+<span class="sig">Skeat</span><span class="wt">Ful wel biloved and famulier was he</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>And</q>, Hg <q>fful</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.216 <q>contree</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Ful wel biloved and famulier was he</td><td class="v">12 ✗</td><td>he: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>And wel biloved and famulier was he</td><td class="v">12 ✗</td><td>he: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Ful wel biloved and famulier was he</td><td class="v">12 ✗</td><td>he: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.217">
+<h2><a href="gp.html#GP.217">GP.217</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And [eek] with worthy wommen of the toun</span>
+<span class="sig">Hg</span><span class="wt">And eek with worthy wommen / of the town</span>
+<span class="sig">Skeat</span><span class="wt">And eek with worthy wommen of the toun:</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q><i>(nothing)</i></q>, Hg <q>eek</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.218 <q>confessioun</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And eek with worthy wommen of the toun</td><td class="v">10 ✓</td><td>toun: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>And with worthy wommen of the toun</td><td class="v">9 ✗</td><td>toun: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And eek with worthy wommen of the toun</td><td class="v">10 ✓</td><td>toun: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.230">
+<h2><a href="gp.html#GP.230">GP.230</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He may nat wepe / al thogh hym soore smerte</span>
+<span class="sig">Hg</span><span class="wt">He may nat weepe / thogh þat he soore smerte</span>
+<span class="sig">Skeat</span><span class="wt">He may nat wepe al-thogh him sore smerte.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>al</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+<li><b>grammatical form</b>: E <q>hym</q>, Hg <q>þat he</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.229 <q>herte</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>He may nat wepe al-thogh him sore smerte</td><td class="v">11 ✓</td><td>smerte: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>He may nat wepe al-thogh him sore smerte</td><td class="v">11 ✓</td><td>smerte: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>He may nat wepe thogh that he sore smerte</td><td class="v">12 ✗</td><td>smerte: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.234">
+<h2><a href="gp.html#GP.234">GP.234</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And pynnes / for to yeuen yonge wyues</span>
+<span class="sig">Hg</span><span class="wt">And pynnes / for to yeuen faire wyues</span>
+<span class="sig">Skeat</span><span class="wt">And pinnes, for to yeven faire wyves.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>yonge</q>, Hg <q>faire</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.233 <q>knyves</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And pinnes for to yeven faire wyves</td><td class="v">11 ✓</td><td>wyves: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>And pinnes for to yeven yonge wyves</td><td class="v">11 ✓</td><td>wyves: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And pinnes for to yeven faire wyves</td><td class="v">11 ✓</td><td>wyves: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.240">
+<h2><a href="gp.html#GP.240">GP.240</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He knew the Tauernes wel in al the toun</span>
+<span class="sig">Hg</span><span class="wt">He knew the tauernes wel in euery town</span>
+<span class="sig">Skeat</span><span class="wt">He knew the tavernes wel in every toun,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>al the</q>, Hg <q>euery</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.239 <q>champioun</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>He knew the tavernes wel in every toun</td><td class="v">11 ✗</td><td>toun: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>He knew the tavernes wel in al the toun</td><td class="v">11 ✗</td><td>toun: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>He knew the tavernes wel in every toun</td><td class="v">11 ✗</td><td>toun: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.246">
+<h2><a href="gp.html#GP.246">GP.246</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">It is nat honeste / it may nat avance</span>
+<span class="sig">Hg</span><span class="wt">It is nat honeste / it may noght auaunce</span>
+<span class="sig">Skeat</span><span class="wt">It is nat honest, it may nat avaunce</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.245 <q>aqueyntaunce</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>It is nat honest it may nat avaunce</td><td class="v">11 ✓</td><td>avaunce: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>It is nat honest it may nat avaunce</td><td class="v">11 ✓</td><td>avaunce: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>It is nat honest it may noght avaunce</td><td class="v">11 ✓</td><td>avaunce: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.251">
+<h2><a href="gp.html#GP.251">GP.251</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Ther nas no man / nowher so vertuous</span>
+<span class="sig">Hg</span><span class="wt">Ther was no man / nowheer / so vertuous</span>
+<span class="sig">Skeat</span><span class="wt">Ther nas no man no-wher so vertuous.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nas</q>, Hg <q>was</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.252 <q>hous</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Ther nas no man no-wher so vertuous</td><td class="v">10 ✓</td><td>vertuous: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>Ther nas no man no-wher so vertuous</td><td class="v">10 ✓</td><td>vertuous: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Ther was no man no-wher so vertuous</td><td class="v">10 ✓</td><td>vertuous: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.252">
+<h2><a href="gp.html#GP.252">GP.252</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He was / the beste beggere in his hous</span>
+<span class="sig">Hg</span><span class="wt">He was the beste beggere / of his hous</span>
+<span class="sig">Skeat</span><span class="wt">He was the beste beggere in his hous;</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>in</q>, Hg <q>of</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.251 <q>vertuous</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>He was the beste beggere in his hous</td><td class="v">10 ✓</td><td>hous: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>He was the beste beggere in his hous</td><td class="v">10 ✓</td><td>hous: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>He was the beste beggere of his hous</td><td class="v">10 ✓</td><td>hous: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.252b">
+<h2><a href="gp.html#GP.252b">GP.252b</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt"><i>lacks the line (Furnivall prints a gap: no gap in the MS.)</i></span>
+<span class="sig">Hg</span><span class="wt">And yaf a certeyn ferme / for the graunt</span>
+<span class="sig">Skeat</span><span class="wt">[And yaf a certeyn ferme for the graunt;</span>
+</div>
+<ul class="units">
+<li><b>whole line</b>: E lacks the line (Furnivall prints a gap: no gap in the MS.); the corpus prints it.</li>
+</ul>
+</section>
+<section class="var" id="GP.252c">
+<h2><a href="gp.html#GP.252c">GP.252c</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt"><i>lacks the line (Furnivall prints a gap: no gap in the MS.)</i></span>
+<span class="sig">Hg</span><span class="wt">Noon of his bretheren / cam ther in his haunt</span>
+<span class="sig">Skeat</span><span class="wt">Noon of his bretheren cam ther in his haunt;]</span>
+</div>
+<ul class="units">
+<li><b>whole line</b>: E lacks the line (Furnivall prints a gap: no gap in the MS.); the corpus prints it.</li>
+</ul>
+</section>
+<section class="var" id="GP.258">
+<h2><a href="gp.html#GP.258">GP.258</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">In loue dayes / ther koude he muchel helpe</span>
+<span class="sig">Hg</span><span class="wt">In louedayes / koude he muchel helpe</span>
+<span class="sig">Skeat</span><span class="wt">In love-dayes ther coude he muchel helpe.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>ther</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.257 <q>whelpe</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>In love-dayes ther coude he muchel helpe</td><td class="v">12 ✗</td><td>helpe: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>In love-dayes ther coude he muchel helpe</td><td class="v">12 ✗</td><td>helpe: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>In love-dayes coude he muchel helpe</td><td class="v">11 ✓</td><td>helpe: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.263">
+<h2><a href="gp.html#GP.263">GP.263</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That rounded as a belle / out of the presse</span>
+<span class="sig">Hg</span><span class="wt">And rounded as a belle / out of the presse</span>
+<span class="sig">Skeat</span><span class="wt">That rounded as a belle out of the presse.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>That</q>, Hg <q>And</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.264 <q>wantownesse</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>That rounded as a belle out of the presse</td><td class="v">11 ✓</td><td>presse: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>That rounded as a belle out of the presse</td><td class="v">11 ✓</td><td>presse: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And rounded as a belle out of the presse</td><td class="v">11 ✓</td><td>presse: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.287">
+<h2><a href="gp.html#GP.287">GP.287</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And leene was his hors as is a rake</span>
+<span class="sig">Hg</span><span class="wt">As leene was his hors / as is a rake</span>
+<span class="sig">Skeat</span><span class="wt">As lene was his hors as is a rake,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>And</q>, Hg <q>As</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.288 <q>undertake</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>As lene was his hors as is a rake</td><td class="v">11 ✓</td><td>rake: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>And lene was his hors as is a rake</td><td class="v">11 ✓</td><td>rake: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>As lene was his hors as is a rake</td><td class="v">11 ✓</td><td>rake: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.288">
+<h2><a href="gp.html#GP.288">GP.288</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And he nas nat right fat I vndertake</span>
+<span class="sig">Hg</span><span class="wt">And he was noght right fat I vndertake</span>
+<span class="sig">Skeat</span><span class="wt">And he nas nat right fat, I undertake;</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nas nat</q>, Hg <q>was noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.287 <q>rake</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And he nas nat right fat I undertake</td><td class="v">11 ✓</td><td>undertake: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>And he nas nat right fat I undertake</td><td class="v">11 ✓</td><td>undertake: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And he was noght right fat I undertake</td><td class="v">11 ✓</td><td>undertake: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.300">
+<h2><a href="gp.html#GP.300">GP.300</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">On bookes / and his lernynge he it spente</span>
+<span class="sig">Hg</span><span class="wt">On bookes / and on lernynge / he it spente</span>
+<span class="sig">Skeat</span><span class="wt">On bokes and on lerninge he it spente,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>his</q>, Hg <q>on</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.299 <q>hente</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>On bokes and on lerninge he it spente</td><td class="v">11 ✓</td><td>spente: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>On bokes and his lerninge he it spente</td><td class="v">11 ✓</td><td>spente: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>On bokes and on lerninge he it spente</td><td class="v">11 ✓</td><td>spente: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.305">
+<h2><a href="gp.html#GP.305">GP.305</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And that was seyd / in forme and reuerence</span>
+<span class="sig">Hg</span><span class="wt">And that was spoke / in forme / and reuerence</span>
+<span class="sig">Skeat</span><span class="wt">And that was seyd in forme and reverence,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>seyd</q>, Hg <q>spoke</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.306 <q>sentence</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And that was seyd in forme and reverence</td><td class="v">11 ✓</td><td>reverence: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>And that was seyd in forme and reverence</td><td class="v">11 ✓</td><td>reverence: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And that was spoke in forme and reverence</td><td class="v">11 ✓</td><td>reverence: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.306">
+<h2><a href="gp.html#GP.306">GP.306</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And short and quyk and ful of hy sentence</span>
+<span class="sig">Hg</span><span class="wt">And short and quyk and ful of heigh sentence</span>
+<span class="sig">Skeat</span><span class="wt">And short and quik, and ful of hy sentence.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>hy</q>, Hg <q>heigh</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.305 <q>reverence</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And short and quik and ful of hy sentence</td><td class="v">11 ✓</td><td>sentence: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>And short and quik and ful of hy sentence</td><td class="v">11 ✓</td><td>sentence: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And short and quik and ful of heigh sentence</td><td class="v">11 ✓</td><td>sentence: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.309">
+<h2><a href="gp.html#GP.309">GP.309</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">A Sergeant of the Lawe / war and wys</span>
+<span class="sig">Hg</span><span class="wt">A Sergeaunt of lawe / waar / and wys</span>
+<span class="sig">Skeat</span><span class="wt">A SERGEANT OF THE LAWE, war and wys,</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>the</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.310 <q>parvys</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>A SERGEANT OF THE LAWE war and wys</td><td class="v">10 ✓</td><td>wys: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>A SERGEANT OF THE LAWE war and wys</td><td class="v">10 ✓</td><td>wys: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>A SERGEANT OF LAWE war and wys</td><td class="v">9 ✗</td><td>wys: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.324">
+<h2><a href="gp.html#GP.324">GP.324</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That from the tyme / of kyng william were yfalle</span>
+<span class="sig">Hg</span><span class="wt">That from tyme of kyng william / weere falle</span>
+<span class="sig">Skeat</span><span class="wt">That from the tyme of king William were falle.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>the</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.323 <q>alle</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>That from the tyme of king William were falle</td><td class="v">12 ✗</td><td>falle: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>That from the tyme of king William were falle</td><td class="v">12 ✗</td><td>falle: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>That from tyme of king William were falle</td><td class="v">11 ✓</td><td>falle: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.332">
+<h2><a href="gp.html#GP.332">GP.332</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Whit was his heed / as is a dayesye</span>
+<span class="sig">Hg</span><span class="wt">Whit was his berd / as is the dayesye</span>
+<span class="sig">Skeat</span><span class="wt">Whyt was his berd, as is the dayesye.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>heed</q>, Hg <q>berd</q>; Skeat follows Hg.</li>
+<li><b>lexical</b>: E <q>a</q>, Hg <q>the</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.331 <q>companye</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Whyt was his berd as is the dayesye</td><td class="v">11 ✓</td><td>dayesye: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Whyt was his heed as is a dayesye</td><td class="v">11 ✓</td><td>dayesye: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Whyt was his berd as is the dayesye</td><td class="v">11 ✓</td><td>dayesye: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.340">
+<h2><a href="gp.html#GP.340">GP.340</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Seint Iulian was he in his contree</span>
+<span class="sig">Hg</span><span class="wt">Seint Iulyan he was / in his contree</span>
+<span class="sig">Skeat</span><span class="wt">Seint Iulian he was in his contree.</span>
+</div>
+<ul class="units">
+<li><b>word order</b>: E <q>was he</q>, Hg <q>he was</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.339 <q>he</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Seint Iulian he was in his contree</td><td class="v">11 ✗</td><td>contree: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>Seint Iulian was he in his contree</td><td class="v">11 ✗</td><td>contree: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Seint Iulian he was in his contree</td><td class="v">11 ✗</td><td>contree: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.344">
+<h2><a href="gp.html#GP.344">GP.344</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Of fissh and flessh / and that so plenteuous</span>
+<span class="sig">Hg</span><span class="wt">Of fresshe fisshe / and flesshe / and that so plentevous</span>
+<span class="sig">Skeat</span><span class="wt">Of fish and flesh, and that so plentevous,</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q><i>(nothing)</i></q>, Hg <q>fresshe</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.343 <q>hous</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Of fish and flesh and that so plentevous</td><td class="v">10 ✓</td><td>plentevous: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>Of fish and flesh and that so plentevous</td><td class="v">10 ✓</td><td>plentevous: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Of fresshe fish and flesh and that so plentevous</td><td class="v">12 ✗</td><td>plentevous: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.346">
+<h2><a href="gp.html#GP.346">GP.346</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Of alle deyntees / that men koude thynke</span>
+<span class="sig">Hg</span><span class="wt">Of alle deyntees / þat men koude bithynke</span>
+<span class="sig">Skeat</span><span class="wt">Of alle deyntees that men coude thinke.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>thynke</q>, Hg <q>bithynke</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.345 <q>drinke</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Of alle deyntees that men coude thinke</td><td class="v">11 ✓</td><td>thinke: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Of alle deyntees that men coude thinke</td><td class="v">11 ✓</td><td>thinke: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Of alle deyntees that men coude bithynke</td><td class="v">12 ✗</td><td>bithynke: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.375">
+<h2><a href="gp.html#GP.375">GP.375</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And elles certeyn / were they to blame</span>
+<span class="sig">Hg</span><span class="wt">And ellis certeyn / they weere to blame</span>
+<span class="sig">Skeat</span><span class="wt">And elles certein were they to blame.</span>
+</div>
+<ul class="units">
+<li><b>word order</b>: E <q>were they</q>, Hg <q>they weere</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.376 <q>dame</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And elles certein were they to blame</td><td class="v">10 ✓</td><td>blame: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>And elles certein were they to blame</td><td class="v">10 ✓</td><td>blame: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And elles certein they were to blame</td><td class="v">10 ✓</td><td>blame: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.383">
+<h2><a href="gp.html#GP.383">GP.383</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He koude rooste and sethe / and boille and frye</span>
+<span class="sig">Hg</span><span class="wt">He koude rooste / and seethe / and broille / and frye</span>
+<span class="sig">Skeat</span><span class="wt">He coude roste, and sethe, and broille, and frye,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>boille</q>, Hg <q>broille</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.384 <q>pye</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>He coude roste and sethe and broille and frye</td><td class="v">11 ✓</td><td>frye: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>He coude roste and sethe and boille and frye</td><td class="v">11 ✓</td><td>frye: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>He coude roste and sethe and broille and frye</td><td class="v">11 ✓</td><td>frye: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.404">
+<h2><a href="gp.html#GP.404">GP.404</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Ther nas noon swich / from Hulle to Cartage</span>
+<span class="sig">Hg</span><span class="wt">Ther was noon swich / from hulle to Cartage</span>
+<span class="sig">Skeat</span><span class="wt">Ther nas noon swich from Hulle to Cartage.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nas</q>, Hg <q>was</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.403 <q>lodemenage</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Ther nas noon swich from Hulle to Cartage</td><td class="v">11 ✓</td><td>Cartage: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Ther nas noon swich from Hulle to Cartage</td><td class="v">11 ✓</td><td>Cartage: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Ther was noon swich from Hulle to Cartage</td><td class="v">11 ✓</td><td>Cartage: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.421">
+<h2><a href="gp.html#GP.421">GP.421</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And where they engendred / and of what humour</span>
+<span class="sig">Hg</span><span class="wt">And where it engendred / and of what humour</span>
+<span class="sig">Skeat</span><span class="wt">And where engendred, and of what humour;</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>they</q>, Hg <q>it</q>; Skeat follows neither.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.422 <q>practisour</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And where engendred and of what humour</td><td class="v">10 ✓</td><td>humour: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>And where they engendred and of what humour</td><td class="v">12 ✗</td><td>humour: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>And where it engendred and of what humour</td><td class="v">11 ✗</td><td>humour: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.426">
+<h2><a href="gp.html#GP.426">GP.426</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">To sende him drogges and his letuaries</span>
+<span class="sig">Hg</span><span class="wt">To senden hym / his drogges / and his letuaryes</span>
+<span class="sig">Skeat</span><span class="wt">To sende him drogges and his letuaries,</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q><i>(nothing)</i></q>, Hg <q>his</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.425 <q>apothecaries</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>To sende him drogges and his letuaries</td><td class="v">12 ✗</td><td>letuaries: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>To sende him drogges and his letuaries</td><td class="v">12 ✗</td><td>letuaries: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>To sende him his drogges and his letuaries</td><td class="v">13 ✗</td><td>letuaries: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.428">
+<h2><a href="gp.html#GP.428">GP.428</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Hir frendshipe / nas nat newe to bigynne</span>
+<span class="sig">Hg</span><span class="wt">Hir frendshipe / was noght newe to bigynne</span>
+<span class="sig">Skeat</span><span class="wt">Hir frendschipe nas nat newe to biginne.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nas nat</q>, Hg <q>was noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.427 <q>winne</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Hir frendschipe nas nat newe to biginne</td><td class="v">12 ✗</td><td>biginne: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>Hir frendschipe nas nat newe to biginne</td><td class="v">12 ✗</td><td>biginne: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Hir frendshipe was noght newe to biginne</td><td class="v">12 ✗</td><td>biginne: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.462">
+<h2><a href="gp.html#GP.462">GP.462</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">But ther of / nedeth nat to speke as nowthe</span>
+<span class="sig">Hg</span><span class="wt">But ther of / nedeth noght to speke as nowthe</span>
+<span class="sig">Skeat</span><span class="wt">But therof nedeth nat to speke as nouthe.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.461 <q>youthe</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>But therof nedeth nat to speke as nouthe</td><td class="v">11 ✓</td><td>nouthe: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>But therof nedeth nat to speke as nouthe</td><td class="v">11 ✓</td><td>nouthe: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>But therof nedeth noght to speke as nouthe</td><td class="v">11 ✓</td><td>nouthe: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.492">
+<h2><a href="gp.html#GP.492">GP.492</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">But he ne lafte nat for reyn ne thonder</span>
+<span class="sig">Hg</span><span class="wt">But he ne lafte noght for reyn ne thonder</span>
+<span class="sig">Skeat</span><span class="wt">But he ne lafte nat, for reyn ne thonder,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.491 <q>a-sonder</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>But he ne lafte nat for reyn ne thonder</td><td class="v">11 ✓</td><td>thonder: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>But he ne lafte nat for reyn ne thonder</td><td class="v">11 ✓</td><td>thonder: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>But he ne lafte noght for reyn ne thonder</td><td class="v">11 ✓</td><td>thonder: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.497">
+<h2><a href="gp.html#GP.497">GP.497</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That firste he wroghte / and afterward that he taughte</span>
+<span class="sig">Hg</span><span class="wt">That first he wroghte / and afterward he taughte</span>
+<span class="sig">Skeat</span><span class="wt">That first he wroghte, and afterward he taughte;</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>that</q>, Hg <q><i>(nothing)</i></q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.498 <q>caughte</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>That first he wroghte and afterward he taughte</td><td class="v">11 ✓</td><td>taughte: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>That first he wroghte and afterward that he taughte</td><td class="v">12 ✗</td><td>taughte: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>That first he wroghte and afterward he taughte</td><td class="v">11 ✓</td><td>taughte: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.500">
+<h2><a href="gp.html#GP.500">GP.500</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That if gold ruste / what shal Iren doo</span>
+<span class="sig">Hg</span><span class="wt">That if gold ruste / what sholde Iren do</span>
+<span class="sig">Skeat</span><span class="wt">That if gold ruste, what shal iren do?</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>shal</q>, Hg <q>sholde</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.499 <q>ther-to</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>That if gold ruste what shal iren do</td><td class="v">10 ✓</td><td>do: no ipa rhyme</td></tr>
+<tr class="ok"><td>with E</td><td>That if gold ruste what shal iren do</td><td class="v">10 ✓</td><td>do: no ipa rhyme</td></tr>
+<tr class="ok"><td>with Hg</td><td>That if gold ruste what sholde iren do</td><td class="v">10 ✓</td><td>do: no ipa rhyme</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.501">
+<h2><a href="gp.html#GP.501">GP.501</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">For if a preest be foul / on whom we truste</span>
+<span class="sig">Hg</span><span class="wt">ffor if a preest be foul / in whom we truste</span>
+<span class="sig">Skeat</span><span class="wt">For if a preest be foul, on whom we truste,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>on</q>, Hg <q>in</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.502 <q>ruste</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>For if a preest be foul on whom we truste</td><td class="v">11 ✓</td><td>truste: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>For if a preest be foul on whom we truste</td><td class="v">11 ✓</td><td>truste: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>For if a preest be foul in whom we truste</td><td class="v">11 ✓</td><td>truste: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.507">
+<h2><a href="gp.html#GP.507">GP.507</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He sette nat his benefice to hyre</span>
+<span class="sig">Hg</span><span class="wt">He sette noght his benefice to hyre</span>
+<span class="sig">Skeat</span><span class="wt">He sette nat his benefice to hyre,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.508 <q>myre</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>He sette nat his benefice to hyre</td><td class="v">12 ✗</td><td>hyre: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>He sette nat his benefice to hyre</td><td class="v">12 ✗</td><td>hyre: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>He sette noght his benefice to hyre</td><td class="v">12 ✗</td><td>hyre: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.512">
+<h2><a href="gp.html#GP.512">GP.512</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">But dwelleth at hoom and kepeth wel his folde</span>
+<span class="sig">Hg</span><span class="wt">But dwelte at hoom / and kepte wel his foolde</span>
+<span class="sig">Skeat</span><span class="wt">But dwelte at hoom, and kepte wel his folde,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>dwelleth</q>, Hg <q>dwelte</q>; Skeat follows Hg.</li>
+<li><b>grammatical form</b>: E <q>kepeth</q>, Hg <q>kepte</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.511 <q>withholde</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>But dwelte at hoom and kepte wel his folde</td><td class="v">11 ✓</td><td>folde: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>But dwelleth at hoom and kepeth wel his folde</td><td class="v">12 ✗</td><td>folde: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>But dwelte at hoom and kepte wel his folde</td><td class="v">11 ✓</td><td>folde: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.513">
+<h2><a href="gp.html#GP.513">GP.513</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">So that the wolf / ne made it nat myscarie</span>
+<span class="sig">Hg</span><span class="wt">So þat the wolf ne maade it noght myscarye</span>
+<span class="sig">Skeat</span><span class="wt">So that the wolf ne made it nat miscarie;</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.514 <q>mercenarie</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>So that the wolf ne made it nat miscarie</td><td class="v">12 ✗</td><td>miscarie: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>So that the wolf ne made it nat miscarie</td><td class="v">12 ✗</td><td>miscarie: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>So that the wolf ne made it noght miscarie</td><td class="v">12 ✗</td><td>miscarie: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.516">
+<h2><a href="gp.html#GP.516">GP.516</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He was nat to synful man despitous</span>
+<span class="sig">Hg</span><span class="wt">He was noght to synful men despitous</span>
+<span class="sig">Skeat</span><span class="wt">He was to sinful man nat despitous,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows neither.</li>
+<li><b>grammatical form</b>: E <q>man</q>, Hg <q>men</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.515 <q>vertuous</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>He was to sinful man nat despitous</td><td class="v">10 ✓</td><td>despitous: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>He was nat to sinful man despitous</td><td class="v">10 ✓</td><td>despitous: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>He was noght to sinful men despitous</td><td class="v">10 ✓</td><td>despitous: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.519">
+<h2><a href="gp.html#GP.519">GP.519</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">To drawen folk to heuene by fairnesse</span>
+<span class="sig">Hg</span><span class="wt">To drawen folk to heuene / with fairnesse</span>
+<span class="sig">Skeat</span><span class="wt">To drawen folk to heven by fairnesse</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>by</q>, Hg <q>with</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.520 <q>bisinesse</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>To drawen folk to heven by fairnesse</td><td class="v">11 ✓</td><td>fairnesse: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>To drawen folk to heven by fairnesse</td><td class="v">11 ✓</td><td>fairnesse: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>To drawen folk to heven with fairnesse</td><td class="v">11 ✓</td><td>fairnesse: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.522">
+<h2><a href="gp.html#GP.522">GP.522</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">What so he were / of heigh or lough estat</span>
+<span class="sig">Hg</span><span class="wt">What so he weere / of heigh / or lowe estaat</span>
+<span class="sig">Skeat</span><span class="wt">What-so he were, of heigh or lowe estat,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>lough</q>, Hg <q>lowe</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.521 <q>obstinat</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>What-so he were of heigh or lowe estat</td><td class="v">10 ✓</td><td>estat: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>What-so he were of heigh or lough estat</td><td class="v">10 ✓</td><td>estat: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>What-so he were of heigh or lowe estat</td><td class="v">10 ✓</td><td>estat: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.524">
+<h2><a href="gp.html#GP.524">GP.524</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">A bettre preest I trowe / þat nowher noon ys</span>
+<span class="sig">Hg</span><span class="wt">A bettre preest I trowe ther nowher noon ys</span>
+<span class="sig">Skeat</span><span class="wt">A bettre preest, I trowe that nowher noon is.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>þat</q>, Hg <q>ther</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.523 <q>nones</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>A bettre preest I trowe that nowher noon is</td><td class="v">12 ✗</td><td>is: no ipa rhyme</td></tr>
+<tr class="fail"><td>with E</td><td>A bettre preest I trowe that nowher noon is</td><td class="v">12 ✗</td><td>is: no ipa rhyme</td></tr>
+<tr class="fail"><td>with Hg</td><td>A bettre preest I trowe ther nowher noon is</td><td class="v">12 ✗</td><td>is: no ipa rhyme</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.525">
+<h2><a href="gp.html#GP.525">GP.525</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He waiteth / after no pompe and reuerence</span>
+<span class="sig">Hg</span><span class="wt">He wayted / after no pompe / and reuerence</span>
+<span class="sig">Skeat</span><span class="wt">He wayted after no pompe and reverence,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>waiteth</q>, Hg <q>wayted</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.526 <q>conscience</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>He wayted after no pompe and reverence</td><td class="v">12 ✗</td><td>reverence: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>He waiteth after no pompe and reverence</td><td class="v">12 ✗</td><td>reverence: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>He wayted after no pompe and reverence</td><td class="v">12 ✗</td><td>reverence: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.534">
+<h2><a href="gp.html#GP.534">GP.534</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">At alle tymes / thogh he gamed or smerte</span>
+<span class="sig">Hg</span><span class="wt">At alle tymes / thogh hym gamed / or smerte</span>
+<span class="sig">Skeat</span><span class="wt">At alle tymes, thogh him gamed or smerte,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>he</q>, Hg <q>hym</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.533 <q>herte</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>At alle tymes thogh him gamed or smerte</td><td class="v">12 ✗</td><td>smerte: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>At alle tymes thogh he gamed or smerte</td><td class="v">12 ✗</td><td>smerte: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>At alle tymes thogh him gamed or smerte</td><td class="v">12 ✗</td><td>smerte: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.537">
+<h2><a href="gp.html#GP.537">GP.537</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">For cristes sake / for euery poure wight</span>
+<span class="sig">Hg</span><span class="wt">ffor Cristes sake / with euery poure wight</span>
+<span class="sig">Skeat</span><span class="wt">For Cristes sake, for every povre wight,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>for</q>, Hg <q>with</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.538 <q>might</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>For Cristes sake for every povre wight</td><td class="v">11 ✗</td><td>wight: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>For Cristes sake for every povre wight</td><td class="v">11 ✗</td><td>wight: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>For Cristes sake with every povre wight</td><td class="v">11 ✗</td><td>wight: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.550">
+<h2><a href="gp.html#GP.550">GP.550</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Ther nas no dore / þat he ne wolde heue of harre</span>
+<span class="sig">Hg</span><span class="wt">Ther was no dore / that he noolde heue of harre</span>
+<span class="sig">Skeat</span><span class="wt">Ther nas no dore that he nolde heve of harre,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nas</q>, Hg <q>was</q>; Skeat follows E.</li>
+<li><b>grammatical form</b>: E <q>ne wolde</q>, Hg <q>noolde</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.549 <q>knarre</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Ther nas no dore that he nolde heve of harre</td><td class="v">13 ✗</td><td>harre: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>Ther nas no dore that he ne wolde heve of harre</td><td class="v">14 ✗</td><td>harre: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Ther was no dore that he nolde heve of harre</td><td class="v">13 ✗</td><td>harre: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.560">
+<h2><a href="gp.html#GP.560">GP.560</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He was a Ianglere and a goliardeys</span>
+<span class="sig">Hg</span><span class="wt">He was a Ianglere / a Golyardeys</span>
+<span class="sig">Skeat</span><span class="wt">He was a Ianglere and a goliardeys,</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>and</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.559 <q>forneys</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>He was a Ianglere and a goliardeys</td><td class="v">12 ✗</td><td>goliardeys: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>He was a Ianglere and a goliardeys</td><td class="v">12 ✗</td><td>goliardeys: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>He was a Ianglere a goliardeys</td><td class="v">11 ✗</td><td>goliardeys: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.569">
+<h2><a href="gp.html#GP.569">GP.569</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">ffor to be wise / in byynge of vitaille</span>
+<span class="sig">Hg</span><span class="wt">ffor to been wyse / in byynge of vitaille</span>
+<span class="sig">Skeat</span><span class="wt">For to be wyse in bying of vitaille.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>be</q>, Hg <q>been</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.570 <q>taille</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>For to be wyse in bying of vitaille</td><td class="v">11 ✓</td><td>vitaille: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>For to be wyse in bying of vitaille</td><td class="v">11 ✓</td><td>vitaille: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>For to been wyse in bying of vitaille</td><td class="v">11 ✓</td><td>vitaille: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.573">
+<h2><a href="gp.html#GP.573">GP.573</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Now is nat that of god a ful fair grace</span>
+<span class="sig">Hg</span><span class="wt">Now is nat that of god / a ful greet grace</span>
+<span class="sig">Skeat</span><span class="wt">Now is nat that of God a ful fair grace,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>fair</q>, Hg <q>greet</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.574 <q>pace</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Now is nat that of God a ful fair grace</td><td class="v">11 ✓</td><td>grace: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Now is nat that of God a ful fair grace</td><td class="v">11 ✓</td><td>grace: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Now is nat that of God a ful greet grace</td><td class="v">11 ✓</td><td>grace: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.594">
+<h2><a href="gp.html#GP.594">GP.594</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Ther was noon Auditour / koude of him wynne</span>
+<span class="sig">Hg</span><span class="wt">Ther was noon Auditour / koude on hym wynne</span>
+<span class="sig">Skeat</span><span class="wt">Ther was noon auditour coude on him winne.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>of</q>, Hg <q>on</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.593 <q>binne</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Ther was noon auditour coude on him winne</td><td class="v">11 ✓</td><td>winne: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Ther was noon auditour coude of him winne</td><td class="v">11 ✓</td><td>winne: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Ther was noon auditour coude on him winne</td><td class="v">11 ✓</td><td>winne: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.603">
+<h2><a href="gp.html#GP.603">GP.603</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Ther nas baillif ne hierde / nor oother hyne</span>
+<span class="sig">Hg</span><span class="wt">Ther nas Baillyf hierde / nor oother hyne</span>
+<span class="sig">Skeat</span><span class="wt">Ther nas baillif, ne herde, ne other hyne,</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>ne</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.604 <q>covyne</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Ther nas baillif ne herde ne other hyne</td><td class="v">12 ✗</td><td>hyne: no ipa rhyme</td></tr>
+<tr class="fail"><td>with E</td><td>Ther nas baillif ne herde ne other hyne</td><td class="v">12 ✗</td><td>hyne: no ipa rhyme</td></tr>
+<tr class="fail"><td>with Hg</td><td>Ther nas baillif hierde nor other hyne</td><td class="v">12 ✗</td><td>hyne: no ipa rhyme</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.604">
+<h2><a href="gp.html#GP.604">GP.604</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That he [ne] knew his sleighte and his couyne</span>
+<span class="sig">Hg</span><span class="wt">That he ne knew / his sleyghte / and his couyne</span>
+<span class="sig">Skeat</span><span class="wt">That he ne knew his sleighte and his covyne;</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q><i>(nothing)</i></q>, Hg <q>ne</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.603 <q>hyne</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>That he ne knew his sleighte and his covyne</td><td class="v">11 ✓</td><td>covyne: no ipa rhyme</td></tr>
+<tr class="ok"><td>with E</td><td>That he knew his sleighte and his covyne</td><td class="v">10 ✓</td><td>covyne: no ipa rhyme</td></tr>
+<tr class="ok"><td>with Hg</td><td>That he ne knew his sleighte and his covyne</td><td class="v">11 ✓</td><td>covyne: no ipa rhyme</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.612">
+<h2><a href="gp.html#GP.612">GP.612</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And haue a thank / yet a gowne and hood</span>
+<span class="sig">Hg</span><span class="wt">And haue a thank and yet a coote and hood</span>
+<span class="sig">Skeat</span><span class="wt">And have a thank, and yet a cote and hood.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q><i>(nothing)</i></q>, Hg <q>and</q>; Skeat follows Hg.</li>
+<li><b>lexical</b>: E <q>gowne</q>, Hg <q>coote</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.611 <q>good</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And have a thank and yet a cote and hood</td><td class="v">10 ✓</td><td>hood: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>And have a thank yet a gowne and hood</td><td class="v">9 ✗</td><td>hood: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And have a thank and yet a cote and hood</td><td class="v">10 ✓</td><td>hood: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.613">
+<h2><a href="gp.html#GP.613">GP.613</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">In youthe he hadde lerned a good myster</span>
+<span class="sig">Hg</span><span class="wt">In youthe / he lerned hadde / a good Mister</span>
+<span class="sig">Skeat</span><span class="wt">In youthe he lerned hadde a good mister;</span>
+</div>
+<ul class="units">
+<li><b>word order</b>: E <q>hadde lerned</q>, Hg <q>lerned hadde</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.614 <q>carpenter</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>In youthe he lerned hadde a good mister</td><td class="v">10 ✓</td><td>mister: no ipa rhyme</td></tr>
+<tr class="ok"><td>with E</td><td>In youthe he hadde lerned a good mister</td><td class="v">11 ✓</td><td>mister: no ipa rhyme</td></tr>
+<tr class="ok"><td>with Hg</td><td>In youthe he lerned hadde a good mister</td><td class="v">10 ✓</td><td>mister: no ipa rhyme</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.615">
+<h2><a href="gp.html#GP.615">GP.615</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">This Reue sat vp on a ful good stot</span>
+<span class="sig">Hg</span><span class="wt">This Reue sat vp on a wel good Stot</span>
+<span class="sig">Skeat</span><span class="wt">This reve sat up-on a ful good stot,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>ful</q>, Hg <q>wel</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.616 <q>Scot</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>This reve sat up-on a ful good stot</td><td class="v">10 ✓</td><td>stot: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>This reve sat up-on a ful good stot</td><td class="v">10 ✓</td><td>stot: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>This reve sat up-on a wel good stot</td><td class="v">10 ✓</td><td>stot: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.616">
+<h2><a href="gp.html#GP.616">GP.616</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That was al pomely grey / and highte Scot</span>
+<span class="sig">Hg</span><span class="wt">That was a Pomely gray / and highte Scot</span>
+<span class="sig">Skeat</span><span class="wt">That was al pomely grey, and highte Scot.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>al</q>, Hg <q>a</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.615 <q>stot</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>That was al pomely grey and highte Scot</td><td class="v">11 ✗</td><td>Scot: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>That was al pomely grey and highte Scot</td><td class="v">11 ✗</td><td>Scot: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>That was a pomely grey and highte Scot</td><td class="v">11 ✗</td><td>Scot: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.626">
+<h2><a href="gp.html#GP.626">GP.626</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">As hoot he was / and lecherous as a sparwe</span>
+<span class="sig">Hg</span><span class="wt">And hoot he was / and lecherous as a Sparwe</span>
+<span class="sig">Skeat</span><span class="wt">As hoot he was, and lecherous, as a sparwe;</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>As</q>, Hg <q>And</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.625 <q>narwe</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>As hoot he was and lecherous as a sparwe</td><td class="v">12 ✗</td><td>sparwe: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>As hoot he was and lecherous as a sparwe</td><td class="v">12 ✗</td><td>sparwe: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>And hoot he was and lecherous as a sparwe</td><td class="v">12 ✗</td><td>sparwe: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.632">
+<h2><a href="gp.html#GP.632">GP.632</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That hym myghte helpen / of the whelkes white</span>
+<span class="sig">Hg</span><span class="wt">That hym myghte helpen / of his whelkes whyte</span>
+<span class="sig">Skeat</span><span class="wt">That him mighte helpen of his whelkes whyte,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>the</q>, Hg <q>his</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.631 <q>byte</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>That him mighte helpen of his whelkes whyte</td><td class="v">12 ✗</td><td>whyte: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>That him mighte helpen of the whelkes whyte</td><td class="v">12 ✗</td><td>whyte: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>That him mighte helpen of his whelkes whyte</td><td class="v">12 ✗</td><td>whyte: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.637">
+<h2><a href="gp.html#GP.637">GP.637</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And whan þat he / wel dronken hadde the wyn</span>
+<span class="sig">Hg</span><span class="wt"><i>lacks the line (Furnivall prints a gap: no gap in the MS.)</i></span>
+<span class="sig">Skeat</span><span class="wt">And whan that he wel dronken hadde the wyn,</span>
+</div>
+<ul class="units">
+<li><b>whole line</b>: Hg lacks the line (Furnivall prints a gap: no gap in the MS.); the corpus prints it.</li>
+</ul>
+</section>
+<section class="var" id="GP.638">
+<h2><a href="gp.html#GP.638">GP.638</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Than wolde he speke no word but latyn</span>
+<span class="sig">Hg</span><span class="wt"><i>lacks the line (Furnivall prints a gap: no gap in the MS.)</i></span>
+<span class="sig">Skeat</span><span class="wt">Than wolde he speke no word but Latyn.</span>
+</div>
+<ul class="units">
+<li><b>whole line</b>: Hg lacks the line (Furnivall prints a gap: no gap in the MS.); the corpus prints it.</li>
+</ul>
+</section>
+<section class="var" id="GP.652">
+<h2><a href="gp.html#GP.652">GP.652</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And priuely / a fynch eek koude he pulle</span>
+<span class="sig">Hg</span><span class="wt">fful pryuely / a fynch eek koude he pulle</span>
+<span class="sig">Skeat</span><span class="wt">Ful prively a finch eek coude he pulle.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>And</q>, Hg <q>fful</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.651 <q>fulle</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Ful prively a finch eek coude he pulle</td><td class="v">11 ✓</td><td>pulle: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>And prively a finch eek coude he pulle</td><td class="v">11 ✓</td><td>pulle: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Ful prively a finch eek coude he pulle</td><td class="v">11 ✓</td><td>pulle: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.669">
+<h2><a href="gp.html#GP.669">GP.669</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">With hym ther was / a gentil Pardoner</span>
+<span class="sig">Hg</span><span class="wt">With hym ther rood / a gentil Pardoner</span>
+<span class="sig">Skeat</span><span class="wt">With him ther rood a gentil PARDONER</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>was</q>, Hg <q>rood</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.670 <q>compeer</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>With him ther rood a gentil PARDONER</td><td class="v">10 ✓</td><td>PARDONER: no ipa rhyme</td></tr>
+<tr class="ok"><td>with E</td><td>With him ther was a gentil PARDONER</td><td class="v">10 ✓</td><td>PARDONER: no ipa rhyme</td></tr>
+<tr class="ok"><td>with Hg</td><td>With him ther rood a gentil PARDONER</td><td class="v">10 ✓</td><td>PARDONER: no ipa rhyme</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.709">
+<h2><a href="gp.html#GP.709">GP.709</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Wel koude he rede / a lesson or a storie</span>
+<span class="sig">Hg</span><span class="wt">Wel koude he / rede a lesson / and a Storie</span>
+<span class="sig">Skeat</span><span class="wt">Wel coude he rede a lessoun or a storie,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>or</q>, Hg <q>and</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.710 <q>offertorie</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Wel coude he rede a lessoun or a storie</td><td class="v">12 ✗</td><td>storie: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>Wel coude he rede a lessoun or a storie</td><td class="v">12 ✗</td><td>storie: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Wel coude he rede a lessoun and a storie</td><td class="v">12 ✗</td><td>storie: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.715">
+<h2><a href="gp.html#GP.715">GP.715</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Now haue I toold you shortly in a clause</span>
+<span class="sig">Hg</span><span class="wt">Now haue I toold yow / soothly in a clause</span>
+<span class="sig">Skeat</span><span class="wt">Now have I told you shortly, in a clause,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>shortly</q>, Hg <q>soothly</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.716 <q>cause</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Now have I told you shortly in a clause</td><td class="v">11 ✓</td><td>clause: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Now have I told you shortly in a clause</td><td class="v">11 ✓</td><td>clause: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Now have I told you soothly in a clause</td><td class="v">11 ✓</td><td>clause: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.726">
+<h2><a href="gp.html#GP.726">GP.726</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">That ye narette it nat my vileynye</span>
+<span class="sig">Hg</span><span class="wt">That ye narette it / noght my vileynye</span>
+<span class="sig">Skeat</span><span class="wt">That ye narette it nat my vileinye,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.725 <q>curteisye</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>That ye narette it nat my vileinye</td><td class="v">11 ✓</td><td>vileinye: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>That ye narette it nat my vileinye</td><td class="v">11 ✓</td><td>vileinye: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>That ye narette it noght my vileinye</td><td class="v">11 ✓</td><td>vileinye: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.734">
+<h2><a href="gp.html#GP.734">GP.734</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Al speke he / neuer so rudeliche or large</span>
+<span class="sig">Hg</span><span class="wt">Al speke he / neuer so rudeliche and large</span>
+<span class="sig">Skeat</span><span class="wt">Al speke he never so rudeliche and large;</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>or</q>, Hg <q>and</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.733 <q>charge</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Al speke he never so rudeliche and large</td><td class="v">12 ✗</td><td>large: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>Al speke he never so rudeliche or large</td><td class="v">12 ✗</td><td>large: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Al speke he never so rudeliche and large</td><td class="v">12 ✗</td><td>large: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.737">
+<h2><a href="gp.html#GP.737">GP.737</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">He may nat spare / al thogh he were his brother</span>
+<span class="sig">Hg</span><span class="wt">He may noght spare / althogh he weere his brother</span>
+<span class="sig">Skeat</span><span class="wt">He may nat spare, al-thogh he were his brother;</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.738 <q>another</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>He may nat spare al-thogh he were his brother</td><td class="v">11 ✓</td><td>brother: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>He may nat spare al-thogh he were his brother</td><td class="v">11 ✓</td><td>brother: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>He may noght spare al-thogh he were his brother</td><td class="v">11 ✓</td><td>brother: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.749">
+<h2><a href="gp.html#GP.749">GP.749</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And serued vs / with vitaille at the beste</span>
+<span class="sig">Hg</span><span class="wt">He serued vs / with vitaille / at the beste</span>
+<span class="sig">Skeat</span><span class="wt">And served us with vitaille at the beste.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>And</q>, Hg <q>He</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.750 <q>leste</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And served us with vitaille at the beste</td><td class="v">11 ✓</td><td>beste: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>And served us with vitaille at the beste</td><td class="v">11 ✓</td><td>beste: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>He served us with vitaille at the beste</td><td class="v">11 ✓</td><td>beste: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.761">
+<h2><a href="gp.html#GP.761">GP.761</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And seyde thus / now lordynges trewely</span>
+<span class="sig">Hg</span><span class="wt">And seyde thus / now lordes trewely</span>
+<span class="sig">Skeat</span><span class="wt">And seyde thus: &#x27;Now, lordinges, trewely,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>lordynges</q>, Hg <q>lordes</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.762 <q>hertely</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And seyde thus Now lordinges trewely</td><td class="v">10 ✓</td><td>trewely: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>And seyde thus Now lordinges trewely</td><td class="v">10 ✓</td><td>trewely: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And seyde thus Now lordes trewely</td><td class="v">10 ✓</td><td>trewely: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.764">
+<h2><a href="gp.html#GP.764">GP.764</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">I saugh nat this yeer / so myrie a compaignye</span>
+<span class="sig">Hg</span><span class="wt">I seigh noght this yeer / so mury a compaignye</span>
+<span class="sig">Skeat</span><span class="wt">I ne saugh this yeer so mery a companye</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>nat</q>, Hg <q>noght</q>; Skeat follows neither.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.763 <q>lye</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>I ne saugh this yeer so mery a companye</td><td class="v">13 ✗</td><td>companye: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>I ne saugh nat this yeer so mery a companye</td><td class="v">14 ✗</td><td>companye: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>I seigh noght this yeer so mery a companye</td><td class="v">13 ✗</td><td>companye: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.774">
+<h2><a href="gp.html#GP.774">GP.774</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">To ride by the weye doumb as the stoon</span>
+<span class="sig">Hg</span><span class="wt">To ryde by the weye / domb as stoon</span>
+<span class="sig">Skeat</span><span class="wt">To ryde by the weye doumb as a stoon;</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>the</q>, Hg <q><i>(nothing)</i></q>; Skeat follows neither.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.773 <q>noon</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>To ryde by the weye doumb as a stoon</td><td class="v">11 ✗</td><td>stoon: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>To ryde by the weye doumb as the stoon</td><td class="v">11 ✗</td><td>stoon: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>To ryde by the weye doumb as stoon</td><td class="v">10 ✓</td><td>stoon: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.782">
+<h2><a href="gp.html#GP.782">GP.782</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">But if ye be myrie / I wol yeue yow myn heed</span>
+<span class="sig">Hg</span><span class="wt">But ye be murye / I wol yeue yow myn heed</span>
+<span class="sig">Skeat</span><span class="wt">But ye be merye, I wol yeve yow myn heed.</span>
+</div>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>if</q>, Hg <q><i>(nothing)</i></q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.781 <q>deed</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>But ye be merye I wol yeve yow myn heed</td><td class="v">11 ✗</td><td>heed: masculine</td></tr>
+<tr class="fail"><td>with E</td><td>But if ye be merye I wol yeve yow myn heed</td><td class="v">12 ✗</td><td>heed: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>But ye be merye I wol yeve yow myn heed</td><td class="v">11 ✗</td><td>heed: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.783">
+<h2><a href="gp.html#GP.783">GP.783</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Hoold vp youre hond withouten moore speche</span>
+<span class="sig">Hg</span><span class="wt">Hoold vp youre hondes / with outen moore speche</span>
+<span class="sig">Skeat</span><span class="wt">Hold up your hond, withouten more speche.&#x27;</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>hond</q>, Hg <q>hondes</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.784 <q>seche</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Hold up your hond withouten more speche</td><td class="v">11 ✓</td><td>speche: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>Hold up your hond withouten more speche</td><td class="v">11 ✓</td><td>speche: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Hold up your hondes withouten more speche</td><td class="v">12 ✗</td><td>speche: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.785">
+<h2><a href="gp.html#GP.785">GP.785</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Vs thoughte / it was noght worth / to make it wys</span>
+<span class="sig">Hg</span><span class="wt">Vs thoughte / it was nat worth / to make it wys</span>
+<span class="sig">Skeat</span><span class="wt">Us thoughte it was noght worth to make it wys,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>noght</q>, Hg <q>nat</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.786 <q>avys</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>Us thoughte it was noght worth to make it wys</td><td class="v">10 ✓</td><td>wys: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>Us thoughte it was noght worth to make it wys</td><td class="v">10 ✓</td><td>wys: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>Us thoughte it was nat worth to make it wys</td><td class="v">10 ✓</td><td>wys: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.789">
+<h2><a href="gp.html#GP.789">GP.789</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">But taak it nought / I prey yow in desdeyn</span>
+<span class="sig">Hg</span><span class="wt">But taketh it noght I pray yow in desdeyn</span>
+<span class="sig">Skeat</span><span class="wt">But tak it not, I prey yow, in desdeyn;</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>taak</q>, Hg <q>taketh</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.790 <q>pleyn</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>But tak it not I prey yow in desdeyn</td><td class="v">10 ✓</td><td>desdeyn: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>But tak it not I prey yow in desdeyn</td><td class="v">10 ✓</td><td>desdeyn: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>But taketh it not I prey yow in desdeyn</td><td class="v">11 ✗</td><td>desdeyn: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.795">
+<h2><a href="gp.html#GP.795">GP.795</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Of auentures / that whilom han bifalle</span>
+<span class="sig">Hg</span><span class="wt">Of auentures / þat whilom haue bifalle</span>
+<span class="sig">Skeat</span><span class="wt">Of aventures that whylom han bifalle.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>han</q>, Hg <q>haue</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.796 <q>alle</q></th>
+</tr></thead><tbody>
+<tr class="fail"><td>Skeat</td><td>Of aventures that whylom han bifalle</td><td class="v">12 ✗</td><td>bifalle: feminine</td></tr>
+<tr class="fail"><td>with E</td><td>Of aventures that whylom han bifalle</td><td class="v">12 ✗</td><td>bifalle: feminine</td></tr>
+<tr class="fail"><td>with Hg</td><td>Of aventures that whylom have bifalle</td><td class="v">13 ✗</td><td>bifalle: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.822">
+<h2><a href="gp.html#GP.822">GP.822</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">Amorwe / whan þat day / gan for to sprynge</span>
+<span class="sig">Hg</span><span class="wt">A morwe / whan þat day bigan to sprynge</span>
+<span class="sig">Skeat</span><span class="wt">A-morwe, whan that day bigan to springe,</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>gan for</q>, Hg <q>bigan</q>; Skeat follows Hg.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.821 <q>taryinge</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>A-morwe whan that day bigan to springe</td><td class="v">11 ✓</td><td>springe: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>A-morwe whan that day gan for to springe</td><td class="v">11 ✓</td><td>springe: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>A-morwe whan that day bigan to springe</td><td class="v">11 ✓</td><td>springe: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.824">
+<h2><a href="gp.html#GP.824">GP.824</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And gadrede vs togidre / alle in a flok</span>
+<span class="sig">Hg</span><span class="wt">And gadred vs / togydres in a flok</span>
+<span class="sig">Skeat</span><span class="wt">And gadrede us togidre, alle in a flok,</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>togidre</q>, Hg <q>togydres</q>; Skeat follows E.</li>
+<li><b>addition / omission</b>: E <q>alle</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.823 <q>cok</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And gadrede us togidre alle in a flok</td><td class="v">10 ✓</td><td>flok: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>And gadrede us togidre alle in a flok</td><td class="v">10 ✓</td><td>flok: masculine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And gadrede us togydres in a flok</td><td class="v">10 ✓</td><td>flok: masculine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.828">
+<h2><a href="gp.html#GP.828">GP.828</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">And seyde lordynges / herkneth if yow leste</span>
+<span class="sig">Hg</span><span class="wt">And seyde / lordes / herkneth if yow leste</span>
+<span class="sig">Skeat</span><span class="wt">And seyde; &#x27;Lordinges, herkneth, if yow leste.</span>
+</div>
+<ul class="units">
+<li><b>grammatical form</b>: E <q>lordynges</q>, Hg <q>lordes</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.827 <q>areste</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And seyde Lordinges herkneth if yow leste</td><td class="v">11 ✓</td><td>leste: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>And seyde Lordinges herkneth if yow leste</td><td class="v">11 ✓</td><td>leste: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>And seyde lordes herkneth if yow leste</td><td class="v">11 ✓</td><td>leste: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.850">
+<h2><a href="gp.html#GP.850">GP.850</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">An whan this goode man / saugh þat it was so</span>
+<span class="sig">Hg</span><span class="wt">And whan this goode man / sawgh þat it was</span>
+<span class="sig">Skeat</span><span class="wt">And whan this gode man saugh it was so,</span>
+</div>
+<p class="muted">Hg: Furnivall prints sawgh þat it was, without the so that E has and the rhyme with mo needs.</p>
+<ul class="units">
+<li><b>addition / omission</b>: E <q>so</q>, Hg <q><i>(nothing)</i></q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.849 <q>mo</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>And whan this gode man saugh it was so</td><td class="v">10 ✓</td><td>so: masculine</td></tr>
+<tr class="ok"><td>with E</td><td>And whan this gode man saugh it was so</td><td class="v">10 ✓</td><td>so: masculine</td></tr>
+<tr class="fail"><td>with Hg</td><td>And whan this gode man saugh it was</td><td class="v">9 ✗</td><td>was: no ipa rhyme</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.854">
+<h2><a href="gp.html#GP.854">GP.854</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">What welcome be the cut / a goddes name</span>
+<span class="sig">Hg</span><span class="wt">What wel come be the Cut in goddes name</span>
+<span class="sig">Skeat</span><span class="wt">What, welcome be the cut, a Goddes name!</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>a</q>, Hg <q>in</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.853 <q>game</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>What welcome be the cut a Goddes name</td><td class="v">11 ✓</td><td>name: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>What welcome be the cut a Goddes name</td><td class="v">11 ✓</td><td>name: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>What welcome be the cut in Goddes name</td><td class="v">11 ✓</td><td>name: feminine</td></tr>
+</tbody></table></div>
+</section>
+<section class="var" id="GP.858">
+<h2><a href="gp.html#GP.858">GP.858</a></h2>
+<div class="wits">
+<span class="sig">E</span><span class="wt">His tale anon / and seyde in this manere</span>
+<span class="sig">Hg</span><span class="wt">His tale anoon / and seyde as ye may heere</span>
+<span class="sig">Skeat</span><span class="wt">His tale anon, and seyde in this manere.</span>
+</div>
+<ul class="units">
+<li><b>lexical</b>: E <q>in this manere</q>, Hg <q>as ye may heere</q>; Skeat follows E.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th></th><th>line scanned</th><th>syllables</th>
+<th>rhyme with GP.857 <q>chere</q></th>
+</tr></thead><tbody>
+<tr class="ok"><td>Skeat</td><td>His tale anon and seyde in this manere</td><td class="v">11 ✓</td><td>manere: feminine</td></tr>
+<tr class="ok"><td>with E</td><td>His tale anon and seyde in this manere</td><td class="v">11 ✓</td><td>manere: feminine</td></tr>
+<tr class="ok"><td>with Hg</td><td>His tale anon and seyde as ye may heere</td><td class="v">11 ✓</td><td>heere: no ipa rhyme</td></tr>
+</tbody></table></div>
+</section>
+</main></body></html>

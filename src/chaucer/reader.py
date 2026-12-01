@@ -38,6 +38,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from . import collation as collation_mod
 from . import glossary as glossary_mod
 from . import rhyme as rhyme_mod
 from . import speech
@@ -84,6 +85,9 @@ TITLES = {
     "chaucer_tc1_skeat": "Troilus and Criseyde, Book I",
     "chaucer_short_skeat": "The short poems",
 }
+# texts with a collated pair of manuscript witnesses (see chaucer.collation): a variants view each
+VARIANT_TEXTS = frozenset({"chaucer_gp_skeat"})
+
 STEMS = {
     "chaucer_gp_skeat": "gp",
     "chaucer_knt_skeat": "knt",
@@ -120,7 +124,7 @@ OTHER_STEMS = {
 # Every committed text's short name (file stem -> name used for pages and ids).
 SHORT_NAMES = {**STEMS, **OTHER_STEMS}
 
-_CSS = """
+CSS = _CSS = """
 :root{color-scheme:light dark;--bg:#faf7f0;--fg:#2a2520;--muted:#6f665b;--rule:#ddd5c6;
 --ok:#2f6b3a;--bad:#a3342b;--accent:#7a4a1e;--sound:#d6ebd2;--lineend:#cfe0f3}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--fg:#ebe4d6;--muted:#a39a8b;
@@ -575,15 +579,18 @@ def _plan_attr(plan: tuple[int, ...] | list[int]) -> str:
     return html.escape(json.dumps(list(plan), separators=(",", ":")), quote=True)
 
 
-def _head(title: str) -> list[str]:
+def _head(title: str, extra_css: str = "") -> list[str]:
     return [
         "<!doctype html>",
         '<html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{html.escape(title)}</title>",
-        f"<style>{_CSS}</style></head><body><main>",
+        f"<style>{_CSS}{extra_css}</style></head><body><main>",
     ]
 
+
+# the marker on a line that links its entry in the variants view
+_VARIANT_LINK_CSS = ".ref a.var{font-size:.75rem;white-space:nowrap}\n"
 
 SKEAT_TALES = "W. W. Skeat (ed.), 1900, via Project Gutenberg #22120"
 
@@ -641,6 +648,8 @@ def render_text(
     word_data: dict[str, Any] | None = None,
     glossary_href: str | None = None,
     line_glosses: dict[str, str] | None = None,
+    variants_href: str | None = None,
+    variant_refs: set[str] | None = None,
 ) -> str:
     """One self-contained reader page for a corpus text.
 
@@ -649,6 +658,9 @@ def render_text(
     page is built from these lines alone, with no glosses and no rhymes. ``line_glosses`` maps
     normalised forms to short literal glosses; lines where every word is glossed carry a parallel
     literal gloss line below the Middle English text.
+
+    With ``variants_href``, the page links the manuscript variants view, and every line in
+    ``variant_refs`` carries a link to its entry there.
     """
     esc = html.escape
     read = [read_line(line, lexicon) for line in lines]
@@ -669,7 +681,11 @@ def render_text(
         if glossary_href
         else ""
     )
-    parts = _head(f"Read aloud: {title}")
+    variant_refs = variant_refs or set()
+    if variants_href:
+        gloss_link += f' · <a href="{esc(variants_href, quote=True)}">Manuscript variants</a>'
+
+    parts = _head(f"Read aloud: {title}", _VARIANT_LINK_CSS if variants_href else "")
     parts += [
         f"<h1>{esc(title)}</h1>",
         f'<p class="muted">{esc(source)}: {len(read)} lines, {passed} pass the final -e '
@@ -699,6 +715,11 @@ def render_text(
         '<input id="show-gloss" type="checkbox" checked>'
         '<label for="show-gloss">Show literal word-by-word gloss line</label>',
     ]
+    if variants_href:
+        parts.append(
+            f'<p class="muted">Hengwrt and Ellesmere differ in substance on {len(variant_refs)} '
+            f"of these lines; each is marked <b>E/Hg</b> and links to the variants view.</p>"
+        )
     for line, r, mgloss in zip(lines, read, per_line_gloss, strict=True):
         cls = "ok" if r.ok else "fail"
         if line.stanza_line == 1:
@@ -712,7 +733,14 @@ def render_text(
             f'<button class="play" type="button" aria-label="play {esc(r.ref, quote=True)}" '
             f'data-plan="{_plan_attr(r.plan)}">▶</button>'
             f'<span class="ref">{esc(r.ref)} <span class="v" title="{title_attr}">'
-            f"{verdict}</span></span>"
+            f"{verdict}</span>"
+            + (
+                f' <a class="var" href="{esc(variants_href, quote=True)}#'
+                f'{esc(r.ref, quote=True)}" title="Hengwrt and Ellesmere differ here">E/Hg</a>'
+                if variants_href and r.ref in variant_refs
+                else ""
+            )
+            + "</span>"
             f'<span class="text" data-s="{esc(line_scan_data(r.scan), quote=True)}">'
             f"{glossed_line_html(r.text, r.scan)}</span>"
             f"{gloss_span}"
@@ -755,8 +783,10 @@ def render_index(
     entries: list[dict[str, object]],
     coverage: dict[str, Any] | None = None,
     source_note: str | None = None,
+    variants: list[dict[str, object]] | None = None,
 ) -> str:
-    """Index page linking each text's reader page; ``coverage`` is the glossary's overall one.
+    """Index page linking each text's reader page and each manuscript variants view;
+    ``coverage`` is the glossary's overall one.
 
     ``source_note`` names the edition the texts were read from (default: Skeat's Canterbury
     Tales, Project Gutenberg #22120).
@@ -806,6 +836,13 @@ def render_index(
             "per text, first line). Selecting a word on a text page shows its gloss, part of "
             "speech, senses, other lines, rhyme and scansion in that line.</p>"
         )
+    for v in variants or []:
+        parts.append(
+            f'<p><a href="{esc(quote(str(v["href"])), quote=True)}">{esc(str(v["title"]))}</a>: '
+            f"{v['lines']} lines where the Hengwrt and Ellesmere manuscripts differ in substance, "
+            "with the reading the text prints and what each variant does to the metre and the "
+            "rhyme.</p>"
+        )
     parts += [
         f'<p class="muted">Text: {esc(source_note or SKEAT_TALES)}. '
         "IPA and scansion: this project's rule-based transcriber and final -e validator.</p>",
@@ -847,9 +884,14 @@ def build_pages(
     pages: dict[str, str] = {}
     entries: list[dict[str, object]] = []
     names = [SHORT_NAMES.get(p.stem, p.stem) + ".html" for p in paths]
+    every = names + [
+        n.removesuffix(".html") + "-variants.html"
+        for p, n in zip(paths, names, strict=True)
+        if p.stem in VARIANT_TEXTS
+    ]
     if "index.html" in names:
         raise ValueError("a corpus file named 'index' would overwrite the index page; rename it")
-    if dupes := sorted({n for n in names if names.count(n) > 1}):
+    if dupes := sorted({n for n in every if every.count(n) > 1}):
         raise ValueError(f"two inputs would write the same page: {dupes}")
     texts = [
         (n.removesuffix(".html"), parse_corpus(p.read_bytes(), p.stem))
@@ -862,9 +904,25 @@ def build_pages(
     except rhyme_mod.RhymeError:
         rhyme_index = None  # no rhyme pair in the input (prose, or single lines)
     titles = {t: TITLES.get(p.stem, p.stem) for p, (t, _) in zip(paths, texts, strict=True)}
+    variants: list[dict[str, object]] = []
     for (path, name), (text_id, lines) in zip(zip(paths, names, strict=True), texts, strict=True):
         title = TITLES.get(path.stem, path.stem)
         data = page_word_data(text_id, lines, built_glossary, rhyme_index, titles)
+        variants_href = None
+        refs: set[str] = set()
+        if path.stem in VARIANT_TEXTS:
+            variants_href = name.removesuffix(".html") + "-variants.html"
+            # an excerpt of the text collates only the lines it has
+            report = collation_mod.build(lines, lexicon=lexicon, excerpt=True)
+            refs = set(collation_mod.variant_refs(report))
+            pages[variants_href] = collation_mod.render_html(report, _CSS, name)
+            variants.append(
+                {
+                    "href": variants_href,
+                    "title": f"{title}: Hengwrt and Ellesmere",
+                    "lines": len(refs),
+                }
+            )
         pages[name] = render_text(
             lines,
             title,
@@ -873,6 +931,8 @@ def build_pages(
             data,
             f"../glossary/{quote(name)}",
             line_glosses,
+            variants_href,
+            refs,
         )
         passed = sum(1 for line in lines if validate(scan_line(line.text, lexicon), line.feet).ok)
         cov = gloss_coverage(lines, line_glosses)
@@ -890,6 +950,8 @@ def build_pages(
             }
         )
     unglossed = unglossed_report(built_glossary)
-    pages["index.html"] = render_index(entries, built_glossary["coverage"]["all"], source_note)
+    pages["index.html"] = render_index(
+        entries, built_glossary["coverage"]["all"], source_note, variants
+    )
     pages["unglossed.tsv"] = unglossed
     return pages

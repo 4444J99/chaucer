@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from . import apparatus as apparatus_mod
+from . import collation as collation_mod
 from . import compose as compose_mod
 from . import consistency as consistency_mod
 from . import corpus as corpus_mod
@@ -464,6 +465,27 @@ def _cmd_variants(args: argparse.Namespace) -> int:
             sys.stdout.write(rendered)
     except (OSError, ValueError) as exc:  # VariantsError, CorpusError
         print(f"variants: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def _cmd_collate(args: argparse.Namespace) -> int:
+    try:
+        path = Path(args.corpus)
+        lines = corpus_mod.parse_corpus(path.read_bytes(), path.stem)
+        report = collation_mod.build(lines, lexicon=_load_lexicon(args.lexicon))
+        if args.format != "text" and (args.ref or args.kind):
+            raise ValueError("--ref and --kind select units for text output only")
+        ids = collation_mod.select(report, args.ref, args.kind)
+        if args.format == "json":
+            rendered = collation_mod.dumps(report)
+        elif args.format == "html":
+            rendered = collation_mod.render_html(report, reader_mod.CSS, "gp.html")
+        else:
+            rendered = collation_mod.format_text(report, ids)
+        _write(rendered, args.output)
+    except (OSError, ValueError) as exc:  # CollationError, CorpusError
+        print(f"collate: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     return 0
 
@@ -1527,6 +1549,21 @@ def build_parser() -> argparse.ArgumentParser:
     va.add_argument("--format", choices=["text", "json"], default="text")
     va.add_argument("--output", "-o", help="write output here instead of stdout")
     va.set_defaults(func=_cmd_variants)
+
+    co = sub.add_parser(
+        "collate",
+        help="Hengwrt against Ellesmere, General Prologue: substantive variants, the corpus "
+        "reading, and each variant's effect on scansion and rhyme",
+    )
+    co.add_argument("--corpus", default="corpus/chaucer_gp_skeat.txt", help="corpus file")
+    co.add_argument("--ref", help="only units on this line, e.g. GP.612 (text output)")
+    co.add_argument(
+        "--kind", choices=list(collation_mod.KINDS), help="only units of this kind (text output)"
+    )
+    co.add_argument("--lexicon", help="extra lexicon JSON")
+    co.add_argument("--format", choices=["text", "json", "html"], default="text")
+    co.add_argument("--output", "-o", help="write output here instead of stdout")
+    co.set_defaults(func=_cmd_collate)
 
     vp = sub.add_parser(
         "validate-passage",

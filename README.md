@@ -57,6 +57,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
+| Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 115 units on 108 lines) |
 | Graded reading course through the General Prologue (40 printable lessons: passage with final -e and IPA, new words with glosses, pronunciation and metrical points, self-check questions answered from the data) | `chaucer.course`, `corpus/course/` | implemented |
 | One static site (reader, glossary, vocabulary, rhyme index, metrical profiles, pronunciation, sources and analogues, variants, tale orders, reconstructions, status page; cross-linked, offline) and its link checker | `chaucer.site` | implemented (built to `site/`, not committed) |
 
@@ -137,6 +138,9 @@ chaucer reconstruct-full --tale plowman.outbound-1.full     # writes .../full/20
 chaucer reconstruct-full --tale carpenter.outbound-1.full   # writes .../full/2026-12-01-carpenter/
 chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
 chaucer variants --witness Hl --editions-differ --format json
+chaucer collate                              # Hengwrt against Ellesmere: every substantive variant
+chaucer collate --ref GP.850                 # one line's units, corpus reading, syllables, rhyme
+chaucer collate --format json -o corpus/collation/gp_hengwrt_ellesmere.json
 chaucer validate-passage passage.txt                      # or - for stdin
 chaucer read-aloud corpus/chaucer_{gp,knt,mil,rv,ck,ml,wb,fr,sum,cl,mer,sq,fkl,phy,pard,shp,pri,th,mel,mk,npt,sn,cy,mcp,pars}_skeat.txt -o corpus/reader
 chaucer speak "Whan that Aprille with his shoures soote" -o gp1.wav
@@ -964,6 +968,48 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 There is no combined score, and lines identical to corpus lines are flagged first. None of the
 criteria measures authorship or quality; `--format json` gives the full report.
 
+### Hengwrt and Ellesmere: the General Prologue collated
+
+`chaucer collate` sets the two earliest manuscripts of the Canterbury Tales side by side, line by
+line, for the General Prologue, lists every substantive variant between them, says which reading
+the corpus (Skeat 1900) prints, and shows what each variant does to the line's scansion and rhyme.
+The reader has a variants view, `corpus/reader/gp-variants.html`, linked from the reader index and
+from every varied line of `gp.html` (marked **E/Hg**).
+
+**The transcriptions.** Both witnesses are F. J. Furnivall's diplomatic prints for the Chaucer
+Society, *The Ellesmere MS.* and *The Hengwrt MS. of Chaucer's Canterbury Tales*, Part I (London:
+N. Trübner, 1868), public domain (published 1868; Furnivall d. 1910). The scans are on the Internet
+Archive; URLs and SHA-256 checksums are in each file's header and in `chaucer.collation.SOURCES`.
+`src/chaucer/data/witnesses/gp_ellesmere.tsv` and `gp_hengwrt.tsv` were made from two OCRs of the
+Ellesmere print and three of the Hengwrt, then proofed against every page image (25 pages each),
+with doubtful readings checked at 300 dpi. They keep Furnivall's spelling, capitals, word division
+and virgules, with his italic expansions in plain letters; his square brackets (a letter or word he
+supplies) are kept and left out of the comparison. Lines carry Skeat's (= the Six-Text) numbers.
+Ellesmere lacks the Friar's couplet `GP.252b`/`c`, and Hengwrt lacks `GP.637-638`; Furnivall prints a
+gap for each and notes "no gap in the MS." A check made without the transcriptions in view: every
+one of the 30 readings that Skeat's footnotes (`variants.json`) assign to E or Hn is found in them.
+No manuscript was consulted directly.
+
+**What counts as substantive.** Spelling, word division (`vn to` / `vnto`), an optional final -e or
+-n, a `y-` prefix and numerals in figures (`xxix`) are accidentals. The spelling rules are listed in
+`SPELLING_RULES`, and the pairs they do not reach in `SAME_WORD`, each with its reason; a test
+fails if any listed pair stops mattering. Every other difference is a unit, classed as `lexical`,
+`grammatical` (the same word in another form, each pair named in `GRAMMATICAL_PAIRS`: `were` /
+`was`, `dwelleth` / `dwelte`), `addition`, `word_order` or `line`.
+
+**The results** (a test pins them): 108 of 860 lines differ in substance, 115 units (39 lexical,
+40 grammatical, 24 additions or omissions, 8 word-order, 4 whole lines). Skeat's text follows E in
+70, Hg in 40 and neither in 5. For the effect on metre, Skeat's line is rebuilt with each
+witness's substantive readings (and only those: where E and Hg agree against Skeat his words stay)
+and scanned by the final -e validator; for the rhyme, the rebuilt last word is classified against the
+partner line's as on the rhyme pages. The witnesses' readings get different pass/fail verdicts on 25 lines
+(GP.49: E's `as in hethenesse` gives 12 syllables, Hg's `as hethenesse` 11), and change the rhyme on
+two: GP.850, where Hengwrt as Furnivall prints it lacks the `so` that rhymes with `mo`, and GP.858,
+where Hengwrt ends the Prologue `seyde as ye may heere` against Ellesmere's `seyde in this manere`
+(the transcriber does not rhyme `heere` with `chere`; that is its vowel guess, not evidence).
+`corpus/collation/gp_hengwrt_ellesmere.json` is the full report and `.txt` the summary; tests
+check both, and the variants page, against a fresh build.
+
 ### Scholarly tale orders and filters
 
 `src/chaucer/data/tale_orders.json` catalogues all 26 surviving *Canterbury Tales* works (General
@@ -1396,6 +1442,8 @@ entry per text, with the pass totals of its report.
 | `chaucer_gp_skeat.report.html` | `render-report` page for the committed report |
 | `chaucer_gp_skeat.triage.json` | Deterministic `triage-corpus` ranking for that file |
 | `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
+| `collation/gp_hengwrt_ellesmere.json` / `.txt` | `chaucer collate`: Hengwrt against Ellesmere for the General Prologue, every substantive unit with the corpus reading and its effect on scansion and rhyme |
+| `reader/gp-variants.html` | The reader's variants view of the same collation (built by `read-aloud`) |
 | `chaucer_knt_skeat.txt` | Knight's Tale verse corpus (2250 lines, KnT.859–KnT.3108), same header and format |
 | `chaucer_knt_skeat.report.json` / `.report.html` / `.triage.json` | Its report, report page and triage |
 | `chaucer_knt_skeat.practice.html` | `practice-sheet` for KnT.859–KnT.870 |
@@ -1600,6 +1648,12 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-01 the Hengwrt / Ellesmere collation passed `ruff check .`, `ruff format --check .`
+and all 1135 tests locally on Python 3.11 (`pytest`). Both transcriptions were proofed against all
+50 page images; the reader pages were regenerated (only `gp.html` and `index.html` changed, and
+`gp-variants.html` is new). In headless Chromium at 390 px and 1100 px the variants page showed no
+horizontal scroll and no script errors.
 
 On 2026-12-01 the consistency suite passed `ruff check .`, `ruff format --check .` and all 1093
 tests with `pytest -q` (Python 3.13); `chaucer consistency` reports no problem in any of its six
