@@ -2,7 +2,7 @@
 
 **Scope.** Middle English scansion, transcription and reading of Chaucer's Canterbury Tales: a
 phonological transcriber, a final -e scansion validator, corpus ingestion of Skeat's General
-Prologue, lexicon triage over failing lines, and HTML report and practice-sheet renderers. It is
+Prologue, Knight's Tale and Miller's Prologue and Tale, lexicon triage over failing lines, and HTML report and practice-sheet renderers. It is
 not the owner's handwriting and script-learning project (that is `4444J99/hand-script`) and not
 vers.forms, the owner's poetry studio (`4444J99/journal-handwritten-web`, `4444J99/versforms`).
 Private.
@@ -72,6 +72,7 @@ chaucer ingest-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.rep
 chaucer triage-corpus corpus/chaucer_gp_skeat.txt -o corpus/chaucer_gp_skeat.triage.json
 chaucer render-report corpus/chaucer_gp_skeat.report.json -o corpus/chaucer_gp_skeat.report.html
 chaucer practice-sheet corpus/chaucer_gp_skeat.txt --start GP.1 --count 12 -o corpus/chaucer_gp_skeat.practice.html
+chaucer ingest-corpus corpus/chaucer_knt_skeat.txt -o corpus/chaucer_knt_skeat.report.json   # likewise for chaucer_mil_skeat
 chaucer compare-orders --orders ellesmere bradshaw-skeat hengwrt
 chaucer compare-orders --theme marriage-group --format json
 chaucer compare-orders --format html -o corpus/canterbury_tale_orders.html
@@ -125,6 +126,19 @@ a test checks it equals a fresh render. An unknown `--start`, a range running pa
 a non-positive count exits 2.
 
 ### Corpus pass rate and triage
+
+Three texts from Skeat's Group A are committed, each with its report, triage, report page and
+practice sheet. Pass rates, with the validator and lexicon unchanged across all three:
+
+| Text | Corpus | Refs | Lines | Pass | Rate |
+|------|--------|------|-------|------|------|
+| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 652 | 75.81% |
+| Knight's Tale | `chaucer_knt_skeat.txt` | `KnT.859`-`KnT.3108` | 2250 | 1626 | 72.27% |
+| Miller's Prologue and Tale | `chaucer_mil_skeat.txt` | `MilP.3109`-`MilP.3186`, `MilT.3187`-`MilT.3854` | 746 | 571 | 76.54% |
+
+Refs carry Skeat's continuous Group A line numbers. The Miller's Prologue passes 58 of 78 lines
+and the Tale 513 of 668. The lexicon was built against the General Prologue only; the two tales
+were added without tuning it, and their triage files rank the next candidates for them.
 
 `corpus/chaucer_gp_skeat.txt` is Skeat's General Prologue (860 lines). The committed report
 records the validator's verdict per line (652/860 pass, 75.81%) and the manifest carries the
@@ -226,8 +240,9 @@ Fragment VII (Shipman to Nun's Priest). `ellesmere` vs `bradshaw-shift` moves on
 
 ## corpus/
 
-Committed General Prologue artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
-Source URL, commit, checksum and retrieval date are in the packaged manifest under `corpora`.
+Committed Group A artefacts (Skeat 1900 / Project Gutenberg #22120 via GITenberg).
+Source URL, commit, checksum and retrieval date are in the packaged manifest under `corpora`, one
+entry per text, with the pass totals of its report.
 
 | File | Role |
 |------|------|
@@ -236,6 +251,12 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 | `chaucer_gp_skeat.report.html` | `render-report` page for the committed report |
 | `chaucer_gp_skeat.triage.json` | Deterministic `triage-corpus` ranking for that file |
 | `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
+| `chaucer_knt_skeat.txt` | Knight's Tale verse corpus (2250 lines, KnT.859–KnT.3108), same header and format |
+| `chaucer_knt_skeat.report.json` / `.report.html` / `.triage.json` | Its report, report page and triage |
+| `chaucer_knt_skeat.practice.html` | `practice-sheet` for KnT.859–KnT.870 |
+| `chaucer_mil_skeat.txt` | Miller's Prologue and Tale verse corpus (746 lines, MilP.3109–MilT.3854) |
+| `chaucer_mil_skeat.report.json` / `.report.html` / `.triage.json` | Its report, report page and triage |
+| `chaucer_mil_skeat.practice.html` | `practice-sheet` for MilP.3109–MilP.3120 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
 
@@ -245,10 +266,15 @@ Two maintenance scripts live here.
 
 ### `scripts/extract_skeat_gp.py`
 
-Rebuilds the General Prologue verse rows from Skeat's Project Gutenberg plain text
-(`22120-8.txt`, ISO-8859-1). It copies verse unchanged apart from stripping leading indent and
-the right-margin line number; apparatus is dropped. Printed numbers are checked against a
-sequential count (disagreement aborts). Bracketed spurious lines keep refs like `GP.252b` and
+Rebuilds the verse rows of a Group A section from Skeat's Project Gutenberg plain text
+(`22120-8.txt`, ISO-8859-1): `gp` (General Prologue, the default), `knt` (Knight's Tale) or
+`mil` (Miller's Prologue and Tale). It copies verse unchanged apart from stripping leading indent
+and the right-margin line number; apparatus, rubrics, colophons and the Knight's Tale's Statius
+epigraph are dropped. Printed numbers are checked against a sequential count (disagreement
+aborts). Four margin numbers in the transcription disagree with the count and are recorded in the
+script as (printed, actual) pairs, each accepted only on its own line: bare `690` and `700` in the
+Knight's Tale (Tyrwhitt's numbers without brackets, lines 1548 and 1558) and `3353` and `3835` in
+the Miller's Tale (for 3355 and 3825). Bracketed spurious lines keep refs like `GP.252b` and
 sit outside the count. Output is `ref<TAB>text` lines on stdout (no comment header).
 
 Obtain the upstream file at the commit recorded in the manifest, then extract:
@@ -257,12 +283,15 @@ Obtain the upstream file at the commit recorded in the manifest, then extract:
 curl -fsSL -o 22120-8.txt \
   "https://raw.githubusercontent.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120/1e7f4c2ef672531d0676159202f2f9e2520e174c/22120-8.txt"
 python scripts/extract_skeat_gp.py 22120-8.txt > /tmp/chaucer_gp_skeat.verse.txt
+python scripts/extract_skeat_gp.py 22120-8.txt knt > /tmp/chaucer_knt_skeat.verse.txt
+python scripts/extract_skeat_gp.py 22120-8.txt mil > /tmp/chaucer_mil_skeat.verse.txt
 ```
 
-The committed `corpus/chaucer_gp_skeat.txt` is those verse rows with a provenance comment
+Each committed corpus file is those verse rows with a provenance comment
 header above them. Replacing the committed file with the script output alone would drop that
 header and change the corpus SHA-256 recorded in the ingest report; keep the header when
-refreshing.
+refreshing. `tests/test_group_a_corpora.py` checks every text's refs, header, manifest totals and
+committed artefacts against fresh runs.
 
 ### `scripts/build_gp_variants.py`
 
@@ -273,6 +302,12 @@ output path; the pinned URLs and checksums are in its `sources` block. Every quo
 note must be found verbatim (whitespace squashed) or the script aborts.
 
 ## Verification status
+
+On 2026-12-01 the Knight's Tale and Miller's Prologue and Tale corpora passed `ruff check .`,
+`ruff format --check .` and all 294 tests locally on Python 3.11 with
+`PYTHONPATH=src python3 -m pytest -q`. Both extractions reproduce the committed verse rows from
+`22120-8.txt` (SHA-256 `2506000b…0db`), and re-running the General Prologue extraction gives the
+committed rows unchanged.
 
 On 2026-11-30 the `ever` entry passed lint, formatting and tests on Python 3.11, 3.12
 and 3.13 in [CI run 46446020793](https://github.com/4444J99/chaucer/actions/runs/46446020793).
