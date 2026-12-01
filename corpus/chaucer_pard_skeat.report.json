@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 72,
+      "count": 69,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -21,7 +21,6 @@
         "PardP.387",
         "PardP.402",
         "PardP.407",
-        "PardP.411",
         "PardP.412",
         "PardP.416",
         "PardP.422",
@@ -36,7 +35,6 @@
         "PardT.533",
         "PardT.549",
         "PardT.555",
-        "PardT.575",
         "PardT.583",
         "PardT.587",
         "PardT.589",
@@ -44,7 +42,6 @@
         "PardT.612",
         "PardT.613",
         "PardT.616",
-        "PardT.625",
         "PardT.635",
         "PardT.644",
         "PardT.648",
@@ -86,14 +83,13 @@
       ]
     },
     "final_e": {
-      "count": 72,
+      "count": 71,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "PardW.292",
         "PardW.301",
         "PardW.304",
-        "PardW.323",
         "PardP.360",
         "PardP.383",
         "PardP.445",
@@ -192,14 +188,12 @@
       ]
     },
     "lexicon": {
-      "count": 45,
+      "count": 40,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "PardW.289",
         "PardW.291",
-        "PardW.293",
-        "PardW.297",
         "PardW.305",
         "PardW.313",
         "PardW.314",
@@ -212,11 +206,9 @@
         "PardP.405",
         "PardP.406",
         "PardP.408",
-        "PardP.436",
         "PardP.453",
         "PardP.459",
         "PardT.478",
-        "PardT.488",
         "PardT.491",
         "PardT.500",
         "PardT.510",
@@ -234,7 +226,6 @@
         "PardT.782",
         "PardT.784",
         "PardT.791",
-        "PardT.839",
         "PardT.866",
         "PardT.875",
         "PardT.902",
@@ -372,33 +363,11 @@
       "text": "Algate this sely mayde is slayn, allas!"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardW.293",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Allas! to dere boghte she beautee!"
     },
     {
@@ -426,31 +395,11 @@
       "text": "Ben cause of deeth to many a creature."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardW.297",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Hir beautee was hir deeth, I dar wel sayn;"
     },
     {
@@ -890,31 +839,11 @@
       "text": "I wol both drinke, and eten of a cake.'"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'gonne' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'gonne' unsounded",
-            "kind": "unsound_final_e",
-            "word": "gonne",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardW.323",
-      "syllables": 12,
+      "syllables": 11,
       "text": "But right anon thise gentils gonne to crye,"
     },
     {
@@ -1963,33 +1892,11 @@
       "text": "To been avaunced by ipocrisye,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "glorie",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardP.411",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And som for veyne glorie, and som for hate."
     },
     {
@@ -2267,34 +2174,11 @@
       "text": "Than telle I hem ensamples many oon"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'stories': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'stories': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "stories",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardP.436",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Of olde stories, longe tyme agoon:"
     },
     {
@@ -3026,33 +2910,11 @@
       "text": "So dronke he was, he niste what he wroghte."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'stories': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'stories': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "stories",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.488",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Herodes, (who-so wel the stories soghte),"
     },
     {
@@ -4162,34 +4024,11 @@
       "text": "That alle the sovereyn actes, dar I seye,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "the",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.575",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of victories in the olde testament,"
     },
     {
@@ -4966,31 +4805,11 @@
       "text": "For he hadde used hasard ther-biforn;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "glorie",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.625",
-      "syllables": 11,
+      "syllables": 10,
       "text": "For which he heeld his glorie or his renoun"
     },
     {
@@ -7912,31 +7731,11 @@
       "text": "Ful ofte in herte he rolleth up and doun"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.839",
-      "syllables": 12,
+      "syllables": 11,
       "text": "The beautee of thise florins newe and brighte."
     },
     {
@@ -9991,33 +9790,33 @@
   ],
   "parts": [
     {
-      "failed": 17,
+      "failed": 14,
       "first": "PardW.287",
       "form": "heroic_couplet",
       "last": "PardW.328",
       "part": "PardW",
-      "pass_rate": 0.5952,
-      "passed": 25,
+      "pass_rate": 0.6667,
+      "passed": 28,
       "total": 42
     },
     {
-      "failed": 30,
+      "failed": 28,
       "first": "PardP.329",
       "form": "heroic_couplet",
       "last": "PardP.462",
       "part": "PardP",
-      "pass_rate": 0.7761,
-      "passed": 104,
+      "pass_rate": 0.791,
+      "passed": 106,
       "total": 134
     },
     {
-      "failed": 155,
+      "failed": 151,
       "first": "PardT.463",
       "form": "heroic_couplet",
       "last": "PardT.968",
       "part": "PardT",
-      "pass_rate": 0.6937,
-      "passed": 351,
+      "pass_rate": 0.7016,
+      "passed": 355,
       "total": 506
     }
   ],
@@ -10027,13 +9826,13 @@
     "sha256": "32464378c7c901f8bcfc8a0ea03dca102f25d7d2ca6da79783be0a1567d9ceeb"
   },
   "summary": {
-    "failed": 202,
-    "failed_excluding_recognised": 201,
-    "pass_rate": 0.7038,
-    "passed": 480,
+    "failed": 193,
+    "failed_excluding_recognised": 192,
+    "pass_rate": 0.717,
+    "passed": 489,
     "recognised": 1,
     "total": 682,
-    "valid": 481,
-    "valid_rate": 0.7053
+    "valid": 490,
+    "valid_rate": 0.7185
   }
 }

@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 54,
+      "count": 52,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -18,7 +18,6 @@
         "SNP.28",
         "SNP.32",
         "SNP.34",
-        "SNP.35",
         "SNP.44",
         "SNP.46",
         "SNP.48",
@@ -51,7 +50,6 @@
         "SNT.288",
         "SNT.303",
         "SNT.311",
-        "SNT.339",
         "SNT.356",
         "SNT.363",
         "SNT.364",
@@ -68,14 +66,13 @@
       ]
     },
     "final_e": {
-      "count": 49,
+      "count": 48,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "SNP.24",
         "SNP.43",
         "SNP.45",
-        "SNP.86",
         "SNP.91",
         "SNP.92",
         "SNP.99",
@@ -143,7 +140,7 @@
       ]
     },
     "lexicon": {
-      "count": 46,
+      "count": 45,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -180,7 +177,6 @@
         "SNT.408",
         "SNT.409",
         "SNT.410",
-        "SNT.413",
         "SNT.422",
         "SNT.427",
         "SNT.428",
@@ -744,8 +740,7 @@
         "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'The' before the next word's vowel or weak h",
-          "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+          "elide the vowel of 'The' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -756,45 +751,6 @@
             "kind": "hiatus",
             "word": "The",
             "word_index": 0
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "victorie",
-            "word_index": 7
-          }
-        ]
-      },
-      "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "ref": "SNP.34",
-      "stanza": 5,
-      "stanza_line": 6,
-      "syllables": 13,
-      "text": "The eternal lyf, and of the feend victorie,"
-    },
-    {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 7
           }
         ]
       },
@@ -804,10 +760,21 @@
       "reasons": [
         "12 syllables; pentameter needs 10 or feminine 11"
       ],
+      "ref": "SNP.34",
+      "stanza": 5,
+      "stanza_line": 6,
+      "syllables": 12,
+      "text": "The eternal lyf, and of the feend victorie,"
+    },
+    {
+      "form": "rhyme_royal",
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNP.35",
       "stanza": 5,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "As man may after reden in hir storie."
     },
     {
@@ -1507,8 +1474,7 @@
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h",
-          "leave the final -e of 'ilke' unsounded"
+          "elide the vowel of 'to' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -1519,14 +1485,6 @@
             "kind": "hiatus",
             "word": "to",
             "word_index": 4
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'ilke' unsounded",
-            "kind": "unsound_final_e",
-            "word": "ilke",
-            "word_index": 1
           }
         ]
       },
@@ -1534,12 +1492,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "SNP.80",
       "stanza": 12,
       "stanza_line": 3,
-      "syllables": 13,
+      "syllables": 12,
       "text": "This ilke storie subtilly to endyte;"
     },
     {
@@ -1566,13 +1524,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "SNP.83",
       "stanza": 12,
       "stanza_line": 6,
-      "syllables": 11,
+      "syllables": 10,
       "text": "The storie wroot, and folwe hir legende,"
     },
     {
@@ -1620,34 +1578,14 @@
       "text": "First wolde I yow the name of seint Cecilie"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'storie' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'storie' unsounded",
-            "kind": "unsound_final_e",
-            "word": "storie",
-            "word_index": 6
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNP.86",
       "stanza": 13,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Expoune, as men may in hir storie see,"
     },
     {
@@ -6080,34 +6018,14 @@
       "text": "Right as a man hath sapiences three,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'Memorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'Memorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "Memorie",
-            "word_index": 0
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNT.339",
       "stanza": 32,
       "stanza_line": 3,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Memorie, engyn, and intellect also,"
     },
     {
@@ -6526,13 +6444,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
+        "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h",
-          "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "elide the vowel of 'the' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -6543,14 +6458,6 @@
             "kind": "hiatus",
             "word": "the",
             "word_index": 2
-          },
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iupiter",
-            "word_index": 5
           }
         ]
       },
@@ -6558,12 +6465,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "SNT.364",
       "stanza": 35,
       "stanza_line": 7,
-      "syllables": 13,
+      "syllables": 12,
       "text": "And to the image of Iupiter hem sente,"
     },
     {
@@ -7409,36 +7316,14 @@
       "text": "Cecile, so that she mighte in his presence"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iupiter",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNT.413",
       "stanza": 42,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Doon sacrifyce, and Iupiter encense."
     },
     {
@@ -9697,25 +9582,25 @@
   ],
   "parts": [
     {
-      "failed": 38,
+      "failed": 36,
       "first": "SNP.1",
       "form": "rhyme_royal",
       "last": "SNP.119",
       "part": "SNP",
-      "pass_rate": 0.6807,
-      "passed": 81,
+      "pass_rate": 0.6975,
+      "passed": 83,
       "stanzas": 17,
       "stanzas_all_pass": 3,
       "total": 119
     },
     {
-      "failed": 117,
+      "failed": 115,
       "first": "SNT.120",
       "form": "rhyme_royal",
       "last": "SNT.553",
       "part": "SNT",
-      "pass_rate": 0.7304,
-      "passed": 317,
+      "pass_rate": 0.735,
+      "passed": 319,
       "stanzas": 62,
       "stanzas_all_pass": 9,
       "total": 434
@@ -9727,13 +9612,13 @@
     "sha256": "524197ea794af7da989d06eae7882ab134b5702d17907b6bfd58d90f1a6c99b5"
   },
   "summary": {
-    "failed": 155,
-    "failed_excluding_recognised": 155,
-    "pass_rate": 0.7197,
-    "passed": 398,
+    "failed": 151,
+    "failed_excluding_recognised": 151,
+    "pass_rate": 0.7269,
+    "passed": 402,
     "recognised": 0,
     "total": 553,
-    "valid": 398,
-    "valid_rate": 0.7197
+    "valid": 402,
+    "valid_rate": 0.7269
   }
 }

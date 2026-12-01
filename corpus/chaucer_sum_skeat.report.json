@@ -62,7 +62,7 @@
       ]
     },
     "final_e": {
-      "count": 91,
+      "count": 89,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -71,7 +71,6 @@
         "SumP.1675",
         "SumP.1676",
         "SumP.1690",
-        "SumP.1694",
         "SumP.1707",
         "SumP.1708",
         "SumT.1732",
@@ -103,7 +102,6 @@
         "SumT.1933",
         "SumT.1934",
         "SumT.1938",
-        "SumT.1944",
         "SumT.1945",
         "SumT.1969",
         "SumT.1981",
@@ -606,33 +604,11 @@
       "text": "Right so as bees out swarmen from an hyve,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'gonne' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'gonne' unsounded",
-            "kind": "unsound_final_e",
-            "word": "gonne",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumP.1694",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Out of the develes ers ther gonne dryve"
     },
     {
@@ -4106,33 +4082,11 @@
       "text": "And by that lord that clepid is seint Yve,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'Nere' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Nere' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Nere",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1944",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Nere thou our brother, sholdestou nat thryve!"
     },
     {
@@ -9148,23 +9102,23 @@
   ],
   "parts": [
     {
-      "failed": 13,
+      "failed": 12,
       "first": "SumP.1665",
       "form": "heroic_couplet",
       "last": "SumP.1708",
       "part": "SumP",
-      "pass_rate": 0.7045,
-      "passed": 31,
+      "pass_rate": 0.7273,
+      "passed": 32,
       "total": 44
     },
     {
-      "failed": 161,
+      "failed": 160,
       "first": "SumT.1709",
       "form": "heroic_couplet",
       "last": "SumT.2294",
       "part": "SumT",
-      "pass_rate": 0.7253,
-      "passed": 425,
+      "pass_rate": 0.727,
+      "passed": 426,
       "total": 586
     }
   ],
@@ -9174,13 +9128,13 @@
     "sha256": "28954211580035867d2530e0ce5c5c57360f22de7faeed21fe9aab0d9e838d64"
   },
   "summary": {
-    "failed": 174,
-    "failed_excluding_recognised": 173,
-    "pass_rate": 0.7238,
-    "passed": 456,
+    "failed": 172,
+    "failed_excluding_recognised": 171,
+    "pass_rate": 0.727,
+    "passed": 458,
     "recognised": 1,
     "total": 630,
-    "valid": 457,
-    "valid_rate": 0.7254
+    "valid": 459,
+    "valid_rate": 0.7286
   }
 }

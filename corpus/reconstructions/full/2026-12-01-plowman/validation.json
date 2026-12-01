@@ -198,11 +198,11 @@
         "text": "But trouthe he loved, and that was al his lore."
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.25",
-        "syllables": 11,
+        "syllables": 10,
         "text": "The folk cam to him, and they gonne preye,"
       },
       {
@@ -1692,7 +1692,7 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern, caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.73
+          "pass_rate": 0.7374
         },
         "id": "metre",
         "measured": {
@@ -1868,11 +1868,11 @@
               "syllables": 11
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.25",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "kind": "feminine",
@@ -3123,19 +3123,19 @@
         "can_show": "How the validator treats each final -e (sounded, elided before a vowel, elided before weak h, kept at line end), how often a sounded -e occurs per line against the corpus rate, and which words are spelt with an -e the corpus never gives them, or without one the corpus always gives them.",
         "cannot_show": "It does not check the grammar of -e (weak and plural adjectives, the dative, infinitives, the preterite of weak verbs): it compares spellings, not functions, and Skeat's spelling largely follows one manuscript (Ellesmere). A word that takes -e in one grammatical position and not in another is accepted with either spelling if the corpus has both. Words absent from the corpus give no evidence.",
         "corpus_baseline": {
-          "sounded_e_per_line": 0.4025
+          "sounded_e_per_line": 0.4012
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 751,
+          "consistent_tokens": 750,
           "contrary_tokens": [],
           "no_corpus_evidence": [],
-          "sounded_e_per_line": 0.5099,
+          "sounded_e_per_line": 0.505,
           "status_counts": {
             "elided_h": 31,
             "elided_vowel": 108,
             "line_end": 142,
-            "pronounced": 103
+            "pronounced": 102
           }
         },
         "score": 1.0,
@@ -5306,13 +5306,12 @@
         "cannot_show": "It is a coarse shape statistic: short passages give noisy distributions, it shares every limit of the validator's syllable count, and a passage can match the distribution with no other resemblance to the corpus.",
         "corpus_baseline": {
           "syllables": {
-            "10": 0.3261,
-            "11": 0.4992,
-            "12": 0.1357,
-            "13": 0.0169,
+            "10": 0.329,
+            "11": 0.5019,
+            "12": 0.1311,
+            "13": 0.0159,
             "14": 0.0017,
             "15": 0.0002,
-            "16": 0.0001,
             "3": 0.0003,
             "4": 0.0001,
             "6": 0.0005,
@@ -5326,13 +5325,13 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.3416,
-            "11": 0.6584
+            "10": 0.3465,
+            "11": 0.6535
           },
-          "total_variation_distance": 0.1747,
+          "total_variation_distance": 0.1692,
           "words_per_line_mean": 8.4604
         },
-        "score": 0.8253,
+        "score": 0.8308,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       }

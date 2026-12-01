@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 78,
+      "count": 70,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -15,8 +15,6 @@
         "MkP.3114",
         "MkP.3136",
         "MkP.3138",
-        "MkP.3163",
-        "MkP.3164",
         "MkP.3167",
         "MkP.3171",
         "MkT.3181",
@@ -26,12 +24,10 @@
         "MkT.3226",
         "MkT.3244",
         "MkT.3251",
-        "MkT.3266",
         "MkT.3277",
         "MkT.3314",
         "MkT.3315",
         "MkT.3320",
-        "MkT.3340",
         "MkT.3345",
         "MkT.3350",
         "MkT.3356",
@@ -50,13 +46,11 @@
         "MkT.3457",
         "MkT.3475",
         "MkT.3498",
-        "MkT.3501",
         "MkT.3504",
         "MkT.3509",
         "MkT.3512",
         "MkT.3545",
         "MkT.3555",
-        "MkT.3565",
         "MkT.3570",
         "MkT.3574",
         "MkT.3583",
@@ -74,7 +68,6 @@
         "MkT.3786",
         "MkT.3794",
         "MkT.3819",
-        "MkT.3821",
         "MkT.3833",
         "MkT.3840",
         "MkT.3852",
@@ -86,13 +79,12 @@
         "MkT.3895",
         "MkT.3898",
         "MkT.3904",
-        "MkT.3909",
         "MkT.3910",
         "MkT.3930"
       ]
     },
     "final_e": {
-      "count": 68,
+      "count": 66,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -118,7 +110,6 @@
         "MkT.3323",
         "MkT.3330",
         "MkT.3332",
-        "MkT.3349",
         "MkT.3358",
         "MkT.3370",
         "MkT.3379",
@@ -159,7 +150,6 @@
         "MkT.3843",
         "MkT.3850",
         "MkT.3900",
-        "MkT.3911",
         "MkT.3912",
         "MkT.3915",
         "MkT.3916",
@@ -200,6 +190,7 @@
         "MkP.3161",
         "MkT.3236",
         "MkT.3240",
+        "MkT.3266",
         "MkT.3278",
         "MkT.3285",
         "MkT.3288",
@@ -234,7 +225,6 @@
         "MkT.3647",
         "MkT.3656",
         "MkT.3658",
-        "MkT.3680",
         "MkT.3683",
         "MkT.3742",
         "MkT.3745",
@@ -1370,61 +1360,19 @@
       "text": "Of whiche I have an hundred in my celle."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'Tragedie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'Tragedie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "Tragedie",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkP.3163",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Tragedie is to seyn a certeyn storie,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'memorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'memorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "memorie",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkP.3164",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As olde bokes maken us memorie,"
     },
     {
@@ -2890,24 +2838,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
+        "alternatives": [],
+        "cause": "lexicon",
         "evidence": [
-          "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
           "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "glorie",
-            "word_index": 4
-          },
           {
             "cause": "lexicon",
             "delta": -1,
@@ -2922,12 +2859,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MkT.3266",
       "stanza": 11,
       "stanza_line": 6,
-      "syllables": 13,
+      "syllables": 12,
       "text": "O whylom Iuge in glorie and in richesse,"
     },
     {
@@ -4205,34 +4142,14 @@
       "text": "At Babiloyne was his sovereyn see,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "glorie",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3340",
       "stanza": 20,
       "stanza_line": 8,
-      "syllables": 12,
+      "syllables": 11,
       "text": "In which his glorie and his delyt he hadde."
     },
     {
@@ -4344,34 +4261,14 @@
       "text": "That wiste to what fyn his dremes souned."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'proude' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'proude' unsounded",
-            "kind": "unsound_final_e",
-            "word": "proude",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3349",
       "stanza": 22,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "This proude king leet make a statue of golde,"
     },
     {
@@ -5177,13 +5074,13 @@
     },
     {
       "form": "monk_stanza",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "MkT.3401",
       "stanza": 28,
       "stanza_line": 5,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Glorie and honour, regne, tresour, rente:"
     },
     {
@@ -6931,36 +6828,14 @@
       "text": "How she in vertu mighte hir lyf dispende."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'shortly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'shortly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "shortly",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3501",
       "stanza": 41,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "And, shortly of this storie for to trete,"
     },
     {
@@ -7902,34 +7777,14 @@
       "text": "Shal bere a distaf, hir cost for to quyte."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "glorie",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3565",
       "stanza": 49,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "O noble, o worthy Petro, glorie of Spayne,"
     },
     {
@@ -9901,37 +9756,14 @@
       "text": "Gret wonder is, how that he coude or mighte"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3680",
       "stanza": 63,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Be domesman of hir dede beautee."
     },
     {
@@ -11965,36 +11797,14 @@
       "text": "Swich guerdon as bilongeth unto pryde."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3821",
       "stanza": 81,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "The storie of Alisaundre is so comune,"
     },
     {
@@ -13383,8 +13193,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'storie' unsounded",
-          "syncopate an unstressed syllable of 'elles'"
+          "leave the final -e of 'storie' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -13395,14 +13204,6 @@
             "kind": "unsound_final_e",
             "word": "storie",
             "word_index": 7
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'elles'",
-            "kind": "syncope",
-            "word": "elles",
-            "word_index": 1
           }
         ]
       },
@@ -13410,12 +13211,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MkT.3900",
       "stanza": 90,
       "stanza_line": 8,
-      "syllables": 13,
+      "syllables": 12,
       "text": "Or elles at two, but-if his storie lye."
     },
     {
@@ -13569,34 +13370,14 @@
       "text": "Of honestee yit hadde he remembraunce."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 4
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3909",
       "stanza": 92,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Lucan, to thee this storie I recomende,"
     },
     {
@@ -13633,36 +13414,14 @@
       "text": "And to Sweton, and to Valerie also,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'storie' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'storie' unsounded",
-            "kind": "unsound_final_e",
-            "word": "storie",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3911",
       "stanza": 92,
       "stanza_line": 3,
-      "syllables": 12,
+      "syllables": 11,
       "text": "That of this storie wryten word and ende,"
     },
     {
@@ -14368,23 +14127,23 @@
   ],
   "parts": [
     {
-      "failed": 26,
+      "failed": 24,
       "first": "MkP.3079",
       "form": "heroic_couplet",
       "last": "MkP.3180",
       "part": "MkP",
-      "pass_rate": 0.7451,
-      "passed": 76,
+      "pass_rate": 0.7647,
+      "passed": 78,
       "total": 102
     },
     {
-      "failed": 194,
+      "failed": 186,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.75,
-      "passed": 582,
+      "pass_rate": 0.7603,
+      "passed": 590,
       "stanzas": 97,
       "stanzas_all_pass": 12,
       "total": 776
@@ -14396,13 +14155,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 220,
-    "failed_excluding_recognised": 220,
-    "pass_rate": 0.7494,
-    "passed": 658,
+    "failed": 210,
+    "failed_excluding_recognised": 210,
+    "pass_rate": 0.7608,
+    "passed": 668,
     "recognised": 0,
     "total": 878,
-    "valid": 658,
-    "valid_rate": 0.7494
+    "valid": 668,
+    "valid_rate": 0.7608
   }
 }

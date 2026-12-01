@@ -7,12 +7,10 @@
       "refs": []
     },
     "elision": {
-      "count": 44,
+      "count": 42,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
-        "MilP.3111",
-        "MilP.3112",
         "MilP.3113",
         "MilP.3115",
         "MilP.3123",
@@ -234,61 +232,19 @@
       "text": "In al the route nas ther yong ne old"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilP.3111",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That he ne seyde it was a noble storie,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'memorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'memorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "memorie",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilP.3112",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And worthy for to drawen to memorie;"
     },
     {
@@ -7270,11 +7226,11 @@
       "text": "Til that the belle of laudes gan to ringe,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "MilT.3656",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And freres in the chauncel gonne singe."
     },
     {
@@ -9804,13 +9760,13 @@
   ],
   "parts": [
     {
-      "failed": 18,
+      "failed": 16,
       "first": "MilP.3109",
       "form": "heroic_couplet",
       "last": "MilP.3186",
       "part": "MilP",
-      "pass_rate": 0.7692,
-      "passed": 60,
+      "pass_rate": 0.7949,
+      "passed": 62,
       "total": 78
     },
     {
@@ -9830,13 +9786,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 169,
-    "failed_excluding_recognised": 169,
-    "pass_rate": 0.7735,
-    "passed": 577,
+    "failed": 167,
+    "failed_excluding_recognised": 167,
+    "pass_rate": 0.7761,
+    "passed": 579,
     "recognised": 0,
     "total": 746,
-    "valid": 577,
-    "valid_rate": 0.7735
+    "valid": 579,
+    "valid_rate": 0.7761
   }
 }

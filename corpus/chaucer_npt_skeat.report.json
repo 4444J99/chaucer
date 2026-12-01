@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 64,
+      "count": 63,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -51,7 +51,6 @@
         "NPT.4394",
         "NPT.4396",
         "NPT.4399",
-        "NPT.4401",
         "NPT.4425",
         "NPT.4434",
         "NPT.4439",
@@ -78,7 +77,7 @@
       ]
     },
     "final_e": {
-      "count": 78,
+      "count": 77,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -87,7 +86,6 @@
         "NPP.3971",
         "NPP.3972",
         "NPP.3983",
-        "NPP.3984",
         "NPP.3996",
         "NPP.3997",
         "NPP.4004",
@@ -188,7 +186,7 @@
       ]
     },
     "lexicon": {
-      "count": 50,
+      "count": 49,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -222,7 +220,6 @@
         "NPT.4320",
         "NPT.4330",
         "NPT.4348",
-        "NPT.4350",
         "NPT.4353",
         "NPT.4354",
         "NPT.4356",
@@ -719,31 +716,11 @@
       "text": "I preye yow hertely, telle us somwhat elles,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'nere' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'nere' unsounded",
-            "kind": "unsound_final_e",
-            "word": "nere",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPP.3984",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For sikerly, nere clinking of your belles,"
     },
     {
@@ -6046,31 +6023,11 @@
       "text": "Of o thing god hath sent me large grace;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4350",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For whan I see the beautee of your face,"
     },
     {
@@ -6783,31 +6740,11 @@
       "text": "Now every wys man, lat him herkne me;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4401",
-      "syllables": 12,
+      "syllables": 11,
       "text": "This storie is al-so trewe, I undertake,"
     },
     {
@@ -10220,23 +10157,23 @@
   ],
   "parts": [
     {
-      "failed": 21,
+      "failed": 20,
       "first": "NPP.3957",
       "form": "heroic_couplet",
       "last": "NPP.4010",
       "part": "NPP",
-      "pass_rate": 0.6111,
-      "passed": 33,
+      "pass_rate": 0.6296,
+      "passed": 34,
       "total": 54
     },
     {
-      "failed": 180,
+      "failed": 178,
       "first": "NPT.4011",
       "form": "heroic_couplet",
       "last": "NPT.4636",
       "part": "NPT",
-      "pass_rate": 0.7125,
-      "passed": 446,
+      "pass_rate": 0.7157,
+      "passed": 448,
       "total": 626
     },
     {
@@ -10256,13 +10193,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 204,
-    "failed_excluding_recognised": 204,
-    "pass_rate": 0.7069,
-    "passed": 492,
+    "failed": 201,
+    "failed_excluding_recognised": 201,
+    "pass_rate": 0.7112,
+    "passed": 495,
     "recognised": 0,
     "total": 696,
-    "valid": 492,
-    "valid_rate": 0.7069
+    "valid": 495,
+    "valid_rate": 0.7112
   }
 }

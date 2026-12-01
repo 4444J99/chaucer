@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 30,
+      "count": 28,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -21,8 +21,6 @@
         "McT.111",
         "McT.119",
         "McT.121",
-        "McT.127",
-        "McT.128",
         "McT.131",
         "McT.143",
         "McT.147",
@@ -125,7 +123,7 @@
       ]
     },
     "lexicon": {
-      "count": 13,
+      "count": 12,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -137,7 +135,6 @@
         "McT.185",
         "McT.197",
         "McT.217",
-        "McT.250",
         "McT.282",
         "McT.343",
         "McT.348",
@@ -1870,59 +1867,19 @@
       "text": "As wel in fredom as in chivalrye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "victorie",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.127",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For his desport, in signe eek of victorie"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.128",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of Phitoun, so as telleth us the storie,"
     },
     {
@@ -3584,31 +3541,11 @@
       "text": "Phebus,' quod he, 'for al thy worthinesse,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.250",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For al thy beautee and thy gentilesse,"
     },
     {
@@ -5193,13 +5130,13 @@
       "total": 104
     },
     {
-      "failed": 75,
+      "failed": 72,
       "first": "McT.105",
       "form": "heroic_couplet",
       "last": "McT.362",
       "part": "McT",
-      "pass_rate": 0.7093,
-      "passed": 183,
+      "pass_rate": 0.7209,
+      "passed": 186,
       "total": 258
     }
   ],
@@ -5209,13 +5146,13 @@
     "sha256": "5d6683b092fcf1b75818d67692cbece05f519e94bb41d5bf7fa71bbfacbd5441"
   },
   "summary": {
-    "failed": 104,
-    "failed_excluding_recognised": 104,
-    "pass_rate": 0.7127,
-    "passed": 258,
+    "failed": 101,
+    "failed_excluding_recognised": 101,
+    "pass_rate": 0.721,
+    "passed": 261,
     "recognised": 0,
     "total": 362,
-    "valid": 258,
-    "valid_rate": 0.7127
+    "valid": 261,
+    "valid_rate": 0.721
   }
 }
