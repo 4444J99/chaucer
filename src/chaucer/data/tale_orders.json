@@ -3,15 +3,18 @@
   "sources": [
     {
       "id": "benson-1987",
-      "citation": "Larry D. Benson (ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987 (pp. 5, 772, 796, 1118-1121)."
+      "citation": "Larry D. Benson (ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987 (pp. 5, 772, 796, 1118-1121).",
+      "uncertain": ["Page references were not checked against the printed volume when this catalogue was compiled."]
     },
     {
       "id": "furnivall-1868",
-      "citation": "Frederick J. Furnivall, A Temporary Preface to the Six-Text Edition of Chaucer's Canterbury Tales, London: Chaucer Society, 1868 (pp. 9-44)."
+      "citation": "Frederick J. Furnivall, A Temporary Preface to the Six-Text Edition of Chaucer's Canterbury Tales, London: Chaucer Society, 1868 (pp. 9-44).",
+      "uncertain": ["Page references were not checked against the printed volume when this catalogue was compiled."]
     },
     {
       "id": "furnivall-1869",
-      "citation": "Frederick J. Furnivall (ed.), A Six-Text Print of Chaucer's Canterbury Tales in Parallel Columns, London: Chaucer Society, 1869 (pp. xxi ff.)."
+      "citation": "Frederick J. Furnivall (ed.), A Six-Text Print of Chaucer's Canterbury Tales in Parallel Columns, London: Chaucer Society, 1869 (pp. xxi ff.).",
+      "uncertain": ["Page references were not checked against the printed volume when this catalogue was compiled."]
     },
     {
       "id": "skeat-1900",
@@ -19,7 +22,8 @@
     },
     {
       "id": "manly-rickert-1940",
-      "citation": "John M. Manly and Edith Rickert, The Text of The Canterbury Tales, vol. II: Classification of the Manuscripts, Chicago: University of Chicago Press, 1940 (pp. 478-479, 495-499)."
+      "citation": "John M. Manly and Edith Rickert, The Text of The Canterbury Tales, vol. II: Classification of the Manuscripts, Chicago: University of Chicago Press, 1940 (pp. 478-479, 495-499).",
+      "uncertain": ["Page references were not checked against the printed volume when this catalogue was compiled."]
     }
   ],
   "roadside_itinerary": [
@@ -484,6 +488,9 @@
       "source_ids": ["benson-1987", "furnivall-1869"],
       "rationale": "Standard presentation order of the deluxe Ellesmere manuscript and the ten-Fragment arrangement (I-X) used in modern editions such as The Riverside Chaucer.",
       "notes": "Places Fragment III (Wife of Bath at Sittingbourne) before Fragment VII (Monk at Rochester), creating a geographic inversion along the road to Canterbury.",
+      "uncertain": [
+        "The manuscript date is given as c. 1405-1410; published datings vary within roughly the first decade of the fifteenth century."
+      ],
       "sequence": [
         "general-prologue",
         "knight",
@@ -523,6 +530,9 @@
       "source_ids": ["furnivall-1868", "skeat-1900", "benson-1987"],
       "rationale": "Shifts Fragment VII (Group B2) to follow Fragment II (Man of Law, Group B1) and places Group C (VI) before Group D (III) so Kentish roadside markers progress monotonically from Southwark toward Canterbury.",
       "notes": "Used in Skeat's Oxford edition (source of corpus/chaucer_gp_skeat.txt); does not match any single surviving medieval manuscript.",
+      "uncertain": [
+        "This catalogue attributes the move of Fragment VII (Group B2) after Fragment II to Henry Bradshaw as reported by Furnivall (1868); it does not attribute the placement of Group C (Fragment VI) before Group D (Fragment III) to a named scholar, because that attribution was not verified."
+      ],
       "sequence": [
         "general-prologue",
         "knight",
@@ -554,6 +564,48 @@
       "additions": []
     },
     {
+      "id": "bradshaw-shift",
+      "name": "Bradshaw Shift alone (Ellesmere with Fragment VII after II)",
+      "witness_or_editor": "Derived: Ellesmere fragment order with Henry Bradshaw's proposed move of Fragment VII (Group B2) applied, as reported by F. J. Furnivall (1868)",
+      "date": "1868 (proposal)",
+      "kind": "derived",
+      "source_ids": ["furnivall-1868", "benson-1987"],
+      "rationale": "Isolates the single move Bradshaw proposed: Fragment VII follows Fragment II, and every other fragment keeps its Ellesmere position (I, II, VII, III, IV, V, VI, VIII, IX, X).",
+      "notes": "Unlike the Chaucer Society order (bradshaw-skeat), Fragment VI stays after Fragment V. Moving VII alone is enough to put Rochester (Monk) before Sittingbourne (Wife of Bath).",
+      "uncertain": [
+        "Derived order: no edition cited in this catalogue is claimed to print exactly this sequence; it applies the Bradshaw shift to the Ellesmere order so the effect of that one move can be compared on its own."
+      ],
+      "sequence": [
+        "general-prologue",
+        "knight",
+        "miller",
+        "reeve",
+        "cook",
+        "man-of-law",
+        "shipman",
+        "prioress",
+        "sir-thopas",
+        "melibee",
+        "monk",
+        "nuns-priest",
+        "wife-of-bath",
+        "friar",
+        "summoner",
+        "clerk",
+        "merchant",
+        "squire",
+        "franklin",
+        "physician",
+        "pardoner",
+        "second-nun",
+        "canons-yeoman",
+        "manciple",
+        "parson",
+        "retraction"
+      ],
+      "additions": []
+    },
+    {
       "id": "hengwrt",
       "name": "Hengwrt Manuscript (as bound)",
       "witness_or_editor": "National Library of Wales MS Peniarth 392D (Hg)",
@@ -562,6 +614,11 @@
       "source_ids": ["benson-1987", "manly-rickert-1940", "furnivall-1869"],
       "rationale": "Earliest surviving witness, copied by Adam Pinkhurst. Omits the Canon's Yeoman's Tale and lacks the Retraction due to lost final leaves; separates the Marriage Group and dislocates Monk, Nun's Priest, and Manciple into the middle.",
       "notes": "Binds the Squire -> Merchant -> Franklin sequence and places Second Nun between Franklin and Clerk.",
+      "uncertain": [
+        "The manuscript date is given as c. 1400-1410; published datings vary.",
+        "The identification of the Hengwrt scribe as Adam Pinkhurst is a scholarly proposal (Mooney 2006) that has been disputed; it is not settled fact.",
+        "Hengwrt's final leaves are lost and the Parson's Tale breaks off, so whether the Retraction was ever copied in Hengwrt cannot be determined."
+      ],
       "sequence": [
         "general-prologue",
         "knight",
@@ -599,6 +656,9 @@
       "source_ids": ["manly-rickert-1940", "benson-1987"],
       "rationale": "Reconstructs the order of Hengwrt before quires containing Monk, Nun's Priest, and Manciple were misbound into the middle of the manuscript.",
       "notes": "Restores Monk and Nun's Priest after Melibee and Manciple before Parson while retaining Hengwrt's earlier placement of Wife of Bath (III) before Man of Law (II) and Squire-Merchant-Franklin.",
+      "uncertain": [
+        "The sequence follows the published account of Manly and Rickert's presumed original Hengwrt order; it was not re-checked against the cited pages of their vol. II when this catalogue was compiled."
+      ],
       "sequence": [
         "general-prologue",
         "knight",
@@ -636,6 +696,10 @@
       "source_ids": ["benson-1987", "furnivall-1869", "manly-rickert-1940"],
       "rationale": "Early anomalous manuscript arrangement placing Fragment VIII (Second Nun and Canon's Yeoman) before Fragment VI (Physician and Pardoner), and inserting the non-Chaucerian Tale of Gamelyn after the unfinished Cook's Tale.",
       "notes": "Follows Ellesmere for Fragments I-V and VII-X while reversing VI and VIII.",
+      "uncertain": [
+        "The placement of Fragment VIII (Second Nun, Canon's Yeoman) before Fragment VI (Physician, Pardoner) was not verified against the manuscript or a printed collation when this catalogue was compiled.",
+        "The manuscript is dated only as early fifteenth century."
+      ],
       "sequence": [
         "general-prologue",
         "knight",

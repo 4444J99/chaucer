@@ -73,6 +73,7 @@ chaucer practice-sheet corpus/chaucer_gp_skeat.txt --start GP.1 --count 12 -o co
 chaucer compare-orders --orders ellesmere bradshaw-skeat hengwrt
 chaucer compare-orders --theme marriage-group --format json
 chaucer compare-orders --format html -o corpus/canterbury_tale_orders.html
+chaucer tale-order ellesmere bradshaw-skeat
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 pytest && ruff check . && ruff format --check .
 ```
@@ -151,18 +152,41 @@ test verifies it matches a fresh render. Add witnesses only with a source and lo
 ### Scholarly tale orders and filters
 
 `src/chaucer/data/tale_orders.json` catalogues all 26 surviving *Canterbury Tales* works (General
-Prologue, 24 tales, and Retraction), 10 unassigned General Prologue pilgrims, and 5 sourced
-witness/editorial orders: Ellesmere / Tyrwhitt / Riverside (`ellesmere`), Bradshaw / Chaucer Society
-/ Skeat (`bradshaw-skeat`), Hengwrt as bound (`hengwrt`), Manly & Rickert's reconstructed Hengwrt
-(`hengwrt-reconstructed`), and Harley MS 7334 (`harley-7334`).
+Prologue, 24 tales, and Retraction), 10 unassigned General Prologue pilgrims, and 6 orders:
+Ellesmere / Tyrwhitt / Riverside (`ellesmere`), Bradshaw / Chaucer Society / Skeat
+(`bradshaw-skeat`), the Bradshaw shift applied alone to Ellesmere (`bradshaw-shift`, kind `derived`),
+Hengwrt as bound (`hengwrt`), Manly & Rickert's reconstructed Hengwrt (`hengwrt-reconstructed`),
+and Harley MS 7334 (`harley-7334`). Orders and sources carry an optional `uncertain` list: claims
+that were not verified (page numbers, datings, attributions) are recorded there instead of
+being stated as fact.
 
 `chaucer compare-orders` runs those orders in parallel, checks Kent roadside references
 (`Southwark` → `Deptford / Greenwich` → `Rochester` → `Sittingbourne` → `Boughton-under-Blee` →
 `Bobbe-up-and-doun`) for geographic monotonicity, computes Kendall tau and rank shifts between
 every pair, and supports both linguistic filter-sets (`--form`, `--verse-form`, `--linguistic`) and
 narrative filter-sets (`--kind`, `--genre`, `--completion`, `--theme`, `--roadside-only`).
-`corpus/canterbury_tale_orders.html` is the self-contained comparison page for all five orders; a
+`corpus/canterbury_tale_orders.html` is the self-contained comparison page for all six orders; a
 test verifies it matches a fresh render.
+
+#### Print one order, or diff two
+
+```sh
+chaucer tale-order                                   # list order ids, kinds and names
+chaucer tale-order hengwrt                           # citations, notes, uncertainty, fragment runs
+chaucer tale-order ellesmere bradshaw-skeat          # exactly where the two differ
+chaucer tale-order ellesmere hengwrt --group-by group --format json
+```
+
+With one id, `tale-order` prints the order's citations (each with any `uncertain` note), what
+distinguishes it, and its works as consecutive runs of Ellesmere fragments (`--group-by fragment`,
+the default) or Chaucer Society groups (`--group-by group`). A witness that splits a fragment shows
+it more than once: Hengwrt has Fragment VII twice.
+
+With two ids, it lists works present in only one order, cuts the shared works into blocks that are
+adjacent and in the same sequence in both, keeps the largest number of works in their relative order,
+and reports every other block as moved, with its positions and the work before it in each order.
+`ellesmere` vs `bradshaw-skeat` moves exactly two blocks: Fragment VI (Physician, Pardoner) and
+Fragment VII (Shipman to Nun's Priest). `ellesmere` vs `bradshaw-shift` moves only Fragment VII.
 
 ## corpus/
 
@@ -177,7 +201,7 @@ Source URL, commit, checksum and retrieval date are in the packaged manifest und
 | `chaucer_gp_skeat.triage.json` | Deterministic `triage-corpus` ranking for that file |
 | `chaucer_gp_skeat.practice.html` | `practice-sheet` for GP.1–GP.12 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
-| `canterbury_tale_orders.html` | Self-contained parallel comparison of five sourced scholarly tale orders |
+| `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
 
 ## scripts/
 
