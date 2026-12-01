@@ -1,6 +1,6 @@
 """Command line: transcribe, scan, corpus ingest/failure causes/triage/render, practice-sheet,
 manifest, tale orders, apparatus, variant readings, passage validation, reconstruction,
-glossary, and sources and analogues of the tales."""
+glossary, sources and analogues of the tales, and rhyme index."""
 
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ from . import practice as practice_mod
 from . import reader as reader_mod
 from . import reconstruct as reconstruct_mod
 from . import render as render_mod
+from . import rhyme as rhyme_mod
 from . import sources as sources_mod
 from . import speech as speech_mod
 from . import triage as triage_mod
@@ -786,6 +787,82 @@ def _cmd_pilgrim_evidence(args: argparse.Namespace) -> int:
     return 0
 
 
+def _rhyme_index(paths: list[str], lexicon: str | None) -> dict:
+    texts = []
+    for p in paths:
+        path = Path(p)
+        stem = reader_mod.STEMS.get(path.stem, path.stem)
+        texts.append((stem, corpus_mod.parse_corpus(path.read_bytes(), path.stem)))
+    return rhyme_mod.build(texts, _load_lexicon(lexicon))
+
+
+def _rhyme_titles(paths: list[str]) -> dict[str, str]:
+    out = {}
+    for p in paths:
+        stem = Path(p).stem
+        out[reader_mod.STEMS.get(stem, stem)] = reader_mod.TITLES.get(stem, stem)
+    return out
+
+
+def _cmd_rhyme_index(args: argparse.Namespace) -> int:
+    try:
+        index = _rhyme_index(args.paths, args.lexicon)
+        out = Path(args.output)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "rhyme_index.json").write_text(rhyme_mod.dumps(index), "utf-8")
+        page = rhyme_mod.render_html(index, _rhyme_titles(args.paths))
+        (out / "index.html").write_text(page, "utf-8")
+    except (OSError, ValueError) as exc:
+        print(f"rhyme-index: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    s = index["summary"]["all"]
+    c = index["lexicon_check"]["counts"]
+    print(
+        f"{s['pairs']} rhyme pairs, {s['sounds']} sounds: {s['feminine']} feminine, "
+        f"{s['masculine']} masculine, {s['e_dependent']} rhyme only with a final -e read the "
+        f"other way, {s['no_ipa_rhyme']} not matched by the transcription; lexicon final -e: "
+        f"{c['agrees']} agree, {c['conflicts']} conflict, {c['no rhyme evidence']} untested",
+        file=sys.stderr,
+    )
+    return 0
+
+
+def _cmd_rhymes(args: argparse.Namespace) -> int:
+    try:
+        index = _rhyme_index(args.corpus, args.lexicon)
+    except (OSError, ValueError) as exc:
+        print(f"rhymes: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    status = 0
+    found = []
+    for word in args.words:
+        entry = rhyme_mod.lookup(index, word)
+        if entry is None:
+            print(f"{word}: not a rhyme word in the corpus", file=sys.stderr)
+            status = 1
+        else:
+            found.append(entry)
+    if args.format == "json":
+        sys.stdout.write(json.dumps(found, ensure_ascii=False, indent=1) + "\n")
+    else:
+        sys.stdout.write("".join(rhyme_mod.format_lookup(e) for e in found))
+    return status
+
+
+def _cmd_rhyme_evidence(args: argparse.Namespace) -> int:
+    try:
+        index = _rhyme_index(args.corpus, args.lexicon)
+    except (OSError, ValueError) as exc:
+        print(f"rhyme-evidence: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    check = index["lexicon_check"]
+    if args.format == "json":
+        sys.stdout.write(json.dumps(check, ensure_ascii=False, indent=1) + "\n")
+    else:
+        sys.stdout.write(rhyme_mod.format_check(check))
+    return 0
+
+
 def _cmd_speak(args: argparse.Namespace) -> int:
     try:
         Path(args.output).write_bytes(speech_mod.speak(args.text, _load_lexicon(args.lexicon)))
@@ -1163,6 +1240,37 @@ def build_parser() -> argparse.ArgumentParser:
     pe.add_argument("--format", choices=["text", "json"], default="text")
     pe.add_argument("--output", "-o", help="write output here instead of stdout")
     pe.set_defaults(func=_cmd_pilgrim_evidence)
+
+    ri = sub.add_parser(
+        "rhyme-index",
+        help="every rhyme pair grouped by rhyme sound, with final -e evidence: JSON and HTML",
+    )
+    ri.add_argument(
+        "paths", nargs="*", default=corpora, help="corpus files (default: every committed text)"
+    )
+    ri.add_argument("--output", "-o", default="corpus/rhyme", help="output directory")
+    ri.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    ri.set_defaults(func=_cmd_rhyme_index)
+
+    rw = sub.add_parser("rhymes", help="look up words: rhyme sound, pairs and final -e evidence")
+    rw.add_argument("words", nargs="+")
+    rw.add_argument(
+        "--corpus", nargs="+", default=corpora, help="corpus files (default: every committed text)"
+    )
+    rw.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    rw.add_argument("--format", choices=["text", "json"], default="text")
+    rw.set_defaults(func=_cmd_rhymes)
+
+    re_ = sub.add_parser(
+        "rhyme-evidence",
+        help="check the lexicon's final -e decisions against the rhymes, with line references",
+    )
+    re_.add_argument(
+        "--corpus", nargs="+", default=corpora, help="corpus files (default: every committed text)"
+    )
+    re_.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    re_.add_argument("--format", choices=["text", "json"], default="text")
+    re_.set_defaults(func=_cmd_rhyme_evidence)
 
     sp = sub.add_parser(
         "speak", help="render one line to a WAV file (mechanical formant approximation)"
