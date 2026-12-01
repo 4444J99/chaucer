@@ -1,4 +1,240 @@
 {
+  "causes": {
+    "broken_backed": {
+      "count": 0,
+      "description": "broken-backed line: unstressed syllable missing at the caesura (valid)",
+      "recognised": true,
+      "refs": []
+    },
+    "elision": {
+      "count": 71,
+      "description": "an elision or syncope not applied by the validator",
+      "recognised": false,
+      "refs": [
+        "GP.57",
+        "GP.61",
+        "GP.67",
+        "GP.107",
+        "GP.110",
+        "GP.130",
+        "GP.136",
+        "GP.166",
+        "GP.168",
+        "GP.180",
+        "GP.184",
+        "GP.190",
+        "GP.193",
+        "GP.198",
+        "GP.207",
+        "GP.208",
+        "GP.210",
+        "GP.212",
+        "GP.216",
+        "GP.224",
+        "GP.229",
+        "GP.237",
+        "GP.240",
+        "GP.241",
+        "GP.245",
+        "GP.249",
+        "GP.282",
+        "GP.290",
+        "GP.291",
+        "GP.293",
+        "GP.296",
+        "GP.313",
+        "GP.321",
+        "GP.349",
+        "GP.350",
+        "GP.363",
+        "GP.396",
+        "GP.400",
+        "GP.403",
+        "GP.406",
+        "GP.419",
+        "GP.450",
+        "GP.464",
+        "GP.491",
+        "GP.513",
+        "GP.514",
+        "GP.525",
+        "GP.530",
+        "GP.547",
+        "GP.579",
+        "GP.600",
+        "GP.603",
+        "GP.626",
+        "GP.630",
+        "GP.650",
+        "GP.654",
+        "GP.657",
+        "GP.658",
+        "GP.705",
+        "GP.709",
+        "GP.710",
+        "GP.714",
+        "GP.724",
+        "GP.733",
+        "GP.734",
+        "GP.743",
+        "GP.764",
+        "GP.782",
+        "GP.795",
+        "GP.796",
+        "GP.841"
+      ]
+    },
+    "final_e": {
+      "count": 71,
+      "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
+      "recognised": false,
+      "refs": [
+        "GP.35",
+        "GP.40",
+        "GP.52",
+        "GP.70",
+        "GP.83",
+        "GP.93",
+        "GP.98",
+        "GP.102",
+        "GP.132",
+        "GP.148",
+        "GP.174",
+        "GP.197",
+        "GP.253",
+        "GP.258",
+        "GP.260",
+        "GP.276",
+        "GP.303",
+        "GP.341",
+        "GP.343",
+        "GP.354",
+        "GP.380",
+        "GP.386",
+        "GP.394",
+        "GP.401",
+        "GP.407",
+        "GP.428",
+        "GP.438",
+        "GP.449",
+        "GP.451",
+        "GP.454",
+        "GP.460",
+        "GP.474",
+        "GP.481",
+        "GP.494",
+        "GP.506",
+        "GP.507",
+        "GP.510",
+        "GP.524",
+        "GP.534",
+        "GP.537",
+        "GP.550",
+        "GP.565",
+        "GP.567",
+        "GP.586",
+        "GP.587",
+        "GP.602",
+        "GP.616",
+        "GP.629",
+        "GP.632",
+        "GP.636",
+        "GP.637",
+        "GP.648",
+        "GP.656",
+        "GP.672",
+        "GP.675",
+        "GP.683",
+        "GP.684",
+        "GP.687",
+        "GP.703",
+        "GP.706",
+        "GP.719",
+        "GP.742",
+        "GP.751",
+        "GP.774",
+        "GP.775",
+        "GP.802",
+        "GP.825",
+        "GP.831",
+        "GP.834",
+        "GP.837",
+        "GP.853"
+      ]
+    },
+    "headless": {
+      "count": 2,
+      "description": "headless line: first unstressed syllable missing (valid)",
+      "recognised": true,
+      "refs": [
+        "GP.294",
+        "GP.391"
+      ]
+    },
+    "irregular": {
+      "count": 4,
+      "description": "genuinely irregular: no small set of changes makes it scan",
+      "recognised": false,
+      "refs": [
+        "GP.281",
+        "GP.430",
+        "GP.662",
+        "GP.829"
+      ]
+    },
+    "lexicon": {
+      "count": 35,
+      "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
+      "recognised": false,
+      "refs": [
+        "GP.15",
+        "GP.16",
+        "GP.22",
+        "GP.76",
+        "GP.77",
+        "GP.96",
+        "GP.120",
+        "GP.196",
+        "GP.215",
+        "GP.314",
+        "GP.322",
+        "GP.324",
+        "GP.392",
+        "GP.398",
+        "GP.399",
+        "GP.425",
+        "GP.426",
+        "GP.433",
+        "GP.435",
+        "GP.453",
+        "GP.463",
+        "GP.465",
+        "GP.466",
+        "GP.475",
+        "GP.493",
+        "GP.560",
+        "GP.642",
+        "GP.646",
+        "GP.680",
+        "GP.698",
+        "GP.792",
+        "GP.801",
+        "GP.805",
+        "GP.814",
+        "GP.839"
+      ]
+    },
+    "variant": {
+      "count": 3,
+      "description": "a likely scribal or editorial variant",
+      "recognised": false,
+      "refs": [
+        "GP.84",
+        "GP.252c",
+        "GP.340"
+      ]
+    }
+  },
   "lines": [
     {
       "kind": "feminine",
@@ -113,6 +349,26 @@
       "text": "To ferne halwes, couthe in sondry londes;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -123,6 +379,26 @@
       "text": "And specially, from every shires ende"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Engelond': proper name with no lexicon entry; its count varies"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Engelond': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Engelond",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -173,6 +449,24 @@
       "text": "Redy to wenden on my pilgrimage"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Caunterbury': proper name with no lexicon entry; its count varies"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Caunterbury': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Caunterbury",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -279,6 +573,26 @@
       "text": "To take our wey, ther as I yow devyse."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'have' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -321,6 +635,26 @@
       "text": "Of ech of hem, so as it semed me,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'whiche' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'whiche' unsounded",
+            "kind": "unsound_final_e",
+            "word": "whiche",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -419,6 +753,24 @@
       "text": "At Alisaundre he was, whan it was wonne;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'ofte' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'ofte' unsounded",
+            "kind": "unsound_final_e",
+            "word": "ofte",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -461,6 +813,26 @@
       "text": "In Gernade at the sege eek hadde he be"
     },
     {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'Belmarye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'Belmarye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "Belmarye",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -495,6 +867,24 @@
       "text": "At many a noble aryve hadde he be."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'batailles'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'batailles'",
+            "kind": "syncope",
+            "word": "batailles",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -545,6 +935,24 @@
       "text": "Ageyn another hethen in Turkye:"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'sovereyn'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'sovereyn'",
+            "kind": "syncope",
+            "word": "sovereyn",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -571,6 +979,26 @@
       "text": "And of his port as meke as is a mayde."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'vileinye' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'vileinye' unsounded",
+            "kind": "unsound_final_e",
+            "word": "vileinye",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -621,6 +1049,26 @@
       "text": "Of fustian he wered a gipoun"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'habergeoun': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'habergeoun': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "habergeoun",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -631,6 +1079,26 @@
       "text": "Al bismotered with his habergeoun;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'viage': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'viage': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "viage",
+            "word_index": 8
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -681,6 +1149,26 @@
       "text": "Of twenty yeer of age he was, I gesse."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'evene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'evene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "evene",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -691,6 +1179,19 @@
       "text": "Of his stature he was of evene lengthe,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "variant",
+        "evidence": [
+          "GP.84-greet-of-strengthe: E, Hn read 'of greet' for 'greet of strengthe', which scans",
+          "GP.84-greet-of-strengthe: Cm read 'of gret' for 'greet of strengthe', which scans",
+          "GP.84-greet-of-strengthe: rest read 'gret of' for 'greet of strengthe', which scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -765,6 +1266,26 @@
       "text": "He was as fresh as is the month of May."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'goune' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'goune' unsounded",
+            "kind": "unsound_final_e",
+            "word": "goune",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -791,6 +1312,24 @@
       "text": "He coude songes make and wel endyte,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iuste': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iuste': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iuste",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -809,6 +1348,24 @@
       "text": "So hote he lovede, that by nightertale"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'namore' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'namore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "namore",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -843,6 +1400,24 @@
       "text": "A YEMAN hadde he, and servaunts namo"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'tyme' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'tyme' unsounded",
+            "kind": "unsound_final_e",
+            "word": "tyme",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -885,6 +1460,24 @@
       "text": "(Wel coude he dresse his takel yemanly:"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'arwes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'arwes'",
+            "kind": "syncope",
+            "word": "arwes",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -911,6 +1504,26 @@
       "text": "A not-heed hadde he, with a broun visage."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'the' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "the",
+            "word_index": 7
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -993,6 +1606,24 @@
       "text": "That of hir smyling was ful simple and coy;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'sëynt': Skeat's diaeresis marks a vowel the rules do not sound"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": 1,
+            "detail": "'sëynt': Skeat's diaeresis marks a vowel the rules do not sound",
+            "kind": "diaeresis",
+            "word": "sëynt",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1075,6 +1706,35 @@
       "text": "Ne wette hir fingres in hir sauce depe."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'carie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+          "leave the final -e of 'coude' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'carie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "carie",
+            "word_index": 3
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'coude' unsounded",
+            "kind": "unsound_final_e",
+            "word": "coude",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1093,6 +1753,24 @@
       "text": "That no drope ne fille up-on hir brest."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'curteisye' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'curteisye' unsounded",
+            "kind": "unsound_final_e",
+            "word": "curteisye",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1127,6 +1805,26 @@
       "text": "Of grece, whan she dronken hadde hir draughte."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'semely' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'semely' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "semely",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1225,6 +1923,24 @@
       "text": "With rosted flesh, or milk and wastel-breed."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sore' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sore",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1371,6 +2087,26 @@
       "text": "A MONK ther was, a fair for the maistrye,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'venerye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'venerye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "venerye",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1389,6 +2125,24 @@
       "text": "A manly man, to been an abbot able."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'many' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1439,6 +2193,24 @@
       "text": "The reule of seint Maure or of seint Beneit,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'cause' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'cause' unsounded",
+            "kind": "unsound_final_e",
+            "word": "cause",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1489,6 +2261,24 @@
       "text": "Ne that a monk, whan he is cloisterlees,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'lykned'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'lykned'",
+            "kind": "syncope",
+            "word": "lykned",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1523,6 +2313,24 @@
       "text": "And I seyde, his opinioun was good."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'studie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'studie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "studie",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1573,6 +2381,33 @@
       "text": "Therfore he was a pricasour aright;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'Grehoundes'",
+          "syncopate an unstressed syllable of 'fowel'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'Grehoundes'",
+            "kind": "syncope",
+            "word": "Grehoundes",
+            "word_index": 0
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'fowel'",
+            "kind": "syncope",
+            "word": "fowel",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1599,6 +2434,24 @@
       "text": "Was al his lust, for no cost wolde he spare."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'sleves'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'sleves'",
+            "kind": "syncope",
+            "word": "sleves",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1625,6 +2478,24 @@
       "text": "And, for to festne his hood under his chin,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'curious': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'curious': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "curious",
+            "word_index": 7
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1635,6 +2506,35 @@
       "text": "He hadde of gold y-wroght a curious pin:"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'love' unsounded",
+          "leave the final -e of 'ende' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'love' unsounded",
+            "kind": "unsound_final_e",
+            "word": "love",
+            "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'ende' unsounded",
+            "kind": "unsound_final_e",
+            "word": "ende",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1645,6 +2545,24 @@
       "text": "A love-knotte in the gretter ende ther was."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'balled'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'balled'",
+            "kind": "syncope",
+            "word": "balled",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1719,6 +2637,24 @@
       "text": "A fat swan loved he best of any roost."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'berye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'berye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "berye",
+            "word_index": 8
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1729,6 +2665,35 @@
       "text": "His palfrey was as broun as is a berye."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'merye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+          "leave the final -e of 'FRERE' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'merye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "merye",
+            "word_index": 8
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'FRERE' unsounded",
+            "kind": "unsound_final_e",
+            "word": "FRERE",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1747,6 +2712,26 @@
       "text": "A limitour, a ful solempne man."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'the' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "the",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1765,6 +2750,27 @@
       "text": "So muche of daliaunce and fair langage."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'many' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1791,6 +2797,35 @@
       "text": "Un-to his ordre he was a noble post."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'famulier': the rules split a vowel sequence into two syllables",
+          "syncopate an unstressed syllable of 'biloved'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'famulier': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "famulier",
+            "word_index": 4
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'biloved'",
+            "kind": "syncope",
+            "word": "biloved",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1801,6 +2836,24 @@
       "text": "Ful wel biloved and famulier was he"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'frankeleyns'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'frankeleyns'",
+            "kind": "syncope",
+            "word": "frankeleyns",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1867,6 +2920,26 @@
       "text": "He was an esy man to yeve penaunce"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1909,6 +2982,24 @@
       "text": "He wiste that a man was repentaunt."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'many' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -1975,6 +3066,24 @@
       "text": "Wel coude he singe and pleyen on a rote."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'yeddinges'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'yeddinges'",
+            "kind": "syncope",
+            "word": "yeddinges",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2001,6 +3110,24 @@
       "text": "Ther-to he strong was as a champioun."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'tavernes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'tavernes'",
+            "kind": "syncope",
+            "word": "tavernes",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2011,6 +3138,24 @@
       "text": "He knew the tavernes wel in every toun,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'everich'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'everich'",
+            "kind": "syncope",
+            "word": "everich",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2045,6 +3190,26 @@
       "text": "Acorded nat, as by his facultee,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'To' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'To' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "To",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2079,6 +3244,24 @@
       "text": "But al with riche and sellers of vitaille."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'over'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'over'",
+            "kind": "syncope",
+            "word": "over",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2121,6 +3304,17 @@
       "text": "[And yaf a certeyn ferme for the graunt;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "variant",
+        "evidence": [
+          "Skeat prints part of the line in square brackets (editorial)"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2131,6 +3325,24 @@
       "text": "Noon of his bretheren cam ther in his haunt;]"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "sound the final -e of 'widwe' (elided before h by the rules)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": 1,
+            "detail": "sound the final -e of 'widwe' (elided before h by the rules)",
+            "kind": "sound_final_e",
+            "word": "widwe",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2173,6 +3385,26 @@
       "text": "And rage he coude, as it were right a whelpe."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'love' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'love' unsounded",
+            "kind": "unsound_final_e",
+            "word": "love",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2191,6 +3423,24 @@
       "text": "For there he was nat lyk a cloisterer,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'povre' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'povre' unsounded",
+            "kind": "unsound_final_e",
+            "word": "povre",
+            "word_index": 7
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2321,6 +3571,24 @@
       "text": "Souninge alway thencrees of his winning."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'wolde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'wolde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "wolde",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2363,6 +3631,15 @@
       "text": "Ther wiste no wight that he was in dette,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2373,6 +3650,24 @@
       "text": "So estatly was he of his governaunce,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'bargaynes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'bargaynes'",
+            "kind": "syncope",
+            "word": "bargaynes",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2439,6 +3734,24 @@
       "text": "But loked holwe, and ther-to soberly."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'overest'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'overest'",
+            "kind": "syncope",
+            "word": "overest",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2449,6 +3762,24 @@
       "text": "Ful thredbar was his overest courtepy;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'geten'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'geten'",
+            "kind": "syncope",
+            "word": "geten",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2467,6 +3798,24 @@
       "text": "Ne was so worldly for to have offyce."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'lever'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'lever'",
+            "kind": "syncope",
+            "word": "lever",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2477,6 +3826,16 @@
       "text": "For him was lever have at his beddes heed"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "headless",
+        "evidence": [
+          "nine syllables opening on the stressed first syllable of 'Twenty'"
+        ],
+        "note": "Valid: a headless line (nine syllables, the first foot lacking its unstressed syllable), a recognised Chaucerian variant; the validator counts only 10 or feminine 11.",
+        "recognised": true,
+        "repairs": []
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2495,6 +3854,24 @@
       "text": "Of Aristotle and his philosophye,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'sautrye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'sautrye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "sautrye",
+            "word_index": 7
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2553,6 +3930,24 @@
       "text": "Of hem that yaf him wher-with to scoleye."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'studie' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'studie' unsounded",
+            "kind": "unsound_final_e",
+            "word": "studie",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2635,6 +4030,24 @@
       "text": "Discreet he was, and of greet reverence:"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'semed'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'semed'",
+            "kind": "syncope",
+            "word": "semed",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2645,6 +4058,26 @@
       "text": "He semed swich, his wordes weren so wyse."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iustyce': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iustyce': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iustyce",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2703,6 +4136,24 @@
       "text": "His purchasing mighte nat been infect."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'bisy' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'bisy' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "bisy",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2713,6 +4164,26 @@
       "text": "No-wher so bisy a man as he ther nas,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'bisier': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'bisier': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "bisier",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2731,6 +4202,24 @@
       "text": "In termes hadde he caas and domes alle,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'William': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'William': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "William",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2861,6 +4350,17 @@
       "text": "An housholdere, and that a greet, was he;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "variant",
+        "evidence": [
+          "GP.340-he-was: Riverside prints 'Seint Julian he was in his contree.', which scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2871,6 +4371,26 @@
       "text": "Seint Iulian he was in his contree."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'ale' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'ale' unsounded",
+            "kind": "unsound_final_e",
+            "word": "ale",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2889,6 +4409,35 @@
       "text": "A bettre envyned man was no-wher noon."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'oute' unsounded",
+          "leave the final -e of 'bake' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'oute' unsounded",
+            "kind": "unsound_final_e",
+            "word": "oute",
+            "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'bake' unsounded",
+            "kind": "unsound_final_e",
+            "word": "bake",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2939,6 +4488,24 @@
       "text": "So chaunged he his mete and his soper."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'many' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2949,6 +4516,33 @@
       "text": "Ful many a fat partrich hadde he in mewe,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'many' before the next word's vowel or weak h",
+          "elide the vowel of 'many' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 1
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -2983,6 +4577,26 @@
       "text": "His table dormant in his halle alway"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'longe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'longe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "longe",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3057,6 +4671,24 @@
       "text": "A WEBBE, a DYERE, and a TAPICER,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'clothed'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'clothed'",
+            "kind": "syncope",
+            "word": "clothed",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3195,6 +4827,26 @@
       "text": "A COOK they hadde with hem for the nones,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'boille' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'boille' unsounded",
+            "kind": "unsound_final_e",
+            "word": "boille",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3245,6 +4897,24 @@
       "text": "But greet harm was it, as it thoughte me,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "sound the final -e of 'hadde' (elided before h by the rules)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": 1,
+            "detail": "sound the final -e of 'hadde' (elided before h by the rules)",
+            "kind": "sound_final_e",
+            "word": "hadde",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3287,6 +4957,16 @@
       "text": "He rood up-on a rouncy, as he couthe,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "headless",
+        "evidence": [
+          "nine syllables whose stresses fit /x/x/x/x/ from 'In'"
+        ],
+        "note": "Valid: a headless line (nine syllables, the first foot lacking its unstressed syllable), a recognised Chaucerian variant; the validator counts only 10 or feminine 11.",
+        "recognised": true,
+        "repairs": []
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3297,6 +4977,36 @@
       "text": "In a gowne of falding to the knee."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'laas': the rules split a vowel sequence into two syllables",
+          "leave the final -e of 'daggere' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'laas': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "laas",
+            "word_index": 5
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'daggere' unsounded",
+            "kind": "unsound_final_e",
+            "word": "daggere",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3315,6 +5025,26 @@
       "text": "Aboute his nekke under his arm adoun."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'hote' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'hote' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hote",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3333,6 +5063,24 @@
       "text": "And, certeinly, he was a good felawe."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'many' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3351,6 +5099,26 @@
       "text": "From Burdeux-ward, whyl that the chapman sleep."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'conscience': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'conscience': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "conscience",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3361,6 +5129,27 @@
       "text": "Of nyce conscience took he no keep."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'hyer': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'hyer': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "hyer",
+            "word_index": 7
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3371,6 +5160,24 @@
       "text": "If that he faught, and hadde the hyer hond,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3381,6 +5188,26 @@
       "text": "By water he sente hem hoom to every lond."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'rekene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'rekene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "rekene",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3399,6 +5226,24 @@
       "text": "His stremes and his daungers him bisydes,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'lodemenage'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'lodemenage'",
+            "kind": "syncope",
+            "word": "lodemenage",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3425,6 +5270,24 @@
       "text": "Hardy he was, and wys to undertake;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'many' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3435,6 +5298,35 @@
       "text": "With many a tempest hadde his berd been shake."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'alle' unsounded",
+          "syncopate an unstressed syllable of 'havenes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'alle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "alle",
+            "word_index": 3
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'havenes'",
+            "kind": "syncope",
+            "word": "havenes",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3533,6 +5425,24 @@
       "text": "Of his images for his pacient."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'maladye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'maladye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "maladye",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3583,6 +5493,26 @@
       "text": "Anon he yaf the seke man his bote."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'apothecaries': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'apothecaries': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "apothecaries",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3593,6 +5523,26 @@
       "text": "Ful redy hadde he his apothecaries,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'letuaries': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'letuaries': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "letuaries",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3611,6 +5561,24 @@
       "text": "For ech of hem made other for to winne;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'frendschipe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'frendschipe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "frendschipe",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3629,6 +5597,15 @@
       "text": "Wel knew he the olde Esculapius,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "9 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3655,6 +5632,26 @@
       "text": "Serapion, Razis, and Avicen;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Damascien': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Damascien': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "Damascien",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3673,6 +5670,26 @@
       "text": "Bernard, and Gatesden, and Gilbertyn."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'diete': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'diete': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "diete",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3699,6 +5716,26 @@
       "text": "But of greet norissing and digestible."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'studie' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'studie' unsounded",
+            "kind": "unsound_final_e",
+            "word": "studie",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3789,6 +5826,24 @@
       "text": "She passed hem of Ypres and of Gaunt."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'parisshe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'parisshe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "parisshe",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3799,6 +5854,26 @@
       "text": "In al the parisshe wyf ne was ther noon"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'the' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "the",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3809,6 +5884,24 @@
       "text": "That to the offring bifore hir sholde goon;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'dide' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'dide' unsounded",
+            "kind": "unsound_final_e",
+            "word": "dide",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3827,6 +5920,26 @@
       "text": "That she was out of alle charitee."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'coverchiefs': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'coverchiefs': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "coverchiefs",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3837,6 +5950,26 @@
       "text": "Hir coverchiefs ful fyne were of ground;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'dorste' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'dorste' unsounded",
+            "kind": "unsound_final_e",
+            "word": "dorste",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3887,6 +6020,35 @@
       "text": "She was a worthy womman al hir lyve,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'chirche' unsounded",
+          "leave the final -e of 'dore' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'chirche' unsounded",
+            "kind": "unsound_final_e",
+            "word": "chirche",
+            "word_index": 2
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'dore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "dore",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3913,6 +6075,36 @@
       "text": "But therof nedeth nat to speke as nouthe."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'thryes': the rules split a vowel sequence into two syllables",
+          "'Ierusalem': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'thryes': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "thryes",
+            "word_index": 1
+          },
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Ierusalem': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Ierusalem",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3923,6 +6115,26 @@
       "text": "And thryes hadde she been at Ierusalem;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'many' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3933,6 +6145,26 @@
       "text": "She hadde passed many a straunge streem;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Boloigne': proper name with no lexicon entry; its count varies"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Boloigne': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Boloigne",
+            "word_index": 7
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -3943,6 +6175,24 @@
       "text": "At Rome she hadde been, and at Boloigne,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iame",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4009,6 +6259,24 @@
       "text": "And on hir feet a paire of spores sharpe."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'coude' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'coude' unsounded",
+            "kind": "unsound_final_e",
+            "word": "coude",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4019,6 +6287,36 @@
       "text": "In felawschip wel coude she laughe and carpe."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'remedyes': the rules split a vowel sequence into two syllables",
+          "leave the final -e of 'love' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'remedyes': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "remedyes",
+            "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'love' unsounded",
+            "kind": "unsound_final_e",
+            "word": "love",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4069,6 +6367,26 @@
       "text": "He was also a lerned man, a clerk,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'wolde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'wolde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "wolde",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4151,6 +6469,24 @@
       "text": "He coude in litel thing han suffisaunce."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'houses'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'houses'",
+            "kind": "syncope",
+            "word": "houses",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4169,6 +6505,26 @@
       "text": "But he ne lafte nat, for reyn ne thonder,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'meschief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'meschief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "meschief",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4179,6 +6535,24 @@
       "text": "In siknes nor in meschief, to visyte"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'parisshe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'parisshe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "parisshe",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4277,6 +6651,24 @@
       "text": "Wel oghte a preest ensample for to yive,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'clennesse' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'clennesse' unsounded",
+            "kind": "unsound_final_e",
+            "word": "clennesse",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4287,6 +6679,26 @@
       "text": "By his clennesse, how that his sheep shold live."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sette' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sette' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sette",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4313,6 +6725,26 @@
       "text": "And ran to London, un-to sëynt Poules,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'chaunterie' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'chaunterie' unsounded",
+            "kind": "unsound_final_e",
+            "word": "chaunterie",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4339,6 +6771,24 @@
       "text": "But dwelte at hoom, and kepte wel his folde,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'miscarie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'miscarie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "miscarie",
+            "word_index": 8
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4349,6 +6799,24 @@
       "text": "So that the wolf ne made it nat miscarie;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'mercenarie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'mercenarie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "mercenarie",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4431,6 +6899,35 @@
       "text": "Him wolde he snibben sharply for the nones."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'bettre' unsounded",
+          "leave the final -e of 'trowe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'bettre' unsounded",
+            "kind": "unsound_final_e",
+            "word": "bettre",
+            "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'trowe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "trowe",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4441,6 +6938,24 @@
       "text": "A bettre preest, I trowe that nowher noon is."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'wayted'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'wayted'",
+            "kind": "syncope",
+            "word": "wayted",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4483,6 +6998,24 @@
       "text": "With him ther was a PLOWMAN, was his brother,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'many' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "many",
+            "word_index": 7
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4517,6 +7050,26 @@
       "text": "God loved he best with al his hole herte"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'alle' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'alle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "alle",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4543,6 +7096,26 @@
       "text": "He wolde thresshe, and ther-to dyke and delve,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sake' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sake' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sake",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4625,6 +7198,24 @@
       "text": "Ful big he was of braun, and eek of bones;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'proved'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'proved'",
+            "kind": "syncope",
+            "word": "proved",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4651,6 +7242,33 @@
       "text": "He was short-sholdred, brood, a thikke knarre,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'dore' unsounded",
+          "leave the final -e of 'nolde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'dore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "dore",
+            "word_index": 3
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'nolde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "nolde",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4733,6 +7351,35 @@
       "text": "His mouth as greet was as a greet forneys."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Ianglere': Skeat's initial I for J is read by the rules as a vowel syllable",
+          "'goliardeys': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Ianglere': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Ianglere",
+            "word_index": 3
+          },
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'goliardeys': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "goliardeys",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4775,6 +7422,26 @@
       "text": "A whyt cote and a blew hood wered he."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'baggepype' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'baggepype' unsounded",
+            "kind": "unsound_final_e",
+            "word": "baggepype",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4793,6 +7460,24 @@
       "text": "And ther-with-al he broghte us out of towne."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'MAUNCIPLE' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'MAUNCIPLE' unsounded",
+            "kind": "unsound_final_e",
+            "word": "MAUNCIPLE",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4891,6 +7576,24 @@
       "text": "Of which ther were a doseyn in that hous,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'stiwardes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'stiwardes'",
+            "kind": "syncope",
+            "word": "stiwardes",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4949,6 +7652,26 @@
       "text": "In any cas that mighte falle or happe;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'maunciple' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'maunciple' unsounded",
+            "kind": "unsound_final_e",
+            "word": "maunciple",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -4959,6 +7682,26 @@
       "text": "And yit this maunciple sette hir aller cappe."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'REVE' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'REVE' unsounded",
+            "kind": "unsound_final_e",
+            "word": "REVE",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5065,6 +7808,24 @@
       "text": "Was hoolly in this reves governing,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'covenaunt'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'covenaunt'",
+            "kind": "syncope",
+            "word": "covenaunt",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5083,6 +7844,26 @@
       "text": "Sin that his lord was twenty yeer of age;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'coude' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'coude' unsounded",
+            "kind": "unsound_final_e",
+            "word": "coude",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5093,6 +7874,26 @@
       "text": "Ther coude no man bringe him in arrerage."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'ne' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'ne' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "ne",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5199,6 +8000,26 @@
       "text": "This reve sat up-on a ful good stot,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'highte' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'highte' unsounded",
+            "kind": "unsound_final_e",
+            "word": "highte",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5281,6 +8102,24 @@
       "text": "For sawcefleem he was, with eyen narwe."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'lecherous'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'lecherous'",
+            "kind": "syncope",
+            "word": "lecherous",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5307,6 +8146,26 @@
       "text": "Of his visage children were aferd."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'litarge' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'litarge' unsounded",
+            "kind": "unsound_final_e",
+            "word": "litarge",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5317,6 +8176,26 @@
       "text": "Ther nas quik-silver, litarge, ne brimstoon,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'ne' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'ne' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "ne",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5335,6 +8214,26 @@
       "text": "Ne oynement that wolde dense and byte,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'mighte' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'mighte' unsounded",
+            "kind": "unsound_final_e",
+            "word": "mighte",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5369,6 +8268,24 @@
       "text": "And for to drinken strong wyn, reed as blood."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Thanne' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Thanne' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Thanne",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5379,6 +8296,26 @@
       "text": "Thanne wolde he speke, and crye as he were wood."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'hadde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'hadde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hadde",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5421,6 +8358,26 @@
       "text": "No wonder is, he herde it al the day;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iay': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iay': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iay",
+            "word_index": 8
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5455,6 +8412,24 @@
       "text": "Thanne hadde he spent al his philosophye;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Questio': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Questio': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "Questio",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5473,6 +8448,24 @@
       "text": "He was a gentil harlot and a kinde;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'bettre' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'bettre' unsounded",
+            "kind": "unsound_final_e",
+            "word": "bettre",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5491,6 +8484,26 @@
       "text": "He wolde suffre, for a quart of wyn,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5525,6 +8538,26 @@
       "text": "And if he fond o-wher a good felawe,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5543,6 +8576,26 @@
       "text": "In swich cas, of the erchedeknes curs,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'soule' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'soule' unsounded",
+            "kind": "unsound_final_e",
+            "word": "soule",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5553,6 +8606,24 @@
       "text": "But-if a mannes soule were in his purs;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'punisshed'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'punisshed'",
+            "kind": "syncope",
+            "word": "punisshed",
+            "word_index": 7
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5563,6 +8634,26 @@
       "text": "For in his purs he sholde y-punisshed be."
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'the' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "the",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5597,6 +8688,15 @@
       "text": "For curs wol slee, right as assoilling saveth--"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5679,6 +8779,26 @@
       "text": "That streight was comen fro the court of Rome."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'love' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'love' unsounded",
+            "kind": "unsound_final_e",
+            "word": "love",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5705,6 +8825,35 @@
       "text": "Was never trompe of half so greet a soun."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'hadde' unsounded",
+          "syncopate an unstressed syllable of 'pardoner'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'hadde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hadde",
+            "word_index": 2
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'pardoner'",
+            "kind": "syncope",
+            "word": "pardoner",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5747,6 +8896,35 @@
       "text": "But thinne it lay, by colpons oon and oon;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
+          "syncopate an unstressed syllable of 'wered'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iolitee",
+            "word_index": 3
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'wered'",
+            "kind": "syncope",
+            "word": "wered",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5773,6 +8951,26 @@
       "text": "Him thoughte, he rood al of the newe Iet;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Dischevele' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Dischevele' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Dischevele",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5783,6 +8981,26 @@
       "text": "Dischevele, save his cappe, he rood al bare."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Swiche' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Swiche' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Swiche",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5809,6 +9027,24 @@
       "text": "His walet lay biforn him in his lappe,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'come' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'come' unsounded",
+            "kind": "unsound_final_e",
+            "word": "come",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5899,6 +9135,26 @@
       "text": "That sëynt Peter hadde, whan that he wente"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iesu",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5941,6 +9197,24 @@
       "text": "A povre person dwelling up-on lond,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'more' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'more' unsounded",
+            "kind": "unsound_final_e",
+            "word": "more",
+            "word_index": 7
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5959,6 +9233,26 @@
       "text": "Than that the person gat in monthes tweye."
     },
     {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'flaterye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'flaterye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "flaterye",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5969,6 +9263,24 @@
       "text": "And thus, with feyned flaterye and Iapes,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'made' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'made' unsounded",
+            "kind": "unsound_final_e",
+            "word": "made",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -5995,6 +9307,24 @@
       "text": "He was in chirche a noble ecclesiaste."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "storie",
+            "word_index": 8
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6005,6 +9335,24 @@
       "text": "Wel coude he rede a lessoun or a storie,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'offertorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'offertorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "offertorie",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6039,6 +9387,35 @@
       "text": "To winne silver, as he ful wel coude;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'meriely' before the next word's vowel or weak h",
+          "syncopate an unstressed syllable of 'Therefore'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'meriely' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "meriely",
+            "word_index": 4
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'Therefore'",
+            "kind": "syncope",
+            "word": "Therefore",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6081,6 +9458,24 @@
       "text": "In Southwerk, at this gentil hostelrye,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'highte' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'highte' unsounded",
+            "kind": "unsound_final_e",
+            "word": "highte",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6123,6 +9518,24 @@
       "text": "And after wol I telle of our viage,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'remenaunt'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'remenaunt'",
+            "kind": "syncope",
+            "word": "remenaunt",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6197,6 +9610,24 @@
       "text": "He moot reherce, as ny as ever he can,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'Everich'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'Everich'",
+            "kind": "syncope",
+            "word": "Everich",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6207,6 +9638,24 @@
       "text": "Everich a word, if it be in his charge,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'never'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'never'",
+            "kind": "syncope",
+            "word": "never",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6273,6 +9722,26 @@
       "text": "Eek Plato seith, who-so that can him rede,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'mote' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'mote' unsounded",
+            "kind": "unsound_final_e",
+            "word": "mote",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6283,6 +9752,26 @@
       "text": "The wordes mote be cosin to the dede."
     },
     {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'Also' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'Also' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "Also",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6349,6 +9838,26 @@
       "text": "Strong was the wyn, and wel to drinke us leste."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'hoste' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'hoste' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hoste",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6455,6 +9964,33 @@
       "text": "For by my trouthe, if that I shal nat lye,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'mery' before the next word's vowel or weak h",
+          "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'mery' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "mery",
+            "word_index": 6
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "companye",
+            "word_index": 8
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6537,6 +10073,24 @@
       "text": "For trewely, confort ne mirthe is noon"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'ryde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'ryde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "ryde",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6547,6 +10101,26 @@
       "text": "To ryde by the weye doumb as a stoon;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'therfore' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'therfore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "therfore",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6605,6 +10179,24 @@
       "text": "Now, by my fader soule, that is deed,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'merye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'merye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "merye",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6687,6 +10279,27 @@
       "text": "That ech of yow, to shorte with your weye,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'viage': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'viage': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "viage",
+            "word_index": 2
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6713,6 +10326,24 @@
       "text": "And hom-ward he shal tellen othere two,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'aventures'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'aventures'",
+            "kind": "syncope",
+            "word": "aventures",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6723,6 +10354,24 @@
       "text": "Of aventures that whylom han bifalle."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'bereth'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'bereth'",
+            "kind": "syncope",
+            "word": "bereth",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6765,6 +10414,24 @@
       "text": "Here in this place, sitting by this post,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Caunterbury': proper name with no lexicon entry; its count varies"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Caunterbury': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Caunterbury",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6775,6 +10442,24 @@
       "text": "Whan that we come agayn fro Caunterbury."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'make' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'make' unsounded",
+            "kind": "unsound_final_e",
+            "word": "make",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6801,6 +10486,26 @@
       "text": "Right at myn owne cost, and be your gyde."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iugement': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iugement': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iugement",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6875,6 +10580,26 @@
       "text": "And that he wolde been our governour,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iuge",
+            "word_index": 4
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6965,6 +10690,35 @@
       "text": "And gadrede us togidre, alle in a flok,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'more' unsounded",
+          "syncopate an unstressed syllable of 'riden'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'more' unsounded",
+            "kind": "unsound_final_e",
+            "word": "more",
+            "word_index": 6
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'riden'",
+            "kind": "syncope",
+            "word": "riden",
+            "word_index": 3
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -6999,6 +10753,15 @@
       "text": "And seyde; 'Lordinges, herkneth, if yow leste."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -7017,6 +10780,24 @@
       "text": "If even-song and morwe-song acorde,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'telle' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'telle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "telle",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -7043,6 +10824,24 @@
       "text": "Who-so be rebel to my Iugement"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'paye' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'paye' unsounded",
+            "kind": "unsound_final_e",
+            "word": "paye",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -7069,6 +10868,26 @@
       "text": "He which that hath the shortest shal biginne."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Sire' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Sire' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Sire",
+            "word_index": 0
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -7087,6 +10906,26 @@
       "text": "Now draweth cut, for that is myn acord."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'prioresse': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'prioresse': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "prioresse",
+            "word_index": 6
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -7105,6 +10944,26 @@
       "text": "And ye, sir clerk, lat be your shamfastnesse,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 5
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -7203,6 +11062,24 @@
       "text": "To kepe his forward by his free assent,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'seyde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'seyde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "seyde",
+            "word_index": 1
+          }
+        ]
+      },
       "kind": null,
       "ok": false,
       "reasons": [
@@ -7272,8 +11149,12 @@
   },
   "summary": {
     "failed": 186,
+    "failed_excluding_recognised": 184,
     "pass_rate": 0.7837,
     "passed": 674,
-    "total": 860
+    "recognised": 2,
+    "total": 860,
+    "valid": 676,
+    "valid_rate": 0.786
   }
 }

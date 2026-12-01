@@ -1,5 +1,5 @@
-"""Command line: transcribe, scan, corpus ingest/triage/render, practice-sheet, manifest,
-tale orders, apparatus, variant readings, passage validation and reconstruction."""
+"""Command line: transcribe, scan, corpus ingest/failure causes/triage/render, practice-sheet,
+manifest, tale orders, apparatus, variant readings, passage validation and reconstruction."""
 
 from __future__ import annotations
 
@@ -9,11 +9,13 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from . import apparatus as apparatus_mod
 from . import compose as compose_mod
 from . import corpus as corpus_mod
 from . import daily as daily_mod
+from . import failures as failures_mod
 from . import glossary as glossary_mod
 from . import manifest as manifest_mod
 from . import order_filters as filters_mod
@@ -57,7 +59,73 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             print(f"      -e  {word}: {final_e}")
         if not result.ok:
             status = 1
+            diagnosis = failures_mod.diagnose(line, lexicon=lexicon)
+            assert diagnosis is not None
+            print(f"      cause  {diagnosis.cause}: " + "; ".join(diagnosis.evidence))
+            if diagnosis.recognised:
+                print(f"      note   {failures_mod.NOTES[diagnosis.cause]}")
     return status
+
+
+def _cause_order(cause: str) -> int:
+    return failures_mod.CAUSES.index(cause)
+
+
+def _cmd_failure_causes(args: argparse.Namespace) -> int:
+    lexicon = _load_lexicon(args.lexicon)
+    if args.cause and args.cause not in failures_mod.CAUSES:
+        print(
+            f"failure-causes: unknown cause {args.cause!r}; expected one of "
+            f"{', '.join(failures_mod.CAUSES)}",
+            file=sys.stderr,
+        )
+        return 2
+    texts: dict[str, Any] = {}
+    for name in args.paths:
+        try:
+            report = corpus_mod.ingest_file(Path(name), lexicon)
+        except (OSError, corpus_mod.CorpusError) as exc:
+            print(f"failure-causes: {exc}", file=sys.stderr)
+            return 2
+        lines = {r["ref"]: r for r in report["lines"]}
+        causes = {
+            c: {
+                **entry,
+                "lines": [
+                    {
+                        "ref": ref,
+                        "text": lines[ref]["text"],
+                        "syllables": lines[ref]["syllables"],
+                        "evidence": lines[ref]["cause"]["evidence"],
+                    }
+                    for ref in entry["refs"]
+                ],
+            }
+            for c, entry in sorted(report["causes"].items(), key=lambda kv: _cause_order(kv[0]))
+            if not args.cause or c == args.cause
+        }
+        texts[report["source"]["file"]] = {"summary": report["summary"], "causes": causes}
+    if args.format == "json":
+        sys.stdout.write(json.dumps(texts, indent=2, ensure_ascii=False) + "\n")
+        return 0
+    out: list[str] = []
+    for file, data in texts.items():
+        s = data["summary"]
+        out.append(
+            f"{file}: {s['passed']}/{s['total']} pass; {s['failed']} fail, of which "
+            f"{s['recognised']} headless or broken-backed (valid): {s['valid']} valid lines"
+        )
+        for c, entry in data["causes"].items():
+            out.append(f"  {c:<14}{entry['count']:>5}  {entry['description']}")
+        if args.list:
+            for c, entry in data["causes"].items():
+                if entry["lines"]:
+                    out.append(f"  -- {c}")
+                for line in entry["lines"]:
+                    out.append(f"    {line['ref']:<10}{line['syllables']:>3}  {line['text']}")
+                    out.append(f"{'':16}{'; '.join(line['evidence'])}")
+    print("\n".join(out))
+    return 0
 
 
 def check_fixture_file(path: Path) -> list[str]:
@@ -107,7 +175,8 @@ def _cmd_ingest_corpus(args: argparse.Namespace) -> int:
         sys.stdout.write(text)
     summary = report["summary"]
     print(
-        f"{summary['passed']}/{summary['total']} lines pass ({summary['pass_rate']:.2%})",
+        f"{summary['passed']}/{summary['total']} lines pass ({summary['pass_rate']:.2%}); "
+        f"{summary['recognised']} more are headless or broken-backed (valid)",
         file=sys.stderr,
     )
     exact_rate = summary["passed"] / summary["total"]  # the report's pass_rate is rounded
@@ -704,6 +773,17 @@ def build_parser() -> argparse.ArgumentParser:
         help="exit 1 if the pass rate (0-1) is lower; otherwise failures leave the exit code 0",
     )
     i.set_defaults(func=_cmd_ingest_corpus)
+
+    fc = sub.add_parser(
+        "failure-causes",
+        help="classify every failing line of corpus files by cause (final -e, elision, ...)",
+    )
+    fc.add_argument("paths", nargs="+", help="corpus files (ref<TAB>text rows)")
+    fc.add_argument("--cause", help="only this cause: " + ", ".join(failures_mod.CAUSES))
+    fc.add_argument("--list", action="store_true", help="list the lines under each cause")
+    fc.add_argument("--format", choices=("text", "json"), default="text")
+    fc.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    fc.set_defaults(func=_cmd_failure_causes)
 
     tr = sub.add_parser(
         "triage-corpus",
