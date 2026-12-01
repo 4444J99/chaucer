@@ -592,6 +592,7 @@ def _head(title: str, extra_css: str = "") -> list[str]:
 # the marker on a line that links its entry in the variants view
 _VARIANT_LINK_CSS = ".ref a.var{font-size:.75rem;white-space:nowrap}\n"
 
+SKEAT_TALES = "W. W. Skeat (ed.), 1900, via Project Gutenberg #22120"
 
 GLOSS_NOTICE = (
     "Literal word-by-word gloss: assembled mechanically from the glossary only for lines where "
@@ -781,10 +782,15 @@ def render_text(
 def render_index(
     entries: list[dict[str, object]],
     coverage: dict[str, Any] | None = None,
+    source_note: str | None = None,
     variants: list[dict[str, object]] | None = None,
 ) -> str:
     """Index page linking each text's reader page and each manuscript variants view;
-    ``coverage`` is the glossary's overall one."""
+    ``coverage`` is the glossary's overall one.
+
+    ``source_note`` names the edition the texts were read from (default: Skeat's Canterbury
+    Tales, Project Gutenberg #22120).
+    """
     esc = html.escape
     total_lines = sum(int(e["lines"]) for e in entries)
     total_glossed = sum(int(e.get("glossed_lines", 0)) for e in entries)
@@ -838,7 +844,7 @@ def render_index(
             "rhyme.</p>"
         )
     parts += [
-        '<p class="muted">Text: W. W. Skeat (ed.), 1900, via Project Gutenberg #22120. '
+        f'<p class="muted">Text: {esc(source_note or SKEAT_TALES)}. '
         "IPA and scansion: this project's rule-based transcriber and final -e validator.</p>",
         "</main></body></html>",
     ]
@@ -851,8 +857,22 @@ def build(
     lexicon: Lexicon | None = None,
     seed: dict[str, glossary_mod.Gloss] | None = None,
 ) -> dict[str, str]:
-    """Render a page per corpus file, ``index.html`` and ``unglossed.tsv``; returns
-    ``{file name: content}``.
+    """Render a page per corpus file, ``index.html`` and ``unglossed.tsv`` into ``out_dir``;
+    returns ``{file name: content}`` (see :func:`build_pages`)."""
+    pages = build_pages(paths, lexicon, seed)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, page in pages.items():
+        (out_dir / name).write_text(page, "utf-8")
+    return pages
+
+
+def build_pages(
+    paths: list[Path],
+    lexicon: Lexicon | None = None,
+    seed: dict[str, glossary_mod.Gloss] | None = None,
+    source_note: str | None = None,
+) -> dict[str, str]:
+    """A page per corpus file, ``index.html`` and ``unglossed.tsv``, as ``{file name: content}``.
 
     Glosses come from the seed glossary (packaged by default) over all the given files, rhymes
     from :func:`chaucer.rhyme.build` over them (none when they hold no rhyme pair); each page
@@ -930,9 +950,8 @@ def build(
             }
         )
     unglossed = unglossed_report(built_glossary)
-    pages["index.html"] = render_index(entries, built_glossary["coverage"]["all"], variants)
+    pages["index.html"] = render_index(
+        entries, built_glossary["coverage"]["all"], source_note, variants
+    )
     pages["unglossed.tsv"] = unglossed
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for name, page in pages.items():
-        (out_dir / name).write_text(page, "utf-8")
     return pages

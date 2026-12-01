@@ -57,6 +57,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
 | Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 115 units on 108 lines) |
+| One static site (reader, glossary, vocabulary, rhyme index, metrical profiles, pronunciation, sources and analogues, variants, tale orders, reconstructions, status page; cross-linked, offline) and its link checker | `chaucer.site` | implemented (built to `site/`, not committed) |
 
 ### Transcriber
 
@@ -157,11 +158,60 @@ chaucer rhyme-index corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt 
 chaucer glossary corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt -o corpus/other/glossary
 chaucer compare-forms                         # writes corpus/forms/: the profile by work and form
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
+chaucer build-site                           # writes site/: every page in one offline site, links checked
+chaucer check-site site                      # the link check alone, over a built site
 pytest && ruff check . && ruff format --check .
 ```
 
 Tests in `tests/` scan General Prologue lines 1-11 (`tests/fixtures/gp_opening.json`),
 whose expected counts and final -e statuses were derived by hand before the engine ran.
+
+### One static site
+
+```sh
+chaucer build-site            # writes site/ and checks its links; open site/index.html
+```
+
+`chaucer build-site` (`--root` the repository, default `.`; `-o` the output directory, default
+`site/`) gathers every page the project has into one tree that opens from the file system and
+fetches nothing: no page, script, style or font is loaded from the network. Each page carries a
+navigation bar to every section, and the home page links each text to its reader page, glossary,
+vocabulary list, scansion report, practice sheet and IPA table:
+
+| Site path | What | From |
+|-----------|------|------|
+| `index.html`, `files.html` | Home (sections, and each text in every view); every file in the site | rendered here |
+| `reader/` | The read-aloud reader for the 25 Tales texts, `unglossed.tsv` | `corpus/reader/` |
+| `other/reader/` | The reader for Troilus Book I and the short poems (the printable glossaries in `corpus/other/glossary/` link to it) | rendered here from `corpus/chaucer_tc1_skeat.txt`, `chaucer_short_skeat.txt` |
+| `glossary/`, `other/glossary/` | The printable glossaries and `glossary.json`, with an index page | `corpus/glossary/`, `corpus/other/glossary/` |
+| `vocabulary/` | The study lists per tale | `corpus/vocabulary/` |
+| `rhyme/`, `other/rhyme/` | The rhyme indexes | `corpus/rhyme/`, `corpus/other/rhyme/` |
+| `metre/`, `forms/` | The metrical profile by text and by form | `corpus/metre/`, `corpus/forms/` |
+| `ipa/` | The IPA tables per text and the pronunciation report as a page | `corpus/ipa/` (`report.md` rendered) |
+| `reports/`, `practice/` | The scansion report page and practice sheet of each text (Troilus and the short poems get report pages rendered from their committed reports) | `corpus/*.report.html`, `*.report.json`, `*.practice.html` |
+| `sources/` | Sources and analogues of every tale, and the pilgrims who tell no tale, every corpus quotation linked to its line in the reader | rendered here from `src/chaucer/data/sources_analogues.json` |
+| `variants/` | Every variant reading with its witnesses, editions and quoted evidence, lines linked to the reader; the GP.252b/c apparatus | rendered here from `src/chaucer/data/variants.json`; `corpus/chaucer_apparatus_gp252.html` |
+| `orders/` | The tale-order comparison and the filters page | `corpus/canterbury_tale_orders.html`, `corpus/tale_order_filters.html` |
+| `reconstructions/` | The missing-tales ledger and every reconstruction run (labelled machine reconstruction) | `corpus/missing_tales_ledger.html`, `corpus/reconstructions/` |
+| `status/` | The project status page | `docs/STATUS.md` rendered |
+
+Committed pages are copied byte for byte apart from the navigation bar inserted after `<body>`
+(each is kept equal to a fresh build by its own test, so a copy is a rebuild); the pages with no
+committed HTML form are rendered from the data. The output is deterministic: the same input gives
+the same bytes. The directory is replaced on every build; a non-empty directory that the command
+did not write is refused. `site/` is in `.gitignore`: build it, do not commit it (about 66 MB, 244
+files).
+
+The build ends with the link checker (`--no-check` skips it; `chaucer check-site DIR` runs it
+alone), which exits 1 on any problem: every `href`, `src` and similar attribute must resolve to a
+file inside the site, and a `#fragment` to an `id` in that file; no URL may have a scheme
+(`http:`, `https:`, `mailto:`...) or start with `//`, leave the site with `..`, or be absolute;
+no script or style may use `fetch`, `XMLHttpRequest`, `WebSocket`, `import()`, `@import` or a
+`url()` with a scheme; and every file must be reachable by links from `index.html`. Links that
+the reader pages build in JavaScript at run time are not checked statically. `tests/test_site.py`
+builds the site with the command, runs the checker on it, checks that a second build gives the
+same bytes and that copied pages equal their committed sources, and runs the checker on small
+sites with one fault each.
 
 ### Reading aloud
 
@@ -1513,10 +1563,18 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ## Verification status
 
 On 2026-12-01 the Hengwrt / Ellesmere collation passed `ruff check .`, `ruff format --check .`
-and all 1082 tests locally on Python 3.11 (`pytest`). Both transcriptions were proofed against all
+and all 1105 tests locally on Python 3.11 (`pytest`). Both transcriptions were proofed against all
 50 page images; the reader pages were regenerated (only `gp.html` and `index.html` changed, and
 `gp-variants.html` is new). In headless Chromium at 390 px and 1100 px the variants page showed no
 horizontal scroll and no script errors.
+
+On 2026-12-01 the static site (`chaucer build-site`) passed `ruff check .`, `ruff format --check .`
+and all 1063 tests locally on Python 3.11. The build wrote 244 files (about 66 MB) and its link
+check found 4,187 links on 154 pages and 0 problems. In headless Chromium over `file://`, the home,
+sources, variants, status, pronunciation, glossary, orders, reconstructions and file-list pages
+and both reader indexes made no network request and raised no script error; at the iPhone 13 size
+none scrolled sideways; a click on a word opened the word panel in `reader/gp.html` and in the new
+`other/reader/tc1.html`.
 
 On 2026-12-01 the reader's word panel passed `ruff check .`, `ruff format --check .` and all
 1027 tests locally on Python 3.11 with `PYTHONPATH=src python3 -m pytest -q`; its pure function
