@@ -14,6 +14,15 @@
 * the metrical verdict (10, or 11 with a feminine ending) and the reason when a line fails;
 * a play button that renders the line with :mod:`chaucer.speech` in the browser.
 
+Selecting a word (click, tap, or the keyboard: Tab to the text, arrow keys to move, Enter or Space
+to open, Escape to close) opens a panel with its glossary entry (lemma, part of speech, every
+sense; or the note that it is not glossed), the other lines it occurs on in this text and the
+other texts, how it scans in this line (its syllables as spoken, which one bears the lexical
+stress, what happened to its final -e) and, for the last word of a rhyming line, its rhyme
+partners and the corpus rhyme evidence for its final -e. All of it is embedded in the page by
+:func:`page_word_data`. :func:`unglossed_report` lists every form the pages show that the glossary
+does not gloss.
+
 A phoneme key lists every sound the page uses, with an articulatory description, an example
 word from the text and its own play button, so the page is usable without sound too.
 :func:`render_index` links the pages. Everything is deterministic and works offline: the pages
@@ -30,11 +39,20 @@ from typing import Any
 from urllib.parse import quote
 
 from . import glossary as glossary_mod
+from . import rhyme as rhyme_mod
 from . import speech
 from .corpus import CorpusLine
 from .middle_english import Lexicon, scan_line, validate
 from .middle_english.phonology import WORD_RE, normalize
-from .middle_english.scansion import ABSENT, Scansion
+from .middle_english.scansion import (
+    ABSENT,
+    ELIDED_H,
+    ELIDED_VOWEL,
+    LINE_END,
+    PRONOUNCED,
+    Scansion,
+    WordScan,
+)
 from .render import RenderError, _word_html
 
 TITLES = {
@@ -129,9 +147,16 @@ cursor:pointer}
 button.play:hover{border-color:var(--accent)}
 .e-sounded,.w-sounded{background:var(--sound);border-radius:2px}
 .e-lineend,.w-lineend{background:var(--lineend);border-radius:2px}
-.w{cursor:help}.w:hover{text-decoration:underline dotted}
-#gloss{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 16px;
-background:var(--accent);color:var(--bg);font-size:.95rem;z-index:2}
+.w{cursor:pointer}.w:hover{text-decoration:underline dotted}
+.w:focus{outline:2px solid var(--accent);outline-offset:1px}
+.w.sel{outline:2px solid var(--accent);background:var(--rule)}
+#gloss{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 16px;max-height:50vh;
+overflow-y:auto;background:var(--accent);color:var(--bg);font-size:.95rem;z-index:2;
+overflow-wrap:anywhere}
+#gloss p{margin:2px 0}#gloss a{color:inherit}#gloss ol{margin:2px 0;padding-left:1.6em}
+#gloss s{opacity:.7}#gloss .close{float:right;font:inherit;font-size:.85rem;color:inherit;
+background:transparent;border:1px solid currentColor;border-radius:6px;padding:2px 8px;
+margin:0 0 4px 8px;cursor:pointer}
 #show-gloss{margin:0 6px 12px 0;vertical-align:middle;cursor:pointer}
 label[for="show-gloss"]{display:inline-block;margin:0 0 12px;font-size:.92rem;cursor:pointer}
 #show-gloss:not(:checked) ~ .line .mgloss{display:none}
@@ -150,18 +175,202 @@ function norm(s) {
   s = s.replace(/[þð]/g, "th").replace(/æ/g, "ae").replace(/^ȝ/, "y").replace(/ȝ/g, "gh");
   return s.replace(/[^a-z]/g, "");
 }
-function glossOf(w) {
-  const k = norm(w.textContent);
-  return GLOSS[k] || (k + ": not yet glossed (needs verification)");
+const FINAL_E = {
+  P: "sounded: counted as a syllable",
+  V: "elided before the vowel of the next word: not counted",
+  H: "elided before the h of the next word: not counted",
+  L: "kept at the line end: sounded, giving a feminine ending",
+  A: "no final -e",
+};
+const RHYME_KIND = {
+  feminine: "feminine rhyme (on a closing schwa), as transcribed",
+  masculine: "masculine rhyme, as transcribed",
+  e_dependent: "rhymes only if a final -e is read otherwise than transcribed",
+  no_ipa_rhyme: "no reading of the final -e makes the transcriptions rhyme",
+};
+const ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
+function glossLine(form) {
+  const g = WORDS.gloss[form];
+  if (!g) return form + ": not yet glossed (needs verification)";
+  return (g[0] || form) + (g[1] ? " (" + g[1] + ")" : "") + ": " + g[2].join("; ");
 }
+function details(raw, field, ref, last) {
+  const form = norm(raw);
+  const g = WORDS.gloss[form] || null;
+  const [ipa, pattern, fe] = field.split("~");
+  const o = WORDS.occ[form] || [1, [ref], []];
+  const here = o[1].filter((r) => r !== ref).slice(0, HERE_LIMIT);
+  const r = WORDS.rhyme[ref];
+  const rhymes = last && r && r[0] === form ? r[1] : [];
+  const stress = pattern.indexOf("/");
+  let stressText;
+  if (!pattern) stressText = "no syllable counted in this line";
+  else if (pattern === "·")
+    stressText = "one syllable; a monosyllable's stress depends on its place in the line "
+      + "and is not checked";
+  else
+    stressText = pattern.length + " syllables, "
+      + (stress < 0 ? "no lexical stress marked"
+        : "lexical stress on the " + (ORD[stress] || stress + 1 + "th") + " syllable");
+  return {
+    form: form,
+    glossed: g !== null,
+    lemma: g ? g[0] : "",
+    pos: g ? g[1] : "",
+    senses: g ? g[2] : [],
+    ipa: ipa,
+    pattern: pattern,
+    stress: stressText,
+    finalE: FINAL_E[fe],
+    here: here,
+    more: Math.max(0, o[0] - 1 - here.length),
+    elsewhere: o[2],
+    rhymes: rhymes,
+    evidence: rhymes.length && WORDS.evid[form] ? WORDS.evid[form] : null,
+  };
+}
+function add(parent, tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  parent.appendChild(e);
+  return e;
+}
+function link(parent, href, text) {
+  const a = add(parent, "a", text);
+  a.href = href;
+  return a;
+}
+function row(parent, label) {
+  const p = add(parent, "p");
+  add(p, "b", label + ": ");
+  return p;
+}
+function render(d, raw) {
+  tip.textContent = "";
+  const close = add(tip, "button", "Close", "close");
+  close.type = "button";
+  const h = add(tip, "p", "", "head");
+  add(h, "b", raw);
+  if (d.form !== raw) h.append(" (form " + d.form + ")");
+  if (d.glossed) {
+    row(tip, "Lemma").append(d.lemma || "not given (the form serves more than one word)");
+    row(tip, "Part of speech").append(d.pos || "not given (the form serves more than one)");
+    const p = row(tip, d.senses.length > 1 ? d.senses.length + " senses" : "Gloss");
+    if (d.senses.length > 1) {
+      const ol = add(p, "ol");
+      d.senses.forEach((s) => add(ol, "li", s));
+    } else p.append(d.senses[0]);
+  } else {
+    const p = row(tip, "Gloss");
+    p.append("not in the glossary: needs verification, and no gloss is guessed. It is listed in ");
+    link(p, "unglossed.tsv", "the report of unglossed words");
+    p.append(".");
+  }
+  const sc = row(tip, "In this line");
+  d.ipa.split(/([{][^}]*[}])/).forEach((piece) => {
+    if (piece.startsWith("{")) add(sc, "s", piece.slice(1, -1));
+    else if (piece) add(sc, "span", piece, "ipa");
+  });
+  sc.append(" " + (d.pattern ? d.pattern + " · " : "") + d.stress + ".");
+  row(tip, "Final -e").append(d.finalE + ".");
+  if (d.rhymes.length) {
+    const p = row(tip, "Rhymes with");
+    d.rhymes.forEach((x, n) => {
+      if (n) p.append("; ");
+      add(p, "i", x[1]);
+      p.append(" (");
+      link(p, "#" + x[0], x[0]);
+      p.append(")" + (x[2] ? " on -" + x[2] : "") + ": " + RHYME_KIND[x[3]]);
+      if (x[4]) p.append(" [" + x[4].split(",").join(", ").replace(/_/g, " ") + "]");
+    });
+    if (d.evidence) {
+      row(tip, "Rhyme evidence for its final -e").append(
+        d.evidence[0] + " (" + d.evidence[1] + " rhymes with -e words, " + d.evidence[2]
+        + " with words without -e, across the texts read)");
+    }
+  }
+  const here = row(tip, "Other lines here");
+  if (!d.here.length) here.append("none");
+  d.here.forEach((r, n) => {
+    if (n) here.append(", ");
+    link(here, "#" + r, r);
+  });
+  if (d.more) {
+    here.append(" and " + d.more + " more (");
+    link(here, GLOSSARY_HREF || "#key", "printable glossary");
+    here.append(")");
+  }
+  const el = row(tip, "Elsewhere");
+  if (!d.elsewhere.length) el.append("in no other text read here");
+  d.elsewhere.forEach((x, n) => {
+    if (n) el.append("; ");
+    link(el, encodeURIComponent(x[0]) + ".html#" + x[2], WORDS.titles[x[0]] || x[0]);
+    el.append(" (" + x[1] + (x[1] === 1 ? " line" : " lines") + ")");
+  });
+}
+const WS = Array.from(document.querySelectorAll(".w"));
+const AT = new Map(WS.map((w, n) => [w, n]));
+let current = null;
+function focusWord(w) {
+  if (!w) return;
+  if (current && current !== w) current.tabIndex = -1;
+  w.tabIndex = 0;
+  w.setAttribute("role", "button");
+  current = w;
+  w.focus();
+}
+function select(w) {
+  const text = w.closest(".text");
+  const words = Array.from(text.querySelectorAll(".w"));
+  const n = words.indexOf(w);
+  const fields = text.dataset.s.split("|");
+  const last = words.slice(n + 1).every((x) => !norm(x.textContent));
+  const ref = w.closest(".line").id;
+  render(details(w.textContent, fields[n], ref, last), w.textContent);
+  document.querySelectorAll(".w.sel").forEach((x) => x.classList.remove("sel"));
+  w.classList.add("sel");
+  tip.hidden = false;
+  if (current !== w) focusWord(w);
+}
+function hide() {
+  tip.hidden = true;
+  document.querySelectorAll(".w.sel").forEach((x) => x.classList.remove("sel"));
+}
+if (WS.length) WS[0].tabIndex = 0;
 document.addEventListener("mouseover", (e) => {
   const w = e.target.closest(".w");
-  if (w && !w.title) w.title = glossOf(w);
+  if (w && !w.title) w.title = glossLine(norm(w.textContent));
 });
 document.addEventListener("click", (e) => {
   const w = e.target.closest(".w");
-  if (w) { tip.textContent = glossOf(w); tip.hidden = false; }
-  else if (!e.target.closest("#gloss")) tip.hidden = true;
+  if (w) select(w);
+  else if (e.target.closest("#gloss .close")) { hide(); if (current) current.focus(); }
+  else if (!e.target.closest("#gloss")) hide();
+});
+function lineWord(w, step) {
+  let line = w.closest(".line");
+  do line = step > 0 ? line.nextElementSibling : line.previousElementSibling;
+  while (line && !line.querySelector(".w"));
+  return line ? line.querySelector(".w") : null;
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !tip.hidden) { hide(); if (current) current.focus(); return; }
+  const w = e.target.closest && e.target.closest(".w");
+  if (!w) return;
+  const n = AT.get(w);
+  const line = Array.from(w.closest(".text").querySelectorAll(".w"));
+  let to = null;
+  if (e.key === "ArrowRight") to = WS[n + 1];
+  else if (e.key === "ArrowLeft") to = WS[n - 1];
+  else if (e.key === "ArrowDown") to = lineWord(w, 1);
+  else if (e.key === "ArrowUp") to = lineWord(w, -1);
+  else if (e.key === "Home") to = line[0];
+  else if (e.key === "End") to = line[line.length - 1];
+  else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(w); return; }
+  else return;
+  e.preventDefault();
+  if (to) focusWord(to);
 });
 let ctx = null;
 function play(plan) {
@@ -224,17 +433,131 @@ def spoken_ipa_html(scan: Scansion) -> str:
 
 def syllable_pattern(scan: Scansion) -> str:
     """Per counted syllable: ``/`` stressed, ``x`` unstressed, ``·`` monosyllable; words spaced."""
-    out = []
-    for w in scan.words:
-        if w.syllables <= 0:
-            continue
-        if w.syllables == 1:
-            out.append("·")
-            continue
-        sylls = w.ipa.split(".")
-        stressed = next((n for n, s in enumerate(sylls) if s.startswith("ˈ")), None)
-        out.append("".join("/" if n == stressed else "x" for n in range(w.syllables)))
-    return " ".join(out)
+    return " ".join(p for p in (word_pattern(w) for w in scan.words) if p)
+
+
+def word_pattern(w: WordScan) -> str:
+    """One word's marks in :func:`syllable_pattern` (empty when it counts no syllable)."""
+    if w.syllables <= 0:
+        return ""
+    if w.syllables == 1:
+        return "·"
+    sylls = w.ipa.split(".")
+    stressed = next((n for n, s in enumerate(sylls) if s.startswith("ˈ")), None)
+    return "".join("/" if n == stressed else "x" for n in range(w.syllables))
+
+
+# One letter per final -e status for the page data (decoded by the page script's FINAL_E).
+FINAL_E_CODES = {PRONOUNCED: "P", ELIDED_VOWEL: "V", ELIDED_H: "H", LINE_END: "L", ABSENT: "A"}
+# How many other lines of the same text the word panel lists before pointing to the glossary.
+HERE_LIMIT = 50
+
+
+def word_scan_field(w: WordScan) -> str:
+    """``spoken IPA~pattern~final -e code`` for one word; silent IPA pieces are put in braces."""
+    pieces = speech.spoken_pieces(w.ipa, w.syllables, speech.is_elided(w))
+    ipa = "".join(f"{{{t}}}" if quiet else t for t, quiet in pieces)
+    return f"{ipa}~{word_pattern(w)}~{FINAL_E_CODES[w.final_e]}"
+
+
+def line_scan_data(scan: Scansion) -> str:
+    """Every word's :func:`word_scan_field`, joined by ``|`` (the line's ``data-s`` attribute)."""
+    return "|".join(word_scan_field(w) for w in scan.words)
+
+
+def _senses(gloss: str) -> list[str]:
+    return [s.strip() for s in gloss.split(";") if s.strip()]
+
+
+def page_word_data(
+    text_id: str,
+    lines: list[CorpusLine],
+    built_glossary: dict[str, Any],
+    rhyme_index: dict[str, Any] | None = None,
+    titles: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """What the word panel of ``text_id``'s page needs, for the forms that page uses.
+
+    * ``gloss``: ``form -> [lemma, part of speech, [senses]]`` for every glossed form (empty
+      lemma or part of speech where the glossary leaves them empty, as for a homograph);
+    * ``occ``: ``form -> [lines in this text, [first refs here], [[text, lines, first ref]...]]``
+      for every form, the refs here capped at :data:`HERE_LIMIT` + 1 (the current line may be
+      among them), the other texts in the glossary's order;
+    * ``rhyme``: ``ref -> [rhyme word, [[partner ref, partner word, sound, kind, flags]...]]``
+      for every line of this text in a rhyme pair;
+    * ``evid``: ``form -> [verdict, partners with -e, partners without]`` for each rhyme word of
+      this text with a final -e question (its corpus rhyme evidence);
+    * ``titles``: ``text id -> title`` for the texts ``occ`` names.
+    """
+    titles = titles or {}
+    forms = sorted({f for line in lines for f in glossary_mod.words(line.text)})
+    by_form = {e["form"]: e for e in built_glossary["entries"]}
+    order = {t: n for n, t in enumerate(built_glossary["texts"])}
+    gloss: dict[str, list[Any]] = {}
+    occ: dict[str, list[Any]] = {}
+    named: set[str] = set()
+    for form in forms:
+        entry = by_form[form]
+        if entry["status"] == glossary_mod.SEEDED:
+            gloss[form] = [entry["lemma"] or "", entry["pos"] or "", _senses(entry["gloss"])]
+        here = [o["ref"] for o in entry["occurrences"] if o["text"] == text_id]
+        first: dict[str, str] = {}
+        lines_in: dict[str, int] = {}
+        for o in entry["occurrences"]:
+            if o["text"] == text_id:
+                continue
+            first.setdefault(o["text"], o["ref"])
+            lines_in[o["text"]] = lines_in.get(o["text"], 0) + 1
+        others = [[t, lines_in[t], first[t]] for t in sorted(first, key=order.__getitem__)]
+        named.update(first)
+        occ[form] = [len(here), here[: HERE_LIMIT + 1], others]
+    rhymes: dict[str, list[Any]] = {}
+    evid: dict[str, list[Any]] = {}
+    if rhyme_index is not None:
+        evidence = {w["word"]: w for w in rhyme_index["words"]}
+        for p in rhyme_index["pairs"]:
+            if p["text"] != text_id:
+                continue
+            flags = ",".join(p["flags"])
+            for me, other in (("a", "b"), ("b", "a")):
+                word = p[me]["word"]
+                rhymes.setdefault(p[me]["ref"], [word, []])[1].append(
+                    [p[other]["ref"], p[other]["word"], p["sound"] or "", p["kind"], flags]
+                )
+                if word in evidence and word not in evid:
+                    w = evidence[word]
+                    evid[word] = [w["verdict"], len(w["with_e"]), len(w["without_e"])]
+    return {
+        "gloss": gloss,
+        "occ": occ,
+        "rhyme": rhymes,
+        "evid": dict(sorted(evid.items())),
+        "titles": {t: titles.get(t, t) for t in sorted(named, key=order.__getitem__)},
+    }
+
+
+def unglossed_report(built_glossary: dict[str, Any]) -> str:
+    """TSV of every form the glossary does not gloss: most frequent first, then alphabetical.
+
+    Columns: ``form``, ``tokens``, ``lines``, ``texts`` (``text:tokens`` in the glossary's text
+    order) and ``first`` (``text:ref`` of its first line).
+    """
+    order = built_glossary["texts"]
+    rows = [e for e in built_glossary["entries"] if e["status"] != glossary_mod.SEEDED]
+    rows.sort(key=lambda e: (-e["count"], e["form"]))
+    out = ["form\ttokens\tlines\ttexts\tfirst"]
+    for e in rows:
+        texts = " ".join(f"{t}:{e['by_text'][t]}" for t in order if t in e["by_text"])
+        first = e["occurrences"][0]
+        out.append(
+            f"{e['form']}\t{e['count']}\t{len(e['occurrences'])}\t{texts}\t"
+            f"{first['text']}:{first['ref']}"
+        )
+    return "\n".join(out) + "\n"
+
+
+def _script_json(data: Any) -> str:
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def _examples(lines: list[ReadLine]) -> dict[str, str]:
@@ -313,26 +636,26 @@ def render_text(
     title: str,
     source: str,
     lexicon: Lexicon | None = None,
-    glosses: dict[str, str] | None = None,
+    word_data: dict[str, Any] | None = None,
     glossary_href: str | None = None,
     line_glosses: dict[str, str] | None = None,
 ) -> str:
     """One self-contained reader page for a corpus text.
 
-    ``glosses`` maps normalised forms to their gloss text; a word shows its gloss on hover, or in a
-    bar at the foot of the page when tapped. A form without one says it needs verification.
-    ``line_glosses`` maps normalised forms to short literal glosses; lines where every word is
-    glossed carry a parallel literal gloss line below the Middle English text.
+    ``word_data`` is :func:`page_word_data` for this text: a word shows its gloss on hover, and
+    selecting it (click, tap, or Enter on the focused word) opens the word panel. Without it the
+    page is built from these lines alone, with no glosses and no rhymes. ``line_glosses`` maps
+    normalised forms to short literal glosses; lines where every word is glossed carry a parallel
+    literal gloss line below the Middle English text.
     """
     esc = html.escape
     read = [read_line(line, lexicon) for line in lines]
     passed = sum(1 for r in read if r.ok)
-    glosses = glosses or {}
+    if word_data is None:
+        word_data = page_word_data("text", lines, glossary_mod.build([("text", lines)], {}))
     line_glosses = line_glosses or {}
-    forms = {normalize(w) for line in lines for w in WORD_RE.findall(line.text)}
-    page_glosses = {f: glosses[f] for f in sorted(forms) if f in glosses}
     tokens = [normalize(w) for line in lines for w in WORD_RE.findall(line.text)]
-    glossed = sum(1 for t in tokens if t in page_glosses)
+    glossed = sum(1 for t in tokens if t in word_data["gloss"])
     per_line_gloss = [literal_line_gloss(r.text, line_glosses) for r in read]
     glossed_lines = sum(1 for g in per_line_gloss if g is not None)
     omitted_lines = len(read) - glossed_lines
@@ -353,7 +676,13 @@ def render_text(
         f"{gloss_link}</p>",
         f'<p class="muted">Glosses: hover over a word, or tap it. {glossed} of {len(tokens)} '
         f"word tokens ({token_share}) have a gloss; the rest are marked as needing "
-        "verification, and none is guessed.</p>",
+        'verification, none is guessed, and every one is listed in <a href="unglossed.tsv">'
+        "the report of unglossed words</a>.</p>",
+        '<p class="muted">Select a word to see its gloss, part of speech and senses, the other '
+        "lines it occurs on, how it scans in this line (syllables as spoken, lexical stress, "
+        "final -e) and, at the line end, what it rhymes with. Click or tap it; or Tab to the "
+        "text, move with the arrow keys (Home and End for the ends of a line), open with Enter "
+        "or Space and close with Escape. Everything is in this page: nothing is fetched.</p>",
         f'<p class="muted">Literal gloss lines: {glossed_lines} of {len(read)} lines '
         f"({line_share}) have every word glossed; {omitted_lines} lines with an uncertain word "
         "show no gloss line.</p>",
@@ -382,7 +711,8 @@ def render_text(
             f'data-plan="{_plan_attr(r.plan)}">▶</button>'
             f'<span class="ref">{esc(r.ref)} <span class="v" title="{title_attr}">'
             f"{verdict}</span></span>"
-            f'<span class="text">{glossed_line_html(r.text, r.scan)}</span>'
+            f'<span class="text" data-s="{esc(line_scan_data(r.scan), quote=True)}">'
+            f"{glossed_line_html(r.text, r.scan)}</span>"
             f"{gloss_span}"
             f'<span class="ipa">{spoken_ipa_html(r.scan)}</span>'
             f'<span class="pat">{esc(syllable_pattern(r.scan))}</span>'
@@ -409,17 +739,18 @@ def render_text(
         )
     parts += [
         "</tbody></table></div>",
-        '<div id="gloss" role="status" hidden></div>',
-        "<script>const GLOSS = "
-        + json.dumps(page_glosses, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-        + f";{speech.player_js()}{_SCRIPT}</script>",
+        '<div id="gloss" role="region" aria-label="Word details" aria-live="polite" hidden></div>',
+        f"<script>const WORDS = {_script_json(word_data)};\n"
+        f"const HERE_LIMIT = {HERE_LIMIT};\n"
+        f"const GLOSSARY_HREF = {_script_json(glossary_href)};"
+        f"{speech.player_js()}{_SCRIPT}</script>",
         "</main></body></html>",
     ]
     return "\n".join(parts) + "\n"
 
 
-def render_index(entries: list[dict[str, object]]) -> str:
-    """Index page linking each text's reader page."""
+def render_index(entries: list[dict[str, object]], coverage: dict[str, Any] | None = None) -> str:
+    """Index page linking each text's reader page; ``coverage`` is the glossary's overall one."""
     esc = html.escape
     total_lines = sum(int(e["lines"]) for e in entries)
     total_glossed = sum(int(e.get("glossed_lines", 0)) for e in entries)
@@ -434,7 +765,8 @@ def render_index(entries: list[dict[str, object]]) -> str:
         f'<p class="notice">{esc(GLOSS_NOTICE)}</p>',
         '<div class="scroll"><table><thead><tr><th>Text</th><th>Lines</th>'
         "<th>Pass the validator</th><th>Literal gloss lines</th>"
-        "<th>No gloss (uncertain word)</th></tr></thead><tbody>",
+        "<th>No gloss (uncertain word)</th><th>Word forms not in the glossary</th></tr>"
+        "</thead><tbody>",
     ]
     for e in entries:
         glossed_lines = int(e.get("glossed_lines", 0))
@@ -443,7 +775,8 @@ def render_index(entries: list[dict[str, object]]) -> str:
         parts.append(
             f'<tr><td><a href="{esc(quote(str(e["href"])), quote=True)}">{esc(str(e["title"]))}</a>'
             f"</td><td>{e['lines']}</td><td>{e['passed']} ({e['rate']})</td>"
-            f"<td>{glossed_lines} ({gloss_rate})</td><td>{omitted_lines}</td></tr>"
+            f"<td>{glossed_lines} ({gloss_rate})</td><td>{omitted_lines}</td>"
+            f"<td>{int(e.get('unglossed', 0))}</td></tr>"
         )
     parts.append("</tbody></table></div>")
     if total_lines:
@@ -452,6 +785,16 @@ def render_index(entries: list[dict[str, object]]) -> str:
             f"{total_glossed} of {total_lines} lines ({total_glossed / total_lines:.2%}) "
             f"have every word glossed; {total_omitted} lines have at least one uncertain word and "
             "show no gloss line.</p>"
+        )
+    if coverage is not None:
+        missing = coverage["forms"] - coverage["glossed_forms"]
+        parts.append(
+            f'<p class="muted">Words missing from the glossary: {missing} of {coverage["forms"]} '
+            f"word forms ({coverage['tokens'] - coverage['glossed_tokens']} of "
+            f"{coverage['tokens']} tokens) have no gloss. Every one is listed, most frequent "
+            'first, in <a href="unglossed.tsv">unglossed.tsv</a> (form, tokens, lines, tokens '
+            "per text, first line). Selecting a word on a text page shows its gloss, part of "
+            "speech, senses, other lines, rhyme and scansion in that line.</p>"
         )
     parts += [
         '<p class="muted">Text: W. W. Skeat (ed.), 1900, via Project Gutenberg #22120. '
@@ -467,10 +810,13 @@ def build(
     lexicon: Lexicon | None = None,
     seed: dict[str, glossary_mod.Gloss] | None = None,
 ) -> dict[str, str]:
-    """Render a page per corpus file plus ``index.html``; returns ``{file name: html}``.
+    """Render a page per corpus file, ``index.html`` and ``unglossed.tsv``; returns
+    ``{file name: content}``.
 
-    Glosses come from the seed glossary (packaged by default) over all the given files; each page
+    Glosses come from the seed glossary (packaged by default) over all the given files, rhymes
+    from :func:`chaucer.rhyme.build` over them (none when they hold no rhyme pair); each page
     links to ``../glossary/<page>``, the printable glossary ``chaucer glossary`` writes.
+    ``unglossed.tsv`` is :func:`unglossed_report`: every form the pages show without a gloss.
     """
     from .corpus import parse_corpus
 
@@ -486,16 +832,21 @@ def build(
         for p, n in zip(paths, names, strict=True)
     ]
     built_glossary = glossary_mod.build(texts, glossary_mod.load_seed() if seed is None else seed)
-    glosses = glossary_mod.gloss_map(built_glossary)
     line_glosses = glossary_mod.literal_gloss_map(built_glossary)
-    for (path, name), (_, lines) in zip(zip(paths, names, strict=True), texts, strict=True):
+    try:
+        rhyme_index: dict[str, Any] | None = rhyme_mod.build(texts, lexicon)
+    except rhyme_mod.RhymeError:
+        rhyme_index = None  # no rhyme pair in the input (prose, or single lines)
+    titles = {t: TITLES.get(p.stem, p.stem) for p, (t, _) in zip(paths, texts, strict=True)}
+    for (path, name), (text_id, lines) in zip(zip(paths, names, strict=True), texts, strict=True):
         title = TITLES.get(path.stem, path.stem)
+        data = page_word_data(text_id, lines, built_glossary, rhyme_index, titles)
         pages[name] = render_text(
             lines,
             title,
             path.name,
             lexicon,
-            glosses,
+            data,
             f"../glossary/{quote(name)}",
             line_glosses,
         )
@@ -511,9 +862,12 @@ def build(
                 "glossed_lines": cov["glossed_lines"],
                 "omitted_lines": cov["omitted_lines"],
                 "gloss_rate": f"{cov['glossed_lines'] / len(lines):.2%}" if lines else "0.00%",
+                "unglossed": len(data["occ"]) - len(data["gloss"]),
             }
         )
-    pages["index.html"] = render_index(entries)
+    unglossed = unglossed_report(built_glossary)
+    pages["index.html"] = render_index(entries, built_glossary["coverage"]["all"])
+    pages["unglossed.tsv"] = unglossed
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, page in pages.items():
         (out_dir / name).write_text(page, "utf-8")

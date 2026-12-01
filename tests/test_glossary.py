@@ -128,9 +128,9 @@ def test_printable_page_lists_unglossed_forms_as_needing_verification(built):
 
 def test_reader_pages_carry_the_glosses_and_wrap_every_word(built):
     page = (ROOT / "corpus" / "reader" / "gp.html").read_text("utf-8")
-    data = re.search(r"const GLOSS = (\{.*?\});", page).group(1)
-    shown = json.loads(data)
-    assert shown["whan"] == "whan (conj): when" and "droghte" not in shown
+    data = re.search(r"const WORDS = (\{.*?\});\n", page).group(1)
+    shown = json.loads(data)["gloss"]
+    assert shown["whan"] == ["whan", "conj", ["when"]] and "droghte" not in shown
     words = sum(len(WORD_RE.findall(line.text)) for line in _texts()[0][1])
     assert page.count('<span class="w">') == words
     assert 'href="../glossary/gp.html"' in page
