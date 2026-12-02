@@ -234,3 +234,42 @@ def test_cli_check_reports_a_stale_artefact_and_writing_fixes_it(tmp_path, capsy
     assert "1 file(s) written or removed" in capsys.readouterr().out
     assert status.read_bytes() == (ROOT / "docs" / "STATUS.md").read_bytes()
     assert main(["regenerate", "--root", str(tmp_path), "--check"]) == 0
+
+
+def test_a_run_uses_the_roots_source_clears_retired_outputs_and_makes_missing_folders(
+    tmp_path, monkeypatch
+):
+    """On a copy with a retired rhyme page, no collation folder and an edited seed glossary, a
+    check reports the page stale, the collation new and the glossary changed (the copy's own
+    ``src/`` builds it, not the package running the test)."""
+    full = regenerate.steps
+    names = {"Hengwrt / Ellesmere collation", "Rhyme index (Tales; Troilus and the short poems)"}
+    names.add("Glossary (Tales; Troilus and the short poems)")
+
+    def some(root):
+        return [s for s in full(root) if s.name in names]
+
+    monkeypatch.setattr(regenerate, "steps", some)
+    for name in regenerate.COPIED:
+        subprocess.run(["cp", "-r", str(ROOT / name), str(tmp_path / name)], check=True)
+    (tmp_path / "corpus" / "rhyme" / "obsolete.html").write_text("retired", "utf-8")
+    subprocess.run(["rm", "-r", str(tmp_path / "corpus" / "collation")], check=True)
+    seed = tmp_path / "src" / "chaucer" / "data" / "glossary_seed.tsv"
+    text = seed.read_text("utf-8")
+    assert "\tJohn, the carpenter in the Miller's Tale;" in text
+    seed.write_text(text.replace("\tJohn, the carpenter in the Miller's Tale;", "\tJohn;"), "utf-8")
+
+    result = regenerate.run(tmp_path, write=False)
+    assert result.removed == ["corpus/rhyme/obsolete.html"]
+    assert result.added == [
+        "corpus/collation/gp_hengwrt_ellesmere.json",
+        "corpus/collation/gp_hengwrt_ellesmere.txt",
+    ]
+    assert "corpus/glossary/glossary.json" in result.changed
+    regenerate.run(tmp_path)
+    assert not (tmp_path / "corpus" / "rhyme" / "obsolete.html").exists()
+    for rel in result.added:
+        assert (tmp_path / rel).read_bytes() == (ROOT / rel).read_bytes()
+    assert '"gloss":"John; John, a clerk' in (tmp_path / "corpus/glossary/glossary.json").read_text(
+        "utf-8"
+    )
