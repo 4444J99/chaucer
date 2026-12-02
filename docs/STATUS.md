@@ -76,7 +76,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 - Lexicon: 67 explicit entries.
 - Pronunciation (IPA) tables for 27 texts: the Tales 15,307 of 19,337 lines covered (79.16%), Troilus Book I and the short poems 1,512 of 1,882 (80.34%).
 - Vocabulary study lists for 27 texts: the 25 Tales texts in the ellesmere order (9,657 forms), then Troilus Book I and the short poems after them (673 forms).
-- Glossary: 659 seed glosses; 659 of 9,657 forms glossed; 102,640 of 136,519 tokens (75.18%).
+- Glossary: 1320 seed glosses; 1,320 of 9,657 forms glossed; 117,291 of 136,519 tokens (85.92%); 661 glosses cited (800 citations of skeat-1894-vol6); 39 forms checked and left unsettled.
 - Apparatus: 1 entry (gp-252b-c-friar-ferme).
 - Variant readings: 32 units, GP.1 to GP.803.
 
@@ -129,7 +129,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 Has:
 
 - Reader pages with per-line IPA, final -e, syllable pattern, verdict and synthesised playback for 25 of 25 committed texts (17,397 lines).
-- Glossary over every corpus form: 659 of 9,657 forms glossed, covering 75.18% of tokens.
+- Glossary over every corpus form: 1,320 of 9,657 forms glossed, covering 85.92% of tokens; 661 glosses cite the pinned printed glossary (skeat-1894-vol6).
 - Lexicon of 67 explicit entries for irregular words.
 - Pronunciation (IPA) tables for 27 texts: the Tales 15,307 of 19,337 lines covered (79.16%), Troilus Book I and the short poems 1,512 of 1,882 (80.34%).
 - Vocabulary study lists for 27 texts: the 25 Tales texts in the ellesmere order (9,657 forms), then Troilus Book I and the short poems after them (673 forms).
@@ -137,7 +137,8 @@ Has:
 Lacks:
 
 - Playback: Mechanical approximation: a fixed-rule formant synthesiser reading the transcriber's IPA. It is not a recording, not a reconstruction of any speaker, and makes no claim about intonation; it lets you hear syllable count, vowel length and final -e.
-- 8,998 corpus forms have no gloss yet.
+- 8,337 corpus forms have no gloss yet (39 of them checked against the printed glossary and left unsettled).
+- 659 seed glosses compiled before the pinned glossary cite no printed source.
 
 ### Tale orders
 

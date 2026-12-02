@@ -1,0 +1,1551 @@
+{
+ "schema": "chaucer.glossary-sources/1",
+ "description": "The printed glossary the seed's glosses are cited to (the fifth column of glossary_seed.tsv). The volume is pinned by URL and SHA-256 like the volumes of printed_checks.json; 'sections' gives the line range of the Glossarial Index and of the Index of Proper Names in the pinned file; 'pages' lists the running heads that fix the page of every cited line ('head': the line of the running head; 'number': the line its page number is printed on, or null when the number is illegible in the scan and follows from the heads either side). corpus/printed/<id>.txt holds the cited lines and those heads, so the tests check every citation without the network; scripts/check_printed_sources.py checks them against the full pinned file.",
+ "volume": {
+  "id": "skeat-1894-vol6",
+  "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 6, Introduction, Glossary, and Indexes, Oxford: Clarendon Press, first edition 1894: Glossarial Index (pp. 1-310) and Index of Proper Names. Read from the Internet Archive's OCR text of the University of Toronto copy, a later impression produced photographically from the sheets of the first edition (item completeworksofg06chauuoft, file completeworksofg06chauuoft_djvu.txt, UTF-8), retrieved 2026-12-02. Headwords are cited as the OCR prints them; the impression's date is not legible in the OCR and is not given.",
+  "url": "https://archive.org/download/completeworksofg06chauuoft/completeworksofg06chauuoft_djvu.txt",
+  "encoding": "utf-8",
+  "sha256": "5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773",
+  "excerpt": "corpus/printed/skeat-1894-vol6.txt"
+ },
+ "sections": [
+  {
+   "name": "Glossarial Index",
+   "first": 5160,
+   "last": 55540
+  },
+  {
+   "name": "Index of Proper Names",
+   "first": 63494,
+   "last": 67068
+  }
+ ],
+ "pages": [
+  {
+   "page": 2,
+   "head": 5220,
+   "number": 5220
+  },
+  {
+   "page": 3,
+   "head": 5341,
+   "number": null
+  },
+  {
+   "page": 4,
+   "head": 5494,
+   "number": null
+  },
+  {
+   "page": 5,
+   "head": 5661,
+   "number": null
+  },
+  {
+   "page": 6,
+   "head": 5840,
+   "number": null
+  },
+  {
+   "page": 7,
+   "head": 5980,
+   "number": null
+  },
+  {
+   "page": 8,
+   "head": 6125,
+   "number": 6122
+  },
+  {
+   "page": 12,
+   "head": 6794,
+   "number": 6791
+  },
+  {
+   "page": 13,
+   "head": 6965,
+   "number": 6968
+  },
+  {
+   "page": 14,
+   "head": 7132,
+   "number": 7129
+  },
+  {
+   "page": 15,
+   "head": 7296,
+   "number": null
+  },
+  {
+   "page": 16,
+   "head": 7456,
+   "number": null
+  },
+  {
+   "page": 17,
+   "head": 7603,
+   "number": 7606
+  },
+  {
+   "page": 18,
+   "head": 7760,
+   "number": null
+  },
+  {
+   "page": 19,
+   "head": 7908,
+   "number": 7911
+  },
+  {
+   "page": 20,
+   "head": 8086,
+   "number": 8083
+  },
+  {
+   "page": 21,
+   "head": 8225,
+   "number": 8228
+  },
+  {
+   "page": 22,
+   "head": 8382,
+   "number": 8379
+  },
+  {
+   "page": 23,
+   "head": 8560,
+   "number": 8563
+  },
+  {
+   "page": 24,
+   "head": 8740,
+   "number": 8737
+  },
+  {
+   "page": 25,
+   "head": 8898,
+   "number": 8901
+  },
+  {
+   "page": 26,
+   "head": 9046,
+   "number": 9043
+  },
+  {
+   "page": 27,
+   "head": 9222,
+   "number": 9225
+  },
+  {
+   "page": 28,
+   "head": 9370,
+   "number": 9367
+  },
+  {
+   "page": 29,
+   "head": 9534,
+   "number": null
+  },
+  {
+   "page": 30,
+   "head": 9679,
+   "number": 9676
+  },
+  {
+   "page": 31,
+   "head": 9836,
+   "number": 9839
+  },
+  {
+   "page": 32,
+   "head": 9994,
+   "number": 9991
+  },
+  {
+   "page": 33,
+   "head": 10169,
+   "number": 10172
+  },
+  {
+   "page": 34,
+   "head": 10351,
+   "number": 10348
+  },
+  {
+   "page": 35,
+   "head": 10517,
+   "number": 10520
+  },
+  {
+   "page": 36,
+   "head": 10700,
+   "number": 10697
+  },
+  {
+   "page": 38,
+   "head": 11029,
+   "number": 11026
+  },
+  {
+   "page": 39,
+   "head": 11186,
+   "number": 11189
+  },
+  {
+   "page": 40,
+   "head": 11335,
+   "number": 11332
+  },
+  {
+   "page": 41,
+   "head": 11504,
+   "number": 11507
+  },
+  {
+   "page": 42,
+   "head": 11672,
+   "number": 11669
+  },
+  {
+   "page": 43,
+   "head": 11828,
+   "number": 11831
+  },
+  {
+   "page": 44,
+   "head": 11976,
+   "number": 11973
+  },
+  {
+   "page": 45,
+   "head": 12135,
+   "number": 12138
+  },
+  {
+   "page": 46,
+   "head": 12287,
+   "number": 12284
+  },
+  {
+   "page": 47,
+   "head": 12456,
+   "number": 12459
+  },
+  {
+   "page": 48,
+   "head": 12626,
+   "number": 12623
+  },
+  {
+   "page": 49,
+   "head": 12792,
+   "number": 12795
+  },
+  {
+   "page": 50,
+   "head": 12983,
+   "number": 12980
+  },
+  {
+   "page": 51,
+   "head": 13128,
+   "number": 13131
+  },
+  {
+   "page": 52,
+   "head": 13294,
+   "number": 13291
+  },
+  {
+   "page": 53,
+   "head": 13435,
+   "number": 13438
+  },
+  {
+   "page": 54,
+   "head": 13587,
+   "number": 13584
+  },
+  {
+   "page": 55,
+   "head": 13729,
+   "number": 13732
+  },
+  {
+   "page": 56,
+   "head": 13886,
+   "number": 13883
+  },
+  {
+   "page": 57,
+   "head": 14053,
+   "number": 14056
+  },
+  {
+   "page": 58,
+   "head": 14229,
+   "number": 14226
+  },
+  {
+   "page": 59,
+   "head": 14390,
+   "number": 14393
+  },
+  {
+   "page": 60,
+   "head": 14568,
+   "number": null
+  },
+  {
+   "page": 61,
+   "head": 14744,
+   "number": null
+  },
+  {
+   "page": 62,
+   "head": 14937,
+   "number": 14934
+  },
+  {
+   "page": 63,
+   "head": 15087,
+   "number": 15090
+  },
+  {
+   "page": 64,
+   "head": 15247,
+   "number": 15244
+  },
+  {
+   "page": 65,
+   "head": 15384,
+   "number": 15387
+  },
+  {
+   "page": 66,
+   "head": 15542,
+   "number": 15539
+  },
+  {
+   "page": 67,
+   "head": 15688,
+   "number": 15691
+  },
+  {
+   "page": 68,
+   "head": 15862,
+   "number": 15859
+  },
+  {
+   "page": 69,
+   "head": 16014,
+   "number": 16017
+  },
+  {
+   "page": 70,
+   "head": 16178,
+   "number": 16175
+  },
+  {
+   "page": 71,
+   "head": 16316,
+   "number": 16319
+  },
+  {
+   "page": 72,
+   "head": 16467,
+   "number": 16464
+  },
+  {
+   "page": 73,
+   "head": 16630,
+   "number": 16633
+  },
+  {
+   "page": 74,
+   "head": 16813,
+   "number": 16810
+  },
+  {
+   "page": 75,
+   "head": 16962,
+   "number": 16965
+  },
+  {
+   "page": 76,
+   "head": 17129,
+   "number": 17126
+  },
+  {
+   "page": 77,
+   "head": 17286,
+   "number": 17289
+  },
+  {
+   "page": 78,
+   "head": 17450,
+   "number": 17447
+  },
+  {
+   "page": 79,
+   "head": 17591,
+   "number": 17594
+  },
+  {
+   "page": 80,
+   "head": 17730,
+   "number": null
+  },
+  {
+   "page": 81,
+   "head": 17889,
+   "number": null
+  },
+  {
+   "page": 82,
+   "head": 18064,
+   "number": 18061
+  },
+  {
+   "page": 83,
+   "head": 18229,
+   "number": 18232
+  },
+  {
+   "page": 84,
+   "head": 18420,
+   "number": null
+  },
+  {
+   "page": 85,
+   "head": 18579,
+   "number": 18582
+  },
+  {
+   "page": 86,
+   "head": 18730,
+   "number": 18727
+  },
+  {
+   "page": 87,
+   "head": 18896,
+   "number": 18899
+  },
+  {
+   "page": 88,
+   "head": 19049,
+   "number": 19046
+  },
+  {
+   "page": 89,
+   "head": 19207,
+   "number": 19210
+  },
+  {
+   "page": 90,
+   "head": 19388,
+   "number": 19385
+  },
+  {
+   "page": 91,
+   "head": 19556,
+   "number": 19559
+  },
+  {
+   "page": 92,
+   "head": 19730,
+   "number": 19727
+  },
+  {
+   "page": 93,
+   "head": 19896,
+   "number": 19899
+  },
+  {
+   "page": 94,
+   "head": 20073,
+   "number": 20070
+  },
+  {
+   "page": 95,
+   "head": 20226,
+   "number": 20229
+  },
+  {
+   "page": 96,
+   "head": 20403,
+   "number": 20400
+  },
+  {
+   "page": 97,
+   "head": 20570,
+   "number": 20573
+  },
+  {
+   "page": 98,
+   "head": 20755,
+   "number": 20752
+  },
+  {
+   "page": 102,
+   "head": 21447,
+   "number": 21444
+  },
+  {
+   "page": 107,
+   "head": 22284,
+   "number": 22287
+  },
+  {
+   "page": 108,
+   "head": 22470,
+   "number": null
+  },
+  {
+   "page": 109,
+   "head": 22638,
+   "number": 22641
+  },
+  {
+   "page": 110,
+   "head": 22826,
+   "number": null
+  },
+  {
+   "page": 111,
+   "head": 22996,
+   "number": null
+  },
+  {
+   "page": 112,
+   "head": 23171,
+   "number": 23168
+  },
+  {
+   "page": 113,
+   "head": 23344,
+   "number": 23347
+  },
+  {
+   "page": 114,
+   "head": 23539,
+   "number": 23536
+  },
+  {
+   "page": 115,
+   "head": 23698,
+   "number": null
+  },
+  {
+   "page": 116,
+   "head": 23867,
+   "number": null
+  },
+  {
+   "page": 117,
+   "head": 24018,
+   "number": 24021
+  },
+  {
+   "page": 118,
+   "head": 24191,
+   "number": null
+  },
+  {
+   "page": 119,
+   "head": 24354,
+   "number": 24357
+  },
+  {
+   "page": 120,
+   "head": 24524,
+   "number": null
+  },
+  {
+   "page": 121,
+   "head": 24692,
+   "number": 24695
+  },
+  {
+   "page": 122,
+   "head": 24864,
+   "number": 24861
+  },
+  {
+   "page": 123,
+   "head": 25000,
+   "number": null
+  },
+  {
+   "page": 124,
+   "head": 25193,
+   "number": 25190
+  },
+  {
+   "page": 125,
+   "head": 25331,
+   "number": 25334
+  },
+  {
+   "page": 126,
+   "head": 25480,
+   "number": 25477
+  },
+  {
+   "page": 127,
+   "head": 25650,
+   "number": 25653
+  },
+  {
+   "page": 128,
+   "head": 25847,
+   "number": 25844
+  },
+  {
+   "page": 130,
+   "head": 26169,
+   "number": 26166
+  },
+  {
+   "page": 131,
+   "head": 26346,
+   "number": null
+  },
+  {
+   "page": 132,
+   "head": 26493,
+   "number": 26490
+  },
+  {
+   "page": 133,
+   "head": 26656,
+   "number": null
+  },
+  {
+   "page": 134,
+   "head": 26851,
+   "number": 26848
+  },
+  {
+   "page": 136,
+   "head": 27202,
+   "number": 27199
+  },
+  {
+   "page": 137,
+   "head": 27362,
+   "number": 27365
+  },
+  {
+   "page": 138,
+   "head": 27524,
+   "number": 27521
+  },
+  {
+   "page": 139,
+   "head": 27669,
+   "number": 27672
+  },
+  {
+   "page": 140,
+   "head": 27847,
+   "number": null
+  },
+  {
+   "page": 141,
+   "head": 28016,
+   "number": 28019
+  },
+  {
+   "page": 142,
+   "head": 28179,
+   "number": 28176
+  },
+  {
+   "page": 143,
+   "head": 28332,
+   "number": null
+  },
+  {
+   "page": 144,
+   "head": 28493,
+   "number": 28490
+  },
+  {
+   "page": 145,
+   "head": 28663,
+   "number": 28666
+  },
+  {
+   "page": 146,
+   "head": 28830,
+   "number": 28827
+  },
+  {
+   "page": 147,
+   "head": 28977,
+   "number": null
+  },
+  {
+   "page": 148,
+   "head": 29121,
+   "number": 29118
+  },
+  {
+   "page": 149,
+   "head": 29247,
+   "number": 29250
+  },
+  {
+   "page": 150,
+   "head": 29391,
+   "number": null
+  },
+  {
+   "page": 151,
+   "head": 29540,
+   "number": 29543
+  },
+  {
+   "page": 152,
+   "head": 29689,
+   "number": 29686
+  },
+  {
+   "page": 153,
+   "head": 29834,
+   "number": null
+  },
+  {
+   "page": 154,
+   "head": 29989,
+   "number": 29986
+  },
+  {
+   "page": 155,
+   "head": 30155,
+   "number": 30158
+  },
+  {
+   "page": 156,
+   "head": 30326,
+   "number": 30323
+  },
+  {
+   "page": 157,
+   "head": 30467,
+   "number": 30470
+  },
+  {
+   "page": 158,
+   "head": 30624,
+   "number": 30621
+  },
+  {
+   "page": 159,
+   "head": 30780,
+   "number": 30783
+  },
+  {
+   "page": 160,
+   "head": 30935,
+   "number": null
+  },
+  {
+   "page": 161,
+   "head": 31109,
+   "number": null
+  },
+  {
+   "page": 162,
+   "head": 31274,
+   "number": null
+  },
+  {
+   "page": 163,
+   "head": 31442,
+   "number": 31445
+  },
+  {
+   "page": 164,
+   "head": 31618,
+   "number": 31615
+  },
+  {
+   "page": 165,
+   "head": 31762,
+   "number": null
+  },
+  {
+   "page": 166,
+   "head": 31927,
+   "number": null
+  },
+  {
+   "page": 167,
+   "head": 32082,
+   "number": 32085
+  },
+  {
+   "page": 168,
+   "head": 32254,
+   "number": null
+  },
+  {
+   "page": 169,
+   "head": 32429,
+   "number": 32432
+  },
+  {
+   "page": 170,
+   "head": 32595,
+   "number": null
+  },
+  {
+   "page": 171,
+   "head": 32761,
+   "number": 32764
+  },
+  {
+   "page": 172,
+   "head": 32953,
+   "number": 32950
+  },
+  {
+   "page": 173,
+   "head": 33117,
+   "number": 33120
+  },
+  {
+   "page": 174,
+   "head": 33302,
+   "number": 33299
+  },
+  {
+   "page": 175,
+   "head": 33467,
+   "number": null
+  },
+  {
+   "page": 176,
+   "head": 33636,
+   "number": 33633
+  },
+  {
+   "page": 177,
+   "head": 33778,
+   "number": 33781
+  },
+  {
+   "page": 178,
+   "head": 33951,
+   "number": 33948
+  },
+  {
+   "page": 179,
+   "head": 34114,
+   "number": 34117
+  },
+  {
+   "page": 187,
+   "head": 35442,
+   "number": 35445
+  },
+  {
+   "page": 188,
+   "head": 35593,
+   "number": null
+  },
+  {
+   "page": 189,
+   "head": 35716,
+   "number": 35719
+  },
+  {
+   "page": 190,
+   "head": 35901,
+   "number": 35898
+  },
+  {
+   "page": 191,
+   "head": 36079,
+   "number": 36082
+  },
+  {
+   "page": 192,
+   "head": 36237,
+   "number": 36234
+  },
+  {
+   "page": 193,
+   "head": 36385,
+   "number": 36388
+  },
+  {
+   "page": 194,
+   "head": 36554,
+   "number": 36551
+  },
+  {
+   "page": 195,
+   "head": 36692,
+   "number": 36695
+  },
+  {
+   "page": 196,
+   "head": 36860,
+   "number": 36857
+  },
+  {
+   "page": 197,
+   "head": 37035,
+   "number": 37038
+  },
+  {
+   "page": 198,
+   "head": 37207,
+   "number": null
+  },
+  {
+   "page": 199,
+   "head": 37367,
+   "number": 37370
+  },
+  {
+   "page": 200,
+   "head": 37513,
+   "number": 37510
+  },
+  {
+   "page": 201,
+   "head": 37674,
+   "number": 37677
+  },
+  {
+   "page": 202,
+   "head": 37837,
+   "number": 37834
+  },
+  {
+   "page": 203,
+   "head": 37985,
+   "number": 37988
+  },
+  {
+   "page": 204,
+   "head": 38133,
+   "number": 38130
+  },
+  {
+   "page": 205,
+   "head": 38289,
+   "number": 38292
+  },
+  {
+   "page": 206,
+   "head": 38447,
+   "number": null
+  },
+  {
+   "page": 207,
+   "head": 38592,
+   "number": 38595
+  },
+  {
+   "page": 208,
+   "head": 38749,
+   "number": null
+  },
+  {
+   "page": 209,
+   "head": 38922,
+   "number": 38925
+  },
+  {
+   "page": 210,
+   "head": 39080,
+   "number": null
+  },
+  {
+   "page": 211,
+   "head": 39272,
+   "number": 39275
+  },
+  {
+   "page": 212,
+   "head": 39450,
+   "number": null
+  },
+  {
+   "page": 213,
+   "head": 39599,
+   "number": null
+  },
+  {
+   "page": 214,
+   "head": 39739,
+   "number": 39736
+  },
+  {
+   "page": 215,
+   "head": 39881,
+   "number": 39884
+  },
+  {
+   "page": 216,
+   "head": 40037,
+   "number": null
+  },
+  {
+   "page": 217,
+   "head": 40189,
+   "number": 40192
+  },
+  {
+   "page": 218,
+   "head": 40358,
+   "number": null
+  },
+  {
+   "page": 219,
+   "head": 40517,
+   "number": 40520
+  },
+  {
+   "page": 220,
+   "head": 40706,
+   "number": 40703
+  },
+  {
+   "page": 221,
+   "head": 40855,
+   "number": 40858
+  },
+  {
+   "page": 223,
+   "head": 41180,
+   "number": 41183
+  },
+  {
+   "page": 224,
+   "head": 41350,
+   "number": 41347
+  },
+  {
+   "page": 225,
+   "head": 41512,
+   "number": 41515
+  },
+  {
+   "page": 226,
+   "head": 41694,
+   "number": 41691
+  },
+  {
+   "page": 227,
+   "head": 41848,
+   "number": 41851
+  },
+  {
+   "page": 228,
+   "head": 42003,
+   "number": 42000
+  },
+  {
+   "page": 229,
+   "head": 42146,
+   "number": 42149
+  },
+  {
+   "page": 230,
+   "head": 42284,
+   "number": 42281
+  },
+  {
+   "page": 231,
+   "head": 42432,
+   "number": 42435
+  },
+  {
+   "page": 232,
+   "head": 42593,
+   "number": 42590
+  },
+  {
+   "page": 233,
+   "head": 42750,
+   "number": 42753
+  },
+  {
+   "page": 234,
+   "head": 42907,
+   "number": 42904
+  },
+  {
+   "page": 235,
+   "head": 43051,
+   "number": 43054
+  },
+  {
+   "page": 236,
+   "head": 43235,
+   "number": 43232
+  },
+  {
+   "page": 237,
+   "head": 43405,
+   "number": 43408
+  },
+  {
+   "page": 238,
+   "head": 43579,
+   "number": 43576
+  },
+  {
+   "page": 239,
+   "head": 43770,
+   "number": 43773
+  },
+  {
+   "page": 240,
+   "head": 43942,
+   "number": 43939
+  },
+  {
+   "page": 241,
+   "head": 44124,
+   "number": 44127
+  },
+  {
+   "page": 242,
+   "head": 44279,
+   "number": 44276
+  },
+  {
+   "page": 243,
+   "head": 44428,
+   "number": 44431
+  },
+  {
+   "page": 244,
+   "head": 44611,
+   "number": 44608
+  },
+  {
+   "page": 245,
+   "head": 44776,
+   "number": 44779
+  },
+  {
+   "page": 246,
+   "head": 44934,
+   "number": 44931
+  },
+  {
+   "page": 247,
+   "head": 45099,
+   "number": 45102
+  },
+  {
+   "page": 248,
+   "head": 45302,
+   "number": 45299
+  },
+  {
+   "page": 249,
+   "head": 45453,
+   "number": 45456
+  },
+  {
+   "page": 250,
+   "head": 45632,
+   "number": 45629
+  },
+  {
+   "page": 251,
+   "head": 45802,
+   "number": 45805
+  },
+  {
+   "page": 252,
+   "head": 45953,
+   "number": 45950
+  },
+  {
+   "page": 253,
+   "head": 46111,
+   "number": 46114
+  },
+  {
+   "page": 254,
+   "head": 46266,
+   "number": 46263
+  },
+  {
+   "page": 255,
+   "head": 46434,
+   "number": 46437
+  },
+  {
+   "page": 256,
+   "head": 46591,
+   "number": 46588
+  },
+  {
+   "page": 257,
+   "head": 46746,
+   "number": 46749
+  },
+  {
+   "page": 258,
+   "head": 46918,
+   "number": null
+  },
+  {
+   "page": 259,
+   "head": 47063,
+   "number": 47066
+  },
+  {
+   "page": 260,
+   "head": 47226,
+   "number": null
+  },
+  {
+   "page": 261,
+   "head": 47374,
+   "number": 47377
+  },
+  {
+   "page": 262,
+   "head": 47549,
+   "number": 47546
+  },
+  {
+   "page": 263,
+   "head": 47696,
+   "number": 47699
+  },
+  {
+   "page": 264,
+   "head": 47882,
+   "number": 47879
+  },
+  {
+   "page": 265,
+   "head": 48065,
+   "number": 48068
+  },
+  {
+   "page": 267,
+   "head": 48406,
+   "number": 48409
+  },
+  {
+   "page": 268,
+   "head": 48564,
+   "number": 48561
+  },
+  {
+   "page": 269,
+   "head": 48718,
+   "number": 48721
+  },
+  {
+   "page": 270,
+   "head": 48903,
+   "number": 48900
+  },
+  {
+   "page": 271,
+   "head": 49060,
+   "number": 49063
+  },
+  {
+   "page": 272,
+   "head": 49251,
+   "number": 49248
+  },
+  {
+   "page": 273,
+   "head": 49416,
+   "number": 49419
+  },
+  {
+   "page": 274,
+   "head": 49609,
+   "number": 49606
+  },
+  {
+   "page": 275,
+   "head": 49774,
+   "number": 49777
+  },
+  {
+   "page": 276,
+   "head": 49925,
+   "number": 49922
+  },
+  {
+   "page": 278,
+   "head": 50264,
+   "number": 50261
+  },
+  {
+   "page": 281,
+   "head": 50753,
+   "number": 50756
+  },
+  {
+   "page": 282,
+   "head": 50917,
+   "number": 50914
+  },
+  {
+   "page": 284,
+   "head": 51229,
+   "number": 51226
+  },
+  {
+   "page": 285,
+   "head": 51376,
+   "number": 51379
+  },
+  {
+   "page": 286,
+   "head": 51531,
+   "number": null
+  },
+  {
+   "page": 287,
+   "head": 51708,
+   "number": 51711
+  },
+  {
+   "page": 288,
+   "head": 51860,
+   "number": 51857
+  },
+  {
+   "page": 289,
+   "head": 52002,
+   "number": null
+  },
+  {
+   "page": 290,
+   "head": 52166,
+   "number": 52163
+  },
+  {
+   "page": 291,
+   "head": 52341,
+   "number": 52344
+  },
+  {
+   "page": 292,
+   "head": 52497,
+   "number": 52494
+  },
+  {
+   "page": 293,
+   "head": 52664,
+   "number": 52667
+  },
+  {
+   "page": 294,
+   "head": 52840,
+   "number": null
+  },
+  {
+   "page": 295,
+   "head": 52985,
+   "number": 52988
+  },
+  {
+   "page": 296,
+   "head": 53129,
+   "number": 53126
+  },
+  {
+   "page": 297,
+   "head": 53270,
+   "number": 53273
+  },
+  {
+   "page": 298,
+   "head": 53458,
+   "number": 53455
+  },
+  {
+   "page": 299,
+   "head": 53613,
+   "number": 53616
+  },
+  {
+   "page": 300,
+   "head": 53782,
+   "number": 53779
+  },
+  {
+   "page": 301,
+   "head": 53941,
+   "number": 53944
+  },
+  {
+   "page": 303,
+   "head": 54286,
+   "number": 54289
+  },
+  {
+   "page": 304,
+   "head": 54436,
+   "number": 54433
+  },
+  {
+   "page": 305,
+   "head": 54566,
+   "number": 54569
+  },
+  {
+   "page": 306,
+   "head": 54755,
+   "number": null
+  },
+  {
+   "page": 307,
+   "head": 54915,
+   "number": 54918
+  },
+  {
+   "page": 308,
+   "head": 55099,
+   "number": null
+  },
+  {
+   "page": 309,
+   "head": 55279,
+   "number": 55282
+  },
+  {
+   "page": 310,
+   "head": 55426,
+   "number": 55423
+  },
+  {
+   "page": 360,
+   "head": 63609,
+   "number": 63606
+  },
+  {
+   "page": 361,
+   "head": 63779,
+   "number": 63782
+  },
+  {
+   "page": 362,
+   "head": 63944,
+   "number": 63941
+  },
+  {
+   "page": 363,
+   "head": 64117,
+   "number": 64120
+  },
+  {
+   "page": 364,
+   "head": 64298,
+   "number": 64295
+  },
+  {
+   "page": 365,
+   "head": 64472,
+   "number": 64475
+  },
+  {
+   "page": 366,
+   "head": 64647,
+   "number": null
+  },
+  {
+   "page": 367,
+   "head": 64809,
+   "number": 64812
+  },
+  {
+   "page": 368,
+   "head": 64978,
+   "number": 64975
+  },
+  {
+   "page": 369,
+   "head": 65145,
+   "number": 65148
+  },
+  {
+   "page": 370,
+   "head": 65328,
+   "number": null
+  },
+  {
+   "page": 371,
+   "head": 65489,
+   "number": 65492
+  },
+  {
+   "page": 372,
+   "head": 65664,
+   "number": 65661
+  },
+  {
+   "page": 373,
+   "head": 65830,
+   "number": 65833
+  },
+  {
+   "page": 374,
+   "head": 66001,
+   "number": 65998
+  },
+  {
+   "page": 375,
+   "head": 66175,
+   "number": 66178
+  },
+  {
+   "page": 376,
+   "head": 66349,
+   "number": 66346
+  },
+  {
+   "page": 377,
+   "head": 66519,
+   "number": 66522
+  },
+  {
+   "page": 378,
+   "head": 66688,
+   "number": 66685
+  },
+  {
+   "page": 379,
+   "head": 66862,
+   "number": 66865
+  },
+  {
+   "page": 380,
+   "head": 67022,
+   "number": null
+  },
+  {
+   "page": 381,
+   "head": 67069,
+   "number": null
+  },
+  {
+   "page": 382,
+   "head": 67195,
+   "number": 67192
+  }
+ ]
+}

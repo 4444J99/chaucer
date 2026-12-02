@@ -24,6 +24,7 @@ from typing import Any
 from . import apparatus as apparatus_mod
 from . import compose as compose_mod
 from . import glossary as glossary_mod
+from . import glossary_source as glossary_source_mod
 from . import order_filters as filters_mod
 from . import orders as orders_mod
 from . import printed as printed_mod
@@ -73,6 +74,21 @@ CORPUS_WORKS: dict[str, tuple[str, ...]] = {
     "chaucer_mcp_skeat": ("manciple",),
     "chaucer_pars_skeat": ("parson", "retraction"),
 }
+
+
+def _glossary_sources(root: Path) -> dict[str, Any]:
+    """How many seed glosses cite the pinned printed glossary, and how many forms checked
+    against it were left unglossed."""
+    seed = glossary_mod.load_seed(_data(root, "glossary_seed.tsv"))
+    unsettled = glossary_source_mod.load_unsettled(_data(root, "glossary_unsettled.tsv"))
+    s = glossary_source_mod.summary(seed, unsettled)
+    pin = glossary_source_mod.load(_data(root, "glossary_sources.json"))
+    return {
+        "cited": s["cited"],
+        "citations": s["citations"],
+        "unsettled": s["unsettled"],
+        "source": pin.volume.id,
+    }
 
 
 def _data(root: Path, name: str) -> Path | None:
@@ -272,6 +288,7 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
         "pronunciation": _pronunciation(root),
         "vocabulary": _vocabulary(root),
         "glossary": {
+            **_glossary_sources(root),
             "seed_entries": len(glossary_mod.load_seed(_data(root, "glossary_seed.tsv"))),
             "forms": glossary["coverage"]["all"]["forms"],
             "glossed_forms": glossary["coverage"]["all"]["glossed_forms"],
@@ -404,7 +421,8 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             f"({corpus['lines']:,} lines).",
             f"Glossary over every corpus form: {s['glossary']['glossed_forms']:,} of "
             f"{s['glossary']['forms']:,} forms glossed, covering "
-            f"{_pct(s['glossary']['token_share'])} of tokens.",
+            f"{_pct(s['glossary']['token_share'])} of tokens; {s['glossary']['cited']:,} glosses "
+            f"cite the pinned printed glossary ({s['glossary']['source']}).",
             f"Lexicon of {s['lexicon']['entries']} explicit entries for irregular words.",
             _pronunciation_line(s["pronunciation"]),
             _vocabulary_line(s["vocabulary"]),
@@ -420,7 +438,10 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             ),
             f"Playback: {speech_mod.NOTICE}",
             f"{s['glossary']['forms'] - s['glossary']['glossed_forms']:,} corpus forms have no "
-            "gloss yet.",
+            f"gloss yet ({s['glossary']['unsettled']} of them checked against the printed glossary "
+            "and left unsettled).",
+            f"{s['glossary']['seed_entries'] - s['glossary']['cited']:,} seed glosses compiled "
+            "before the pinned glossary cite no printed source.",
         ],
     }
     orders = {
@@ -615,7 +636,8 @@ def render_markdown(s: dict[str, Any]) -> str:
         "- " + _vocabulary_line(s["vocabulary"]),
         f"- Glossary: {g['seed_entries']} seed glosses; {g['glossed_forms']:,} of {g['forms']:,} "
         f"forms glossed; {g['glossed_tokens']:,} of {g['tokens']:,} tokens "
-        f"({_pct(g['token_share'])}).",
+        f"({_pct(g['token_share'])}); {g['cited']:,} glosses cited ({g['citations']:,} "
+        f"citations of {g['source']}); {g['unsettled']} forms checked and left unsettled.",
         f"- Apparatus: {a['entries']} entry ({', '.join(a['entry_ids'])}).",
         f"- Variant readings: {a['variant_units']} units, "
         f"{a['variant_refs'][0]} to {a['variant_refs'][-1]}."
@@ -717,7 +739,8 @@ def format_text(s: dict[str, Any]) -> str:
     g = s["glossary"]
     out += [
         f"Lexicon: {s['lexicon']['entries']} entries",
-        f"Glossary: {g['glossed_forms']:,}/{g['forms']:,} forms, {_pct(g['token_share'])} tokens",
+        f"Glossary: {g['glossed_forms']:,}/{g['forms']:,} forms, {_pct(g['token_share'])} tokens, "
+        f"{g['cited']:,} cited",
         f"Apparatus: {s['apparatus']['entries']} entry; variants: "
         f"{s['apparatus']['variant_units']} units",
         f"Tale orders: {len(s['orders']['orders'])}; filters: "

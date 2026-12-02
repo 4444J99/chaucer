@@ -99,7 +99,8 @@ def test_lookup_normalises_spelling(built):
 @pytest.mark.parametrize(
     ("row", "message"),
     [
-        ("a\ta\tdet", "4 tab-separated"),
+        ("a\ta\tdet", "4 or 5 tab-separated"),
+        ("a\ta\tdet\ta, an\t\tx", "4 or 5 tab-separated"),
         ("Whan\twhan\tconj\twhen", "normalised"),
         ("whan\twhan\tverbish\twhen", "part of speech"),
         ("whan\twhan\tconj\t", "no gloss"),

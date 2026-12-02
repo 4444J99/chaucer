@@ -14,6 +14,10 @@ reconstruction.
 
 ### Added
 
+- Glossary seed extended to 85.92% of corpus tokens: 661 new glosses, each citing the entry of
+  Skeat's Glossarial Index or Index of Proper Names (vol. 6, pinned by URL and SHA-256) it was
+  checked against; glossary pages show a Source column, `chaucer gloss` a `source:` line, and the
+  reader, vocabulary lists and courses show the new glosses.
 - Full-length machine reconstructions for the second of the Prioress's priests (after *Handlyng
   Synne*) and the Haberdasher (after *The Tale of Beryn*), each failing no `validate-passage`
   criterion (`chaucer reconstruct-full --tale ...`).
@@ -52,7 +56,7 @@ reconstruction.
   status page counts templates by form and no longer lists `monk_stanza` among forms not followed.
 - Read-aloud reader with per-line IPA, final -e, syllable pattern, verdict, optional literal
   gloss line, synthesised playback and word panel (`chaucer.reader`, `chaucer.speech`).
-- Glossary (seed covering 75.18% of tokens), vocabulary study lists per tale, rhyme index with
+- Glossary (seed covering 85.92% of tokens), vocabulary study lists per tale, rhyme index with
   the rhyme evidence for final -e (`chaucer.glossary`, `chaucer.vocabulary`, `chaucer.rhyme`).
 - Pronunciation: a cited IPA line for every corpus line, 19,337 lines, 78.83% covered
   (`chaucer.pronunciation`).

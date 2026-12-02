@@ -343,8 +343,10 @@ def test_script_checks_pinned_files_and_writes_excerpts(tmp_path, monkeypatch, c
     module = _script()
     monkeypatch.setattr(module, "ROOT", tmp_path)
     monkeypatch.setattr(printed, "load_checks", lambda: fake)
-    # the data files' agreement with the real checks is tested above
+    # the data files' agreement with the real checks is tested above, and the glossary volume
+    # below (test_script_checks_the_glossary_volume)
     monkeypatch.setattr(printed, "check_targets", lambda *_: [])
+    monkeypatch.setattr(module, "_check_glossary_volume", lambda *_: 0)
     assert module.main([str(pinned)]) == 1  # no excerpt committed yet
     assert "differs from the excerpt" in capsys.readouterr().err
     assert module.main([str(pinned), "--write"]) == 0

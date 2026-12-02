@@ -266,20 +266,22 @@ def test_literal_line_gloss_and_coverage():
     cov = reader.gloss_coverage(_lines(TEXTS[0]), word_glosses)
     assert cov == {
         "total_lines": 860,
-        "glossed_lines": 51,
-        "omitted_lines": 809,
-        "line_share": 0.0593,
+        "glossed_lines": 184,
+        "omitted_lines": 676,
+        "line_share": 0.214,
     }
 
 
 def test_reader_pages_carry_literal_gloss_toggle_notice_and_coverage():
-    expected_glossed = {"gp": 51, "knt": 270, "mil": 76, "rv": 19, "ck": 5, "ml": 48}
+    expected_glossed = {"gp": 184, "knt": 660, "mil": 223, "rv": 92, "ck": 14, "ml": 321}
     gp = (PAGES / "gp.html").read_text("utf-8")
     assert '<input id="show-gloss" type="checkbox" checked>' in gp
     assert '<label for="show-gloss">' in gp
     assert "#show-gloss:not(:checked) ~ .line .mgloss{display:none}" in gp
     assert html.escape(reader.GLOSS_NOTICE) in gp
-    assert "51 of 860 lines (5.93%) have every word glossed; 809 lines with an uncertain word" in gp
+    assert (
+        "184 of 860 lines (21.40%) have every word glossed; 676 lines with an uncertain word" in gp
+    )
     assert '<div class="line ok" id="GP.1">' in gp
     gp1_block = gp.split('id="GP.1"')[1].split("</div>")[0]
     assert 'class="mgloss"' not in gp1_block
@@ -294,8 +296,8 @@ def test_reader_pages_carry_literal_gloss_toggle_notice_and_coverage():
     index = (PAGES / "index.html").read_text("utf-8")
     assert html.escape(reader.GLOSS_NOTICE) in index
     assert "<th>Literal gloss lines</th><th>No gloss (uncertain word)</th>" in index
-    assert "<td>51 (5.93%)</td><td>809</td>" in index
-    assert "1170 of 17397 lines (6.73%)" in index
+    assert "<td>184 (21.40%)</td><td>676</td>" in index
+    assert "4847 of 17397 lines (27.86%)" in index
 
 
 def test_render_text_escapes_literal_gloss_and_handles_custom_seed(tmp_path, capsys):
