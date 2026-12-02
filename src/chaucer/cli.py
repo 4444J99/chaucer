@@ -877,7 +877,10 @@ def _vocabulary(paths: list[str], seed: str | None, order: str) -> dict:
     after: tuple[str, ...] = ()
     if others:
         folder = others[0].parent
-        tales = [folder / f"{stem}.txt" for stem in reader_mod.STEMS]
+        # a Tales text given explicitly is read from where it was given; the rest from beside
+        # the first of Troilus and the short poems
+        named = {p.stem: p for p in given if p.stem in reader_mod.STEMS}
+        tales = [named.get(stem, folder / f"{stem}.txt") for stem in reader_mod.STEMS]
         by_name = {reader_mod.OTHER_STEMS[p.stem]: p for p in others}
         other_stems = {short: stem for stem, short in reader_mod.OTHER_STEMS.items()}
         after = vocabulary_mod.OTHER_SEQUENCE
