@@ -1,6 +1,6 @@
 {
   "schema": "chaucer.composition/1",
-  "description": "Inputs for the reconstruction composer: public-domain analogues (cited, with what was not checked), per-pilgrim evidence for the pilgrims with no surviving tale and for the tellers who have one (portrait traits, models, and each surviving tale's range in the committed corpus), the verse form written for each form a surviving tale is in, how each analogue is adapted, and the couplet and rhyme-royal stanza templates the composer fills. The analogue records are claims about sources; the adaptations and templates are machine composition choices and make no claim about Chaucer.",
+  "description": "Inputs for the reconstruction composer: public-domain analogues (cited, with what was not checked), per-pilgrim evidence for the pilgrims with no surviving tale and for the tellers who have one (portrait traits, models, and each surviving tale's range in the committed corpus), the verse form written for each form a surviving tale is in, how each analogue is adapted, and the couplet, rhyme-royal stanza and Monk's-stanza templates the composer fills (each Monk's-stanza template cites, for every rhyme pair, an attested pair of the committed rhyme index). The analogue records are claims about sources; the adaptations and templates are machine composition choices and make no claim about Chaucer.",
   "generator_name": "template composer chaucer.compose/1",
   "frame": {
     "first": "prologue",
@@ -1493,8 +1493,8 @@
       "reason": "The composer writes rhyme-royal stanzas (ababbcc)."
     },
     "monk_stanza": {
-      "compose": "rhyme_royal",
-      "reason": "the composer has no templates for the Monk's eight-line stanza (ababbcbc), so it writes the nearest form it has, the seven-line rhyme-royal stanza (ababbcc) of the same decasyllabic line; the Monk's stanza is not followed"
+      "compose": "monk_stanza",
+      "reason": "The composer writes the Monk's eight-line stanza (ababbcbc), each rhyme pair drawn from a pair attested in the committed rhyme index (corpus/rhyme/rhyme_index.json) and cited by line."
     },
     "prose": {
       "compose": "heroic_couplet",
@@ -3517,6 +3517,1062 @@
         "Thanketh [God|Crist] that sente yow this ese;",
         "And God us bringe [alle |]ther [as |]we shul go,",
         "And kepe yow alle fro synne and wo."
+      ]
+    },
+    {
+      "id": "prologue-mk-1",
+      "function": "prologue",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "[Oure|The] Hoste [tho |][gan|bigan] [this|the] {teller} [for |]to preye",
+        "To telle [us |]another tale [of|in] remembraunce;",
+        "[And |]he, [that was |which was |]{trait}, [gan|bigan] to seye:",
+        "\"[Sires|Lordinges], [now |]herkneth [to |]my [tale and |]plesaunce,",
+        "Of [hem|men] that fille [out |]of hir governaunce;",
+        "[Yet|Now] wol I telle of oon of heigh degree,",
+        "[And|Now] taketh it [al |]in [good |]suffraunce,",
+        "That fil [right |]doun [out |]of [his |]prosperitee.\""
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "preye",
+            "seye"
+          ],
+          "refs": [
+            "MilP.3139",
+            "MilP.3140"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "remembraunce",
+            "plesaunce"
+          ],
+          "refs": [
+            "FranP.713",
+            "FranP.714"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "plesaunce",
+            "governaunce"
+          ],
+          "refs": [
+            "ClT.963",
+            "ClT.964"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "governaunce",
+            "suffraunce"
+          ],
+          "refs": [
+            "ClT.1161",
+            "ClT.1162"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "degree",
+            "prosperitee"
+          ],
+          "refs": [
+            "MkP.3165",
+            "MkP.3166"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opening-mk-1",
+      "function": "opening",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "[Whilom |]{place}, as [that |]the bokes seyn,",
+        "Ther was {hero} of [ful |]greet richesse,",
+        "That [was|held] [the |][lord|prince] of al [the|that] lond, certeyn,",
+        "And [he was |][ful |]of [honour and |][greet |]worthinesse;",
+        "[He|Ful] wel [coude|kan] [he |]{deed} [in|with] gentilesse,",
+        "And [al |]his peple loved him in [that|his] citee;",
+        "[He|And] [dide|was] [ay |][ful |][besy|diligent] [in|of] [his |]bisinesse,",
+        "[Ne|Nor] noon [so heigh|so riche] [in|of] lordshipe and degree."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "seyn",
+            "certeyn"
+          ],
+          "refs": [
+            "MilT.3669",
+            "MilT.3670"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "richesse",
+            "worthinesse"
+          ],
+          "refs": [
+            "PhyT.3",
+            "PhyT.4"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "worthinesse",
+            "gentilesse"
+          ],
+          "refs": [
+            "McT.249",
+            "McT.250"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "gentilesse",
+            "bisinesse"
+          ],
+          "refs": [
+            "ClT.592",
+            "ClT.593"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "citee",
+            "degree"
+          ],
+          "refs": [
+            "KnT.2191",
+            "KnT.2192"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hero-mk-1",
+      "function": "hero",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "He was {hero} [ful |]of greet renoun,",
+        "[And |]{virtue} [he was |]and [ful |]of [greet |]bountee,",
+        "[And |]dred [he was |][in|thurgh] every regioun;",
+        "He sat [ful |]hye [in|on] his [greet |]dignitee,",
+        "[And|As] [lord|prince] [he |][was |][of|in] [al |][his |]magestee,",
+        "[He wende|Him thoughte] [that |]Fortune [yaf|hadde yeven] him hir grace,",
+        "And that [ther |]nas [noon|no man] so [heigh|greet] [in|of] [his|that] citee,",
+        "[Ne|That] noon [ne |]myghte [him |]putte out of his place."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "renoun",
+            "regioun"
+          ],
+          "refs": [
+            "SqT.13",
+            "SqT.14"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "bountee",
+            "dignitee"
+          ],
+          "refs": [
+            "PrP.1646",
+            "PrP.1647"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "dignitee",
+            "magestee"
+          ],
+          "refs": [
+            "MkT.3358",
+            "MkT.3360"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "magestee",
+            "citee"
+          ],
+          "refs": [
+            "MkT.3504",
+            "MkT.3505"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "grace",
+            "place"
+          ],
+          "refs": [
+            "KnT.1119",
+            "KnT.1120"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foe-mk-1",
+      "function": "foe",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "But [ther |]roos [up |]{foe}, [ful|al] of might,",
+        "That [caste|soughte] [him |]to bringe [him |]to meschaunce,",
+        "And [ever|ay] [he |]wroughte [ayeins|agayns] him day and night",
+        "[To|For to] [reve|take] him [al |]his [heigh |]governaunce;",
+        "[He|And] [feyned|shewed] [him |][ful |][trewe |][and |]obeisaunce,",
+        "[And |]kepte his malice hid on every syde,",
+        "And [wayted|abood] [ay |]with [fals|fair] contenaunce,",
+        "As [doth|dooth] the [neddre|serpent] [that|which] in [the |]gras [wol |]abyde."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "might",
+            "night"
+          ],
+          "refs": [
+            "RvT.4103",
+            "RvT.4104"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "meschaunce",
+            "governaunce"
+          ],
+          "refs": [
+            "MkT.3250",
+            "MkT.3252"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "governaunce",
+            "obeisaunce"
+          ],
+          "refs": [
+            "ClP.23",
+            "ClP.24"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "obeisaunce",
+            "contenaunce"
+          ],
+          "refs": [
+            "SqT.93",
+            "SqT.94"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "syde",
+            "abyde"
+          ],
+          "refs": [
+            "KnT.2553",
+            "KnT.2554"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helper-mk-1",
+      "function": "helper",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "[Than|Tho] cam {helper} [unto|to] him here,",
+        "And [seyde|spak]: \"[Sire|Lord], be war of envye,",
+        "[For |]Fortune [is |]ful [fals|chaunging], [as|that] men may lere;",
+        "[It|She] [helpeth|availleth] [nat|noght] [thy|] [lordshipe|might] [ne|nor] chivalrye;",
+        "[Be|Beth] [war|ware] [and |][ay |][kepe|lerne] [thou |][wel |]curteisye,",
+        "[And|For] [thenk|thenke] [ay |]wel [upon|on] thyn [owene |]ende,",
+        "And [flee|eschewe] [pryde|wrathe] [and |][al |]vileinye;",
+        "For [whan|whanne] [that |]she [list|wol], hir wheel she wol [so |]wende.\""
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "here",
+            "lere"
+          ],
+          "refs": [
+            "MLT.181",
+            "MLT.182"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "envye",
+            "chivalrye"
+          ],
+          "refs": [
+            "MkT.3584",
+            "MkT.3585"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "chivalrye",
+            "curteisye"
+          ],
+          "refs": [
+            "GP.45",
+            "GP.46"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "curteisye",
+            "vileinye"
+          ],
+          "refs": [
+            "GP.725",
+            "GP.726"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "ende",
+            "wende"
+          ],
+          "refs": [
+            "GP.15",
+            "GP.16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trouble-mk-1",
+      "function": "trouble",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "But [than|tho] [cam|fil] {trouble}, [as|that] men [may|shal] fynde,",
+        "[And|That] [broghte|turned] [al |]his joye [into|in] hevinesse;",
+        "[For|And] he [forgat|forgeet] the lawe of [his|] kynde,",
+        "[And|He] [lefte|loste] [al |]mercy and [al |]goodnesse;",
+        "He [loste|lees] [anon|anoon] [al |]his [olde |]richesse,",
+        "[Ther|Tho] [halp|myghte] [him |][nat|noght] his [gold|pryde] [ne|nor] tirannye,",
+        "[And|He] [fil|was] [doun|broght] [into|in] [greet |]wrecchednesse;",
+        "[So|Thus] [quyteth|rewardeth] Fortune [pryde and |]al [swich|his] folye."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "fynde",
+            "kynde"
+          ],
+          "refs": [
+            "KnT.2451",
+            "KnT.2452"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "hevinesse",
+            "goodnesse"
+          ],
+          "refs": [
+            "MLT.951",
+            "MLT.952"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "goodnesse",
+            "richesse"
+          ],
+          "refs": [
+            "ClT.793",
+            "ClT.795"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "richesse",
+            "wrecchednesse"
+          ],
+          "refs": [
+            "MkT.3266",
+            "MkT.3268"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "tirannye",
+            "folye"
+          ],
+          "refs": [
+            "MLT.163",
+            "MLT.165"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-mk-1",
+      "function": "test",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "[Than|Tho] was {hero} [y-|]put [un|]to [the |]assay,",
+        "To [preve|knowe] [his|the] [trouthe|herte] [and|in] [his |]observaunce;",
+        "And [he|that] moste [suffre|endure] [wo |]fro day to day,",
+        "[In|With] [wo|sorwe] [and|in] [peyne|care] and [in |][greet |]penaunce;",
+        "[But|And] [he|yet] [it|al] [took|suffred] [al |][in|with] [good |]plesaunce,",
+        "And he was {virtue} [un|]to his lyves ende,",
+        "[And|So] he [kepte|heeld] [ay |]his [trouthe|feith] in remembraunce,",
+        "[Til|And] God [him |]wolde his grace [unto|to] him sende."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "assay",
+            "day"
+          ],
+          "refs": [
+            "ClT.1136",
+            "ClT.1138"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "observaunce",
+            "penaunce"
+          ],
+          "refs": [
+            "KnT.1315",
+            "KnT.1316"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "penaunce",
+            "plesaunce"
+          ],
+          "refs": [
+            "MerT.1649",
+            "MerT.1650"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "plesaunce",
+            "remembraunce"
+          ],
+          "refs": [
+            "FranP.713",
+            "FranP.714"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "ende",
+            "sende"
+          ],
+          "refs": [
+            "MLT.144",
+            "MLT.145"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn-mk-1",
+      "function": "turn",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "[But |]Fortune [tho |][gan|bigan] [to |][turne|caste] hir wheel adoun,",
+        "[And|Than] [chaunged|turned] [was |][al |]his [glade|hye] visage;",
+        "[He|And] [loste|lees] his [riche |]citee and [his |]toun,",
+        "[And|For] [he|that] [was|fil] [brought|falle] [lowe|doun] in [his |][olde |]age;",
+        "[Ther|Tho] [failled|faylled] [him |][al |]his [herte and |]his corage,",
+        "And [ther|than] he wepte and [sorwed|wayled] [wonder |]sore,",
+        "[For|And] he was [brought|led] [in|into] [hard|harde] servage,",
+        "[And|For] [of|in] his [joye|blisse] [ne |]hadde he [no|ne] [wele |]namore."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "adoun",
+            "toun"
+          ],
+          "refs": [
+            "MilT.3845",
+            "MilT.3846"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "visage",
+            "age"
+          ],
+          "refs": [
+            "ClT.711",
+            "ClT.712"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "age",
+            "corage"
+          ],
+          "refs": [
+            "ClT.218",
+            "ClT.220"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "corage",
+            "servage"
+          ],
+          "refs": [
+            "KnT.1945",
+            "KnT.1946"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "sore",
+            "namore"
+          ],
+          "refs": [
+            "KnT.2419",
+            "KnT.2420"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reward-mk-1",
+      "function": "reward",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "[And |]at the laste, thurgh Goddes [hye |]grace,",
+        "He wan [ageyn|anon] {reward} and [his |]citee,",
+        "[And|For] [alle|al] his foos [were|he] [chaced|driven] fro [that|the] place;",
+        "[As|And] [lord|prince] [and |][keper|heed] of [al |]that [riche |]contree",
+        "He [lyved|regned] [after |][in|with] [greet |]prosperitee,",
+        "[And |]ever [after |]he [governed|kepte] his lond [by|with] right,",
+        "[In|With] [reste|pees] and [joye|blisse] [and|in] [worship and |][in |][heigh |]degree,",
+        "As [lord|he] that was [ful |]{virtue} and [ful |]of might."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "grace",
+            "place"
+          ],
+          "refs": [
+            "KnT.1119",
+            "KnT.1120"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "citee",
+            "contree"
+          ],
+          "refs": [
+            "PrT.1678",
+            "PrT.1680"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "contree",
+            "prosperitee"
+          ],
+          "refs": [
+            "FranT.799",
+            "FranT.800"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "prosperitee",
+            "degree"
+          ],
+          "refs": [
+            "MkP.3165",
+            "MkP.3166"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "right",
+            "might"
+          ],
+          "refs": [
+            "NPE.4641",
+            "NPE.4642"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speech-mk-1",
+      "function": "speech",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "[Than|Tho] seyde he [thus |][with|in] [sorwe|wo]: \"Allas the day",
+        "That ever I was so wrecched a creature!",
+        "[For|Now] [al |]my blisse is [went|goon] and [passed|turned] away;",
+        "[Fals |]Fortune hath [turned|chaunged] [al |]myn aventure,",
+        "[And|That] [no|noon] [man|wight] [may|kan] [hir|hire] [wheel |]endure;",
+        "[Now|Allas,] [am|wol] I [falle|brought] [in|to] [sorwe|povertee] and [in |]drede,",
+        "[I|And] [hadde|kepte] [in|of] [my |]pryde [no|ne] [maner |]mesure,",
+        "And now I have of [helpe|socour] [ful |]greet nede.\""
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "day",
+            "away"
+          ],
+          "refs": [
+            "KnT.2819",
+            "KnT.2820"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "creature",
+            "aventure"
+          ],
+          "refs": [
+            "KnT.1159",
+            "KnT.1160"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "aventure",
+            "endure"
+          ],
+          "refs": [
+            "KnT.1185",
+            "KnT.1186"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "endure",
+            "mesure"
+          ],
+          "refs": [
+            "MkT.3489",
+            "MkT.3491"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "drede",
+            "nede"
+          ],
+          "refs": [
+            "MLT.657",
+            "MLT.658"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moral-mk-1",
+      "function": "moral",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "Lo, [lordinges|sires], [heer|here] [may|mowe] [ye|men] [wel |]see",
+        "How [that |]Fortune [is|nis] [to no man|nat] merciable,",
+        "And that [no|noon] [man|wight] [ne |]may hir [wheel|chaunge] flee;",
+        "For [ever|ay] [is|nis] [hir|] [wheel|] [chaunging and |][ful |][fals and |]unstable;",
+        "[And|As] [ensample|ensamples] [of|in] this [ben|is] [ful |]notable;",
+        "Therfore [be|beth] {virtue} [whyl|whil] [ye|that ye] [been|ben] here,",
+        "[And|For] [al|] hir [blisse|joye] [nis|is] [but|nat but] [a |]fable,",
+        "For she wol chaunge [ful |]sone hir [false|fals] chere."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "see",
+            "flee"
+          ],
+          "refs": [
+            "NPT.4469",
+            "NPT.4470"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "merciable",
+            "unstable"
+          ],
+          "refs": [
+            "PrT.1877",
+            "PrT.1878"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "unstable",
+            "notable"
+          ],
+          "refs": [
+            "PrT.1875",
+            "PrT.1877"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "notable",
+            "fable"
+          ],
+          "refs": [
+            "PhyT.155",
+            "PhyT.156"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "here",
+            "chere"
+          ],
+          "refs": [
+            "KnT.913",
+            "KnT.914"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close-mk-1",
+      "function": "close",
+      "form": "monk_stanza",
+      "scope": "told",
+      "lines": [
+        "[Lo,|And] thus is my tragedie [ful |]doon,",
+        "Of oon that fil [doun |]fro his [heigh |]maistrye;",
+        "[Now |]lat [som|another] [other |]telle, [for |]my tyme is goon,",
+        "For I have [doon|told] [my|] [part|tale] [in|to] [this |]companye;",
+        "[And|Now] [lat|lete] us [make|have] [murthe|joye] and melodye,",
+        "[Sire|Now] Hoste, I have [y-|]told [yow |]my tale,",
+        "[And|Now] God, that sit [in hevene|above] so hye,",
+        "[Kepe|Save] [al |]this [compaignye|route], [bothe |]grete and smale."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            3
+          ],
+          "words": [
+            "doon",
+            "goon"
+          ],
+          "refs": [
+            "KnT.2963",
+            "KnT.2964"
+          ]
+        },
+        {
+          "lines": [
+            2,
+            4
+          ],
+          "words": [
+            "maistrye",
+            "companye"
+          ],
+          "refs": [
+            "FranT.763",
+            "FranT.764"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "companye",
+            "melodye"
+          ],
+          "refs": [
+            "KnT.2565",
+            "KnT.2566"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            7
+          ],
+          "words": [
+            "melodye",
+            "hye"
+          ],
+          "refs": [
+            "SqT.291",
+            "SqT.292"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            8
+          ],
+          "words": [
+            "tale",
+            "smale"
+          ],
+          "refs": [
+            "GP.329",
+            "GP.330"
+          ]
+        }
       ]
     }
   ]
