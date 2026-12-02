@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 64,
-    "passed": 222,
+    "failed": 57,
+    "passed": 229,
     "total": 286
   },
   "candidates": [
@@ -13,26 +13,12 @@
         "PhyT.125",
         "PhyT.142",
         "PhyT.147",
-        "PhyT.161"
+        "PhyT.171"
       ],
       "gain": 6,
-      "in_failing_lines": 11,
+      "in_failing_lines": 10,
       "variant": "syncope",
       "word": "iuge"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "PhyT.112",
-        "PhyT.127",
-        "PhyT.39",
-        "PhyT.7"
-      ],
-      "gain": 4,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "beautee"
     },
     {
       "broken": 0,
@@ -45,42 +31,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "alle"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.112",
-        "PhyT.136"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "bountee"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.162",
-        "PhyT.257"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "consistorie"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.39",
-        "PhyT.7"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "excellent"
     },
     {
       "broken": 0,
@@ -238,17 +188,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "PhyT.161"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "storie"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "PhyT.238"
       ],
       "gain": 1,
@@ -393,6 +332,17 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "PhyT.136"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "bountee"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "PhyT.36"
       ],
       "gain": 1,
@@ -465,9 +415,53 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "erthely"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.81"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "evermo"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.228"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "falsly"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.125"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "forby"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.133"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "force"
     }
   ],
-  "candidates_considered": 163,
+  "candidates_considered": 153,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_phy_skeat.txt"

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 155,
-    "passed": 398,
+    "failed": 151,
+    "passed": 402,
     "total": 553
   },
   "candidates": [
@@ -255,18 +255,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "SNP.35",
-        "SNP.86"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "storie"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "SNT.430",
         "SNT.542"
       ],
@@ -303,6 +291,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "SNP.32",
+        "SNP.80"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "endyte"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "SNT.363",
         "SNT.524"
       ],
@@ -310,6 +310,18 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "entente"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "SNP.34",
+        "SNP.44"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "eternal"
     },
     {
       "broken": 0,
@@ -469,17 +481,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "SNP.86"
-      ],
-      "gain": 1,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "storie"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "SNT.307"
       ],
       "gain": 1,
@@ -501,19 +502,18 @@
       "word": "tiburce"
     },
     {
-      "broken": 1,
-      "fixed": 2,
+      "broken": 0,
+      "fixed": 1,
       "fixed_refs": [
-        "SNP.35",
-        "SNT.410"
+        "SNT.362"
       ],
       "gain": 1,
       "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "after"
+      "variant": "no_final_e",
+      "word": "almache"
     }
   ],
-  "candidates_considered": 390,
+  "candidates_considered": 382,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sn_skeat.txt"

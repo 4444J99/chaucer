@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 330,
-    "passed": 622,
+    "failed": 328,
+    "passed": 624,
     "total": 952
   },
   "candidates": [
@@ -422,20 +422,6 @@
       "word": "make"
     },
     {
-      "broken": 2,
-      "fixed": 4,
-      "fixed_refs": [
-        "FranT.1033",
-        "FranT.1219",
-        "FranT.1447",
-        "FranT.785"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "after"
-    },
-    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -545,9 +531,22 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "coude"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "FranT.1024",
+        "FranT.1391",
+        "FranT.1393"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "handes"
     }
   ],
-  "candidates_considered": 684,
+  "candidates_considered": 680,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fkl_skeat.txt"

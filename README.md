@@ -430,8 +430,8 @@ drift apart. Lines where the rules conflict are listed, not guessed:
   final -e (`foo` [oː] / `also` [ɔ]), so the rhyme and the spelling rules disagree;
 - `no_rule`: a token with no vowel letter (`xx`, `c` as numerals), left as `⟨xx⟩`.
 
-Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,244 lines (78.83%) are
-covered, with no conflict; 2,845 lines have a final -e left open by the metre, 1,474 a rhyme the
+Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,291 lines (79.08%) are
+covered, with no conflict; 2,792 lines have a final -e left open by the metre, 1,474 a rhyme the
 vowel rules do not make, and 6 a token no rule reads. A verse line that fails its metre for
 another reason (headless, a lexicon gap) keeps its transcription and is marked `fail`. The
 per-tale table is in [`corpus/ipa/report.md`](corpus/ipa/report.md). Limits: the spelling cannot
@@ -564,7 +564,13 @@ for a word spelt with one. Partners that have an -e and rhyme with both sounded 
 with *Emelye*, *companye*, *sautrye*, *lye*, *bachelrye*, *fayerye*, *hye*, *gye* and
 *minstralcye* (KnT.871-872, KnT.2565-2566, KnT.3097-3098, MilT.3213-3214, MilT.3305-3306,
 MilT.3651-3652, RvT.4167-4168, ClT.270-271, MerT.2039-2040, SqT.291-292, SNT.134-136,
-McT.113-114). Three entries **conflict**:
+McT.113-114). So do the eleven entries of the Knight's Tale pass that keep a sounded -e and stand
+in rhyme: `ielousye` (with *Emelye*, *flaterye*, *gye*: KnT.1833-1834, KnT.1927-1928,
+KnT.2785-2786) and the -orie words, which rhyme only with each other (`storie` with
+*offertorie*, *glorie*, *memorie*, *victorie*, *consistorie*: GP.709-710, KnT.2049-2050,
+MilP.3111-3112, MLT.967-969, PhyT.161-162; and `glorie`, `victorie`, `memorie`, `oratorie`,
+`offertorie`, `consistorie`, `purgatorie`, `paritorie`, `stillatorie`). Three entries
+**conflict**:
 
 - `were` (-e silent) rhymes only with -e words, 31 times: *gere* (GP.351-352, KnT.1015-1016),
   *finistere* (GP.407-408), *spere* (KnT.2549-2550, KnT.2947-2948), *bere* (KnT.2899-2900,
@@ -581,15 +587,16 @@ McT.113-114). Three entries **conflict**:
 No entry was changed. The lexicon is changed only when the rhyme evidence is unambiguous:
 every usable rhyme points one way, from at least two different partners, and reversing the entry
 breaks no line that scans now. All three conflicts fail the last test. Reversing `were` breaks
-156 lines, among them GP.59, 68, 74 and 81, which Skeat cites for the clipped -e (*Notes*,
+157 lines, among them GP.59, 68, 74 and 81, which Skeat cites for the clipped -e (*Notes*,
 Introduction § 21); reversing `nose` breaks GP.123, GP.152 (Skeat's § 21 example), KnT.2167 and
 PardT.553; reversing `hope` breaks 11, among them GP.88 (Skeat's § 21 example), and mends only
 Thop.2010. The rhymes speak for the line end, where Chaucer sounds these -e's; the entries record
 the clipping Skeat describes in medial position, before a consonant. A single global entry cannot
-carry both, as with the context-dependent readings listed under triage. The other seven entries
-(`aprille`, `lovede`, `othere`, `thise`, `welcome`, `yeve`, `yonge`) never stand in rhyme
-in these texts, and thirteen entries (`every`, `loved`, `lordinges`...) concern words with no
-final -e in the spelling, which rhyme cannot test. Tests pin every number here and check the
+carry both, as with the context-dependent readings listed under triage. The other ten entries
+(`aprille`, `gonne`, `lovede`, `nere`, `othere`, `statue`, `thise`, `welcome`, `yeve`, `yonge`)
+never stand in rhyme in these texts, and twenty entries (`every`, `loved`, `lordinges`,
+`beautee`, `iupiter`, `stories`...) concern words with no final -e in the spelling, which rhyme
+cannot test. Tests pin every number here and check the
 committed JSON and page against a fresh build. `chaucer rhymes WORD...` looks up a word's rhyme
 sound, its pairs and its -e evidence (`--format json`).
 
@@ -611,9 +618,9 @@ why a text differs. Over the whole corpus (17,397 verse lines):
 
 | Regular | Headless | Broken-backed | Feminine | Enjambment | Elision | Final -e | Rhyme repetition | Per 40 | Identical rhymes |
 |---------|----------|---------------|----------|------------|---------|----------|------------------|--------|------------------|
-| 73.00% | 0.06% | 0.03% | 55.81% | 15.49% | 53.31% | 8.38% | 36.61% | 4.57% | 0.60% |
+| 73.74% | 0.06% | 0.03% | 55.81% | 15.49% | 53.38% | 8.38% | 36.61% | 4.57% | 0.60% |
 
-The texts range from 65.34% regular (Franklin) to 85.42% (the Prologue to Melibee, 48 lines),
+The texts range from 65.55% regular (Franklin) to 85.42% (the Prologue to Melibee, 48 lines),
 from 40.82% feminine endings (Cook) to 68.56% (Clerk), and from 8.55% enjambment (Reeve) to
 24.73% (Clerk). A test checks the committed files against a fresh build and pins these figures.
 
@@ -663,7 +670,7 @@ committed one. The Tales' pages are unchanged: the stanza view is for these two 
 These texts are read by name. The tools that default to "every committed text" (reader, glossary,
 rhyme index, metrical profile, pronunciation, status) still read the 25 Tales files. The scansion
 reports are `corpus/chaucer_tc1_skeat.report.json` and `corpus/chaucer_short_skeat.report.json`:
-Troilus I passes 886 of 1,092 lines (81.14%) and the short poems 589 of 790 (74.56%). The rhyme
+Troilus I passes 889 of 1,092 lines (81.41%) and the short poems 593 of 790 (75.06%). The rhyme
 index (`corpus/other/rhyme/`) has 1,113 pairs: 694 feminine, 339 masculine, 5 that rhyme only
 with a final -e read the other way, and 75 that the transcription does not match. The glossary
 (`corpus/other/glossary/`) glosses 73.07% of the tokens from the existing seed and marks the
@@ -678,18 +685,18 @@ not a test corrected for the many comparisons. A selection of the figures (the f
 
 | Group | Lines | Regular | Feminine | Enjambment | Final -e | Rhyme repetition |
 |-------|------:|--------:|---------:|-----------:|---------:|-----------------:|
-| Tales, couplets | 13,382 | 72.12% | 53.28% | 13.77% | 8.20% | 35.70% |
-| Tales, rhyme royal | 2,996 | 75.70% | 66.42% | 22.05% | 9.12% | 39.65% |
-| Troilus I, rhyme royal | 1,092 | 81.14% | 73.08% | 19.89% | 9.26% | 40.38% |
-| Short poems, rhyme royal | 252 | 71.43% | 70.24% | 15.45% | 10.32% | 18.65% |
-| Short poems, ballade stanza | 304 | 77.63% | 77.96% | 19.33% | 9.75% | 17.11% |
+| Tales, couplets | 13,382 | 72.90% | 53.28% | 13.77% | 8.19% | 35.70% |
+| Tales, rhyme royal | 2,996 | 76.23% | 66.42% | 22.05% | 9.12% | 39.65% |
+| Troilus I, rhyme royal | 1,092 | 81.41% | 73.08% | 19.89% | 9.26% | 40.38% |
+| Short poems, rhyme royal | 252 | 72.62% | 70.24% | 15.45% | 10.34% | 18.65% |
+| Short poems, ballade stanza | 304 | 77.96% | 77.96% | 19.33% | 9.70% | 17.11% |
 | Short poems, other lyric stanzas | 234 | 73.93% | 69.23% | 16.59% | 9.32% | 25.64% |
 
 Against the couplets, rhyme royal in all three works and every short-poem group have more
 feminine endings (13 to 25 points; the intervals do not overlap). Rhyme royal, in the Tales and
 in Troilus, has more enjambment (6 to 8 points). The short poems repeat fewer rhyme words (10 to
 19 points lower), which follows partly from their length. Troilus I has the highest share of regular lines of any large group
-(81.14%). These are measurements of the rule set over Skeat's spelling and punctuation, and do
+(81.41%). These are measurements of the rule set over Skeat's spelling and punctuation, and do
 not say why a form differs. The limits are listed in the JSON and the page.
 
 ### Corpus ingestion
@@ -778,30 +785,30 @@ Melibee, the Parson's Tale and the Retraction is in the files but not scanned, s
 
 | Text | Corpus | Refs | Lines | Pass | Rate |
 |------|--------|------|-------|------|------|
-| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 674 | 78.37% |
-| Knight's Tale | `chaucer_knt_skeat.txt` | `KnT.859`-`KnT.3108` | 2250 | 1643 | 73.02% |
-| Miller's Prologue and Tale | `chaucer_mil_skeat.txt` | `MilP.3109`-`MilP.3186`, `MilT.3187`-`MilT.3854` | 746 | 577 | 77.35% |
+| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 676 | 78.60% |
+| Knight's Tale | `chaucer_knt_skeat.txt` | `KnT.859`-`KnT.3108` | 2250 | 1687 | 74.98% |
+| Miller's Prologue and Tale | `chaucer_mil_skeat.txt` | `MilP.3109`-`MilP.3186`, `MilT.3187`-`MilT.3854` | 746 | 579 | 77.61% |
 | Reeve's Prologue and Tale | `chaucer_rv_skeat.txt` | `RvP.3855`-`RvP.3920`, `RvT.3921`-`RvT.4324` | 470 | 351 | 74.68% |
 | Cook's Prologue and Tale | `chaucer_ck_skeat.txt` | `CkP.4325`-`CkP.4364`, `CkT.4365`-`CkT.4422` | 98 | 71 | 72.45% |
-| Man of Law's Introduction, Prologue, Tale and Epilogue | `chaucer_ml_skeat.txt` | `MLI.1`-`MLI.98`, `MLP.99`-`MLP.133`, `MLT.134`-`MLT.1162`, `MLE.1163`-`MLE.1190` | 1190 | 841 | 70.67% |
-| Wife of Bath's Prologue and Tale | `chaucer_wb_skeat.txt` | `WBP.1`-`WBP.856`, `WBT.857`-`WBT.1264` | 1264 | 849 | 67.17% |
+| Man of Law's Introduction, Prologue, Tale and Epilogue | `chaucer_ml_skeat.txt` | `MLI.1`-`MLI.98`, `MLP.99`-`MLP.133`, `MLT.134`-`MLT.1162`, `MLE.1163`-`MLE.1190` | 1190 | 847 | 71.18% |
+| Wife of Bath's Prologue and Tale | `chaucer_wb_skeat.txt` | `WBP.1`-`WBP.856`, `WBT.857`-`WBT.1264` | 1264 | 855 | 67.64% |
 | Friar's Prologue and Tale | `chaucer_fr_skeat.txt` | `FrP.1265`-`FrP.1298`, `FrT.1299`-`FrT.1664` | 400 | 276 | 69.00% |
-| Summoner's Prologue and Tale | `chaucer_sum_skeat.txt` | `SumP.1665`-`SumP.1708`, `SumT.1709`-`SumT.2294` | 630 | 456 | 72.38% |
-| Clerk's Prologue, Tale and Envoy | `chaucer_cl_skeat.txt` | `ClP.1`-`ClP.56`, `ClT.57`-`ClT.1176`, `ClEnv.1177`-`ClEnv.1212` | 1212 | 985 | 81.27% |
-| Merchant's Prologue, Tale and Epilogue | `chaucer_mer_skeat.txt` | `MerP.1213`-`MerP.1244`, `MerT.1245`-`MerT.2418`, `MerE.2419`-`MerE.2440` | 1228 | 843 | 68.65% |
-| Squire's Prologue and Tale | `chaucer_sq_skeat.txt` | `SqP.1`-`SqP.8`, `SqT.9`-`SqT.672` | 672 | 494 | 73.51% |
-| Franklin's Words, Prologue and Tale | `chaucer_fkl_skeat.txt` | `FranW.673`-`FranW.708`, `FranP.709`-`FranP.728`, `FranT.729`-`FranT.1624` | 952 | 622 | 65.34% |
-| Physician's Tale | `chaucer_phy_skeat.txt` | `PhyT.1`-`PhyT.286` | 286 | 222 | 77.62% |
-| Pardoner's Words of the Host, Prologue and Tale | `chaucer_pard_skeat.txt` | `PardW.287`-`PardW.328`, `PardP.329`-`PardP.462`, `PardT.463`-`PardT.968` | 682 | 480 | 70.38% |
-| Shipman's Tale | `chaucer_shp_skeat.txt` | `ShipT.1191`-`ShipT.1624` | 434 | 323 | 74.42% |
-| Prioress's link, Prologue and Tale | `chaucer_pri_skeat.txt` | `PriW.1625`-`PriW.1642`, `PrP.1643`-`PrP.1677`, `PrT.1678`-`PrT.1880` | 256 | 206 | 80.47% |
+| Summoner's Prologue and Tale | `chaucer_sum_skeat.txt` | `SumP.1665`-`SumP.1708`, `SumT.1709`-`SumT.2294` | 630 | 458 | 72.70% |
+| Clerk's Prologue, Tale and Envoy | `chaucer_cl_skeat.txt` | `ClP.1`-`ClP.56`, `ClT.57`-`ClT.1176`, `ClEnv.1177`-`ClEnv.1212` | 1212 | 991 | 81.77% |
+| Merchant's Prologue, Tale and Epilogue | `chaucer_mer_skeat.txt` | `MerP.1213`-`MerP.1244`, `MerT.1245`-`MerT.2418`, `MerE.2419`-`MerE.2440` | 1228 | 854 | 69.54% |
+| Squire's Prologue and Tale | `chaucer_sq_skeat.txt` | `SqP.1`-`SqP.8`, `SqT.9`-`SqT.672` | 672 | 496 | 73.81% |
+| Franklin's Words, Prologue and Tale | `chaucer_fkl_skeat.txt` | `FranW.673`-`FranW.708`, `FranP.709`-`FranP.728`, `FranT.729`-`FranT.1624` | 952 | 624 | 65.55% |
+| Physician's Tale | `chaucer_phy_skeat.txt` | `PhyT.1`-`PhyT.286` | 286 | 229 | 80.07% |
+| Pardoner's Words of the Host, Prologue and Tale | `chaucer_pard_skeat.txt` | `PardW.287`-`PardW.328`, `PardP.329`-`PardP.462`, `PardT.463`-`PardT.968` | 682 | 489 | 71.70% |
+| Shipman's Tale | `chaucer_shp_skeat.txt` | `ShipT.1191`-`ShipT.1624` | 434 | 326 | 75.12% |
+| Prioress's link, Prologue and Tale | `chaucer_pri_skeat.txt` | `PriW.1625`-`PriW.1642`, `PrP.1643`-`PrP.1677`, `PrT.1678`-`PrT.1880` | 256 | 208 | 81.25% |
 | Prologue to Sir Thopas and Sir Thopas | `chaucer_th_skeat.txt` | `ThP.1881`-`ThP.1901`, `Thop.1902`-`Thop.2108` | 228 | 188 | 82.46% |
 | Prologue to Melibee (verse) and Melibee (prose, not scanned) | `chaucer_mel_skeat.txt` | `MelP.2109`-`MelP.2156`; prose `Mel.2157`-`Mel.3078` | 48 | 41 | 85.42% |
-| Monk's Prologue and Tale | `chaucer_mk_skeat.txt` | `MkP.3079`-`MkP.3180`, `MkT.3181`-`MkT.3956` | 878 | 658 | 74.94% |
-| Nun's Priest's Prologue, Tale and Epilogue | `chaucer_npt_skeat.txt` | `NPP.3957`-`NPP.4010`, `NPT.4011`-`NPT.4636`, `NPE.4637`-`NPE.4652` | 696 | 492 | 70.69% |
-| Second Nun's Prologue and Tale | `chaucer_sn_skeat.txt` | `SNP.1`-`SNP.119`, `SNT.120`-`SNT.553` | 553 | 398 | 71.97% |
-| Canon's Yeoman's Prologue and Tale | `chaucer_cy_skeat.txt` | `CYP.554`-`CYP.719`, `CYT.720`-`CYT.1481` | 928 | 692 | 74.57% |
-| Manciple's Prologue and Tale | `chaucer_mcp_skeat.txt` | `McP.1`-`McP.104`, `McT.105`-`McT.362` | 362 | 258 | 71.27% |
+| Monk's Prologue and Tale | `chaucer_mk_skeat.txt` | `MkP.3079`-`MkP.3180`, `MkT.3181`-`MkT.3956` | 878 | 668 | 76.08% |
+| Nun's Priest's Prologue, Tale and Epilogue | `chaucer_npt_skeat.txt` | `NPP.3957`-`NPP.4010`, `NPT.4011`-`NPT.4636`, `NPE.4637`-`NPE.4652` | 696 | 495 | 71.12% |
+| Second Nun's Prologue and Tale | `chaucer_sn_skeat.txt` | `SNP.1`-`SNP.119`, `SNT.120`-`SNT.553` | 553 | 402 | 72.69% |
+| Canon's Yeoman's Prologue and Tale | `chaucer_cy_skeat.txt` | `CYP.554`-`CYP.719`, `CYT.720`-`CYT.1481` | 928 | 698 | 75.22% |
+| Manciple's Prologue and Tale | `chaucer_mcp_skeat.txt` | `McP.1`-`McP.104`, `McT.105`-`McT.362` | 362 | 261 | 72.10% |
 | Parson's Prologue (verse), Tale and Retraction (prose, not scanned) | `chaucer_pars_skeat.txt` | `ParsP.1`-`ParsP.74`; prose `ParsT.75`-`ParsT.1080`, `Ret.1081`-`Ret.1092` | 74 | 59 | 79.73% |
 
 Per part (from each report's `parts`; a test pins every number):
@@ -812,53 +819,53 @@ Per part (from each report's `parts`; a test pins every number):
 | Reeve's Tale `RvT` | couplets | 404 | 301 | 74.50% |
 | Cook's Prologue `CkP` | couplets | 40 | 26 | 65.00% |
 | Cook's Tale `CkT` (unfinished) | couplets | 58 | 45 | 77.59% |
-| Man of Law's Introduction `MLI` | couplets | 98 | 68 | 69.39% |
+| Man of Law's Introduction `MLI` | couplets | 98 | 69 | 70.41% |
 | Man of Law's Prologue `MLP` | rhyme royal, 5 stanzas | 35 | 22 | 62.86% |
-| Man of Law's Tale `MLT` | rhyme royal, 147 stanzas | 1029 | 732 | 71.14% |
+| Man of Law's Tale `MLT` | rhyme royal, 147 stanzas | 1029 | 737 | 71.62% |
 | Man of Law's Epilogue `MLE` | couplets | 28 | 19 | 67.86% |
-| Wife of Bath's Prologue `WBP` | couplets | 856 | 566 | 66.12% |
+| Wife of Bath's Prologue `WBP` | couplets | 856 | 572 | 66.82% |
 | Wife of Bath's Tale `WBT` | couplets | 408 | 283 | 69.36% |
 | Friar's Prologue `FrP` | couplets | 34 | 26 | 76.47% |
 | Friar's Tale `FrT` | couplets | 366 | 250 | 68.31% |
-| Summoner's Prologue `SumP` | couplets | 44 | 31 | 70.45% |
-| Summoner's Tale `SumT` | couplets | 586 | 425 | 72.53% |
+| Summoner's Prologue `SumP` | couplets | 44 | 32 | 72.73% |
+| Summoner's Tale `SumT` | couplets | 586 | 426 | 72.70% |
 | Clerk's Prologue `ClP` | couplets | 56 | 50 | 89.29% |
-| Clerk's Tale `ClT` | rhyme royal, 160 stanzas | 1120 | 907 | 80.98% |
-| Clerk's Envoy (Lenvoy de Chaucer) `ClEnv` | sixains ababcb, 6 stanzas | 36 | 28 | 77.78% |
+| Clerk's Tale `ClT` | rhyme royal, 160 stanzas | 1120 | 912 | 81.43% |
+| Clerk's Envoy (Lenvoy de Chaucer) `ClEnv` | sixains ababcb, 6 stanzas | 36 | 29 | 80.56% |
 | Merchant's Prologue `MerP` | couplets | 32 | 26 | 81.25% |
-| Merchant's Tale `MerT` | couplets | 1174 | 802 | 68.31% |
+| Merchant's Tale `MerT` | couplets | 1174 | 813 | 69.25% |
 | Merchant's Epilogue `MerE` | couplets | 22 | 15 | 68.18% |
 | Squire's Prologue `SqP` | couplets | 8 | 4 | 50.00% |
-| Squire's Tale (unfinished) `SqT` | couplets | 664 | 490 | 73.80% |
+| Squire's Tale (unfinished) `SqT` | couplets | 664 | 492 | 74.10% |
 | Words of the Franklin and the Host `FranW` | couplets | 36 | 27 | 75.00% |
 | Franklin's Prologue `FranP` | couplets | 20 | 14 | 70.00% |
-| Franklin's Tale `FranT` | couplets | 896 | 581 | 64.84% |
-| Physician's Tale `PhyT` | couplets | 286 | 222 | 77.62% |
-| Words of the Host to the Physician and Pardoner `PardW` | couplets | 42 | 25 | 59.52% |
-| Pardoner's Prologue `PardP` | couplets | 134 | 104 | 77.61% |
-| Pardoner's Tale `PardT` | couplets | 506 | 351 | 69.37% |
-| Shipman's Tale `ShipT` | couplets | 434 | 323 | 74.42% |
+| Franklin's Tale `FranT` | couplets | 896 | 583 | 65.07% |
+| Physician's Tale `PhyT` | couplets | 286 | 229 | 80.07% |
+| Words of the Host to the Physician and Pardoner `PardW` | couplets | 42 | 28 | 66.67% |
+| Pardoner's Prologue `PardP` | couplets | 134 | 106 | 79.10% |
+| Pardoner's Tale `PardT` | couplets | 506 | 355 | 70.16% |
+| Shipman's Tale `ShipT` | couplets | 434 | 326 | 75.12% |
 | Host's words to the Shipman and Prioress `PriW` | couplets | 18 | 15 | 83.33% |
-| Prioress's Prologue `PrP` | rhyme royal, 5 stanzas | 35 | 28 | 80.00% |
-| Prioress's Tale `PrT` | rhyme royal, 29 stanzas | 203 | 163 | 80.30% |
+| Prioress's Prologue `PrP` | rhyme royal, 5 stanzas | 35 | 29 | 82.86% |
+| Prioress's Tale `PrT` | rhyme royal, 29 stanzas | 203 | 164 | 80.79% |
 | Prologue to Sir Thopas `ThP` | rhyme royal, 3 stanzas | 21 | 18 | 85.71% |
 | Sir Thopas (broken off) `Thop` | tail-rhyme, 32 stanzas | 207 | 170 | 82.13% |
 | Prologue to Melibee `MelP` | couplets | 48 | 41 | 85.42% |
-| Monk's Prologue `MkP` | couplets | 102 | 76 | 74.51% |
-| Monk's Tale `MkT` | Monk's stanza ababbcbc, 97 stanzas | 776 | 582 | 75.00% |
-| Nun's Priest's Prologue `NPP` | couplets | 54 | 33 | 61.11% |
-| Nun's Priest's Tale `NPT` | couplets | 626 | 446 | 71.25% |
+| Monk's Prologue `MkP` | couplets | 102 | 78 | 76.47% |
+| Monk's Tale `MkT` | Monk's stanza ababbcbc, 97 stanzas | 776 | 590 | 76.03% |
+| Nun's Priest's Prologue `NPP` | couplets | 54 | 34 | 62.96% |
+| Nun's Priest's Tale `NPT` | couplets | 626 | 448 | 71.57% |
 | Nun's Priest's Epilogue `NPE` | couplets | 16 | 13 | 81.25% |
-| Second Nun's Prologue `SNP` | rhyme royal, 17 stanzas | 119 | 81 | 68.07% |
-| Second Nun's Tale `SNT` | rhyme royal, 62 stanzas | 434 | 317 | 73.04% |
-| Canon's Yeoman's Prologue `CYP` | couplets | 166 | 128 | 77.11% |
-| Canon's Yeoman's Tale `CYT` | couplets | 762 | 564 | 74.02% |
+| Second Nun's Prologue `SNP` | rhyme royal, 17 stanzas | 119 | 83 | 69.75% |
+| Second Nun's Tale `SNT` | rhyme royal, 62 stanzas | 434 | 319 | 73.50% |
+| Canon's Yeoman's Prologue `CYP` | couplets | 166 | 130 | 78.31% |
+| Canon's Yeoman's Tale `CYT` | couplets | 762 | 568 | 74.54% |
 | Manciple's Prologue `McP` | couplets | 104 | 75 | 72.12% |
-| Manciple's Tale `McT` | couplets | 258 | 183 | 70.93% |
+| Manciple's Tale `McT` | couplets | 258 | 186 | 72.09% |
 | Parson's Prologue `ParsP` | couplets | 74 | 59 | 79.73% |
 
 Eleven of the Man of Law's Tale's 147 stanzas, and none of the Prologue's five, pass in all seven
-lines; 32 of the Clerk's Tale's 160 stanzas do, and one of the six stanzas of his Envoy.
+lines; 34 of the Clerk's Tale's 160 stanzas do, and one of the six stanzas of his Envoy.
 The Man of Law refs use Skeat's Group B numbers, which restart at 1. Skeat heads B.1163-1190 "The
 Shipman's Prologue" (from Cp. and others; E. Hn. Cm. omit it); later editions call it the Man of
 Law's Epilogue, the name used here. The spurious Shipman's prologue Skeat quotes from the Petworth
@@ -903,12 +910,12 @@ The newer texts score a little lower than
 the General Prologue; the lexicon was built on the General Prologue and was not tuned to them.
 
 Group A refs carry Skeat's continuous Group A line numbers. The Miller's Prologue passes 60 of 78 lines
-and the Tale 517 of 668. Lexicon entries are chosen from the General Prologue triage; since the
-2026-12-01 pass an entry is added only if it breaks no passing line in any of the three texts, so
-the tales gain from it but were never tuned for. Their triage files rank candidates for them.
+and the Tale 517 of 668. Lexicon entries were chosen from the General Prologue triage, and then from
+the Knight's Tale's (below); since the 2026-12-01 pass an entry is added only if it breaks no
+passing line in any committed text. Each text's triage file ranks candidates for it.
 
 `corpus/chaucer_gp_skeat.txt` is Skeat's General Prologue (860 lines). The committed report
-records the validator's verdict per line (674/860 pass, 78.37%) and the manifest carries the
+records the validator's verdict per line (676/860 pass, 78.60%) and the manifest carries the
 same totals; tests fail if either drifts. Source threads record `ingest` with 0 lines and a
 reason because their bodies are not locally recoverable, so there is no per-thread pass rate.
 
@@ -961,6 +968,71 @@ The first candidate in the refreshed triage is still `many` (9 fixed, 2 broken);
 that fixes two or more lines and breaks none is in the list just given. Candidates that fix a
 single line were not taken up: one line is not evidence for a reading.
 
+The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
+recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
+none lost). Each candidate was tried against every verse line of all 27 committed texts (the 25
+Canterbury texts, Troilus Book I and the short poems) and entered only if it breaks no line that
+passed without it; `tests/test_lexicon_knt_pass.py` repeats that check for each entry and for all
+of them together. Every quotation was read from the pinned volumes 4 and 5 (SHA-256 as in
+`variants.json`); the citation is in the comment above each entry.
+
+| Entry | Reading | Evidence | KnT lines fixed |
+|-------|---------|----------|-----------------|
+| `statue`, `glorie` | 2 syllables, -e elidable | note to B.3349: "the second syllable is rapidly slurred over, like that in _glorie_ in l. 3340 ... (A. 975, 1955)" | 975, 2041, 2079, 2431; 870, 917, 2050, 2240, 2406, 2434 |
+| `victorie` | `vic-tó-rie`, -e elidable | note to B.967: "Accent _victorie_ on the _o_"; B.967 scans only so | 872, 916, 1235, 2405, 2420, 2433 |
+| the other -orie words (`storie`, `stories`, `memorie`, `oratorie`, `oratories`, `victories`, `offertorie`, `consistorie`, `purgatorie`, `paritorie`, `stillatorie`, `descensories`, `sublymatories`) | the same slurred -rie | analogy with `glorie` only; every -orie word in the texts mends lines and breaks none, and they rhyme only with each other | 859, 1464, 1905, 1906, 1911, 1917, 2039, 2049, 2155, 2698 |
+| `nere` | no final -e | § 19 rule 1 names "_nere_ (were not)" | 875, 1129, 2211 |
+| `gonne` | no final -e | note to Gamelyn 236: "_Gonne_ is a mere auxiliary verb"; § 19 rule 1 clips "_hadde_ (when a mere auxiliary)" | 1879, 2752, 2955 |
+| `beautee` | 2 syllables | footnote to E.211: "_rest_ beautee, beute"; E.211 scans only so | 1114, 1118 |
+| `ielousye`, `iupiter` | Skeat's I for J: 4 syllables with the -e, and 3 | note to A.1333 ("paurosa gelosia"); note to B.3917 (B.3934 *Iuppiter* beside Vincent's "Jupiter") | 1299, 1333, 1928, 2785, 3106; 2442, 2786, 2792, 3035, 3069 |
+
+Before and after, every text (strict pass; prose not scanned):
+
+| Text | Lines | Before | After | Change |
+|------|------:|-------:|------:|-------:|
+| General Prologue | 860 | 674 | 676 | +2 |
+| Knight's Tale | 2250 | 1643 | 1687 | +44 |
+| Miller | 746 | 577 | 579 | +2 |
+| Reeve | 470 | 351 | 351 | 0 |
+| Cook | 98 | 71 | 71 | 0 |
+| Man of Law | 1190 | 841 | 847 | +6 |
+| Wife of Bath | 1264 | 849 | 855 | +6 |
+| Friar | 400 | 276 | 276 | 0 |
+| Summoner | 630 | 456 | 458 | +2 |
+| Clerk | 1212 | 985 | 991 | +6 |
+| Merchant | 1228 | 843 | 854 | +11 |
+| Squire | 672 | 494 | 496 | +2 |
+| Franklin | 952 | 622 | 624 | +2 |
+| Physician | 286 | 222 | 229 | +7 |
+| Pardoner | 682 | 480 | 489 | +9 |
+| Shipman | 434 | 323 | 326 | +3 |
+| Prioress | 256 | 206 | 208 | +2 |
+| Sir Thopas | 228 | 188 | 188 | 0 |
+| Prologue to Melibee | 48 | 41 | 41 | 0 |
+| Monk | 878 | 658 | 668 | +10 |
+| Nun's Priest | 696 | 492 | 495 | +3 |
+| Second Nun | 553 | 398 | 402 | +4 |
+| Canon's Yeoman | 928 | 692 | 698 | +6 |
+| Manciple | 362 | 258 | 261 | +3 |
+| Parson's Prologue | 74 | 59 | 59 | 0 |
+| Troilus Book I | 1092 | 886 | 889 | +3 |
+| Short poems | 790 | 589 | 593 | +4 |
+
+Candidates left out, with the reason:
+
+- They break lines somewhere in the 27 texts: `have`, `love`, `many`, `never`, `more`, `wolde`,
+  `sholde`, `alle`, `tyme`, `bothe`, `grete` (no final -e or syncope, each breaking 7 to 51
+  lines); `everich` (GP.371, KnT.2127), `above` (CYT.1276, MerT.1376, WBP.207), `companye`,
+  `namore`, `felawe`, `somme` (WBT.935, 945), `ioye` (KnT.3072, PhyT.222) and `iuge` (PhyT.154),
+  though the last two are Skeat's I for J like `ielousye`; `contrarie` (NPT.4470, TC1.418), which
+  is -arie, not -orie; and the names `emelye`, `arcite`, `palamon`, `theseus`, `athenes`, whose
+  count Chaucer varies.
+- They break nothing but the pinned volumes give no evidence beyond the count: `hevene` (26
+  lines), `sorweful` (11), `loveres` (9), `ladies` (8), `lilie` (7), `perpetuelly`, `evene`,
+  `wode` (5 each), `bataille` (no -e), `grove`, `stevene` (4), `heraudes`, `maladye`, `utterly`.
+  Skeat's text prints both `heven` and `hevene`, but no footnote or note ties the shorter
+  spelling to the metre, so it was not taken as evidence; none was found for the others.
+
 ### Why lines fail
 
 Every ingest report now says why each failing line fails. `chaucer.failures` reads the cause
@@ -996,19 +1068,19 @@ Counts per cause per text (a test pins every number):
 
 | Text | Failed | final -e | elision | lexicon | headless | broken-backed | variant | irregular | Valid lines |
 |------|--------|----------|---------|---------|----------|---------------|---------|-----------|-------------|
-| General Prologue | 186 | 71 | 71 | 35 | 2 | 0 | 3 | 4 | 676 of 860 |
-| Knight's Tale | 607 | 215 | 206 | 152 | 3 | 2 | 0 | 29 | 1648 of 2250 |
-| Miller's Prologue and Tale | 169 | 81 | 44 | 39 | 0 | 0 | 0 | 5 | 577 of 746 |
+| General Prologue | 184 | 71 | 69 | 35 | 2 | 0 | 3 | 4 | 678 of 860 |
+| Knight's Tale | 563 | 210 | 181 | 140 | 3 | 2 | 0 | 27 | 1692 of 2250 |
+| Miller's Prologue and Tale | 167 | 81 | 42 | 39 | 0 | 0 | 0 | 5 | 579 of 746 |
 | Reeve's Prologue and Tale | 119 | 44 | 30 | 39 | 0 | 0 | 0 | 6 | 351 of 470 |
 | Cook's Prologue and Tale | 27 | 10 | 7 | 9 | 0 | 0 | 0 | 1 | 71 of 98 |
-| Man of Law | 349 | 140 | 97 | 106 | 0 | 0 | 1 | 5 | 841 of 1190 |
-| Wife of Bath | 415 | 212 | 103 | 81 | 1 | 1 | 0 | 17 | 851 of 1264 |
+| Man of Law | 343 | 140 | 94 | 103 | 0 | 0 | 1 | 5 | 847 of 1190 |
+| Wife of Bath | 409 | 212 | 101 | 77 | 1 | 1 | 0 | 17 | 857 of 1264 |
 | Friar | 124 | 61 | 26 | 30 | 0 | 0 | 1 | 6 | 276 of 400 |
-| Summoner | 174 | 91 | 48 | 28 | 1 | 0 | 0 | 6 | 457 of 630 |
-| Clerk | 227 | 111 | 63 | 49 | 0 | 1 | 0 | 3 | 986 of 1212 |
-| Merchant | 385 | 151 | 122 | 81 | 2 | 1 | 1 | 27 | 846 of 1228 |
-| Squire | 178 | 75 | 60 | 36 | 0 | 0 | 0 | 7 | 494 of 672 |
-| Franklin | 330 | 150 | 89 | 82 | 0 | 0 | 0 | 9 | 622 of 952 |
+| Summoner | 172 | 89 | 48 | 28 | 1 | 0 | 0 | 6 | 459 of 630 |
+| Clerk | 221 | 111 | 60 | 46 | 0 | 1 | 0 | 3 | 992 of 1212 |
+| Merchant | 374 | 153 | 117 | 74 | 2 | 1 | 0 | 27 | 857 of 1228 |
+| Squire | 176 | 74 | 60 | 35 | 0 | 0 | 0 | 7 | 496 of 672 |
+| Franklin | 328 | 150 | 90 | 79 | 0 | 0 | 0 | 9 | 624 of 952 |
 
 `variant` evidence exists only where it has been recorded: `variants.json` covers 32 General
 Prologue units, so the tales' variants show up only through Skeat's brackets.
@@ -1046,12 +1118,12 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 
 | Criterion | Score | Corpus baseline |
 |-----------|-------|-----------------|
-| `metre` | share of lines the existing scansion validator accepts | 0.7837 |
+| `metre` | share of lines the existing scansion validator accepts | 0.786 |
 | `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.3488 sounded -e per line |
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
-| `stress` | share of pentameter lines of 9-11 syllables whose word stress fits an allowed template | 0.6832 (509 of 745 aligned lines); 0.6416 over the 25 Canterbury texts |
+| `stress` | share of pentameter lines of 9-11 syllables whose word stress fits an allowed template | 0.6814 (509 of 747 aligned lines); 0.642 over the 25 Canterbury texts |
 
 There is no combined score, and lines identical to corpus lines are flagged first. None of the
 criteria measures authorship or quality; `--format json` gives the full report.
@@ -1086,9 +1158,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,500 aligned, 9,303 fit (0.6416: 8,580
-iambic, 622 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 509 of 745
-(0.6832). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,597 aligned, 9,372 fit (0.642: 8,641
+iambic, 630 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 509 of 747
+(0.6814). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
@@ -1513,7 +1585,7 @@ first is kept and reported. Here every line scans with its first reading.
 resolved and no verbatim General Prologue line, with 220 of 220 lines scanning. No line copies
 any of the 25 committed texts. The draft is also put through `validate-passage` against all 25
 texts (17,397 verse lines). The scores are metre 1.0000, final -e 1.0000, rhyme attestation
-1.0000, vocabulary 1.0000, line length 0.8170 and stress 1.0000 (the corpus: 0.6416), with no
+1.0000, vocabulary 1.0000, line length 0.8199 and stress 1.0000 (the corpus: 0.642), with no
 combined score. `failures.json` lists no failing line:
 
 | Criterion | A line fails when | Lines |
@@ -1584,7 +1656,7 @@ IPA also rhymes, and every word form occurs in the corpus. The scores:
 | `final_e` | 1.0000 | 0 | 1.0000 | 0 |
 | `rhyme` | 1.0000 | 0 | 1.0000 | 0 |
 | `vocabulary` | 1.0000 | 0 | 1.0000 | 0 |
-| `line_length` | 0.7665 | 0 | 0.8253 | 0 |
+| `line_length` | 0.7692 | 0 | 0.8308 | 0 |
 | `stress` | 1.0000 | 0 | 1.0000 | 0 |
 
 The `line_length` score is one minus the distance between the passage's syllables-per-line
@@ -1592,13 +1664,15 @@ distribution and the corpus's, in which many lines fail the validator; a passage
 scans cannot match that spread, so the score is below 1. No line of either tale has a word count
 outside the corpus mean plus or minus two standard deviations, which is what makes a line fail
 the criterion. The couplets were first written before the `stress` criterion existed, and 68
-Plowman lines and 56 Carpenter lines misfit it (fit rates 0.6634 and 0.7255). Those couplets were
-rewritten against it (#102): every line now fits, against the corpus's own 0.6416. In five
+Plowman lines (69 after the Knight's Tale lexicon pass, #87) and 56 Carpenter lines misfit it
+(fit rates 0.6634 and 0.7255). Those couplets were
+rewritten against it (#102): every line now fits, against the corpus's own 0.642. In five
 couplets the Plowman's rhyme words changed (*mere* / *Millere*, *brother* / *other*, *corn* /
 *biforn*, *man* / *bigan*, *y-bore* / *bifore*), and in five the Carpenter's did (*man* /
 *bigan*, *wille* / *fulfille*, *mercy* / *stedfastly*, *anon* / *echon*, *deys* / *burgeys*).
 The original line could not be made to fit with those words at the line end (the heuristic
-stresses *Millere*, *biforn* and *bigan* on the first syllable, for example). The new pairs are attested couplets in the corpus that the IPA also rhymes. Passing every
+stresses *Millere*, *biforn* and *bigan* on the first syllable, for example). The new pairs are attested couplets in the corpus that the IPA also
+rhymes. Passing every
 criterion would not make the verse good or Chaucerian: the stress check rests on the
 transcriber's heuristic word stress, and attested rhymes and words are attested, not well used.
 Adding these tales changed the SHA-256 of `full_tales.json`, which the Yeoman's draft header and
@@ -1954,11 +2028,24 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 On 2026-12-02 the stress revision of the three full-length reconstructions (#102) passed
 `ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`
-(Python 3.11) and `chaucer regenerate --check` (0 files differing). Each couplet was checked line by
+(Python 3.11; 1325 tests before and after merging #97) and `chaucer regenerate --check` (0 files differing). Each couplet was checked line by
 line for metre, stress, vocabulary, line length, verbatim copying, rhyme-pair attestation and IPA
 rhyme before `chaucer reconstruct-full --tale <id>` rebuilt the three folders. Each now reports 0
 failing lines: Yeoman 220, Plowman 202 and Carpenter 204 lines, with stress fit 1.0000. Every
 draft still passes `check-reconstruction`.
+
+On 2026-12-01 the Knight's Tale lexicon pass (#87: 21 entries; KnT 1643 -> 1687 of 2250, 137
+lines across the 27 texts, none lost) passed `ruff check .`, `ruff format --check .` and all
+1375 tests (after merging main up to #91) locally on Python 3.11 with `PYTHONPATH=src python3 -m pytest -q`. Skeat's volumes 4
+and 5 were fetched at the pinned GITenberg commits (SHA-256 matching `variants.json`) and every
+quotation in the new lexicon comments was read from them. Every report, triage file, report page
+and practice sheet (all 27 texts), the manifest totals, the reader pages, `corpus/ipa/`, the
+glossaries, the rhyme indexes, `corpus/metre/`, `corpus/forms/`, both courses (`corpus/course/`, `corpus/course/knt/`), the collation, every
+reconstruction folder and sample, `docs/STATUS.md` and `docs/RECONSTRUCTION_SCOREBOARD.md` were
+regenerated (the glossaries came out unchanged), and the pinned figures in the tests, this README
+and `docs/validation-methods.md` updated, among them the stress baselines (GP 509 of 747,
+0.6814; the 25 Canterbury texts 9,372 of 14,597, 0.642). After the merge, `chaucer regenerate --check` reported 0 files differing
+from a fresh build.
 
 On 2026-12-01 `CLAUDE.md` and `chaucer regenerate` (#91) passed `ruff check .`,
 `ruff format --check .` and the full suite with `PYTHONPATH=src python3 -m pytest -q` on Python

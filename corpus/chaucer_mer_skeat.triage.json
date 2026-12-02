@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 385,
-    "passed": 843,
+    "failed": 374,
+    "passed": 854,
     "total": 1228
   },
   "candidates": [
@@ -49,21 +49,6 @@
       "in_failing_lines": 14,
       "variant": "no_final_e",
       "word": "sholde"
-    },
-    {
-      "broken": 0,
-      "fixed": 8,
-      "fixed_refs": [
-        "MerT.1601",
-        "MerT.1624",
-        "MerT.1626",
-        "MerT.1746",
-        "MerT.1747"
-      ],
-      "gain": 8,
-      "in_failing_lines": 9,
-      "variant": "syncope",
-      "word": "beautee"
     },
     {
       "broken": 0,
@@ -254,6 +239,20 @@
       "word": "somme"
     },
     {
+      "broken": 0,
+      "fixed": 4,
+      "fixed_refs": [
+        "MerT.1366",
+        "MerT.1872",
+        "MerT.2169",
+        "MerT.2335"
+      ],
+      "gain": 4,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "telle"
+    },
+    {
       "broken": 3,
       "fixed": 6,
       "fixed_refs": [
@@ -314,19 +313,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "MerT.1872",
-        "MerT.2169",
-        "MerT.2335"
-      ],
-      "gain": 3,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "telle"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "MerT.1470",
         "MerT.1676",
         "MerT.1789"
@@ -349,19 +335,6 @@
       "in_failing_lines": 5,
       "variant": "syncope",
       "word": "mariage"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "MerT.1539",
-        "MerT.1746",
-        "MerT.2033"
-      ],
-      "gain": 3,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "devyse"
     },
     {
       "broken": 0,
@@ -520,20 +493,6 @@
       "word": "pyrie"
     },
     {
-      "broken": 2,
-      "fixed": 4,
-      "fixed_refs": [
-        "MerT.1465",
-        "MerT.1548",
-        "MerT.1651",
-        "MerT.1749"
-      ],
-      "gain": 2,
-      "in_failing_lines": 10,
-      "variant": "no_final_e",
-      "word": "alle"
-    },
-    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -557,9 +516,47 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "bothe"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "MerT.1296",
+        "MerT.1309",
+        "MerT.2288"
+      ],
+      "gain": 2,
+      "in_failing_lines": 7,
+      "variant": "no_final_e",
+      "word": "take"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MerT.1970",
+        "MerT.2407"
+      ],
+      "gain": 2,
+      "in_failing_lines": 6,
+      "variant": "no_final_e",
+      "word": "hevene"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "MerT.1298",
+        "MerT.1498",
+        "MerT.1615"
+      ],
+      "gain": 2,
+      "in_failing_lines": 6,
+      "variant": "no_final_e",
+      "word": "more"
     }
   ],
-  "candidates_considered": 724,
+  "candidates_considered": 711,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mer_skeat.txt"

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 174,
-    "passed": 456,
+    "failed": 172,
+    "passed": 458,
     "total": 630
   },
   "candidates": [
@@ -104,19 +104,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "agayn"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "SumP.1694",
-        "SumP.1705",
-        "SumT.2091"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "develes"
     },
     {
       "broken": 0,
@@ -229,6 +216,18 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "devel"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "SumP.1705",
+        "SumT.2091"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "develes"
     },
     {
       "broken": 0,
@@ -502,7 +501,7 @@
       "word": "holy"
     }
   ],
-  "candidates_considered": 406,
+  "candidates_considered": 400,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sum_skeat.txt"

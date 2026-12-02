@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 63,
+      "count": 60,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -50,7 +50,6 @@
         "ClT.626",
         "ClT.714",
         "ClT.732",
-        "ClT.760",
         "ClT.764",
         "ClT.780",
         "ClT.787",
@@ -72,8 +71,6 @@
         "ClT.1118",
         "ClT.1128",
         "ClT.1130",
-        "ClT.1142",
-        "ClEnv.1186",
         "ClEnv.1190",
         "ClEnv.1205"
       ]
@@ -159,6 +156,7 @@
         "ClT.650",
         "ClT.652",
         "ClT.664",
+        "ClT.676",
         "ClT.680",
         "ClT.691",
         "ClT.698",
@@ -189,7 +187,6 @@
         "ClT.1106",
         "ClT.1125",
         "ClT.1135",
-        "ClT.1148",
         "ClT.1168",
         "ClEnv.1185",
         "ClEnv.1194",
@@ -213,7 +210,7 @@
       ]
     },
     "lexicon": {
-      "count": 49,
+      "count": 46,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -223,7 +220,6 @@
         "ClT.123",
         "ClT.160",
         "ClT.208",
-        "ClT.211",
         "ClT.312",
         "ClT.390",
         "ClT.405",
@@ -240,7 +236,6 @@
         "ClT.610",
         "ClT.632",
         "ClT.669",
-        "ClT.676",
         "ClT.700",
         "ClT.752",
         "ClT.765",
@@ -256,7 +251,6 @@
         "ClT.958",
         "ClT.990",
         "ClT.999",
-        "ClT.1031",
         "ClT.1048",
         "ClT.1055",
         "ClT.1074",
@@ -3377,34 +3371,14 @@
       "text": "And Grisildis this yonge mayden highte."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'vertuous': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'vertuous': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "vertuous",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.211",
       "stanza": 23,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "But for to speke of vertuous beautee,"
     },
     {
@@ -10529,24 +10503,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'sone' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 8
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -10561,12 +10524,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "ClT.676",
       "stanza": 89,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Hath hent hir sone, that ful was of beautee."
     },
     {
@@ -11671,34 +11634,14 @@
       "text": "As to hir verray worldly suffisaunce;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'shortly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'shortly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "shortly",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.760",
       "stanza": 101,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "But shortly if this storie I tellen shal,"
     },
     {
@@ -15626,36 +15569,14 @@
       "text": "'Grisilde,' quod he, as it were in his pley,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 7
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.1031",
       "stanza": 140,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "'How lyketh thee my wyf and hir beautee?'"
     },
     {
@@ -17334,34 +17255,14 @@
       "text": "And herkneth what this auctour seith therfore."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.1142",
       "stanza": 156,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "This storie is seyd, nat for that wyves sholde"
     },
     {
@@ -17420,34 +17321,14 @@
       "text": "As was Grisilde; therfor Petrark wryteth"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'storie' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'storie' unsounded",
-            "kind": "unsound_final_e",
-            "word": "storie",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.1148",
       "stanza": 156,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "This storie, which with heigh style he endyteth."
     },
     {
@@ -17942,34 +17823,14 @@
       "text": "Ne lat no clerk have cause or diligence"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "storie",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "sixain",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClEnv.1186",
       "stanza": 2,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "To wryte of yow a storie of swich mervaille"
     },
     {
@@ -18378,25 +18239,25 @@
       "total": 56
     },
     {
-      "failed": 213,
+      "failed": 208,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8098,
-      "passed": 907,
+      "pass_rate": 0.8143,
+      "passed": 912,
       "stanzas": 160,
-      "stanzas_all_pass": 32,
+      "stanzas_all_pass": 34,
       "total": 1120
     },
     {
-      "failed": 8,
+      "failed": 7,
       "first": "ClEnv.1177",
       "form": "sixain",
       "last": "ClEnv.1212",
       "part": "ClEnv",
-      "pass_rate": 0.7778,
-      "passed": 28,
+      "pass_rate": 0.8056,
+      "passed": 29,
       "stanzas": 6,
       "stanzas_all_pass": 1,
       "total": 36
@@ -18408,13 +18269,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 227,
-    "failed_excluding_recognised": 226,
-    "pass_rate": 0.8127,
-    "passed": 985,
+    "failed": 221,
+    "failed_excluding_recognised": 220,
+    "pass_rate": 0.8177,
+    "passed": 991,
     "recognised": 1,
     "total": 1212,
-    "valid": 986,
-    "valid_rate": 0.8135
+    "valid": 992,
+    "valid_rate": 0.8185
   }
 }

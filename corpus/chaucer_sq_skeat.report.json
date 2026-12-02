@@ -74,7 +74,7 @@
       ]
     },
     "final_e": {
-      "count": 75,
+      "count": 74,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -151,7 +151,6 @@
         "SqT.645",
         "SqT.646",
         "SqT.647",
-        "SqT.655",
         "SqT.660"
       ]
     },
@@ -176,12 +175,11 @@
       ]
     },
     "lexicon": {
-      "count": 36,
+      "count": 35,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "SqT.31",
-        "SqT.34",
         "SqT.48",
         "SqT.51",
         "SqT.56",
@@ -699,33 +697,11 @@
       "text": "That yongest was, and highte Canacee."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'beautee': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'beautee': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "beautee",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.34",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But for to telle yow al hir beautee,"
     },
     {
@@ -9157,33 +9133,11 @@
       "text": "How that this faucon gat hir love ageyn"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'storie' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'storie' unsounded",
-            "kind": "unsound_final_e",
-            "word": "storie",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.655",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Repentant, as the storie telleth us,"
     },
     {
@@ -9481,13 +9435,13 @@
       "total": 8
     },
     {
-      "failed": 174,
+      "failed": 172,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.738,
-      "passed": 490,
+      "pass_rate": 0.741,
+      "passed": 492,
       "total": 664
     }
   ],
@@ -9497,13 +9451,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 178,
-    "failed_excluding_recognised": 178,
-    "pass_rate": 0.7351,
-    "passed": 494,
+    "failed": 176,
+    "failed_excluding_recognised": 176,
+    "pass_rate": 0.7381,
+    "passed": 496,
     "recognised": 0,
     "total": 672,
-    "valid": 494,
-    "valid_rate": 0.7351
+    "valid": 496,
+    "valid_rate": 0.7381
   }
 }

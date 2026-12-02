@@ -51,7 +51,7 @@
   "glossed_forms": 627,
   "rules_used": 46,
   "rules": 48,
-  "questions": 579
+  "questions": 578
  },
  "features": {
   "masculine": "a masculine ending: ten syllables, the line ending on a stressed syllable",
@@ -88,10 +88,10 @@
     {
      "ref": "KnT.859",
      "text": "Whylom, as olde stories tellen us,",
-     "ipa": "ˈhwiː.lɔm as ˈɔl.d(ə) stɔ.ˈriː.əs ˈtɛl.lən ʊs",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ˈhwiː.lɔm as ˈɔl.də ˈstɔː.rjəs ˈtɛl.lən ʊs",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.860",
@@ -176,10 +176,10 @@
     {
      "ref": "KnT.870",
      "text": "With muchel glorie and greet solempnitee,",
-     "ipa": "wɪθ ˈmyː.tʃəl glɔ.ˈriː‿and greːt sɔ.lɛmp.nɪ.ˈteː",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "wɪθ ˈmyː.tʃəl ˈglɔːrj‿and greːt sɔ.lɛmp.nɪ.ˈteː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.871",
@@ -192,10 +192,10 @@
     {
      "ref": "KnT.872",
      "text": "And thus with victorie and with melodye",
-     "ipa": "and ðʊs wɪθ vɪk.tɔ.ˈriː‿and wɪθ mɛ.lɔ.ˈdiː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and ðʊs wɪθ vɪk.ˈtɔːrj‿and wɪθ mɛ.lɔ.ˈdiː.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.873",
@@ -216,10 +216,10 @@
     {
      "ref": "KnT.875",
      "text": "And certes, if it nere to long to here,",
-     "ipa": "and ˈsɛr.təs ɪf ɪt ˈnɛː.r(ə) toː lɔŋg toː ˈhɛː.rə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and ˈsɛr.təs ɪf ɪt nɛːr toː lɔŋg toː ˈhɛː.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.876",
@@ -770,11 +770,6 @@
     "conflicts": [
      {
       "ref": "KnT.859",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in olde"
-     },
-     {
-      "ref": "KnT.859",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "KnT.859 us /ʊs/ against KnT.860 theseus /ɛus/"
      },
@@ -804,11 +799,6 @@
       "detail": "KnT.873 ryde /idə/ against KnT.874 bisyde /ɪdə/"
      },
      {
-      "ref": "KnT.875",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in nere"
-     },
-     {
       "ref": "KnT.879",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in grete, bataille"
@@ -827,28 +817,16 @@
    },
    "metre": {
     "lines": 30,
-    "passed": 17,
-    "masculine": 8,
-    "feminine": 9,
+    "passed": 21,
+    "masculine": 10,
+    "feminine": 11,
     "final_e": {
-     "sounded": 15,
+     "sounded": 14,
      "elided_vowel": 8,
      "elided_h": 3,
      "line_end": 16
     },
     "failing": [
-     {
-      "ref": "KnT.859",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'stories': the rules split a vowel sequence into two syllables"
-      ]
-     },
      {
       "ref": "KnT.860",
       "syllables": 9,
@@ -898,30 +876,6 @@
       ]
      },
      {
-      "ref": "KnT.870",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.872",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
       "ref": "KnT.873",
       "syllables": 12,
       "reasons": [
@@ -931,18 +885,6 @@
       "recognised": false,
       "evidence": [
        "elide the vowel of 'to' before the next word's vowel or weak h"
-      ]
-     },
-     {
-      "ref": "KnT.875",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'nere' unsounded"
       ]
      },
      {
@@ -1024,9 +966,9 @@
    },
    "questions": [
     {
-     "question": "Count the syllables of KnT.862 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "question": "Count the syllables of KnT.859 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
      "answer": "10 syllables; a masculine ending.",
-     "ref": "KnT.862",
+     "ref": "KnT.859",
      "source": "scansion report"
     },
     {
@@ -1048,9 +990,9 @@
      "source": "glossary seed"
     },
     {
-     "question": "How is *stories*, new in KnT.859, pronounced? Which rules give it?",
-     "answer": "[stɔ.ˈriː.əs]. Rules: `s_voiceless`, `plain_consonant`, `short_vowel`, `r`, `open_syllable_lengthening`, `unstressed_inflection`, `stress_romance`.",
-     "ref": "KnT.859",
+     "question": "How is *duk*, new in KnT.860, pronounced? Which rules give it?",
+     "answer": "[dʊk]. Rules: `plain_consonant`, `short_vowel`, `monosyllable`.",
+     "ref": "KnT.860",
      "source": "pronunciation rules"
     },
     {
@@ -1060,9 +1002,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "KnT.859 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'stories': the rules split a vowel sequence into two syllables.",
-     "ref": "KnT.859",
+     "question": "KnT.860 does not scan as printed (9 syllables). What is the diagnosed cause?",
+     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Theseus': name whose vowel pair the rules read as one syllable.",
+     "ref": "KnT.860",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -1679,18 +1621,18 @@
     {
      "ref": "KnT.916",
      "text": "Victorie, and as a conquerour to liven,",
-     "ipa": "vɪk.tɔ.ˈriː‿and as aː kɔn.kwɛ.ˈruːr toː ˈliː.vən",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "vɪk.ˈtɔːrj‿and as aː kɔn.kwɛ.ˈruːr toː ˈliː.vən",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.917",
      "text": "Noght greveth us your glorie and your honour;",
-     "ipa": "nɔxt ˈgrɛː.vəθ ʊs juːr glɔ.ˈriː‿and juːr ɔ.ˈnuːr",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "nɔxt ˈgrɛː.vəθ ʊs juːr ˈglɔːrj‿and juːr ɔ.ˈnuːr",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.918",
@@ -2229,9 +2171,9 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 16,
-    "masculine": 7,
-    "feminine": 9,
+    "passed": 18,
+    "masculine": 8,
+    "feminine": 10,
     "final_e": {
      "sounded": 7,
      "elided_vowel": 8,
@@ -2249,30 +2191,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'hadde' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.916",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'Victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.917",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      },
      {
@@ -3357,10 +3275,10 @@
     {
      "ref": "KnT.975",
      "text": "The rede statue of Mars, with spere and targe,",
-     "ipa": "ðə rɛ.ˈd(ə) ˈstaː.tʊ‿ɔv mars wɪθ ˈspɛːr‿and ˈtar.dʒə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ðə rɛ.ˈdə ˈstaːtw‿ɔv mars wɪθ ˈspɛːr‿and ˈtar.dʒə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.976",
@@ -3710,11 +3628,6 @@
       "detail": "12 syllables, 10 needed: sounded -e in namore"
      },
      {
-      "ref": "KnT.975",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in rede"
-     },
-     {
       "ref": "KnT.977",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in alle"
@@ -3723,9 +3636,9 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 21,
+    "passed": 22,
     "masculine": 8,
-    "feminine": 13,
+    "feminine": 14,
     "final_e": {
      "sounded": 10,
      "elided_vowel": 7,
@@ -3743,18 +3656,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'namore' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.975",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'rede' unsounded"
       ]
      },
      {
@@ -7591,10 +7492,10 @@
     {
      "ref": "KnT.1114",
      "text": "And with that sighte hir beautee hurte him so,",
-     "ipa": "and wɪθ ðat ˈsɪçt‿hɪr bɛː.ʊ.ˈteː ˈhʊrt‿hɪm soː",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "and wɪθ ðat ˈsɪçt‿hɪr bɛu.ˈteː ˈhʊrt‿hɪm soː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.1115",
@@ -7623,10 +7524,10 @@
     {
      "ref": "KnT.1118",
      "text": "'The fresshe beautee sleeth me sodeynly",
-     "ipa": "ðə ˈfrɛs.ʃ(ə) bɛː.ʊ.ˈteː sleːθ meː ˈsɔː.dɛin.lɪ",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ðə ˈfrɛs.ʃə bɛu.ˈteː sleːθ meː ˈsɔː.dɛin.lɪ",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.1119",
@@ -7959,11 +7860,6 @@
       "detail": "11 syllables, 10 needed: sounded -e in have"
      },
      {
-      "ref": "KnT.1118",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in fresshe"
-     },
-     {
       "ref": "KnT.1122",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in namore"
@@ -7972,8 +7868,8 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 15,
-    "masculine": 3,
+    "passed": 17,
+    "masculine": 5,
     "feminine": 12,
     "final_e": {
      "sounded": 11,
@@ -8028,30 +7924,6 @@
       "recognised": false,
       "evidence": [
        "'compassioun': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
-      "ref": "KnT.1114",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'beautee': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
-      "ref": "KnT.1118",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'beautee': the rules split a vowel sequence into two syllables"
       ]
      },
      {
@@ -8178,10 +8050,10 @@
     {
      "ref": "KnT.1129",
      "text": "'It nere,' quod he, 'to thee no greet honour",
-     "ipa": "ɪt ˈnɛː.r(ə) kwɔd heː toː ðeː noː greːt ɔ.ˈnuːr",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ɪt nɛːr kwɔd heː toː ðeː noː greːt ɔ.ˈnuːr",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.1130",
@@ -8599,11 +8471,6 @@
       "detail": "12 syllables, 10 needed: sounded -e in yvele"
      },
      {
-      "ref": "KnT.1129",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in nere"
-     },
-     {
       "ref": "KnT.1135",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in love"
@@ -8617,11 +8484,11 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 16,
-    "masculine": 6,
+    "passed": 17,
+    "masculine": 7,
     "feminine": 10,
     "final_e": {
-     "sounded": 7,
+     "sounded": 6,
      "elided_vowel": 3,
      "elided_h": 1,
      "line_end": 10
@@ -8649,18 +8516,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'yvele' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.1129",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'nere' unsounded"
       ]
      },
      {
@@ -10644,10 +10499,10 @@
     {
      "ref": "KnT.1226",
      "text": "Noght in purgatorie, but in helle.",
-     "ipa": "nɔxt ɪn pʊr.ga.tɔ.ˈriː.ə bʊt ɪn ˈhɛl.lə",
-     "syllables": 11,
+     "ipa": "nɔxt ɪn pʊr.ga.ˈtɔː.rjə bʊt ɪn ˈhɛl.lə",
+     "syllables": 10,
      "ok": true,
-     "kind": "feminine"
+     "kind": "masculine"
     },
     {
      "ref": "KnT.1227",
@@ -11012,8 +10867,8 @@
    "metre": {
     "lines": 22,
     "passed": 17,
-    "masculine": 10,
-    "feminine": 7,
+    "masculine": 11,
+    "feminine": 6,
     "final_e": {
      "sounded": 8,
      "elided_vowel": 6,
@@ -11196,10 +11051,10 @@
     {
      "ref": "KnT.1235",
      "text": "'Thyn is the victorie of this aventure,",
-     "ipa": "θɪn ɪs ðə vɪk.tɔ.ˈriː‿ɔv ðɪs a.vɛn.ˈtyː.rə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "θɪn ɪs ðə vɪk.ˈtɔːrj‿ɔv ðɪs a.vɛn.ˈtyː.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.1236",
@@ -11727,9 +11582,9 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 20,
+    "passed": 21,
     "masculine": 7,
-    "feminine": 13,
+    "feminine": 14,
     "final_e": {
      "sounded": 6,
      "elided_vowel": 14,
@@ -11747,18 +11602,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'grace' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.1235",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      },
      {
@@ -12647,10 +12490,10 @@
     {
      "ref": "KnT.1299",
      "text": "Ther-with the fyr of Ielousye up-sterte",
-     "ipa": "θɛr wɪθ ðə fɪr ɔv ɪ.ɛ.luː.ˈziː‿ʊp ˈstɛr.tə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "θɛr wɪθ ðə fɪr ɔv dʒɛ.luː.ˈziː‿ʊp ˈstɛr.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.1300",
@@ -13061,9 +12904,9 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 16,
+    "passed": 17,
     "masculine": 6,
-    "feminine": 10,
+    "feminine": 11,
     "final_e": {
      "sounded": 11,
      "elided_vowel": 7,
@@ -13156,18 +12999,6 @@
        "leave the final -e of 'peyne' unsounded",
        "leave the final -e of 'love' unsounded",
        "syncopate an unstressed syllable of 'yiveth'"
-      ]
-     },
-     {
-      "ref": "KnT.1299",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'Ielousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      }
     ],
@@ -13933,10 +13764,10 @@
     {
      "ref": "KnT.1333",
      "text": "For Ielousye, and fere of him Arcite.'",
-     "ipa": "fɔr ɪ.ɛ.luː.ˈziː‿and ˈfɛːr‿ɔv hɪm ˈar.sɪ.tə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "fɔr dʒɛ.luː.ˈziː‿and ˈfɛːr‿ɔv hɪm ˈar.sɪ.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.1334",
@@ -14429,9 +14260,9 @@
    },
    "metre": {
     "lines": 30,
-    "passed": 21,
+    "passed": 22,
     "masculine": 12,
-    "feminine": 9,
+    "feminine": 10,
     "final_e": {
      "sounded": 8,
      "elided_vowel": 12,
@@ -14462,18 +14293,6 @@
       "evidence": [
        "elide the vowel of 'Iuno' before the next word's vowel or weak h",
        "'Ialous': Skeat's initial I for J is read by the rules as a vowel syllable"
-      ]
-     },
-     {
-      "ref": "KnT.1333",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'Ielousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      },
      {
@@ -17430,10 +17249,10 @@
     {
      "ref": "KnT.1464",
      "text": "That al this storie tellen more pleyn,)",
-     "ipa": "ðat al ðɪs stɔ.ˈriː.(ə) ˈtɛl.lən ˈmɔː.r(ə) plɛin",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ðat al ðɪs ˈstɔː.rjə ˈtɛl.lən ˈmɔː.rə plɛin",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.1465",
@@ -17879,18 +17698,13 @@
       "ref": "KnT.1462",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in seventhe"
-     },
-     {
-      "ref": "KnT.1464",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in storie, more"
      }
     ]
    },
    "metre": {
     "lines": 26,
-    "passed": 22,
-    "masculine": 17,
+    "passed": 23,
+    "masculine": 18,
     "feminine": 5,
     "final_e": {
      "sounded": 11,
@@ -17921,18 +17735,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'seventhe' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.1464",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'storie' unsounded"
       ]
      },
      {
@@ -21022,7 +20824,7 @@
     {
      "ref": "KnT.1600",
      "text": "Nere it that thou art sik, and wood for love,",
-     "ipa": "ˈnɛːr‿ɪt ðat ðuː art sɪk and woːd fɔr ˈlʊ.və",
+     "ipa": "nɛːr ɪt ðat ðuː art sɪk and woːd fɔr ˈlʊ.və",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -21541,7 +21343,7 @@
     "feminine": 8,
     "final_e": {
      "sounded": 14,
-     "elided_vowel": 9,
+     "elided_vowel": 8,
      "elided_h": 4,
      "line_end": 12
     },
@@ -22598,10 +22400,10 @@
     {
      "ref": "KnT.1658",
      "text": "As wilde bores gonne they to smyte,",
-     "ipa": "as ˈwɪl.də ˈbɔː.rəs ˈgʊn.nə ðɛi toː ˈsmiː.tə",
-     "syllables": 11,
+     "ipa": "as ˈwɪl.də ˈbɔː.rəs gʊn ðɛi toː ˈsmiː.tə",
+     "syllables": 10,
      "ok": true,
-     "kind": "feminine"
+     "kind": "masculine"
     },
     {
      "ref": "KnT.1659",
@@ -23211,10 +23013,10 @@
    "metre": {
     "lines": 30,
     "passed": 21,
-    "masculine": 10,
-    "feminine": 11,
+    "masculine": 11,
+    "feminine": 10,
     "final_e": {
-     "sounded": 12,
+     "sounded": 11,
      "elided_vowel": 10,
      "elided_h": 1,
      "line_end": 12
@@ -27107,8 +26909,8 @@
     {
      "ref": "KnT.1834",
      "text": "For whom ye have this stryf and Ielousye;",
-     "ipa": "fɔr hwɔm jeː ˈhaː.v(ə) ðɪs strɪf and ɪ.ɛ.luː.ˈziː.ə",
-     "syllables": 13,
+     "ipa": "fɔr hwɔm jeː ˈhaː.v(ə) ðɪs strɪf and dʒɛ.luː.ˈziː.ə",
+     "syllables": 12,
      "ok": false,
      "kind": null
     },
@@ -27291,7 +27093,6 @@
      "sh",
      "th_voiced",
      "th_voiceless",
-     "s_voiced",
      "s_voiceless",
      "c_soft",
      "c_hard",
@@ -27332,7 +27133,7 @@
      {
       "ref": "KnT.1834",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed: sounded -e in have"
      }
     ]
    },
@@ -27362,14 +27163,13 @@
      },
      {
       "ref": "KnT.1834",
-      "syllables": 13,
+      "syllables": 12,
       "reasons": [
-       "13 syllables; pentameter needs 10 or feminine 11"
+       "12 syllables; pentameter needs 10 or feminine 11"
       ],
-      "cause": "elision",
+      "cause": "final_e",
       "recognised": false,
       "evidence": [
-       "'Ielousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
        "leave the final -e of 'have' unsounded"
       ]
      },
@@ -28154,10 +27954,10 @@
     {
      "ref": "KnT.1879",
      "text": "They take hir leve, and hom-ward gonne they ryde",
-     "ipa": "ðɛi ˈtaːk‿hɪr ˈlɛːv‿and hɔm ward ˈgʊn.n(ə) ðɛi ˈriː.də",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ðɛi ˈtaːk‿hɪr ˈlɛːv‿and hɔm ward gʊn ðɛi ˈriː.də",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.1880",
@@ -28277,7 +28077,6 @@
      "y_glide",
      "plain_consonant",
      "short_vowel",
-     "minim_o",
      "open_syllable_lengthening",
      "open_monosyllable",
      "ee",
@@ -28315,21 +28114,16 @@
       "ref": "KnT.1873",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in ioye"
-     },
-     {
-      "ref": "KnT.1879",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in gonne"
      }
     ]
    },
    "metre": {
     "lines": 16,
-    "passed": 12,
+    "passed": 13,
     "masculine": 6,
-    "feminine": 6,
+    "feminine": 7,
     "final_e": {
-     "sounded": 8,
+     "sounded": 7,
      "elided_vowel": 6,
      "elided_h": 1,
      "line_end": 8
@@ -28369,18 +28163,6 @@
       "recognised": false,
       "evidence": [
        "elide the vowel of 'The' before the next word's vowel or weak h"
-      ]
-     },
-     {
-      "ref": "KnT.1879",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'gonne' unsounded"
       ]
      }
     ],
@@ -28643,18 +28425,18 @@
     {
      "ref": "KnT.1905",
      "text": "Don make an auter and an oratorie;",
-     "ipa": "dɔn ˈmaːk‿an ˈau.tər and an ɔ.ra.tɔ.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "dɔn ˈmaːk‿an ˈau.tər and an ɔ.ra.ˈtɔː.rjə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.1906",
      "text": "And west-ward, in the minde and in memorie",
-     "ipa": "and wɛst ward ɪn ðə ˈmɪnd‿and ɪn mɛ.mɔ.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and wɛst ward ɪn ðə ˈmɪnd‿and ɪn mɛ.ˈmɔː.rjə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.1907",
@@ -29057,9 +28839,9 @@
    },
    "metre": {
     "lines": 28,
-    "passed": 20,
+    "passed": 22,
     "masculine": 9,
-    "feminine": 11,
+    "feminine": 13,
     "final_e": {
      "sounded": 8,
      "elided_vowel": 12,
@@ -29139,30 +28921,6 @@
       "evidence": [
        "elide the vowel of 'the' before the next word's vowel or weak h",
        "syncopate an unstressed syllable of 'another'"
-      ]
-     },
-     {
-      "ref": "KnT.1905",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'oratorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.1906",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'memorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      }
     ],
@@ -29255,10 +29013,10 @@
     {
      "ref": "KnT.1911",
      "text": "An oratorie riche for to see,",
-     "ipa": "an ɔ.ra.tɔ.ˈriː.(ə) ˈriː.tʃ(ə) fɔr toː seː",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "an ɔ.ra.ˈtɔː.rjə ˈriː.tʃə fɔr toː seː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.1912",
@@ -29303,10 +29061,10 @@
     {
      "ref": "KnT.1917",
      "text": "That weren in thise oratories three.",
-     "ipa": "ðat ˈwɛː.rən ɪn ðiːz ɔ.ra.tɔ.ˈriː.əs θreː",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ðat ˈwɛː.rən ɪn ðiːz ɔ.ra.ˈtɔː.rjəs θreː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.1918",
@@ -29375,8 +29133,8 @@
     {
      "ref": "KnT.1926",
      "text": "Beautee and youthe, bauderie, richesse,",
-     "ipa": "bɛː.ʊ.ˈteː and ˈjuː.ð(ə) bau.dɛ.ˈriː.(ə) ˈriː.tʃɛs.sə",
-     "syllables": 13,
+     "ipa": "bɛu.ˈteː and ˈjuː.ð(ə) bau.dɛ.ˈriː.(ə) ˈriː.tʃɛs.sə",
+     "syllables": 12,
      "ok": false,
      "kind": null
     },
@@ -29391,10 +29149,10 @@
     {
      "ref": "KnT.1928",
      "text": "Dispense, bisynesse, and Ielousye,",
-     "ipa": "ˈdiː.spɛn.s(ə) ˈbiː.zɪ.nɛss‿and ɪ.ɛ.luː.ˈziː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ˈdiː.spɛn.sə ˈbiː.zɪ.nɛss‿and dʒɛ.luː.ˈziː.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.1929",
@@ -29816,7 +29574,6 @@
      "open_monosyllable",
      "ee",
      "oo",
-     "ea",
      "ou",
      "diphthong",
      "unstressed_inflection",
@@ -29831,11 +29588,6 @@
     ],
     "conflicts": [
      {
-      "ref": "KnT.1911",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in oratorie, riche"
-     },
-     {
       "ref": "KnT.1923",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "KnT.1923 enduren /yrən/ against KnT.1924 assuren /ʊrən/"
@@ -29848,17 +29600,12 @@
      {
       "ref": "KnT.1926",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in youthe, bauderie"
+      "detail": "12 syllables, 10 needed: sounded -e in youthe, bauderie"
      },
      {
       "ref": "KnT.1927",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in force"
-     },
-     {
-      "ref": "KnT.1928",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in dispense"
      },
      {
       "ref": "KnT.1929",
@@ -29874,9 +29621,9 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 15,
-    "masculine": 8,
-    "feminine": 7,
+    "passed": 18,
+    "masculine": 10,
+    "feminine": 8,
     "final_e": {
      "sounded": 11,
      "elided_vowel": 6,
@@ -29884,18 +29631,6 @@
      "line_end": 8
     },
     "failing": [
-     {
-      "ref": "KnT.1911",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'oratorie' unsounded"
-      ]
-     },
      {
       "ref": "KnT.1914",
       "syllables": 12,
@@ -29909,27 +29644,14 @@
       ]
      },
      {
-      "ref": "KnT.1917",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'oratories': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
       "ref": "KnT.1926",
-      "syllables": 13,
+      "syllables": 12,
       "reasons": [
-       "13 syllables; pentameter needs 10 or feminine 11"
+       "12 syllables; pentameter needs 10 or feminine 11"
       ],
-      "cause": "lexicon",
+      "cause": "final_e",
       "recognised": false,
       "evidence": [
-       "'Beautee': the rules split a vowel sequence into two syllables",
        "leave the final -e of 'youthe' unsounded"
       ]
      },
@@ -29943,18 +29665,6 @@
       "recognised": false,
       "evidence": [
        "'flaterye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.1928",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'Ielousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      },
      {
@@ -30045,9 +29755,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "KnT.1911 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'oratorie' unsounded.",
-     "ref": "KnT.1911",
+     "question": "KnT.1914 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'foryeten': the rules split a vowel sequence into two syllables.",
+     "ref": "KnT.1914",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -30181,8 +29891,8 @@
     {
      "ref": "KnT.1948",
      "text": "Beautee ne sleighte, strengthe, ne hardinesse,",
-     "ipa": "bɛː.ʊ.ˈteː neː ˈslɛiç.t(ə) ˈstrɛŋg.θ(ə) neː ˈhar.dɪ.nɛs.sə",
-     "syllables": 13,
+     "ipa": "bɛu.ˈteː neː ˈslɛiç.t(ə) ˈstrɛŋg.θ(ə) neː ˈhar.dɪ.nɛs.sə",
+     "syllables": 12,
      "ok": false,
      "kind": null
     },
@@ -30237,8 +29947,8 @@
     {
      "ref": "KnT.1955",
      "text": "The statue of Venus, glorious for to see,",
-     "ipa": "ðə ˈstaː.tʊ‿ɔv ˈvɛː.nʊs glɔ.rɪ.ˈuːs fɔr toː seː",
-     "syllables": 12,
+     "ipa": "ðə ˈstaːtw‿ɔv ˈvɛː.nʊs glɔ.rɪ.ˈuːs fɔr toː seː",
+     "syllables": 11,
      "ok": false,
      "kind": null
     },
@@ -30626,7 +30336,7 @@
      {
       "ref": "KnT.1948",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in sleighte, strengthe"
+      "detail": "12 syllables, 10 needed: sounded -e in sleighte, strengthe"
      },
      {
       "ref": "KnT.1951",
@@ -30693,14 +30403,13 @@
      },
      {
       "ref": "KnT.1948",
-      "syllables": 13,
+      "syllables": 12,
       "reasons": [
-       "13 syllables; pentameter needs 10 or feminine 11"
+       "12 syllables; pentameter needs 10 or feminine 11"
       ],
-      "cause": "lexicon",
+      "cause": "final_e",
       "recognised": false,
       "evidence": [
-       "'Beautee': the rules split a vowel sequence into two syllables",
        "leave the final -e of 'sleighte' unsounded"
       ]
      },
@@ -30718,14 +30427,14 @@
      },
      {
       "ref": "KnT.1955",
-      "syllables": 12,
+      "syllables": 11,
       "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
+       "11 syllables but the last word has no unstressed schwa ending"
       ],
-      "cause": "irregular",
+      "cause": "lexicon",
       "recognised": false,
       "evidence": [
-       "12 syllables; no set of up to 3 single-syllable repairs scans"
+       "'glorious': the rules split a vowel sequence into two syllables"
       ]
      },
      {
@@ -33402,10 +33111,10 @@
     {
      "ref": "KnT.2039",
      "text": "Suffyceth oon ensample in stories olde,",
-     "ipa": "ˈsʊf.fɪ.səθ oːn ɛn.ˈsampl‿ɪn stɔ.ˈriː.əs ˈɔl.də",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ˈsʊf.fɪ.səθ oːn ɛn.ˈsampl‿ɪn ˈstɔː.rjəs ˈɔl.də",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2040",
@@ -33418,10 +33127,10 @@
     {
      "ref": "KnT.2041",
      "text": "The statue of Mars up-on a carte stood,",
-     "ipa": "ðə ˈstaː.tʊ‿ɔv mars ʊp ɔn aː ˈkar.t(ə) stoːd",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ðə ˈstaːtw‿ɔv mars ʊp ɔn aː ˈkar.tə stoːd",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.2042",
@@ -33482,18 +33191,18 @@
     {
      "ref": "KnT.2049",
      "text": "With sotil pencel was depeynt this storie,",
-     "ipa": "wɪθ ˈsɔː.tɪl ˈpɛn.səl was dɛ.ˈpɛint ðɪs stɔ.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "wɪθ ˈsɔː.tɪl ˈpɛn.səl was dɛ.ˈpɛint ðɪs ˈstɔː.rjə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2050",
      "text": "In redoutinge of Mars and of his glorie.",
-     "ipa": "ɪn rɛ.ˈduː.tɪŋg‿ɔv mars and ɔv hɪs glɔ.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ɪn rɛ.ˈduː.tɪŋg‿ɔv mars and ɔv hɪs ˈglɔː.rjə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2051",
@@ -33888,11 +33597,6 @@
     ],
     "conflicts": [
      {
-      "ref": "KnT.2041",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in carte"
-     },
-     {
       "ref": "KnT.2045",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "KnT.2045 rubeus /ɛus/ against KnT.2046 thus /ʊs/"
@@ -33906,9 +33610,9 @@
    },
    "metre": {
     "lines": 26,
-    "passed": 21,
-    "masculine": 11,
-    "feminine": 10,
+    "passed": 25,
+    "masculine": 12,
+    "feminine": 13,
     "final_e": {
      "sounded": 8,
      "elided_vowel": 9,
@@ -33916,30 +33620,6 @@
      "line_end": 12
     },
     "failing": [
-     {
-      "ref": "KnT.2039",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'stories': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
-      "ref": "KnT.2041",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'carte' unsounded"
-      ]
-     },
      {
       "ref": "KnT.2043",
       "syllables": 13,
@@ -33951,30 +33631,6 @@
       "evidence": [
        "syncopate an unstressed syllable of 'over'",
        "syncopate an unstressed syllable of 'shynen'"
-      ]
-     },
-     {
-      "ref": "KnT.2049",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.2050",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      }
     ],
@@ -33999,9 +33655,9 @@
    },
    "questions": [
     {
-     "question": "Count the syllables of KnT.2040 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "question": "Count the syllables of KnT.2039 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
      "answer": "11 syllables; a feminine ending.",
-     "ref": "KnT.2040",
+     "ref": "KnT.2039",
      "source": "scansion report"
     },
     {
@@ -34029,9 +33685,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "KnT.2039 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'stories': the rules split a vowel sequence into two syllables.",
-     "ref": "KnT.2039",
+     "question": "KnT.2043 does not scan as printed (13 syllables). What is the diagnosed cause?",
+     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'over'.",
+     "ref": "KnT.2043",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -34109,16 +33765,16 @@
     {
      "ref": "KnT.2073",
      "text": "Ther saugh I many another wonder storie,",
-     "ipa": "θɛr saux iː ˈmaː.nɪ a.ˈnɔː.ðər ˈwɔn.dər stɔ.ˈriː.ə",
-     "syllables": 13,
+     "ipa": "θɛr saux iː ˈmaː.nɪ a.ˈnɔː.ðər ˈwɔn.dər ˈstɔː.rjə",
+     "syllables": 12,
      "ok": false,
      "kind": null
     },
     {
      "ref": "KnT.2074",
      "text": "The whiche me list nat drawen to memorie.",
-     "ipa": "ðə ˈhwiː.tʃ(ə) meː lɪst nat ˈdrau.ən toː mɛ.mɔ.ˈriː.ə",
-     "syllables": 13,
+     "ipa": "ðə ˈhwiː.tʃ(ə) meː lɪst nat ˈdrau.ən toː mɛ.ˈmɔː.rjə",
+     "syllables": 12,
      "ok": false,
      "kind": null
     },
@@ -34157,10 +33813,10 @@
     {
      "ref": "KnT.2079",
      "text": "In gaude grene hir statue clothed was,",
-     "ipa": "ɪn ˈgau.d(ə) ˈgrɛːn‿hɪr ˈstaː.tʊ.(ə) ˈklɔː.ðəd was",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ɪn ˈgau.də ˈgrɛːn‿hɪr ˈstaː.twə ˈklɔː.ðəd was",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.2080",
@@ -34511,17 +34167,12 @@
      {
       "ref": "KnT.2074",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in whiche"
+      "detail": "12 syllables, 10 needed: sounded -e in whiche"
      },
      {
       "ref": "KnT.2078",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in sholde, wanie"
-     },
-     {
-      "ref": "KnT.2079",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in gaude, statue"
      },
      {
       "ref": "KnT.2083",
@@ -34532,8 +34183,8 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 16,
-    "masculine": 11,
+    "passed": 17,
+    "masculine": 12,
     "feminine": 5,
     "final_e": {
      "sounded": 16,
@@ -34569,27 +34220,25 @@
      },
      {
       "ref": "KnT.2073",
-      "syllables": 13,
+      "syllables": 12,
       "reasons": [
-       "13 syllables; pentameter needs 10 or feminine 11"
+       "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "cause": "elision",
       "recognised": false,
       "evidence": [
-       "elide the vowel of 'many' before the next word's vowel or weak h",
-       "'storie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+       "elide the vowel of 'many' before the next word's vowel or weak h"
       ]
      },
      {
       "ref": "KnT.2074",
-      "syllables": 13,
+      "syllables": 12,
       "reasons": [
-       "13 syllables; pentameter needs 10 or feminine 11"
+       "12 syllables; pentameter needs 10 or feminine 11"
       ],
-      "cause": "elision",
+      "cause": "final_e",
       "recognised": false,
       "evidence": [
-       "'memorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
        "leave the final -e of 'whiche' unsounded"
       ]
      },
@@ -34603,18 +34252,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'sholde' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.2079",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'gaude' unsounded"
       ]
      },
      {
@@ -36198,10 +35835,10 @@
     {
      "ref": "KnT.2155",
      "text": "With Arcita, in stories as men finde,",
-     "ipa": "wɪθ ˈar.sɪ.ta ɪn stɔ.ˈriː.əs as mɛn ˈfɪn.də",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "wɪθ ˈar.sɪ.ta ɪn ˈstɔː.rjəs as mɛn ˈfɪn.də",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2156",
@@ -36717,9 +36354,9 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 17,
+    "passed": 18,
     "masculine": 8,
-    "feminine": 9,
+    "feminine": 10,
     "final_e": {
      "sounded": 7,
      "elided_vowel": 11,
@@ -36750,18 +36387,6 @@
       "recognised": false,
       "evidence": [
        "'rubies': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
-      "ref": "KnT.2155",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "elide the vowel of 'Arcita' before the next word's vowel or weak h"
       ]
      },
      {
@@ -37773,10 +37398,10 @@
     {
      "ref": "KnT.2211",
      "text": "Although it nere nat day by houres two,",
-     "ipa": "ˈal.θuːx ɪt ˈnɛː.r(ə) nat dai biː ˈhuː.rəs twoː",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ˈal.θuːx ɪt nɛːr nat dai biː ˈhuː.rəs twoː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.2212",
@@ -38224,11 +37849,6 @@
      },
      {
       "ref": "KnT.2211",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in nere"
-     },
-     {
-      "ref": "KnT.2211",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "KnT.2211 two /o/ against KnT.2212 also /ɔ/"
      },
@@ -38251,11 +37871,11 @@
    },
    "metre": {
     "lines": 30,
-    "passed": 23,
-    "masculine": 8,
+    "passed": 24,
+    "masculine": 9,
     "feminine": 15,
     "final_e": {
-     "sounded": 14,
+     "sounded": 13,
      "elided_vowel": 13,
      "elided_h": 1,
      "line_end": 18
@@ -38295,18 +37915,6 @@
       "recognised": false,
       "evidence": [
        "'ladies': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
-      "ref": "KnT.2211",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'nere' unsounded"
       ]
      },
      {
@@ -38515,18 +38123,18 @@
     {
      "ref": "KnT.2239",
      "text": "Ne I ne axe nat to-morwe to have victorie,",
-     "ipa": "neː iː neː a.ˈks(ə) nat toː ˈmɔr.w(ə) toː ˈhaː.v(ə) vɪk.tɔ.ˈriː.ə",
-     "syllables": 16,
+     "ipa": "neː iː neː a.ˈks(ə) nat toː ˈmɔr.w(ə) toː ˈhaː.v(ə) vɪk.ˈtɔː.rjə",
+     "syllables": 15,
      "ok": false,
      "kind": null
     },
     {
      "ref": "KnT.2240",
      "text": "Ne renoun in this cas, ne veyne glorie",
-     "ipa": "neː rɛ.ˈnuːn ɪn ðɪs kas neː ˈvɛi.n(ə) glɔ.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "neː rɛ.ˈnuːn ɪn ðɪs kas neː ˈvɛi.nə ˈglɔː.rjə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2241",
@@ -38571,8 +38179,8 @@
     {
      "ref": "KnT.2246",
      "text": "To have victorie of hem, or they of me,",
-     "ipa": "toː ˈhaː.v(ə) vɪk.tɔ.ˈriː‿ɔv hɛm ɔr ðɛi ɔv meː",
-     "syllables": 12,
+     "ipa": "toː ˈhaː.v(ə) vɪk.ˈtɔːrj‿ɔv hɛm ɔr ðɛi ɔv meː",
+     "syllables": 11,
      "ok": false,
      "kind": null
     },
@@ -38941,12 +38549,7 @@
      {
       "ref": "KnT.2239",
       "kind": "final_e_vs_metre",
-      "detail": "16 syllables, 10 needed: sounded -e in axe, morwe, have"
-     },
-     {
-      "ref": "KnT.2240",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in veyne"
+      "detail": "15 syllables, 10 needed: sounded -e in axe, morwe, have"
      },
      {
       "ref": "KnT.2242",
@@ -38966,7 +38569,7 @@
      {
       "ref": "KnT.2246",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "11 syllables, 10 needed: sounded -e in have"
      },
      {
       "ref": "KnT.2247",
@@ -38992,9 +38595,9 @@
    },
    "metre": {
     "lines": 30,
-    "passed": 20,
+    "passed": 21,
     "masculine": 8,
-    "feminine": 12,
+    "feminine": 13,
     "final_e": {
      "sounded": 19,
      "elided_vowel": 13,
@@ -39041,26 +38644,14 @@
      },
      {
       "ref": "KnT.2239",
-      "syllables": 16,
+      "syllables": 15,
       "reasons": [
-       "16 syllables; pentameter needs 10 or feminine 11"
+       "15 syllables; pentameter needs 10 or feminine 11"
       ],
       "cause": "irregular",
       "recognised": false,
       "evidence": [
-       "16 syllables; no set of up to 3 single-syllable repairs scans"
-      ]
-     },
-     {
-      "ref": "KnT.2240",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+       "15 syllables; no set of up to 3 single-syllable repairs scans"
       ]
      },
      {
@@ -39077,15 +38668,14 @@
      },
      {
       "ref": "KnT.2246",
-      "syllables": 12,
+      "syllables": 11,
       "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
+       "11 syllables but the last word has no unstressed schwa ending"
       ],
       "cause": "elision",
       "recognised": false,
       "evidence": [
-       "elide the vowel of 'To' before the next word's vowel or weak h",
-       "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+       "elide the vowel of 'To' before the next word's vowel or weak h"
       ]
      },
      {
@@ -39265,8 +38855,8 @@
     {
      "ref": "KnT.2265",
      "text": "But atte laste the statue of Venus shook,",
-     "ipa": "bʊt ˈat.t(ə) ˈlaː.st(ə) ðə ˈstaː.tʊ‿ɔv ˈvɛː.nʊs ʃoːk",
-     "syllables": 12,
+     "ipa": "bʊt ˈat.t(ə) ˈlaː.st(ə) ðə ˈstaːtw‿ɔv ˈvɛː.nʊs ʃoːk",
+     "syllables": 11,
      "ok": false,
      "kind": null
     },
@@ -39623,7 +39213,7 @@
      {
       "ref": "KnT.2265",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in atte, laste"
+      "detail": "11 syllables, 10 needed: sounded -e in atte, laste"
      },
      {
       "ref": "KnT.2271",
@@ -39686,15 +39276,14 @@
      },
      {
       "ref": "KnT.2265",
-      "syllables": 12,
+      "syllables": 11,
       "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
+       "11 syllables but the last word has no unstressed schwa ending"
       ],
       "cause": "final_e",
       "recognised": false,
       "evidence": [
-       "leave the final -e of 'atte' unsounded",
-       "leave the final -e of 'laste' unsounded"
+       "leave the final -e of 'atte' unsounded"
       ]
      },
      {
@@ -42189,8 +41778,8 @@
     {
      "ref": "KnT.2385",
      "text": "Whan that thou usedest the grete beautee",
-     "ipa": "hwan ðat ðuː ˈyː.zɛ.dəst ðə ˈgrɛː.t(ə) bɛː.ʊ.ˈteː",
-     "syllables": 12,
+     "ipa": "hwan ðat ðuː ˈyː.zɛ.dəst ðə ˈgrɛː.t(ə) bɛu.ˈteː",
+     "syllables": 11,
      "ok": false,
      "kind": null
     },
@@ -42349,18 +41938,18 @@
     {
      "ref": "KnT.2405",
      "text": "And do that I to-morwe have victorie.",
-     "ipa": "and doː ðat iː toː ˈmɔrw‿ˈhaː.v(ə) vɪk.tɔ.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and doː ðat iː toː ˈmɔrw‿ˈhaː.və vɪk.ˈtɔː.rjə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2406",
      "text": "Myn be the travaille, and thyn be the glorie!",
-     "ipa": "mɪn beː ðə ˈtraː.vaill‿and θɪn beː ðə glɔ.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "mɪn beː ðə ˈtraː.vaill‿and θɪn beː ðə ˈglɔː.rjə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     }
    ],
    "words": {
@@ -42572,7 +42161,7 @@
      {
       "ref": "KnT.2385",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in grete"
+      "detail": "11 syllables, 10 needed: sounded -e in grete"
      },
      {
       "ref": "KnT.2388",
@@ -42588,19 +42177,14 @@
       "ref": "KnT.2394",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in trowe"
-     },
-     {
-      "ref": "KnT.2405",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
      }
     ]
    },
    "metre": {
     "lines": 28,
-    "passed": 21,
+    "passed": 23,
     "masculine": 9,
-    "feminine": 12,
+    "feminine": 14,
     "final_e": {
      "sounded": 20,
      "elided_vowel": 8,
@@ -42622,14 +42206,13 @@
      },
      {
       "ref": "KnT.2385",
-      "syllables": 12,
+      "syllables": 11,
       "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
+       "11 syllables but the last word has no unstressed schwa ending"
       ],
-      "cause": "lexicon",
+      "cause": "final_e",
       "recognised": false,
       "evidence": [
-       "'beautee': the rules split a vowel sequence into two syllables",
        "leave the final -e of 'grete' unsounded"
       ]
      },
@@ -42667,30 +42250,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'trowe' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.2405",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.2406",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      }
     ],
@@ -42855,10 +42414,10 @@
     {
      "ref": "KnT.2420",
      "text": "Yif me victorie, I aske thee namore.'",
-     "ipa": "jɪf meː vɪk.tɔ.ˈriː‿iː a.ˈsk(ə) ðeː ˈnaː.mɔ.rə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "jɪf meː vɪk.ˈtɔːrj‿iː a.ˈskə ðeː ˈnaː.mɔ.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2421",
@@ -42943,10 +42502,10 @@
     {
      "ref": "KnT.2431",
      "text": "The statue of Mars bigan his hauberk ringe.",
-     "ipa": "ðə ˈstaː.tʊ‿ɔv mars ˈbiː.gan hɪs ˈhau.bərk ˈrɪŋ.gə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ðə ˈstaːtw‿ɔv mars ˈbiː.gan hɪs ˈhau.bərk ˈrɪŋ.gə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2432",
@@ -42959,18 +42518,18 @@
     {
      "ref": "KnT.2433",
      "text": "Ful lowe and dim, that sayde thus, 'Victorie:'",
-     "ipa": "fʊl ˈlou‿and dɪm ðat ˈsai.d(ə) ðʊs vɪk.tɔ.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "fʊl ˈlou‿and dɪm ðat ˈsai.də ðʊs vɪk.ˈtɔː.rjə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2434",
      "text": "For which he yaf to Mars honour and glorie.",
-     "ipa": "fɔr hwɪtʃ heː jaf toː mars ɔ.ˈnuːr and glɔ.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "fɔr hwɪtʃ heː jaf toː mars ɔ.ˈnuːr and ˈglɔː.rjə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     }
    ],
    "words": {
@@ -43261,11 +42820,6 @@
       "detail": "12 syllables, 10 needed: sounded -e in have"
      },
      {
-      "ref": "KnT.2420",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in aske"
-     },
-     {
       "ref": "KnT.2421",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in preyere"
@@ -43274,19 +42828,14 @@
       "ref": "KnT.2422",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in temple, dore"
-     },
-     {
-      "ref": "KnT.2433",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sayde"
      }
     ]
    },
    "metre": {
     "lines": 28,
-    "passed": 17,
+    "passed": 21,
     "masculine": 4,
-    "feminine": 13,
+    "feminine": 17,
     "final_e": {
      "sounded": 14,
      "elided_vowel": 13,
@@ -43343,18 +42892,6 @@
       ]
      },
      {
-      "ref": "KnT.2420",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
       "ref": "KnT.2421",
       "syllables": 12,
       "reasons": [
@@ -43388,42 +42925,6 @@
       "recognised": false,
       "evidence": [
        "syncopate an unstressed syllable of 'dores'"
-      ]
-     },
-     {
-      "ref": "KnT.2431",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "irregular",
-      "recognised": false,
-      "evidence": [
-       "12 syllables; no set of up to 3 single-syllable repairs scans"
-      ]
-     },
-     {
-      "ref": "KnT.2433",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'Victorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.2434",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'glorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      }
     ],
@@ -43540,10 +43041,10 @@
     {
      "ref": "KnT.2442",
      "text": "That Iupiter was bisy it to stente;",
-     "ipa": "ðat ˈiː.ʊ.pɪ.tər was ˈbiː.zɪ ɪt toː ˈstɛn.tə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ðat ˈdʒuː.pɪ.tər was ˈbiː.zɪ ɪt toː ˈstɛn.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2443",
@@ -44008,9 +43509,9 @@
    },
    "metre": {
     "lines": 28,
-    "passed": 21,
+    "passed": 22,
     "masculine": 7,
-    "feminine": 14,
+    "feminine": 15,
     "final_e": {
      "sounded": 11,
      "elided_vowel": 16,
@@ -44040,18 +43541,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'thilke' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.2442",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "elide the vowel of 'bisy' before the next word's vowel or weak h"
       ]
      },
      {
@@ -47412,10 +46901,10 @@
     {
      "ref": "KnT.2589",
      "text": "Ther nere swiche companyes tweye.",
-     "ipa": "θɛr ˈnɛː.rə ˈswiː.tʃə kɔm.pa.ˈniː.əs ˈtwɛi.ə",
-     "syllables": 11,
+     "ipa": "θɛr nɛːr ˈswiː.tʃə kɔm.pa.ˈniː.əs ˈtwɛi.ə",
+     "syllables": 10,
      "ok": true,
-     "kind": "feminine"
+     "kind": "masculine"
     },
     {
      "ref": "KnT.2590",
@@ -47616,10 +47105,10 @@
    "metre": {
     "lines": 26,
     "passed": 23,
-    "masculine": 6,
-    "feminine": 17,
+    "masculine": 7,
+    "feminine": 16,
     "final_e": {
-     "sounded": 8,
+     "sounded": 7,
      "elided_vowel": 6,
      "elided_h": 0,
      "line_end": 20
@@ -50156,10 +49645,10 @@
     {
      "ref": "KnT.2698",
      "text": "For he was yet in memorie and alyve,",
-     "ipa": "fɔr heː was jɛt ɪn mɛ.mɔ.ˈriː‿and a.ˈliː.və",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "fɔr heː was jɛt ɪn mɛ.ˈmɔːrj‿and a.ˈliː.və",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2699",
@@ -50526,9 +50015,9 @@
    },
    "metre": {
     "lines": 26,
-    "passed": 20,
+    "passed": 21,
     "masculine": 9,
-    "feminine": 11,
+    "feminine": 12,
     "final_e": {
      "sounded": 11,
      "elided_vowel": 5,
@@ -50546,18 +50035,6 @@
       "recognised": false,
       "evidence": [
        "'Theseus': name whose vowel pair the rules read as one syllable"
-      ]
-     },
-     {
-      "ref": "KnT.2698",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'memorie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      },
      {
@@ -51341,10 +50818,10 @@
     {
      "ref": "KnT.2752",
      "text": "The pypes of his longes gonne to swelle,",
-     "ipa": "ðə ˈpiː.pəs ɔv hɪs ˈlɔŋ.gəs ˈgʊn.n(ə) toː ˈswɛl.lə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ðə ˈpiː.pəs ɔv hɪs ˈlɔŋ.gəs gʊn toː ˈswɛl.lə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2753",
@@ -51850,11 +51327,6 @@
     ],
     "conflicts": [
      {
-      "ref": "KnT.2752",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in gonne"
-     },
-     {
       "ref": "KnT.2759",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in nature"
@@ -51878,11 +51350,11 @@
    },
    "metre": {
     "lines": 28,
-    "passed": 22,
+    "passed": 23,
     "masculine": 12,
-    "feminine": 10,
+    "feminine": 11,
     "final_e": {
-     "sounded": 9,
+     "sounded": 8,
      "elided_vowel": 4,
      "elided_h": 3,
      "line_end": 16
@@ -51898,18 +51370,6 @@
       "recognised": false,
       "evidence": [
        "syncopate an unstressed syllable of 'clothered'"
-      ]
-     },
-     {
-      "ref": "KnT.2752",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'gonne' unsounded"
       ]
      },
      {
@@ -52114,18 +51574,18 @@
     {
      "ref": "KnT.2785",
      "text": "For love of yow, and for my Ielousye.",
-     "ipa": "fɔr ˈlʊv‿ɔv jou and fɔr miː ɪ.ɛ.luː.ˈziː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "fɔr ˈlʊv‿ɔv jou and fɔr miː dʒɛ.luː.ˈziː.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2786",
      "text": "And Iupiter so wis my soule gye,",
-     "ipa": "and ˈiː.ʊ.pɪ.tər soː wɪs miː ˈsuː.l(ə) ˈdʒiː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and ˈdʒuː.pɪ.tər soː wɪs miː ˈsuː.lə ˈdʒiː.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2787",
@@ -52170,10 +51630,10 @@
     {
      "ref": "KnT.2792",
      "text": "So Iupiter have of my soule part,",
-     "ipa": "soː ˈiː.ʊ.pɪ.tər ˈhaːv‿ɔv miː ˈsuː.l(ə) part",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "soː ˈdʒuː.pɪ.tər ˈhaːv‿ɔv miː ˈsuː.lə part",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.2793",
@@ -52396,24 +51856,14 @@
       "ref": "KnT.2783",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in have"
-     },
-     {
-      "ref": "KnT.2786",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in soule"
-     },
-     {
-      "ref": "KnT.2792",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in soule"
      }
     ]
    },
    "metre": {
     "lines": 28,
-    "passed": 18,
-    "masculine": 9,
-    "feminine": 9,
+    "passed": 21,
+    "masculine": 10,
+    "feminine": 11,
     "final_e": {
      "sounded": 11,
      "elided_vowel": 7,
@@ -52470,30 +51920,6 @@
       ]
      },
      {
-      "ref": "KnT.2785",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'Ielousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.2786",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable"
-      ]
-     },
-     {
       "ref": "KnT.2790",
       "syllables": 12,
       "reasons": [
@@ -52503,18 +51929,6 @@
       "recognised": false,
       "evidence": [
        "'estaat': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
-      "ref": "KnT.2792",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable"
       ]
      },
      {
@@ -56327,10 +55741,10 @@
     {
      "ref": "KnT.2955",
      "text": "And thryës how the ladies gonne crye;",
-     "ipa": "and ˈθriː.əs hou ðə la.ˈdiː.əs ˈgʊn.n(ə) ˈkriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and ˈθriː.əs hou ðə la.ˈdiː.əs gʊn ˈkriː.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2956",
@@ -56650,11 +56064,6 @@
       "detail": "11 syllables, 10 needed: sounded -e in whiche"
      },
      {
-      "ref": "KnT.2955",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in gonne"
-     },
-     {
       "ref": "KnT.2960",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in wake"
@@ -56663,11 +56072,11 @@
    },
    "metre": {
     "lines": 30,
-    "passed": 21,
+    "passed": 22,
     "masculine": 8,
-    "feminine": 13,
+    "feminine": 14,
     "final_e": {
-     "sounded": 13,
+     "sounded": 12,
      "elided_vowel": 8,
      "elided_h": 2,
      "line_end": 17
@@ -56744,18 +56153,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'whiche' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.2955",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'thryës': the rules split a vowel sequence into two syllables"
       ]
      },
      {
@@ -58659,10 +58056,10 @@
     {
      "ref": "KnT.3035",
      "text": "What maketh this but Iupiter the king?",
-     "ipa": "hwat ˈmaː.kəθ ðɪs bʊt ˈiː.ʊ.pɪ.tər ðə kɪŋg",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "hwat ˈmaː.kəθ ðɪs bʊt ˈdʒuː.pɪ.tər ðə kɪŋg",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.3036",
@@ -59059,8 +58456,8 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 21,
-    "masculine": 8,
+    "passed": 22,
+    "masculine": 9,
     "feminine": 13,
     "final_e": {
      "sounded": 3,
@@ -59068,20 +58465,7 @@
      "elided_h": 1,
      "line_end": 14
     },
-    "failing": [
-     {
-      "ref": "KnT.3035",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable"
-      ]
-     }
-    ],
+    "failing": [],
     "rhymes": {
      "feminine": 6,
      "masculine": 4,
@@ -59103,9 +58487,9 @@
    },
    "questions": [
     {
-     "question": "Count the syllables of KnT.3036 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "question": "Count the syllables of KnT.3035 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
      "answer": "10 syllables; a masculine ending.",
-     "ref": "KnT.3036",
+     "ref": "KnT.3035",
      "source": "scansion report"
     },
     {
@@ -59131,12 +58515,6 @@
      "answer": "*thing* (KnT.3036), on [ɪŋg]: a masculine rhyme: neither word has a final -e.",
      "ref": "KnT.3035",
      "source": "rhyme index"
-    },
-    {
-     "question": "KnT.3035 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable.",
-     "ref": "KnT.3035",
-     "source": "scansion report (failure causes)"
     }
    ]
   },
@@ -59245,10 +58623,10 @@
     {
      "ref": "KnT.3069",
      "text": "And thanken Iupiter of al his grace?",
-     "ipa": "and ˈθan.kən ˈiː.ʊ.pɪ.tər ɔv al hɪs ˈgraː.sə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and ˈθan.kən ˈdʒuː.pɪ.tər ɔv al hɪs ˈgraː.sə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.3070",
@@ -59593,9 +58971,9 @@
    },
    "metre": {
     "lines": 26,
-    "passed": 19,
+    "passed": 20,
     "masculine": 12,
-    "feminine": 7,
+    "feminine": 8,
     "final_e": {
      "sounded": 9,
      "elided_vowel": 11,
@@ -59673,18 +59051,6 @@
       "recognised": false,
       "evidence": [
        "'merie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.3069",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Iupiter': Skeat's initial I for J is read by the rules as a vowel syllable"
       ]
      }
     ],
@@ -59939,10 +59305,10 @@
     {
      "ref": "KnT.3106",
      "text": "Of Ielousye, or any other tene.",
-     "ipa": "ɔv ɪ.ɛ.luː.ˈziː‿ɔr a.ˈniː ˈɔː.ðər ˈtɛː.nə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ɔv dʒɛ.luː.ˈziː‿ɔr a.ˈniː ˈɔː.ðər ˈtɛː.nə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.3107",
@@ -60089,7 +59455,6 @@
      "ch",
      "th_voiced",
      "th_voiceless",
-     "s_voiced",
      "s_voiceless",
      "c_soft",
      "c_hard",
@@ -60174,9 +59539,9 @@
    },
    "metre": {
     "lines": 26,
-    "passed": 17,
+    "passed": 18,
     "masculine": 9,
-    "feminine": 8,
+    "feminine": 9,
     "final_e": {
      "sounded": 13,
      "elided_vowel": 8,
@@ -60266,18 +59631,6 @@
       "recognised": false,
       "evidence": [
        "'Emelye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "KnT.3106",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'Ielousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      },
      {

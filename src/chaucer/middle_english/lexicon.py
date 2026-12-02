@@ -103,6 +103,57 @@ DEFAULT_LEXICON: Lexicon = {
     "caas": LexEntry(ipa="kaːs", core=1, final_e=False),
     "maad": LexEntry(ipa="maːd", core=1, final_e=False),
     "foweles": LexEntry(ipa="ˈfuː.ləs", core=2, final_e=False),
+    # Knight's Tale pass (#87). Each entry below was checked against every verse line of all
+    # committed texts: it breaks no line that passed without it.
+    #
+    # Slurred -ie and -ue after a consonant. Skeat, Notes, note to B.3349: "In the word
+    # _statue_ the second syllable is rapidly slurred over, like that in _glorie_ in l.
+    # 3340. See the same effect in the Kn. Tale, ll. 117, 1097 (A. 975, 1955)." So
+    # "sta-tue" and "glo-rie" are two syllables with an elidable -e; B.3340, B.3349 and
+    # A.975 scan only so.
+    "statue": LexEntry(ipa="ˈstaː.twə", core=1, final_e=True),
+    "glorie": LexEntry(ipa="ˈglɔː.rjə", core=1, final_e=True),
+    # The same -orie ending, by analogy with "glorie" (the note names only those two words):
+    # Skeat's note to B.967 reads "Accent _victorie_ on the _o_", and B.967 ("This senatour
+    # repaireth with victorie") scans only with "vic-tó-rie" as three syllables. The other
+    # -orie and -ories words are entered on the analogy alone. Every one of them in the
+    # committed texts was tried: each mends lines (storie KnT.1464, 2049; stories KnT.859;
+    # memorie KnT.1906, 2698; oratorie KnT.1905, 1911; oratories KnT.1917) and none breaks a
+    # line in any text. They are entered as a family so that rhymes such as GP.709-710
+    # "storie : offertorie" keep one transcription.
+    "victorie": LexEntry(ipa="vɪk.ˈtɔː.rjə", core=2, final_e=True),
+    "victories": LexEntry(ipa="vɪk.ˈtɔː.rjəs", core=3, final_e=False),
+    "storie": LexEntry(ipa="ˈstɔː.rjə", core=1, final_e=True),
+    "stories": LexEntry(ipa="ˈstɔː.rjəs", core=2, final_e=False),
+    "memorie": LexEntry(ipa="mɛ.ˈmɔː.rjə", core=2, final_e=True),
+    "oratorie": LexEntry(ipa="ɔ.ra.ˈtɔː.rjə", core=3, final_e=True),
+    "oratories": LexEntry(ipa="ɔ.ra.ˈtɔː.rjəs", core=4, final_e=False),
+    "offertorie": LexEntry(ipa="ɔf.fɛr.ˈtɔː.rjə", core=3, final_e=True),
+    "consistorie": LexEntry(ipa="kɔn.sɪs.ˈtɔː.rjə", core=3, final_e=True),
+    "purgatorie": LexEntry(ipa="pʊr.ga.ˈtɔː.rjə", core=3, final_e=True),
+    "paritorie": LexEntry(ipa="pa.rɪ.ˈtɔː.rjə", core=3, final_e=True),
+    "stillatorie": LexEntry(ipa="stɪl.la.ˈtɔː.rjə", core=3, final_e=True),
+    "descensories": LexEntry(ipa="dɛ.sɛn.ˈsɔː.rjəs", core=4, final_e=False),
+    "sublymatories": LexEntry(ipa="sʊ.bliː.ma.ˈtɔː.rjəs", core=5, final_e=False),
+    # Skeat, Notes, Introduction § 19, rule 1, names "_nere_ (were not)" among "the
+    # commonest clipped words"; with "were" already clipped, "nere" one syllable mends
+    # KnT.875, 1129 and 2211 and six lines of other tales, and breaks none.
+    "nere": LexEntry(ipa="nɛːr", core=1, final_e=False),
+    # Skeat's note to "_gonne goon_, did go" (Gamelyn 236): "_Gonne_ is a mere auxiliary
+    # verb"; § 19, rule 1 clips "_hadde_ (when a mere auxiliary)". By that analogy "gonne"
+    # is clipped: KnT.1879, 2752 and 2955 scan only so, and no line needs the -e.
+    "gonne": LexEntry(ipa="gʊn", core=1, final_e=False),
+    # Two syllables, "beau-tee": the rules split "eau". Skeat's footnote to E.211 ("But for to
+    # speke of vertuous beautee") gives "E. bountee; _rest_ beautee, beute": the manuscripts'
+    # "beute" writes the first syllable as one diphthong. E.211 scans only so.
+    "beautee": LexEntry(ipa="bɛu.ˈteː", core=2, final_e=False),
+    # Skeat prints I for the consonant J, which the rules read as a vowel syllable. His
+    # note to A.1333 sets "Ielousye" beside "Cf. the phrase 'paurosa gelosia'; Tes. v. 2",
+    # and his note to B.3917 sets B.3934 ("Ther Iuppiter him wesh") beside Vincent of
+    # Beauvais's "Jupiter eum aqua perfunderet" and the Roman de la Rose's "Jupiter, ce
+    # dist, le lavoit". "Ie-lou-sye" is four syllables with the -e, "Iu-pi-ter" three.
+    "ielousye": LexEntry(ipa="dʒɛ.luː.ˈziː.ə", core=3, final_e=True),
+    "iupiter": LexEntry(ipa="ˈdʒuː.pɪ.tər", core=3, final_e=False),
     # French loans with final stress, or clusters the rules would misread.
     "aprille": LexEntry(ipa="a.ˈprɪl.lə", core=2, final_e=True),
     "vertu": LexEntry(ipa="vɛr.ˈtyː", core=2, final_e=False),

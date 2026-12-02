@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 227,
-    "passed": 985,
+    "failed": 221,
+    "passed": 991,
     "total": 1212
   },
   "candidates": [
@@ -140,20 +140,6 @@
       "word": "mowe"
     },
     {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "ClEnv.1186",
-        "ClT.1142",
-        "ClT.1148",
-        "ClT.760"
-      ],
-      "gain": 4,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "storie"
-    },
-    {
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
@@ -166,6 +152,19 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "peple"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "ClT.1135",
+        "ClT.648",
+        "ClT.676"
+      ],
+      "gain": 3,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "sone"
     },
     {
       "broken": 0,
@@ -230,30 +229,6 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "save"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "ClT.1135",
-        "ClT.648"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "sone"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "ClT.1031",
-        "ClT.211"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "beautee"
     },
     {
       "broken": 1,
@@ -327,18 +302,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "diligence"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "ClP.41",
-        "ClT.1148"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "endyteth"
     },
     {
       "broken": 0,
@@ -519,9 +482,48 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "speketh"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "ClT.1106",
+        "ClT.384"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "unnethe"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "ClT.1081",
+        "ClT.567"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "yonge"
+    },
+    {
+      "broken": 5,
+      "fixed": 6,
+      "fixed_refs": [
+        "ClT.137",
+        "ClT.138",
+        "ClT.374",
+        "ClT.770",
+        "ClT.89"
+      ],
+      "gain": 1,
+      "in_failing_lines": 7,
+      "variant": "no_final_e",
+      "word": "sholde"
     }
   ],
-  "candidates_considered": 561,
+  "candidates_considered": 553,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cl_skeat.txt"
