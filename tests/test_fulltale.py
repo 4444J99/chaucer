@@ -226,10 +226,18 @@ NEW_TALES = {
         "portrait": "chaucer-gp-skeat:GP.164",
         "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
     },
+    "haberdasher.outbound-1.full": {
+        "pilgrim": "haberdasher",
+        "folder": "2026-12-02-haberdasher",
+        "lines": 204,
+        "analogues": {"analogue:beryn"},
+        "portrait": "chaucer-gp-skeat:GP.361",
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+    },
 }
 
 # the tales of #103: every line passes check-reconstruction and fails no validate-passage criterion
-CLEAN_TALES = ("second-priest-with-prioress.outbound-1.full",)
+CLEAN_TALES = ("second-priest-with-prioress.outbound-1.full", "haberdasher.outbound-1.full")
 
 
 @pytest.fixture(scope="module")
@@ -367,3 +375,15 @@ def test_the_second_priests_tale_cites_its_portrait_and_its_unchecked_details():
         "analogue:gesta-romanorum",
         "GP.164",
     }
+
+
+def test_the_haberdasher_is_chosen_from_outside_the_shared_portrait():
+    tales = {t["pilgrim"]: t for t in json.loads(DATA.read_text("utf-8"))["tales"]}
+    hab = tales["haberdasher"]
+    assert "GP.361-378" in hab["choice"] and "individuates none of them" in hab["choice"]
+    assert "first of the five named (GP.361)" in hab["choice"]
+    assert "not checked against Furnivall and Stone's edition" in hab["choice"]
+    # the guildsmen's two analogues are split between the two guildsmen's tales
+    assert hab["analogue"] == "beryn" and tales["carpenter"]["analogue"] == "york-ark"
+    sources = {s for e in hab["episodes"] for s in e["sources"]}
+    assert {"analogue:beryn", "GP.361", "GP.366", "GP.370", "GP.376"} <= sources
