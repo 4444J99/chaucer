@@ -113,17 +113,49 @@ def _teller(ctx: Context, slot_id: str) -> tuple[str, str]:
     return key, key
 
 
+def _lenient_header(text: str) -> tuple[dict[str, str], str]:
+    """The header and body of a file whose header :func:`reconstruct._parse_header` refuses
+    (an ``author`` row, a key given twice): every header-shaped row is taken out of the body,
+    the first value of a key is kept, and the body keeps its row numbers."""
+    header: dict[str, str] = {}
+    body: list[str] = []
+    in_header = True
+    for row in text.splitlines():
+        stripped = row.strip()
+        if stripped.startswith("#"):
+            key, sep, value = stripped.lstrip("#").partition(":")
+            key = key.strip().lower()
+            if sep and key in reconstruct.FORBIDDEN_HEADER_KEYS:
+                body.append("")
+                continue
+            if in_header and sep and key in reconstruct.HEADER_KEYS:
+                header.setdefault(key, value.strip())
+                body.append("")
+                continue
+        elif stripped:
+            in_header = False
+        body.append(row)
+    return header, "\n".join(body)
+
+
 def score_file(text: str, path: str, ctx: Context) -> dict[str, Any]:
-    """Re-score one reconstruction file as written: the check, then every line's failures."""
-    header, body = reconstruct._parse_header(text) if text else ({}, "")
+    """Re-score one reconstruction file as written: the check, then every line's failures.
+
+    A file whose header is refused (an ``author`` row, a key given twice) is scored with every
+    line failing ``refused``, not dropped."""
     refusal = None
+    try:
+        header, body = reconstruct._parse_header(text) if text else ({}, "")
+    except reconstruct.ReconstructionError as exc:
+        refusal = str(exc)
+        header, body = _lenient_header(text)
     check = None
     try:
         check = reconstruct.check_reconstruction(
             text, ctx.catalogue, ctx.data, ctx.gp_lines, ctx.lexicon, ctx.extra_sources
         )
     except reconstruct.ReconstructionError as exc:
-        refusal = str(exc)
+        refusal = refusal or str(exc)
     try:
         verse = parse_corpus(body.encode("utf-8"), "reconstruction")
     except CorpusError as exc:
@@ -139,8 +171,8 @@ def score_file(text: str, path: str, ctx: Context) -> dict[str, Any]:
         if (where := ctx.known.get(reconstruct._normalise(x["text"]))) is not None:
             reasons[x["ref"]].append({"criterion": "verbatim", "reason": f"copies {where}"})
     if lines:
-        passage = [CorpusLine(x["ref"], x["text"]) for x in lines]
-        report = validation.validate_passage(passage, ctx.profile, ctx.lexicon)
+        # the parsed lines keep their declared form, stanza, scheme and feet
+        report = validation.validate_passage(verse, ctx.profile, ctx.lexicon)
         for f in line_failures(lines, report, ctx.profile):
             reasons[f["ref"]].extend(f["fails"])
     meter = check["summary"] if check else None

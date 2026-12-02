@@ -191,6 +191,13 @@ def test_workflow_runs_daily_opens_a_pull_request_and_never_merges():
     assert "pull-requests: write" in text
     for forbidden in ("gh pr merge", "--auto", "auto-merge", "automerge"):
         assert forbidden not in text
+    # every committed page a new daily folder changes is regenerated before the gate and staged
+    rows = [r.strip() for r in text.splitlines()]
+    gate = rows.index("pytest -q")
+    for page in ("docs/RECONSTRUCTION_SCOREBOARD.md", "docs/STATUS.md"):
+        regen = next(i for i, r in enumerate(rows) if r.startswith("chaucer ") and page in r)
+        assert regen < gate
+        assert any(r.startswith("git add --") and page in r for r in rows)
     # The dispatch input reaches the shell only through an environment variable.
     uses = [r.strip() for r in text.splitlines() if "inputs.date" in r]
     assert uses == ["INPUT_DATE: ${{ inputs.date }}"]
