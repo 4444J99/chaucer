@@ -56,6 +56,9 @@ reconstruction.
   the rhyme evidence for final -e (`chaucer.glossary`, `chaucer.vocabulary`, `chaucer.rhyme`).
 - Pronunciation: a cited IPA line for every corpus line, 19,337 lines, 78.83% covered
   (`chaucer.pronunciation`).
+- Pronunciation tables and vocabulary study lists for Troilus Book I and the short poems
+  (`corpus/other/ipa/`, `corpus/other/vocabulary/`), their forms counted as new after the Tales
+  in the Ellesmere order; linked from their reader pages and the site.
 - Metrical profile by text and by form (`chaucer.metrics`, `chaucer.forms`).
 - Sources and analogues of every tale (71 entries over 24 tales) and quoted evidence for the ten
   pilgrims who tell no tale (`chaucer.sources`).

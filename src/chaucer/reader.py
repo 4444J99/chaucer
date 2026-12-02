@@ -893,8 +893,12 @@ def render_text(
     variants_href: str | None = None,
     variant_refs: set[str] | None = None,
     stanzas: dict[str, Any] | None = None,
+    study_links: tuple[str, str] | None = None,
 ) -> str:
     """One self-contained reader page for a corpus text.
+
+    With ``study_links`` (the text's vocabulary study list and its IPA table), the page links
+    both beside the printable glossary.
 
     ``word_data`` is :func:`page_word_data` for this text: a word shows its gloss on hover, and
     selecting it (click, tap, or Enter on the focused word) opens the word panel. Without it the
@@ -931,6 +935,12 @@ def render_text(
     variant_refs = variant_refs or set()
     if variants_href:
         gloss_link += f' · <a href="{esc(variants_href, quote=True)}">Manuscript variants</a>'
+    if study_links:
+        vocab_href, ipa_href = study_links
+        gloss_link += (
+            f' · <a href="{esc(vocab_href, quote=True)}">Vocabulary study list</a>'
+            f' · <a href="{esc(ipa_href, quote=True)}">IPA table</a>'
+        )
 
     extra_css = (_VARIANT_LINK_CSS if variants_href else "") + (STANZA_CSS if stanzas else "")
     parts = _head(f"Read aloud: {title}", extra_css)
@@ -1136,7 +1146,9 @@ def build_pages(
 
     Glosses come from the seed glossary (packaged by default) over all the given files, rhymes
     from :func:`chaucer.rhyme.build` over them (none when they hold no rhyme pair); each page
-    links to ``../glossary/<page>``, the printable glossary ``chaucer glossary`` writes.
+    links to ``../glossary/<page>``, the printable glossary ``chaucer glossary`` writes; the
+    pages of Troilus and the short poems also link ``../vocabulary/<page>`` and
+    ``../ipa/<text>.tsv``, their study list and IPA table.
     ``unglossed.tsv`` is :func:`unglossed_report`: every form the pages show without a gloss.
     """
     from .corpus import parse_corpus
@@ -1197,6 +1209,11 @@ def build_pages(
             variants_href,
             refs,
             marks,
+            # Troilus and the short poems: their study list and IPA table sit beside their
+            # glossary under other/ (chaucer vocabulary and chaucer pronounce write them there)
+            (f"../vocabulary/{quote(name)}", f"../ipa/{quote(text_id)}.tsv")
+            if path.stem in OTHER_STEMS
+            else None,
         )
         passed = sum(1 for line in lines if validate(scan_line(line.text, lexicon), line.feet).ok)
         cov = gloss_coverage(lines, line_glosses)

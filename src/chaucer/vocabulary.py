@@ -15,6 +15,12 @@ disagree with it. Forms are compared as forms, not lemmas: *knyght* and *knyghte
 entries, as they are in the glossary. Texts the order does not place (the Hengwrt order has no
 Canon's Yeoman) follow the placed ones in corpus order and are marked ``placed_by_order: false``.
 
+Texts outside the Canterbury Tales (Troilus Book I, the short poems) are in no tale order. They are
+read ``after`` the Tales, in the sequence given (:data:`OTHER_SEQUENCE` for the committed lists):
+their new forms are counted against every Tales text in the chosen order and then against each
+other text before them. :func:`select` keeps only some texts of a built list, recording the texts
+read before them, so that those lists can be written apart from the Tales' lists.
+
 Outputs are deterministic: :func:`dumps` for JSON, :func:`render_tsv` for a data file per text,
 :func:`render_text_page` for a printable page per text and :func:`render_index` for the order.
 """
@@ -31,6 +37,8 @@ from .orders import TaleOrderCatalogue, get_order
 
 SCHEMA = "chaucer.vocabulary/1"
 DEFAULT_ORDER = "ellesmere"
+# Texts read after the Tales, in this sequence (short names, as in chaucer.reader.OTHER_STEMS).
+OTHER_SEQUENCE = ("tc1", "short")
 TSV_COLUMNS = (
     "rank",
     "form",
@@ -88,18 +96,28 @@ def build(
     order_id: str,
     works_by_text: dict[str, tuple[str, ...]],
     titles: dict[str, str] | None = None,
+    after: tuple[str, ...] = (),
 ) -> dict[str, Any]:
-    """The study lists for every text of ``glossary``, read in the order ``order_id``."""
-    missing = sorted(set(glossary["texts"]) - set(works_by_text))
+    """The study lists for every text of ``glossary``, read in the order ``order_id``.
+
+    ``after`` names glossary texts that are in no tale order (they have no entry in
+    ``works_by_text``); they are read after every Tales text, in the sequence given.
+    """
+    if len(set(after)) != len(after):
+        raise VocabularyError(f"a text is named twice in after: {list(after)}")
+    if both := sorted(set(after) & set(works_by_text)):
+        raise VocabularyError(f"texts {both} have catalogue works and cannot be read after")
+    missing = sorted(set(glossary["texts"]) - set(works_by_text) - set(after))
     if missing:
         raise VocabularyError(f"no catalogue works given for glossary texts {missing}")
-    extra = sorted(set(works_by_text) - set(glossary["texts"]))
+    extra = sorted((set(works_by_text) | set(after)) - set(glossary["texts"]))
     if extra:
         raise VocabularyError(f"texts {extra} are not in the glossary")
     titles = titles or {}
     order = get_order(catalogue, order_id)
-    ordered_works = {t: works_by_text[t] for t in glossary["texts"]}
-    sequence = text_sequence(catalogue, order_id, ordered_works)
+    ordered_works = {t: works_by_text[t] for t in glossary["texts"] if t in works_by_text}
+    sequence = text_sequence(catalogue, order_id, ordered_works) if ordered_works else []
+    sequence += [{"text": t, "works": [], "placed_by_order": False, "after": True} for t in after]
     seen: set[str] = set()
     texts: list[dict[str, Any]] = []
     for position, item in enumerate(sequence, start=1):
@@ -141,6 +159,7 @@ def build(
                 "title": titles.get(text_id, text_id),
                 "works": item["works"],
                 "placed_by_order": item["placed_by_order"],
+                **({"read_after_tales": True} if item.get("after") else {}),
                 "tokens": tokens,
                 "known_tokens": known_tokens,
                 "known_share": round(known_tokens / tokens, 4) if tokens else None,
@@ -151,7 +170,7 @@ def build(
                 "words": [{k: w[k] for k in ("rank", *TSV_COLUMNS[1:])} for w in new],
             }
         )
-    return {
+    out: dict[str, Any] = {
         "schema": SCHEMA,
         "order": {
             "id": order.id,
@@ -160,9 +179,31 @@ def build(
             "date": order.date,
             "citations": [catalogue.sources[s].citation for s in order.source_ids],
         },
-        "unplaced_texts": [t["text"] for t in texts if not t["placed_by_order"]],
-        "texts": texts,
+        "unplaced_texts": [
+            t["text"] for t in texts if not t["placed_by_order"] and not t.get("read_after_tales")
+        ],
     }
+    if after:
+        out["read_after_tales"] = list(after)
+    out["texts"] = texts
+    return out
+
+
+def select(vocabulary: dict[str, Any], text_ids: list[str]) -> dict[str, Any]:
+    """The lists of ``text_ids`` only, each keeping its position in the full reading.
+
+    ``read_before`` names every text read before the first selected one, in reading order, so
+    the selection still says what its forms were counted against.
+    """
+    by_id = {t["text"]: t for t in vocabulary["texts"]}
+    if unknown := [t for t in text_ids if t not in by_id]:
+        raise VocabularyError(f"texts {unknown} are not in the vocabulary lists")
+    chosen = sorted(text_ids, key=lambda t: by_id[t]["position"])
+    first = by_id[chosen[0]]["position"]
+    head = {k: v for k, v in vocabulary.items() if k != "texts"}
+    head["read_before"] = [t["text"] for t in vocabulary["texts"] if t["position"] < first]
+    head["texts"] = [by_id[t] for t in chosen]
+    return head
 
 
 def dumps(vocabulary: dict[str, Any]) -> str:
@@ -236,6 +277,16 @@ def _href(name: str) -> str:
     return html.escape(quote(name), quote=True)
 
 
+def _after_note(vocabulary: dict[str, Any], text: dict[str, Any]) -> str:
+    """For a text read after the Tales: the other such texts read before it, if any."""
+    after = vocabulary.get("read_after_tales", [])
+    before = after[: after.index(text["text"])] if text["text"] in after else []
+    titles = {t["text"]: t["title"] for t in vocabulary["texts"]}
+    if not before:
+        return ""
+    return " and " + ", then ".join(html.escape(titles.get(b, b)) for b in before)
+
+
 def render_text_page(vocabulary: dict[str, Any], text_id: str) -> str:
     """Printable study list for one text."""
     esc = html.escape
@@ -243,11 +294,17 @@ def render_text_page(vocabulary: dict[str, Any], text_id: str) -> str:
     t = next((x for x in vocabulary["texts"] if x["text"] == text_id), None)
     if t is None:
         raise VocabularyError(f"text {text_id!r} is not in the vocabulary lists")
-    where = (
-        f"text {t['position']} of {len(vocabulary['texts'])} in the {esc(order['name'])} order"
-        if t["placed_by_order"]
-        else f"not placed by the {esc(order['name'])} order; read here after the placed texts"
-    )
+    if t.get("read_after_tales"):
+        where = (
+            f"text {t['position']} in reading: after the Canterbury Tales in the "
+            f"{esc(order['name'])} order{_after_note(vocabulary, t)}"
+        )
+    elif t["placed_by_order"]:
+        where = (
+            f"text {t['position']} of {len(vocabulary['texts'])} in the {esc(order['name'])} order"
+        )
+    else:
+        where = f"not placed by the {esc(order['name'])} order; read here after the placed texts"
     parts = _head(f"Vocabulary: {t['title']}")
     parts += [
         f'<p class="muted">{where}. {t["tokens"]} tokens; {t["known_tokens"]} '
@@ -281,6 +338,27 @@ def render_text_page(vocabulary: dict[str, Any], text_id: str) -> str:
     return "\n".join(parts) + "\n"
 
 
+def _reading_note(vocabulary: dict[str, Any]) -> list[str]:
+    """The paragraph saying what texts read after the Tales are counted against."""
+    after = vocabulary.get("read_after_tales")
+    if not after:
+        return []
+    esc = html.escape
+    titles = {t["text"]: t["title"] for t in vocabulary["texts"]}
+    tales = [t for t in vocabulary.get("read_before", []) if t not in after]
+    named = ", then ".join(esc(titles.get(t, t)) for t in after)
+    counted = (
+        f"the {len(tales)} Canterbury Tales texts in this order"
+        if "read_before" in vocabulary
+        else "every Canterbury Tales text in this order"
+    )
+    return [
+        f'<p class="muted">The texts outside the Canterbury Tales are in no tale order. They are '
+        f"read after the Tales, in this sequence: {named}. A form is new in one of them when "
+        f"none of {counted}, and no text of that sequence before it, used it.</p>"
+    ]
+
+
 def render_index(vocabulary: dict[str, Any]) -> str:
     """Printable overview: every text in reading order with the size of its study list."""
     esc = html.escape
@@ -293,12 +371,18 @@ def render_index(vocabulary: dict[str, Any]) -> str:
         "holds the word forms no earlier text in this order used, ranked by frequency in the "
         "text, with the glossary's gloss where it has one and the form's first line. Forms are "
         "the glossary's normalised forms, not lemmas.</p>",
+        *_reading_note(vocabulary),
         '<div class="scroll"><table><thead><tr><th>#</th><th>Text</th><th>Tokens</th>'
         "<th>Known from earlier texts</th><th>New forms</th><th>New tokens</th>"
         "<th>New forms glossed</th></tr></thead><tbody>",
     ]
     for t in vocabulary["texts"]:
-        pos = str(t["position"]) if t["placed_by_order"] else f"{t['position']} (not placed)"
+        if t.get("read_after_tales"):
+            pos = f"{t['position']} (after the Tales)"
+        elif t["placed_by_order"]:
+            pos = str(t["position"])
+        else:
+            pos = f"{t['position']} (not placed)"
         parts.append(
             f'<tr><td class="n">{esc(pos)}</td>'
             f'<td><a href="{_href(t["text"] + ".html")}">{esc(t["title"])}</a></td>'
@@ -314,7 +398,12 @@ def format_text(vocabulary: dict[str, Any], top: int = 10) -> str:
     """Plain-text summary: each text's counts and its ``top`` most frequent new forms."""
     out = [f"Order: {vocabulary['order']['name']} ({vocabulary['order']['id']})"]
     for t in vocabulary["texts"]:
-        flag = "" if t["placed_by_order"] else " [not placed by the order]"
+        if t.get("read_after_tales"):
+            flag = " [read after the Tales]"
+        elif t["placed_by_order"]:
+            flag = ""
+        else:
+            flag = " [not placed by the order]"
         out.append(
             f"{t['position']:>2}. {t['text']}{flag}: {t['new_forms']} new forms, "
             f"{t['new_tokens']}/{t['tokens']} tokens new, {t['glossed_new_forms']} glossed"

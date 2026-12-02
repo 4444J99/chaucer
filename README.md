@@ -52,10 +52,10 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.18% of tokens) |
 | Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (71 entries over 24 tales; 10 pilgrims; every recorded uncertainty checked against pinned printed volumes) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
-| Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV) | `chaucer.vocabulary` | implemented (Ellesmere order committed) |
+| Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV; Troilus Book I and the short poems read after the Tales) | `chaucer.vocabulary`, `corpus/vocabulary/`, `corpus/other/vocabulary/` | implemented (Ellesmere order committed; 27 texts) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 | Consistency suite (corpus, glossary, rhyme index and scansion reports agree; numbering continuous and as the headers cite it; no duplicate lines except Chaucer's listed refrains and repetitions) | `chaucer.consistency`, `src/chaucer/data/repeated_lines.json`, `corpus/glossary/unglossed.json` | implemented (no problems found in the committed data) |
-| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per tale) | `chaucer.pronunciation`, `corpus/ipa/` | implemented (19,337 lines, 78.83% covered) |
+| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 79.16% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
 | Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one; a reader with each stanza's form and rhyme scheme marked from the rhyme index) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
@@ -171,6 +171,8 @@ chaucer metrical-profile --format text       # the comparison table in the termi
 chaucer ingest-corpus corpus/chaucer_tc1_skeat.txt -o corpus/chaucer_tc1_skeat.report.json   # and chaucer_short_skeat
 chaucer rhyme-index corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt -o corpus/other/rhyme
 chaucer glossary corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt -o corpus/other/glossary
+chaucer pronounce corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt -o corpus/other/ipa
+chaucer vocabulary corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt -o corpus/other/vocabulary   # after the Tales
 chaucer compare-forms                         # writes corpus/forms/: the profile by work and form
 chaucer check-fixtures tests/fixtures/gp_opening.json   # add lines, get pass/fail
 chaucer consistency                          # corpus, glossary, rhyme index and scansion agree
@@ -267,10 +269,10 @@ vocabulary list, scansion report, practice sheet and IPA table:
 | `other/reader/` | The reader for Troilus Book I and the short poems, each stanza named by its form with its rhyme scheme marked from the rhyme index (the printable glossaries in `corpus/other/glossary/` link to it) | rendered here from `corpus/chaucer_tc1_skeat.txt`, `chaucer_short_skeat.txt` |
 | `course/`, `course/knt/` | The graded reading courses through the General Prologue and, continuing it, the Knight's Tale (the home page and the navigation bar link them) | `corpus/course/` |
 | `glossary/`, `other/glossary/` | The printable glossaries and `glossary.json`, with an index page | `corpus/glossary/`, `corpus/other/glossary/` |
-| `vocabulary/` | The study lists per tale | `corpus/vocabulary/` |
+| `vocabulary/`, `other/vocabulary/` | The study lists per tale; those of Troilus Book I and the short poems, read after the Tales | `corpus/vocabulary/`, `corpus/other/vocabulary/` |
 | `rhyme/`, `other/rhyme/` | The rhyme indexes | `corpus/rhyme/`, `corpus/other/rhyme/` |
 | `metre/`, `forms/` | The metrical profile by text and by form | `corpus/metre/`, `corpus/forms/` |
-| `ipa/` | The IPA tables per text and the pronunciation report as a page | `corpus/ipa/` (`report.md` rendered) |
+| `ipa/`, `other/ipa/` | The IPA tables per text and the pronunciation reports as pages | `corpus/ipa/`, `corpus/other/ipa/` (each `report.md` rendered) |
 | `reports/`, `practice/` | The scansion report page and practice sheet of each text (Troilus and the short poems get report pages rendered from their committed reports) | `corpus/*.report.html`, `*.report.json`, `*.practice.html` |
 | `sources/` | Sources and analogues of every tale, and the pilgrims who tell no tale, every corpus quotation linked to its line in the reader | rendered here from `src/chaucer/data/sources_analogues.json` |
 | `variants/` | Every variant reading with its witnesses, editions and quoted evidence, lines linked to the reader; the GP.252b/c apparatus | rendered here from `src/chaucer/data/variants.json`; `corpus/chaucer_apparatus_gp252.html` |
@@ -434,7 +436,7 @@ Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,307 lines (7
 covered, with no conflict; 2,776 lines have a final -e left open by the metre, 1,474 a rhyme the
 vowel rules do not make, and 6 a token no rule reads. A verse line that fails its metre for
 another reason (headless, a lexicon gap) keeps its transcription and is marked `fail`. The
-per-tale table is in [`corpus/ipa/report.md`](corpus/ipa/report.md). Limits: the spelling cannot
+per-text table is in [`corpus/ipa/report.md`](corpus/ipa/report.md). Limits: the spelling cannot
 tell the close and open long e and o apart (`ee`, `oo`, a lengthened `e` or `o`) or `ow` [ou]
 from [uː], and a long `i` in a closed syllable (`lyf`) is read short; the rule notes say which
 value is written. A test checks the committed files against a fresh build.
@@ -476,6 +478,18 @@ these shares.
 To add a gloss, add a row to the seed once you are sure of it, then rerun `chaucer glossary` and
 `chaucer read-aloud`. Tests check the committed files against a fresh build.
 
+Troilus Book I and the short poems are transcribed by the same command and rules into
+`corpus/other/ipa/` (`chaucer pronounce corpus/chaucer_tc1_skeat.txt
+corpus/chaucer_short_skeat.txt -o corpus/other/ipa`: `tc1.tsv`, `short.tsv`, `conflicts.tsv`,
+`pronunciation_report.json`, `report.md`). Their rhyme-royal, ballade, roundel and other lyric
+stanzas are read as their scansion reports scan them, each line against its own metre, and the
+`rhyme_vs_vowel_rules` check uses the stanza rhyme pairs, so its lines are exactly those of the 75
+unmatched pairs of the Troilus and short-poem rhyme index (a test checks this). Of their 1,882
+verse lines, 1,512 (80.34%) are covered: Troilus I 905 of 1,092 (82.88%), the short poems 607 of
+790 (76.84%); 249 lines have a final -e left open by the metre, 143 a rhyme the vowel rules do not
+make. The site renders the report as `other/ipa/index.html`, and the Troilus and short-poem reader
+pages link their IPA tables.
+
 ### Vocabulary by frequency: a study list per tale
 
 `chaucer vocabulary` (by default over the 25 committed texts, read in the Ellesmere order) gives
@@ -496,6 +510,17 @@ Yeoman) follows the placed texts and is marked as not placed. It writes to `corp
   `first_ref`, `cumulative_share`);
 - `<text>.html`: the printable list (print stylesheet, no scripts), linked to the text's glossary
   page, and `index.html`: every text in reading order with the size of its list.
+
+Troilus Book I and the short poems are in no tale order. Given either of them, `chaucer
+vocabulary` reads every committed Tales text first, in the chosen order, then Troilus I, then the
+short poems (`vocabulary.OTHER_SEQUENCE`), and writes only the texts asked for:
+`chaucer vocabulary corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt -o
+corpus/other/vocabulary` writes the same files for those two. Their `vocabulary.json` records
+the sequence (`read_before`: the 25 Tales texts in the Ellesmere order; `read_after_tales`: `tc1`,
+`short`), and the pages say so. In it Troilus I (text 26) has 8,837 tokens, 94.83% of them forms
+met in the Tales, and 351 new forms; the short poems (text 27) have 6,095 tokens, 93.85% known
+from the Tales and Troilus, and 322 new forms. None of the new forms has a seed gloss yet: they are
+marked *needs verification*. The Troilus and short-poem reader pages link each text's list.
 
 `--format text` (with `--top N`) or `--format json` prints instead. Everything is read from the
 glossary, so the lists cannot disagree with it: forms are the glossary's normalised forms (not
@@ -669,7 +694,8 @@ committed one. The Tales' pages are unchanged: the stanza view is for these two 
 (`chaucer.reader.STANZA_VIEW_TEXTS`). The stanza links are covered by the site's link check.
 
 These texts are read by name. The tools that default to "every committed text" (reader, glossary,
-rhyme index, metrical profile, pronunciation, status) still read the 25 Tales files. The scansion
+rhyme index, metrical profile, pronunciation, vocabulary, status) still read the 25 Tales files;
+the pronunciation and vocabulary of these two texts are described under those sections. The scansion
 reports are `corpus/chaucer_tc1_skeat.report.json` and `corpus/chaucer_short_skeat.report.json`:
 Troilus I passes 892 of 1,092 lines (81.68%) and the short poems 594 of 790 (75.19%). The rhyme
 index (`corpus/other/rhyme/`) has 1,113 pairs: 694 feminine, 339 masculine, 5 that rhyme only
@@ -2041,9 +2067,11 @@ entry per text, with the pass totals of its report.
 | `glossary/glossary.json`, `glossary/gp.html`, `knt.html`, `mil.html`, `rv.html`, `ck.html`, `ml.html`, `wb.html`, `fr.html`, `sum.html`, `cl.html`, `mer.html`, `sq.html`, `fkl.html`, `phy.html`, `pard.html`, `shp.html`, `pri.html`, `th.html`, `mel.html`, `mk.html`, `npt.html`, `sn.html`, `cy.html`, `mcp.html`, `pars.html` | `chaucer glossary`: every form with its lines, glossed where sure, printable per text |
 | `vocabulary/vocabulary.json`, `vocabulary/index.html`, `vocabulary/gp.html` / `gp.tsv` ... `pars.html` / `pars.tsv` (one pair per text) | `chaucer vocabulary`: a study list per text in the Ellesmere order, the forms new there by frequency, with gloss, first line and cumulative known share |
 | `rhyme/rhyme_index.json`, `rhyme/index.html` | `chaucer rhyme-index`: every rhyme pair with its lines by rhyme sound, flagged -e-dependent pairs, and the lexicon's final -e decisions checked against the rhymes |
-| `ipa/report.md`, `ipa/pronunciation_report.json`, `ipa/conflicts.tsv`, `ipa/gp.tsv` ... `ipa/pars.tsv` (one per text) | `chaucer pronounce`: a cited IPA line for every corpus line, the rules and their sources, every conflict, and the coverage per tale |
+| `ipa/report.md`, `ipa/pronunciation_report.json`, `ipa/conflicts.tsv`, `ipa/gp.tsv` ... `ipa/pars.tsv` (one per text) | `chaucer pronounce`: a cited IPA line for every corpus line, the rules and their sources, every conflict, and the coverage per text |
 | `glossary/unglossed.json` | `chaucer consistency --write-unglossed`: the prose-only word forms with no glossary entry, with counts and first lines |
 | `other/rhyme/rhyme_index.json`, `other/rhyme/index.html`, `other/glossary/glossary.json`, `other/glossary/tc1.html`, `short.html` | `rhyme-index` and `glossary` over Troilus Book I and the short poems |
+| `other/ipa/report.md`, `other/ipa/pronunciation_report.json`, `other/ipa/conflicts.tsv`, `other/ipa/tc1.tsv`, `short.tsv` | `chaucer pronounce` over Troilus Book I and the short poems |
+| `other/vocabulary/vocabulary.json`, `other/vocabulary/index.html`, `other/vocabulary/tc1.html` / `tc1.tsv`, `short.html` / `short.tsv` | `chaucer vocabulary` over Troilus Book I and the short poems, read after the 25 Tales texts in the Ellesmere order |
 | `forms/forms_profile.json`, `forms/index.html`, `forms/report.md` | `chaucer compare-forms`: the metrical profile by work and verse form, each group against the Tales' couplets |
 | `course/index.html`, `course/lesson-01.html` ... `lesson-40.html`, `course/course.json` | `chaucer course`: the graded reading course through the General Prologue, printable |
 | `course/knt/index.html`, `course/knt/lesson-01.html` ... `lesson-90.html`, `course/knt/course.json` | `chaucer course --text knt`: the course continued through the Knight's Tale, printable |
@@ -2172,6 +2200,16 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-02 pronunciation and vocabulary for Troilus Book I and the short poems (#106) passed
+`ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`
+on Python 3.11, and `PYTHONPATH=src python3 -m chaucer regenerate --check` (0 files differing
+after `chaucer regenerate` wrote `corpus/other/ipa/`, `corpus/other/vocabulary/`,
+`corpus/ipa/report.md` (its table is now headed "Coverage per text") and `docs/STATUS.md`). The
+Tales' `corpus/vocabulary/` and IPA tables came out byte-identical. `chaucer build-site` wrote 408
+files and its link check reported 0 problems over 7,807 links; the home page links the new
+lists, tables and report, and the Troilus and short-poem reader pages link each text's study list
+and IPA table.
 
 On 2026-12-02 the Franklin's Tale lexicon pass (#105: 13 entries; Franklin 624 -> 640 of 952, 48
 lines across the 27 texts, none lost) passed `ruff check .`, `ruff format --check .` and the full
