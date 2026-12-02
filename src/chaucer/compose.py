@@ -11,10 +11,12 @@ For one missing slot of the Host's plan, :func:`reconstruct_tale`
    ``data/sources_analogues.json``;
 2. plans a tale (:func:`plan_tale`): the analogue for this slot gives the beats, framed by a
    prologue drawn from the portrait and a close. The verse form follows the teller's surviving
-   tale where the composer writes that form (heroic couplet or rhyme royal); otherwise the
+   tale where the composer writes that form (heroic couplet, rhyme royal or the Monk's eight-line
+   stanza); otherwise the
    ``forms`` table of the composition data names the form used instead and why, and the plan
    records both;
-3. composes a draft (:func:`compose`): each beat is one couplet or one rhyme-royal stanza, filled
+3. composes a draft (:func:`compose`): each beat is one couplet or one stanza (rhyme royal, or the
+   Monk's stanza, whose templates cite each rhyme pair from the committed rhyme index), filled
    from templates in ``data/composition.json`` and chosen, deterministically, as the first
    combination whose lines all pass the final -e scansion validator;
 4. writes the draft as a reconstruction file and scores it with
@@ -42,7 +44,7 @@ from pathlib import Path
 from typing import Any
 
 from . import validation
-from .corpus import CorpusLine, parse_corpus, part_of, runs
+from .corpus import SCHEMES, CorpusLine, parse_corpus, part_of, runs
 from .corpus import _parse as _parse_rows
 from .middle_english import Lexicon, scan_line, validate
 from .orders import TaleOrderCatalogue
@@ -79,7 +81,10 @@ FUNCTIONS = (
 FILLER_SLOTS = ("hero", "place", "trouble", "foe", "helper", "deed", "reward", "virtue")
 COUPLET_FORM = "heroic_couplet"
 # The verse forms the composer writes, and the lines in one template (a couplet or a stanza).
-COMPOSED_FORMS = {COUPLET_FORM: 2, "rhyme_royal": 7}
+COMPOSED_FORMS = {COUPLET_FORM: 2, "rhyme_royal": 7, "monk_stanza": 8}
+# Forms whose templates must cite, for each rhyme pair of the scheme, a pair of the committed
+# rhyme index (``corpus/rhyme/rhyme_index.json``) with the same two rhyme words.
+CITED_RHYME_FORMS = frozenset({"monk_stanza"})
 # Who a template serves: every teller, or only tellers who have already told a tale (a
 # ``told`` prologue says so). A teller with a surviving tale opens with a ``told`` prologue.
 SCOPES = ("any", "told")
@@ -179,6 +184,17 @@ class Adaptation:
 
 
 @dataclass(frozen=True)
+class RhymeCitation:
+    """A rhyme pair of a template (lines ``a`` and ``b``, 1-based, with their rhyme words) and
+    the attested pair of the rhyme index it is drawn from (the two corpus line references)."""
+
+    a: int
+    b: int
+    words: tuple[str, str]
+    refs: tuple[str, str]
+
+
+@dataclass(frozen=True)
 class Template:
     """A couplet or stanza with ``{field}`` slots and ``[a|b]`` choices; rhyme words are fixed."""
 
@@ -187,6 +203,7 @@ class Template:
     lines: tuple[str, ...]
     form: str = COUPLET_FORM
     scope: str = "any"
+    rhymes: tuple[RhymeCitation, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -240,6 +257,59 @@ def _objects(obj: Any, key: str, where: str) -> list[dict[str, Any]]:
 def template_fields(template: Template) -> set[str]:
     """The ``{field}`` names a template uses."""
     return {f for line in template.lines for f in _FIELD.findall(line)}
+
+
+def rhyme_word(line: str) -> str | None:
+    """The fixed rhyme word ending a template line, lower-cased, or ``None`` when the line ends
+    in a ``{field}`` or a ``[choice]`` (so its rhyme word is not fixed)."""
+    tail = line.rstrip(" .,;:!?\"'")
+    if tail.endswith(("}", "]")):
+        return None
+    found = re.findall(r"[^\W\d_]+", tail)
+    return found[-1].lower() if found else None
+
+
+def scheme_pairs(form: str) -> list[tuple[int, int]]:
+    """The rhyme pairs of one unit of ``form`` (1-based line numbers), each line paired with the
+    next line on the same rhyme, as :func:`chaucer.corpus.rhyme_pairs` pairs corpus lines."""
+    last: dict[str, int] = {}
+    out = []
+    for n, letter in enumerate(SCHEMES[form], start=1):
+        if letter in last:
+            out.append((last[letter], n))
+        last[letter] = n
+    return out
+
+
+def _rhyme_citations(t: dict[str, Any], lines: tuple[str, ...], form: str, where: str):
+    raw = t.get("rhymes")
+    if form not in CITED_RHYME_FORMS:
+        if raw is not None:
+            raise CompositionError(f"{where}.rhymes is given only for {sorted(CITED_RHYME_FORMS)}")
+        return ()
+    if not isinstance(raw, list) or not all(isinstance(x, dict) for x in raw):
+        raise CompositionError(f"{where}.rhymes must cite every rhyme pair of the {form} scheme")
+    expected = scheme_pairs(form)
+    if len(raw) != len(expected):
+        raise CompositionError(f"{where}.rhymes must cite the {len(expected)} pairs {expected}")
+    cites = []
+    for k, (r, (a, b)) in enumerate(zip(raw, expected, strict=True)):
+        rw = f"{where}.rhymes[{k}]"
+        if r.get("lines") != [a, b]:
+            raise CompositionError(f"{rw}.lines must be [{a}, {b}]")
+        words = _strings(r, "words", rw)
+        refs = _strings(r, "refs", rw)
+        if len(words) != 2 or len(refs) != 2:
+            raise CompositionError(f"{rw}: words and refs must each be a pair")
+        fixed = (rhyme_word(lines[a - 1]), rhyme_word(lines[b - 1]))
+        if None in fixed:
+            raise CompositionError(f"{rw}: lines {a} and {b} must end in a fixed rhyme word")
+        if tuple(words) != fixed:
+            raise CompositionError(f"{rw}.words {list(words)} are not the rhyme words {fixed}")
+        if fixed[0] == fixed[1]:
+            raise CompositionError(f"{rw}: a word does not rhyme with itself")
+        cites.append(RhymeCitation(a, b, (words[0], words[1]), (refs[0], refs[1])))
+    return tuple(cites)
 
 
 def validate_composition(
@@ -351,7 +421,8 @@ def validate_composition(
         scope = t.get("scope", "any")
         if scope not in SCOPES:
             raise CompositionError(f"{where}.scope must be one of {SCOPES}")
-        template = Template(_s(t, "id", where), function, tuple(lines), form, scope)
+        rhymes = _rhyme_citations(t, lines, form, where)
+        template = Template(_s(t, "id", where), function, tuple(lines), form, scope, rhymes)
         allowed = {"teller", "trait"} if function == "prologue" else set(FILLER_SLOTS)
         if unknown := sorted(template_fields(template) - allowed):
             raise CompositionError(f"{where}: unknown fields {unknown}")
@@ -451,6 +522,27 @@ def analogue_sources(comp: CompositionData) -> dict[str, str]:
                 f"{tale.work}: lines {tale.start}-{tale.end} of corpus/{tale.text}.txt"
             )
     return out
+
+
+def verify_template_rhymes(comp: CompositionData, index: dict[str, Any]) -> int:
+    """Raise unless every cited rhyme pair of a template is a pair of the rhyme index ``index``
+    (``corpus/rhyme/rhyme_index.json``) at the cited lines with the same two rhyme words, in
+    either order; return the number of citations checked."""
+    by_refs = {(p["a"]["ref"], p["b"]["ref"]): p for p in index["pairs"]}
+    checked = 0
+    for template in comp.templates:
+        for cite in template.rhymes:
+            pair = by_refs.get(cite.refs)
+            where = f"{template.id} lines {cite.a}-{cite.b}"
+            if pair is None:
+                raise CompositionError(f"{where}: {'/'.join(cite.refs)} is not an indexed pair")
+            attested = sorted(w.lower() for w in (pair["a"]["word"], pair["b"]["word"]))
+            if attested != sorted(cite.words):
+                raise CompositionError(
+                    f"{where}: {'/'.join(cite.refs)} rhymes {attested}, not {sorted(cite.words)}"
+                )
+            checked += 1
+    return checked
 
 
 def verify_tale_ranges(comp: CompositionData, texts: dict[str, list[CorpusLine]]) -> None:

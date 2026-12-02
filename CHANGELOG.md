@@ -44,6 +44,9 @@ reconstruction.
   reconstructions and the reconstruction scoreboard (`chaucer.reconstruct`, `chaucer.compose`,
   `chaucer.daily`, `chaucer.fulltale`, `chaucer.scoreboard`). Every line is labelled machine
   reconstruction.
+- `chaucer reconstruct-tale --pilgrim monk` drafts the Monk's missing slots in his own eight-line
+  stanza (ababbcbc), each template's rhyme pairs cited from the committed rhyme index; the
+  status page counts templates by form and no longer lists `monk_stanza` among forms not followed.
 - Read-aloud reader with per-line IPA, final -e, syllable pattern, verdict, optional literal
   gloss line, synthesised playback and word panel (`chaucer.reader`, `chaucer.speech`).
 - Glossary (seed covering 75.18% of tokens), vocabulary study lists per tale, rhyme index with

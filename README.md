@@ -1525,7 +1525,7 @@ them.
 |-----------------------|---------|------------------|-----|
 | `heroic_couplet` | 15 | heroic couplets | followed |
 | `rhyme_royal` | the Prioress, the Second Nun, the Clerk, the Man of Law | rhyme royal (ababbcc), one stanza per beat, under a `# form: rhyme_royal MR` row | followed; validation reads the stanza's rhyme pairs |
-| `monk_stanza` | the Monk | rhyme royal | no templates for the eight-line stanza; the nearest form the composer has |
+| `monk_stanza` | the Monk | the Monk's stanza (ababbcbc), one stanza per beat, under a `# form: monk_stanza MR` row | followed; each template cites every rhyme pair from the committed rhyme index |
 | `prose` | the Parson | heroic couplets | the composer writes verse only |
 | `tail_rhyme` | Chaucer (Sir Thopas, then Melibee) | heroic couplets | no tail-rhyme templates, and the Host stops Sir Thopas (Thop.2108, MelP.2109) |
 
@@ -1533,13 +1533,29 @@ them.
    `check-reconstruction` keys its meter gate to the slot's recorded form, so it scans the Monk's
    drafts (his stanza is pentameter) but not the Parson's or Chaucer's; the composer scans every
    line of every draft regardless, and every line passes.
+
+   **The Monk's stanza.** Twelve `monk_stanza` templates (`*-mk-1`, one for each beat function,
+   `"scope": "told"`) serve the Monk's three missing slots (`monk.outbound-2`, `monk.homeward-1`,
+   `monk.homeward-2`): 9 beats each, 72 lines, no template used twice in one draft. Each stanza
+   rhymes ababbcbc, and its five rhyme pairs (lines 1-3, 2-4, 4-5, 5-7, 6-8, the pairs
+   `chaucer.corpus.rhyme_pairs` reads in the Monk's Tale) are fixed words recorded under
+   `rhymes`, each with the two corpus lines of a pair in `corpus/rhyme/rhyme_index.json` that
+   rhymes the same two words (`richesse` / `worthinesse` at `PhyT.3`/`PhyT.4`, and so on); all are
+   pairs the index classes as feminine or masculine rhymes. The loader refuses a Monk's-stanza
+   template with a pair missing, out of order, on other words or ending in a field or a choice;
+   `compose.verify_template_rhymes` checks every citation against the committed index (a test
+   runs it). The b-rhyme runs through four words, so its three pairs chain (`richesse` /
+   `worthinesse` / `gentilesse` / `bisinesse`). The rhyme words are attested; the lines are not
+   Chaucer's and copy no corpus line. Sir Thopas's tail-rhyme and the Parson's prose are still
+   written as couplets.
 4. **Score.** As above: `check-reconstruction` (the tale ranges resolve as sources, through the
    same table as the analogue ids) and `validate-passage` against the General Prologue.
 
 All 101 missing slots under the default plan compose: every line is labelled, sourced, passes
 the final -e validator and copies no line of any committed text (`tests/test_compose_tellers.py`
-runs them all). The 25 rhyme-royal stanza templates and six `told` couplet prologues were
-written against the validator, with every `[a|b]` choice grammatical whichever is taken.
+runs them all). The 25 rhyme-royal stanza templates, the 12 Monk's-stanza templates and six
+`told` couplet prologues were written against the validator, with every `[a|b]` choice
+grammatical whichever is taken.
 
 ### Full-length reconstructions
 
@@ -2017,6 +2033,17 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-02 the Monk's-stanza composer (#104) passed `ruff check .`, `ruff format --check .`,
+the full suite with `PYTHONPATH=src python3 -m pytest -q` on Python 3.11, and
+`PYTHONPATH=src python3 -m chaucer regenerate --check` (0 files differing after `chaucer
+regenerate` wrote the daily folder, the Plowman sample, whose files carry the composition data's
+SHA-256, and `docs/STATUS.md`). `chaucer reconstruct-tale --pilgrim monk` drafts each of the
+Monk's three slots in 72 lines of eight-line stanzas, 72/72 scanning, accepted by
+`check-reconstruction`; every one of the 60 rhyme citations was checked against
+`corpus/rhyme/rhyme_index.json` by `compose.verify_template_rhymes`, and every stanza's line ends
+were checked against ababbcbc with the transcriber's rhyme key. No rhyme citation was checked
+against a printed volume beyond the committed corpus the index is built from.
 
 On 2026-12-01 the Knight's Tale lexicon pass (#87: 21 entries; KnT 1643 -> 1687 of 2250, 137
 lines across the 27 texts, none lost) passed `ruff check .`, `ruff format --check .` and all

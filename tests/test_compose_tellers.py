@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 from pathlib import Path
 
@@ -10,8 +11,9 @@ import pytest
 
 from chaucer import compose, orders, reconstruct, sources
 from chaucer.cli import main
-from chaucer.corpus import parse_corpus, part_of
+from chaucer.corpus import parse_corpus, part_of, rhyme_pairs
 from chaucer.reader import SHORT_NAMES
+from chaucer.validation import rhyme_key, words
 
 ROOT = Path(__file__).parent.parent
 CORPUS = ROOT / "corpus" / "chaucer_gp_skeat.txt"
@@ -143,7 +145,8 @@ def test_the_prologue_cites_the_portrait_and_the_surviving_tale(inputs):
         ("knight.outbound-2", "heroic_couplet", "heroic_couplet", "which the composer follows"),
         ("clerk.outbound-2", "rhyme_royal", "rhyme_royal", "which the composer follows"),
         ("prioress.homeward-1", "rhyme_royal", "rhyme_royal", "which the composer follows"),
-        ("monk.outbound-2", "rhyme_royal", "monk_stanza", "the Monk's stanza is not followed"),
+        ("monk.outbound-2", "monk_stanza", "monk_stanza", "which the composer follows"),
+        ("monk.homeward-2", "monk_stanza", "monk_stanza", "which the composer follows"),
         ("parson.outbound-2", "heroic_couplet", "prose", "the prose of the surviving tale"),
         ("chaucer-pilgrim.homeward-2", "heroic_couplet", "tail_rhyme", "Host stops Sir Thopas"),
     ],
@@ -158,11 +161,12 @@ def test_the_verse_form_follows_the_surviving_tale_and_the_plan_says_which(
     assert reason in plan["verse_form_reason"]
     header = next(r for r in result["file"].splitlines() if r.startswith("# model:"))
     assert header.endswith(f"verse form {composed}") or f"surviving tale is in {recorded}" in header
-    if composed == "rhyme_royal":
-        assert "# form: rhyme_royal MR" in result["file"]
-        assert len(result["lines"]) % 7 == 0
+    if composed != "heroic_couplet":
+        size = compose.COMPOSED_FORMS[composed]
+        assert f"# form: {composed} MR" in result["file"]
+        assert len(result["lines"]) % size == 0
         for beat in plan["beats"]:
-            assert sum(1 for x in result["lines"] if x["beat"] == beat["n"]) == 7
+            assert sum(1 for x in result["lines"] if x["beat"] == beat["n"]) == size
     else:
         assert "# form:" not in result["file"]
         assert len(result["lines"]) % 2 == 0
@@ -238,6 +242,23 @@ def test_the_one_tale_plan_leaves_no_slot_for_a_teller_with_a_tale(inputs):
         (lambda d: _template(d, "hero-rr-1")["lines"].pop(), "one stanza"),
         (lambda d: _template(d, "hero-rr-1").update(scope="all"), "scope must be one of"),
         (lambda d: _template(d, "hero-rr-1").update(scope="any"), "scope 'told'"),
+        (lambda d: _template(d, "hero-mk-1")["lines"].pop(), r"one stanza \(8 lines\)"),
+        (lambda d: _template(d, "hero-mk-1").pop("rhymes"), "must cite every rhyme pair"),
+        (lambda d: _template(d, "hero-mk-1")["rhymes"].pop(), "must cite the 5 pairs"),
+        (lambda d: _template(d, "hero-mk-1")["rhymes"][0].update(lines=[1, 2]), r"\[1, 3\]"),
+        (lambda d: _template(d, "hero-mk-1")["rhymes"][1].update(words=["x", "y"]), "not the"),
+        (lambda d: _template(d, "hero-mk-1")["rhymes"][1].update(refs=["GP.1"]), "pair"),
+        (
+            lambda d: _template(d, "hero-mk-1")["lines"].__setitem__(7, "Ne noon [so|ne] {hero}"),
+            "fixed rhyme word",
+        ),
+        (lambda d: _template(d, "hero-rr-1").update(rhymes=[]), "rhymes is given only for"),
+        (
+            lambda d: d.update(
+                templates=[t for t in d["templates"] if not t["id"].startswith("moral-mk")]
+            ),
+            "has no monk_stanza template",
+        ),
         (
             lambda d: d.update(
                 templates=[t for t in d["templates"] if not t["id"].startswith("prologue-told")]
@@ -298,7 +319,7 @@ def test_cli_composes_and_checks_a_teller_with_a_tale(tmp_path, capsys, monkeypa
     out = tmp_path / "monk.txt"
     assert main(["reconstruct-tale", "--pilgrim", "monk", "-o", str(out)]) == 0
     err = capsys.readouterr().err
-    assert "monk.outbound-2: 63/63 lines scan" in err and "check-reconstruction: 63/63" in err
+    assert "monk.outbound-2: 72/72 lines scan" in err and "check-reconstruction: 72/72" in err
     assert main(["check-reconstruction", str(out), "--min-pass-rate", "1"]) == 0
     assert "form: monk_stanza" in capsys.readouterr().out
 
@@ -314,3 +335,97 @@ def test_cli_composes_and_checks_a_teller_with_a_tale(tmp_path, capsys, monkeypa
 
     assert main(["reconstruct-tale", "--pilgrim", "parson", "--format", "text"]) == 0
     assert "no meter gate for the slot's recorded form (prose)" in capsys.readouterr().out
+
+
+# --------------------------------------------------------------------------- the Monk's stanza
+
+MONK_SLOTS = ("monk.outbound-2", "monk.homeward-1", "monk.homeward-2")
+
+
+def _rhyme_index() -> dict:
+    return json.loads((ROOT / "corpus" / "rhyme" / "rhyme_index.json").read_text("utf-8"))
+
+
+def test_every_monk_slot_is_drafted_in_the_monks_stanza(inputs):
+    ledger = inputs[3]
+    assert sorted(s.id for s in ledger.missing if s.teller.key == "monk") == sorted(MONK_SLOTS)
+    for slot_id in MONK_SLOTS:
+        result = _tale(inputs, slot_id)
+        assert result["tale_plan"]["verse_form"] == "monk_stanza", slot_id
+        assert "# form: monk_stanza MR" in result["file"]
+        assert result["score"]["form"] == "monk_stanza"
+        assert result["score"]["meter"]["passed"] == result["score"]["meter"]["total"]
+        # every beat is one stanza from its own template: none is used twice in one draft
+        by_beat = {}
+        for x in result["lines"]:
+            by_beat.setdefault(x["beat"], []).append(x)
+        assert all(len(rows) == 8 for rows in by_beat.values()), slot_id
+        templates = [rows[0]["template"] for rows in by_beat.values()]
+        assert len(templates) == len(set(templates)), slot_id
+        assert all(t.endswith(tuple(f"-mk-{n}" for n in range(1, 10))) for t in templates)
+        # the validator reads the draft by the Monk's eight-line stanzas
+        parsed = parse_corpus(result["file"].encode(), "draft")
+        assert {x.form for x in parsed} == {"monk_stanza"}
+        assert len(rhyme_pairs(parsed)) == 5 * len(by_beat)
+        # deterministic byte for byte
+        assert _tale(inputs, slot_id)["file"] == result["file"]
+
+
+@pytest.mark.parametrize("slot_id", MONK_SLOTS)
+def test_each_monk_stanza_rhymes_ababbcbc_line_by_line(inputs, slot_id):
+    result = _tale(inputs, slot_id)
+    lines = [x["text"] for x in result["lines"]]
+    for start in range(0, len(lines), 8):
+        stanza = lines[start : start + 8]
+        ends = [words(line)[-1].lower() for line in stanza]
+        keys = [rhyme_key(word) for word in ends]
+        for letter in "abc":
+            rows = [n for n, x in enumerate("ababbcbc") if x == letter]
+            assert len({keys[n] for n in rows}) == 1, (slot_id, start, letter, ends)
+            assert len({ends[n] for n in rows}) == len(rows), (slot_id, start, letter, ends)
+        assert keys[0] != keys[1] and keys[1] != keys[5] and keys[0] != keys[5], (slot_id, ends)
+
+
+def test_monk_stanza_rhyme_pairs_are_cited_from_the_committed_rhyme_index(inputs):
+    _, _, comp, _, _, _ = inputs
+    stanzas = [t for t in comp.templates if t.form == "monk_stanza"]
+    assert {t.function for t in stanzas} == set(compose.FUNCTIONS)
+    assert all(t.scope == "told" for t in stanzas)
+    assert compose.verify_template_rhymes(comp, _rhyme_index()) == 5 * len(stanzas)
+    for template in stanzas:
+        assert [(c.a, c.b) for c in template.rhymes] == [(1, 3), (2, 4), (4, 5), (5, 7), (6, 8)]
+        for cite in template.rhymes:
+            assert cite.words == (
+                compose.rhyme_word(template.lines[cite.a - 1]),
+                compose.rhyme_word(template.lines[cite.b - 1]),
+            )
+
+
+@pytest.mark.parametrize(
+    ("refs", "message"),
+    [(("GP.1", "GP.3"), "not an indexed pair"), (("GP.1", "GP.2"), "rhymes")],
+)
+def test_a_rhyme_citation_the_index_does_not_attest_is_refused(inputs, refs, message):
+    _, _, comp, _, _, _ = inputs
+    template = next(t for t in comp.templates if t.id == "hero-mk-1")
+    bad = compose.RhymeCitation(1, 3, template.rhymes[0].words, refs)
+    broken = dataclasses.replace(template, rhymes=(bad, *template.rhymes[1:]))
+    other = tuple(broken if t.id == template.id else t for t in comp.templates)
+    with pytest.raises(compose.CompositionError, match=message):
+        compose.verify_template_rhymes(dataclasses.replace(comp, templates=other), _rhyme_index())
+
+
+def test_prose_and_tail_rhyme_tellers_still_get_the_substitute_form(inputs):
+    _, _, comp, _, _, _ = inputs
+    assert {f.recorded: f.composed for f in comp.forms.values() if f.composed != f.recorded} == {
+        "prose": "heroic_couplet",
+        "tail_rhyme": "heroic_couplet",
+    }
+    assert comp.forms["monk_stanza"].composed == "monk_stanza"
+    for slot_id, recorded in (
+        ("parson.homeward-1", "prose"),
+        ("chaucer-pilgrim.homeward-1", "tail_rhyme"),
+    ):
+        plan = _tale(inputs, slot_id)["tale_plan"]
+        assert plan["verse_form"] == "heroic_couplet"
+        assert plan["model_verse_form"] == recorded
