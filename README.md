@@ -1569,15 +1569,17 @@ made, each by the same pipeline and instruments:
 
 | Tale | Pilgrim | Folder | Lines | Scan | Fail any criterion |
 |------|---------|--------|-------|------|--------------------|
-| `yeoman-knights-servant.outbound-1.full` | the Knight's Yeoman | `2026-12-01/` | 220 | 220 | 65 |
-| `plowman.outbound-1.full` | the Plowman | `2026-12-01-plowman/` | 202 | 202 | 69 |
-| `carpenter.outbound-1.full` | the Carpenter (a guildsman) | `2026-12-01-carpenter/` | 204 | 204 | 56 |
+| `yeoman-knights-servant.outbound-1.full` | the Knight's Yeoman | `2026-12-01/` | 220 | 220 | 0 |
+| `plowman.outbound-1.full` | the Plowman | `2026-12-01-plowman/` | 202 | 202 | 0 |
+| `carpenter.outbound-1.full` | the Carpenter (a guildsman) | `2026-12-01-carpenter/` | 204 | 204 | 0 |
 | `second-priest-with-prioress.outbound-1.full` | the second of the Prioress's three priests | `2026-12-02-second-priest/` | 200 | 200 | 0 |
 | `haberdasher.outbound-1.full` | the Haberdasher (a guildsman) | `2026-12-02-haberdasher/` | 204 | 204 | 0 |
 
-Every failing line in the first three folders fails only the `stress` criterion, which was added
-after those tales were written (see "Validation: stress"); the last two were written against every
-criterion, stress included, and no line of either fails any.
+No line in the five folders fails any criterion. The `stress` criterion (see "Validation:
+stress") was added after the first three tales were written, and 189 of their lines misfit it
+(Yeoman 65, Plowman 68, Carpenter 56). The 158 couplets that held those lines were rewritten
+against it (#102), keeping each episode's plot, analogue and sources. The last two tales were
+written against every criterion, stress included.
 
 #### The Knight's Yeoman
 
@@ -1602,9 +1604,8 @@ first is kept and reported. Here every line scans with its first reading.
 resolved and no verbatim General Prologue line, with 220 of 220 lines scanning. No line copies
 any of the 25 committed texts. The draft is also put through `validate-passage` against all 25
 texts (17,397 verse lines). The scores are metre 1.0000, final -e 1.0000, rhyme attestation
-1.0000, vocabulary 1.0000, line length 0.7790 and stress 0.7045 (the corpus: 0.642), with no
-combined score. `failures.json` lists the 65 lines that misfit the stress criterion and no other
-failure:
+1.0000, vocabulary 1.0000, line length 0.8199 and stress 1.0000 (the corpus: 0.642), with no
+combined score. `failures.json` lists no failing line:
 
 | Criterion | A line fails when | Lines |
 |-----------|-------------------|-------|
@@ -1613,7 +1614,7 @@ failure:
 | `rhyme` | its couplet is not a rhyme pair anywhere in the corpus, or the transcriber's IPA does not rhyme the two words | 0 |
 | `vocabulary` | it uses a word form the corpus never uses | 0 |
 | `line_length` | its word count is outside the corpus mean plus or minus two standard deviations | 0 |
-| `stress` | it has 9 to 11 syllables and its word stress fits no allowed template (see "Validation: stress") | 65 |
+| `stress` | it has 9 to 11 syllables and its word stress fits no allowed template (see "Validation: stress") | 0 |
 
 The first draft failed 118 lines (final -e 5, rhyme 94, vocabulary 54): rhyme pairs the
 transcriber's IPA makes but Chaucer never uses as a couplet, and forms the corpus never has
@@ -1674,16 +1675,23 @@ IPA also rhymes, and every word form occurs in the corpus. The scores:
 | `final_e` | 1.0000 | 0 | 1.0000 | 0 |
 | `rhyme` | 1.0000 | 0 | 1.0000 | 0 |
 | `vocabulary` | 1.0000 | 0 | 1.0000 | 0 |
-| `line_length` | 0.8308 | 0 | 0.8094 | 0 |
-| `stress` | 0.6584 | 69 | 0.7255 | 56 |
+| `line_length` | 0.7692 | 0 | 0.8308 | 0 |
+| `stress` | 1.0000 | 0 | 1.0000 | 0 |
 
 The `line_length` score is one minus the distance between the passage's syllables-per-line
 distribution and the corpus's, in which many lines fail the validator; a passage where every line
 scans cannot match that spread, so the score is below 1. No line of either tale has a word count
 outside the corpus mean plus or minus two standard deviations, which is what makes a line fail
-the criterion. The couplets were not written against the `stress` criterion, which came later:
-69 Plowman lines and 56 Carpenter lines misfit it, which `failures.json` in each folder lists;
-both tales' fit rates (0.6584, 0.7255) are at or above the corpus's own 0.642. Passing every
+the criterion. The couplets were first written before the `stress` criterion existed, and 68
+Plowman lines (69 after the Knight's Tale lexicon pass, #87) and 56 Carpenter lines misfit it
+(fit rates 0.6634 and 0.7255). Those couplets were
+rewritten against it (#102): every line now fits, against the corpus's own 0.642. In five
+couplets the Plowman's rhyme words changed (*mere* / *Millere*, *brother* / *other*, *corn* /
+*biforn*, *man* / *bigan*, *y-bore* / *bifore*), and in five the Carpenter's did (*man* /
+*bigan*, *wille* / *fulfille*, *mercy* / *stedfastly*, *anon* / *echon*, *deys* / *burgeys*).
+The original line could not be made to fit with those words at the line end (the heuristic
+stresses *Millere*, *biforn* and *bigan* on the first syllable, for example). The new pairs are attested couplets in the corpus that the IPA also
+rhymes. Passing every
 criterion would not make the verse good or Chaucerian: the stress check rests on the
 transcriber's heuristic word stress, and attested rhymes and words are attested, not well used.
 Adding these tales changed the SHA-256 of `full_tales.json`, which the Yeoman's draft header and
@@ -2089,6 +2097,14 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-02 the stress revision of the three full-length reconstructions (#102) passed
+`ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`
+(Python 3.11; 1376 tests after merging main up to #97, and again after merging main up to #112) and `chaucer regenerate --check` (0 files differing). Each couplet was checked line by
+line for metre, stress, vocabulary, line length, verbatim copying, rhyme-pair attestation and IPA
+rhyme before `chaucer reconstruct-full --tale <id>` rebuilt the three folders. Each now reports 0
+failing lines: Yeoman 220, Plowman 202 and Carpenter 204 lines, with stress fit 1.0000. Every
+draft still passes `check-reconstruction`.
 
 On 2026-12-02 the Monk's-stanza composer (#104) passed `ruff check .`, `ruff format --check .`,
 the full suite with `PYTHONPATH=src python3 -m pytest -q` on Python 3.11, and
