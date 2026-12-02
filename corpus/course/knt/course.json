@@ -30638,10 +30638,10 @@
     {
      "ref": "KnT.1974",
      "text": "Ther-as Mars hath his sovereyn mansioun.",
-     "ipa": "θɛr as mars haθ hɪs ˈsʊ.vɛ.rɛin man.sɪ.ˈuːn",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "θɛr as mars haθ hɪs ˈsʊv.rɛin man.sɪ.ˈuːn",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.1975",
@@ -31126,8 +31126,8 @@
    },
    "metre": {
     "lines": 26,
-    "passed": 19,
-    "masculine": 8,
+    "passed": 20,
+    "masculine": 9,
     "feminine": 11,
     "final_e": {
      "sounded": 12,
@@ -31194,18 +31194,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'highte' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.1974",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'mansioun': the rules split a vowel sequence into two syllables"
       ]
      },
      {
@@ -42310,10 +42298,10 @@
     {
      "ref": "KnT.2407",
      "text": "Thy soverein temple wol I most honouren",
-     "ipa": "ðiː ˈsʊ.vɛ.rɛin ˈtɛm.pl(ə) wɔl iː mɔst ˈhɔː.nuː.rən",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ðiː ˈsʊv.rɛin ˈtɛm.plə wɔl iː mɔst ˈhɔː.nuː.rən",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2408",
@@ -42782,7 +42770,6 @@
      "y_glide",
      "plain_consonant",
      "short_vowel",
-     "minim_o",
      "open_syllable_lengthening",
      "open_monosyllable",
      "ee",
@@ -42799,11 +42786,6 @@
      "lexicon"
     ],
     "conflicts": [
-     {
-      "ref": "KnT.2407",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in temple"
-     },
      {
       "ref": "KnT.2411",
       "kind": "final_e_vs_metre",
@@ -42833,9 +42815,9 @@
    },
    "metre": {
     "lines": 28,
-    "passed": 21,
+    "passed": 22,
     "masculine": 4,
-    "feminine": 17,
+    "feminine": 18,
     "final_e": {
      "sounded": 14,
      "elided_vowel": 13,
@@ -42843,18 +42825,6 @@
      "line_end": 22
     },
     "failing": [
-     {
-      "ref": "KnT.2407",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'temple' unsounded"
-      ]
-     },
      {
       "ref": "KnT.2411",
       "syllables": 12,
@@ -42939,9 +42909,9 @@
    },
    "questions": [
     {
-     "question": "Count the syllables of KnT.2408 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "question": "Count the syllables of KnT.2407 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
      "answer": "11 syllables; a feminine ending.",
-     "ref": "KnT.2408",
+     "ref": "KnT.2407",
      "source": "scansion report"
     },
     {
@@ -42957,8 +42927,8 @@
      "source": "scansion"
     },
     {
-     "question": "How is *soverein*, new in KnT.2407, pronounced? Which rules give it?",
-     "answer": "[ˈsʊ.vɛ.rɛin]. Rules: `s_voiceless`, `minim_o`, `plain_consonant`, `short_vowel`, `r`, `diphthong`, `stress_initial`.",
+     "question": "How is *honouren*, new in KnT.2407, pronounced? Which rules give it?",
+     "answer": "[ˈhɔː.nuː.rən]. Rules: `h`, `open_syllable_lengthening`, `plain_consonant`, `ou`, `r`, `unstressed_inflection`, `stress_initial`.",
      "ref": "KnT.2407",
      "source": "pronunciation rules"
     },
@@ -42969,9 +42939,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "KnT.2407 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'temple' unsounded.",
-     "ref": "KnT.2407",
+     "question": "KnT.2411 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`elision`: an elision or syncope not applied by the validator; elide the vowel of 'the' before the next word's vowel or weak h.",
+     "ref": "KnT.2411",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -44179,10 +44149,10 @@
     {
      "ref": "KnT.2486",
      "text": "That al that Monday Iusten they and daunce,",
-     "ipa": "ðat al ðat ˈmɔn.dai ˈiː.ʊ.stən ðɛi and ˈdaun.sə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ðat al ðat ˈmɔn.dai ˈdʒʊs.tən ðɛi and ˈdaun.sə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2487",
@@ -44300,9 +44270,9 @@
    },
    "metre": {
     "lines": 8,
-    "passed": 6,
+    "passed": 7,
     "masculine": 3,
-    "feminine": 3,
+    "feminine": 4,
     "final_e": {
      "sounded": 5,
      "elided_vowel": 2,
@@ -44310,18 +44280,6 @@
      "line_end": 4
     },
     "failing": [
-     {
-      "ref": "KnT.2486",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Iusten': Skeat's initial I for J is read by the rules as a vowel syllable"
-      ]
-     },
      {
       "ref": "KnT.2489",
       "syllables": 9,
@@ -44386,9 +44344,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "KnT.2486 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Iusten': Skeat's initial I for J is read by the rules as a vowel syllable.",
-     "ref": "KnT.2486",
+     "question": "KnT.2489 does not scan as printed (9 syllables). What is the diagnosed cause?",
+     "answer": "`headless`: headless line: first unstressed syllable missing (valid); nine syllables opening on the stressed first syllable of 'Erly'.",
+     "ref": "KnT.2489",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -47209,10 +47167,10 @@
     {
      "ref": "KnT.2595",
      "text": "Whan that hir names rad were everichoon,",
-     "ipa": "hwan ðat hɪr ˈnaː.məs rad ˈwɛːr ˈɛː.vɛ.rɪ.tʃoːn",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "hwan ðat hɪr ˈnaː.məs rad ˈwɛːr ˈɛv.rɪ.tʃoːn",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "KnT.2596",
@@ -47281,10 +47239,10 @@
     {
      "ref": "KnT.2604",
      "text": "Ther seen men who can Iuste, and who can ryde;",
-     "ipa": "θɛr seːn mɛn hwoː kan ˈiː.ʊst‿and hwoː kan ˈriː.də",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "θɛr seːn mɛn hwoː kan ˈdʒʊst‿and hwoː kan ˈriː.də",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2605",
@@ -47731,9 +47689,9 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 15,
-    "masculine": 6,
-    "feminine": 9,
+    "passed": 17,
+    "masculine": 7,
+    "feminine": 10,
     "final_e": {
      "sounded": 7,
      "elided_vowel": 5,
@@ -47741,18 +47699,6 @@
      "line_end": 12
     },
     "failing": [
-     {
-      "ref": "KnT.2595",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'names'"
-      ]
-     },
      {
       "ref": "KnT.2597",
       "syllables": 12,
@@ -47787,18 +47733,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'namore' unsounded"
-      ]
-     },
-     {
-      "ref": "KnT.2604",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Iuste': Skeat's initial I for J is read by the rules as a vowel syllable"
       ]
      },
      {
@@ -47847,9 +47781,9 @@
    },
    "questions": [
     {
-     "question": "Count the syllables of KnT.2596 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "question": "Count the syllables of KnT.2595 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
      "answer": "10 syllables; a masculine ending.",
-     "ref": "KnT.2596",
+     "ref": "KnT.2595",
      "source": "scansion report"
     },
     {
@@ -47877,9 +47811,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "KnT.2595 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'names'.",
-     "ref": "KnT.2595",
+     "question": "KnT.2597 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'cryed': the rules split a vowel sequence into two syllables.",
+     "ref": "KnT.2597",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -50151,10 +50085,10 @@
     {
      "ref": "KnT.2720",
      "text": "But as a Iustes or a tourneyinge;",
-     "ipa": "bʊt as aː ˈiː.ʊ.stəs ɔr aː ˈtuːr.nɛi.ɪŋ.gə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "bʊt as aː ˈdʒʊs.təs ɔr aː ˈtuːr.nɛi.ɪŋ.gə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "KnT.2721",
@@ -50611,9 +50545,9 @@
    },
    "metre": {
     "lines": 26,
-    "passed": 20,
+    "passed": 21,
     "masculine": 6,
-    "feminine": 14,
+    "feminine": 15,
     "final_e": {
      "sounded": 10,
      "elided_vowel": 9,
@@ -50621,18 +50555,6 @@
      "line_end": 14
     },
     "failing": [
-     {
-      "ref": "KnT.2720",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Iustes': Skeat's initial I for J is read by the rules as a vowel syllable"
-      ]
-     },
      {
       "ref": "KnT.2724",
       "syllables": 12,
@@ -50746,9 +50668,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "KnT.2720 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Iustes': Skeat's initial I for J is read by the rules as a vowel syllable.",
-     "ref": "KnT.2720",
+     "question": "KnT.2724 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Unyolden': the rules split a vowel sequence into two syllables.",
+     "ref": "KnT.2724",
      "source": "scansion report (failure causes)"
     }
    ]

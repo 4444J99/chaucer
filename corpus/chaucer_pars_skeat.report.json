@@ -18,12 +18,11 @@
       ]
     },
     "final_e": {
-      "count": 7,
+      "count": 6,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "ParsP.2",
-        "ParsP.15",
         "ParsP.18",
         "ParsP.24",
         "ParsP.25",
@@ -237,33 +236,11 @@
       "text": "As in this caas, our Ioly companye,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'wyse' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'wyse' unsounded",
-            "kind": "unsound_final_e",
-            "word": "wyse",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ParsP.15",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Seyde in this wyse, 'lordings everichoon,"
     },
     {
@@ -972,13 +949,13 @@
   ],
   "parts": [
     {
-      "failed": 15,
+      "failed": 14,
       "first": "ParsP.1",
       "form": "heroic_couplet",
       "last": "ParsP.74",
       "part": "ParsP",
-      "pass_rate": 0.7973,
-      "passed": 59,
+      "pass_rate": 0.8108,
+      "passed": 60,
       "total": 74
     }
   ],
@@ -1006,13 +983,13 @@
     "sha256": "1192011e51948075a185f9bca6805550d220f1b4deeea425ae830d2a63a3feb3"
   },
   "summary": {
-    "failed": 15,
-    "failed_excluding_recognised": 15,
-    "pass_rate": 0.7973,
-    "passed": 59,
+    "failed": 14,
+    "failed_excluding_recognised": 14,
+    "pass_rate": 0.8108,
+    "passed": 60,
     "recognised": 0,
     "total": 74,
-    "valid": 59,
-    "valid_rate": 0.7973
+    "valid": 60,
+    "valid_rate": 0.8108
   }
 }

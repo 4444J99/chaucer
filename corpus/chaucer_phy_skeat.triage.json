@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 57,
-    "passed": 229,
+    "failed": 55,
+    "passed": 231,
     "total": 286
   },
   "candidates": [
@@ -19,18 +19,6 @@
       "in_failing_lines": 10,
       "variant": "syncope",
       "word": "iuge"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.45",
-        "PhyT.91"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "alle"
     },
     {
       "broken": 0,
@@ -106,18 +94,6 @@
     },
     {
       "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.9",
-        "PhyT.91"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "sovereyn"
-    },
-    {
-      "broken": 0,
       "fixed": 1,
       "fixed_refs": [
         "PhyT.29"
@@ -149,29 +125,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "more"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.29"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "nature"
-    },
-    {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.29",
-        "PhyT.9"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "nature"
     },
     {
       "broken": 0,
@@ -250,6 +203,17 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "afered"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.45"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "alle"
     },
     {
       "broken": 0,
@@ -387,17 +351,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "PhyT.9"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "diligence"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "PhyT.74"
       ],
       "gain": 1,
@@ -459,9 +412,53 @@
       "in_failing_lines": 1,
       "variant": "no_final_e",
       "word": "force"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.219"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "fostred"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.20"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "general"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.225"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "hate"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.156"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "historial"
     }
   ],
-  "candidates_considered": 153,
+  "candidates_considered": 147,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_phy_skeat.txt"

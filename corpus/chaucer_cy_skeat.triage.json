@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 230,
-    "passed": 698,
+    "failed": 228,
+    "passed": 700,
     "total": 928
   },
   "candidates": [
@@ -300,18 +300,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "CYT.1464",
-        "CYT.960"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "everichoon"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "CYT.1375",
         "CYT.996"
       ],
@@ -511,9 +499,20 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "companye"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CYT.1328"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "dide"
     }
   ],
-  "candidates_considered": 504,
+  "candidates_considered": 502,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cy_skeat.txt"

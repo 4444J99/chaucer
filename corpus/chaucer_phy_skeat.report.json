@@ -7,11 +7,10 @@
       "refs": []
     },
     "elision": {
-      "count": 20,
+      "count": 19,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
-        "PhyT.9",
         "PhyT.21",
         "PhyT.74",
         "PhyT.86",
@@ -34,7 +33,7 @@
       ]
     },
     "final_e": {
-      "count": 21,
+      "count": 20,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -48,7 +47,6 @@
         "PhyT.82",
         "PhyT.84",
         "PhyT.87",
-        "PhyT.91",
         "PhyT.99",
         "PhyT.133",
         "PhyT.186",
@@ -170,31 +168,11 @@
       "text": "Aboven every wight that man may see;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'sovereyn'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'sovereyn'",
-            "kind": "syncope",
-            "word": "sovereyn",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.9",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For nature hath with sovereyn diligence"
     },
     {
@@ -1192,33 +1170,11 @@
       "text": "And taketh kepe of that that I shal seyn;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'alle' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'alle' unsounded",
-            "kind": "unsound_final_e",
-            "word": "alle",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.91",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of alle tresons sovereyn pestilence"
     },
     {
@@ -3628,13 +3584,13 @@
   ],
   "parts": [
     {
-      "failed": 57,
+      "failed": 55,
       "first": "PhyT.1",
       "form": "heroic_couplet",
       "last": "PhyT.286",
       "part": "PhyT",
-      "pass_rate": 0.8007,
-      "passed": 229,
+      "pass_rate": 0.8077,
+      "passed": 231,
       "total": 286
     }
   ],
@@ -3644,13 +3600,13 @@
     "sha256": "9062a793b9ff9079b341ec86bcaa1e2c76ca3c4e3db941d65759842fc41f7257"
   },
   "summary": {
-    "failed": 57,
-    "failed_excluding_recognised": 57,
-    "pass_rate": 0.8007,
-    "passed": 229,
+    "failed": 55,
+    "failed_excluding_recognised": 55,
+    "pass_rate": 0.8077,
+    "passed": 231,
     "recognised": 0,
     "total": 286,
-    "valid": 229,
-    "valid_rate": 0.8007
+    "valid": 231,
+    "valid_rate": 0.8077
   }
 }

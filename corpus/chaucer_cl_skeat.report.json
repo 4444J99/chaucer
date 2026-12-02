@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 60,
+      "count": 59,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -21,7 +21,6 @@
         "ClT.69",
         "ClT.78",
         "ClT.93",
-        "ClT.112",
         "ClT.134",
         "ClT.175",
         "ClT.187",
@@ -1806,34 +1805,14 @@
       "text": "That for to been a wedded man yow leste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'sovereyn'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'sovereyn'",
-            "kind": "syncope",
-            "word": "sovereyn",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.112",
       "stanza": 8,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Than were your peple in sovereyn hertes reste."
     },
     {
@@ -18239,13 +18218,13 @@
       "total": 56
     },
     {
-      "failed": 208,
+      "failed": 207,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8143,
-      "passed": 912,
+      "pass_rate": 0.8152,
+      "passed": 913,
       "stanzas": 160,
       "stanzas_all_pass": 34,
       "total": 1120
@@ -18269,13 +18248,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 221,
-    "failed_excluding_recognised": 220,
-    "pass_rate": 0.8177,
-    "passed": 991,
+    "failed": 220,
+    "failed_excluding_recognised": 219,
+    "pass_rate": 0.8185,
+    "passed": 992,
     "recognised": 1,
     "total": 1212,
-    "valid": 992,
-    "valid_rate": 0.8185
+    "valid": 993,
+    "valid_rate": 0.8193
   }
 }

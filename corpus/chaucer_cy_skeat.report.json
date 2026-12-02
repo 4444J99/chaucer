@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 72,
+      "count": 70,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -49,7 +49,6 @@
         "CYT.921",
         "CYT.924",
         "CYT.941",
-        "CYT.960",
         "CYT.985",
         "CYT.987",
         "CYT.996",
@@ -79,7 +78,6 @@
         "CYT.1410",
         "CYT.1431",
         "CYT.1442",
-        "CYT.1464",
         "CYT.1465",
         "CYT.1468",
         "CYT.1473",
@@ -5796,31 +5794,11 @@
       "text": "And in our madnesse evermore we rave."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'togidres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'togidres'",
-            "kind": "syncope",
-            "word": "togidres",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.960",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And whan we been togidres everichoon,"
     },
     {
@@ -12254,31 +12232,11 @@
       "text": "'Nay, nay,' quod Plato, 'certein, that I nille."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'philosophres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'philosophres'",
-            "kind": "syncope",
-            "word": "philosophres",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1464",
-      "syllables": 11,
+      "syllables": 10,
       "text": "The philosophres sworn were everichoon,"
     },
     {
@@ -12601,13 +12559,13 @@
       "total": 166
     },
     {
-      "failed": 194,
+      "failed": 192,
       "first": "CYT.720",
       "form": "heroic_couplet",
       "last": "CYT.1481",
       "part": "CYT",
-      "pass_rate": 0.7454,
-      "passed": 568,
+      "pass_rate": 0.748,
+      "passed": 570,
       "total": 762
     }
   ],
@@ -12617,13 +12575,13 @@
     "sha256": "3810c0833c548c42e40cb73e71671f342f9d6b427a5cd5a0807352cab0111e41"
   },
   "summary": {
-    "failed": 230,
-    "failed_excluding_recognised": 229,
-    "pass_rate": 0.7522,
-    "passed": 698,
+    "failed": 228,
+    "failed_excluding_recognised": 227,
+    "pass_rate": 0.7543,
+    "passed": 700,
     "recognised": 1,
     "total": 928,
-    "valid": 699,
-    "valid_rate": 0.7532
+    "valid": 701,
+    "valid_rate": 0.7554
   }
 }

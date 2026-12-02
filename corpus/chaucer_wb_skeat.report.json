@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 101,
+      "count": 100,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -96,7 +96,6 @@
         "WBT.1027",
         "WBT.1038",
         "WBT.1046",
-        "WBT.1048",
         "WBT.1075",
         "WBT.1080",
         "WBT.1088",
@@ -16394,31 +16393,11 @@
       "text": "Which that the knight saugh sittinge in the grene:"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'sovereyn'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'sovereyn'",
-            "kind": "syncope",
-            "word": "sovereyn",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.1048",
-      "syllables": 12,
+      "syllables": 11,
       "text": "'Mercy,' quod she, 'my sovereyn lady quene!"
     },
     {
@@ -19565,13 +19544,13 @@
       "total": 856
     },
     {
-      "failed": 125,
+      "failed": 124,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.6936,
-      "passed": 283,
+      "pass_rate": 0.6961,
+      "passed": 284,
       "total": 408
     }
   ],
@@ -19581,13 +19560,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 409,
-    "failed_excluding_recognised": 407,
-    "pass_rate": 0.6764,
-    "passed": 855,
+    "failed": 408,
+    "failed_excluding_recognised": 406,
+    "pass_rate": 0.6772,
+    "passed": 856,
     "recognised": 2,
     "total": 1264,
-    "valid": 857,
-    "valid_rate": 0.678
+    "valid": 858,
+    "valid_rate": 0.6788
   }
 }

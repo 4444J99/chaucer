@@ -275,7 +275,7 @@ def test_difference_from_the_couplets(profile):
     base_vs = profile["by_group"][forms.BASELINE]["vs_couplets"]
     assert all(base_vs[k].get("intervals_overlap") in (True, None) for k in metrics.KEYS)
     tc = profile["by_group"]["troilus:rhyme_royal"]["metrics"]
-    assert tc["regular"]["count"] == 889  # the committed report's passing lines
+    assert tc["regular"]["count"] == 892  # the committed report's passing lines
 
 
 def test_group_counts_equal_the_texts_counts(profile):

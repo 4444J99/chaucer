@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 58,
+      "count": 57,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -17,7 +17,6 @@
         "ABC.25",
         "ABC.34",
         "ABC.60",
-        "ABC.69",
         "ABC.71",
         "ABC.88",
         "ABC.99",
@@ -1385,34 +1384,14 @@
       "text": "Thy pitee goth and haleth him ayeyn."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'makest'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'makest'",
-            "kind": "syncope",
-            "word": "makest",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ABC.69",
       "stanza": 9,
       "stanza_line": 5,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Than makest thou his pees with his sovereyn,"
     },
     {
@@ -13409,13 +13388,13 @@
   ],
   "parts": [
     {
-      "failed": 47,
+      "failed": 46,
       "first": "ABC.1",
       "form": "monk_stanza",
       "last": "ABC.184",
       "part": "ABC",
-      "pass_rate": 0.7446,
-      "passed": 137,
+      "pass_rate": 0.75,
+      "passed": 138,
       "stanzas": 23,
       "stanzas_all_pass": 0,
       "total": 184
@@ -13595,13 +13574,13 @@
     "sha256": "d344fdbad378c7976422dc690f0c61ea9b213ac46df7b24da511a4c415d75f24"
   },
   "summary": {
-    "failed": 197,
-    "failed_excluding_recognised": 197,
-    "pass_rate": 0.7506,
-    "passed": 593,
+    "failed": 196,
+    "failed_excluding_recognised": 196,
+    "pass_rate": 0.7519,
+    "passed": 594,
     "recognised": 0,
     "total": 790,
-    "valid": 593,
-    "valid_rate": 0.7506
+    "valid": 594,
+    "valid_rate": 0.7519
   }
 }

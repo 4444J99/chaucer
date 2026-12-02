@@ -7,11 +7,10 @@
       "refs": []
     },
     "elision": {
-      "count": 42,
+      "count": 41,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
-        "MilP.3113",
         "MilP.3115",
         "MilP.3123",
         "MilP.3147",
@@ -248,31 +247,11 @@
       "text": "And worthy for to drawen to memorie;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'namely'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'namely'",
-            "kind": "syncope",
-            "word": "namely",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilP.3113",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And namely the gentils everichoon."
     },
     {
@@ -9760,13 +9739,13 @@
   ],
   "parts": [
     {
-      "failed": 16,
+      "failed": 15,
       "first": "MilP.3109",
       "form": "heroic_couplet",
       "last": "MilP.3186",
       "part": "MilP",
-      "pass_rate": 0.7949,
-      "passed": 62,
+      "pass_rate": 0.8077,
+      "passed": 63,
       "total": 78
     },
     {
@@ -9786,13 +9765,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 167,
-    "failed_excluding_recognised": 167,
-    "pass_rate": 0.7761,
-    "passed": 579,
+    "failed": 166,
+    "failed_excluding_recognised": 166,
+    "pass_rate": 0.7775,
+    "passed": 580,
     "recognised": 0,
     "total": 746,
-    "valid": 579,
-    "valid_rate": 0.7761
+    "valid": 580,
+    "valid_rate": 0.7775
   }
 }

@@ -10,7 +10,7 @@
       ]
     },
     "elision": {
-      "count": 181,
+      "count": 180,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -154,7 +154,6 @@
         "KnT.2548",
         "KnT.2554",
         "KnT.2592",
-        "KnT.2595",
         "KnT.2599",
         "KnT.2605",
         "KnT.2611",
@@ -198,7 +197,7 @@
       ]
     },
     "final_e": {
-      "count": 210,
+      "count": 209,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -348,7 +347,6 @@
         "KnT.2388",
         "KnT.2392",
         "KnT.2394",
-        "KnT.2407",
         "KnT.2412",
         "KnT.2419",
         "KnT.2422",
@@ -459,7 +457,7 @@
       ]
     },
     "lexicon": {
-      "count": 140,
+      "count": 136,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -534,7 +532,6 @@
         "KnT.1914",
         "KnT.1940",
         "KnT.1955",
-        "KnT.1974",
         "KnT.2012",
         "KnT.2031",
         "KnT.2066",
@@ -559,7 +556,6 @@
         "KnT.2344",
         "KnT.2369",
         "KnT.2421",
-        "KnT.2486",
         "KnT.2515",
         "KnT.2526",
         "KnT.2528",
@@ -569,7 +565,6 @@
         "KnT.2579",
         "KnT.2588",
         "KnT.2597",
-        "KnT.2604",
         "KnT.2626",
         "KnT.2629",
         "KnT.2642",
@@ -577,7 +572,6 @@
         "KnT.2673",
         "KnT.2676",
         "KnT.2695",
-        "KnT.2720",
         "KnT.2724",
         "KnT.2726",
         "KnT.2738",
@@ -15527,33 +15521,11 @@
       "text": "In thilke colde frosty regioun,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'mansioun': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'mansioun': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "mansioun",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1974",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Ther-as Mars hath his sovereyn mansioun."
     },
     {
@@ -21320,33 +21292,11 @@
       "text": "Myn be the travaille, and thyn be the glorie!"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'temple' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'temple' unsounded",
-            "kind": "unsound_final_e",
-            "word": "temple",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2407",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thy soverein temple wol I most honouren"
     },
     {
@@ -22293,33 +22243,11 @@
       "text": "Made every wight to been in swich plesaunce,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iusten': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iusten': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iusten",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2486",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That al that Monday Iusten they and daunce,"
     },
     {
@@ -23932,31 +23860,11 @@
       "text": "And in two renges faire they hem dresse."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'names'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'names'",
-            "kind": "syncope",
-            "word": "names",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2595",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Whan that hir names rad were everichoon,"
     },
     {
@@ -24086,31 +23994,11 @@
       "text": "In goth the sharpe spore in-to the syde."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuste': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuste': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuste",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2604",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ther seen men who can Iuste, and who can ryde;"
     },
     {
@@ -25580,33 +25468,11 @@
       "text": "Ne ther was holden no disconfitinge,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iustes': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iustes': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iustes",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2720",
-      "syllables": 12,
+      "syllables": 11,
       "text": "But as a Iustes or a tourneyinge;"
     },
     {
@@ -30654,13 +30520,13 @@
   ],
   "parts": [
     {
-      "failed": 563,
+      "failed": 557,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7498,
-      "passed": 1687,
+      "pass_rate": 0.7524,
+      "passed": 1693,
       "total": 2250
     }
   ],
@@ -30670,13 +30536,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 563,
-    "failed_excluding_recognised": 558,
-    "pass_rate": 0.7498,
-    "passed": 1687,
+    "failed": 557,
+    "failed_excluding_recognised": 552,
+    "pass_rate": 0.7524,
+    "passed": 1693,
     "recognised": 5,
     "total": 2250,
-    "valid": 1692,
-    "valid_rate": 0.752
+    "valid": 1698,
+    "valid_rate": 0.7547
   }
 }
