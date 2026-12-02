@@ -163,9 +163,9 @@ def test_the_page_script_describes_words_from_the_embedded_data(tmp_path):
         + body[body.index("const FINAL_E") : body.index("function add(")]
     )
     fields = {
-        "GP.2": re.search(r'id="GP\.2">.*?data-s="([^"]*)"', gp).group(1).split("|"),
-        "GP.659": re.search(r'id="GP\.659">.*?data-s="([^"]*)"', gp).group(1).split("|"),
-        "GP.1": re.search(r'id="GP\.1">.*?data-s="([^"]*)"', gp).group(1).split("|"),
+        "GP.2": re.search(r'id="GP\.2" lang="enm">.*?data-s="([^"]*)"', gp).group(1).split("|"),
+        "GP.659": re.search(r'id="GP\.659" lang="enm">.*?data-s="([^"]*)"', gp).group(1).split("|"),
+        "GP.1": re.search(r'id="GP\.1" lang="enm">.*?data-s="([^"]*)"', gp).group(1).split("|"),
     }
     calls = [
         ("droghte", fields["GP.2"][1], "GP.2", False),

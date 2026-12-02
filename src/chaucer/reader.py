@@ -806,7 +806,7 @@ def stanza_marks(
             )
             sid = f"stanza-{first.ref}"
             heads[first.ref] = (
-                f'<p class="stanza" id="{esc(sid, quote=True)}"><span class="sname">'
+                f'<p class="stanza" id="{esc(sid, quote=True)}" lang="enm"><span class="sname">'
                 f"{esc(part)} stanza {first.stanza}: {esc(name)}</span> "
                 f'<span class="scheme" aria-label="rhyme scheme {scheme}">{"".join(letters)}'
                 f"</span> · {esc(_metre(feet))} · {esc(pair_note)}</p>"
@@ -994,7 +994,7 @@ def render_text(
         title_attr = esc(r.kind or "; ".join(r.reasons), quote=True)
         gloss_span = f'<span class="mgloss">{esc(mgloss)}</span>' if mgloss is not None else ""
         parts.append(
-            f'<div class="line {cls}" id="{esc(r.ref, quote=True)}">'
+            f'<div class="line {cls}" id="{esc(r.ref, quote=True)}" lang="enm">'
             f'<button class="play" type="button" aria-label="play {esc(r.ref, quote=True)}" '
             f'data-plan="{_plan_attr(r.plan)}">▶</button>'
             f'<span class="ref">{esc(r.ref)} <span class="v" title="{title_attr}">'

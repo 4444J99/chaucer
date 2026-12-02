@@ -167,9 +167,15 @@ def test_checker_accepts_a_good_site(tmp_path: Path) -> None:
     s = _site(
         tmp_path,
         {
-            "index.html": '<a href="a/b.html#x">b</a><a href="#top" id="top">t</a>'
-            '<img src="data:image/png;base64,AAAA">',
-            "a/b.html": '<p id="x"><a href="../index.html">home</a><a href="c.json">c</a>',
+            "index.html": (
+                '<html lang="en"><title>Home</title><body>'
+                '<a href="a/b.html#x">b</a><a href="#top" id="top">t</a>'
+                '<img src="data:image/png;base64,AAAA" alt=""></body></html>'
+            ),
+            "a/b.html": (
+                '<html lang="en"><title>B</title><body>'
+                '<p id="x"><a href="../index.html">home</a><a href="c.json">c</a></p></body></html>'
+            ),
             "a/c.json": "{}",
         },
     )
@@ -200,13 +206,92 @@ def test_checker_reports_each_kind_of_problem(tmp_path: Path, index: str, expect
 
 
 def test_checker_reports_files_no_link_reaches(tmp_path: Path) -> None:
-    s = _site(tmp_path, {"index.html": "<p>home</p>", "lost.html": '<a href="index.html">h</a>'})
+    s = _site(
+        tmp_path,
+        {
+            "index.html": '<html lang="en"><title>Home</title><body><p>home</p></body></html>',
+            "lost.html": (
+                '<html lang="en"><title>Lost</title><body><a href="index.html">h</a></body></html>'
+            ),
+        },
+    )
     assert site.check(s).problems == ["lost.html: not reachable by links from index.html"]
 
 
 def test_checker_needs_an_index(tmp_path: Path) -> None:
     assert not site.check(tmp_path).ok
     assert main(["check-site", str(tmp_path)]) == 1
+
+
+# --- accessibility -----------------------------------------------------------
+
+_ACCESSIBLE_PAGE = (
+    '<html lang="en"><title>Home</title><body>'
+    '<h1><a href="b.html">home</a></h1>'
+    '<p lang="enm">Whan that Aprille</p>'
+    '<img src="data:image/png;base64,AAAA" alt="the General Prologue">'
+    '<button type="button">play</button>'
+    '<label for="name">Name</label><input id="name" type="text">'
+    "<h2>Section</h2><h3>Subsection</h3>"
+    "</body></html>"
+)
+
+
+def test_accessibility_clean_page_has_no_problems(tmp_path: Path) -> None:
+    s = _site(
+        tmp_path,
+        {
+            "index.html": _ACCESSIBLE_PAGE,
+            "b.html": '<html lang="en"><title>B</title><body><p>B page</p></body></html>',
+        },
+    )
+    assert site.check(s).problems == []
+
+
+@pytest.mark.parametrize(
+    ("bad", "expected"),
+    [
+        (
+            "<html><title>Home</title><body><p>x</p></body></html>",
+            "<html> has no lang attribute",
+        ),
+        (
+            '<html lang="en"><body><p>x</p></body></html>',
+            "missing <title>",
+        ),
+        (
+            '<html lang="en"><title>Home</title><body>'
+            '<div id="dup">1</div><div id="dup">2</div></body></html>',
+            "duplicate id",
+        ),
+        (
+            '<html lang="en"><title>Home</title><body><img src="a.png"></body></html>',
+            " has no alt",
+        ),
+        (
+            '<html lang="en"><title>Home</title><body><input type="text"></body></html>',
+            "has no accessible name",
+        ),
+        (
+            '<html lang="en"><title>Home</title><body>'
+            "<h1>One</h1><h3>skips a level</h3></body></html>",
+            "heading level skips from h1 to h3",
+        ),
+        (
+            '<html lang="en"><title>Home</title><body><a href="b.html"></a></body></html>',
+            "link has no text",
+        ),
+        (
+            '<html lang="en"><title>Home</title><body><div onclick="go()">go</div></body></html>',
+            "is not focusable",
+        ),
+    ],
+)
+def test_accessibility_checker_reports_each_rule(tmp_path: Path, bad: str, expected: str) -> None:
+    s = _site(tmp_path, {"index.html": bad})
+    result = site.check(s)
+    assert not result.ok
+    assert any(expected in p for p in result.problems), result.problems
 
 
 # --- writing ------------------------------------------------------------------------------------

@@ -68,7 +68,7 @@ def test_every_stanza_has_a_heading_and_every_line_its_letter(
     for unit in units:
         scheme = unit[0].scheme or SCHEMES[unit[0].form]
         head = re.search(
-            rf'<p class="stanza" id="stanza-{re.escape(unit[0].ref)}">.*?</p>', page
+            rf'<p class="stanza" id="stanza-{re.escape(unit[0].ref)}"[^>]*>.*?</p>', page
         ).group(0)
         assert f'aria-label="rhyme scheme {scheme}"' in head
         assert "".join(re.findall(r'<b class="rk-\w+" title="[^"]*">(\w)</b>', head)) == scheme
@@ -134,11 +134,12 @@ def test_the_forms_table_and_index(pages: dict[str, str]) -> None:
 def test_the_envoys_are_named(pages: dict[str, str]) -> None:
     short = pages["short.html"]
     for ref in ("Fort.73", "Ven.73", "Purse.22"):
-        assert re.search(
-            rf'id="stanza-{re.escape(ref)}"><span class="sname">\w+ stanza \d+: envoy<', short
-        )
+        head = rf'id="stanza-{re.escape(ref)}" lang="enm"><span class="sname">'
+        envoy = r"\w+ stanza \d+: envoy<"
+        assert re.search(head + envoy, short)
     assert ": envoy<" not in pages["tc1.html"]
-    assert 'id="stanza-Prov.5"><span class="sname">Prov stanza 2: tetrameter quatrain<' in short
+    prov = 'id="stanza-Prov.5" lang="enm"><span class="sname">Prov stanza 2: tetrameter quatrain<'
+    assert prov in short
 
 
 def test_each_line_keeps_the_tales_reading(pages: dict[str, str]) -> None:
