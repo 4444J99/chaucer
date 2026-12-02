@@ -2090,7 +2090,6 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
-<<<<<<< HEAD
 On 2026-12-02 the Monk's-stanza composer (#104) passed `ruff check .`, `ruff format --check .`,
 the full suite with `PYTHONPATH=src python3 -m pytest -q` on Python 3.11, and
 `PYTHONPATH=src python3 -m chaucer regenerate --check` (0 files differing after `chaucer
@@ -2101,7 +2100,7 @@ Monk's three slots in 72 lines of eight-line stanzas, 72/72 scanning, accepted b
 `corpus/rhyme/rhyme_index.json` by `compose.verify_template_rhymes`, and every stanza's line ends
 were checked against ababbcbc with the transcriber's rhyme key. No rhyme citation was checked
 against a printed volume beyond the committed corpus the index is built from.
-=======
+
 On 2026-12-02 the Second Priest's and the Haberdasher's full reconstructions (#103) passed
 `ruff check .`, `ruff format --check .`, the full suite (1387 tests) with
 `PYTHONPATH=src python3 -m pytest -q -n 8` on Python 3.11, and `chaucer regenerate --check` (0 files
@@ -2109,7 +2108,6 @@ differing). `chaucer reconstruct-full --tale` built each folder: 200/200 and 204
 `check-reconstruction` accepts both drafts, no line copies a corpus line, and no line fails any
 `validate-passage` criterion. The analogue details beyond the composition data's summaries were
 not checked against the printed editions; each tale's `choice` records that.
->>>>>>> origin/main
 
 On 2026-12-01 the Knight's Tale lexicon pass (#87: 21 entries; KnT 1643 -> 1687 of 2250, 137
 lines across the 27 texts, none lost) passed `ruff check .`, `ruff format --check .` and all
