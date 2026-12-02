@@ -2028,7 +2028,7 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 On 2026-12-02 the stress revision of the three full-length reconstructions (#102) passed
 `ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`
-(Python 3.11; 1325 tests before and after merging #97) and `chaucer regenerate --check` (0 files differing). Each couplet was checked line by
+(Python 3.11; 1376 tests after merging main up to #97) and `chaucer regenerate --check` (0 files differing). Each couplet was checked line by
 line for metre, stress, vocabulary, line length, verbatim copying, rhyme-pair attestation and IPA
 rhyme before `chaucer reconstruct-full --tale <id>` rebuilt the three folders. Each now reports 0
 failing lines: Yeoman 220, Plowman 202 and Carpenter 204 lines, with stress fit 1.0000. Every
