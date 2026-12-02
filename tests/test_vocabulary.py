@@ -200,9 +200,10 @@ def test_readme_figures(built):
         0.7659,
         1994,
     )
-    assert [by[t]["glossed_new_forms"] for t in ("gp", "knt", "mil")] == [524, 126, 9]
-    assert sum(by[t]["glossed_new_forms"] for t in ("gp", "knt", "mil")) == 659
-    assert all(t["glossed_new_forms"] == 0 for t in built["texts"][3:])
+    glossed = [t["glossed_new_forms"] for t in built["texts"]]
+    assert glossed[:7] == [796, 361, 64, 20, 0, 38, 12]  # gp, knt, mil, rv, ck, ml, wb
+    assert sum(glossed) == len(glossary.load_seed())  # every seed form is met somewhere
+    assert all(n <= 4 for n in glossed[7:])
     assert all(t["known_share"] > 0.86 for t in built["texts"][2:])
     assert (by["pars"]["new_forms"], by["pars"]["known_share"]) == (17, 0.968)
 

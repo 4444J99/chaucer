@@ -49,7 +49,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
 | Reconstruction scoreboard (every reconstructed line in the repository re-scored by the validation instrument; per pilgrim: lines, passing, failing by named reason; the ten weakest lines with their reasons; every line labelled a modern machine reconstruction) | `chaucer.scoreboard`, `docs/RECONSTRUCTION_SCOREBOARD.md` | implemented (page generated; a test keeps it current) |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key; a word panel with gloss, part of speech, senses, other lines, rhyme and scansion in the line, by mouse, touch or keyboard; report of unglossed words) | `chaucer.reader`, `chaucer.speech`, `corpus/reader/unglossed.tsv` | implemented (mechanical approximation) |
-| Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 75.18% of tokens) |
+| Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 85.92% of tokens; 661 glosses cited to Skeat's Glossarial Index) |
 | Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (71 entries over 24 tales; 10 pilgrims; every recorded uncertainty checked against pinned printed volumes) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV; Troilus Book I and the short poems read after the Tales) | `chaucer.vocabulary`, `corpus/vocabulary/`, `corpus/other/vocabulary/` | implemented (Ellesmere order committed; 27 texts) |
@@ -334,10 +334,11 @@ Each verse line shows:
   word in the line has a certain gloss (lines with any uncertain word show no gloss line and are
   counted; toggled on and off offline without network or script). It is a mechanical word gloss,
   not a free translation and not presented as a published translation. Across the 25 committed
-  texts, 1,170 of 17,397 lines (6.73%) carry a literal gloss line and 16,227 are omitted for an
-  uncertain word (for example: GP 51/860, KnT 270/2,250, Miller 76/746, Reeve 19/470, Cook 5/98,
-  Man of Law 48/1,190, Wife of Bath 97/1,264, Clerk 85/1,212, Merchant 87/1,228, Franklin 64/952,
-  Pardoner 41/682, Canon's Yeoman 43/928; full counts per text on `corpus/reader/index.html`);
+  texts, 4,847 of 17,397 lines (27.86%) carry a literal gloss line and 12,550 are omitted for an
+  uncertain word (for example: GP 184/860, KnT 660/2,250, Miller 223/746, Reeve 92/470, Cook
+  14/98, Man of Law 321/1,190, Wife of Bath 392/1,264, Clerk 411/1,212, Merchant 412/1,228,
+  Franklin 315/952, Pardoner 143/682, Canon's Yeoman 226/928; full counts per text on
+  `corpus/reader/index.html`);
 - the syllabified IPA from the transcriber, as spoken in the line, with an elided -e struck out;
 - a syllable pattern with one mark per counted syllable: `/` for the lexically stressed syllable
   of a longer word, `x` for its other syllables, and `·` for a monosyllable. Lexical stress comes
@@ -371,8 +372,8 @@ stop at a time, so Tab still moves through the page. Everything the panel shows 
 page (about 0.5-1 MB of data per long text): nothing is fetched.
 
 `corpus/reader/unglossed.tsv` lists every word form the pages show that the glossary does not
-gloss, most frequent first (form, tokens, lines, tokens per text, first line): 8,998 of the 9,657
-forms, 33,879 of 136,519 tokens. It is the worklist for the glossary seed. The index page gives
+gloss, most frequent first (form, tokens, lines, tokens per text, first line): 8,337 of the 9,657
+forms, 19,228 of 136,519 tokens. It is the worklist for the glossary seed. The index page gives
 the count per text and the totals.
 
 A phoneme key at the foot of each page lists every sound the page uses, with an articulatory
@@ -452,14 +453,33 @@ speech (left empty where the form serves more than one) and a modern English glo
 Middle English vocabulary that the compiler was sure of. Every other form is marked
 `needs verification` and has no gloss: nothing is guessed. A form with homographs in the corpus
 (*dede* "deed; dead", *heer* "hair; here", *rote* "root; rote (a stringed instrument)") lists
-every attested sense and leaves lemma and part of speech empty. The seed has 659 forms. They are
-6.82% of the 9,657 distinct forms but cover 75.18% of the 136,519 word tokens (GP 73.83%, KnT
-78.90%, Miller 77.24%, Reeve 71.38%, Cook 73.32%, Man of Law 71.52%, Wife of Bath 76.71%, Friar
-75.30%, Summoner 73.82%, Clerk 75.88%, Merchant 76.65%, Squire 75.96%, Franklin 76.43%, Physician
-73.74%, Pardoner 73.90%, Shipman 77.33%, Prioress 74.05%, Thopas 69.12%, Melibee link 74.39%, Monk
-72.72%, Nun's Priest 72.44%, Second Nun 73.64%, Canon's Yeoman 74.05%, Manciple 75.04%, Parson's
-Prologue 74.07%). The seed was not extended for Fragments III-X. The JSON and every page report
-these shares.
+every attested sense and leaves lemma and part of speech empty. The seed has 1,320 forms. They are
+13.67% of the 9,657 distinct forms but cover 85.92% of the 136,519 word tokens (GP 83.08%, KnT
+85.82%, Miller 85.78%, Reeve 83.44%, Cook 81.19%, Man of Law 85.10%, Wife of Bath 87.66%, Friar
+87.37%, Summoner 85.70%, Clerk 87.79%, Merchant 87.95%, Squire 85.94%, Franklin 87.82%, Physician
+87.14%, Pardoner 84.05%, Shipman 89.17%, Prioress 85.62%, Thopas 80.29%, Melibee link 85.44%, Monk
+84.12%, Nun's Priest 84.20%, Second Nun 85.44%, Canon's Yeoman 85.24%, Manciple 86.69%, Parson's
+Prologue 85.61%). The JSON and every page report these shares.
+
+The first 659 rows were compiled before a printed glossary was pinned and carry no source. The
+other 661, the unglossed forms worked down by token frequency, carry a fifth column, `source`,
+citing the entry of Skeat's Glossarial Index or Index of Proper Names (*The Complete Works of
+Geoffrey Chaucer*, vol. 6, 1894) each gloss was checked against: page, headword as the scan
+prints it, and the line of the pinned file, e.g. `Skeat 1894 vol. 6, Glossarial Index, p. 92,
+s.v. Fader (line 19816)`; a form whose senses come from several entries cites each, joined by
+` | `. `src/chaucer/data/glossary_sources.json` (module `chaucer.glossary_source`) pins the
+Internet Archive OCR text of the volume by URL and SHA-256, the line range of each index, and the
+running heads that fix each cited page. A page is given only where the scan settles it: a legible
+page number in the rising run of numbers, or an illegible one counted between legible heads with no
+head lost in between; where the scan lost a running head the citation gives the pages the line
+must lie on (`pp. 36-37`, 70 of the 800 citations). `corpus/printed/skeat-1894-vol6.txt` keeps the
+cited lines and those heads, so the tests check every citation without the network;
+`scripts/check_printed_sources.py` checks them against the full pinned file. Name glosses say who
+is named as the tale's text shows; the index confirms the name. 39 forms checked against the index
+and not settled by it (an entry the scan does not print legibly, or one that does not cover every
+sense the Tales use) stay unglossed and are listed with the reason in
+`src/chaucer/data/glossary_unsettled.tsv`. The glossary JSON gives each entry's `source` and the
+cited totals (`cited`), the printable pages a Source column, and `chaucer gloss` a `source:` line.
 
 - `corpus/glossary/glossary.json`: all entries, one per line, with occurrences and coverage.
 - `corpus/glossary/{gp,knt,mil,rv,ck,ml,wb,fr,sum,cl,mer,sq,fkl,phy,pard,shp,pri,th,mel,mk,npt,sn,cy,mcp,pars}.html`: a printable glossary per text (print stylesheet included),
@@ -529,19 +549,19 @@ the first text in the order that uses it. In the Ellesmere order:
 
 | # | Text | Tokens | Known from earlier texts | New forms | Glossed |
 |---|------|--------|--------------------------|-----------|---------|
-| 1 | General Prologue | 6,768 | 0.00% | 1,798 | 524 |
-| 2 | Knight's Tale | 17,437 | 76.59% | 1,994 | 126 |
-| 3 | Miller | 5,887 | 86.43% | 526 | 9 |
-| 4 | Reeve | 3,896 | 87.76% | 364 | 0 |
-| 6 | Man of Law | 9,162 | 88.65% | 705 | 0 |
-| 7 | Wife of Bath | 10,131 | 92.68% | 602 | 0 |
-| 10 | Clerk | 9,496 | 93.84% | 420 | 0 |
+| 1 | General Prologue | 6,768 | 0.00% | 1,798 | 796 |
+| 2 | Knight's Tale | 17,437 | 76.59% | 1,994 | 361 |
+| 3 | Miller | 5,887 | 86.43% | 526 | 64 |
+| 4 | Reeve | 3,896 | 87.76% | 364 | 20 |
+| 6 | Man of Law | 9,162 | 88.65% | 705 | 38 |
+| 7 | Wife of Bath | 10,131 | 92.68% | 602 | 12 |
+| 10 | Clerk | 9,496 | 93.84% | 420 | 4 |
 | 25 | Parson and Retraction | 563 | 96.80% | 17 | 0 |
 
 (every text is in `index.html`). From the Miller on, more than 86% of each text's tokens are forms
 met earlier, and its list is mostly names (*Nicholas*, *Absolon*, *Custance*, *Grisilde*) and
-words the seed does not gloss: the seed's 659 forms are all met by the end of the Miller's Tale
-(it was not extended for the later texts), so from the Reeve on no new form has a gloss yet. Adding seed rows and
+words the seed does not gloss: it was extended by token frequency over the whole corpus, so its
+forms are mostly met early and few of a late text's new forms have a gloss. Adding seed rows and
 rerunning `chaucer glossary` and `chaucer vocabulary` fills them in. Tests check that every row
 agrees with its glossary entry (count, lemma, part of speech, gloss, status, first line), that
 each corpus form is listed once under the first text that uses it, the ranking and totals, and the
@@ -2200,6 +2220,15 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-02 the cited glossary extension (#107: 661 seed glosses checked against Skeat's
+Glossarial Index, vol. 6, with 800 citations; token coverage 75.18% -> 85.92%) passed
+`ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`
+on Python 3.11, and `PYTHONPATH=src python3 -m chaucer regenerate --check` (0 files differing
+after `chaucer regenerate` rewrote the glossary, unglossed list, reader, vocabulary, course pages
+and `docs/STATUS.md`). `python3 scripts/check_printed_sources.py DIR`, with the six pinned files
+downloaded into DIR, reported every SHA-256 matching, 73 quotations and 68 checks as before, and
+all 800 glossary citations on their lines and pages.
 
 On 2026-12-02 pronunciation and vocabulary for Troilus Book I and the short poems (#106) passed
 `ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`

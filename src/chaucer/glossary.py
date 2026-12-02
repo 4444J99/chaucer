@@ -24,6 +24,7 @@ from typing import Any
 from urllib.parse import quote
 
 from .corpus import CorpusLine
+from .glossary_source import GlossarySourceError, parse_citations
 from .middle_english.phonology import WORD_RE, normalize
 
 SCHEMA = "chaucer.glossary/1"
@@ -45,18 +46,25 @@ class Gloss:
     lemma: str
     pos: str
     gloss: str
+    source: str = ""
 
 
 def parse_seed(text: str) -> dict[str, Gloss]:
-    """Parse ``form<TAB>lemma<TAB>pos<TAB>gloss`` rows; ``#`` rows are comments."""
+    """Parse ``form<TAB>lemma<TAB>pos<TAB>gloss[<TAB>source]`` rows; ``#`` rows are comments.
+
+    ``source`` cites the printed glossary entries the gloss was checked against
+    (:mod:`chaucer.glossary_source`); it may be empty or left off.
+    """
     seed: dict[str, Gloss] = {}
     for number, row in enumerate(text.splitlines(), start=1):
         if not row.strip() or row.startswith("#"):
             continue
         cells = row.split("\t")
-        if len(cells) != 4:
-            raise GlossaryError(f"row {number}: expected 4 tab-separated cells, got {len(cells)}")
-        form, lemma, pos, gloss = (c.strip() for c in cells)
+        if len(cells) not in (4, 5):
+            raise GlossaryError(
+                f"row {number}: expected 4 or 5 tab-separated cells, got {len(cells)}"
+            )
+        form, lemma, pos, gloss, source = (c.strip() for c in [*cells, ""][:5])
         if not form or normalize(form) != form:
             raise GlossaryError(f"row {number}: form {form!r} is not a normalised word form")
         if pos not in POS:
@@ -65,7 +73,11 @@ def parse_seed(text: str) -> dict[str, Gloss]:
             raise GlossaryError(f"row {number}: {form!r} has no gloss")
         if form in seed:
             raise GlossaryError(f"row {number}: {form!r} is listed twice")
-        seed[form] = Gloss(lemma, pos, gloss)
+        try:
+            parse_citations(source)
+        except GlossarySourceError as exc:
+            raise GlossaryError(f"row {number}: {exc}") from None
+        seed[form] = Gloss(lemma, pos, gloss, source)
     return seed
 
 
@@ -104,9 +116,15 @@ def build(texts: list[tuple[str, list[CorpusLine]]], seed: dict[str, Gloss]) -> 
     for form, entry in entries.items():
         g = seed.get(form)
         if g is None:
-            entry.update(status=UNVERIFIED, lemma=None, pos=None, gloss=None)
+            entry.update(status=UNVERIFIED, lemma=None, pos=None, gloss=None, source=None)
         else:
-            entry.update(status=SEEDED, lemma=g.lemma or None, pos=g.pos or None, gloss=g.gloss)
+            entry.update(
+                status=SEEDED,
+                lemma=g.lemma or None,
+                pos=g.pos or None,
+                gloss=g.gloss,
+                source=g.source or None,
+            )
     ordered = [entries[f] for f in sorted(entries)]
     return {
         "schema": SCHEMA,
@@ -115,6 +133,7 @@ def build(texts: list[tuple[str, list[CorpusLine]]], seed: dict[str, Gloss]) -> 
             "all": coverage(ordered),
             **{t: coverage(ordered, t) for t, _ in texts},
         },
+        "cited": coverage_cited(ordered),
         "unused_seed_forms": sorted(set(seed) - set(entries)),
         "entries": ordered,
     }
@@ -139,6 +158,15 @@ def coverage(entries: list[dict[str, Any]], text_id: str | None = None) -> dict[
         "tokens": tokens,
         "glossed_tokens": glossed_tokens,
         "token_share": round(glossed_tokens / tokens, 4) if tokens else None,
+    }
+
+
+def coverage_cited(entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Glossed forms whose gloss cites a printed glossary, and the tokens they cover."""
+    cited = [e for e in entries if e["status"] == SEEDED and e.get("source")]
+    return {
+        "forms": len(cited),
+        "tokens": sum(e["count"] for e in cited),
     }
 
 
@@ -200,7 +228,8 @@ def format_entry(entry: dict[str, Any], limit: int = 12) -> str:
     """Plain-text entry for the command line."""
     refs = [f"{o['text']}:{o['ref']}" for o in entry["occurrences"]]
     shown = ", ".join(refs[:limit]) + (f", ... ({len(refs)} lines)" if len(refs) > limit else "")
-    return f"{describe(entry)}\n  {entry['count']} occurrences: {shown}\n"
+    cited = "".join(f"  source: {c}\n" for c in (entry.get("source") or "").split(" | ") if c)
+    return f"{describe(entry)}\n{cited}  {entry['count']} occurrences: {shown}\n"
 
 
 _CSS = """
@@ -216,7 +245,7 @@ table{border-collapse:collapse;width:100%}
 th,td{padding:3px 6px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
 th{position:sticky;top:0;background:var(--bg)}
 td.f{font-weight:bold;white-space:nowrap}td.r{font-size:.8rem;color:var(--muted)}
-td.u{color:var(--warn);font-style:italic}.scroll{overflow-x:auto}
+td.u{color:var(--warn);font-style:italic}td.s{font-size:.8rem;color:var(--muted)}.scroll{overflow-x:auto}
 @media print{:root{--bg:#fff;--fg:#000;--muted:#444;--rule:#bbb;--accent:#000;--warn:#000}
 body{padding:0;font-size:10pt}th{position:static}tr{break-inside:avoid}a{color:#000}}
 """
@@ -236,12 +265,14 @@ def render_text_glossary(glossary: dict[str, Any], text_id: str, title: str) -> 
         f'<p class="muted">{cov["forms"]} word forms, {cov["tokens"]} tokens. Glossed: '
         f"{cov['glossed_forms']} forms ({cov['form_share']:.2%}) covering "
         f"{cov['glossed_tokens']} tokens ({cov['token_share']:.2%}). A form without a gloss is "
-        f"marked <i>{UNVERIFIED}</i>: it has not been glossed, and no guess is offered. Forms are "
+        f"marked <i>{UNVERIFIED}</i>: it has not been glossed, and no guess is offered. A gloss "
+        "with a source was checked against the printed glossary it cites (Skeat 1894, vol. 6: "
+        "page, headword, and the line of the pinned scan). Forms are "
         "normalised (lower case, medieval letters folded). "
         f'<a href="../reader/{esc(quote(text_id + ".html"), quote=True)}">'
         "Read the text aloud</a></p>",
         '<div class="scroll"><table><thead><tr><th>Form</th><th>Lemma</th><th>Part of speech</th>'
-        "<th>Gloss</th><th>Lines</th></tr></thead><tbody>",
+        "<th>Gloss</th><th>Source</th><th>Lines</th></tr></thead><tbody>",
     ]
     for e in glossary["entries"]:
         refs = [o["ref"] for o in e["occurrences"] if o["text"] == text_id]
@@ -251,9 +282,11 @@ def render_text_glossary(glossary: dict[str, Any], text_id: str, title: str) -> 
             cells = (
                 f"<td>{esc(e['lemma'] or '')}</td><td>{esc(e['pos'] or '')}</td>"
                 f"<td>{esc(e['gloss'])}</td>"
+                f'<td class="s">{"<br>".join(esc(c) for c in (e.get("source") or "").split(" | "))}'
+                "</td>"
             )
         else:
-            cells = f'<td></td><td></td><td class="u">{UNVERIFIED}</td>'
+            cells = f'<td></td><td></td><td class="u">{UNVERIFIED}</td><td></td>'
         parts.append(
             f'<tr><td class="f">{esc(e["form"])}</td>{cells}'
             f'<td class="r">{esc(", ".join(refs))}</td></tr>'
