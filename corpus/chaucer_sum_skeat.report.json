@@ -62,7 +62,7 @@
       ]
     },
     "final_e": {
-      "count": 89,
+      "count": 87,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -107,7 +107,6 @@
         "SumT.1981",
         "SumT.1985",
         "SumT.1986",
-        "SumT.1988",
         "SumT.1991",
         "SumT.1992",
         "SumT.2009",
@@ -153,8 +152,7 @@
         "SumT.2242",
         "SumT.2245",
         "SumT.2275",
-        "SumT.2284",
-        "SumT.2290"
+        "SumT.2284"
       ]
     },
     "headless": {
@@ -4683,31 +4681,11 @@
       "text": "And ber this word awey now, by thy feith,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'Touchinge' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Touchinge' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Touchinge",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1988",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Touchinge this thing, lo, what the wyse seith:"
     },
     {
@@ -9018,31 +8996,11 @@
       "text": "As wel as Euclide or [as] Ptholomee."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'Touchinge' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Touchinge' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Touchinge",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2290",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Touchinge this cherl, they seyde, subtiltee"
     },
     {
@@ -9112,13 +9070,13 @@
       "total": 44
     },
     {
-      "failed": 160,
+      "failed": 158,
       "first": "SumT.1709",
       "form": "heroic_couplet",
       "last": "SumT.2294",
       "part": "SumT",
-      "pass_rate": 0.727,
-      "passed": 426,
+      "pass_rate": 0.7304,
+      "passed": 428,
       "total": 586
     }
   ],
@@ -9128,13 +9086,13 @@
     "sha256": "28954211580035867d2530e0ce5c5c57360f22de7faeed21fe9aab0d9e838d64"
   },
   "summary": {
-    "failed": 172,
-    "failed_excluding_recognised": 171,
-    "pass_rate": 0.727,
-    "passed": 458,
+    "failed": 170,
+    "failed_excluding_recognised": 169,
+    "pass_rate": 0.7302,
+    "passed": 460,
     "recognised": 1,
     "total": 630,
-    "valid": 459,
-    "valid_rate": 0.7286
+    "valid": 461,
+    "valid_rate": 0.7317
   }
 }

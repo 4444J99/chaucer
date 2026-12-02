@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 210,
-    "passed": 668,
+    "failed": 205,
+    "passed": 673,
     "total": 878
   },
   "candidates": [
@@ -225,19 +225,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "MkP.3089",
-        "MkT.3277",
-        "MkT.3345"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "everichoon"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "MkT.3628",
         "MkT.3834",
         "MkT.3874"
@@ -311,19 +298,6 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "sone"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
-        "MkT.3285",
-        "MkT.3863",
-        "MkT.3883"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "conquerour"
     },
     {
       "broken": 1,
@@ -498,18 +472,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "MkT.3285",
-        "MkT.3339"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "sovereyn"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "MkT.3656",
         "MkT.3742"
       ],
@@ -529,9 +491,46 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "vengeaunce"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MkT.3358",
+        "MkT.3637"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "wende"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MkT.3356",
+        "MkT.3621"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "yonge"
+    },
+    {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
+        "MkP.3087",
+        "MkT.3198",
+        "MkT.3419"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "goddes"
     }
   ],
-  "candidates_considered": 488,
+  "candidates_considered": 479,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mk_skeat.txt"

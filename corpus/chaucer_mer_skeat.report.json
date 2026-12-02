@@ -133,7 +133,7 @@
       ]
     },
     "final_e": {
-      "count": 153,
+      "count": 152,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -262,7 +262,6 @@
         "MerT.2272",
         "MerT.2286",
         "MerT.2288",
-        "MerT.2289",
         "MerT.2295",
         "MerT.2302",
         "MerT.2311",
@@ -15991,33 +15990,11 @@
       "text": "I prey yow take the sentence of the man;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'mente' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'mente' unsounded",
-            "kind": "unsound_final_e",
-            "word": "mente",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.2289",
-      "syllables": 11,
+      "syllables": 10,
       "text": "He mente thus, that in sovereyn bontee"
     },
     {
@@ -18436,13 +18413,13 @@
       "total": 32
     },
     {
-      "failed": 361,
+      "failed": 360,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.6925,
-      "passed": 813,
+      "pass_rate": 0.6934,
+      "passed": 814,
       "total": 1174
     },
     {
@@ -18462,13 +18439,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 374,
-    "failed_excluding_recognised": 371,
-    "pass_rate": 0.6954,
-    "passed": 854,
+    "failed": 373,
+    "failed_excluding_recognised": 370,
+    "pass_rate": 0.6963,
+    "passed": 855,
     "recognised": 3,
     "total": 1228,
-    "valid": 857,
-    "valid_rate": 0.6979
+    "valid": 858,
+    "valid_rate": 0.6987
   }
 }

@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 70,
+      "count": 68,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -24,11 +24,9 @@
         "MkT.3226",
         "MkT.3244",
         "MkT.3251",
-        "MkT.3277",
         "MkT.3314",
         "MkT.3315",
         "MkT.3320",
-        "MkT.3345",
         "MkT.3350",
         "MkT.3356",
         "MkT.3365",
@@ -178,13 +176,12 @@
       ]
     },
     "lexicon": {
-      "count": 66,
+      "count": 63,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "MkP.3082",
         "MkP.3084",
-        "MkP.3089",
         "MkP.3119",
         "MkP.3150",
         "MkP.3161",
@@ -192,7 +189,6 @@
         "MkT.3240",
         "MkT.3266",
         "MkT.3278",
-        "MkT.3285",
         "MkT.3288",
         "MkT.3289",
         "MkT.3290",
@@ -202,7 +198,6 @@
         "MkT.3334",
         "MkT.3335",
         "MkT.3337",
-        "MkT.3339",
         "MkT.3357",
         "MkT.3359",
         "MkT.3378",
@@ -412,33 +407,11 @@
       "text": "She bringth me forth the grete clobbed staves,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'cryeth': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'cryeth': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "cryeth",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkP.3089",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And cryeth, \"slee the dogges everichoon,"
     },
     {
@@ -2978,34 +2951,14 @@
       "text": "And slow him-self, and eek his fo-men alle."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'princes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'princes'",
-            "kind": "syncope",
-            "word": "princes",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3277",
       "stanza": 13,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "This is to seyn, the princes everichoon,"
     },
     {
@@ -3119,36 +3072,14 @@
       "text": "If that it touche hir limmes or hir lyves."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Hercules': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Hercules': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Hercules",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3285",
       "stanza": 14,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Of Hercules the sovereyn conquerour"
     },
     {
@@ -4108,37 +4039,14 @@
       "text": "The vessel of the temple he with him ladde."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Babiloyne': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Babiloyne': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Babiloyne",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3339",
       "stanza": 20,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 10,
       "text": "At Babiloyne was his sovereyn see,"
     },
     {
@@ -4197,34 +4105,14 @@
       "text": "Amonges othere Daniel was oon,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'wysest'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'wysest'",
-            "kind": "syncope",
-            "word": "wysest",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3345",
       "stanza": 21,
       "stanza_line": 5,
-      "syllables": 11,
+      "syllables": 10,
       "text": "That was the wysest child of everichoon;"
     },
     {
@@ -14127,25 +14015,25 @@
   ],
   "parts": [
     {
-      "failed": 24,
+      "failed": 23,
       "first": "MkP.3079",
       "form": "heroic_couplet",
       "last": "MkP.3180",
       "part": "MkP",
-      "pass_rate": 0.7647,
-      "passed": 78,
+      "pass_rate": 0.7745,
+      "passed": 79,
       "total": 102
     },
     {
-      "failed": 186,
+      "failed": 182,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.7603,
-      "passed": 590,
+      "pass_rate": 0.7655,
+      "passed": 594,
       "stanzas": 97,
-      "stanzas_all_pass": 12,
+      "stanzas_all_pass": 13,
       "total": 776
     }
   ],
@@ -14155,13 +14043,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 210,
-    "failed_excluding_recognised": 210,
-    "pass_rate": 0.7608,
-    "passed": 668,
+    "failed": 205,
+    "failed_excluding_recognised": 205,
+    "pass_rate": 0.7665,
+    "passed": 673,
     "recognised": 0,
     "total": 878,
-    "valid": 668,
-    "valid_rate": 0.7608
+    "valid": 673,
+    "valid_rate": 0.7665
   }
 }

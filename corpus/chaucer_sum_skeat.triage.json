@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 172,
-    "passed": 458,
+    "failed": 170,
+    "passed": 460,
     "total": 630
   },
   "candidates": [
@@ -341,30 +341,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "SumT.1988",
-        "SumT.2290"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "touchinge"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "SumT.1988",
-        "SumT.2290"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "touchinge"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "SumP.1675",
         "SumT.2115"
       ],
@@ -372,20 +348,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "tyme"
-    },
-    {
-      "broken": 3,
-      "fixed": 4,
-      "fixed_refs": [
-        "SumT.1801",
-        "SumT.2023",
-        "SumT.2288",
-        "SumT.2290"
-      ],
-      "gain": 1,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "seyde"
     },
     {
       "broken": 0,
@@ -499,9 +461,42 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "holy"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SumT.2031"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "iuge"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SumT.2053"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "love"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SumT.1981"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "lye"
     }
   ],
-  "candidates_considered": 400,
+  "candidates_considered": 396,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sum_skeat.txt"

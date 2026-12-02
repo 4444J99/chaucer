@@ -7,13 +7,12 @@
       "refs": []
     },
     "elision": {
-      "count": 69,
+      "count": 68,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "GP.57",
         "GP.61",
-        "GP.67",
         "GP.107",
         "GP.110",
         "GP.130",
@@ -181,7 +180,7 @@
       ]
     },
     "lexicon": {
-      "count": 35,
+      "count": 34,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -190,7 +189,6 @@
         "GP.22",
         "GP.76",
         "GP.77",
-        "GP.96",
         "GP.120",
         "GP.196",
         "GP.215",
@@ -933,31 +931,11 @@
       "text": "Ageyn another hethen in Turkye:"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'sovereyn'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'sovereyn'",
-            "kind": "syncope",
-            "word": "sovereyn",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.67",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And evermore he hadde a sovereyn prys."
     },
     {
@@ -1310,31 +1288,11 @@
       "text": "He coude songes make and wel endyte,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuste': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuste': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuste",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.96",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Iuste and eek daunce, and wel purtreye and wryte,"
     },
     {
@@ -11090,13 +11048,13 @@
   ],
   "parts": [
     {
-      "failed": 184,
+      "failed": 182,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.786,
-      "passed": 676,
+      "pass_rate": 0.7884,
+      "passed": 678,
       "total": 860
     }
   ],
@@ -11106,13 +11064,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 184,
-    "failed_excluding_recognised": 182,
-    "pass_rate": 0.786,
-    "passed": 676,
+    "failed": 182,
+    "failed_excluding_recognised": 180,
+    "pass_rate": 0.7884,
+    "passed": 678,
     "recognised": 2,
     "total": 860,
-    "valid": 678,
-    "valid_rate": 0.7884
+    "valid": 680,
+    "valid_rate": 0.7907
   }
 }

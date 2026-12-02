@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 94,
+      "count": 91,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -48,7 +48,6 @@
         "MLT.374",
         "MLT.389",
         "MLT.423",
-        "MLT.429",
         "MLT.444",
         "MLT.453",
         "MLT.466",
@@ -64,7 +63,6 @@
         "MLT.591",
         "MLT.626",
         "MLT.675",
-        "MLT.678",
         "MLT.685",
         "MLT.692",
         "MLT.725",
@@ -94,7 +92,6 @@
         "MLT.1025",
         "MLT.1061",
         "MLT.1076",
-        "MLT.1089",
         "MLT.1113",
         "MLT.1130",
         "MLT.1138",
@@ -7680,34 +7677,14 @@
       "text": "For shortly for to tellen at o word,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'cristen'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'cristen'",
-            "kind": "syncope",
-            "word": "cristen",
-            "word_index": 4
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.429",
       "stanza": 43,
       "stanza_line": 2,
-      "syllables": 12,
+      "syllables": 11,
       "text": "The sowdan and the cristen everichone"
     },
     {
@@ -11563,8 +11540,7 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'ladies': the rules split a vowel sequence into two syllables",
-          "syncopate an unstressed syllable of 'Duchesses'"
+          "'ladies': the rules split a vowel sequence into two syllables"
         ],
         "recognised": false,
         "repairs": [
@@ -11575,14 +11551,6 @@
             "kind": "split_vowels",
             "word": "ladies",
             "word_index": 3
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Duchesses'",
-            "kind": "syncope",
-            "word": "Duchesses",
-            "word_index": 0
           }
         ]
       },
@@ -11590,12 +11558,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MLT.653",
       "stanza": 75,
       "stanza_line": 2,
-      "syllables": 13,
+      "syllables": 12,
       "text": "Duchesses, and ye ladies everichone,"
     },
     {
@@ -11998,34 +11966,14 @@
       "text": "Of this mervaille agast was al the prees;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'mased'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'mased'",
-            "kind": "syncope",
-            "word": "mased",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.678",
       "stanza": 78,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "As mased folk they stoden everichone,"
     },
     {
@@ -18857,34 +18805,14 @@
       "text": "But, as I gesse, Alla was nat so nyce"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'To' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'To' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "To",
-            "word_index": 0
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.1089",
       "stanza": 137,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "To him, that was of so sovereyn honour"
     },
     {
@@ -20688,15 +20616,15 @@
       "total": 35
     },
     {
-      "failed": 292,
+      "failed": 289,
       "first": "MLT.134",
       "form": "rhyme_royal",
       "last": "MLT.1162",
       "part": "MLT",
-      "pass_rate": 0.7162,
-      "passed": 737,
+      "pass_rate": 0.7191,
+      "passed": 740,
       "stanzas": 147,
-      "stanzas_all_pass": 11,
+      "stanzas_all_pass": 12,
       "total": 1029
     },
     {
@@ -20716,13 +20644,13 @@
     "sha256": "1f0b3c2594355e09ba96a84851268682bf2f0c6a1c366ea67eb6d9e24831491e"
   },
   "summary": {
-    "failed": 343,
-    "failed_excluding_recognised": 343,
-    "pass_rate": 0.7118,
-    "passed": 847,
+    "failed": 340,
+    "failed_excluding_recognised": 340,
+    "pass_rate": 0.7143,
+    "passed": 850,
     "recognised": 0,
     "total": 1190,
-    "valid": 847,
-    "valid_rate": 0.7118
+    "valid": 850,
+    "valid_rate": 0.7143
   }
 }

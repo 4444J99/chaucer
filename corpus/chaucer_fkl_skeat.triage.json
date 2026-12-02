@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 328,
-    "passed": 624,
+    "failed": 312,
+    "passed": 640,
     "total": 952
   },
   "candidates": [
@@ -242,20 +242,6 @@
     },
     {
       "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "FranT.1072",
-        "FranT.1310",
-        "FranT.1325",
-        "FranT.1552"
-      ],
-      "gain": 4,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "sovereyn"
-    },
-    {
-      "broken": 0,
       "fixed": 3,
       "fixed_refs": [
         "FranT.1067",
@@ -266,19 +252,6 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "seye"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "FranT.1113",
-        "FranT.1176",
-        "FranT.982"
-      ],
-      "gain": 3,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "knowe"
     },
     {
       "broken": 0,
@@ -305,19 +278,6 @@
       "in_failing_lines": 6,
       "variant": "no_final_e",
       "word": "save"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "FranT.1007",
-        "FranT.1037",
-        "FranT.982"
-      ],
-      "gain": 3,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "aurelie"
     },
     {
       "broken": 0,
@@ -359,44 +319,6 @@
       "word": "biheste"
     },
     {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "FranT.1049",
-        "FranT.1615",
-        "FranT.829"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "knowen"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "FranT.1138",
-        "FranT.1162",
-        "FranT.856"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "warisshed"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "FranT.1316",
-        "FranT.803"
-      ],
-      "gain": 2,
-      "in_failing_lines": 8,
-      "variant": "no_final_e",
-      "word": "telle"
-    },
-    {
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
@@ -408,6 +330,18 @@
       "in_failing_lines": 7,
       "variant": "syncope",
       "word": "rokkes"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranT.1316",
+        "FranT.803"
+      ],
+      "gain": 2,
+      "in_failing_lines": 7,
+      "variant": "no_final_e",
+      "word": "telle"
     },
     {
       "broken": 0,
@@ -425,13 +359,13 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "FranT.1007",
-        "FranT.1037"
+        "FranT.1113",
+        "FranT.1176"
       ],
       "gain": 2,
-      "in_failing_lines": 4,
+      "in_failing_lines": 5,
       "variant": "no_final_e",
-      "word": "aurelie"
+      "word": "knowe"
     },
     {
       "broken": 2,
@@ -521,18 +455,6 @@
       "word": "cleped"
     },
     {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "FranT.1611",
-        "FranT.803"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "coude"
-    },
-    {
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
@@ -544,9 +466,81 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "handes"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranT.1215",
+        "FranT.754"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "sire"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranT.1265",
+        "FranT.1602"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "apparence"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranT.934",
+        "FranT.946"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "biloved"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranT.1061",
+        "FranT.810"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "briteyne"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranP.723",
+        "FranP.724"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "colours"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranT.1611",
+        "FranT.803"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "coude"
     }
   ],
-  "candidates_considered": 680,
+  "candidates_considered": 660,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fkl_skeat.txt"

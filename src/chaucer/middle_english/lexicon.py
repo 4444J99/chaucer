@@ -154,6 +154,45 @@ DEFAULT_LEXICON: Lexicon = {
     # dist, le lavoit". "Ie-lou-sye" is four syllables with the -e, "Iu-pi-ter" three.
     "ielousye": LexEntry(ipa="dʒɛ.luː.ˈziː.ə", core=3, final_e=True),
     "iupiter": LexEntry(ipa="ˈdʒuː.pɪ.tər", core=3, final_e=False),
+    # Franklin's Tale pass (#105). Each entry below was checked against every verse line of all
+    # committed texts: it breaks no line that passed without it.
+    #
+    # Skeat, Notes, note to A.67: "_sovereyn prys_ (suv·rein priis), exceeding great renown."
+    # Two syllables, "sov-reyn"; GP.67 scans only so, and with it FranT.1072, 1310, 1325 and
+    # 1552. Skeat's text also prints "soverein" (A.2407), the same word. The spelling
+    # "soverayn" is not entered: read as two syllables it breaks NPT.4537.
+    "sovereyn": LexEntry(ipa="ˈsʊv.rɛin", core=2, final_e=False),
+    "soverein": LexEntry(ipa="ˈsʊv.rɛin", core=2, final_e=False),
+    # Skeat, Notes, note to F.982: "The _-ie_ in _Aurelie_ is slurred over; _know-e_ is
+    # dissyllabic." So "Au-re-lie" is two syllables with an elidable -e, as "glorie" above;
+    # F.982 scans only so, and with it F.1007 and F.1037.
+    "aurelie": LexEntry(ipa="au.ˈreː.ljə", core=2, final_e=True),
+    # Skeat's note to A.31, "_everichon_, for _ever-ich oon_" (entered above), covers his other
+    # spellings of the same word: "everichoon" (F.829, "as ye knowen everichoon") and
+    # "everichone" (B.429), three syllables before the -e.
+    "everichoon": LexEntry(ipa="ˈɛv.rɪ.tʃoːn", core=3, final_e=False),
+    "everichone": LexEntry(ipa="ˈɛv.rɪ.tʃɔː.nə", core=3, final_e=True),
+    # Final -e clipped, the clipped form printed in Skeat's own text, as "Lordings" (C.329)
+    # for "lordinges" above: Skeat prints "as touching daun Catoun" (B.4161) where the
+    # Franklin's Tale has "touchinge"; with no -e it mends F.1130 and F.1413 (and D.1988,
+    # D.2290).
+    "touchinge": LexEntry(ipa="ˈtuː.tʃɪŋg", core=2, final_e=False),
+    # Syncope of the participle -ed (§ 19, rule 2: "unless it is particularly convenient to
+    # clip them"). Skeat's footnote to B.2172 (Melibee) gives the clipped spelling: "Cp. Ln. be
+    # warisshed; Hl. warischt be."; his note there sends the reader to "F. 856, 1138, 1162",
+    # the three Franklin's Tale lines, which scan only with "wa-risshed" as two syllables.
+    "warisshed": LexEntry(ipa="ˈwa.rɪʃt", core=2, final_e=False),
+    # More of Skeat's I for J (see "ielousye" above). His note to F.1252 ("Ianus sit by the
+    # fyr"): "In the margin of E. is written--'Janus biceps'". His note to A.96 ("Iuste and
+    # eek daunce") translates "'Joust (in a tournament) and dance'". So "Ia-nus" and "Ius-te"
+    # begin with a consonant; each form mends the lines where it stands (A.96, 2486, 2604,
+    # 2720; F.1098, 1198, 1252).
+    "ianus": LexEntry(ipa="ˈdʒaː.nʊs", core=2, final_e=False),
+    "iuste": LexEntry(ipa="ˈdʒʊs.tə", core=1, final_e=True),
+    "iusten": LexEntry(ipa="ˈdʒʊs.tən", core=2, final_e=False),
+    "iustes": LexEntry(ipa="ˈdʒʊs.təs", core=2, final_e=False),
+    "iusteth": LexEntry(ipa="ˈdʒʊs.təθ", core=2, final_e=False),
+    "iusting": LexEntry(ipa="ˈdʒʊs.tɪŋg", core=2, final_e=False),
     # French loans with final stress, or clusters the rules would misread.
     "aprille": LexEntry(ipa="a.ˈprɪl.lə", core=2, final_e=True),
     "vertu": LexEntry(ipa="vɛr.ˈtyː", core=2, final_e=False),

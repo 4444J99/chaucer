@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 343,
-    "passed": 847,
+    "failed": 340,
+    "passed": 850,
     "total": 1190
   },
   "candidates": [
@@ -530,18 +530,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "MLT.429",
-        "MLT.678"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "everichone"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "MLT.471",
         "MLT.959"
       ],
@@ -549,9 +537,22 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "feste"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "MLE.1175",
+        "MLT.333",
+        "MLT.872"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "goddes"
     }
   ],
-  "candidates_considered": 744,
+  "candidates_considered": 741,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ml_skeat.txt"

@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 63,
+      "count": 62,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -50,7 +50,6 @@
         "NPT.4388",
         "NPT.4394",
         "NPT.4396",
-        "NPT.4399",
         "NPT.4425",
         "NPT.4434",
         "NPT.4439",
@@ -6704,31 +6703,11 @@
       "text": "He in a cronique saufly mighte it wryte,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'sovereyn'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'sovereyn'",
-            "kind": "syncope",
-            "word": "sovereyn",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4399",
-      "syllables": 11,
+      "syllables": 10,
       "text": "As for a sovereyn notabilitee."
     },
     {
@@ -10167,13 +10146,13 @@
       "total": 54
     },
     {
-      "failed": 178,
+      "failed": 177,
       "first": "NPT.4011",
       "form": "heroic_couplet",
       "last": "NPT.4636",
       "part": "NPT",
-      "pass_rate": 0.7157,
-      "passed": 448,
+      "pass_rate": 0.7173,
+      "passed": 449,
       "total": 626
     },
     {
@@ -10193,13 +10172,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 201,
-    "failed_excluding_recognised": 201,
-    "pass_rate": 0.7112,
-    "passed": 495,
+    "failed": 200,
+    "failed_excluding_recognised": 200,
+    "pass_rate": 0.7126,
+    "passed": 496,
     "recognised": 0,
     "total": 696,
-    "valid": 495,
-    "valid_rate": 0.7112
+    "valid": 496,
+    "valid_rate": 0.7126
   }
 }

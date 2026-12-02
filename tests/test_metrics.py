@@ -84,7 +84,7 @@ def test_counts_match_their_sources(built):
 
 def test_the_general_prologue_by_hand(built):
     m = built["by_text"]["gp"]["metrics"]
-    assert (m["regular"]["count"], m["regular"]["of"]) == (676, 860)
+    assert (m["regular"]["count"], m["regular"]["of"]) == (678, 860)
     assert m["headless"]["count"] == 2
     # GP.1 runs on; GP.858 is the last line of its part and is not counted
     assert m["enjambment"]["of"] == 859
@@ -96,23 +96,23 @@ def test_corpus_figures(built):
     assert (c["verse_lines"], c["rhyme_pairs"]) == (17397, 9031)
     values = {k: c["metrics"][k]["value"] for k in metrics.KEYS}
     assert values == {
-        "regular": 0.7374,
+        "regular": 0.74,
         "headless": 0.0006,
         "broken_backed": 0.0003,
         "feminine": 0.5581,
         "enjambment": 0.1549,
-        "elision": 0.5338,
+        "elision": 0.5339,
         "final_e": 0.0838,
         "rhyme_repetition": 0.3661,
         "rhyme_repetition_window": 0.0457,
         "identical_rhyme": 0.006,
     }
     s = c["spread"]
-    assert (s["regular"]["min"], s["regular"]["max"]) == (0.6555, 0.8542)
+    assert (s["regular"]["min"], s["regular"]["max"]) == (0.6723, 0.8542)
     assert (s["feminine"]["min"], s["feminine"]["max"]) == (0.4082, 0.6856)
     assert (s["enjambment"]["min"], s["enjambment"]["max"]) == (0.0855, 0.2473)
     by = built["by_text"]
-    assert by["fkl"]["metrics"]["regular"]["value"] == 0.6555
+    assert by["fkl"]["metrics"]["regular"]["value"] == 0.6723
     assert by["ck"]["metrics"]["feminine"]["value"] == 0.4082
     assert by["cl"]["metrics"]["feminine"]["value"] == 0.6856
     assert by["rv"]["metrics"]["enjambment"]["value"] == 0.0855
