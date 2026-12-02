@@ -527,11 +527,11 @@ def _analogue_sources(args: argparse.Namespace, catalogue, data) -> dict[str, st
     return compose_mod.analogue_sources(comp)
 
 
-def _tale_texts(args: argparse.Namespace, comp) -> dict:
+def _tale_texts(args: argparse.Namespace, comp) -> compose_mod.LazyTexts:
     """The committed corpus texts the tellers' surviving tales are cited in (``--corpus-dir``,
-    default the folder of ``--corpus``)."""
+    default the folder of ``--corpus``), each read only when the selected teller needs it."""
     folder = Path(args.corpus_dir) if args.corpus_dir else Path(args.corpus).parent
-    return compose_mod.load_texts(folder, compose_mod.tale_texts(comp))
+    return compose_mod.LazyTexts(folder, compose_mod.tale_texts(comp))
 
 
 def _meter_note(meter: dict | None, form: str) -> str:
