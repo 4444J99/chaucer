@@ -41,12 +41,15 @@ jobs:
         env:
           DAY: ${{ steps.day.outputs.date }}
         run: chaucer reconstruct --daily --date "$DAY" --min-pass-rate 1.0
-      - name: Regenerate the scoreboard and the status page
-        # The scoreboard re-scores every reconstruction file and docs/STATUS.md counts the runs;
-        # a test keeps each in step with the data.
+      - name: Regenerate every committed artefact
+        # A new daily folder changes docs/STATUS.md and docs/RECONSTRUCTION_SCOREBOARD.md, and
+        # the regenerate tests require every artefact to be committed and equal to a fresh build.
+        # Stage the folder and the rebuilt pages so the gate sees the tree the pull request will hold.
+        env:
+          DAY: ${{ steps.day.outputs.date }}
         run: |
-          chaucer scoreboard -o docs/RECONSTRUCTION_SCOREBOARD.md
-          chaucer status -o docs/STATUS.md
+          chaucer regenerate
+          git add -- "corpus/reconstructions/daily/$DAY" docs
       - name: Gate
         run: |
           ruff check .
@@ -70,7 +73,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add -- "$folder" docs/RECONSTRUCTION_SCOREBOARD.md docs/STATUS.md
+          git add -- "$folder" docs
           git commit -m "Daily machine reconstruction for $DAY"
           git push -u origin "$branch"
           {
