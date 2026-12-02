@@ -52,6 +52,21 @@ def test_link_check_rejects_network_loads_in_standalone_assets(tmp_path, name, c
     assert any("network" in problem for problem in site.check(tmp_path).problems)
 
 
+def test_link_check_allows_embedded_data_urls_in_standalone_styles(tmp_path):
+    (tmp_path / "index.html").write_text(
+        '<html lang="en"><head><title>x</title></head>'
+        '<body><a href="app.css">asset</a></body></html>',
+        "utf-8",
+    )
+    (tmp_path / "app.css").write_text(
+        'a{background:url(data:image/png;base64,AAAA)} b{background:url("DATA:image/gif,x")}',
+        "utf-8",
+    )
+    assert not any("network" in problem for problem in site.check(tmp_path).problems)
+    (tmp_path / "app.css").write_text("a{background:url(https://example.invalid/x.png)}", "utf-8")
+    assert any("network" in problem for problem in site.check(tmp_path).problems)
+
+
 def test_same_input_gives_the_same_bytes(built: Path) -> None:
     assert _files(built) == site.build(ROOT)
 

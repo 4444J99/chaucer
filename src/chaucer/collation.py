@@ -863,6 +863,9 @@ def filtered(report: dict[str, Any], ids: list[str]) -> dict[str, Any]:
     summary["by_kind"] = {
         kind: sum(u["kind"] == kind for u in out["units"]) for kind in KIND_LABELS
     }
+    summary["corpus_agrees"] = {
+        k: sum(1 for u in out["units"] if u["corpus_agrees"] == k) for k in (E, HG, NEITHER)
+    }
     for key in ("metre_differs", "rhyme_differs"):
         summary[key] = [ref for ref in summary[key] if any(x["ref"] == ref for x in out["lines"])]
     return out

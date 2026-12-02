@@ -103,7 +103,7 @@ OTHER_SOURCES = {
 _NETWORK_SCHEME = re.compile(r"^\s*(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)")
 _SCRIPT_NETWORK = re.compile(
     r"\bfetch\s*\(|XMLHttpRequest|\bWebSocket\b|\bEventSource\b|sendBeacon|importScripts"
-    r"|\bimport\s*\(|@import|url\(\s*['\"]?\s*(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)(?!\s*data:)"
+    r"|\bimport\s*\(|@import|url\(\s*['\"]?\s*(?!(?i:data):)(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)"
 )
 _URL_ATTRS = {"href", "src", "action", "data", "poster", "formaction", "cite", "background"}
 

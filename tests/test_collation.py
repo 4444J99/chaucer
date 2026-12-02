@@ -365,3 +365,19 @@ def test_cli_collate(tmp_path, capsys):
     filtered = json.loads(capsys.readouterr().out)
     assert filtered["summary"]["units"] == 4
     assert {unit["kind"] for unit in filtered["units"]} == {"line"}
+    agrees = filtered["summary"]["corpus_agrees"]
+    assert sum(agrees.values()) == filtered["summary"]["units"]
+    for witness, count in agrees.items():
+        assert count == sum(u["corpus_agrees"] == witness for u in filtered["units"])
+
+
+def test_filtered_report_recounts_agreement_for_partial_and_empty_selections(report):
+    partial = c.filtered(report, c.select(report, kind="line"))
+    assert partial["summary"]["units"] == len(partial["units"]) > 0
+    assert partial["summary"]["corpus_agrees"] == {
+        w: sum(u["corpus_agrees"] == w for u in partial["units"]) for w in (c.E, c.HG, c.NEITHER)
+    }
+    empty = c.filtered(report, [])
+    assert empty["units"] == [] and empty["lines"] == []
+    assert empty["summary"]["corpus_agrees"] == {c.E: 0, c.HG: 0, c.NEITHER: 0}
+    assert empty["summary"]["by_kind"] == dict.fromkeys(c.KIND_LABELS, 0)

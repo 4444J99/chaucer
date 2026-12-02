@@ -10,7 +10,7 @@
       ]
     },
     "elision": {
-      "count": 180,
+      "count": 181,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -33,6 +33,7 @@
         "KnT.1042",
         "KnT.1046",
         "KnT.1053",
+        "KnT.1060",
         "KnT.1065",
         "KnT.1075",
         "KnT.1086",
@@ -457,7 +458,7 @@
       ]
     },
     "lexicon": {
-      "count": 136,
+      "count": 135,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -478,7 +479,6 @@
         "KnT.1028",
         "KnT.1035",
         "KnT.1057",
-        "KnT.1060",
         "KnT.1070",
         "KnT.1084",
         "KnT.1088",
@@ -3345,22 +3345,20 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Ioynant': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "syncopate an unstressed syllable of 'evene'"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "lexicon",
+            "cause": "elision",
             "delta": -1,
-            "detail": "'Ioynant': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioynant",
-            "word_index": 2
+            "detail": "syncopate an unstressed syllable of 'evene'",
+            "kind": "syncope",
+            "word": "evene",
+            "word_index": 1
           }
         ]
       },

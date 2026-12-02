@@ -253,7 +253,7 @@ def profile_corpus(lines: list[CorpusLine], lexicon: Lexicon | None = None) -> C
         scan = scan_line(line.text, lexicon)
         syllables[scan.syllables] += 1
         passed += validate(scan, line.feet).ok
-        sounded += sum(1 for w in scan.words if w.final_e == PRONOUNCED)
+        sounded += sum(1 for w in scan.words if w.final_e in (PRONOUNCED, LINE_END))
         if line.feet == 5:
             stress_checks.append(stress_mod.check_scan(scan))
     pairs: set[frozenset[str]] = set()

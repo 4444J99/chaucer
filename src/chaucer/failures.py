@@ -448,17 +448,18 @@ def candidate_repairs(scan: Scansion, lexicon: Lexicon | None = None) -> list[Re
         a = analyze(w.word, lex)
         unsounded = w.final_e in (LINE_END, ELIDED_VOWEL, ELIDED_H)
         if unsounded and re.search(r"[^aeiou][iy]e$", norm) and a.core >= 2:
-            # Reading initial I as consonantal J may stop the preceding final -e from eliding;
-            # its one-syllable saving is then exactly cancelled in the line as a whole.
-            restores_previous_e = i > 0 and words[i - 1].final_e == ELIDED_VOWEL
-            out.append(Repair(GLIDE, i, w.word, 0 if restores_previous_e else -1))
+            out.append(Repair(GLIDE, i, w.word, -1))
         weak = _medial_weak(w.ipa, a.core)
         if a.core >= 2 and (weak or (i < last and _INFLECTION.search(norm))):
             out.append(Repair(SYNCOPE, i, w.word, -1))
         if any(c in _DIAERESIS for c in w.word):
             out.append(Repair(DIAERESIS, i, w.word, +1))
         if a.core >= 2 and _core_split(w.ipa, a.core):
-            out.append(Repair(SPLIT, i, w.word, -1))
+            # Reading Skeat's initial I as consonantal J also stops the preceding final -e from
+            # eliding before it, so the line as a whole gains back the syllable the repair saves.
+            initial_j = norm[:1] == "i" and norm[1:2] in "aeiou"
+            restores_previous_e = initial_j and i > 0 and words[i - 1].final_e == ELIDED_VOWEL
+            out.append(Repair(SPLIT, i, w.word, 0 if restores_previous_e else -1))
         elif _is_name(w.word, i):
             if w.syllables >= 3:
                 out.append(Repair(NAME, i, w.word, -1))

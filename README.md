@@ -1252,7 +1252,7 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 | Criterion | Score | Corpus baseline |
 |-----------|-------|-----------------|
 | `metre` | share of lines the existing scansion validator accepts | 0.786 |
-| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.3488 sounded -e per line |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.8442 sounded -e per line (line-final -e included) |
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
@@ -2232,6 +2232,20 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-02 a Claude cloud worker fixed, on #126's branch (Codex's fix for #118), the
+findings of Codex's and CodeRabbit's reviews of that PR: `profile_corpus` counts line-final -e in
+the corpus baseline of sounded -e per line, as the passage measurement does (GP baseline 0.8442);
+the neighbouring-final-e adjustment for Skeat's initial I read as J moved from the internal-glide
+repair (where it wrongly cancelled MkT.3584 `envye` and MkT.3593 `allye`) to the vowel-split
+repair it concerns (MLT.409 `Ioye`, KnT.1060 `Ioynant`); a filtered collation recounts
+`summary.corpus_agrees`, empty selections included; the site check no longer mistakes a `data:`
+URL in a linked stylesheet for a network load; the reader's arrow keys work while focus is on
+the open panel's Close button (checked in Chromium); and `scripts/build_gp_variants.py` checks
+each source role against its own pin and decodes a pinned ISO-8859-1 original as such. Each has a
+test; reports, reader pages, STATUS and the reconstruction validations were regenerated. Ran
+`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+`PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
 On 2026-12-02 all twenty-two Codex findings on merged PRs #26, #27, #31, #32, #45, #58, #63,
 #70, #71 and #75 (#118) were checked against current main. Findings already resolved by later

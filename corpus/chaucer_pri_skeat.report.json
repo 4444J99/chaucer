@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 15,
+      "count": 16,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -20,6 +20,7 @@
         "PrT.1698",
         "PrT.1741",
         "PrT.1755",
+        "PrT.1763",
         "PrT.1767",
         "PrT.1782",
         "PrT.1791",
@@ -66,7 +67,7 @@
       ]
     },
     "lexicon": {
-      "count": 16,
+      "count": 15,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -74,7 +75,6 @@
         "PrT.1693",
         "PrT.1749",
         "PrT.1760",
-        "PrT.1763",
         "PrT.1772",
         "PrT.1789",
         "PrT.1808",
@@ -2072,20 +2072,18 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "syncopate an unstressed syllable of 'Iewes'"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "lexicon",
+            "cause": "elision",
             "delta": -1,
-            "detail": "'Iewes': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
+            "detail": "syncopate an unstressed syllable of 'Iewes'",
+            "kind": "syncope",
             "word": "Iewes",
             "word_index": 3
           }

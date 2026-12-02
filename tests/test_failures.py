@@ -26,10 +26,28 @@ def test_zero_syllable_token_does_not_crash_hiatus_diagnosis():
     assert diagnosis is not None
 
 
-def test_initial_i_glide_accounts_for_restored_neighboring_final_e():
+def test_initial_i_as_j_accounts_for_restored_neighboring_final_e():
+    # MLT.409: reading Ioye as Joye saves a syllable but stops alle's -e from eliding.
     diagnosis = failures.diagnose("And welcometh hir with alle Ioye and blis.")
     assert diagnosis is not None
-    assert not any("glide" in item.lower() and "fix" in item.lower() for item in diagnosis.evidence)
+    assert not any("Ioye" in item for item in diagnosis.evidence)
+    # KnT.1060: the same with evene Ioynant.
+    diagnosis = failures.diagnose("And evene Ioynant to the gardin-wal")
+    assert diagnosis is not None
+    assert not any("Ioynant" in item for item in diagnosis.evidence)
+
+
+@pytest.mark.parametrize(
+    ("text", "word"),
+    [
+        ("Of which thyn owene liges hadde envye,", "envye"),  # MkT.3584
+        ("Thy brother sone, that was thy double allye,", "allye"),  # MkT.3593
+    ],
+)
+def test_internal_glide_after_an_elided_final_e_still_saves_a_syllable(text, word):
+    diagnosis = failures.diagnose(text)
+    assert diagnosis is not None
+    assert any(f"{word!r}: its i/y is a glide" in item for item in diagnosis.evidence)
 
 
 STEMS = (
@@ -253,26 +271,26 @@ EXPECTED_COUNTS = {
     },
     "knt": {
         "final_e": 209,
-        "elision": 180,
-        "lexicon": 136,
+        "elision": 181,
+        "lexicon": 135,
         "headless": 3,
         "broken_backed": 2,
         "variant": 0,
         "irregular": 27,
     },
     "mil": {
-        "final_e": 81,
+        "final_e": 82,
         "elision": 41,
-        "lexicon": 39,
+        "lexicon": 38,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
         "irregular": 5,
     },
     "rv": {
-        "final_e": 44,
+        "final_e": 45,
         "elision": 30,
-        "lexicon": 39,
+        "lexicon": 38,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
@@ -289,17 +307,17 @@ EXPECTED_COUNTS = {
     },
     "ml": {
         "final_e": 140,
-        "elision": 91,
-        "lexicon": 103,
+        "elision": 92,
+        "lexicon": 102,
         "headless": 0,
         "broken_backed": 0,
         "variant": 1,
         "irregular": 5,
     },
     "wb": {
-        "final_e": 212,
-        "elision": 100,
-        "lexicon": 77,
+        "final_e": 214,
+        "elision": 101,
+        "lexicon": 74,
         "headless": 1,
         "broken_backed": 1,
         "variant": 0,
@@ -333,9 +351,9 @@ EXPECTED_COUNTS = {
         "irregular": 3,
     },
     "mer": {
-        "final_e": 152,
+        "final_e": 153,
         "elision": 117,
-        "lexicon": 74,
+        "lexicon": 73,
         "headless": 2,
         "broken_backed": 1,
         "variant": 0,
@@ -388,11 +406,11 @@ EXPECTED_COUNTS = {
     },
     "pri": {
         "broken_backed": 0,
-        "elision": 15,
+        "elision": 16,
         "final_e": 14,
         "headless": 0,
         "irregular": 3,
-        "lexicon": 16,
+        "lexicon": 15,
         "variant": 0,
     },
     "th": {
@@ -415,8 +433,8 @@ EXPECTED_COUNTS = {
     },
     "mk": {
         "broken_backed": 0,
-        "elision": 66,
-        "final_e": 68,
+        "elision": 68,
+        "final_e": 66,
         "headless": 0,
         "irregular": 8,
         "lexicon": 63,

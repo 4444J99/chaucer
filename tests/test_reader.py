@@ -319,3 +319,13 @@ def test_render_text_escapes_literal_gloss_and_handles_custom_seed(tmp_path, cap
     page = (tmp_path / "sample.html").read_text("utf-8")
     assert page.count('<span class="mgloss">') == 1
     assert '<span class="mgloss">when that &amp; &lt;which&gt; you</span>' in page
+
+
+def test_arrow_keys_navigate_from_the_open_panels_close_button():
+    """Opening a word moves focus to Close; the arrow keys still move from the open word,
+    while Enter and Space on Close are left to the button itself."""
+    script = reader._SCRIPT
+    assert 'tip.querySelector(".close").focus();' in script
+    assert 'const onClose = e.target.closest && e.target.closest("#gloss .close");' in script
+    assert 'if (onClose && (e.key === "Enter" || e.key === " ")) return;' in script
+    assert "const w = onClose ? current :" in script

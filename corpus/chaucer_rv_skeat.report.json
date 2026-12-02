@@ -44,7 +44,7 @@
       ]
     },
     "final_e": {
-      "count": 44,
+      "count": 45,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -87,6 +87,7 @@
         "RvT.4203",
         "RvT.4252",
         "RvT.4255",
+        "RvT.4259",
         "RvT.4261",
         "RvT.4290",
         "RvT.4303",
@@ -114,7 +115,7 @@
       ]
     },
     "lexicon": {
-      "count": 39,
+      "count": 38,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -150,7 +151,6 @@
         "RvT.4207",
         "RvT.4228",
         "RvT.4232",
-        "RvT.4259",
         "RvT.4262",
         "RvT.4264",
         "RvT.4265",
@@ -5606,24 +5606,15 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
-          "leave the final -e of 'have' unsounded"
+          "leave the final -e of 'have' unsounded",
+          "syncopate an unstressed syllable of 'cropen'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iohn",
-            "word_index": 7
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -5631,6 +5622,14 @@
             "kind": "unsound_final_e",
             "word": "have",
             "word_index": 2
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'cropen'",
+            "kind": "syncope",
+            "word": "cropen",
+            "word_index": 3
           }
         ]
       },

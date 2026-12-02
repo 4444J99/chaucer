@@ -26,27 +26,42 @@ import sys
 
 vol4, vol5, riv, corpus_path, out = sys.argv[1:6]
 
-EXPECTED = {
-    vol4: "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
-    vol5: "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab",
-    riv: "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774",
-}
+# (role, path, pinned SHA-256, encoding of the pinned file).  A sequence, not a dict keyed on
+# the path, so each role is checked against its own pin even when two roles name one file.
+SOURCES = [
+    (
+        "Skeat vol. 4",
+        vol4,
+        "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+        "iso-8859-1",
+    ),
+    (
+        "Skeat vol. 5",
+        vol5,
+        "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab",
+        "iso-8859-1",
+    ),
+    ("Riverside", riv, "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774", "utf-8"),
+]
 
 
-def verify_source(path, expected):
+def verified_text(role, path, expected, encoding):
+    """The text of ``path`` if it is the pinned file or its lossless UTF-8 conversion."""
     with open(path, "rb") as source:
         raw = source.read()
-    candidates = {hashlib.sha256(raw).hexdigest()}
-    # The two Gutenberg inputs are documented as ISO-8859-1 files converted to UTF-8.  Recreate
-    # their archived bytes so either the pinned original or its lossless UTF-8 conversion works.
-    with contextlib.suppress(UnicodeDecodeError, UnicodeEncodeError):
-        candidates.add(hashlib.sha256(raw.decode("utf-8").encode("iso-8859-1")).hexdigest())
-    if expected not in candidates:
-        raise SystemExit(f"{path}: SHA-256 does not match the pinned source ({expected})")
+    if hashlib.sha256(raw).hexdigest() == expected:
+        return raw.decode(encoding)
+    # The two Gutenberg inputs are ISO-8859-1 files, documented as converted to UTF-8: recreate
+    # the archived bytes from the conversion and check those against the pin.
+    if encoding != "utf-8":
+        with contextlib.suppress(UnicodeDecodeError, UnicodeEncodeError):
+            text = raw.decode("utf-8")
+            if hashlib.sha256(text.encode(encoding)).hexdigest() == expected:
+                return text
+    raise SystemExit(f"{path}: SHA-256 does not match the pinned {role} source ({expected})")
 
 
-for source, digest in EXPECTED.items():
-    verify_source(source, digest)
+TEXTS = [verified_text(*source) for source in SOURCES]
 
 
 def squash(s):
@@ -58,10 +73,10 @@ def read(path):
         return fh.read()
 
 
-V4 = squash(read(vol4))
-V5 = squash(read(vol5))
+V4 = squash(TEXTS[0])
+V5 = squash(TEXTS[1])
 RIV = {}
-for row in read(riv).splitlines():
+for row in TEXTS[2].splitlines():
     m = re.match(r"^\s*(\d+)\s{2,}(\S.*?)\s*$", row)
     if m and int(m.group(1)) not in RIV:
         RIV[int(m.group(1))] = m.group(2)

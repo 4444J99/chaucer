@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 100,
+      "count": 101,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -36,6 +36,7 @@
         "WBP.264",
         "WBP.275",
         "WBP.288",
+        "WBP.303",
         "WBP.314",
         "WBP.316",
         "WBP.327",
@@ -116,7 +117,7 @@
       ]
     },
     "final_e": {
-      "count": 212,
+      "count": 214,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -192,6 +193,7 @@
         "WBP.350",
         "WBP.360",
         "WBP.364",
+        "WBP.365",
         "WBP.371",
         "WBP.372",
         "WBP.380",
@@ -275,6 +277,7 @@
         "WBT.904",
         "WBT.910",
         "WBT.925",
+        "WBT.926",
         "WBT.927",
         "WBT.929",
         "WBT.938",
@@ -367,7 +370,7 @@
       ]
     },
     "lexicon": {
-      "count": 77,
+      "count": 74,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -384,12 +387,10 @@
         "WBP.164",
         "WBP.191",
         "WBP.242",
-        "WBP.303",
         "WBP.305",
         "WBP.311",
         "WBP.312",
         "WBP.326",
-        "WBP.365",
         "WBP.383",
         "WBP.396",
         "WBP.406",
@@ -432,7 +433,6 @@
         "WBP.830",
         "WBP.847",
         "WBT.894",
-        "WBT.926",
         "WBT.943",
         "WBT.983",
         "WBT.1018",
@@ -5092,20 +5092,18 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Ianekyn': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "syncopate an unstressed syllable of 'Ianekyn'"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "lexicon",
+            "cause": "elision",
             "delta": -1,
-            "detail": "'Ianekyn': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
+            "detail": "syncopate an unstressed syllable of 'Ianekyn'",
+            "kind": "syncope",
             "word": "Ianekyn",
             "word_index": 5
           }
@@ -6118,24 +6116,15 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-          "leave the final -e of 'leve' unsounded"
+          "leave the final -e of 'leve' unsounded",
+          "leave the final -e of 'shorte' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 4
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -6143,6 +6132,14 @@
             "kind": "unsound_final_e",
             "word": "leve",
             "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'shorte' unsounded",
+            "kind": "unsound_final_e",
+            "word": "shorte",
+            "word_index": 5
           }
         ]
       },
@@ -14454,24 +14451,14 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'Iolynesse': Skeat's initial I for J is read by the rules as a vowel syllable",
-          "leave the final -e of 'Somme' unsounded"
+          "leave the final -e of 'Somme' unsounded",
+          "leave the final -e of 'somme' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolynesse': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolynesse",
-            "word_index": 5
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -14479,6 +14466,14 @@
             "kind": "unsound_final_e",
             "word": "Somme",
             "word_index": 0
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'somme' unsounded",
+            "kind": "unsound_final_e",
+            "word": "somme",
+            "word_index": 3
           }
         ]
       },
