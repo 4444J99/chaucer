@@ -14,6 +14,9 @@ reconstruction.
 
 ### Added
 
+- Pronunciation reports classify the rhyme-versus-vowel-rule conflicts by their disagreeing IPA
+  spans, with a heuristic label for each class; the cited `Iohn`/`John` spelling rule is used by
+  the scansion as well as the IPA throughout the corpus and raises Tales coverage to 79.39%.
 - Glossary seed extended to 85.92% of corpus tokens: 661 new glosses, each citing the entry of
   Skeat's Glossarial Index or Index of Proper Names (vol. 6, pinned by URL and SHA-256) it was
   checked against; glossary pages show a Source column, `chaucer gloss` a `source:` line, and the

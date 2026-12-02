@@ -55,7 +55,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV; Troilus Book I and the short poems read after the Tales) | `chaucer.vocabulary`, `corpus/vocabulary/`, `corpus/other/vocabulary/` | implemented (Ellesmere order committed; 27 texts) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 | Consistency suite (corpus, glossary, rhyme index and scansion reports agree; numbering continuous and as the headers cite it; no duplicate lines except Chaucer's listed refrains and repetitions) | `chaucer.consistency`, `src/chaucer/data/repeated_lines.json`, `corpus/glossary/unglossed.json` | implemented (no problems found in the committed data) |
-| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 79.16% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
+| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 79.39% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
 | Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one; a reader with each stanza's form and rhyme scheme marked from the rhyme index) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
@@ -406,7 +406,8 @@ English IPA transcription of every corpus line, London English of about 1400, by
 each citing its scholarly source. It writes to `corpus/ipa/`: one `<text>.tsv` per text (`ref`,
 `status`, `metre`, `ipa`, `text`), `conflicts.tsv` (every listed conflict with its reason),
 `pronunciation_report.json` (the rules, the sources, and the coverage and rule counts per text)
-and `report.md` (the coverage per tale and the rule table, readable on GitHub).
+and `report.md` (the coverage per tale, a sound-pair classification of every rhyme conflict,
+and the rule table, readable on GitHub).
 `chaucer pronounce --line TEXT` prints one line with the rules behind each word.
 
 The rules (`chaucer.pronunciation.RULES`) cover every decision the transcriber makes:
@@ -424,7 +425,8 @@ The rules (`chaucer.pronunciation.RULES`) cover every decision the transcriber m
   (the word joined to the next with `‿`), kept at the line end; in prose by the same elision
   rules, with no metre to test them;
 - **the lexicon** (syncope, French stress, homographs, clipped -e), whose entries name their own
-  authority.
+  authority; Skeat's `Iohn`/`John` spelling variant is read identically everywhere, not repaired
+  only where the name occurs in rhyme.
 
 Each rule cites one or more of Kökeritz's *Guide to Chaucer's Pronunciation*, Davis's "Language
 and Versification" in the *Riverside Chaucer*, Skeat's *Notes* (Introduction §§ 19-21), ten
@@ -438,11 +440,13 @@ drift apart. Lines where the rules conflict are listed, not guessed:
 - `final_e_vs_metre`: the verse line fails its metre and a medial final -e read the other way
   would move the count toward the target; those -e's are written `(ə)`;
 - `rhyme_vs_vowel_rules`: a rhyme pair ends in two different sounds under every reading of its
-  final -e (`foo` [oː] / `also` [ɔ]), so the rhyme and the spelling rules disagree;
+  final -e (`foo` [oː] / `also` [ɔ]), so the rhyme and the spelling rules disagree; the
+  generated report groups these lines by their smallest differing IPA spans, gives a reference-only
+  example and a heuristic label for the shape of each class (not a checked finding);
 - `no_rule`: a token with no vowel letter (`xx`, `c` as numerals), left as `⟨xx⟩`.
 
-Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,307 lines (79.16%) are
-covered, with no conflict; 2,776 lines have a final -e left open by the metre, 1,474 a rhyme the
+Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,352 lines (79.39%) are
+covered, with no conflict; 2,764 lines have a final -e left open by the metre, 1,425 a rhyme the
 vowel rules do not make, and 6 a token no rule reads. A verse line that fails its metre for
 another reason (headless, a lexicon gap) keeps its transcription and is marked `fail`. The
 per-text table is in [`corpus/ipa/report.md`](corpus/ipa/report.md). Limits: the spelling cannot
@@ -2228,6 +2232,22 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-02 the pronunciation conflict classification and `Iohn`/`John` spelling-variant rule
+(#108) passed `ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src
+python3 -m pytest -q` on Python 3.11, and `PYTHONPATH=src python3 -m chaucer regenerate --check`
+after `chaucer regenerate`. The pinned Skeat volume 4 SHA-256 matched; its pp. 97, 102 and
+117-125 were checked for the two spellings and the Reeve's-Tale rhymes. No formerly covered line
+became a conflict; Tales coverage rose from 15,307 to 15,341 of 19,337 lines (79.33%).
+
+On 2026-12-02 the review findings on #121 were fixed: the spelling variants now sit in the one
+lexicon used for scansion, word traces and rhyme endings (below any caller-supplied entry), so
+`Iohn` is one syllable in the metre verdict as in the IPA (RvT.4018 now passes; MilT.3501 no
+longer elides *seyde* before /dʒ/); the conflict-class reasons are labelled heuristic. Tales
+coverage is 15,352 of 19,337 lines (79.39%), 2,764 with a final -e left open; a new test checks
+that every line covered without the variant (15,307) is still covered. It passed `ruff check .`,
+`ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` on Python 3.11 and
+`chaucer regenerate --check`.
 
 On 2026-12-02 a follow-up to #107 glossed *lere* as a homograph ("learn; flesh, skin"): Thop.2047
 "his whyte lere" is the noun Skeat enters as "Lere, s. flesh, skin, B 2047" (801 citations now).
