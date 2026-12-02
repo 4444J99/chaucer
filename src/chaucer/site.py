@@ -974,23 +974,63 @@ def write(files: dict[str, bytes], out: Path | str) -> None:
 # ---------------------------------------------------------------------------
 
 
+# Tags that are natively focusable (keyboard stops) in HTML.
+_FOCUSABLE_TAGS = {"a", "button", "input", "select", "textarea", "details", "summary"}
+
+# Heading levels in order.
+_HEADING_TAGS = {f"h{n}" for n in range(1, 7)}
+
+# Event-handler attributes that make an element interactive.
+_HANDLER_ATTRS = {
+    "onclick",
+    "ondblclick",
+    "onmousedown",
+    "onmouseup",
+    "onmouseover",
+    "onmouseout",
+    "onkeydown",
+    "onkeyup",
+    "onkeypress",
+    "onfocus",
+    "onblur",
+    "onchange",
+    "onsubmit",
+}
+
+
 class _Collector(HTMLParser):
-    """Ids, URL attributes, and script and style text of one page."""
+    """Ids, URL attributes, script/style text, and accessibility markup of one page."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.ids: set[str] = set()
+        self.html_lang: str | None = None  # value of the <html> lang attribute
+        self.title: str = ""
+        self.ids: list[tuple[str, int]] = []  # (id, line)
+        self._id_set: set[str] = set()
         self.urls: list[tuple[str, str, str, int]] = []  # (tag, attr, value, line)
+        self.imgs: list[tuple[str | None, int]] = []  # (alt value or None, line)
+        self.controls: list[dict[str, Any]] = []  # form controls and buttons
+        self.labels: dict[str, int] = {}  # label "for" id -> line
+        self.handlers: list[tuple[str, str, int]] = []  # (tag, on* attribute, line)
+        self.headings: list[tuple[int, int]] = []  # (level, line)
+        self.anchors: list[dict[str, Any]] = []  # <a> tags with text and name hints
         self.code: list[tuple[str, int]] = []  # script/style text, attribute styles
         self._in: str | None = None
+        self._title_depth = 0
+        self._button_depth = 0
+        self._a_depth = 0
+        self._button_text = ""
+        self._a_text = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         line = self.getpos()[0]
+        attr = dict(attrs)
         for name, value in attrs:
             if value is None:
                 continue
             if name == "id" or (name == "name" and tag == "a"):
-                self.ids.add(value)
+                self.ids.append((value, line))
+                self._id_set.add(value)
             elif name in _URL_ATTRS:
                 self.urls.append((tag, name, value, line))
             elif name == "srcset":
@@ -999,20 +1039,164 @@ class _Collector(HTMLParser):
                         self.urls.append((tag, name, part.strip().split()[0], line))
             elif name == "style" or name.startswith("on"):
                 self.code.append((value, line))
+                if name.startswith("on"):
+                    self.handlers.append((tag, name, line))
+        if tag == "html":
+            self.html_lang = attr.get("lang")
+        if tag == "img":
+            self.imgs.append((attr.get("alt"), line))
+        if tag in ("input", "select", "textarea", "button"):
+            self.controls.append(
+                {
+                    "tag": tag,
+                    "line": line,
+                    "id": attr.get("id"),
+                    "aria-label": attr.get("aria-label"),
+                    "aria-labelledby": attr.get("aria-labelledby"),
+                    "title": attr.get("title"),
+                    "type": attr.get("type"),
+                    "value": attr.get("value"),
+                }
+            )
+        if tag == "label" and attr.get("for"):
+            self.labels[attr["for"]] = line
+        if tag == "title":
+            self._title_depth += 1
+        if tag == "button":
+            self._button_depth += 1
+            if self._button_depth == 1:
+                self._button_text = ""
+        if tag == "a":
+            self._a_depth += 1
+            if self._a_depth == 1:
+                self._a_text = ""
+                self.anchors.append(
+                    {
+                        "line": line,
+                        "href": attr.get("href"),
+                        "aria-label": attr.get("aria-label"),
+                        "aria-labelledby": attr.get("aria-labelledby"),
+                        "title": attr.get("title"),
+                    }
+                )
+        if tag in _HEADING_TAGS:
+            self.headings.append((int(tag[1]), line))
         if tag in ("script", "style"):
             self._in = tag
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.handle_starttag(tag, attrs)
+        if tag == "title":
+            self._title_depth = max(self._title_depth - 1, 0)
+        if tag == "button":
+            self._button_depth = max(self._button_depth - 1, 0)
+        if tag == "a":
+            self._a_depth = max(self._a_depth - 1, 0)
         self._in = None
-
-    def handle_endtag(self, tag: str) -> None:
-        if tag == self._in:
-            self._in = None
 
     def handle_data(self, data: str) -> None:
         if self._in:
             self.code.append((data, self.getpos()[0]))
+        if self._title_depth:
+            self.title += data
+        if self._button_depth:
+            self._button_text += data
+        if self._a_depth:
+            self._a_text += data
+            if self.anchors and self._a_depth == 1:
+                self.anchors[-1]["text"] = self._a_text
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == self._in:
+            self._in = None
+        if tag == "title":
+            self._title_depth = max(self._title_depth - 1, 0)
+        if tag == "button":
+            if self.controls and self.controls[-1]["tag"] == "button":
+                self.controls[-1]["text"] = self._button_text
+            self._button_depth = max(self._button_depth - 1, 0)
+        if tag == "a":
+            self._a_depth = max(self._a_depth - 1, 0)
+
+
+def _control_has_name(ctrl: dict[str, Any], ids: set[str], labels: dict[str, int]) -> bool:
+    """Whether a form control or button has an accessible name."""
+    if ctrl["aria-label"] and ctrl["aria-label"].strip():
+        return True
+    if ctrl["aria-labelledby"] and ctrl["aria-labelledby"].strip() in ids:
+        return True
+    if ctrl["title"] and ctrl["title"].strip():
+        return True
+    if ctrl["id"] and ctrl["id"] in labels:
+        return True
+    tag = ctrl["tag"]
+    button_named = tag == "button" and (ctrl.get("text") or "").strip()
+    input_named = (
+        tag == "input"
+        and ctrl["type"] in ("submit", "button", "reset", "image")
+        and (ctrl["value"] or "").strip()
+    )
+    return bool(button_named or input_named)
+
+
+def _check_accessibility(name: str, c: _Collector, problems: list[str]) -> None:
+    """Append one problem per accessibility rule the page breaks."""
+
+    def at(line: int, message: str) -> None:
+        problems.append(f"{name}:{line}: {message}")
+
+    # 1. Page language: <html> must carry a non-empty lang. Pages that mix
+    #    languages mark Middle English passages lang="enm" and keep the page
+    #    language on <html>.
+    if c.html_lang is None:
+        at(1, "<html> has no lang attribute")
+    elif not c.html_lang.strip():
+        at(1, "empty <html lang>")
+
+    # 2. Every page has a non-empty title.
+    if not c.title.strip():
+        at(1, "missing <title>")
+
+    # 3. No id is used twice on a page.
+    seen_ids: dict[str, int] = {}
+    for id_, line in c.ids:
+        if id_ in seen_ids:
+            at(line, f"duplicate id {id_!r}")
+        else:
+            seen_ids[id_] = line
+
+    # 4. Images carry alt text (a missing attribute; an empty alt is valid for decorative images).
+    for alt, line in c.imgs:
+        if alt is None:
+            at(line, " has no alt")
+
+    # 5. Form controls and buttons have an accessible name.
+    for ctrl in c.controls:
+        if _control_has_name(ctrl, c._id_set, c.labels):
+            continue
+        tag = ctrl["tag"]
+        extra = f" type={ctrl['type']!r}" if ctrl["type"] else ""
+        at(ctrl["line"], f"<{tag}{extra}> has no accessible name")
+
+    # 6. Heading levels are not skipped (h2 directly under h1, never h3).
+    previous_level: int | None = None
+    for level, line in c.headings:
+        if previous_level is not None and level > previous_level + 1:
+            at(line, f"heading level skips from h{previous_level} to h{level}")
+        previous_level = level
+
+    # 7. Links have text (or an explicit accessible name).
+    for anchor in c.anchors:
+        text = (anchor.get("text") or "").strip()
+        if text or anchor["aria-label"] or anchor["aria-labelledby"] or anchor["title"]:
+            continue
+        at(anchor["line"], "link has no text")
+
+    # 8. Interactive elements are focusable: an event handler on an element
+    #    that is not natively focusable locks keyboard users out.
+    for tag, _attribute, line in c.handlers:
+        if tag not in _FOCUSABLE_TAGS:
+            at(line, f"<{tag}> handles events but is not focusable")
 
 
 @dataclass
@@ -1086,7 +1270,7 @@ def check(site: Path | str) -> CheckResult:
                     problems.append(f"{where}: no such file {target}")
                     continue
             edges[name].add(target)
-            if frag and target in pages and frag not in pages[target].ids:
+            if frag and target in pages and frag not in pages[target]._id_set:
                 problems.append(f"{where}: no id {frag!r} in {target}")
         for text, line in c.code:
             m = _SCRIPT_NETWORK.search(text)
@@ -1094,6 +1278,7 @@ def check(site: Path | str) -> CheckResult:
                 problems.append(
                     f"{name}:{line}: script or style may load from the network ({m.group(0)!r})"
                 )
+        _check_accessibility(name, c, problems)
     seen = {"index.html"}
     todo = ["index.html"]
     while todo:

@@ -282,7 +282,7 @@ def test_reader_pages_carry_literal_gloss_toggle_notice_and_coverage():
     assert (
         "184 of 860 lines (21.40%) have every word glossed; 676 lines with an uncertain word" in gp
     )
-    assert '<div class="line ok" id="GP.1">' in gp
+    assert '<div class="line ok" id="GP.1" lang="enm">' in gp
     gp1_block = gp.split('id="GP.1"')[1].split("</div>")[0]
     assert 'class="mgloss"' not in gp1_block
     gp34_block = gp.split('id="GP.34"')[1].split("</div>")[0]

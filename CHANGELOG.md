@@ -83,6 +83,11 @@ reconstruction.
 - The three full-length machine reconstructions (Knight's Yeoman, Plowman, Carpenter) rewritten
   so that no line fails any `validate-passage` criterion, stress included; the scoreboard and
   status page show 0 failing lines for them.
+- `chaucer build-site` now also runs an accessibility check over every page (`chaucer check-site`
+  runs it alone): page language (`<html lang>`, Middle English passages marked `lang="enm"`),
+  title, duplicate ids, image alt text, accessible names on form controls and buttons, heading
+  levels, link text and focusable interactive elements, all counting toward the `0 problems`
+  total that the release checklist requires.
 
 ### Not decided
 

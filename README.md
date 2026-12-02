@@ -298,6 +298,14 @@ builds the site with the command, runs the checker on it, checks that a second b
 same bytes and that copied pages equal their committed sources, and runs the checker on small
 sites with one fault each.
 
+The build also ends with an accessibility check: every page must carry a non-empty `<html lang>`
+(Middle English passages are marked `lang="enm"` on the page language), a non-empty `<title>`, no
+duplicate `id`, an `alt` on every `img`, an accessible name on every form control and button, no
+skipped heading level, text on every link, and no event handler on an element that is not
+naturally focusable. Each rule counts one named problem toward the `0 problems` total, so
+`chaucer build-site` exits 1 until every page passes. It is not a full WCAG audit: contrast is not
+measured. `tests/test_site.py` covers each rule with a page that breaks it and a page that passes.
+
 ### Version, changelog and releases
 
 ```sh
@@ -2513,6 +2521,18 @@ re-fetched that day, so the Riverside lines were checked only for internal consi
 On 2026-12-01 the daily run (`reconstruct --daily`) passed both Ruff checks and all 439 tests
 locally with `PYTHONPATH=src python3 -m pytest -q`. The scheduled workflow itself has not run yet:
 it runs only from the default branch, so its first pull request is the check that it works.
+
+On 2026-12-02 the site accessibility check (#109) passed both Ruff checks, `ruff format --check`,
+the full suite (1497 tests) with `PYTHONPATH=src python3 -m pytest -q` on Python 3.11,
+`PYTHONPATH=src python3 -m chaucer regenerate --check` (0 files differing) and
+`chaucer build-site` (0 problems over 7,807 links). `chaucer.site.check` now reports, per page:
+missing or empty `<html lang>` (Middle English passages marked `lang="enm"`), missing `<title>`,
+duplicate `id`, `img` without `alt`, form controls and buttons without an accessible name, skipped
+heading levels, links without text, and interactive elements that are not focusable; each counts a
+named problem toward the `0 problems` total the release checklist requires. Every committed page
+passes, fixes went in the reader and course renderers, and `tests/test_site.py` covers each rule
+with a page that breaks it and a page that passes. It is not a full WCAG audit: contrast is not
+measured.
 
 ## Owner decisions open
 

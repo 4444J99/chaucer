@@ -909,7 +909,7 @@ def render_lesson(course: dict[str, Any], number: int, lexicon: Lexicon | None =
         scan = scan_line(row["text"], lex)
         mark = "&check;" if row["ok"] else "&times;"
         body.append(
-            f'<div class="line"><span class="ref">{esc(row["ref"])}</span>'
+            f'<div class="line" lang="enm"><span class="ref">{esc(row["ref"])}</span>'
             f'<span class="text">{line_html(row["text"], scan)}</span>'
             f'<span class="v {"ok" if row["ok"] else "bad"}">{row["syllables"]} {mark}</span>'
             f'<span class="ipa">{esc(row["ipa"])}</span></div>'
