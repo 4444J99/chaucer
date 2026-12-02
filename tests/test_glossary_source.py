@@ -94,7 +94,7 @@ def test_every_new_gloss_is_cited_and_coverage_reaches_85_percent(seed, built):
     assert all(r.count("\t") == 4 and r.split("\t")[4] for r in later)
     s = gs.summary(seed, gs.load_unsettled())
     assert s["cited"] == len(later) == 661
-    assert s["citations"] == len(gs.seed_citations(seed)) == 800
+    assert s["citations"] == len(gs.seed_citations(seed)) == 801
     cov = built["coverage"]["all"]
     assert cov["glossed_tokens"] / cov["tokens"] >= 0.85
     assert built["cited"] == {
@@ -117,6 +117,15 @@ def test_homographs_keep_lemma_and_part_of_speech_empty(built):
     assert lye["lemma"] is None and lye["pos"] is None
     assert all(s in lye["gloss"] for s in ("recline", "falsehood"))
     assert lye["source"].count(" | ") == 2  # one citation for each of Skeat's three entries
+
+
+def test_lere_lists_both_attested_senses(built):
+    # Thop.2047 "his whyte lere" is the noun (Skeat: "Lere, s. flesh, skin, B 2047"); elsewhere
+    # the Tales use the verb "learn"
+    lere = glossary.lookup(built, "lere")
+    assert lere["gloss"] == "learn; flesh, skin"
+    assert lere["lemma"] is None and lere["pos"] is None
+    assert "s.v. Lere (line 29023)" in lere["source"]
 
 
 def test_entries_pages_and_command_line_carry_the_source(built):

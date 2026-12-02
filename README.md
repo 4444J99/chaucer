@@ -472,7 +472,7 @@ Internet Archive OCR text of the volume by URL and SHA-256, the line range of ea
 running heads that fix each cited page. A page is given only where the scan settles it: a legible
 page number in the rising run of numbers, or an illegible one counted between legible heads with no
 head lost in between; where the scan lost a running head the citation gives the pages the line
-must lie on (`pp. 36-37`, 70 of the 800 citations). `corpus/printed/skeat-1894-vol6.txt` keeps the
+must lie on (`pp. 36-37`, 70 of the 801 citations). `corpus/printed/skeat-1894-vol6.txt` keeps the
 cited lines and those heads, so the tests check every citation without the network;
 `scripts/check_printed_sources.py` checks them against the full pinned file. Name glosses say who
 is named as the tale's text shows; the index confirms the name. 39 forms checked against the index
@@ -2220,6 +2220,13 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-02 a follow-up to #107 glossed *lere* as a homograph ("learn; flesh, skin"): Thop.2047
+"his whyte lere" is the noun Skeat enters as "Lere, s. flesh, skin, B 2047" (801 citations now).
+It passed `ruff check .`, `ruff format --check .`, the full suite with
+`PYTHONPATH=src python3 -m pytest -q` on Python 3.11, `PYTHONPATH=src python3 -m chaucer
+regenerate --check` (0 files differing after `chaucer regenerate`), and
+`python3 scripts/check_printed_sources.py DIR` (801 glossary citations on their lines and pages).
 
 On 2026-12-02 the cited glossary extension (#107: 661 seed glosses checked against Skeat's
 Glossarial Index, vol. 6, with 800 citations; token coverage 75.18% -> 85.92%) passed
