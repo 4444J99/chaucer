@@ -103,6 +103,7 @@ def _cmd_failure_causes(args: argparse.Namespace) -> int:
         )
         return 2
     texts: dict[str, Any] = {}
+    basenames = [Path(name).name for name in args.paths]
     for name in args.paths:
         try:
             report = corpus_mod.ingest_file(Path(name), lexicon)
@@ -126,7 +127,9 @@ def _cmd_failure_causes(args: argparse.Namespace) -> int:
             for c, entry in sorted(report["causes"].items(), key=lambda kv: _cause_order(kv[0]))
             if not args.cause or c == args.cause
         }
-        texts[report["source"]["file"]] = {"summary": report["summary"], "causes": causes}
+        basename = Path(name).name
+        key = str(Path(name)) if basenames.count(basename) > 1 else basename
+        texts[key] = {"summary": report["summary"], "causes": causes}
     if args.format == "json":
         sys.stdout.write(json.dumps(texts, indent=2, ensure_ascii=False) + "\n")
         return 0
@@ -478,13 +481,12 @@ def _cmd_collate(args: argparse.Namespace) -> int:
         path = Path(args.corpus)
         lines = corpus_mod.parse_corpus(path.read_bytes(), path.stem)
         report = collation_mod.build(lines, lexicon=_load_lexicon(args.lexicon))
-        if args.format != "text" and (args.ref or args.kind):
-            raise ValueError("--ref and --kind select units for text output only")
         ids = collation_mod.select(report, args.ref, args.kind)
+        selected_report = collation_mod.filtered(report, ids)
         if args.format == "json":
-            rendered = collation_mod.dumps(report)
+            rendered = collation_mod.dumps(selected_report)
         elif args.format == "html":
-            rendered = collation_mod.render_html(report, reader_mod.CSS, "gp.html")
+            rendered = collation_mod.render_html(selected_report, reader_mod.CSS, "gp.html")
         else:
             rendered = collation_mod.format_text(report, ids)
         _write(rendered, args.output)
@@ -558,6 +560,8 @@ def _cmd_reconstruct_tale(args: argparse.Namespace) -> int:
                 raise reconstruct_mod.ReconstructionError(
                     f"{made_on} is {slot.id}, not a slot of {pilgrim}"
                 )
+            if slot_id is not None and slot_id != slot.id:
+                raise reconstruct_mod.ReconstructionError(f"{made_on} is {slot.id}, not {slot_id}")
             pilgrim, slot_id = slot.teller.key, slot.id
         if pilgrim is None:
             raise reconstruct_mod.ReconstructionError("give --pilgrim or --date")
@@ -1205,7 +1209,10 @@ def _cmd_metrical_profile(args: argparse.Namespace) -> int:
     m = profile["corpus"]["metrics"]
     print(
         f"{len(profile['texts'])} texts, {profile['corpus']['verse_lines']} verse lines: "
-        + ", ".join(f"{k} {100 * m[k]['value']:.2f}%" for k in metrics_mod.KEYS),
+        + ", ".join(
+            f"{k} {100 * value:.2f}%" if (value := m[k]["value"]) is not None else f"{k} n/a"
+            for k in metrics_mod.KEYS
+        ),
         file=sys.stderr,
     )
     return 0
@@ -1217,8 +1224,13 @@ def _pronunciation(paths: list[str], lexicon: str | None) -> dict:
         path = Path(p)
         stem = reader_mod.SHORT_NAMES.get(path.stem, path.stem)
         data = path.read_bytes()
-        verse = corpus_mod.parse_corpus(data, path.stem)
         prose = corpus_mod.parse_prose(data, path.stem)
+        try:
+            verse = corpus_mod.parse_corpus(data, path.stem)
+        except corpus_mod.CorpusError as exc:
+            if not prose or "no verse lines" not in str(exc):
+                raise
+            verse = []
         texts.append((stem, reader_mod.TITLES.get(path.stem, path.stem), verse, prose, data))
     return pronunciation_mod.build(texts, _load_lexicon(lexicon))
 
@@ -1248,6 +1260,10 @@ def _cmd_pronounce(args: argparse.Namespace) -> int:
             return 0
         out = Path(args.output)
         out.mkdir(parents=True, exist_ok=True)
+        if "conflicts" in built["lines"]:
+            raise pronunciation_mod.PronunciationError(
+                "text id 'conflicts' is reserved for the conflict table"
+            )
         for text_id, lines in built["lines"].items():
             (out / f"{text_id}.tsv").write_text(pronunciation_mod.text_tsv(text_id, lines), "utf-8")
         (out / "conflicts.tsv").write_text(pronunciation_mod.conflicts_tsv(built["lines"]), "utf-8")

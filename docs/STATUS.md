@@ -62,7 +62,7 @@ Lines and pass counts are verse only. 1,940 prose lines are in the corpus but no
 | The Prioress's Prologue and Tale | 0 | 15 | 14 | 0 | 3 | 16 | 0 |
 | The Prologue to Sir Thopas and Sir Thopas | 0 | 10 | 12 | 0 | 6 | 12 | 0 |
 | The Prologue to Melibee and the Tale of Melibee | 0 | 5 | 0 | 0 | 0 | 2 | 0 |
-| The Monk's Prologue and Tale | 0 | 68 | 66 | 0 | 8 | 63 | 0 |
+| The Monk's Prologue and Tale | 0 | 66 | 68 | 0 | 8 | 63 | 0 |
 | The Nun's Priest's Prologue, Tale and Epilogue | 0 | 62 | 77 | 0 | 12 | 49 | 0 |
 | The Second Nun's Prologue and Tale | 0 | 52 | 48 | 0 | 6 | 45 | 0 |
 | The Canon's Yeoman's Prologue and Tale | 1 | 70 | 103 | 0 | 13 | 41 | 0 |

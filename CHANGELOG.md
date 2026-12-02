@@ -14,6 +14,10 @@ reconstruction.
 
 ### Added
 
+- Commands and generated pages now reject colliding outputs and conflicting selectors, preserve
+  filtered and excerpted scholarly data, measure final -e and reconstruction support accurately,
+  handle short/prose/custom inputs, and enforce the static site's offline guarantee in linked
+  scripts and styles; the variants rebuild also verifies every pinned input checksum.
 - Pronunciation reports classify the rhyme-versus-vowel-rule conflicts by their disagreeing IPA
   spans, with a heuristic label for each class; the cited `Iohn`/`John` spelling rule is used by
   the scansion as well as the IPA throughout the corpus and raises Tales coverage to 79.39%.

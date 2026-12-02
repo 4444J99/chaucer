@@ -19,6 +19,19 @@ from chaucer.variants import load_variants
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "corpus"
+
+
+def test_zero_syllable_token_does_not_crash_hiatus_diagnosis():
+    diagnosis = failures.diagnose("St. Anne")
+    assert diagnosis is not None
+
+
+def test_initial_i_glide_accounts_for_restored_neighboring_final_e():
+    diagnosis = failures.diagnose("And welcometh hir with alle Ioye and blis.")
+    assert diagnosis is not None
+    assert not any("glide" in item.lower() and "fix" in item.lower() for item in diagnosis.evidence)
+
+
 STEMS = (
     "gp",
     "knt",
@@ -402,8 +415,8 @@ EXPECTED_COUNTS = {
     },
     "mk": {
         "broken_backed": 0,
-        "elision": 68,
-        "final_e": 66,
+        "elision": 66,
+        "final_e": 68,
         "headless": 0,
         "irregular": 8,
         "lexicon": 63,

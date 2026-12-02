@@ -347,7 +347,7 @@ def _final_e(passage: list[CorpusLine], profile: CorpusProfile, lexicon: Lexicon
         _ratio(consistent, consistent + len(contrary)),
         {
             "status_counts": {s: status[s] for s in FINAL_E_STATUSES},
-            "sounded_e_per_line": _ratio(status[PRONOUNCED], len(passage)),
+            "sounded_e_per_line": _ratio(status[PRONOUNCED] + status[LINE_END], len(passage)),
             "consistent_tokens": consistent,
             "contrary_tokens": contrary,
             "no_corpus_evidence": sorted(no_evidence),

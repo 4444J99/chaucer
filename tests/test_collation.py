@@ -361,6 +361,7 @@ def test_cli_collate(tmp_path, capsys):
     assert page.read_text("utf-8").startswith("<!doctype html>")
     assert main(["collate", "--ref", "GP.9999"]) == 2
     assert "no line" in capsys.readouterr().err
-    # a filter that the JSON or HTML output would not apply is refused, not ignored
-    assert main(["collate", "--kind", "line", "--format", "json"]) == 2
-    assert "text output only" in capsys.readouterr().err
+    assert main(["collate", "--kind", "line", "--format", "json"]) == 0
+    filtered = json.loads(capsys.readouterr().out)
+    assert filtered["summary"]["units"] == 4
+    assert {unit["kind"] for unit in filtered["units"]} == {"line"}

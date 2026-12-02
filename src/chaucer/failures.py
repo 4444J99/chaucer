@@ -437,8 +437,10 @@ def candidate_repairs(scan: Scansion, lexicon: Lexicon | None = None) -> list[Re
             ends_vowel = w.ipa.rstrip("ː")[-1:] in _VOWELS_IPA
             if w.syllables == 1:
                 elides = norm in ELIDING_MONOSYLLABLES
-            else:
+            elif stresses[i]:
                 elides = stresses[i][-1] is False and not w.ipa.endswith(_DIPHTHONG_GLIDES)
+            else:
+                elides = False
             if ends_vowel and elides:
                 out.append(Repair(HIATUS, i, w.word, -1))
         if norm in lex:
@@ -446,7 +448,10 @@ def candidate_repairs(scan: Scansion, lexicon: Lexicon | None = None) -> list[Re
         a = analyze(w.word, lex)
         unsounded = w.final_e in (LINE_END, ELIDED_VOWEL, ELIDED_H)
         if unsounded and re.search(r"[^aeiou][iy]e$", norm) and a.core >= 2:
-            out.append(Repair(GLIDE, i, w.word, -1))
+            # Reading initial I as consonantal J may stop the preceding final -e from eliding;
+            # its one-syllable saving is then exactly cancelled in the line as a whole.
+            restores_previous_e = i > 0 and words[i - 1].final_e == ELIDED_VOWEL
+            out.append(Repair(GLIDE, i, w.word, 0 if restores_previous_e else -1))
         weak = _medial_weak(w.ipa, a.core)
         if a.core >= 2 and (weak or (i < last and _INFLECTION.search(norm))):
             out.append(Repair(SYNCOPE, i, w.word, -1))

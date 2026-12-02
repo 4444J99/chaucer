@@ -2233,6 +2233,15 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-02 all twenty-two Codex findings on merged PRs #26, #27, #31, #32, #45, #58, #63,
+#70, #71 and #75 (#118) were checked against current main. Findings already resolved by later
+reader, speech, pronunciation and collation work were retained and covered by their regression
+tests; the remaining issues were fixed with tests for source hashes, selector and output
+collisions, final-e and reconstruction measurements, failure diagnosis, short and prose corpora,
+collation filters and excerpt rhyme alignment, keyboard focus, repository-root data loading, and
+offline standalone assets. The branch passed `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q`, and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
 On 2026-12-02 the twelve unaddressed Codex findings on merged PRs #76, #77, #82, #98, #99, #115
 and #116 (#119) were checked against main: eleven were fixed with tests (consistency, course,
 scoreboard, daily workflow, reconstruction text loading, vocabulary paths, regenerate) and the

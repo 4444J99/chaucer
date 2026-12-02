@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 68,
+      "count": 66,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -52,8 +52,6 @@
         "MkT.3570",
         "MkT.3574",
         "MkT.3583",
-        "MkT.3584",
-        "MkT.3593",
         "MkT.3597",
         "MkT.3602",
         "MkT.3622",
@@ -82,7 +80,7 @@
       ]
     },
     "final_e": {
-      "count": 66,
+      "count": 68,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -124,6 +122,8 @@
         "MkT.3568",
         "MkT.3569",
         "MkT.3571",
+        "MkT.3584",
+        "MkT.3593",
         "MkT.3604",
         "MkT.3615",
         "MkT.3621",
@@ -8024,21 +8024,21 @@
     {
       "cause": {
         "alternatives": [
-          "final_e"
+          "elision"
         ],
-        "cause": "elision",
+        "cause": "final_e",
         "evidence": [
-          "'envye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+          "leave the final -e of 'owene' unsounded"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "elision",
+            "cause": "final_e",
             "delta": -1,
-            "detail": "'envye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "envye",
-            "word_index": 6
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 3
           }
         ]
       },
@@ -8189,21 +8189,21 @@
     {
       "cause": {
         "alternatives": [
-          "final_e"
+          "elision"
         ],
-        "cause": "elision",
+        "cause": "final_e",
         "evidence": [
-          "'allye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+          "leave the final -e of 'sone' unsounded"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "elision",
+            "cause": "final_e",
             "delta": -1,
-            "detail": "'allye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "allye",
-            "word_index": 7
+            "detail": "leave the final -e of 'sone' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sone",
+            "word_index": 2
           }
         ]
       },

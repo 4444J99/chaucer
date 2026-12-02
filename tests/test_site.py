@@ -38,6 +38,20 @@ def test_link_check_passes_on_the_built_site(built: Path) -> None:
     assert main(["check-site", str(built)]) == 0
 
 
+@pytest.mark.parametrize(
+    ("name", "content"),
+    [("app.js", 'fetch("https://example.invalid/data")'), ("app.css", '@import "https://x";')],
+)
+def test_link_check_rejects_network_loads_in_standalone_assets(tmp_path, name, content):
+    (tmp_path / "index.html").write_text(
+        f'<html lang="en"><head><title>x</title></head>'
+        f'<body><a href="{name}">asset</a></body></html>',
+        "utf-8",
+    )
+    (tmp_path / name).write_text(content, "utf-8")
+    assert any("network" in problem for problem in site.check(tmp_path).problems)
+
+
 def test_same_input_gives_the_same_bytes(built: Path) -> None:
     assert _files(built) == site.build(ROOT)
 

@@ -696,9 +696,21 @@ def build(
     if unwitnessed := [r for r in by_ref if r not in refs]:
         raise CollationError(f"corpus lines neither witness accounts for: {unwitnessed}")
     partner: dict[str, CorpusLine] = {}
-    for first, second in rhyme_pairs(corpus_lines):
-        partner[first.ref] = second
-        partner[second.ref] = first
+    # GP couplets are fixed by their original line numbers.  Pairing from the beginning of an
+    # excerpt would shift every couplet when the excerpt starts on its second line.
+    if excerpt:
+        for line in corpus_lines:
+            prefix, _, raw_number = line.ref.rpartition(".")
+            if not raw_number.isdigit():
+                continue
+            number = int(raw_number)
+            mate = f"{prefix}.{number + (1 if number % 2 else -1)}"
+            if mate in by_ref:
+                partner[line.ref] = by_ref[mate]
+    else:
+        for first, second in rhyme_pairs(corpus_lines):
+            partner[first.ref] = second
+            partner[second.ref] = first
 
     lines_out: list[dict[str, Any]] = []
     units_out: list[dict[str, Any]] = []
@@ -830,6 +842,30 @@ def dumps(report: dict[str, Any]) -> str:
         )
         out += f',\n "{key}": [\n{rows}\n ]'
     return out + "\n}\n"
+
+
+def filtered(report: dict[str, Any], ids: list[str]) -> dict[str, Any]:
+    """Return a self-consistent report containing only the selected variant units."""
+    wanted = set(ids)
+    if wanted == {unit["id"] for unit in report["units"]}:
+        return report
+    out = {**report, "summary": {**report["summary"]}}
+    out["units"] = [u for u in report["units"] if u["id"] in wanted]
+    out["lines"] = []
+    for line in report["lines"]:
+        unit_ids = [unit_id for unit_id in line.get("units", []) if unit_id in wanted]
+        if unit_ids:
+            out["lines"].append({**line, "units": unit_ids})
+    summary = out["summary"]
+    summary["units"] = len(out["units"])
+    summary["lines"] = len(out["lines"])
+    summary["lines_with_variants"] = len(out["lines"])
+    summary["by_kind"] = {
+        kind: sum(u["kind"] == kind for u in out["units"]) for kind in KIND_LABELS
+    }
+    for key in ("metre_differs", "rhyme_differs"):
+        summary[key] = [ref for ref in summary[key] if any(x["ref"] == ref for x in out["lines"])]
+    return out
 
 
 # ---------------------------------------------------------------------------------------------

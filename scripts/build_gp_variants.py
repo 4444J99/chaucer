@@ -18,11 +18,35 @@ in the Riverside line; any miss aborts. A lemma that occurs more than once in it
 be marked ``high``.
 """
 
+import contextlib
+import hashlib
 import json
 import re
 import sys
 
 vol4, vol5, riv, corpus_path, out = sys.argv[1:6]
+
+EXPECTED = {
+    vol4: "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+    vol5: "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab",
+    riv: "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774",
+}
+
+
+def verify_source(path, expected):
+    with open(path, "rb") as source:
+        raw = source.read()
+    candidates = {hashlib.sha256(raw).hexdigest()}
+    # The two Gutenberg inputs are documented as ISO-8859-1 files converted to UTF-8.  Recreate
+    # their archived bytes so either the pinned original or its lossless UTF-8 conversion works.
+    with contextlib.suppress(UnicodeDecodeError, UnicodeEncodeError):
+        candidates.add(hashlib.sha256(raw.decode("utf-8").encode("iso-8859-1")).hexdigest())
+    if expected not in candidates:
+        raise SystemExit(f"{path}: SHA-256 does not match the pinned source ({expected})")
+
+
+for source, digest in EXPECTED.items():
+    verify_source(source, digest)
 
 
 def squash(s):
