@@ -1335,7 +1335,7 @@ fails if any listed pair stops mattering. Every other difference is a unit, clas
 70, Hg in 40 and neither in 5. For the effect on metre, Skeat's line is rebuilt with each
 witness's substantive readings (and only those: where E and Hg agree against Skeat his words stay)
 and scanned by the final -e validator; for the rhyme, the rebuilt last word is classified against the
-partner line's as on the rhyme pages. The witnesses' readings get different pass/fail verdicts on 25 lines
+partner line's as on the rhyme pages. The witnesses' readings get different pass/fail verdicts on 26 lines
 (GP.49: E's `as in hethenesse` gives 12 syllables, Hg's `as hethenesse` 11), and change the rhyme on
 two: GP.850, where Hengwrt as Furnivall prints it lacks the `so` that rhymes with `mo`, and GP.858,
 where Hengwrt ends the Prologue `seyde as ye may heere` against Ellesmere's `seyde in this manere`
@@ -2185,10 +2185,14 @@ committed artefacts against fresh runs.
 ### `scripts/build_gp_variants.py`
 
 Rebuilds `src/chaucer/data/variants.json` from the hand-chosen variation units it lists. It takes
-Skeat's volumes 4 and 5 (Project Gutenberg #22120 and #43016, converted to UTF-8), a plain-text
-rendering of the archived Harvard Riverside page (`<line number>  <text>` rows), the corpus and an
-output path; the pinned URLs and checksums are in its `sources` block. Every quoted footnote and
-note must be found verbatim (whitespace squashed) or the script aborts.
+Skeat's volumes 4 and 5 (Project Gutenberg #22120 and #43016, as downloaded or converted to
+UTF-8), the archived Harvard Riverside page as downloaded, the corpus and an output path; the
+pinned URLs and checksums are in its `sources` block, and each input is checked against its own
+pin. The script renders the page to `<line number>  <text>` rows itself (block ends and line
+breaks become rows, table cells are separated by two spaces). Every quoted footnote and note must
+be found verbatim (whitespace squashed), and every Riverside reading in its row, or the script
+aborts. The renderer is tested on synthetic markup only: the archive could not be reached when it
+was written (2026-12-02), so it has not been run on the pinned page itself.
 
 ### `scripts/check_tale_filters.py`
 
@@ -2246,6 +2250,16 @@ each source role against its own pin and decodes a pinned ISO-8859-1 original as
 test; reports, reader pages, STATUS and the reconstruction validations were regenerated. Ran
 `ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
 `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
+On 2026-12-02 a second round on #126 answered an independent Claude review of 920e935: the two
+#118 findings left open are fixed (#63: a `--lexicon` pronunciation is used for a vowelless
+token; #71: a corpus-to-witness replacement is split at spelt-alike words before a unit is
+applied, so GP.603's Hengwrt line is `Ther nas baillif herde ne other hyne`, 11 syllables, and
+GP.764's Hengwrt line keeps Skeat's `ne` as Ellesmere's already did);
+`scripts/build_gp_variants.py` verifies the archived page the Riverside pin names and renders it
+itself, and is import-safe; and `tests/test_findings_118.py` adds regression tests for every
+#118 fix that had none. Ran `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
 On 2026-12-02 all twenty-two Codex findings on merged PRs #26, #27, #31, #32, #45, #58, #63,
 #70, #71 and #75 (#118) were checked against current main. Findings already resolved by later

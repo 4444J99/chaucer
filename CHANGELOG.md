@@ -19,6 +19,8 @@ reconstruction.
 - Failure diagnosis no longer credits reading Skeat's initial I as J (MLT.409 `Ioye`) with fixing
   a line when it restores the elided -e before it; filtered collation reports recount which
   witness the corpus follows.
+- A `--lexicon` pronunciation is used for a word with no vowel letters, and the collation
+  rebuilds GP.603's Hengwrt line from its own omission only (it now scans).
 - The reader's arrow keys keep moving between words while the word panel is open, and the site
   check accepts `data:` URLs in linked stylesheets.
 - Commands and generated pages now reject colliding outputs and conflicting selectors, preserve
