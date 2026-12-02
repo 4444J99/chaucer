@@ -110,9 +110,9 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 |-----|------|------|------:|----------------:|-----------:|:--------:|
 | `corpus/reconstructions/plowman.outbound-1.json` | sample | `plowman.outbound-1` | 20 | 100.00% | 20.00% | yes |
 | `corpus/reconstructions/daily/2026-12-01` | daily | `yeoman-knights-servant.outbound-1` | 22 | 100.00% | 40.91% | yes |
-| `corpus/reconstructions/full/2026-12-01` | full | `yeoman-knights-servant.outbound-1` | 220 | 100.00% | 70.45% | yes |
-| `corpus/reconstructions/full/2026-12-01-carpenter` | full | `carpenter.outbound-1` | 204 | 100.00% | 72.55% | yes |
-| `corpus/reconstructions/full/2026-12-01-plowman` | full | `plowman.outbound-1` | 202 | 100.00% | 65.84% | yes |
+| `corpus/reconstructions/full/2026-12-01` | full | `yeoman-knights-servant.outbound-1` | 220 | 100.00% | 100.00% | yes |
+| `corpus/reconstructions/full/2026-12-01-carpenter` | full | `carpenter.outbound-1` | 204 | 100.00% | 100.00% | yes |
+| `corpus/reconstructions/full/2026-12-01-plowman` | full | `plowman.outbound-1` | 202 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-02-haberdasher` | full | `haberdasher.outbound-1` | 204 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-02-second-priest` | full | `second-priest-with-prioress.outbound-1` | 200 | 100.00% | 100.00% | yes |
 

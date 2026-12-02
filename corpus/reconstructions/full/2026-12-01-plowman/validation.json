@@ -2,7 +2,7 @@
   "check_reconstruction": {
     "counting": "portraits",
     "form": "heroic_couplet",
-    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 4db6f0312c28), 2026-12-01",
+    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 d40703cc14e5), 2026-12-01",
     "label": "machine reconstruction",
     "lines": [
       {
@@ -17,11 +17,11 @@
           "detail": "iambic with a feminine ending",
           "feminine": true,
           "ok": true,
-          "pattern": "./x../x../x",
+          "pattern": "./x..../x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "Our Hoste saugh the Plowman on his mere,"
+        "text": "Our Hoste saugh, fer fro the Miller, ryde"
       },
       {
         "kind": "feminine",
@@ -30,19 +30,16 @@
         "ref": "MR.2",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'Millere' at off-beat position 9",
-            "unstressed syllable of 'Millere' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'Millere' at off-beat position 9; unstressed syllable of 'Millere' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": ".../x.../xx",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x....../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "That rood ful stille, fer fro the Millere,"
+        "text": "The Plowman, and he spak to him that tyde:"
       },
       {
         "kind": "masculine",
@@ -51,23 +48,19 @@
         "ref": "MR.3",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'Persones' at beat position 8",
-            "stressed syllable of 'brother' at off-beat position 9",
-            "unstressed syllable of 'brother' at beat position 10"
-          ],
-          "detail": "unstressed syllable of 'Persones' at beat position 8; stressed syllable of 'brother' at off-beat position 9; unstressed syllable of 'brother' at beat position 10",
+          "allowance": "initial_inversion",
+          "conflicts": [],
+          "detail": "initial inversion",
           "feminine": false,
-          "ok": false,
-          "pattern": "./x../xx/x",
+          "ok": true,
+          "pattern": "/xx/x../x.",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "And seyde, \"Sir, thou Persones brother,"
+        "text": "\"Persones brother, telle a tale now,"
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.4",
@@ -75,14 +68,14 @@
           "aligned": true,
           "allowance": "iambic",
           "conflicts": [],
-          "detail": "iambic with a feminine ending",
-          "feminine": true,
+          "detail": "iambic",
+          "feminine": false,
           "ok": true,
-          "pattern": "./x..../x/x",
-          "syllables": 11
+          "pattern": "./x..../x.",
+          "syllables": 10
         },
-        "syllables": 11,
-        "text": "Now telleth ye, as hath doon many other.\""
+        "syllables": 10,
+        "text": "As other han doon; lat us here how.\""
       },
       {
         "kind": "feminine",
@@ -109,19 +102,16 @@
         "ref": "MR.6",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'litel' at off-beat position 7",
-            "unstressed syllable of 'litel' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'litel' at off-beat position 7; unstressed syllable of 'litel' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": ".../x./x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x..../x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "\"Sir, I am lewed, and litel I knowe"
+        "text": "\"Sir, lewed I am, and I litel knowe"
       },
       {
         "kind": "feminine",
@@ -196,25 +186,22 @@
         "text": "Wher som wroghte, and som stode by the syde;"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.11",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'ladde' at off-beat position 9",
-            "unstressed syllable of 'ladde' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'ladde' at off-beat position 9; unstressed syllable of 'ladde' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "......../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "........./x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "Som sette and sowe, and som the plough ladde,"
+        "syllables": 11,
+        "text": "Som sette and sowe, and som the plough they ladde,"
       },
       {
         "kind": "feminine",
@@ -307,46 +294,40 @@
         "text": "Lyvinge in pees, and ful of charitee."
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.17",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'delve' at off-beat position 9",
-            "unstressed syllable of 'delve' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'delve' at off-beat position 9; unstressed syllable of 'delve' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x...../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x....../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "He wolde thresshe, and dyke, and eek delve,"
+        "syllables": 11,
+        "text": "He wolde thresshe, and dyke, and eek to delve,"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.18",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'selve' at off-beat position 9",
-            "unstressed syllable of 'selve' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'selve' at off-beat position 9; unstressed syllable of 'selve' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "....x/../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "....x/.../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "And loved his neighebour as him-selve;"
+        "syllables": 11,
+        "text": "And loved his neighebour right as him-selve;"
       },
       {
         "kind": "feminine",
@@ -409,21 +390,16 @@
         "ref": "MR.22",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'fader' at off-beat position 7",
-            "unstressed syllable of 'fader' at beat position 8",
-            "stressed syllable of 'biforn' at off-beat position 9",
-            "unstressed syllable of 'biforn' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'fader' at off-beat position 7; unstressed syllable of 'fader' at beat position 8; stressed syllable of 'biforn' at off-beat position 9; unstressed syllable of 'biforn' at beat position 10",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "./x.../x/x",
+          "ok": true,
+          "pattern": ".../x/x...",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "As trewely as his fader biforn;"
+        "text": "Right as his fader dide; nought was lorn."
       },
       {
         "kind": "feminine",
@@ -462,25 +438,22 @@
         "text": "But trouthe he loved, and that was al his lore."
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.25",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'preye' at off-beat position 9",
-            "unstressed syllable of 'preye' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'preye' at off-beat position 9; unstressed syllable of 'preye' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "......../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": ".../x.x/./x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "The folk cam to him, and they gonne preye,"
+        "syllables": 11,
+        "text": "The folk cam thider, and axed the weye"
       },
       {
         "kind": "feminine",
@@ -489,19 +462,16 @@
         "ref": "MR.26",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'Trouthe' at off-beat position 7",
-            "unstressed syllable of 'Trouthe' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'Trouthe' at off-beat position 7; unstressed syllable of 'Trouthe' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x.../x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": ".../x..../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "\"Now, Piers, teche us to Trouthe the weye,"
+        "text": "To Trouthe, and seyde, \"Teche us it, we preye,"
       },
       {
         "kind": "feminine",
@@ -546,19 +516,16 @@
         "ref": "MR.29",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'Piers' at off-beat position 5",
-            "unstressed syllable of 'Piers' at beat position 6"
-          ],
-          "detail": "stressed syllable of 'Piers' at off-beat position 5; unstressed syllable of 'Piers' at beat position 6",
+          "allowance": "initial_inversion",
+          "conflicts": [],
+          "detail": "initial inversion",
           "feminine": false,
-          "ok": false,
-          "pattern": "./x./x....",
+          "ok": true,
+          "pattern": "/x./x.....",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "\"By Peter,\" quod Piers, \"I knowe him wel;"
+        "text": "\"Peter!\" quod Piers, \"I knowe him ful wel;"
       },
       {
         "kind": "masculine",
@@ -585,19 +552,16 @@
         "ref": "MR.31",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'ere' at off-beat position 3",
-            "unstressed syllable of 'ere' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'ere' at off-beat position 3; unstressed syllable of 'ere' at beat position 4",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x...../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "........./x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "Sowe and ere my feeld, and al this place;"
+        "text": "My feeld to ere and sowe, and al this place;"
       },
       {
         "kind": "feminine",
@@ -606,19 +570,16 @@
         "ref": "MR.32",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'therwith' at off-beat position 3",
-            "unstressed syllable of 'therwith' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'therwith' at off-beat position 3; unstressed syllable of 'therwith' at beat position 4",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x...../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x....../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "Help me therwith, and ye shul have his grace.\""
+        "text": "And helpeth me, and ye shul have his grace.\""
       },
       {
         "kind": "feminine",
@@ -807,21 +768,16 @@
         "ref": "MR.43",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'Teche' at off-beat position 1",
-            "unstressed syllable of 'Teche' at beat position 2",
-            "stressed syllable of 'dryve' at off-beat position 5",
-            "unstressed syllable of 'dryve' at beat position 6"
-          ],
-          "detail": "stressed syllable of 'Teche' at off-beat position 1; unstressed syllable of 'Teche' at beat position 2; stressed syllable of 'dryve' at off-beat position 5; unstressed syllable of 'dryve' at beat position 6",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "/x../x..x/",
+          "ok": true,
+          "pattern": ".../x...x/",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "Teche me to dryve the plough, pardee.\""
+        "text": "And lat me dryve thy plough eek, pardee.\""
       },
       {
         "kind": "masculine",
@@ -848,19 +804,16 @@
         "ref": "MR.45",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'wastour' at beat position 4",
-            "stressed syllable of 'wastour' at off-beat position 5"
-          ],
-          "detail": "unstressed syllable of 'wastour' at beat position 4; stressed syllable of 'wastour' at off-beat position 5",
-          "feminine": false,
-          "ok": false,
-          "pattern": "...x/../x/x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "....x/./x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "This feeld fro wastour, and fro theves stronge,"
+        "text": "This feeld fro the wastour and theves stronge,"
       },
       {
         "kind": "feminine",
@@ -869,19 +822,16 @@
         "ref": "MR.46",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'beres' at beat position 8",
-            "stressed syllable of 'beres' at off-beat position 9"
-          ],
-          "detail": "unstressed syllable of 'beres' at beat position 8; stressed syllable of 'beres' at off-beat position 9",
-          "feminine": false,
-          "ok": false,
-          "pattern": ".../x..x//x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "..x/.../x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And fro the bores and the beres longe,"
+        "text": "And fro beres and fro the bores longe,"
       },
       {
         "kind": "feminine",
@@ -944,19 +894,16 @@
         "ref": "MR.50",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'ydel' at beat position 4",
-            "stressed syllable of 'ydel' at off-beat position 5"
-          ],
-          "detail": "unstressed syllable of 'ydel' at beat position 4; stressed syllable of 'ydel' at off-beat position 5",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "...x/../x.",
+          "ok": true,
+          "pattern": "....x/./x.",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "And saugh the ydel folk, and many mo,"
+        "text": "And saugh ther folk ydel, and many mo,"
       },
       {
         "kind": "feminine",
@@ -1019,40 +966,34 @@
         "ref": "MR.54",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'seyde' at off-beat position 3",
-            "unstressed syllable of 'seyde' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'seyde' at off-beat position 3; unstressed syllable of 'seyde' at beat position 4",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x./x../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x....../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And som seyde they hadde lost hir mighte;"
+        "text": "And seyde som that they had lost hir mighte;"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.55",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'drinke' at off-beat position 9",
-            "unstressed syllable of 'drinke' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'drinke' at off-beat position 9; unstressed syllable of 'drinke' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "......../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "...../x../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "But al the day they wolde ete and drinke,"
+        "syllables": 11,
+        "text": "But al the day they wolden ete and drinke,"
       },
       {
         "kind": "feminine",
@@ -1079,21 +1020,16 @@
         "ref": "MR.57",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'have' at off-beat position 3",
-            "unstressed syllable of 'have' at beat position 4",
-            "stressed syllable of 'Piers' at off-beat position 7",
-            "unstressed syllable of 'Piers' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'have' at off-beat position 3; unstressed syllable of 'have' at beat position 4; stressed syllable of 'Piers' at off-beat position 7; unstressed syllable of 'Piers' at beat position 8",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "../x../x..",
+          "ok": true,
+          "pattern": "./x../x...",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "\"Ye shul have nought,\" quod Piers, \"but breed,"
+        "text": "Quod Piers, \"Ye shul have nought but breed,"
       },
       {
         "kind": "masculine",
@@ -1120,19 +1056,16 @@
         "ref": "MR.59",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'wastour' at beat position 2",
-            "stressed syllable of 'wastour' at off-beat position 3"
-          ],
-          "detail": "unstressed syllable of 'wastour' at beat position 2; stressed syllable of 'wastour' at off-beat position 3",
-          "feminine": false,
-          "ok": false,
-          "pattern": ".x/....../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "....x/.../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "A wastour gan up sterte, and swoor ful sore,"
+        "text": "Up sterte a proud wastour, and swoor ful sore,"
       },
       {
         "kind": "feminine",
@@ -1141,19 +1074,16 @@
         "ref": "MR.60",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'Piers' at off-beat position 7",
-            "unstressed syllable of 'Piers' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'Piers' at off-beat position 7; unstressed syllable of 'Piers' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "....../x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "........./x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And seyde, \"I sette at thee, Piers, no more"
+        "text": "And seyde, \"I sette at thee and thyn no more"
       },
       {
         "kind": "feminine",
@@ -1180,19 +1110,16 @@
         "ref": "MR.62",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'have' at off-beat position 3",
-            "unstressed syllable of 'have' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'have' at off-beat position 3; unstressed syllable of 'have' at beat position 4",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x...../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x....../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "We wol have, whan us list drinke and ete;"
+        "text": "We taken, whan us list to drinke and ete;"
       },
       {
         "kind": "feminine",
@@ -1273,19 +1200,16 @@
         "ref": "MR.67",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'wastour' at beat position 6",
-            "stressed syllable of 'wastour' at off-beat position 7"
-          ],
-          "detail": "unstressed syllable of 'wastour' at beat position 6; stressed syllable of 'wastour' at off-beat position 7",
-          "feminine": false,
-          "ok": false,
-          "pattern": ".....x/../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "......x/./x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "\"I yeve nat,\" quod the wastour, \"for thy lawe;"
+        "text": "\"I yeve nat,\" tho quod the wastour, \"for lawe;"
       },
       {
         "kind": "feminine",
@@ -1306,28 +1230,25 @@
         "text": "Ne fro the ale thou shalt me nat drawe.\""
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.69",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'biforn' at off-beat position 9",
-            "unstressed syllable of 'biforn' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'biforn' at off-beat position 9; unstressed syllable of 'biforn' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "......../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "......./x/x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "He was as proud as he was ay biforn,"
+        "syllables": 11,
+        "text": "Ful proud he was, and swoor he nolde swinke"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.70",
@@ -1335,14 +1256,14 @@
           "aligned": true,
           "allowance": "iambic",
           "conflicts": [],
-          "detail": "iambic",
-          "feminine": false,
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
           "ok": true,
-          "pattern": ".../x/x...",
-          "syllables": 10
+          "pattern": "...../x../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "And swoor he nolde swinke for no corn."
+        "syllables": 11,
+        "text": "For no corn, ne for mete ne for drinke."
       },
       {
         "kind": "feminine",
@@ -1387,21 +1308,16 @@
         "ref": "MR.73",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'Hunger' at off-beat position 1",
-            "unstressed syllable of 'Hunger' at beat position 2",
-            "stressed syllable of 'helpe' at off-beat position 7",
-            "unstressed syllable of 'helpe' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'Hunger' at off-beat position 1; unstressed syllable of 'Hunger' at beat position 2; stressed syllable of 'helpe' at off-beat position 7; unstressed syllable of 'helpe' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "/x./x./x./x",
+          "allowance": "initial_inversion",
+          "conflicts": [],
+          "detail": "initial inversion with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "/x./x..../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "\"Hunger,\" quod Piers, \"com helpe me here,"
+        "text": "\"Hunger,\" quod Piers, \"com, and help me here,"
       },
       {
         "kind": "feminine",
@@ -1410,19 +1326,16 @@
         "ref": "MR.74",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'ydel' at beat position 4",
-            "stressed syllable of 'ydel' at off-beat position 5"
-          ],
-          "detail": "unstressed syllable of 'ydel' at beat position 4; stressed syllable of 'ydel' at off-beat position 5",
-          "feminine": false,
-          "ok": false,
-          "pattern": "...x/..../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "....x/.../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And on thise ydel men me wreke in fere!\""
+        "text": "And on thise men ydel me wreke in fere!\""
       },
       {
         "kind": "masculine",
@@ -1449,19 +1362,16 @@
         "ref": "MR.76",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'echon' at off-beat position 9",
-            "unstressed syllable of 'echon' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'echon' at off-beat position 9; unstressed syllable of 'echon' at beat position 10",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "./x...../x",
+          "ok": true,
+          "pattern": "......./x.",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "And hente the folk by the wombe echon,"
+        "text": "And by the wombe he hente hem everichon,"
       },
       {
         "kind": "feminine",
@@ -1542,19 +1452,16 @@
         "ref": "MR.81",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'ydel' at beat position 4",
-            "stressed syllable of 'ydel' at off-beat position 5"
-          ],
-          "detail": "unstressed syllable of 'ydel' at beat position 4; stressed syllable of 'ydel' at off-beat position 5",
-          "feminine": false,
-          "ok": false,
-          "pattern": "...x/..../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "....x/.../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "Than were the ydel folk ful fayn to swinke;"
+        "text": "Than were the folk ydel ful fayn to swinke;"
       },
       {
         "kind": "feminine",
@@ -1581,19 +1488,16 @@
         "ref": "MR.83",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'swonke' at off-beat position 5",
-            "unstressed syllable of 'swonke' at beat position 6"
-          ],
-          "detail": "stressed syllable of 'swonke' at off-beat position 5; unstressed syllable of 'swonke' at beat position 6",
-          "feminine": false,
-          "ok": false,
-          "pattern": "..../x.../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": ".../x..../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And bar dong, and swonke til it was eve,"
+        "text": "And bar dong, swonke til that it was eve,"
       },
       {
         "kind": "feminine",
@@ -1674,19 +1578,16 @@
         "ref": "MR.88",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'any' at beat position 6",
-            "stressed syllable of 'any' at off-beat position 7"
-          ],
-          "detail": "unstressed syllable of 'any' at beat position 6; stressed syllable of 'any' at off-beat position 7",
-          "feminine": false,
-          "ok": false,
-          "pattern": ".....x/../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "...../x../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "They swonke as faste as any, as I mene."
+        "text": "They swonke as faste as other men, I mene."
       },
       {
         "kind": "masculine",
@@ -1695,21 +1596,16 @@
         "ref": "MR.89",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'Piers' at off-beat position 1",
-            "unstressed syllable of 'Piers' at beat position 2",
-            "stressed syllable of 'hadde' at off-beat position 3",
-            "unstressed syllable of 'hadde' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'Piers' at off-beat position 1; unstressed syllable of 'Piers' at beat position 2; stressed syllable of 'hadde' at off-beat position 3; unstressed syllable of 'hadde' at beat position 4",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "/x/x.../x.",
+          "ok": true,
+          "pattern": "./x..../x.",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "Piers hadde routhe, and bad Hunger go"
+        "text": "And Piers had routhe, and bad Hunger go"
       },
       {
         "kind": "masculine",
@@ -1718,19 +1614,16 @@
         "ref": "MR.90",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'contree' at beat position 4",
-            "stressed syllable of 'contree' at off-beat position 5"
-          ],
-          "detail": "unstressed syllable of 'contree' at beat position 4; stressed syllable of 'contree' at off-beat position 5",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "...x/.....",
+          "ok": true,
+          "pattern": "./x.x/....",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "Hoom to his contree, and lete hem been so."
+        "text": "Hoom unto his contree, and lete hem so."
       },
       {
         "kind": "feminine",
@@ -1751,26 +1644,22 @@
         "text": "\"But tel me first,\" quod he, \"er that thou wende,"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.92",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'amende' at beat position 8",
-            "stressed syllable of 'amende' at off-beat position 9",
-            "unstressed syllable of 'amende' at beat position 10"
-          ],
-          "detail": "unstressed syllable of 'amende' at beat position 8; stressed syllable of 'amende' at off-beat position 9; unstressed syllable of 'amende' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": ".......x/x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "........x/x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "How I shal reule hem, and hem amende;"
+        "syllables": 11,
+        "text": "How I shal reule hem, and how hem amende;"
       },
       {
         "kind": "feminine",
@@ -1869,42 +1758,34 @@
         "ref": "MR.98",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'yvel' at beat position 8",
-            "stressed syllable of 'yvel' at off-beat position 9"
-          ],
-          "detail": "unstressed syllable of 'yvel' at beat position 8; stressed syllable of 'yvel' at off-beat position 9",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x/x..x//x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x/x../x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "Or povre wyves, that ful yvel spedde,"
+        "text": "Or povre wyves, that ful evel spedde,"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.99",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'Goddes' at off-beat position 7",
-            "unstressed syllable of 'Goddes' at beat position 8",
-            "stressed syllable of 'sake' at off-beat position 9",
-            "unstressed syllable of 'sake' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'Goddes' at off-beat position 7; unstressed syllable of 'Goddes' at beat position 8; stressed syllable of 'sake' at off-beat position 9; unstressed syllable of 'sake' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "....../x/x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "......./x/x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "Help hem with thy good, for Goddes sake;"
+        "syllables": 11,
+        "text": "Help thou hem with thy good, for Goddes sake;"
       },
       {
         "kind": "feminine",
@@ -1925,48 +1806,40 @@
         "text": "But they that may, lat hem to werke take,"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.101",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'bettre' at off-beat position 7",
-            "unstressed syllable of 'bettre' at beat position 8",
-            "stressed syllable of 'mete' at off-beat position 9",
-            "unstressed syllable of 'mete' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'bettre' at off-beat position 7; unstressed syllable of 'bettre' at beat position 8; stressed syllable of 'mete' at off-beat position 9; unstressed syllable of 'mete' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "....../x/x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "......./x/x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "And yeve hem bene, and no bettre mete,"
+        "syllables": 11,
+        "text": "And yeve hem bene, and of no bettre mete,"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.102",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'ete' at off-beat position 9",
-            "unstressed syllable of 'ete' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'ete' at off-beat position 9; unstressed syllable of 'ete' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "......../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "...../x../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "Til that they swinke; and than lat hem ete."
+        "syllables": 11,
+        "text": "Til that they swinke; and thanne lat hem ete."
       },
       {
         "kind": "feminine",
@@ -1975,19 +1848,16 @@
         "ref": "MR.103",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'swinke' at off-beat position 5",
-            "unstressed syllable of 'swinke' at beat position 6"
-          ],
-          "detail": "stressed syllable of 'swinke' at off-beat position 5; unstressed syllable of 'swinke' at beat position 6",
-          "feminine": false,
-          "ok": false,
-          "pattern": "..x//x.../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "x/.../x../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "God bad Adam swinke, whan he out wente,"
+        "text": "Adam God bad to swinke, whan he wente,"
       },
       {
         "kind": "feminine",
@@ -2248,19 +2118,16 @@
         "ref": "MR.118",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'pardoun' at beat position 4",
-            "stressed syllable of 'pardoun' at off-beat position 5"
-          ],
-          "detail": "unstressed syllable of 'pardoun' at beat position 4; stressed syllable of 'pardoun' at off-beat position 5",
-          "feminine": false,
-          "ok": false,
-          "pattern": "...x/..../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "....x/.../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And bere his pardoun with him in his honde;"
+        "text": "And bere eek his pardoun with him in honde;"
       },
       {
         "kind": "feminine",
@@ -2287,19 +2154,16 @@
         "ref": "MR.120",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'trewely' at off-beat position 5",
-            "unstressed syllable of 'trewely' at beat position 6"
-          ],
-          "detail": "stressed syllable of 'trewely' at off-beat position 5; unstressed syllable of 'trewely' at beat position 6",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x./x.../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x/x..../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And alle that trewely swinke and wirche."
+        "text": "And alle trewe men that swinke and wirche."
       },
       {
         "kind": "masculine",
@@ -2326,21 +2190,16 @@
         "ref": "MR.122",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'pardoun' at beat position 2",
-            "stressed syllable of 'pardoun' at off-beat position 3",
-            "unstressed syllable of 'construe' at beat position 6",
-            "stressed syllable of 'construe' at off-beat position 7"
-          ],
-          "detail": "unstressed syllable of 'pardoun' at beat position 2; stressed syllable of 'pardoun' at off-beat position 3; unstressed syllable of 'construe' at beat position 6; stressed syllable of 'construe' at off-beat position 7",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": ".x/..x/...",
+          "ok": true,
+          "pattern": "..x/..x/..",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "Thy pardoun; I wol construe it to thee.\""
+        "text": "Al thy pardoun; I wol construe it thee.\""
       },
       {
         "kind": "masculine",
@@ -2421,19 +2280,16 @@
         "ref": "MR.127",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'yvel' at beat position 2",
-            "stressed syllable of 'yvel' at off-beat position 3"
-          ],
-          "detail": "unstressed syllable of 'yvel' at beat position 2; stressed syllable of 'yvel' at off-beat position 3",
-          "feminine": false,
-          "ok": false,
-          "pattern": ".x/.x/.../x",
+          "allowance": "initial_inversion",
+          "conflicts": [],
+          "detail": "initial inversion with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "/x./x..../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "Do yvel, have yvel, and thou shalt wepe.\""
+        "text": "Evel do, evel have, and thou shalt wepe.\""
       },
       {
         "kind": "feminine",
@@ -2442,40 +2298,34 @@
         "ref": "MR.128",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'pardoun' at beat position 4",
-            "stressed syllable of 'pardoun' at off-beat position 5"
-          ],
-          "detail": "unstressed syllable of 'pardoun' at beat position 4; stressed syllable of 'pardoun' at off-beat position 5",
-          "feminine": false,
-          "ok": false,
-          "pattern": "...x/..../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "....x/.../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "\"This is no pardoun,\" quod the preest, \"to kepe.\""
+        "text": "\"Lo, this is no pardoun,\" quod he, \"to kepe.\""
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.129",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'rente' at off-beat position 9",
-            "unstressed syllable of 'rente' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'rente' at off-beat position 9; unstressed syllable of 'rente' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x/x.x//x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x/x.x/./x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "For tene Piers the pardoun rente,"
+        "syllables": 11,
+        "text": "For tene Piers the pardoun to-rente,"
       },
       {
         "kind": "feminine",
@@ -2496,27 +2346,22 @@
         "text": "And seyde, \"Now turne I al myn entente;"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.131",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'leve' at off-beat position 3",
-            "unstressed syllable of 'leve' at beat position 4",
-            "stressed syllable of 'swinke' at off-beat position 9",
-            "unstressed syllable of 'swinke' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'leve' at off-beat position 3; unstressed syllable of 'leve' at beat position 4; stressed syllable of 'swinke' at off-beat position 9; unstressed syllable of 'swinke' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x..../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": ".../x..../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "I wol leve my sowe and my swinke,"
+        "syllables": 11,
+        "text": "Now I wol leve my sowe and my swinke,"
       },
       {
         "kind": "feminine",
@@ -2525,19 +2370,16 @@
         "ref": "MR.132",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'bely' at beat position 4",
-            "stressed syllable of 'bely' at off-beat position 5"
-          ],
-          "detail": "unstressed syllable of 'bely' at beat position 4; stressed syllable of 'bely' at off-beat position 5",
-          "feminine": false,
-          "ok": false,
-          "pattern": "...x/..../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": ".../x../x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And on my bely I wol nat so thinke,"
+        "text": "And on my wombe nat so moche thinke,"
       },
       {
         "kind": "masculine",
@@ -2564,19 +2406,16 @@
         "ref": "MR.134",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'alle' at off-beat position 5",
-            "unstressed syllable of 'alle' at beat position 6"
-          ],
-          "detail": "stressed syllable of 'alle' at off-beat position 5; unstressed syllable of 'alle' at beat position 6",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "./x./x....",
+          "ok": true,
+          "pattern": "...../x...",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "And preye for alle men day and night;"
+        "text": "And for al men to preye day and night;"
       },
       {
         "kind": "feminine",
@@ -2603,19 +2442,16 @@
         "ref": "MR.136",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'swinke' at off-beat position 7",
-            "unstressed syllable of 'swinke' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'swinke' at off-beat position 7; unstressed syllable of 'swinke' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "....../x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "...../x../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "That God hem fynt, and they swinke no more.\""
+        "text": "That God hem fynt, and swinke they no more.\""
       },
       {
         "kind": "masculine",
@@ -2642,19 +2478,16 @@
         "ref": "MR.138",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'bigan' at off-beat position 9",
-            "unstressed syllable of 'bigan' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'bigan' at off-beat position 9; unstressed syllable of 'bigan' at beat position 10",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": ".../x/x./x",
+          "ok": true,
+          "pattern": ".../x/x...",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "That coude his Pater noster, and bigan"
+        "text": "That coude his Pater noster, and he can"
       },
       {
         "kind": "masculine",
@@ -2699,19 +2532,16 @@
         "ref": "MR.141",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'lewed' at off-beat position 3",
-            "unstressed syllable of 'lewed' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'lewed' at off-beat position 3; unstressed syllable of 'lewed' at beat position 4",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x./x../x",
+          "allowance": "initial_inversion",
+          "conflicts": [],
+          "detail": "initial inversion with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "/x.../x../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "He was lewed, and coude nat by rote"
+        "text": "Lewed he was, and coude nat by rote"
       },
       {
         "kind": "feminine",
@@ -2792,19 +2622,16 @@
         "ref": "MR.146",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'wolde' at off-beat position 3",
-            "unstressed syllable of 'wolde' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'wolde' at off-beat position 3; unstressed syllable of 'wolde' at beat position 4",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x.../x/x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "......./x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "That he wolde teche; and the frere seyde,"
+        "text": "To teche him it; and than the frere seyde,"
       },
       {
         "kind": "masculine",
@@ -2831,19 +2658,16 @@
         "ref": "MR.148",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'allone' at off-beat position 3",
-            "unstressed syllable of 'allone' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'allone' at off-beat position 3; unstressed syllable of 'allone' at beat position 4",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "../x./x...",
+          "ok": true,
+          "pattern": "./x../x...",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "Lat hem allone, and leve wel on me,"
+        "text": "Lat allone hem, and leve wel on me,"
       },
       {
         "kind": "masculine",
@@ -2888,42 +2712,34 @@
         "ref": "MR.151",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'frere' at off-beat position 5",
-            "unstressed syllable of 'frere' at beat position 6",
-            "stressed syllable of 'seyde' at off-beat position 7",
-            "unstressed syllable of 'seyde' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'frere' at off-beat position 5; unstressed syllable of 'frere' at beat position 6; stressed syllable of 'seyde' at off-beat position 7; unstressed syllable of 'seyde' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "..../x/x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x../x../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "He had nought; the frere seyde no more,"
+        "text": "He hadde nought; the frere spak no more,"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.152",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'lore' at off-beat position 9",
-            "unstressed syllable of 'lore' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'lore' at off-beat position 9; unstressed syllable of 'lore' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "...../x./x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": ".../x/x../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "And of his crede he lerned no lore."
+        "syllables": 11,
+        "text": "And of his crede lerned he no lore."
       },
       {
         "kind": "feminine",
@@ -2968,42 +2784,34 @@
         "ref": "MR.155",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'bigan' at off-beat position 3",
-            "unstressed syllable of 'bigan' at beat position 4",
-            "stressed syllable of 'frere' at off-beat position 7",
-            "unstressed syllable of 'frere' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'bigan' at off-beat position 3; unstressed syllable of 'bigan' at beat position 4; stressed syllable of 'frere' at off-beat position 7; unstressed syllable of 'frere' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x../x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "..x/./x/x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And he bigan the first frere to blame,"
+        "text": "He gan anon the firste frere blame,"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.156",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'shame' at off-beat position 9",
-            "unstressed syllable of 'shame' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'shame' at off-beat position 9; unstressed syllable of 'shame' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "......../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "........./x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "And seyde he was fals, and ful of shame;"
+        "syllables": 11,
+        "text": "And seyde he was fals, and al ful of shame;"
       },
       {
         "kind": "feminine",
@@ -3030,19 +2838,16 @@
         "ref": "MR.158",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'yvel' at beat position 6",
-            "stressed syllable of 'yvel' at off-beat position 7"
-          ],
-          "detail": "unstressed syllable of 'yvel' at beat position 6; stressed syllable of 'yvel' at off-beat position 7",
-          "feminine": false,
-          "ok": false,
-          "pattern": ".....x/../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "...../x../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And ech of hem spak yvel of the other,"
+        "text": "And ech of hem spak evel of the other,"
       },
       {
         "kind": "feminine",
@@ -3069,19 +2874,16 @@
         "ref": "MR.160",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'bileve' at off-beat position 7",
-            "unstressed syllable of 'bileve' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'bileve' at off-beat position 7; unstressed syllable of 'bileve' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "....../x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "......./x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "But noon of hem wolde his bileve him lere."
+        "text": "But noon of hem his crede him wolde lere."
       },
       {
         "kind": "feminine",
@@ -3090,19 +2892,16 @@
         "ref": "MR.161",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'upon' at off-beat position 7",
-            "unstressed syllable of 'upon' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'upon' at off-beat position 7; unstressed syllable of 'upon' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "....../x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "........./x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "Than wente he forth, and saugh upon the weye"
+        "text": "Than forth he wente, and saugh right by the weye"
       },
       {
         "kind": "feminine",
@@ -3183,19 +2982,16 @@
         "ref": "MR.166",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'wente' at off-beat position 3",
-            "unstressed syllable of 'wente' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'wente' at off-beat position 3; unstressed syllable of 'wente' at beat position 4",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x...../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "........./x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "His wyf wente with him, ful povre and seke,"
+        "text": "And with him wente his wyf, ful povre and seke,"
       },
       {
         "kind": "feminine",
@@ -3366,42 +3162,34 @@
         "ref": "MR.176",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'trouthe' at off-beat position 3",
-            "unstressed syllable of 'trouthe' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'trouthe' at off-beat position 3; unstressed syllable of 'trouthe' at beat position 4",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../x./x/x/x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": ".../x/x/x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And of trouthe they techen litel here."
+        "text": "And they of trouthe techen litel here."
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.177",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'teche' at off-beat position 5",
-            "unstressed syllable of 'teche' at beat position 6",
-            "stressed syllable of 'nede' at off-beat position 9",
-            "unstressed syllable of 'nede' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'teche' at off-beat position 5; unstressed syllable of 'teche' at beat position 6; stressed syllable of 'nede' at off-beat position 9; unstressed syllable of 'nede' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "..../x../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "...../x../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "Herkne, and I wol teche thee at nede"
+        "syllables": 11,
+        "text": "Now herkne, and I wol teche thee at nede"
       },
       {
         "kind": "feminine",
@@ -3428,19 +3216,16 @@
         "ref": "MR.179",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'hevene' at off-beat position 5",
-            "unstressed syllable of 'hevene' at beat position 6"
-          ],
-          "detail": "stressed syllable of 'hevene' at off-beat position 5; unstressed syllable of 'hevene' at beat position 6",
-          "feminine": false,
-          "ok": false,
-          "pattern": "..../x.../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x/x..../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "That made erthe and hevene, and in his sone,"
+        "text": "That made hevene and erthe; in his sone,"
       },
       {
         "kind": "feminine",
@@ -3485,19 +3270,16 @@
         "ref": "MR.182",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'bifore' at off-beat position 9",
-            "unstressed syllable of 'bifore' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'bifore' at off-beat position 9; unstressed syllable of 'bifore' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x...../xx",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x..../x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And suffred deeth for us, as seyd bifore,"
+        "text": "And suffred deeth for us, and peyne more,"
       },
       {
         "kind": "feminine",
@@ -3560,19 +3342,16 @@
         "ref": "MR.186",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'also' at off-beat position 3",
-            "unstressed syllable of 'also' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'also' at off-beat position 3; unstressed syllable of 'also' at beat position 4",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "../x......",
+          "ok": true,
+          "pattern": "./x.......",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "I leve also, that is of might the moost,"
+        "text": "I leve wel, that is of might the moost,"
       },
       {
         "kind": "feminine",
@@ -3635,19 +3414,16 @@
         "ref": "MR.190",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'withouten' at off-beat position 3",
-            "unstressed syllable of 'withouten' at beat position 4"
-          ],
-          "detail": "stressed syllable of 'withouten' at off-beat position 3; unstressed syllable of 'withouten' at beat position 4",
-          "feminine": false,
-          "ok": false,
-          "pattern": "../xx/x../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "........./x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And lyf withouten ende, holde it faste."
+        "text": "And lyf that hath noon ende; and holde it faste."
       },
       {
         "kind": "feminine",
@@ -3758,25 +3534,22 @@
         "text": "The povre, and love his God and helpe at nede"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.197",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'trowe' at off-beat position 9",
-            "unstressed syllable of 'trowe' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'trowe' at off-beat position 9; unstressed syllable of 'trowe' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "..x/..../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "..x/...../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "His neighebour, comth to blisse, I trowe;"
+        "syllables": 11,
+        "text": "His neighebour, he comth to blisse, I trowe;"
       },
       {
         "kind": "feminine",
@@ -3803,19 +3576,16 @@
         "ref": "MR.199",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'pardoun' at beat position 6",
-            "stressed syllable of 'pardoun' at off-beat position 7"
-          ],
-          "detail": "unstressed syllable of 'pardoun' at beat position 6; stressed syllable of 'pardoun' at off-beat position 7",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "./x..x/...",
+          "ok": true,
+          "pattern": "./x...x/..",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "Ne trusteth nat in pardoun ne in gold,"
+        "text": "Ne trusteth nat in no pardoun ne gold,"
       },
       {
         "kind": "masculine",
@@ -3860,19 +3630,16 @@
         "ref": "MR.202",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'any' at beat position 6",
-            "stressed syllable of 'any' at off-beat position 7"
-          ],
-          "detail": "unstressed syllable of 'any' at beat position 6; stressed syllable of 'any' at off-beat position 7",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": ".....x//x.",
+          "ok": true,
+          "pattern": "......./x.",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "And telle as wel as any plowman can."
+        "text": "And telle as wel as I, a plowman, can."
       }
     ],
     "lines_checked": 202,
@@ -3898,12 +3665,12 @@
       "allowances": {
         "broken_backed": 0,
         "headless": 0,
-        "iambic": 129,
-        "initial_inversion": 4
+        "iambic": 193,
+        "initial_inversion": 9
       },
-      "feminine": 95,
-      "fit": 133,
-      "fit_rate": 0.6584,
+      "feminine": 148,
+      "fit": 202,
+      "fit_rate": 1.0,
       "lines": 202,
       "unaligned": 0
     },
@@ -3988,11 +3755,11 @@
               "syllables": 10
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.4",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "kind": "feminine",
@@ -4037,11 +3804,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.11",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4079,18 +3846,18 @@
               "syllables": 10
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.17",
-              "syllables": 10
+              "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.18",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4135,11 +3902,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.25",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4345,11 +4112,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.55",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4443,18 +4210,18 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.69",
-              "syllables": 10
+              "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.70",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4604,11 +4371,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.92",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4653,11 +4420,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.99",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4667,18 +4434,18 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.101",
-              "syllables": 10
+              "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.102",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4863,11 +4630,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.129",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4877,11 +4644,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.131",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -5024,11 +4791,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.152",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -5052,11 +4819,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.156",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -5199,11 +4966,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.177",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -5339,11 +5106,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.197",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -5394,14 +5161,14 @@
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 750,
+          "consistent_tokens": 766,
           "contrary_tokens": [],
           "no_corpus_evidence": [],
           "sounded_e_per_line": 0.505,
           "status_counts": {
-            "elided_h": 31,
+            "elided_h": 32,
             "elided_vowel": 108,
-            "line_end": 142,
+            "line_end": 144,
             "pronounced": 102
           }
         },
@@ -5425,8 +5192,8 @@
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "ɛrə",
-                "ɛrə"
+                "idə",
+                "idə"
               ],
               "ipa_rhymes": true,
               "pair_attested": true,
@@ -5435,8 +5202,8 @@
                 "MR.2"
               ],
               "words": [
-                "mere",
-                "millere"
+                "ryde",
+                "tyde"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -5446,8 +5213,8 @@
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "ɔðər",
-                "ɔðər"
+                "ou",
+                "ou"
               ],
               "ipa_rhymes": true,
               "pair_attested": true,
@@ -5456,8 +5223,8 @@
                 "MR.4"
               ],
               "words": [
-                "brother",
-                "other"
+                "now",
+                "how"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -5646,7 +5413,7 @@
               ],
               "words": [
                 "corn",
-                "biforn"
+                "lorn"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -5687,8 +5454,8 @@
                 "MR.26"
               ],
               "words": [
-                "preye",
-                "weye"
+                "weye",
+                "preye"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -6139,8 +5906,8 @@
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "ɔrn",
-                "ɔrn"
+                "ɪnkə",
+                "ɪnkə"
               ],
               "ipa_rhymes": true,
               "pair_attested": true,
@@ -6149,8 +5916,8 @@
                 "MR.70"
               ],
               "words": [
-                "biforn",
-                "corn"
+                "swinke",
+                "drinke"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -6213,7 +5980,7 @@
               ],
               "words": [
                 "anon",
-                "echon"
+                "everichon"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -6864,7 +6631,7 @@
               ],
               "words": [
                 "man",
-                "bigan"
+                "can"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -7326,7 +7093,7 @@
               ],
               "words": [
                 "bore",
-                "bifore"
+                "more"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -7559,9 +7326,9 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 1709,
-          "tokens": 1709,
-          "types": 499,
+          "attested_tokens": 1736,
+          "tokens": 1736,
+          "types": 494,
           "unattested_types": []
         },
         "score": 1.0,
@@ -7592,13 +7359,13 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.3465,
-            "11": 0.6535
+            "10": 0.2673,
+            "11": 0.7327
           },
-          "total_variation_distance": 0.168,
-          "words_per_line_mean": 8.4604
+          "total_variation_distance": 0.231,
+          "words_per_line_mean": 8.5941
         },
-        "score": 0.832,
+        "score": 0.769,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -7624,12 +7391,12 @@
           "allowances": {
             "broken_backed": 0,
             "headless": 0,
-            "iambic": 129,
-            "initial_inversion": 4
+            "iambic": 193,
+            "initial_inversion": 9
           },
-          "feminine": 95,
-          "fit": 133,
-          "fit_rate": 0.6584,
+          "feminine": 148,
+          "fit": 202,
+          "fit_rate": 1.0,
           "lines": 202,
           "per_line": [
             {
@@ -7639,38 +7406,9 @@
               "detail": "iambic with a feminine ending",
               "feminine": true,
               "ok": true,
-              "pattern": "./x../x../x",
+              "pattern": "./x..../x/x",
               "ref": "MR.1",
               "syllables": 11
-            },
-            {
-              "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'Millere' at off-beat position 9",
-                "unstressed syllable of 'Millere' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'Millere' at off-beat position 9; unstressed syllable of 'Millere' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": ".../x.../xx",
-              "ref": "MR.2",
-              "syllables": 11
-            },
-            {
-              "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'Persones' at beat position 8",
-                "stressed syllable of 'brother' at off-beat position 9",
-                "unstressed syllable of 'brother' at beat position 10"
-              ],
-              "detail": "unstressed syllable of 'Persones' at beat position 8; stressed syllable of 'brother' at off-beat position 9; unstressed syllable of 'brother' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x../xx/x",
-              "ref": "MR.3",
-              "syllables": 10
             },
             {
               "aligned": true,
@@ -7679,9 +7417,31 @@
               "detail": "iambic with a feminine ending",
               "feminine": true,
               "ok": true,
-              "pattern": "./x..../x/x",
-              "ref": "MR.4",
+              "pattern": "./x....../x",
+              "ref": "MR.2",
               "syllables": 11
+            },
+            {
+              "aligned": true,
+              "allowance": "initial_inversion",
+              "conflicts": [],
+              "detail": "initial inversion",
+              "feminine": false,
+              "ok": true,
+              "pattern": "/xx/x../x.",
+              "ref": "MR.3",
+              "syllables": 10
+            },
+            {
+              "aligned": true,
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
+              "feminine": false,
+              "ok": true,
+              "pattern": "./x..../x.",
+              "ref": "MR.4",
+              "syllables": 10
             },
             {
               "aligned": true,
@@ -7696,15 +7456,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'litel' at off-beat position 7",
-                "unstressed syllable of 'litel' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'litel' at off-beat position 7; unstressed syllable of 'litel' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": ".../x./x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x..../x/x",
               "ref": "MR.6",
               "syllables": 11
             },
@@ -7754,17 +7511,14 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'ladde' at off-beat position 9",
-                "unstressed syllable of 'ladde' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'ladde' at off-beat position 9; unstressed syllable of 'ladde' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "......../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "........./x",
               "ref": "MR.11",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -7823,31 +7577,25 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'delve' at off-beat position 9",
-                "unstressed syllable of 'delve' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'delve' at off-beat position 9; unstressed syllable of 'delve' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x...../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x....../x",
               "ref": "MR.17",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'selve' at off-beat position 9",
-                "unstressed syllable of 'selve' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'selve' at off-beat position 9; unstressed syllable of 'selve' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "....x/../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "....x/.../x",
               "ref": "MR.18",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -7884,17 +7632,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'fader' at off-beat position 7",
-                "unstressed syllable of 'fader' at beat position 8",
-                "stressed syllable of 'biforn' at off-beat position 9",
-                "unstressed syllable of 'biforn' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'fader' at off-beat position 7; unstressed syllable of 'fader' at beat position 8; stressed syllable of 'biforn' at off-beat position 9; unstressed syllable of 'biforn' at beat position 10",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "./x.../x/x",
+              "ok": true,
+              "pattern": ".../x/x...",
               "ref": "MR.22",
               "syllables": 10
             },
@@ -7922,29 +7665,23 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'preye' at off-beat position 9",
-                "unstressed syllable of 'preye' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'preye' at off-beat position 9; unstressed syllable of 'preye' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "......../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": ".../x.x/./x",
               "ref": "MR.25",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'Trouthe' at off-beat position 7",
-                "unstressed syllable of 'Trouthe' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'Trouthe' at off-beat position 7; unstressed syllable of 'Trouthe' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x.../x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": ".../x..../x",
               "ref": "MR.26",
               "syllables": 11
             },
@@ -7972,15 +7709,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'Piers' at off-beat position 5",
-                "unstressed syllable of 'Piers' at beat position 6"
-              ],
-              "detail": "stressed syllable of 'Piers' at off-beat position 5; unstressed syllable of 'Piers' at beat position 6",
+              "allowance": "initial_inversion",
+              "conflicts": [],
+              "detail": "initial inversion",
               "feminine": false,
-              "ok": false,
-              "pattern": "./x./x....",
+              "ok": true,
+              "pattern": "/x./x.....",
               "ref": "MR.29",
               "syllables": 10
             },
@@ -7997,29 +7731,23 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'ere' at off-beat position 3",
-                "unstressed syllable of 'ere' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'ere' at off-beat position 3; unstressed syllable of 'ere' at beat position 4",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x...../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "........./x",
               "ref": "MR.31",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'therwith' at off-beat position 3",
-                "unstressed syllable of 'therwith' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'therwith' at off-beat position 3; unstressed syllable of 'therwith' at beat position 4",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x...../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x....../x",
               "ref": "MR.32",
               "syllables": 11
             },
@@ -8135,17 +7863,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'Teche' at off-beat position 1",
-                "unstressed syllable of 'Teche' at beat position 2",
-                "stressed syllable of 'dryve' at off-beat position 5",
-                "unstressed syllable of 'dryve' at beat position 6"
-              ],
-              "detail": "stressed syllable of 'Teche' at off-beat position 1; unstressed syllable of 'Teche' at beat position 2; stressed syllable of 'dryve' at off-beat position 5; unstressed syllable of 'dryve' at beat position 6",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "/x../x..x/",
+              "ok": true,
+              "pattern": ".../x...x/",
               "ref": "MR.43",
               "syllables": 10
             },
@@ -8162,29 +7885,23 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'wastour' at beat position 4",
-                "stressed syllable of 'wastour' at off-beat position 5"
-              ],
-              "detail": "unstressed syllable of 'wastour' at beat position 4; stressed syllable of 'wastour' at off-beat position 5",
-              "feminine": false,
-              "ok": false,
-              "pattern": "...x/../x/x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "....x/./x/x",
               "ref": "MR.45",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'beres' at beat position 8",
-                "stressed syllable of 'beres' at off-beat position 9"
-              ],
-              "detail": "unstressed syllable of 'beres' at beat position 8; stressed syllable of 'beres' at off-beat position 9",
-              "feminine": false,
-              "ok": false,
-              "pattern": ".../x..x//x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "..x/.../x/x",
               "ref": "MR.46",
               "syllables": 11
             },
@@ -8223,15 +7940,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'ydel' at beat position 4",
-                "stressed syllable of 'ydel' at off-beat position 5"
-              ],
-              "detail": "unstressed syllable of 'ydel' at beat position 4; stressed syllable of 'ydel' at off-beat position 5",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "...x/../x.",
+              "ok": true,
+              "pattern": "....x/./x.",
               "ref": "MR.50",
               "syllables": 10
             },
@@ -8270,31 +7984,25 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'seyde' at off-beat position 3",
-                "unstressed syllable of 'seyde' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'seyde' at off-beat position 3; unstressed syllable of 'seyde' at beat position 4",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x./x../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x....../x",
               "ref": "MR.54",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'drinke' at off-beat position 9",
-                "unstressed syllable of 'drinke' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'drinke' at off-beat position 9; unstressed syllable of 'drinke' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "......../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "...../x../x",
               "ref": "MR.55",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -8309,17 +8017,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'have' at off-beat position 3",
-                "unstressed syllable of 'have' at beat position 4",
-                "stressed syllable of 'Piers' at off-beat position 7",
-                "unstressed syllable of 'Piers' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'have' at off-beat position 3; unstressed syllable of 'have' at beat position 4; stressed syllable of 'Piers' at off-beat position 7; unstressed syllable of 'Piers' at beat position 8",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "../x../x..",
+              "ok": true,
+              "pattern": "./x../x...",
               "ref": "MR.57",
               "syllables": 10
             },
@@ -8336,29 +8039,23 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'wastour' at beat position 2",
-                "stressed syllable of 'wastour' at off-beat position 3"
-              ],
-              "detail": "unstressed syllable of 'wastour' at beat position 2; stressed syllable of 'wastour' at off-beat position 3",
-              "feminine": false,
-              "ok": false,
-              "pattern": ".x/....../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "....x/.../x",
               "ref": "MR.59",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'Piers' at off-beat position 7",
-                "unstressed syllable of 'Piers' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'Piers' at off-beat position 7; unstressed syllable of 'Piers' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "....../x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "........./x",
               "ref": "MR.60",
               "syllables": 11
             },
@@ -8375,15 +8072,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'have' at off-beat position 3",
-                "unstressed syllable of 'have' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'have' at off-beat position 3; unstressed syllable of 'have' at beat position 4",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x...../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x....../x",
               "ref": "MR.62",
               "syllables": 11
             },
@@ -8433,15 +8127,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'wastour' at beat position 6",
-                "stressed syllable of 'wastour' at off-beat position 7"
-              ],
-              "detail": "unstressed syllable of 'wastour' at beat position 6; stressed syllable of 'wastour' at off-beat position 7",
-              "feminine": false,
-              "ok": false,
-              "pattern": ".....x/../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "......x/./x",
               "ref": "MR.67",
               "syllables": 11
             },
@@ -8458,28 +8149,25 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'biforn' at off-beat position 9",
-                "unstressed syllable of 'biforn' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'biforn' at off-beat position 9; unstressed syllable of 'biforn' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "......../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "......./x/x",
               "ref": "MR.69",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
               "allowance": "iambic",
               "conflicts": [],
-              "detail": "iambic",
-              "feminine": false,
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
               "ok": true,
-              "pattern": ".../x/x...",
+              "pattern": "...../x../x",
               "ref": "MR.70",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -8505,31 +8193,23 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'Hunger' at off-beat position 1",
-                "unstressed syllable of 'Hunger' at beat position 2",
-                "stressed syllable of 'helpe' at off-beat position 7",
-                "unstressed syllable of 'helpe' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'Hunger' at off-beat position 1; unstressed syllable of 'Hunger' at beat position 2; stressed syllable of 'helpe' at off-beat position 7; unstressed syllable of 'helpe' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "/x./x./x./x",
+              "allowance": "initial_inversion",
+              "conflicts": [],
+              "detail": "initial inversion with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "/x./x..../x",
               "ref": "MR.73",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'ydel' at beat position 4",
-                "stressed syllable of 'ydel' at off-beat position 5"
-              ],
-              "detail": "unstressed syllable of 'ydel' at beat position 4; stressed syllable of 'ydel' at off-beat position 5",
-              "feminine": false,
-              "ok": false,
-              "pattern": "...x/..../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "....x/.../x",
               "ref": "MR.74",
               "syllables": 11
             },
@@ -8546,15 +8226,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'echon' at off-beat position 9",
-                "unstressed syllable of 'echon' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'echon' at off-beat position 9; unstressed syllable of 'echon' at beat position 10",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "./x...../x",
+              "ok": true,
+              "pattern": "......./x.",
               "ref": "MR.76",
               "syllables": 10
             },
@@ -8604,15 +8281,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'ydel' at beat position 4",
-                "stressed syllable of 'ydel' at off-beat position 5"
-              ],
-              "detail": "unstressed syllable of 'ydel' at beat position 4; stressed syllable of 'ydel' at off-beat position 5",
-              "feminine": false,
-              "ok": false,
-              "pattern": "...x/..../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "....x/.../x",
               "ref": "MR.81",
               "syllables": 11
             },
@@ -8629,15 +8303,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'swonke' at off-beat position 5",
-                "unstressed syllable of 'swonke' at beat position 6"
-              ],
-              "detail": "stressed syllable of 'swonke' at off-beat position 5; unstressed syllable of 'swonke' at beat position 6",
-              "feminine": false,
-              "ok": false,
-              "pattern": "..../x.../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": ".../x..../x",
               "ref": "MR.83",
               "syllables": 11
             },
@@ -8687,45 +8358,34 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'any' at beat position 6",
-                "stressed syllable of 'any' at off-beat position 7"
-              ],
-              "detail": "unstressed syllable of 'any' at beat position 6; stressed syllable of 'any' at off-beat position 7",
-              "feminine": false,
-              "ok": false,
-              "pattern": ".....x/../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "...../x../x",
               "ref": "MR.88",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'Piers' at off-beat position 1",
-                "unstressed syllable of 'Piers' at beat position 2",
-                "stressed syllable of 'hadde' at off-beat position 3",
-                "unstressed syllable of 'hadde' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'Piers' at off-beat position 1; unstressed syllable of 'Piers' at beat position 2; stressed syllable of 'hadde' at off-beat position 3; unstressed syllable of 'hadde' at beat position 4",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "/x/x.../x.",
+              "ok": true,
+              "pattern": "./x..../x.",
               "ref": "MR.89",
               "syllables": 10
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'contree' at beat position 4",
-                "stressed syllable of 'contree' at off-beat position 5"
-              ],
-              "detail": "unstressed syllable of 'contree' at beat position 4; stressed syllable of 'contree' at off-beat position 5",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "...x/.....",
+              "ok": true,
+              "pattern": "./x.x/....",
               "ref": "MR.90",
               "syllables": 10
             },
@@ -8742,18 +8402,14 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'amende' at beat position 8",
-                "stressed syllable of 'amende' at off-beat position 9",
-                "unstressed syllable of 'amende' at beat position 10"
-              ],
-              "detail": "unstressed syllable of 'amende' at beat position 8; stressed syllable of 'amende' at off-beat position 9; unstressed syllable of 'amende' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": ".......x/x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "........x/x",
               "ref": "MR.92",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -8812,33 +8468,25 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'yvel' at beat position 8",
-                "stressed syllable of 'yvel' at off-beat position 9"
-              ],
-              "detail": "unstressed syllable of 'yvel' at beat position 8; stressed syllable of 'yvel' at off-beat position 9",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x/x..x//x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x/x../x/x",
               "ref": "MR.98",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'Goddes' at off-beat position 7",
-                "unstressed syllable of 'Goddes' at beat position 8",
-                "stressed syllable of 'sake' at off-beat position 9",
-                "unstressed syllable of 'sake' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'Goddes' at off-beat position 7; unstressed syllable of 'Goddes' at beat position 8; stressed syllable of 'sake' at off-beat position 9; unstressed syllable of 'sake' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "....../x/x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "......./x/x",
               "ref": "MR.99",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -8853,45 +8501,34 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'bettre' at off-beat position 7",
-                "unstressed syllable of 'bettre' at beat position 8",
-                "stressed syllable of 'mete' at off-beat position 9",
-                "unstressed syllable of 'mete' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'bettre' at off-beat position 7; unstressed syllable of 'bettre' at beat position 8; stressed syllable of 'mete' at off-beat position 9; unstressed syllable of 'mete' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "....../x/x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "......./x/x",
               "ref": "MR.101",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'ete' at off-beat position 9",
-                "unstressed syllable of 'ete' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'ete' at off-beat position 9; unstressed syllable of 'ete' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "......../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "...../x../x",
               "ref": "MR.102",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'swinke' at off-beat position 5",
-                "unstressed syllable of 'swinke' at beat position 6"
-              ],
-              "detail": "stressed syllable of 'swinke' at off-beat position 5; unstressed syllable of 'swinke' at beat position 6",
-              "feminine": false,
-              "ok": false,
-              "pattern": "..x//x.../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "x/.../x../x",
               "ref": "MR.103",
               "syllables": 11
             },
@@ -9051,15 +8688,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'pardoun' at beat position 4",
-                "stressed syllable of 'pardoun' at off-beat position 5"
-              ],
-              "detail": "unstressed syllable of 'pardoun' at beat position 4; stressed syllable of 'pardoun' at off-beat position 5",
-              "feminine": false,
-              "ok": false,
-              "pattern": "...x/..../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "....x/.../x",
               "ref": "MR.118",
               "syllables": 11
             },
@@ -9076,15 +8710,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'trewely' at off-beat position 5",
-                "unstressed syllable of 'trewely' at beat position 6"
-              ],
-              "detail": "stressed syllable of 'trewely' at off-beat position 5; unstressed syllable of 'trewely' at beat position 6",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x./x.../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x/x..../x",
               "ref": "MR.120",
               "syllables": 11
             },
@@ -9101,17 +8732,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'pardoun' at beat position 2",
-                "stressed syllable of 'pardoun' at off-beat position 3",
-                "unstressed syllable of 'construe' at beat position 6",
-                "stressed syllable of 'construe' at off-beat position 7"
-              ],
-              "detail": "unstressed syllable of 'pardoun' at beat position 2; stressed syllable of 'pardoun' at off-beat position 3; unstressed syllable of 'construe' at beat position 6; stressed syllable of 'construe' at off-beat position 7",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": ".x/..x/...",
+              "ok": true,
+              "pattern": "..x/..x/..",
               "ref": "MR.122",
               "syllables": 10
             },
@@ -9161,45 +8787,36 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'yvel' at beat position 2",
-                "stressed syllable of 'yvel' at off-beat position 3"
-              ],
-              "detail": "unstressed syllable of 'yvel' at beat position 2; stressed syllable of 'yvel' at off-beat position 3",
-              "feminine": false,
-              "ok": false,
-              "pattern": ".x/.x/.../x",
+              "allowance": "initial_inversion",
+              "conflicts": [],
+              "detail": "initial inversion with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "/x./x..../x",
               "ref": "MR.127",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'pardoun' at beat position 4",
-                "stressed syllable of 'pardoun' at off-beat position 5"
-              ],
-              "detail": "unstressed syllable of 'pardoun' at beat position 4; stressed syllable of 'pardoun' at off-beat position 5",
-              "feminine": false,
-              "ok": false,
-              "pattern": "...x/..../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "....x/.../x",
               "ref": "MR.128",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'rente' at off-beat position 9",
-                "unstressed syllable of 'rente' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'rente' at off-beat position 9; unstressed syllable of 'rente' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x/x.x//x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x/x.x/./x",
               "ref": "MR.129",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -9214,31 +8831,23 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'leve' at off-beat position 3",
-                "unstressed syllable of 'leve' at beat position 4",
-                "stressed syllable of 'swinke' at off-beat position 9",
-                "unstressed syllable of 'swinke' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'leve' at off-beat position 3; unstressed syllable of 'leve' at beat position 4; stressed syllable of 'swinke' at off-beat position 9; unstressed syllable of 'swinke' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x..../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": ".../x..../x",
               "ref": "MR.131",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'bely' at beat position 4",
-                "stressed syllable of 'bely' at off-beat position 5"
-              ],
-              "detail": "unstressed syllable of 'bely' at beat position 4; stressed syllable of 'bely' at off-beat position 5",
-              "feminine": false,
-              "ok": false,
-              "pattern": "...x/..../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": ".../x../x/x",
               "ref": "MR.132",
               "syllables": 11
             },
@@ -9255,15 +8864,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'alle' at off-beat position 5",
-                "unstressed syllable of 'alle' at beat position 6"
-              ],
-              "detail": "stressed syllable of 'alle' at off-beat position 5; unstressed syllable of 'alle' at beat position 6",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "./x./x....",
+              "ok": true,
+              "pattern": "...../x...",
               "ref": "MR.134",
               "syllables": 10
             },
@@ -9280,15 +8886,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'swinke' at off-beat position 7",
-                "unstressed syllable of 'swinke' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'swinke' at off-beat position 7; unstressed syllable of 'swinke' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "....../x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "...../x../x",
               "ref": "MR.136",
               "syllables": 11
             },
@@ -9305,15 +8908,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'bigan' at off-beat position 9",
-                "unstressed syllable of 'bigan' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'bigan' at off-beat position 9; unstressed syllable of 'bigan' at beat position 10",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": ".../x/x./x",
+              "ok": true,
+              "pattern": ".../x/x...",
               "ref": "MR.138",
               "syllables": 10
             },
@@ -9341,15 +8941,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'lewed' at off-beat position 3",
-                "unstressed syllable of 'lewed' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'lewed' at off-beat position 3; unstressed syllable of 'lewed' at beat position 4",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x./x../x",
+              "allowance": "initial_inversion",
+              "conflicts": [],
+              "detail": "initial inversion with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "/x.../x../x",
               "ref": "MR.141",
               "syllables": 11
             },
@@ -9399,15 +8996,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'wolde' at off-beat position 3",
-                "unstressed syllable of 'wolde' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'wolde' at off-beat position 3; unstressed syllable of 'wolde' at beat position 4",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x.../x/x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "......./x/x",
               "ref": "MR.146",
               "syllables": 11
             },
@@ -9424,15 +9018,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'allone' at off-beat position 3",
-                "unstressed syllable of 'allone' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'allone' at off-beat position 3; unstressed syllable of 'allone' at beat position 4",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "../x./x...",
+              "ok": true,
+              "pattern": "./x../x...",
               "ref": "MR.148",
               "syllables": 10
             },
@@ -9460,33 +9051,25 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'frere' at off-beat position 5",
-                "unstressed syllable of 'frere' at beat position 6",
-                "stressed syllable of 'seyde' at off-beat position 7",
-                "unstressed syllable of 'seyde' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'frere' at off-beat position 5; unstressed syllable of 'frere' at beat position 6; stressed syllable of 'seyde' at off-beat position 7; unstressed syllable of 'seyde' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "..../x/x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x../x../x",
               "ref": "MR.151",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'lore' at off-beat position 9",
-                "unstressed syllable of 'lore' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'lore' at off-beat position 9; unstressed syllable of 'lore' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "...../x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": ".../x/x../x",
               "ref": "MR.152",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -9512,33 +9095,25 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'bigan' at off-beat position 3",
-                "unstressed syllable of 'bigan' at beat position 4",
-                "stressed syllable of 'frere' at off-beat position 7",
-                "unstressed syllable of 'frere' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'bigan' at off-beat position 3; unstressed syllable of 'bigan' at beat position 4; stressed syllable of 'frere' at off-beat position 7; unstressed syllable of 'frere' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x../x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "..x/./x/x/x",
               "ref": "MR.155",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'shame' at off-beat position 9",
-                "unstressed syllable of 'shame' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'shame' at off-beat position 9; unstressed syllable of 'shame' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "......../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "........./x",
               "ref": "MR.156",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -9553,15 +9128,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'yvel' at beat position 6",
-                "stressed syllable of 'yvel' at off-beat position 7"
-              ],
-              "detail": "unstressed syllable of 'yvel' at beat position 6; stressed syllable of 'yvel' at off-beat position 7",
-              "feminine": false,
-              "ok": false,
-              "pattern": ".....x/../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "...../x../x",
               "ref": "MR.158",
               "syllables": 11
             },
@@ -9578,29 +9150,23 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'bileve' at off-beat position 7",
-                "unstressed syllable of 'bileve' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'bileve' at off-beat position 7; unstressed syllable of 'bileve' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "....../x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "......./x/x",
               "ref": "MR.160",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'upon' at off-beat position 7",
-                "unstressed syllable of 'upon' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'upon' at off-beat position 7; unstressed syllable of 'upon' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "....../x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "........./x",
               "ref": "MR.161",
               "syllables": 11
             },
@@ -9650,15 +9216,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'wente' at off-beat position 3",
-                "unstressed syllable of 'wente' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'wente' at off-beat position 3; unstressed syllable of 'wente' at beat position 4",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x...../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "........./x",
               "ref": "MR.166",
               "syllables": 11
             },
@@ -9763,33 +9326,25 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'trouthe' at off-beat position 3",
-                "unstressed syllable of 'trouthe' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'trouthe' at off-beat position 3; unstressed syllable of 'trouthe' at beat position 4",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../x./x/x/x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": ".../x/x/x/x",
               "ref": "MR.176",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'teche' at off-beat position 5",
-                "unstressed syllable of 'teche' at beat position 6",
-                "stressed syllable of 'nede' at off-beat position 9",
-                "unstressed syllable of 'nede' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'teche' at off-beat position 5; unstressed syllable of 'teche' at beat position 6; stressed syllable of 'nede' at off-beat position 9; unstressed syllable of 'nede' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "..../x../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "...../x../x",
               "ref": "MR.177",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -9804,15 +9359,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'hevene' at off-beat position 5",
-                "unstressed syllable of 'hevene' at beat position 6"
-              ],
-              "detail": "stressed syllable of 'hevene' at off-beat position 5; unstressed syllable of 'hevene' at beat position 6",
-              "feminine": false,
-              "ok": false,
-              "pattern": "..../x.../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x/x..../x",
               "ref": "MR.179",
               "syllables": 11
             },
@@ -9840,15 +9392,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'bifore' at off-beat position 9",
-                "unstressed syllable of 'bifore' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'bifore' at off-beat position 9; unstressed syllable of 'bifore' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x...../xx",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x..../x/x",
               "ref": "MR.182",
               "syllables": 11
             },
@@ -9887,15 +9436,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'also' at off-beat position 3",
-                "unstressed syllable of 'also' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'also' at off-beat position 3; unstressed syllable of 'also' at beat position 4",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "../x......",
+              "ok": true,
+              "pattern": "./x.......",
               "ref": "MR.186",
               "syllables": 10
             },
@@ -9934,15 +9480,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'withouten' at off-beat position 3",
-                "unstressed syllable of 'withouten' at beat position 4"
-              ],
-              "detail": "stressed syllable of 'withouten' at off-beat position 3; unstressed syllable of 'withouten' at beat position 4",
-              "feminine": false,
-              "ok": false,
-              "pattern": "../xx/x../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "........./x",
               "ref": "MR.190",
               "syllables": 11
             },
@@ -10014,17 +9557,14 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'trowe' at off-beat position 9",
-                "unstressed syllable of 'trowe' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'trowe' at off-beat position 9; unstressed syllable of 'trowe' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "..x/..../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "..x/...../x",
               "ref": "MR.197",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -10039,15 +9579,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'pardoun' at beat position 6",
-                "stressed syllable of 'pardoun' at off-beat position 7"
-              ],
-              "detail": "unstressed syllable of 'pardoun' at beat position 6; stressed syllable of 'pardoun' at off-beat position 7",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "./x..x/...",
+              "ok": true,
+              "pattern": "./x...x/..",
               "ref": "MR.199",
               "syllables": 10
             },
@@ -10075,29 +9612,26 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'any' at beat position 6",
-                "stressed syllable of 'any' at off-beat position 7"
-              ],
-              "detail": "unstressed syllable of 'any' at beat position 6; stressed syllable of 'any' at off-beat position 7",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": ".....x//x.",
+              "ok": true,
+              "pattern": "......./x.",
               "ref": "MR.202",
               "syllables": 10
             }
           ],
           "unaligned": 0
         },
-        "score": 0.6584,
+        "score": 1.0,
         "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
         "title": "Stress (alternating pattern against word stress)"
       }
     ],
     "passage": {
       "lines": 202,
-      "sha256": "856eb57a497c7298ddf80ca63158a3e0924c23101f44976185718b11ebea0c2a"
+      "sha256": "fa1d97ddcb913a626f44eab5946da8c6f75f700501d1918c1d11c021c1afdaff"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []

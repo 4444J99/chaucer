@@ -114,11 +114,10 @@ def test_failures_list_every_failing_line_with_reasons(result):
     for f in result["failures"]:
         assert f["fails"] and all(r["reason"] for r in f["fails"])
     assert result["failure_counts"] == fulltale.failure_counts(result["failures"])
-    # the numbers the README and the PR quote: after the revision (#84) no line fails any
-    # criterion but stress, which was added later (#86)
-    assert result["failure_counts"] == {**dict.fromkeys(fulltale.CRITERIA_ORDER, 0), "stress": 65}
-    assert len(result["failures"]) == 65
-    assert all({r["criterion"] for r in f["fails"]} == {"stress"} for f in result["failures"])
+    # the numbers the README and the PR quote: after the revisions (#84, then #102 for the stress
+    # criterion added in #86) no line fails any criterion
+    assert result["failure_counts"] == dict.fromkeys(fulltale.CRITERIA_ORDER, 0)
+    assert result["failures"] == []
 
 
 def test_the_choice_of_pilgrim_is_the_longest_portrait_of_his_own(result):
@@ -206,8 +205,8 @@ NEW_TALES = {
         "lines": 202,
         "analogues": {"analogue:piers-plowman-b", "analogue:crede"},
         "portrait": "chaucer-gp-skeat:GP.529-GP.541",
-        # every line passes every criterion but stress, which the composer does not select for
-        "failure_counts": {**dict.fromkeys(fulltale.CRITERIA_ORDER, 0), "stress": 69},
+        # every line passes every criterion, stress included (#102)
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
     },
     "carpenter.outbound-1.full": {
         "pilgrim": "carpenter",
@@ -215,7 +214,7 @@ NEW_TALES = {
         "lines": 204,
         "analogues": {"analogue:york-ark"},
         "portrait": "chaucer-gp-skeat:GP.361-GP.378",
-        "failure_counts": {**dict.fromkeys(fulltale.CRITERIA_ORDER, 0), "stress": 56},
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
     },
     # written against every criterion, stress included (#103): no line fails any of them
     "second-priest-with-prioress.outbound-1.full": {
@@ -237,7 +236,15 @@ NEW_TALES = {
 }
 
 # the tales of #103: every line passes check-reconstruction and fails no validate-passage criterion
-CLEAN_TALES = ("second-priest-with-prioress.outbound-1.full", "haberdasher.outbound-1.full")
+# every full tale fails no criterion: the second priest's and the Haberdasher's as written (#103),
+# the other three after their stress revision (#102)
+CLEAN_TALES = (
+    "yeoman-knights-servant.outbound-1.full",
+    "plowman.outbound-1.full",
+    "carpenter.outbound-1.full",
+    "second-priest-with-prioress.outbound-1.full",
+    "haberdasher.outbound-1.full",
+)
 
 
 @pytest.fixture(scope="module")
@@ -314,6 +321,21 @@ def test_new_tale_scores_and_failures_are_recorded(results, tale):
     assert f"{len(res['lines'])}/{len(res['lines'])} lines scan (100.00%)" in readme
 
 
+def test_every_committed_full_tale_fails_no_criterion(results):
+    # #102: every line of every full tale passes metre, final -e, rhyme, vocabulary, line length
+    # and stress, both in a fresh build and in the failures file committed in its folder
+    for tale, res in results.items():
+        assert res["failures"] == [], tale
+        assert res["failure_counts"] == dict.fromkeys(fulltale.CRITERIA_ORDER, 0), tale
+        stress = next(c for c in res["validation"]["criteria"] if c["id"] == "stress")
+        rows = stress["measured"]["per_line"]
+        assert all(r["ok"] for r in rows if r["aligned"]), tale
+        recorded = json.loads(
+            (ROOT / FULL_ROOT / res["folder"] / fulltale.FAILURES_FILE).read_text("utf-8")
+        )
+        assert recorded["lines"] == [] and set(recorded["counts"].values()) == {0}, tale
+
+
 @pytest.mark.parametrize(
     ("mutate", "message"),
     [
@@ -333,7 +355,7 @@ def test_cli_default_out_dir_is_the_tale_folder(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     args = ["reconstruct-full", "--tale", "carpenter.outbound-1.full"]
     assert main([*args, "--corpus-dir", str(ROOT / "corpus")]) == 0
-    assert "204 lines, 204 scan (100.00%); 56 fail" in capsys.readouterr().err
+    assert "204 lines, 204 scan (100.00%); 0 fail" in capsys.readouterr().err
     written = tmp_path / FULL_ROOT / "2026-12-01-carpenter"
     committed = ROOT / FULL_ROOT / "2026-12-01-carpenter"
     for path in committed.iterdir():

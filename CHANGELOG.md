@@ -73,6 +73,9 @@ reconstruction.
 - Release readiness: this changelog, `docs/RELEASING.md`, and the `release-bundle` workflow,
   which builds the wheel, the sdist and the site (with its link check) and uploads them as
   workflow artifacts without publishing anything.
+- The three full-length machine reconstructions (Knight's Yeoman, Plowman, Carpenter) rewritten
+  so that no line fails any `validate-passage` criterion, stress included; the scoreboard and
+  status page show 0 failing lines for them.
 
 ### Not decided
 
