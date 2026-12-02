@@ -143,6 +143,45 @@ def test_refused_and_copied_files_are_scored_with_named_reasons(ctx, tmp_path):
     assert plowman["failing_by_reason"]["verbatim"] == 1
 
 
+@pytest.mark.parametrize(
+    ("row", "message"),
+    [("# author: Someone", "names no author"), ("# plan: four-tales", "given twice")],
+)
+def test_a_refused_header_is_scored_not_fatal(ctx, tmp_path, row, message):
+    base = tmp_path / "corpus" / "reconstructions"
+    base.mkdir(parents=True)
+    sample = (ROOT / "corpus" / "reconstructions" / "plowman.outbound-1.txt").read_text("utf-8")
+    bad = sample.replace("# plan: four-tales\n", f"# plan: four-tales\n{row}\n")
+    (base / "bad.txt").write_text(bad, "utf-8")
+    b = scoreboard.build(tmp_path, ctx)
+    (scored,) = b["lines"]
+    assert message in scored["refused"]
+    assert scored["slot"] == "plowman.outbound-1" and scored["pilgrim"] == "plowman"
+    assert len(scored["lines"]) == 20
+    assert all(x["fails"][0]["criterion"] == "refused" for x in scored["lines"])
+
+
+def test_the_passage_is_validated_in_its_declared_form(ctx, monkeypatch):
+    sample = (ROOT / "corpus" / "reconstructions" / "plowman.outbound-1.txt").read_text("utf-8")
+    # the first two 7-line stanzas, declared rhyme royal
+    kept = [
+        r for r in sample.splitlines() if not r.startswith("MR.") or int(r[3:].split("\t")[0]) <= 14
+    ]
+    text = "\n".join(kept).replace("\nMR.1\t", "\n# form: rhyme_royal MR\nMR.1\t", 1)
+    seen = []
+    real = scoreboard.validation.validate_passage
+
+    def spy(passage, *args, **kwargs):
+        seen.append(list(passage))
+        return real(passage, *args, **kwargs)
+
+    monkeypatch.setattr(scoreboard.validation, "validate_passage", spy)
+    scoreboard.score_file(text, "x.txt", ctx)
+    (passage,) = seen
+    assert {ln.form for ln in passage} == {"rhyme_royal"}
+    assert len(passage) == 14 and passage[0].scheme == "ababbcc"
+
+
 def test_cli_writes_the_page(tmp_path, capsys):
     out = tmp_path / "board.md"
     assert main(["scoreboard", "--root", str(ROOT), "-o", str(out)]) == 0

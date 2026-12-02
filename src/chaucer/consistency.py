@@ -24,10 +24,12 @@ any one of them (or in the corpus) shows up as a named problem at a cited line:
   counts per text and lines; no entry is for a form the corpus lacks; a seeded entry has a gloss
   and an unverified one has none. Every word form of a prose line (the glossary reads verse only)
   has an entry or is on the explicit unglossed list (:func:`unglossed`), and nothing else is.
+  Every form of the current seed glossary occurs in some verse line, and each glossary's list of
+  unused seed forms is the current seed less its own entries.
 * ``rhyme``: every pair in a rhyme index is a pair of lines its form's scheme makes rhyme, at
   the cited refs, with the cited line texts and rhyme words; every such pair whose lines both end
-  in a word is in the index; every ref the index's sounds, word evidence and lexicon check cite
-  is a line ending in the word cited.
+  in a word is in the index; every ref the index's sounds, word evidence (including evidence
+  that cannot decide a final -e) and lexicon check cite is a line ending in the word cited.
 
 Every corpus text is read by exactly one glossary and one rhyme index (the Tales' in
 ``corpus/glossary`` and ``corpus/rhyme``, the other texts' in ``corpus/other``). Output is
@@ -49,7 +51,7 @@ from typing import Any
 
 from . import corpus
 from .corpus import CorpusLine
-from .glossary import SEEDED, UNVERIFIED, words
+from .glossary import SEEDED, UNVERIFIED, load_seed, words
 
 SCHEMA = "chaucer.consistency/1"
 UNGLOSSED_SCHEMA = "chaucer.unglossed/1"
@@ -102,6 +104,8 @@ class Data:
     rhyme_indexes: dict[str, dict[str, Any]] = field(default_factory=dict)
     repeated: list[dict[str, Any]] = field(default_factory=list)
     unglossed: dict[str, Any] | None = None
+    # the current seed glossary's forms (None: rely on the glossaries' unused_seed_forms lists)
+    seed: set[str] | None = None
     # short text id (as the glossary and rhyme index name texts) -> file stem
     ids: dict[str, str] = field(default_factory=dict)
 
@@ -163,6 +167,7 @@ def load(root: Path, ids: dict[str, str]) -> Data:
         data.glossaries[rel] = json.loads((root / rel).read_text("utf-8"))
     for rel in RHYME_INDEXES:
         data.rhyme_indexes[rel] = json.loads((root / rel).read_text("utf-8"))
+    data.seed = set(load_seed())
     unglossed_path = root / UNGLOSSED
     if unglossed_path.exists():
         data.unglossed = json.loads(unglossed_path.read_text("utf-8"))
@@ -499,8 +504,17 @@ def check_glossary(data: Data) -> tuple[int, list[str]]:
             elif status not in (SEEDED, UNVERIFIED):
                 problems.append(f"{form!r}: {where} entry has unknown status {status!r}")
     # the seed is shared: a seed form must occur in the texts of one glossary or another
-    unused_sets = [set(g.get("unused_seed_forms", [])) for g in data.glossaries.values()]
-    unused = set.intersection(*unused_sets) if unused_sets else set()
+    if data.seed is not None:
+        present = {form for t in data.texts for ln in t.verse for form in words(ln.text)}
+        unused = data.seed - present
+        for where, gloss in sorted(data.glossaries.items()):
+            listed = set(gloss.get("unused_seed_forms", []))
+            have = {e["form"] for e in gloss.get("entries", [])}
+            if listed != data.seed - have:
+                problems.append(f"{where}: unused_seed_forms differs from the current seed")
+    else:
+        unused_sets = [set(g.get("unused_seed_forms", [])) for g in data.glossaries.values()]
+        unused = set.intersection(*unused_sets) if unused_sets else set()
     if unused:
         problems.append(f"seed forms in no corpus text: {sorted(unused)}")
     want = unglossed(data)
@@ -585,7 +599,9 @@ def check_rhyme(data: Data) -> tuple[int, list[str]]:
         pairs = {frozenset(k) for k in seen}
         cited = [*index.get("words", []), *index.get("lexicon_check", {}).get("checked", [])]
         for entry in cited:
-            for ev in [*entry.get("with_e", []), *entry.get("without_e", [])]:
+            evidence = [*entry.get("with_e", []), *entry.get("without_e", [])]
+            # unusable evidence decides nothing about final -e, but its citations must be right
+            for ev in [*evidence, *entry.get("unusable", [])]:
                 checked += 1
                 for ref, word in ((ev["ref"], entry["word"]), (ev["partner_ref"], ev["partner"])):
                     line = lines.get(ref)

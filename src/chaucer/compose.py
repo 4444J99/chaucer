@@ -38,6 +38,7 @@ import hashlib
 import itertools
 import json
 import re
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
@@ -545,7 +546,7 @@ def verify_template_rhymes(comp: CompositionData, index: dict[str, Any]) -> int:
     return checked
 
 
-def verify_tale_ranges(comp: CompositionData, texts: dict[str, list[CorpusLine]]) -> None:
+def verify_tale_ranges(comp: CompositionData, texts: Mapping[str, list[CorpusLine]]) -> None:
     """Raise unless every surviving tale's range is a run of lines in its committed text."""
     for profile in comp.tellers.values():
         for tale in profile.tales:
@@ -594,6 +595,32 @@ def _span(data: ReconstructionData, start: str, end: str) -> str:
     return f"{data.corpus_id}:{start}" if start == end else f"{data.corpus_id}:{start}-{end}"
 
 
+class LazyTexts(Mapping[str, list[CorpusLine]]):
+    """The committed corpus texts named in ``stems``, each read from ``corpus_dir`` only when it
+    is first looked up: a reconstruction for a pilgrim with no surviving tale reads none."""
+
+    def __init__(self, corpus_dir: Path, stems: list[str]) -> None:
+        self._dir = Path(corpus_dir)
+        self._stems = tuple(stems)
+        self._loaded: dict[str, list[CorpusLine]] = {}
+
+    def __getitem__(self, stem: str) -> list[CorpusLine]:
+        if stem not in self._stems:
+            raise KeyError(stem)
+        if stem not in self._loaded:
+            self._loaded[stem] = load_texts(self._dir, [stem])[stem]
+        return self._loaded[stem]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._stems)
+
+    def __len__(self) -> int:
+        return len(self._stems)
+
+    def __contains__(self, stem: object) -> bool:
+        return stem in self._stems
+
+
 def load_texts(corpus_dir: Path, stems: list[str]) -> dict[str, list[CorpusLine]]:
     """Every row (verse and prose) of each committed corpus text named, in file order."""
     return {
@@ -617,7 +644,7 @@ def _forms_for(
 def _surviving_tales(
     catalogue: TaleOrderCatalogue,
     profile: TellerProfile,
-    texts: dict[str, list[CorpusLine]],
+    texts: Mapping[str, list[CorpusLine]],
     sources: SourcesData,
 ) -> dict[str, Any]:
     """The teller's surviving tales by corpus range, the links around them, and their sources."""
@@ -685,7 +712,7 @@ def dossier(
     ledger: Ledger,
     slot: Slot,
     lines: list[CorpusLine],
-    texts: dict[str, list[CorpusLine]] | None = None,
+    texts: Mapping[str, list[CorpusLine]] | None = None,
     sources: SourcesData | None = None,
 ) -> dict[str, Any]:
     """The source evidence for ``slot``: portrait, traits, mentions, links and analogues.
@@ -917,7 +944,7 @@ def compose(
     plan: dict[str, Any],
     corpus_lines: list[CorpusLine],
     lexicon: Lexicon | None = None,
-    texts: dict[str, list[CorpusLine]] | None = None,
+    texts: Mapping[str, list[CorpusLine]] | None = None,
 ) -> list[dict[str, Any]]:
     """One couplet (or stanza) per beat, every line scanned; deterministic for a slot and data."""
     profile = comp.profile(slot.teller.gp_order)
@@ -1052,7 +1079,7 @@ def reconstruct_tale(
     slot_id: str | None = None,
     made_on: dt.date | None = None,
     lexicon: Lexicon | None = None,
-    texts: dict[str, list[CorpusLine]] | None = None,
+    texts: Mapping[str, list[CorpusLine]] | None = None,
     sources: SourcesData | None = None,
 ) -> dict[str, Any]:
     """Evidence, plan, draft and score for one missing slot.

@@ -527,11 +527,11 @@ def _analogue_sources(args: argparse.Namespace, catalogue, data) -> dict[str, st
     return compose_mod.analogue_sources(comp)
 
 
-def _tale_texts(args: argparse.Namespace, comp) -> dict:
+def _tale_texts(args: argparse.Namespace, comp) -> compose_mod.LazyTexts:
     """The committed corpus texts the tellers' surviving tales are cited in (``--corpus-dir``,
-    default the folder of ``--corpus``)."""
+    default the folder of ``--corpus``), each read only when the selected teller needs it."""
     folder = Path(args.corpus_dir) if args.corpus_dir else Path(args.corpus).parent
-    return compose_mod.load_texts(folder, compose_mod.tale_texts(comp))
+    return compose_mod.LazyTexts(folder, compose_mod.tale_texts(comp))
 
 
 def _meter_note(meter: dict | None, form: str) -> str:
@@ -877,7 +877,10 @@ def _vocabulary(paths: list[str], seed: str | None, order: str) -> dict:
     after: tuple[str, ...] = ()
     if others:
         folder = others[0].parent
-        tales = [folder / f"{stem}.txt" for stem in reader_mod.STEMS]
+        # a Tales text given explicitly is read from where it was given; the rest from beside
+        # the first of Troilus and the short poems
+        named = {p.stem: p for p in given if p.stem in reader_mod.STEMS}
+        tales = [named.get(stem, folder / f"{stem}.txt") for stem in reader_mod.STEMS]
         by_name = {reader_mod.OTHER_STEMS[p.stem]: p for p in others}
         other_stems = {short: stem for stem, short in reader_mod.OTHER_STEMS.items()}
         after = vocabulary_mod.OTHER_SEQUENCE

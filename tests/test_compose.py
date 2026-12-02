@@ -282,3 +282,29 @@ def test_cli_reconstruct_tale(tmp_path, capsys, monkeypatch):
     )
     assert main(["reconstruct-tale", "--date", day, "--corpus-dir", "nowhere"]) == 2
     assert "nowhere" in capsys.readouterr().err
+
+
+def test_a_taleless_pilgrim_needs_no_tale_texts(tmp_path, capsys, monkeypatch):
+    # a standalone copy of the General Prologue: the Plowman's dossier reads no surviving tale
+    monkeypatch.chdir(ROOT)
+    gp = tmp_path / "chaucer_gp_skeat.txt"
+    gp.write_bytes((ROOT / "corpus" / "chaucer_gp_skeat.txt").read_bytes())
+    out = tmp_path / "draft.txt"
+    argv = ["reconstruct-tale", "--pilgrim", "plowman", "--corpus", str(gp), "-o", str(out)]
+    assert main(argv) == 0, capsys.readouterr().err
+    assert out.read_text("utf-8") == SAMPLE.read_text("utf-8")
+    # a teller with a surviving tale still needs its text beside the copy
+    assert main(["reconstruct-tale", "--pilgrim", "knight", "--corpus", str(gp)]) == 2
+    assert "chaucer_knt_skeat.txt" in capsys.readouterr().err
+
+
+def test_lazy_texts_read_a_text_only_when_it_is_looked_up(tmp_path):
+    texts = compose.LazyTexts(tmp_path, ["chaucer_knt_skeat"])
+    assert "chaucer_knt_skeat" in texts and "other" not in texts
+    assert list(texts) == ["chaucer_knt_skeat"] and len(texts) == 1
+    with pytest.raises(FileNotFoundError):
+        texts["chaucer_knt_skeat"]
+    with pytest.raises(KeyError):
+        texts["other"]
+    real = compose.LazyTexts(ROOT / "corpus", ["chaucer_knt_skeat"])
+    assert real["chaucer_knt_skeat"] is real["chaucer_knt_skeat"]

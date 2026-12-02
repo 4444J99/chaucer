@@ -431,3 +431,17 @@ def test_other_reader_pages_link_their_study_list_and_ipa_table():
     for name in ("tc1", "short"):
         assert f'href="../vocabulary/{name}.html">Vocabulary study list' in pages[f"{name}.html"]
         assert f'href="../ipa/{name}.tsv">IPA table' in pages[f"{name}.html"]
+
+
+def test_vocabulary_reads_an_explicitly_given_tales_file_from_where_it_was_given(tmp_path):
+    from chaucer.cli import _vocabulary
+
+    gp = (ROOT / "corpus" / "chaucer_gp_skeat.txt").read_text("utf-8")
+    edited = tmp_path / "chaucer_gp_skeat.txt"
+    edited.write_text(gp.replace("Whan that Aprille", "Whan that Zqxvle", 1), "utf-8")
+    vocab = _vocabulary([str(edited), str(TC1)], None, "ellesmere")
+    by_text = {t["text"]: t for t in vocab["texts"]}
+    assert set(by_text) == {"gp", "tc1"}
+    assert "zqxvle" in {w["form"] for w in by_text["gp"]["words"]}
+    with pytest.raises(OSError):
+        _vocabulary([str(tmp_path / "x" / "chaucer_gp_skeat.txt"), str(TC1)], None, "ellesmere")

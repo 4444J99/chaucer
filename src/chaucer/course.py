@@ -55,7 +55,7 @@ from . import glossary as glossary_mod
 from . import pronunciation as pron_mod
 from . import rhyme as rhyme_mod
 from .corpus import CorpusLine, parse_corpus, rhyme_pairs
-from .middle_english import Lexicon, scan_line
+from .middle_english import Lexicon, scan_line, validate
 from .middle_english.lexicon import merge
 from .middle_english.phonology import WORD_RE
 from .middle_english.scansion import (
@@ -449,6 +449,18 @@ def build(
     rhymes = rhyme_mod.build([(spec.id, lines)], lex)["pairs"]
     rhyme_by_ref = {p["a"]["ref"]: p for p in rhymes}
     scans = [scan_line(line.text, lex) for line in lines]
+    for line, scan in zip(lines, scans, strict=True):
+        verdict, row = validate(scan, line.feet), rows[line.ref]
+        if (row["ok"], row["kind"], row["syllables"]) != (
+            verdict.ok,
+            verdict.kind,
+            verdict.syllables,
+        ):
+            raise CourseError(
+                f"{line.ref}: {report_path} scans the line as {row['syllables']} syllables "
+                f"({row['kind']}), the lexicon given as {verdict.syllables} ({verdict.kind}); "
+                "give a report made with the same lexicon (--report)"
+            )
     chosen = passages(lines, [] if spec.parts else load_portraits(), max_lines, spec.parts)
 
     seen_forms: set[str] = set()
