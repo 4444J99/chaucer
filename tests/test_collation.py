@@ -315,6 +315,13 @@ def test_select_filters_and_rejects_unknowns(report):
         c.select(report, "GP.9999")
 
 
+def test_filtered_report_recalculates_corpus_agreement(report):
+    selected = c.filtered(report, c.select(report, kind="line"))
+    assert selected["summary"]["corpus_agrees"] == {"E": 2, "Hg": 2, "neither": 0}
+    empty = c.filtered(report, [])
+    assert empty["summary"]["corpus_agrees"] == {"E": 0, "Hg": 0, "neither": 0}
+
+
 # --- the reader's variants view -------------------------------------------------------------
 
 
@@ -361,6 +368,7 @@ def test_cli_collate(tmp_path, capsys):
     assert page.read_text("utf-8").startswith("<!doctype html>")
     assert main(["collate", "--ref", "GP.9999"]) == 2
     assert "no line" in capsys.readouterr().err
-    # a filter that the JSON or HTML output would not apply is refused, not ignored
-    assert main(["collate", "--kind", "line", "--format", "json"]) == 2
-    assert "text output only" in capsys.readouterr().err
+    assert main(["collate", "--kind", "line", "--format", "json"]) == 0
+    filtered = json.loads(capsys.readouterr().out)
+    assert filtered["summary"]["units"] == 4
+    assert {unit["kind"] for unit in filtered["units"]} == {"line"}

@@ -253,7 +253,7 @@ def profile_corpus(lines: list[CorpusLine], lexicon: Lexicon | None = None) -> C
         scan = scan_line(line.text, lexicon)
         syllables[scan.syllables] += 1
         passed += validate(scan, line.feet).ok
-        sounded += sum(1 for w in scan.words if w.final_e == PRONOUNCED)
+        sounded += sum(1 for w in scan.words if w.final_e in (PRONOUNCED, LINE_END))
         if line.feet == 5:
             stress_checks.append(stress_mod.check_scan(scan))
     pairs: set[frozenset[str]] = set()
@@ -347,7 +347,7 @@ def _final_e(passage: list[CorpusLine], profile: CorpusProfile, lexicon: Lexicon
         _ratio(consistent, consistent + len(contrary)),
         {
             "status_counts": {s: status[s] for s in FINAL_E_STATUSES},
-            "sounded_e_per_line": _ratio(status[PRONOUNCED], len(passage)),
+            "sounded_e_per_line": _ratio(status[PRONOUNCED] + status[LINE_END], len(passage)),
             "consistent_tokens": consistent,
             "contrary_tokens": contrary,
             "no_corpus_evidence": sorted(no_evidence),

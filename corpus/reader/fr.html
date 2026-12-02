@@ -727,6 +727,7 @@ function select(w) {
   w.classList.add("sel");
   tip.hidden = false;
   if (current !== w) focusWord(w);
+  tip.querySelector(".close").focus();
 }
 function hide() {
   tip.hidden = true;
@@ -751,7 +752,8 @@ function lineWord(w, step) {
 }
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !tip.hidden) { hide(); if (current) current.focus(); return; }
-  const w = e.target.closest && e.target.closest(".w");
+  const w = (e.target.closest && e.target.closest(".w")) ||
+    (!tip.hidden && e.target.closest && e.target.closest("#gloss") ? current : null);
   if (!w) return;
   const n = AT.get(w);
   const line = Array.from(w.closest(".text").querySelectorAll(".w"));
