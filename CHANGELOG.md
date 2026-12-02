@@ -92,6 +92,18 @@ reconstruction.
   levels, link text and focusable interactive elements, all counting toward the `0 problems`
   total that the release checklist requires.
 
+### Fixed
+
+- Findings of the automatic reviews of merged pull requests (#119): `chaucer consistency` checks
+  the references of rhyme evidence that cannot decide a final -e, and checks seed forms against
+  the current seed glossary; the scoreboard scores a file whose header is refused instead of
+  stopping, and validates stanzaic reconstructions in their declared form; the daily
+  reconstruction run regenerates the scoreboard; `reconstruct-tale` and `reconstruct --daily`
+  read a surviving tale's text only for a teller who has one; `chaucer vocabulary` reads an
+  explicitly given Tales file from where it was given; `chaucer course` refuses a scansion report
+  made with another lexicon; `chaucer regenerate` builds with the selected root's own source,
+  reports a retired output as stale and recreates a missing output folder.
+
 ### Not decided
 
 - No license is granted (`pyproject.toml`: "Proprietary - owner decision pending"); see

@@ -2233,6 +2233,14 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-02 the twelve unaddressed Codex findings on merged PRs #76, #77, #82, #98, #99, #115
+and #116 (#119) were checked against main: eleven were fixed with tests (consistency, course,
+scoreboard, daily workflow, reconstruction text loading, vocabulary paths, regenerate) and the
+`lere` finding on #116 had already been fixed by #117. The branch passed `ruff check .`,
+`ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` on Python 3.11 and
+`PYTHONPATH=src python3 -m chaucer regenerate --check` (0 files differ; about 175 seconds here,
+the same as main on this machine).
+
 On 2026-12-02 the pronunciation conflict classification and `Iohn`/`John` spelling-variant rule
 (#108) passed `ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src
 python3 -m pytest -q` on Python 3.11, and `PYTHONPATH=src python3 -m chaucer regenerate --check`
