@@ -3,9 +3,12 @@
 Every file under ``corpus/`` and ``docs/`` that a test compares to a fresh render is listed here,
 with the ``chaucer`` command that rebuilds it and the test that compares it. ``run`` builds them
 all in a scratch copy of the repository (``corpus/``, ``docs/`` and ``src/``) by running those
-commands in order, then compares the copy with the repository: ``check`` reports the files that
-would change, appear or disappear, and ``apply`` writes them. The repository is touched only by
-``apply`` and only after every command has succeeded, so a failing command leaves it as it was.
+commands in order (each step in a fresh interpreter importing the copy's ``src/``, after the
+outputs the steps own have been deleted from the copy, so the copy's code and data rebuild them
+and a retired file is reported stale), then compares the copy with the repository: ``check``
+reports the files that would change, appear or disappear, and ``apply`` writes them. The
+repository is touched only by ``apply`` and only after every command has succeeded, so a failing
+command leaves it as it was.
 
 The order matters because later artefacts are built from earlier ones: the scansion reports feed
 the report pages, the metrical profile, the course and the status page; the glossary feeds the
@@ -16,10 +19,11 @@ from __future__ import annotations
 
 import contextlib
 import filecmp
-import io
 import json
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
@@ -380,18 +384,68 @@ def _cwd(path: Path) -> Iterator[None]:
         os.chdir(before)
 
 
-def _run_command(argv: tuple[str, ...]) -> None:
-    from .cli import main  # the command line imports this module
-
+# Run in a fresh interpreter by _run_commands: each argv in turn through the command line of the
+# package on its sys.path, stopping at the first that fails with a line naming it on stderr.
+_RUNNER = """
+import contextlib, io, json, sys
+from chaucer.cli import main
+for argv in json.loads(sys.argv[1]):
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         try:
             code = main(list(argv))
-        except SystemExit as exc:  # argparse errors
+        except SystemExit as exc:
             code = exc.code if isinstance(exc.code, int) else 2
     if code != 0:
         detail = (err.getvalue() or out.getvalue()).strip().splitlines()[-5:]
-        raise RegenerateError(f"chaucer {' '.join(argv)} exited {code}: " + " | ".join(detail))
+        sys.stderr.write(f"chaucer {' '.join(argv)} exited {code}: " + " | ".join(detail) + "\\n")
+        sys.exit(1)
+"""
+
+
+def _run_commands(commands: tuple[tuple[str, ...], ...], tree: Path | None = None) -> None:
+    """Run each ``chaucer`` command in order in one fresh interpreter whose package is
+    ``tree``'s ``src/`` copy (default: the current directory's), from the current directory,
+    so the code and packaged data used are those of the repository being regenerated, not the
+    caller's."""
+    if not commands:
+        return
+    src = (Path(tree) if tree is not None else Path.cwd()).resolve() / "src"
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join([str(src), *filter(None, [env.get("PYTHONPATH")])])
+    env["PYTHONDONTWRITEBYTECODE"] = "1"  # no __pycache__ in the scratch tree
+    done = subprocess.run(
+        [sys.executable, "-c", _RUNNER, json.dumps([list(a) for a in commands])],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env=env,
+        check=False,
+    )
+    if done.returncode != 0:
+        lines = (done.stderr or done.stdout).strip().splitlines()
+        named = [ln for ln in lines if ln.startswith("chaucer ")]
+        raise RegenerateError(named[-1] if named else " | ".join(lines[-5:]))
+
+
+def _run_command(argv: tuple[str, ...], tree: Path | None = None) -> None:
+    """Run one ``chaucer`` command as :func:`_run_commands` does."""
+    _run_commands((argv,), tree)
+
+
+def _clear_outputs(scratch: Path, step_list: list[Step]) -> None:
+    """Delete every output the steps own from ``scratch`` (so a retired file is not carried
+    over and reported current) and create the directories they write into."""
+    for step in step_list:
+        for rel in step.outputs:
+            path = scratch / rel
+            if rel.endswith("/"):
+                if path.is_dir():
+                    shutil.rmtree(path)
+                path.mkdir(parents=True, exist_ok=True)
+            else:
+                path.unlink(missing_ok=True)
+                path.parent.mkdir(parents=True, exist_ok=True)
 
 
 def build(
@@ -403,13 +457,13 @@ def build(
     root = Path(root).resolve()
     for name in COPIED:
         shutil.copytree(root / name, scratch / name, ignore=shutil.ignore_patterns("__pycache__"))
-    step_list = steps(scratch)
+    step_list = steps(scratch)  # first: the daily dates are read from the copied folders
+    _clear_outputs(scratch, step_list)
     with _cwd(scratch):
         for step in step_list:
             if progress:
                 progress(step.name)
-            for argv in step.commands:
-                _run_command(argv)
+            _run_commands(step.commands, scratch)
     return step_list
 
 

@@ -39,6 +39,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+from collections.abc import Mapping
 from typing import Any
 
 from . import validation
@@ -186,7 +187,7 @@ def daily_run(
     corpus_name: str,
     corpus_sha256: str,
     lexicon: Lexicon | None = None,
-    texts: dict[str, list[CorpusLine]] | None = None,
+    texts: Mapping[str, list[CorpusLine]] | None = None,
 ) -> dict[str, str]:
     """Run the day's reconstruction; return ``{file name: content}`` for the dated folder.
 

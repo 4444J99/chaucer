@@ -14,6 +14,9 @@ reconstruction.
 
 ### Added
 
+- Pronunciation reports classify the rhyme-versus-vowel-rule conflicts by their disagreeing IPA
+  spans, with a heuristic label for each class; the cited `Iohn`/`John` spelling rule is used by
+  the scansion as well as the IPA throughout the corpus and raises Tales coverage to 79.39%.
 - Glossary seed extended to 85.92% of corpus tokens: 661 new glosses, each citing the entry of
   Skeat's Glossarial Index or Index of Proper Names (vol. 6, pinned by URL and SHA-256) it was
   checked against; glossary pages show a Source column, `chaucer gloss` a `source:` line, and the
@@ -88,6 +91,18 @@ reconstruction.
   title, duplicate ids, image alt text, accessible names on form controls and buttons, heading
   levels, link text and focusable interactive elements, all counting toward the `0 problems`
   total that the release checklist requires.
+
+### Fixed
+
+- Findings of the automatic reviews of merged pull requests (#119): `chaucer consistency` checks
+  the references of rhyme evidence that cannot decide a final -e, and checks seed forms against
+  the current seed glossary; the scoreboard scores a file whose header is refused instead of
+  stopping, and validates stanzaic reconstructions in their declared form; the daily
+  reconstruction run regenerates the scoreboard; `reconstruct-tale` and `reconstruct --daily`
+  read a surviving tale's text only for a teller who has one; `chaucer vocabulary` reads an
+  explicitly given Tales file from where it was given; `chaucer course` refuses a scansion report
+  made with another lexicon; `chaucer regenerate` builds with the selected root's own source,
+  reports a retired output as stale and recreates a missing output folder.
 
 ### Not decided
 

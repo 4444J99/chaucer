@@ -48,7 +48,7 @@ def test_what_the_suite_checks_is_pinned(result):
     # 21,219 corpus rows (18,201 verse, 3,018 prose), 9,031 + 1,065 rhyme pairs and the evidence
     assert checked["numbering"] == checked["duplicates"] == checked["scansion"] == 21219
     assert checked["glossary"] == 154453  # verse tokens of every glossary, plus unglossed tokens
-    assert checked["rhyme"] == 20139
+    assert checked["rhyme"] == 20813  # with the evidence that cannot decide a final -e
     assert result["problems"] == 0
 
 
@@ -323,6 +323,36 @@ def test_rhyme_catches_evidence_cited_at_the_wrong_line():
         "Tt.3: r.json cites it as rhyming with Tp.1, not an indexed pair",
         "Zz.1: cited by r.json's lexicon check, not a verse line",
     ]
+
+
+def test_rhyme_checks_the_references_of_unusable_evidence_too():
+    data = _data(_text())
+    index = data.rhyme_indexes["r.json"]
+    index["words"].append(
+        {"word": "day", "unusable": [{"ref": "Missing.1", "partner": "may", "partner_ref": "Tp.1"}]}
+    )
+    problems = consistency.check_rhyme(data)[1]
+    assert problems == [
+        "Missing.1: r.json cites it as ending in 'day'",
+        "Tp.1: r.json cites it as ending in 'may'",
+        "Missing.1: r.json cites it as rhyming with Tp.1, not an indexed pair",
+    ]
+
+
+def test_glossary_checks_seed_forms_against_the_current_seed_and_corpus():
+    data = _data(_text())
+    gloss = data.glossaries["g.json"]
+    have = {e["form"] for e in gloss["entries"]}
+    data.seed = set(have)
+    assert consistency.check_glossary(data)[1] == []
+    # a new seed form in no text, with the glossary's list not regenerated
+    data.seed = have | {"zzzz"}
+    problems = consistency.check_glossary(data)[1]
+    assert "g.json: unused_seed_forms differs from the current seed" in problems
+    assert "seed forms in no corpus text: ['zzzz']" in problems
+    # regenerated: the list is current, and the form is still in no text
+    gloss["unused_seed_forms"] = ["zzzz"]
+    assert consistency.check_glossary(data)[1] == ["seed forms in no corpus text: ['zzzz']"]
 
 
 @pytest.mark.parametrize(

@@ -184,6 +184,22 @@ def test_report_from_another_corpus_version_is_refused(tmp_path: Path) -> None:
         course_mod.build(CORPUS, bad)
 
 
+def test_report_scanned_with_another_lexicon_is_refused(tmp_path: Path) -> None:
+    from chaucer.corpus import ingest
+    from chaucer.middle_english.lexicon import LexEntry
+
+    lexicon = {"aprille": LexEntry(core=1, final_e=False)}
+    with pytest.raises(course_mod.CourseError, match=r"GP\.1: .* 11 syllables .* 9"):
+        course_mod.build(CORPUS, REPORT, lexicon=lexicon, root=ROOT)
+    # a report made with the same lexicon is accepted, and the lesson says what it says
+    made = tmp_path / "r.json"
+    data = CORPUS.read_bytes()
+    made.write_text(json.dumps(ingest(data, CORPUS.name, CORPUS.stem, lexicon)), "utf-8")
+    built = course_mod.build(CORPUS, made, lexicon=lexicon, root=ROOT)
+    failing = {f["ref"]: f for f in built["lessons"][0]["metre"]["failing"]}
+    assert failing["GP.1"]["syllables"] == 9
+
+
 def test_cli_writes_the_course_and_removes_stale_lessons(tmp_path: Path) -> None:
     out = tmp_path / "course"
     out.mkdir()

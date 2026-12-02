@@ -12,6 +12,7 @@ from chaucer import pronunciation as pron
 from chaucer import reader
 from chaucer.cli import main
 from chaucer.corpus import parse_corpus, parse_prose
+from chaucer.middle_english.lexicon import LexEntry
 
 ROOT = Path(__file__).parent.parent
 OUT = ROOT / "corpus" / "ipa"
@@ -70,6 +71,7 @@ LINE_RULES = {
     "e_line_end": ("The droghte of Marche hath perced to the rote,", "rote", "ˈrɔː.tə", None),
     "e_prose": ("This is the tale of a wyse womman and hir sone", "wyse", "ˈwiː.zə", "prose"),
     "lexicon": ("And bathed every veyne in swich licour,", "every", "ˈɛv.rɪ", None),
+    "lexicon_spelling_variant": ("Iohn and John", "iohn", "dʒɔːn", "prose"),
     "syncope": ("Ful wel she loved hir felawes alle", "loved", "ˈlʊvd", None),
 }
 
@@ -198,6 +200,62 @@ def test_rhyme_conflict_lists_both_lines():
     assert kind == pron.RHYME_VS_VOWEL_RULES and "melodye" in detail and "ye" in detail
 
 
+def test_iohn_variant_is_global_and_removes_the_rhyme_conflict():
+    assert pron.trace_word("Iohn").ipa == pron.trace_word("John").ipa == "dʒɔːn"
+    assert "lexicon_spelling_variant" in pron.trace_word("Iohn").rules
+    verse = [
+        ln
+        for ln in parse_corpus(
+            (ROOT / "corpus" / "chaucer_rv_skeat.txt").read_bytes(), "chaucer_rv_skeat"
+        )
+        if ln.ref in ("RvT.4017", "RvT.4018")
+    ]
+    assert pron.rhyme_conflicts(verse) == {}
+
+
+def test_spelling_variant_uncovers_no_line(monkeypatch):
+    texts = _texts(list(reader.STEMS))
+    with_variant = pron.build(texts)["lines"]
+    monkeypatch.setattr(pron, "SPELLING_VARIANTS", {})
+    baseline = pron.build(texts)["lines"]
+
+    def covered(lines):
+        return {li.ref for tid in lines for li in lines[tid] if li.status == pron.OK}
+
+    before, after = covered(baseline), covered(with_variant)
+    assert before <= after
+    assert len(before) == 15307 and len(after) == 15352
+
+
+def test_caller_entry_overrides_the_spelling_variant():
+    own = {"john": LexEntry(ipa="dʒɔn", core=1, final_e=False)}
+    trace = pron.trace_word("John", own)
+    assert trace.ipa == "dʒɔn" and "lexicon_spelling_variant" not in trace.rules
+    assert pron.trace_word("John").ipa == "dʒɔːn"
+    assert pron.transcribe_line("John John", own, form="prose").ipa == "dʒɔn dʒɔn"
+
+
+def test_spelling_variant_is_used_by_the_scansion():
+    # Iohn is one syllable in the metre verdict as well as in the IPA
+    assert pron.transcribe_line("Iohn Iohn", feet=1).metre == pron.PASS
+    assert pron.transcribe_line("John John", feet=1).metre == pron.PASS
+    line = pron.transcribe_line("He seyde, 'Iohn, myn hoste lief and dere,", ref="MilT.3501")
+    assert "‿dʒ" not in line.ipa  # seyde does not elide before a consonant
+
+
+def test_conflict_classes_use_minimal_sound_pairs_and_references_only():
+    data = (ROOT / "corpus" / "chaucer_gp_skeat.txt").read_bytes()
+    verse = parse_corpus(data, "chaucer_gp_skeat")
+    built = pron.build([("gp", "General Prologue", verse, [], data)])
+    classes = built["report"]["conflict_classes"]
+    assert classes == pron.conflict_classes(built["lines"]["gp"])
+    assert any(
+        item["sound_a"] == "i" and item["sound_b"] == "ɪ" and item["example"] == "GP.249"
+        for item in classes
+    )
+    assert all(" " not in item["example"] and item["reason"] for item in classes)
+
+
 def test_trace_refuses_a_rule_that_does_not_match_the_engine(monkeypatch):
     bad = replace(pron.RULE_BY_ID["kn"], outputs=frozenset({"n"}))
     monkeypatch.setitem(pron.RULE_BY_ID, "kn", bad)
@@ -264,6 +322,9 @@ def test_committed_files_match_a_fresh_build():
     )
     assert report["corpus"]["lines"] == total
     assert all(li.ipa for lines in built["lines"].values() for li in lines)
+    # the global spelling-variant rule raises coverage and lowers the rhyme conflicts
+    assert report["corpus"]["covered"] == 15352
+    assert report["corpus"]["conflicts"][pron.RHYME_VS_VOWEL_RULES] == 1425
     # each text's checksum is its committed file's
     assert set(report["by_text"]) == set(reader.STEMS.values())
 
