@@ -169,3 +169,22 @@ def test_data_is_read_from_the_requested_checkout(tmp_path):
         s["glossary"]["seed_entries"]
         == status_mod.build_status(ROOT)["glossary"]["seed_entries"] - 1
     )
+
+
+def test_pronunciation_and_vocabulary_of_every_text_are_counted():
+    s = status_mod.build_status(ROOT)
+    p, v = s["pronunciation"], s["vocabulary"]
+    assert p["tales"]["texts"] == list(reader.STEMS.values())
+    assert p["other"]["texts"] == v["other"]["texts"] == ["tc1", "short"]
+    assert v["tales"]["texts"] == [
+        t["text"]
+        for t in json.loads((ROOT / "corpus/vocabulary/vocabulary.json").read_text("utf-8"))[
+            "texts"
+        ]
+    ]
+    other = json.loads((ROOT / "corpus/other/ipa/pronunciation_report.json").read_text("utf-8"))
+    assert p["other"]["lines"] == other["corpus"]["lines"]
+    assert p["other"]["covered"] == other["corpus"]["covered"]
+    md = status_mod.render_markdown(s)
+    assert "Pronunciation (IPA) tables for 27 texts" in md
+    assert "then Troilus Book I and the short poems after them" in md

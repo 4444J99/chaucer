@@ -74,6 +74,8 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 ## Lexicon, glossary, apparatus
 
 - Lexicon: 67 explicit entries.
+- Pronunciation (IPA) tables for 27 texts: the Tales 15,307 of 19,337 lines covered (79.16%), Troilus Book I and the short poems 1,512 of 1,882 (80.34%).
+- Vocabulary study lists for 27 texts: the 25 Tales texts in the ellesmere order (9,657 forms), then Troilus Book I and the short poems after them (673 forms).
 - Glossary: 659 seed glosses; 659 of 9,657 forms glossed; 102,640 of 136,519 tokens (75.18%).
 - Apparatus: 1 entry (gp-252b-c-friar-ferme).
 - Variant readings: 32 units, GP.1 to GP.803.
@@ -129,6 +131,8 @@ Has:
 - Reader pages with per-line IPA, final -e, syllable pattern, verdict and synthesised playback for 25 of 25 committed texts (17,397 lines).
 - Glossary over every corpus form: 659 of 9,657 forms glossed, covering 75.18% of tokens.
 - Lexicon of 67 explicit entries for irregular words.
+- Pronunciation (IPA) tables for 27 texts: the Tales 15,307 of 19,337 lines covered (79.16%), Troilus Book I and the short poems 1,512 of 1,882 (80.34%).
+- Vocabulary study lists for 27 texts: the 25 Tales texts in the ellesmere order (9,657 forms), then Troilus Book I and the short poems after them (673 forms).
 
 Lacks:
 

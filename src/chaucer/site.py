@@ -14,8 +14,9 @@ each of those committed pages equal to a fresh build, so the copy is the same as
 Pages with no committed HTML form are rendered here from the data: the sources and analogues
 (``src/chaucer/data/sources_analogues.json``), the variant readings
 (``src/chaucer/data/variants.json``), the status page (``docs/STATUS.md``), the pronunciation
-report (``corpus/ipa/report.md``), and the reader and report pages for Troilus Book I and the
-short poems, which the printable glossaries in ``corpus/other/glossary/`` link to. Every line
+reports (``corpus/ipa/report.md``, ``corpus/other/ipa/report.md``), and the reader and report
+pages for Troilus Book I and the short poems, which the printable glossaries in
+``corpus/other/glossary/`` link to. Every line
 reference on the new pages links to that line in the reader.
 
 The output is deterministic: no timestamps, files in sorted order, the same bytes for the same
@@ -77,6 +78,8 @@ COPIED_DIRS: tuple[tuple[str, str], ...] = (
     ("ipa", "ipa"),
     ("other/glossary", "other/glossary"),
     ("other/rhyme", "other/rhyme"),
+    ("other/ipa", "other/ipa"),
+    ("other/vocabulary", "other/vocabulary"),
     ("reconstructions", "reconstructions"),
     ("course", "course"),
 )
@@ -705,7 +708,9 @@ def render_home(
         (
             "vocabulary/index.html",
             "Vocabulary",
-            "per tale, the forms new there in the Ellesmere order, by frequency.",
+            "per tale, the forms new there in the Ellesmere order, by frequency; Troilus I and the "
+            'short poems, read after the Tales, in <a href="other/vocabulary/index.html">their own '
+            "lists</a>.",
         ),
         (
             "rhyme/index.html",
@@ -727,7 +732,8 @@ def render_home(
         (
             "ipa/index.html",
             "Pronunciation",
-            "a cited IPA line for every corpus line, coverage per tale, and the conflicts listed.",
+            "a cited IPA line for every corpus line, coverage per text, and the conflicts listed; "
+            'Troilus I and the short poems in <a href="other/ipa/index.html">their own report</a>.',
         ),
         (
             "sources/index.html",
@@ -878,10 +884,11 @@ def build(root: Path | str = ".") -> dict[str, bytes]:
         if sheet.is_file():
             files[f"practice/{t.name}.html"] = sheet.read_bytes()
             practice[t.name] = f"practice/{t.name}.html"
-        if f"vocabulary/{t.name}.html" in files:
-            vocabulary[t.name] = f"vocabulary/{t.name}.html"
-        if f"ipa/{t.name}.tsv" in files:
-            ipa[t.name] = f"ipa/{t.name}.tsv"
+        where = "" if t.tales else "other/"
+        if f"{where}vocabulary/{t.name}.html" in files:
+            vocabulary[t.name] = f"{where}vocabulary/{t.name}.html"
+        if f"{where}ipa/{t.name}.tsv" in files:
+            ipa[t.name] = f"{where}ipa/{t.name}.tsv"
 
     # The reader for Troilus and the short poems (the printable glossaries link to it).
     others = [t for t in chosen if not t.tales]
@@ -910,6 +917,13 @@ def build(root: Path | str = ".") -> dict[str, bytes]:
     files["ipa/index.html"] = render_markdown_page(
         "Pronunciation", ipa_md.read_text("utf-8"), "ipa/index.html", "corpus/ipa/report.md"
     ).encode("utf-8")
+    other_ipa_md = corpus / "other" / "ipa" / "report.md"
+    files["other/ipa/index.html"] = render_markdown_page(
+        "Pronunciation: Troilus I and the short poems",
+        other_ipa_md.read_text("utf-8"),
+        "other/ipa/index.html",
+        "corpus/other/ipa/report.md",
+    ).encode("utf-8")
     files["orders/index.html"] = render_orders_index().encode("utf-8")
     files["glossary/index.html"] = render_glossary_index(chosen).encode("utf-8")
     files["reconstructions/index.html"] = render_reconstructions_index(root).encode("utf-8")
@@ -920,6 +934,7 @@ def build(root: Path | str = ".") -> dict[str, bytes]:
         "variants/index.html",
         "status/index.html",
         "ipa/index.html",
+        "other/ipa/index.html",
         "orders/index.html",
         "glossary/index.html",
         "reconstructions/index.html",

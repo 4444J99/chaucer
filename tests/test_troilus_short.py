@@ -326,3 +326,108 @@ def test_cli_compare_forms(tmp_path, capsys):
     assert capsys.readouterr().out == (FORMS / "report.md").read_text("utf-8")
     assert main(["compare-forms", str(TC1)]) == 2
     assert "baseline" in capsys.readouterr().err
+
+
+# ------------------------------------------------------------------ pronunciation and vocabulary
+
+
+def test_committed_ipa_files_match_a_fresh_build(tmp_path):
+    from chaucer import pronunciation as pron
+    from chaucer.corpus import parse_prose
+
+    assert main(["pronounce", str(TC1), str(SHORT), "-o", str(tmp_path)]) == 0
+    names = {p.name for p in tmp_path.iterdir()}
+    assert names == {
+        "tc1.tsv",
+        "short.tsv",
+        "conflicts.tsv",
+        "pronunciation_report.json",
+        "report.md",
+    }
+    assert {p.name for p in (OTHER / "ipa").iterdir()} == names
+    for name in names:
+        assert (OTHER / "ipa" / name).read_text("utf-8") == (tmp_path / name).read_text("utf-8")
+    report = json.loads((OTHER / "ipa" / "pronunciation_report.json").read_text("utf-8"))
+    assert report["schema"] == pron.SCHEMA and report["texts"] == ["tc1", "short"]
+    for path, tid in ((TC1, "tc1"), (SHORT, "short")):
+        data = path.read_bytes()
+        t = report["by_text"][tid]
+        assert t["lines"] == len(parse_corpus(data, path.stem)) + len(parse_prose(data, path.stem))
+        assert t["prose_lines"] == 0
+        # the metre column is the scansion report's verdict
+        summary = json.loads(path.with_name(f"{path.stem}.report.json").read_text("utf-8"))
+        assert t["metre_fail"] == summary["summary"]["failed"]
+
+
+def test_rhyme_conflicts_are_the_other_rhyme_index_unmatched_pairs():
+    # rhyme_vs_vowel_rules is read from the same rhyme royal and lyric stanza pairs as the
+    # Troilus / short-poem rhyme index: its lines are exactly those of its no_ipa_rhyme pairs
+    index = json.loads((OTHER / "rhyme" / "rhyme_index.json").read_text("utf-8"))
+    unmatched = {
+        side["ref"]
+        for p in index["pairs"]
+        if p["kind"] == "no_ipa_rhyme"
+        for side in (p["a"], p["b"])
+    }
+    rows = (OTHER / "ipa" / "conflicts.tsv").read_text("utf-8").splitlines()[1:]
+    flagged = {r.split("\t")[1] for r in rows if r.split("\t")[2] == "rhyme_vs_vowel_rules"}
+    assert unmatched and flagged == unmatched
+
+
+def test_committed_vocabulary_files_match_a_fresh_build(tmp_path):
+    assert main(["vocabulary", str(TC1), str(SHORT), "-o", str(tmp_path)]) == 0
+    names = {p.name for p in tmp_path.iterdir()}
+    assert names == {
+        "vocabulary.json",
+        "index.html",
+        "tc1.html",
+        "tc1.tsv",
+        "short.html",
+        "short.tsv",
+    }
+    assert {p.name for p in (OTHER / "vocabulary").iterdir()} == names
+    for name in names:
+        fresh = (tmp_path / name).read_text("utf-8")
+        assert (OTHER / "vocabulary" / name).read_text("utf-8") == fresh
+
+
+def test_other_vocabulary_is_counted_after_the_tales_in_ellesmere_order():
+    vocab = json.loads((OTHER / "vocabulary" / "vocabulary.json").read_text("utf-8"))
+    tales = json.loads((ROOT / "corpus" / "vocabulary" / "vocabulary.json").read_text("utf-8"))
+    assert vocab["order"]["id"] == tales["order"]["id"] == "ellesmere"
+    assert vocab["read_before"] == [t["text"] for t in tales["texts"]]
+    assert vocab["read_after_tales"] == ["tc1", "short"]
+    tc1, short = vocab["texts"]
+    assert (tc1["text"], tc1["position"], short["text"], short["position"]) == (
+        "tc1",
+        26,
+        "short",
+        27,
+    )
+    seen = {w["form"] for t in tales["texts"] for w in t["words"]}
+    tc1_forms = {w["form"] for w in tc1["words"]}
+    short_forms = {w["form"] for w in short["words"]}
+    assert tc1_forms and short_forms
+    assert not tc1_forms & seen and not short_forms & (seen | tc1_forms)
+    # every form of the texts is either known from earlier texts or listed as new
+    gloss = json.loads((OTHER / "glossary" / "glossary.json").read_text("utf-8"))
+    for t, forms_new, known in ((tc1, tc1_forms, seen), (short, short_forms, seen | tc1_forms)):
+        used = {e["form"] for e in gloss["entries"] if e["by_text"].get(t["text"])}
+        assert used == forms_new | (used & known)
+        assert t["tokens"] == sum(e["by_text"].get(t["text"], 0) for e in gloss["entries"])
+    page = (OTHER / "vocabulary" / "index.html").read_text("utf-8")
+    assert "read after the Tales, in this sequence: Troilus and Criseyde, Book I, then" in page
+    assert "the 25 Canterbury Tales texts in this order" in page
+    tc1_page = (OTHER / "vocabulary" / "tc1.html").read_text("utf-8")
+    assert "after the Canterbury Tales in the Ellesmere" in tc1_page
+    assert 'href="../glossary/tc1.html"' in tc1_page
+    assert "and Troilus and Criseyde, Book I" in (OTHER / "vocabulary" / "short.html").read_text(
+        "utf-8"
+    )
+
+
+def test_other_reader_pages_link_their_study_list_and_ipa_table():
+    pages = reader.build_pages([TC1, SHORT])
+    for name in ("tc1", "short"):
+        assert f'href="../vocabulary/{name}.html">Vocabulary study list' in pages[f"{name}.html"]
+        assert f'href="../ipa/{name}.tsv">IPA table' in pages[f"{name}.html"]

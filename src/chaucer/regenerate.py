@@ -215,11 +215,27 @@ def steps(root: Path | str = ".") -> list[Step]:
             ("tests/test_pronunciation.py::test_committed_files_match_a_fresh_build",),
         ),
         Step(
+            "Pronunciation (IPA) for Troilus and the short poems",
+            "chaucer pronounce corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt "
+            "-o corpus/other/ipa",
+            (("pronounce", *other_paths, "-o", "corpus/other/ipa"),),
+            ("corpus/other/ipa/",),
+            ("tests/test_troilus_short.py::test_committed_ipa_files_match_a_fresh_build",),
+        ),
+        Step(
             "Vocabulary study lists",
             "chaucer vocabulary",
             (("vocabulary", *tales_paths, "-o", "corpus/vocabulary"),),
             ("corpus/vocabulary/",),
             ("tests/test_vocabulary.py::test_committed_files_match_a_fresh_build",),
+        ),
+        Step(
+            "Vocabulary study lists for Troilus and the short poems (after the Tales)",
+            "chaucer vocabulary corpus/chaucer_tc1_skeat.txt corpus/chaucer_short_skeat.txt "
+            "-o corpus/other/vocabulary",
+            (("vocabulary", *other_paths, "-o", "corpus/other/vocabulary"),),
+            ("corpus/other/vocabulary/",),
+            ("tests/test_troilus_short.py::test_committed_vocabulary_files_match_a_fresh_build",),
         ),
         Step(
             "Metrical profile",

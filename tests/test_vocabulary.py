@@ -16,6 +16,7 @@ TEXTS = {short: ROOT / "corpus" / f"{stem}.txt" for stem, short in reader.STEMS.
 WORKS = {short: status.CORPUS_WORKS[stem] for stem, short in reader.STEMS.items()}
 TITLES = {short: reader.TITLES[stem] for stem, short in reader.STEMS.items()}
 OUT = ROOT / "corpus" / "vocabulary"
+TC1 = ROOT / "corpus" / "chaucer_tc1_skeat.txt"
 
 
 @pytest.fixture(scope="module")
@@ -204,3 +205,42 @@ def test_readme_figures(built):
     assert all(t["glossed_new_forms"] == 0 for t in built["texts"][3:])
     assert all(t["known_share"] > 0.86 for t in built["texts"][2:])
     assert (by["pars"]["new_forms"], by["pars"]["known_share"]) == (17, 0.968)
+
+
+def test_texts_read_after_the_tales_follow_every_placed_text(catalogue):
+    texts = [
+        ("mil", parse_corpus(TEXTS["mil"].read_bytes(), TEXTS["mil"].stem)),
+        ("gp", parse_corpus(TEXTS["gp"].read_bytes(), TEXTS["gp"].stem)),
+        ("tc1", parse_corpus(TC1.read_bytes(), TC1.stem)),
+    ]
+    g = glossary.build(texts, glossary.load_seed())
+    works = {k: WORKS[k] for k in ("mil", "gp")}
+    built = vocabulary.build(g, catalogue, "ellesmere", works, after=("tc1",))
+    assert [t["text"] for t in built["texts"]] == ["gp", "mil", "tc1"]
+    tc1 = built["texts"][2]
+    assert tc1["read_after_tales"] and not tc1["placed_by_order"] and tc1["works"] == []
+    assert built["read_after_tales"] == ["tc1"] and built["unplaced_texts"] == []
+    earlier = {w["form"] for t in built["texts"][:2] for w in t["words"]}
+    assert not earlier & {w["form"] for w in tc1["words"]}
+    assert "[read after the Tales]" in vocabulary.format_text(built, 1)
+    chosen = vocabulary.select(built, ["tc1"])
+    assert chosen["read_before"] == ["gp", "mil"] and chosen["texts"] == [tc1]
+    assert "(after the Tales)" in vocabulary.render_index(chosen)
+    # without after, a list has no after keys at all (the Tales' committed files keep their shape)
+    plain = vocabulary.build(g, catalogue, "ellesmere", {**works, "tc1": WORKS["knt"]})
+    assert "read_after_tales" not in plain and "read_before" not in plain
+
+
+def test_after_and_select_refuse_bad_input(catalogue):
+    texts = [("gp", parse_corpus(TEXTS["gp"].read_bytes(), TEXTS["gp"].stem))]
+    g = glossary.build(texts, glossary.load_seed())
+    works = {"gp": WORKS["gp"]}
+    with pytest.raises(vocabulary.VocabularyError, match="named twice"):
+        vocabulary.build(g, catalogue, "ellesmere", {}, after=("gp", "gp"))
+    with pytest.raises(vocabulary.VocabularyError, match="cannot be read after"):
+        vocabulary.build(g, catalogue, "ellesmere", works, after=("gp",))
+    with pytest.raises(vocabulary.VocabularyError, match="not in the glossary"):
+        vocabulary.build(g, catalogue, "ellesmere", works, after=("tc1",))
+    built = vocabulary.build(g, catalogue, "ellesmere", works)
+    with pytest.raises(vocabulary.VocabularyError, match="not in the vocabulary lists"):
+        vocabulary.select(built, ["knt"])

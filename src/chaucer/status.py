@@ -195,6 +195,40 @@ def _runs(root: Path) -> list[dict[str, Any]]:
     return runs
 
 
+# The committed pronunciation and vocabulary directories: (label, directory under corpus/).
+STUDY_SETS = (("tales", "."), ("other", "other"))
+
+
+def _pronunciation(root: Path) -> dict[str, Any]:
+    """Coverage of every committed pronunciation report (Tales; Troilus and the short poems)."""
+    out: dict[str, Any] = {}
+    for label, sub in STUDY_SETS:
+        path = root / "corpus" / sub / "ipa" / "pronunciation_report.json"
+        report = json.loads(path.read_text("utf-8"))
+        c = report["corpus"]
+        out[label] = {
+            "texts": report["texts"],
+            "lines": c["lines"],
+            "covered": c["covered"],
+            "covered_share": c["covered_share"],
+        }
+    return out
+
+
+def _vocabulary(root: Path) -> dict[str, Any]:
+    """The committed study lists (Tales; Troilus and the short poems, read after the Tales)."""
+    out: dict[str, Any] = {}
+    for label, sub in STUDY_SETS:
+        path = root / "corpus" / sub / "vocabulary" / "vocabulary.json"
+        vocab = json.loads(path.read_text("utf-8"))
+        out[label] = {
+            "order": vocab["order"]["id"],
+            "texts": [t["text"] for t in vocab["texts"]],
+            "new_forms": sum(t["new_forms"] for t in vocab["texts"]),
+        }
+    return out
+
+
 def build_status(root: Path | str = ".") -> dict[str, Any]:
     """Count the state of the project from the files under ``root`` (the repository)."""
     root = Path(root)
@@ -235,6 +269,8 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
             "reports_current": all(t["report_current"] for t in texts),
         },
         "lexicon": {"entries": len(DEFAULT_LEXICON)},
+        "pronunciation": _pronunciation(root),
+        "vocabulary": _vocabulary(root),
         "glossary": {
             "seed_entries": len(glossary_mod.load_seed(_data(root, "glossary_seed.tsv"))),
             "forms": glossary["coverage"]["all"]["forms"],
@@ -321,6 +357,25 @@ def _stress_cell(st: dict[str, Any]) -> str:
     return _pct(st["fit"] / st["aligned"]) if st["aligned"] else "-"
 
 
+def _pronunciation_line(p: dict[str, Any]) -> str:
+    t, o = p["tales"], p["other"]
+    return (
+        f"Pronunciation (IPA) tables for {len(t['texts']) + len(o['texts'])} texts: the Tales "
+        f"{t['covered']:,} of {t['lines']:,} lines covered ({_pct(t['covered_share'])}), Troilus "
+        f"Book I and the short poems {o['covered']:,} of {o['lines']:,} "
+        f"({_pct(o['covered_share'])})."
+    )
+
+
+def _vocabulary_line(v: dict[str, Any]) -> str:
+    t, o = v["tales"], v["other"]
+    return (
+        f"Vocabulary study lists for {len(t['texts']) + len(o['texts'])} texts: the "
+        f"{len(t['texts'])} Tales texts in the {t['order']} order ({t['new_forms']:,} forms), "
+        f"then Troilus Book I and the short poems after them ({o['new_forms']:,} forms)."
+    )
+
+
 def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[dict[str, Any]]:
     corpus, texts = s["corpus"], s["texts"]
     titles = {w.id: w.title for w in catalogue.works.values()}
@@ -351,6 +406,8 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             f"{s['glossary']['forms']:,} forms glossed, covering "
             f"{_pct(s['glossary']['token_share'])} of tokens.",
             f"Lexicon of {s['lexicon']['entries']} explicit entries for irregular words.",
+            _pronunciation_line(s["pronunciation"]),
+            _vocabulary_line(s["vocabulary"]),
         ],
         "lacks": [
             *(
@@ -554,6 +611,8 @@ def render_markdown(s: dict[str, Any]) -> str:
         "## Lexicon, glossary, apparatus",
         "",
         f"- Lexicon: {s['lexicon']['entries']} explicit entries.",
+        "- " + _pronunciation_line(s["pronunciation"]),
+        "- " + _vocabulary_line(s["vocabulary"]),
         f"- Glossary: {g['seed_entries']} seed glosses; {g['glossed_forms']:,} of {g['forms']:,} "
         f"forms glossed; {g['glossed_tokens']:,} of {g['tokens']:,} tokens "
         f"({_pct(g['token_share'])}).",

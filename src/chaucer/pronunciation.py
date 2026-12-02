@@ -1185,7 +1185,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         out.append(f"- `{kind}` ({c['conflicts'][kind]} lines): {CONFLICT_DEFINITIONS[kind]}.")
     out += [
         "",
-        "## Coverage per tale",
+        "## Coverage per text",
         "",
         "| Text | Lines | Verse | Prose | Covered | Share | final -e vs metre | "
         "rhyme vs vowel rules | no rule | Metre fails |",

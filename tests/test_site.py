@@ -137,7 +137,20 @@ def test_new_pages_link_line_references_to_the_reader(built: Path) -> None:
     status = (built / "status/index.html").read_text("utf-8")
     assert "<h1>Project status</h1>" in status and "<table>" in status
     ipa = (built / "ipa/index.html").read_text("utf-8")
-    assert "Coverage per tale" in ipa
+    assert "Coverage per text" in ipa and 'href="other/ipa/index.html"' in (
+        built / "index.html"
+    ).read_text("utf-8")
+    other_ipa = (built / "other/ipa/index.html").read_text("utf-8")
+    assert (
+        "Coverage per text" in other_ipa
+        and "Troilus and Criseyde, Book I (<code>tc1</code>)" in (other_ipa)
+    )
+    home = (built / "index.html").read_text("utf-8")
+    for href in ("other/vocabulary/tc1.html", "other/ipa/short.tsv", "other/vocabulary/index.html"):
+        assert f'href="{href}"' in home
+        assert (built / href).is_file()
+    tc1 = (built / "other/reader/tc1.html").read_text("utf-8")
+    assert 'href="../vocabulary/tc1.html"' in tc1 and 'href="../ipa/tc1.tsv"' in tc1
 
 
 # --- the link checker on small sites ----------------------------------------------------------

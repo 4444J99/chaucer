@@ -863,20 +863,43 @@ def _cmd_glossary(args: argparse.Namespace) -> int:
 
 
 def _vocabulary(paths: list[str], seed: str | None, order: str) -> dict:
-    works_by_text: dict[str, tuple[str, ...]] = {}
-    titles: dict[str, str] = {}
-    for p in paths:
-        path = Path(p)
-        stem = reader_mod.STEMS.get(path.stem, path.stem)
-        if path.stem not in status_mod.CORPUS_WORKS:
+    """Study lists for ``paths``. Troilus I and the short poems are in no tale order: when one is
+    given, every committed Tales text beside it is read first (in ``order``), then the texts of
+    ``vocabulary.OTHER_SEQUENCE`` in turn, and the result keeps only the texts asked for."""
+    given = [Path(p) for p in paths]
+    for path in given:
+        if path.stem not in status_mod.CORPUS_WORKS and path.stem not in reader_mod.OTHER_STEMS:
             raise vocabulary_mod.VocabularyError(
                 f"{path}: no catalogue works are recorded for this text, so no order can place it"
             )
-        works_by_text[stem] = status_mod.CORPUS_WORKS[path.stem]
+    others = [p for p in given if p.stem in reader_mod.OTHER_STEMS]
+    read = list(given)
+    after: tuple[str, ...] = ()
+    if others:
+        folder = others[0].parent
+        tales = [folder / f"{stem}.txt" for stem in reader_mod.STEMS]
+        by_name = {reader_mod.OTHER_STEMS[p.stem]: p for p in others}
+        other_stems = {short: stem for stem, short in reader_mod.OTHER_STEMS.items()}
+        after = vocabulary_mod.OTHER_SEQUENCE
+        read = tales + [by_name.get(t, folder / f"{other_stems[t]}.txt") for t in after]
+    works_by_text: dict[str, tuple[str, ...]] = {}
+    titles: dict[str, str] = {}
+    for path in read:
+        stem = reader_mod.SHORT_NAMES.get(path.stem, path.stem)
+        if path.stem in status_mod.CORPUS_WORKS:
+            works_by_text[stem] = status_mod.CORPUS_WORKS[path.stem]
         titles[stem] = reader_mod.TITLES.get(path.stem, path.stem)
-    return vocabulary_mod.build(
-        _glossary(paths, seed), orders_mod.load_catalogue(), order, works_by_text, titles
+    vocab = vocabulary_mod.build(
+        _glossary([str(p) for p in read], seed),
+        orders_mod.load_catalogue(),
+        order,
+        works_by_text,
+        titles,
+        after,
     )
+    if not others:
+        return vocab
+    return vocabulary_mod.select(vocab, [reader_mod.SHORT_NAMES[p.stem] for p in given])
 
 
 def _cmd_vocabulary(args: argparse.Namespace) -> int:
@@ -1736,7 +1759,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=vocabulary_mod.DEFAULT_ORDER,
         help=f"tale order id from the catalogue (default: {vocabulary_mod.DEFAULT_ORDER})",
     )
-    vo.add_argument("--output", "-o", default="corpus/vocabulary", help="output directory")
+    vo.add_argument(
+        "--output",
+        "-o",
+        default="corpus/vocabulary",
+        help="output directory (Troilus and the short poems: corpus/other/vocabulary)",
+    )
     vo.add_argument("--seed", help="seed glossary TSV (default: packaged)")
     vo.add_argument(
         "--format",

@@ -10,7 +10,7 @@ A line is *covered* when it has no listed conflict: every token is read by a cit
 - `rhyme_vs_vowel_rules` (1474 lines): the line's rhyme word and its partner end in different sounds under every reading of their final -e: the rhyme says one sound, the spelling rules give two.
 - `no_rule` (6 lines): a token with no vowel letter (a numeral or abbreviation): no rule reads it, and it is left in its spelling between angle brackets.
 
-## Coverage per tale
+## Coverage per text
 
 | Text | Lines | Verse | Prose | Covered | Share | final -e vs metre | rhyme vs vowel rules | no rule | Metre fails |
 |------|------:|------:|------:|--------:|------:|------:|------:|------:|------:|
