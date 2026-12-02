@@ -10,6 +10,43 @@ A line is *covered* when it has no listed conflict: every token is read by a cit
 - `rhyme_vs_vowel_rules` (143 lines): the line's rhyme word and its partner end in different sounds under every reading of their final -e: the rhyme says one sound, the spelling rules give two.
 - `no_rule` (0 lines): a token with no vowel letter (a numeral or abbreviation): no rule reads it, and it is left in its spelling between angle brackets.
 
+## Rhyme-versus-vowel-rule conflict classes
+
+The table compares the smallest IPA spans that differ after their shared beginning and ending are removed. Counts are lines; a line in two independently conflicting rhyme pairs can occur in two classes. The example column gives references only. These classes remain conflicts because no checked rule settles the indicated choice.
+
+| Sound A | Sound B | Lines | Example | Why still unsettled |
+|---------|---------|------:|---------|---------------------|
+| /i/ | /ɪ/ | 62 | `TC1.6` | spelling rules do not identify which lexical vowel value applies |
+| /a/ | /ɛ/ | 9 | `TC1.352` | spelling rules do not identify which lexical vowel value applies |
+| /o/ | /ɔ/ | 6 | `TC1.72` | spelling rules do not identify which lexical vowel value applies |
+| /ə/ | /∅/ | 6 | `ABC.49` | spelling rules do not identify which lexical vowel value applies |
+| /ɛ/ | /∅/ | 5 | `TC1.419` | spelling rules do not identify which lexical vowel value applies |
+| /y/ | /ʊ/ | 4 | `TC1.841` | spelling rules do not identify which lexical vowel value applies |
+| /au/ | /ʊ/ | 3 | `ABC.60` | spelling rules do not identify which lexical vowel value applies |
+| /iə/ | /ɛ/ | 3 | `TC1.303` | spelling rules do not identify which lexical vowel value applies |
+| /s/ | /∅/ | 3 | `MercB.19` | no checked printed rule identifies the consonant variant |
+| /alləs/ | /ɛtə/ | 2 | `FormAge.45` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /blə/ | /mən/ | 2 | `ABC.182` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /e/ | /itə/ | 2 | `Pity.50` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /e/ | /iə/ | 2 | `TC1.452` | spelling rules do not identify which lexical vowel value applies |
+| /e/ | /ɔbə/ | 2 | `TC1.757` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /e/ | /ɔiə/ | 2 | `TC1.4` | spelling rules do not identify which lexical vowel value applies |
+| /e/ | /ɔnə/ | 2 | `TC1.652` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /e/ | /ɛin/ | 2 | `TC1.890` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /e/ | /ɪtə/ | 2 | `TC1.778` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /g/ | /∅/ | 2 | `ABC.78` | no checked printed rule identifies the consonant variant |
+| /isw/ | /ym/ | 2 | `TC1.631` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /isə/ | /ɪ/ | 2 | `TC1.687` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /l/ | /∅/ | 2 | `TC1.606` | no checked printed rule identifies the consonant variant |
+| /nə/ | /∅/ | 2 | `FormAge.33` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /p/ | /∅/ | 2 | `Scog.29` | no checked printed rule identifies the consonant variant |
+| /u/ | /y/ | 2 | `Ven.22` | spelling rules do not identify which lexical vowel value applies |
+| /w/ | /∅/ | 2 | `TC1.344` | no checked printed rule identifies the consonant variant |
+| /y/ | /ɔr/ | 2 | `TC1.8` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /ɔ/ | /ʊ/ | 2 | `Scog.20` | spelling rules do not identify which lexical vowel value applies |
+| /ɔddə/ | /ɪ/ | 2 | `Scog.15` | the differing rime spans need word-specific evidence not supplied by a checked rule |
+| /ɛ/ | /ɪ/ | 2 | `TC1.239` | spelling rules do not identify which lexical vowel value applies |
+
 ## Coverage per text
 
 | Text | Lines | Verse | Prose | Covered | Share | final -e vs metre | rhyme vs vowel rules | no rule | Metre fails |
@@ -70,6 +107,7 @@ A metre failure with no final -e at stake is not a pronunciation conflict; the l
 | `e_elided_h` | a final -e before a weak h (he, him, his, hir, hem, hath, have, hadde...) or a silent h | elided: no [ə], the word joined to the next (‿) | 162 | skeat: Introduction § 19: final -e elided before h in weak words; tenbrink: elision before h; davis: versification: elision of final -e |
 | `e_line_end` | a final -e at the end of a verse line | [ə], sounded: the feminine ending | 1265 | skeat: Introduction § 19: final -e at the end of the line; tenbrink: feminine rhymes; minkova1991: final -e in rhyme |
 | `e_prose` | a final -e at the end of a prose row, or medial in prose before a consonant | [ə], sounded: the elision rules apply in prose, but no metre tests the count | 0 | minkova1991: final -e outside verse; davis: grammar: final -e |
+| `lexicon_spelling_variant` | Iohn and John, Skeat's two spellings of the same name | [dʒɔːn]: initial I is consonantal J and h is not a separate sound (checked against the pinned 1900 volume 4; the entry is used in every position, not only in the rhymes with anon, gon and on) | 0 | skeat_text: vol. 4, pp. 97, 102 and 117-125 |
 | `lexicon` | a word with a pronunciation in the project lexicon | the lexicon's IPA (syncope, French stress, homographs, clipped -e) (each entry in middle_english/lexicon.py names its own authority) | 1824 | skeat: Introduction §§ 19-21 and the notes cited at each lexicon entry |
 | `syncope` | a word whose lexicon entry counts fewer syllables than the spelling shows (loved) | the unstressed schwa not counted is not written | 3 | skeat: Introduction § 19: syncope of -ed, -es and medial e; tenbrink: slurring and syncope |
 
@@ -83,6 +121,7 @@ A metre failure with no final -e at stake is not a pronunciation conflict; the l
 - **minkova1991**: Donka Minkova, The History of Final Vowels in English: The Sound of Muting, Berlin: Mouton de Gruyter, 1991.
 - **minkova2014**: Donka Minkova, A Historical Phonology of English, Edinburgh: Edinburgh University Press, 2014.
 - **skeat**: W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900.
+- **skeat_text**: W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900.
 - **tenbrink**: Bernhard ten Brink, The Language and Metre of Chaucer, 2nd ed. rev. Friedrich Kluge, trans. M. Bentinck Smith, London: Macmillan, 1901.
 
 Each citation names the topic in the work cited; page numbers are not given.

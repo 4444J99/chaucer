@@ -55,12 +55,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
 from .corpus import PROSE, CorpusLine, rhyme_pairs
-from .middle_english.lexicon import Lexicon, merge
+from .middle_english.lexicon import LexEntry, Lexicon, merge
 from .middle_english.phonology import (
     ROMANCE_ENDING,
     UNSTRESSED_PREFIXES,
@@ -95,6 +96,13 @@ FINAL_E_VS_METRE = "final_e_vs_metre"
 RHYME_VS_VOWEL_RULES = "rhyme_vs_vowel_rules"
 NO_RULE = "no_rule"
 CONFLICT_KINDS = (FINAL_E_VS_METRE, RHYME_VS_VOWEL_RULES, NO_RULE)
+SPELLING_VARIANTS: Lexicon = {
+    # Skeat uses both "Iohn" and "John" for the Miller's-Tale carpenter (vol. 4, pp. 97,
+    # 102), and "Iohn" throughout the Reeve's Tale (pp. 117-125), where the name repeatedly
+    # rhymes with anon/gon/on. Checked in the pinned 1900 volume 4 (SHA-256 2506000b...0db).
+    "iohn": LexEntry(ipa="dʒɔːn", core=1, final_e=False),
+    "john": LexEntry(ipa="dʒɔːn", core=1, final_e=False),
+}
 CONFLICT_DEFINITIONS = {
     FINAL_E_VS_METRE: "the verse line fails its metre and a medial final -e, read the other way, "
     "would move its syllable count towards the target: the elision rules and the metre disagree, "
@@ -138,6 +146,11 @@ SOURCES: tuple[Source, ...] = (
     Source(
         "skeat",
         "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the "
+        "Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900.",
+    ),
+    Source(
+        "skeat_text",
+        "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The "
         "Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900.",
     ),
     Source(
@@ -668,6 +681,15 @@ RULES: tuple[Rule, ...] = (
     ),
     # ------------------------------------------------------------------- word-level
     _r(
+        "lexicon_spelling_variant",
+        "word",
+        "Iohn and John, Skeat's two spellings of the same name",
+        "[dʒɔːn]: initial I is consonantal J and h is not a separate sound",
+        [("skeat_text", "vol. 4, pp. 97, 102 and 117-125")],
+        note="checked against the pinned 1900 volume 4; the entry is used in every position, "
+        "not only in the rhymes with anon, gon and on",
+    ),
+    _r(
         "lexicon",
         "word",
         "a word with a pronunciation in the project lexicon",
@@ -735,6 +757,8 @@ class WordTrace:
         ids = [s.rule for s in self.steps]
         if self.from_lexicon:
             ids.insert(0, "lexicon")
+        if self.word in {"iohn", "john"}:
+            ids.insert(0, "lexicon_spelling_variant")
         if self.stress:
             ids.append(self.stress)
         for rid in ids:
@@ -826,6 +850,9 @@ def trace_word(word: str, lexicon: Lexicon | None = None) -> WordTrace:
     """
     lex = merge(lexicon)
     norm = normalize(word)
+    if entry := SPELLING_VARIANTS.get(norm):
+        assert entry.ipa is not None
+        return WordTrace(norm, entry.ipa, (), None, True, False)
     phon = analyze(norm, lex)
     entry = lex.get(norm)
     units = tokenize(norm)
@@ -927,6 +954,8 @@ def transcribe_line(
             out.append(WordLine(tr.word, f"⟨{tr.word}⟩", (), ABSENT))
             continue
         spoken = spoken_ipa(ws.ipa, ws.syllables, is_elided(ws))
+        if tr.word in SPELLING_VARIANTS:
+            spoken = tr.ipa
         if ws.final_e != ABSENT:
             rid = "e_prose" if prose and ws.final_e in (PRONOUNCED, LINE_END) else None
             rid = rid or _E_STATUS_RULE[ws.final_e]
@@ -994,12 +1023,14 @@ def rhyme_conflicts(
 ) -> dict[str, list[tuple[str, str]]]:
     """``ref -> [(kind, detail)]`` for every line in a rhyme pair that does not rhyme in IPA."""
     lex = merge(lexicon)
+    rhyme_lex = dict(lex)
+    rhyme_lex.update(SPELLING_VARIANTS)
     out: dict[str, list[tuple[str, str]]] = {}
     for a, b in rhyme_pairs(lines):
         wa, wb = _last_word(a.text), _last_word(b.text)
         if wa is None or wb is None:
             continue
-        ea, eb = ending(wa, lex), ending(wb, lex)
+        ea, eb = ending(wa, rhyme_lex), ending(wb, rhyme_lex)
         if classify(ea, eb)["kind"] != NO_IPA_RHYME:
             continue
         detail = (
@@ -1067,6 +1098,66 @@ def _coverage(lines: list[LineIPA]) -> dict[str, Any]:
     }
 
 
+_RHYME_DETAIL = re.compile(r"^(\S+) .+ /(.+)/ against (\S+) .+ /(.+)/$")
+_VOWELS = frozenset("aeiouyəɛɪɔʊɑæɒœɶ")
+
+
+def _sound_difference(a: str, b: str) -> tuple[str, str]:
+    """Return the smallest pair of IPA spans which differs in two rhyme endings."""
+    start = 0
+    while start < min(len(a), len(b)) and a[start] == b[start]:
+        start += 1
+    end = 0
+    while (
+        end < len(a) - start and end < len(b) - start and a[len(a) - end - 1] == b[len(b) - end - 1]
+    ):
+        end += 1
+    left = a[start : len(a) - end if end else None] or "∅"
+    right = b[start : len(b) - end if end else None] or "∅"
+    return tuple(sorted((left, right)))
+
+
+def _unsettled_reason(a: str, b: str) -> str:
+    bare = (a + b).replace("ː", "").replace("∅", "")
+    if bare and all(ch in _VOWELS for ch in bare):
+        return "spelling rules do not identify which lexical vowel value applies"
+    if len(a.replace("∅", "")) <= 1 and len(b.replace("∅", "")) <= 1:
+        return "no checked printed rule identifies the consonant variant"
+    return "the differing rime spans need word-specific evidence not supplied by a checked rule"
+
+
+def conflict_classes(lines: list[LineIPA]) -> list[dict[str, Any]]:
+    """Classify rhyme conflicts by their minimal disagreeing IPA spans.
+
+    Counts are lines, not pairs.  A line participating in two independently conflicting rhyme
+    pairs may therefore occur in two classes; the report says so explicitly.
+    """
+    grouped: dict[tuple[str, str], set[str]] = {}
+    examples: dict[tuple[str, str], str] = {}
+    for line in lines:
+        for kind, detail in line.conflicts:
+            if kind != RHYME_VS_VOWEL_RULES:
+                continue
+            match = _RHYME_DETAIL.match(detail)
+            if match is None:  # pragma: no cover - detail is made by rhyme_conflicts
+                raise PronunciationError(f"cannot classify rhyme conflict: {detail}")
+            first_ref, first, _, second = match.groups()
+            key = _sound_difference(first, second)
+            grouped.setdefault(key, set()).add(line.ref)
+            examples.setdefault(key, first_ref)
+    ordered = sorted(grouped, key=lambda key: (-len(grouped[key]), key))
+    return [
+        {
+            "sound_a": key[0],
+            "sound_b": key[1],
+            "lines": len(grouped[key]),
+            "example": examples[key],
+            "reason": _unsettled_reason(*key),
+        }
+        for key in ordered
+    ]
+
+
 def build(
     texts: list[tuple[str, str, list[CorpusLine], list[CorpusLine], bytes]],
     lexicon: Lexicon | None = None,
@@ -1120,6 +1211,7 @@ def build(
             }
             for r in RULES
         ],
+        "conflict_classes": conflict_classes(pooled),
         "corpus": _coverage(pooled),
         "by_text": by_text,
     }
@@ -1183,6 +1275,23 @@ def render_markdown(report: dict[str, Any]) -> str:
     ]
     for kind in CONFLICT_KINDS:
         out.append(f"- `{kind}` ({c['conflicts'][kind]} lines): {CONFLICT_DEFINITIONS[kind]}.")
+    out += [
+        "",
+        "## Rhyme-versus-vowel-rule conflict classes",
+        "",
+        "The table compares the smallest IPA spans that differ after their shared beginning "
+        "and ending are removed. Counts are lines; a line in two independently conflicting "
+        "rhyme pairs can occur in two classes. The example column gives references only. These "
+        "classes remain conflicts because no checked rule settles the indicated choice.",
+        "",
+        "| Sound A | Sound B | Lines | Example | Why still unsettled |",
+        "|---------|---------|------:|---------|---------------------|",
+    ]
+    for item in report["conflict_classes"]:
+        out.append(
+            f"| /{item['sound_a']}/ | /{item['sound_b']}/ | {item['lines']} | "
+            f"`{item['example']}` | {item['reason']} |"
+        )
     out += [
         "",
         "## Coverage per text",
