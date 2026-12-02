@@ -38,6 +38,12 @@ from .corpus import parse_corpus
 from .middle_english import DEFAULT_LEXICON
 
 SCHEMA = "chaucer.status/1"
+# How the status page names the composer's templates of each verse form it writes.
+TEMPLATE_FORM_NAMES = {
+    "heroic_couplet": "couplet",
+    "rhyme_royal": "rhyme-royal stanza",
+    "monk_stanza": "Monk's-stanza",
+}
 # The catalogue works each committed corpus text contains (prologues and links go with the tale
 # they introduce, as in the tale-order catalogue).
 CORPUS_WORKS: dict[str, tuple[str, ...]] = {
@@ -278,7 +284,10 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
             ),
             "analogues": len(comp.analogues),
             "templates": len(comp.templates),
-            "stanza_templates": sum(1 for t in comp.templates if t.form != "heroic_couplet"),
+            "templates_by_form": {
+                form: sum(1 for t in comp.templates if t.form == form)
+                for form in TEMPLATE_FORM_NAMES
+            },
             "generator": comp.generator_name,
             "runs": runs,
             "missing_slots_with_runs": sum(1 for s in ledger.missing if s.id in run_slots),
@@ -290,6 +299,12 @@ def build_status(root: Path | str = ".") -> dict[str, Any]:
     }
     status["asks"] = _asks(status, catalogue)
     return status
+
+
+def _template_counts(by_form: dict[str, int]) -> str:
+    """``42 couplet, 25 rhyme-royal stanza and 12 Monk's-stanza``: the forms with templates."""
+    parts = [f"{n} {TEMPLATE_FORM_NAMES[form]}" for form, n in by_form.items() if n]
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
 def _ref_key(ref: str) -> tuple[str, int, str]:
@@ -379,8 +394,8 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             f"A ledger of {rec['missing_slots']} missing slots of {rec['slots']} under the "
             f"Host's plan ({rec['tellers']} tellers, {rec['taleless_tellers']} with no tale).",
             f"A template composer with {rec['analogues']} cited analogues and "
-            f"{rec['templates'] - rec['stanza_templates']} couplet and "
-            f"{rec['stanza_templates']} rhyme-royal stanza templates, with evidence for "
+            + _template_counts(rec["templates_by_form"])
+            + " templates, with evidence for "
             f"{rec['composition_pilgrims']} pilgrims who have no tale and "
             f"{rec['composition_tellers']} tellers who have one; it serves "
             f"{rec['served_missing_slots']} of the {rec['missing_slots']} missing slots.",
