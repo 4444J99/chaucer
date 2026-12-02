@@ -12,6 +12,7 @@ from chaucer import pronunciation as pron
 from chaucer import reader
 from chaucer.cli import main
 from chaucer.corpus import parse_corpus, parse_prose
+from chaucer.middle_english.lexicon import LexEntry
 
 ROOT = Path(__file__).parent.parent
 OUT = ROOT / "corpus" / "ipa"
@@ -212,6 +213,36 @@ def test_iohn_variant_is_global_and_removes_the_rhyme_conflict():
     assert pron.rhyme_conflicts(verse) == {}
 
 
+def test_spelling_variant_uncovers_no_line(monkeypatch):
+    texts = _texts(list(reader.STEMS))
+    with_variant = pron.build(texts)["lines"]
+    monkeypatch.setattr(pron, "SPELLING_VARIANTS", {})
+    baseline = pron.build(texts)["lines"]
+
+    def covered(lines):
+        return {li.ref for tid in lines for li in lines[tid] if li.status == pron.OK}
+
+    before, after = covered(baseline), covered(with_variant)
+    assert before <= after
+    assert len(before) == 15307 and len(after) == 15352
+
+
+def test_caller_entry_overrides_the_spelling_variant():
+    own = {"john": LexEntry(ipa="dʒɔn", core=1, final_e=False)}
+    trace = pron.trace_word("John", own)
+    assert trace.ipa == "dʒɔn" and "lexicon_spelling_variant" not in trace.rules
+    assert pron.trace_word("John").ipa == "dʒɔːn"
+    assert pron.transcribe_line("John John", own, form="prose").ipa == "dʒɔn dʒɔn"
+
+
+def test_spelling_variant_is_used_by_the_scansion():
+    # Iohn is one syllable in the metre verdict as well as in the IPA
+    assert pron.transcribe_line("Iohn Iohn", feet=1).metre == pron.PASS
+    assert pron.transcribe_line("John John", feet=1).metre == pron.PASS
+    line = pron.transcribe_line("He seyde, 'Iohn, myn hoste lief and dere,", ref="MilT.3501")
+    assert "‿dʒ" not in line.ipa  # seyde does not elide before a consonant
+
+
 def test_conflict_classes_use_minimal_sound_pairs_and_references_only():
     data = (ROOT / "corpus" / "chaucer_gp_skeat.txt").read_bytes()
     verse = parse_corpus(data, "chaucer_gp_skeat")
@@ -291,9 +322,8 @@ def test_committed_files_match_a_fresh_build():
     )
     assert report["corpus"]["lines"] == total
     assert all(li.ipa for lines in built["lines"].values() for li in lines)
-    # The global spelling-variant rule resolves conflicts without sacrificing any of the
-    # 15,307 lines covered before it was introduced.
-    assert report["corpus"]["covered"] == 15341
+    # the global spelling-variant rule raises coverage and lowers the rhyme conflicts
+    assert report["corpus"]["covered"] == 15352
     assert report["corpus"]["conflicts"][pron.RHYME_VS_VOWEL_RULES] == 1425
     # each text's checksum is its committed file's
     assert set(report["by_text"]) == set(reader.STEMS.values())

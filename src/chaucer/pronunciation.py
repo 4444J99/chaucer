@@ -749,6 +749,7 @@ class WordTrace:
     stress: str | None  # a stress rule id, or None for a lexicon word / a word with no vowel
     from_lexicon: bool
     no_rule: bool  # no vowel letter: nothing reads the token
+    variant: bool = False  # the entry is one of SPELLING_VARIANTS, not a caller's override
 
     @property
     def rules(self) -> list[str]:
@@ -757,7 +758,7 @@ class WordTrace:
         ids = [s.rule for s in self.steps]
         if self.from_lexicon:
             ids.insert(0, "lexicon")
-        if self.word in {"iohn", "john"}:
+        if self.variant:
             ids.insert(0, "lexicon_spelling_variant")
         if self.stress:
             ids.append(self.stress)
@@ -842,17 +843,33 @@ def _check(rule: str, piece: str, graph: str, word: str) -> None:
         raise PronunciationError(f"rule {rule} wrote {piece!r} for {graph!r} in {word!r}")
 
 
+def effective_lexicon(lexicon: Lexicon | None = None) -> Lexicon:
+    """The lexicon every transcription uses: the default lexicon, then :data:`SPELLING_VARIANTS`,
+    then the caller's entries, so a caller's entry overrides a built-in spelling variant.
+
+    Scansion, word traces and rhyme endings all read this one lexicon, so a line's syllable
+    count, its final -e decisions and its IPA describe the same pronunciation.
+    """
+    if isinstance(lexicon, _EffectiveLexicon):
+        return lexicon
+    out = _EffectiveLexicon(merge(None))
+    out.update(SPELLING_VARIANTS)
+    out.update({k.lower(): v for k, v in (lexicon or {}).items()})
+    return out
+
+
+class _EffectiveLexicon(dict):
+    """A lexicon already built by :func:`effective_lexicon` (passed down without a copy)."""
+
+
 def trace_word(word: str, lexicon: Lexicon | None = None) -> WordTrace:
     """The rules that give ``word`` its transcription, one per grapheme.
 
     Each rule's stated output is checked against the transcriber's piece for that grapheme; a
     disagreement raises :class:`PronunciationError`.
     """
-    lex = merge(lexicon)
+    lex = effective_lexicon(lexicon)
     norm = normalize(word)
-    if entry := SPELLING_VARIANTS.get(norm):
-        assert entry.ipa is not None
-        return WordTrace(norm, entry.ipa, (), None, True, False)
     phon = analyze(norm, lex)
     entry = lex.get(norm)
     units = tokenize(norm)
@@ -860,7 +877,8 @@ def trace_word(word: str, lexicon: Lexicon | None = None) -> WordTrace:
     if not syllables:
         return WordTrace(norm, phon.ipa, (), None, phon.from_lexicon, True)
     if entry is not None and entry.ipa is not None:
-        return WordTrace(norm, phon.ipa, (), None, True, False)
+        variant = entry is SPELLING_VARIANTS.get(norm)
+        return WordTrace(norm, phon.ipa, (), None, True, False, variant)
     assign_stress(syllables)
     multi = len(syllables) > 1
     syl_of: dict[int, Syllable] = {}
@@ -939,7 +957,7 @@ def transcribe_line(
 
     ``form`` ``prose`` transcribes without a metre check (see the module notes).
     """
-    lex = merge(lexicon)
+    lex = effective_lexicon(lexicon)
     scan = scan_line(text, lex)
     prose = form == PROSE
     verdict = None if prose else validate(scan, feet)
@@ -954,8 +972,6 @@ def transcribe_line(
             out.append(WordLine(tr.word, f"⟨{tr.word}⟩", (), ABSENT))
             continue
         spoken = spoken_ipa(ws.ipa, ws.syllables, is_elided(ws))
-        if tr.word in SPELLING_VARIANTS:
-            spoken = tr.ipa
         if ws.final_e != ABSENT:
             rid = "e_prose" if prose and ws.final_e in (PRONOUNCED, LINE_END) else None
             rid = rid or _E_STATUS_RULE[ws.final_e]
@@ -1022,15 +1038,13 @@ def rhyme_conflicts(
     lines: list[CorpusLine], lexicon: Lexicon | None = None
 ) -> dict[str, list[tuple[str, str]]]:
     """``ref -> [(kind, detail)]`` for every line in a rhyme pair that does not rhyme in IPA."""
-    lex = merge(lexicon)
-    rhyme_lex = dict(lex)
-    rhyme_lex.update(SPELLING_VARIANTS)
+    lex = effective_lexicon(lexicon)
     out: dict[str, list[tuple[str, str]]] = {}
     for a, b in rhyme_pairs(lines):
         wa, wb = _last_word(a.text), _last_word(b.text)
         if wa is None or wb is None:
             continue
-        ea, eb = ending(wa, rhyme_lex), ending(wb, rhyme_lex)
+        ea, eb = ending(wa, lex), ending(wb, lex)
         if classify(ea, eb)["kind"] != NO_IPA_RHYME:
             continue
         detail = (
@@ -1051,7 +1065,7 @@ def transcribe_text(
 ) -> list[LineIPA]:
     """Every line of one text: the verse lines with their rhyme conflicts, then the prose lines,
     each in file order (in every committed text the prose parts follow the verse)."""
-    lex = merge(lexicon)
+    lex = effective_lexicon(lexicon)
     rhymes = rhyme_conflicts(verse, lex)
     out: list[LineIPA] = []
     for line in verse:
@@ -1173,7 +1187,7 @@ def build(
         raise PronunciationError(f"two inputs have the same text id: {dupes}")
     if "all" in ids:
         raise PronunciationError("text id 'all' is reserved for the corpus figures")
-    lex = merge(lexicon)
+    lex = effective_lexicon(lexicon)
     by_text: dict[str, Any] = {}
     all_lines: dict[str, list[LineIPA]] = {}
     pooled: list[LineIPA] = []
@@ -1281,10 +1295,12 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "The table compares the smallest IPA spans that differ after their shared beginning "
         "and ending are removed. Counts are lines; a line in two independently conflicting "
-        "rhyme pairs can occur in two classes. The example column gives references only. These "
-        "classes remain conflicts because no checked rule settles the indicated choice.",
+        "rhyme pairs can occur in two classes. The example column gives references only. The last "
+        "column is a heuristic label chosen from the shape of the differing spans (vowels only, "
+        "single consonants, or longer spans); it is not a checked finding about the class. "
+        "Every class is still a conflict because none of the cited rules resolves it.",
         "",
-        "| Sound A | Sound B | Lines | Example | Why still unsettled |",
+        "| Sound A | Sound B | Lines | Example | Heuristic label |",
         "|---------|---------|------:|---------|---------------------|",
     ]
     for item in report["conflict_classes"]:
