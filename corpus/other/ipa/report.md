@@ -12,7 +12,7 @@ A line is *covered* when it has no listed conflict: every token is read by a cit
 
 ## Rhyme-versus-vowel-rule conflict classes
 
-The table compares the smallest IPA spans that differ after their shared beginning and ending are removed. Counts are lines; a line in two independently conflicting rhyme pairs can occur in two classes. The example column gives references only. The last column is a heuristic label chosen from the shape of the differing spans (vowels only, single consonants, or longer spans); it is not a checked finding about the class. Every class is still a conflict because none of the cited rules resolves it.
+The table compares the smallest IPA spans that differ after their shared beginning and ending are removed. Counts are lines; a line in two independently conflicting rhyme pairs can occur in two classes. The example column gives references only. The last column is a heuristic label chosen from the shape of the differing spans (vowels only, single consonants, or longer spans); it is not a checked finding about the class. Each class is listed because the current transcriber still reports its lines as conflicts; the table makes no claim about what the cited sources would settle.
 
 | Sound A | Sound B | Lines | Example | Heuristic label |
 |---------|---------|------:|---------|---------------------|

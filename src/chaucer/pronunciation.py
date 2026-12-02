@@ -1298,7 +1298,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         "rhyme pairs can occur in two classes. The example column gives references only. The last "
         "column is a heuristic label chosen from the shape of the differing spans (vowels only, "
         "single consonants, or longer spans); it is not a checked finding about the class. "
-        "Every class is still a conflict because none of the cited rules resolves it.",
+        "Each class is listed because the current transcriber still reports its lines as "
+        "conflicts; the table makes no claim about what the cited sources would settle.",
         "",
         "| Sound A | Sound B | Lines | Example | Heuristic label |",
         "|---------|---------|------:|---------|---------------------|",
