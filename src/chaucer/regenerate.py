@@ -416,6 +416,9 @@ def build(
 def compare(root: Path | str, scratch: Path, step_list: list[Step]) -> Result:
     """The artefacts that differ between the repository and the rebuilt copy."""
     root = Path(root)
+    # filecmp caches results by size and mtime; a file rewritten within the same mtime tick
+    # (as apply() does) would otherwise keep its stale "differs" answer.
+    filecmp.clear_cache()
     have, fresh = artefacts(root, step_list), artefacts(scratch, step_list)
     result = Result()
     for rel in sorted(have & fresh):
