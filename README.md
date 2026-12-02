@@ -1548,7 +1548,7 @@ The daily composer fills one template couplet per beat, so its drafts are about 
 makes one complete tale and writes it, with everything that supports and scores it, to a dated
 folder under `corpus/reconstructions/full/`. `--tale ID` picks the tale (default the Knight's
 Yeoman's); each tale names its folder in the data (`folder`, the date it was made, with a suffix
-when more than one tale was made that day), and `--out-dir` overrides it. Three tales have been
+when more than one tale was made that day), and `--out-dir` overrides it. Four tales have been
 made, each by the same pipeline and instruments:
 
 | Tale | Pilgrim | Folder | Lines | Scan | Fail any criterion |
@@ -1556,9 +1556,10 @@ made, each by the same pipeline and instruments:
 | `yeoman-knights-servant.outbound-1.full` | the Knight's Yeoman | `2026-12-01/` | 220 | 220 | 0 |
 | `plowman.outbound-1.full` | the Plowman | `2026-12-01-plowman/` | 202 | 202 | 0 |
 | `carpenter.outbound-1.full` | the Carpenter (a guildsman) | `2026-12-01-carpenter/` | 204 | 204 | 0 |
+| `second-priest-with-prioress.outbound-1.full` | the second priest | `2026-12-02-second-priest/` | 200 | 200 | 0 |
 
-No line in the three folders fails any criterion. The `stress` criterion (see "Validation:
-stress") was added after the tales were written; 189 lines misfit it (Yeoman 65, Plowman 68,
+No line in the four folders fails any criterion. The `stress` criterion (see "Validation:
+stress") was added after the first three tales were written; 189 lines misfit it (Yeoman 65, Plowman 68,
 Carpenter 56), and the 158 couplets that held them were rewritten against it (#102), keeping each
 episode's plot, analogue and sources.
 
