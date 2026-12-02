@@ -217,7 +217,27 @@ NEW_TALES = {
         "portrait": "chaucer-gp-skeat:GP.361-GP.378",
         "failure_counts": {**dict.fromkeys(fulltale.CRITERIA_ORDER, 0), "stress": 56},
     },
+    # written against every criterion, stress included (#103): no line fails any of them
+    "second-priest-with-prioress.outbound-1.full": {
+        "pilgrim": "second-priest-with-prioress",
+        "folder": "2026-12-02-second-priest",
+        "lines": 200,
+        "analogues": {"analogue:handlyng-synne", "analogue:gesta-romanorum"},
+        "portrait": "chaucer-gp-skeat:GP.164",
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+    },
+    "haberdasher.outbound-1.full": {
+        "pilgrim": "haberdasher",
+        "folder": "2026-12-02-haberdasher",
+        "lines": 204,
+        "analogues": {"analogue:beryn"},
+        "portrait": "chaucer-gp-skeat:GP.361",
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+    },
 }
+
+# the tales of #103: every line passes check-reconstruction and fails no validate-passage criterion
+CLEAN_TALES = ("second-priest-with-prioress.outbound-1.full", "haberdasher.outbound-1.full")
 
 
 @pytest.fixture(scope="module")
@@ -318,3 +338,52 @@ def test_cli_default_out_dir_is_the_tale_folder(tmp_path, monkeypatch, capsys):
     committed = ROOT / FULL_ROOT / "2026-12-01-carpenter"
     for path in committed.iterdir():
         assert (written / path.name).read_text("utf-8") == path.read_text("utf-8")
+
+
+@pytest.mark.parametrize("tale", CLEAN_TALES)
+def test_clean_tale_fails_no_criterion_and_is_accepted(results, tale):
+    res = results[tale]
+    assert res["failures"] == [] and set(res["failure_counts"].values()) == {0}
+    scores = {c["id"]: c["score"] for c in res["validation"]["criteria"]}
+    for cid in ("metre", "final_e", "rhyme", "vocabulary", "stress"):
+        assert scores[cid] == 1.0, cid
+    folder = ROOT / FULL_ROOT / res["folder"]
+    assert json.loads((folder / fulltale.FAILURES_FILE).read_text("utf-8"))["lines"] == []
+    readme = (folder / fulltale.README_FILE).read_text("utf-8")
+    assert f"0 of {len(res['lines'])} lines fail at least one criterion" in readme
+    draft = (folder / fulltale.DRAFT_FILE).read_text("utf-8")
+    assert draft.startswith("# label: machine reconstruction\n")
+    assert "not by Geoffrey Chaucer" in readme and "not the project owner's writing" in readme
+    assert (
+        main(["check-reconstruction", str(folder / fulltale.DRAFT_FILE), "--min-pass-rate", "1"])
+        == 0
+    )
+
+
+def test_the_second_priests_tale_cites_its_portrait_and_its_unchecked_details():
+    tale = next(
+        t
+        for t in json.loads(DATA.read_text("utf-8"))["tales"]
+        if t["pilgrim"] == "second-priest-with-prioress"
+    )
+    assert (
+        "GP.163-164" in tale["choice"]
+        and "not checked against Furnivall's edition" in tale["choice"]
+    )
+    assert {s for e in tale["episodes"] for s in e["sources"]} >= {
+        "analogue:handlyng-synne",
+        "analogue:gesta-romanorum",
+        "GP.164",
+    }
+
+
+def test_the_haberdasher_is_chosen_from_outside_the_shared_portrait():
+    tales = {t["pilgrim"]: t for t in json.loads(DATA.read_text("utf-8"))["tales"]}
+    hab = tales["haberdasher"]
+    assert "GP.361-378" in hab["choice"] and "individuates none of them" in hab["choice"]
+    assert "first of the five named (GP.361)" in hab["choice"]
+    assert "not checked against Furnivall and Stone's edition" in hab["choice"]
+    # the guildsmen's two analogues are split between the two guildsmen's tales
+    assert hab["analogue"] == "beryn" and tales["carpenter"]["analogue"] == "york-ark"
+    sources = {s for e in hab["episodes"] for s in e["sources"]}
+    assert {"analogue:beryn", "GP.361", "GP.366", "GP.370", "GP.376"} <= sources

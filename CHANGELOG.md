@@ -14,6 +14,9 @@ reconstruction.
 
 ### Added
 
+- Full-length machine reconstructions for the second of the Prioress's priests (after *Handlyng
+  Synne*) and the Haberdasher (after *The Tale of Beryn*), each failing no `validate-passage`
+  criterion (`chaucer reconstruct-full --tale ...`).
 - `chaucer --version`, printing the package version.
 - `chaucer regenerate` (with `--check` and `--list`): every committed generated artefact rebuilt
   in dependency order; `CLAUDE.md`, the instructions for people and agents working here.

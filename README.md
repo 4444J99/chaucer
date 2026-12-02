@@ -1623,17 +1623,20 @@ The daily composer fills one template couplet per beat, so its drafts are about 
 makes one complete tale and writes it, with everything that supports and scores it, to a dated
 folder under `corpus/reconstructions/full/`. `--tale ID` picks the tale (default the Knight's
 Yeoman's); each tale names its folder in the data (`folder`, the date it was made, with a suffix
-when more than one tale was made that day), and `--out-dir` overrides it. Three tales have been
+when more than one tale was made that day), and `--out-dir` overrides it. Five tales have been
 made, each by the same pipeline and instruments:
 
 | Tale | Pilgrim | Folder | Lines | Scan | Fail any criterion |
 |------|---------|--------|-------|------|--------------------|
 | `yeoman-knights-servant.outbound-1.full` | the Knight's Yeoman | `2026-12-01/` | 220 | 220 | 65 |
-| `plowman.outbound-1.full` | the Plowman | `2026-12-01-plowman/` | 202 | 202 | 68 |
+| `plowman.outbound-1.full` | the Plowman | `2026-12-01-plowman/` | 202 | 202 | 69 |
 | `carpenter.outbound-1.full` | the Carpenter (a guildsman) | `2026-12-01-carpenter/` | 204 | 204 | 56 |
+| `second-priest-with-prioress.outbound-1.full` | the second of the Prioress's three priests | `2026-12-02-second-priest/` | 200 | 200 | 0 |
+| `haberdasher.outbound-1.full` | the Haberdasher (a guildsman) | `2026-12-02-haberdasher/` | 204 | 204 | 0 |
 
-Every failing line in the three folders fails only the `stress` criterion, which was added after
-the tales were written (see "Validation: stress").
+Every failing line in the first three folders fails only the `stress` criterion, which was added
+after those tales were written (see "Validation: stress"); the last two were written against every
+criterion, stress included, and no line of either fails any.
 
 #### The Knight's Yeoman
 
@@ -1745,6 +1748,59 @@ transcriber's heuristic word stress, and attested rhymes and words are attested,
 Adding these tales changed the SHA-256 of `full_tales.json`, which the Yeoman's draft header and
 `validation.json` record, so those two files were regenerated; nothing else in that folder
 changed.
+
+#### The Second Priest and the Haberdasher
+
+Two more tales (#103) went through the same pipeline, written this time against all six
+`validate-passage` criteria, stress included: every line of both scans (200/200 and 204/204),
+`check-reconstruction` accepts both drafts, no line copies a line of any committed text, and no
+line fails any criterion (`failures.json` is empty in both folders; a test asserts all of this).
+
+- **The Second Priest** (`second-priest-with-prioress.outbound-1`, folder
+  `2026-12-02-second-priest/`), the first of the Prioress's three priests to have a tale. Their
+  portrait is half a line ("and preestes thre", GP.163-164) and nothing tells the second from the
+  third; the second is taken because his slot comes first in the default schedule, and the tale
+  stands only under the default count of three priests (GP.164's reading is disputed). It follows
+  the *Handlyng Synne* exemplum of the dancers of Colbek: on Christmas night young folk carol in the
+  churchyard during mass, mock the priest who bids them come in, and are cursed by him to dance
+  for a year; at the year's end they fall as dead, the bishop absolves them, some die, and the
+  living shake all their lives; the priest repents of cursing in anger. It closes with a
+  moralisation in the manner of the *Gesta Romanorum* (the dance is the world, the priest Christ,
+  the year our life, the earth our grave) and the Host's answer. The details beyond the composition
+  data's summary of the exemplum (the priest's daughter and her brother, the sinking to the knee and
+  the waist, the bishop, the five who live) follow the compiler's recollection and were not checked
+  against Furnivall's edition; the tale's `choice` says so. A prologue, 13 episodes and a close,
+  200 lines.
+- **The Haberdasher** (`haberdasher.outbound-1`, folder `2026-12-02-haberdasher/`), the second
+  guildsman. The shared portrait (GP.361-378) individuates none of the five, so he is chosen from
+  outside it: he is named first (GP.361), his slot is the next guildsman's in the schedule, and a
+  seller of small wares suits the guildsmen's other analogue, *The Tale of Beryn*, now that the
+  Carpenter has told the York *Building of the Ark*. A wasteful burgess's son of Rome repents and
+  sails with wares; a storm brings him to a city of tricksters, who cheat him at law (a dice wager to
+  drink the sea, a blind man's lent eyes, a false wife, a claim to his wares); a poor halt man wise
+  in the town's law turns each claim back on its maker in court; his goods are restored, and at
+  home he becomes a true merchant on the guildhall dais. The frame comes from the portrait (livery,
+  silver knives, dais, the wives called madame). Beryn and Geffrey are not word forms of the
+  corpus, so the vocabulary criterion leaves them unnamed (the young man, the halt man); the four
+  tricks and their answers follow the compiler's recollection of *Beryn* and were not checked
+  against Furnivall and Stone's edition. 10 episodes between a prologue and a close, 204 lines.
+
+| Criterion | Second Priest | Lines failing | Haberdasher | Lines failing |
+|-----------|---------------|---------------|-------------|---------------|
+| `metre` | 1.0000 | 0 | 1.0000 | 0 |
+| `final_e` | 1.0000 | 0 | 1.0000 | 0 |
+| `rhyme` | 1.0000 | 0 | 1.0000 | 0 |
+| `vocabulary` | 1.0000 | 0 | 1.0000 | 0 |
+| `line_length` | 0.8308 | 0 | 0.8308 | 0 |
+| `stress` | 1.0000 | 0 | 1.0000 | 0 |
+
+As with the other tales, the `line_length` score is below 1 because every line scans and the
+corpus's own spread includes its failing lines; no line's word count is outside the corpus mean
+plus or minus two standard deviations. Writing to the stress criterion meant keeping every
+polysyllable whose first syllable the transcriber stresses (*answerde*, *bigan*, *upon*,
+*carolinge*, *felawes*) off the weak positions, which is a property of the heuristic, not of
+Chaucer's verse. Adding the two tales changed the SHA-256 of `full_tales.json`, so the earlier
+folders' draft headers and `validation.json` were regenerated, with nothing else in them changed.
 
 ### The daily run
 
@@ -2104,7 +2160,15 @@ rhyme indexes, `corpus/metre/`, `corpus/forms/`, the courses, the reconstruction
 `docs/STATUS.md` and `docs/RECONSTRUCTION_SCOREBOARD.md`; the manifest totals and the pinned
 figures in the tests, this README and `docs/validation-methods.md` were updated to match (among
 them the stress baselines: GP 510 of 748, 0.6818; the 25 Canterbury texts 9,398 of 14,618,
-0.6429).
+0.6429). The branch was then merged with main (after #103) and `chaucer regenerate` run again.
+
+On 2026-12-02 the Second Priest's and the Haberdasher's full reconstructions (#103) passed
+`ruff check .`, `ruff format --check .`, the full suite (1387 tests) with
+`PYTHONPATH=src python3 -m pytest -q -n 8` on Python 3.11, and `chaucer regenerate --check` (0 files
+differing). `chaucer reconstruct-full --tale` built each folder: 200/200 and 204/204 lines scan,
+`check-reconstruction` accepts both drafts, no line copies a corpus line, and no line fails any
+`validate-passage` criterion. The analogue details beyond the composition data's summaries were
+not checked against the printed editions; each tale's `choice` records that.
 
 On 2026-12-01 the Knight's Tale lexicon pass (#87: 21 entries; KnT 1643 -> 1687 of 2250, 137
 lines across the 27 texts, none lost) passed `ruff check .`, `ruff format --check .` and all
