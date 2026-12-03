@@ -2269,6 +2269,11 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-03 `tests/test_readme.py` was added. It checks only that backticked paths beginning
+with the directory names .github or tests in this section name files that exist; a reference to a removed
+`src/`, `scripts/` or other file is not detected. The earlier planning pass for #125 (pull request
+#127) was closed unmerged, so this change removes nothing from main. The repository gate passed.
+
 On 2026-12-03 the Man of Law's Tale lexicon pass (#138) entered fifteen I-for-J forms (Ianuarie,
 Iesu, Iape, Iolitee and others), each checked to break no passing line in any committed text;
 "ioye" and "iolynesse" were left out because it breaks KnT.3072 and PhyT.222. The Man of Law's report went from
