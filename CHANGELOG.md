@@ -14,6 +14,12 @@ reconstruction.
 
 ### Added
 
+- The pronunciation conflict audit (#137) adds the cited rule `rhyme_stress`: a rhyme word
+  whose partner rhymes only with the stress on its last full syllable (`trewely` / `I`, `Arcite`
+  / `lyte`, `assent` / `Iugement`) is transcribed that way. Tales rhyme conflicts fall from 1425
+  lines to 710 and coverage rises from 79.68% to 82.87%. `corpus/ipa/report.md` now gives each
+  remaining conflict class the causes the audit found (25 named causes, replacing the heuristic
+  label) and explains the six tokens with no rule.
 - The Wife of Bath lexicon pass (#135) adds six cited entries (`owene`, `iankin`, `ioly`, `came`,
   `estaat`, `hateful`): the Wife of Bath scans 872 of 1264 lines (was 857), and 111 lines across
   the committed texts now pass, none lost.

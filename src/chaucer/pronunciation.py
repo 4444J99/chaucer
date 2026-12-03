@@ -54,6 +54,7 @@ text, ``conflicts.tsv``, ``pronunciation_report.json`` and ``report.md`` with th
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import re
 from collections import Counter
@@ -70,6 +71,7 @@ from .middle_english.phonology import (
     Syllable,
     Unit,
     _consonant_ipa,
+    _render,
     _vowel_ipa,
     analyze,
     assign_stress,
@@ -87,8 +89,9 @@ from .middle_english.scansion import (
     scan_line,
     validate,
 )
-from .rhyme import NO_IPA_RHYME, classify, ending
+from .rhyme import NO_IPA_RHYME, NONE, Ending, classify, ending
 from .speech import is_elided, spoken_ipa
+from .validation import ipa_rhyme_key
 
 SCHEMA = "chaucer.pronunciation/1"
 
@@ -111,6 +114,191 @@ CONFLICT_DEFINITIONS = {
     "every reading of their final -e: the rhyme says one sound, the spelling rules give two",
     NO_RULE: "a token with no vowel letter (a numeral or abbreviation): no rule reads it, and it "
     "is left in its spelling between angle brackets",
+}
+
+# --------------------------------------------------------------------------- the conflict audit
+
+# Why each rhyme_vs_vowel_rules class stays open after the rules (issue #137, audit of
+# 2026-12-03). The audit went through every class and the pairs in it; where a rule in the
+# catalogue could settle a class it was added (``rhyme_stress``), and every class left is given
+# here with the causes found in its pairs. No value is guessed: a cause names what the spelling
+# rules cannot tell, and the lines stay listed as conflicts.
+AUDIT_ISSUE = "#137"
+CAUSES: dict[str, str] = {
+    "open_close": "the spelling does not show whether a long e or o is close (ē, ō) or open "
+    "(ę̄, ǭ): the rules write one value from the spelling pattern (ee and oo close, a lengthened "
+    "vowel open, an open monosyllable close) and the rhyme shows the two words share one; which "
+    "one depends on each word's etymon and needs a cited lexicon entry, not a spelling rule",
+    "ai_ei": "ai/ay and ei/ey rhyme together (day / wey, fayn / seyn) while the rules write "
+    "[ai] and [ɛi]; one diphthong for both is the usual account, but the value the cited works "
+    "give was not checked against the printed volumes, so none is chosen",
+    "soft_cg": "an e written after c or g to mark it soft (chaungeable, vengeance, geaunt, "
+    "ligeaunce) is read with the next vowel as one digraph (ea, eau): a limit of the shared "
+    "transcriber, whose fix would change the rhyme index and every artefact built on it, "
+    "outside this audit",
+    "aun_an": "Anglo-French a before a nasal is spelt both a and au (Custance / meschaunce, "
+    "obeisaunces / observances); the rhyme shows one sound, but the spelling does not say "
+    "whether it is [a] or [au]",
+    "eye": "the noun eye, spelt ye, yen or eye, is read as the pronoun ye (initial y before a "
+    "vowel is [j]) or as the diphthong [ɛi]; the rhymes show both [iː] (melodye / ye, dyen / "
+    "yen) and [ɛi] (preye / ye), so neither one spelling rule nor one lexicon entry keyed by "
+    "spelling can settle it",
+    "composite": "the rhyme spans the last two words of a line (Rome / to me, sothe / to the, "
+    "tyme / by me, blame / ba me); rhymes are compared word by word, so the pair cannot match",
+    "amen": "the line closes with an Amen outside the rhyme (companye!--Amen); the rhyme word "
+    "is the word before it, and the pair is compared on the Amen",
+    "learned_final": "a learned or foreign word ends in a full vowel the final -e rule reads as "
+    "schwa (benedicite, quantite, parde, Ptholome, Boece, Ierusalem); the spelling does not "
+    "tell it from an inflexional -e, so it needs a lexicon entry per word",
+    "diaeresis": "Skeat's diaeresis marks a separate syllable (Noë), but the folded spelling "
+    "is read as a digraph",
+    "latin_es": "a Latin or Greek name in -es (Hercules, Achilles, Socrates, Hermes, Circes, "
+    "Pierides) rhymes on a full -es; the spelling is that of the plural inflexion -es, which "
+    "rhyme_stress leaves alone",
+    "latin_us": "a Latin name in -us (Iulius, Claudius, Venus) rhymes with -ous and thus/us; "
+    "the rules give its unstressed u a short value, and the length the rhyme needs is "
+    "word-specific",
+    "digraph_split": "two vowel letters of separate syllables in a Latin or Greek name or a "
+    "compound (Theseus, occean, Protheselaus, doinge) are read as one digraph",
+    "ie_spelling": "French ie for one vowel (meschief) is read as i + e",
+    "consonantal_i": "initial i before a vowel is the consonant [dʒ] in Skeat's spelling (iet "
+    "'jet', walet / iet), but the rules read it as a vowel; a limit of the shared transcriber",
+    "french_er": "a French suffix -er/-ier or -el in rhyme with a word in [eː] (pardoner / "
+    "neer, squyer / yeer, pikerel / veel) or with another such word (carpenter / tapicer): "
+    "rhyme_stress gives the e the short value of a closed syllable, the long [eː] the rhyme "
+    "needs is word-specific, and the spelling does not tell the French suffix from the native "
+    "unstressed -er, so two such words are not moved together",
+    "both_moved": "both rhyme words would need a schwa syllable read as full (apert / desert, "
+    "effect / infect, Cutberd / answerd); the rule allows that on both sides only for "
+    "-ent/-ment, and widening it was not checked word by word",
+    "en_final": "a final -en that is not an inflexion (Dorigen, Avicen, Galien, Arabien, "
+    "Percien, wommen) is spelt like the inflexion -en, which rhyme_stress leaves alone",
+    "inflexion_rhyme": "an unstressed inflexion rhymes with a stressed monosyllable (clerkes / "
+    "is, wynes / is, wounded / hid); no rule in the catalogue says which of the two takes the "
+    "other's value",
+    "y_prefix": "word-initial y in yre, yle, yve, ydel, yren is the stem vowel ī, but the "
+    "unstressed-prefix rule reads it as the participle prefix y-; a limit of the shared "
+    "transcriber, whose fix would change the scansion and every artefact built on it",
+    "o_u": "o and u both write short [ʊ] (bulle / wolle, curs / wors, tonge / yonge, come / "
+    "somme); the minim rule reads o as [ʊ] only before m, n or v, and the value is "
+    "word-specific",
+    "ow_ou": "final ow is [uː] in now and how but [ou] elsewhere; the spelling does not tell "
+    "them apart",
+    "lexicon_syncope": "the lexicon gives ever one syllable for the metre (ˈɛvr), and a lexicon "
+    "entry is used in every position, so it cannot keep its -er in rhyme with lever / never",
+    "lexical_vowel": "the two words have dialect or variant vowels (werche / chirche, yeven / "
+    "liven, textual / wel); the rhyme shows which form is meant, the spelling of one side does "
+    "not",
+    "french_spelling": "a French spelling read letter by letter (lymaille, huwe / retenue, "
+    "servyce / devyse with c [s] against intervocalic s [z]); the sound the rhyme shows is "
+    "word-specific",
+    "inexact": "the rhyme is inexact as printed (saveth / significavit, advocats / allas, "
+    "proporcioun / upon); no rule makes the two endings one sound",
+}
+CLASS_AUDIT: dict[tuple[str, str], tuple[str, ...]] = {
+    ("o", "ɔ"): ("open_close",),
+    ("a", "ɛ"): ("ai_ei", "soft_cg", "digraph_split", "lexical_vowel"),
+    ("e", "iə"): ("eye", "french_er"),
+    ("e", "ɪtə"): ("learned_final",),
+    ("u", "ʊ"): ("latin_us",),
+    ("iə", "ɛ"): ("eye",),
+    ("au", "ʊ"): ("soft_cg", "digraph_split"),
+    ("i", "ɪ"): ("y_prefix",),
+    ("e", "ɔnə"): ("french_er",),
+    ("e", "ɛ"): ("open_close",),
+    ("ɔ", "ʊ"): ("o_u",),
+    ("ɛu", "ʊ"): ("digraph_split", "latin_us"),
+    ("e", "ɔmə"): ("composite", "learned_final"),
+    ("e", "ʊlə"): ("french_er", "latin_es"),
+    ("ə", "∅"): ("lexicon_syncope",),
+    ("ɛ", "ɪə"): ("eye", "en_final"),
+    ("ɛ", "∅"): ("eye", "digraph_split"),
+    ("alə", "e"): ("learned_final",),
+    ("amən", "iə"): ("amen",),
+    ("ardə", "e"): ("learned_final",),
+    ("e", "ɛiə"): ("eye",),
+    ("e", "ɛrə"): ("french_er",),
+    ("e", "ɪdə"): ("latin_es",),
+    ("o", "∅"): ("ow_ou",),
+    ("u", "∅"): ("aun_an",),
+    ("ɛrkə", "ɪ"): ("inflexion_rhyme",),
+    ("adə", "e"): ("latin_es",),
+    ("ail", "ɔn"): ("french_er",),
+    ("al", "i"): ("consonantal_i",),
+    ("altə", "e"): ("french_er",),
+    ("amə", "e"): ("composite",),
+    ("amə", "ɛ"): ("amen",),
+    ("amən", "ɛndə"): ("amen",),
+    ("answ", "ʊtb"): ("both_moved",),
+    ("ap", "ɛz"): ("both_moved",),
+    ("artʃ", "ɪl"): ("french_er",),
+    ("as", "ɔkl"): ("french_er",),
+    ("at", "ʊl"): ("latin_es",),
+    ("aur", "ɔpl"): ("french_er",),
+    ("avəθ", "ɪt"): ("inexact",),
+    ("e", "imə"): ("composite",),
+    ("e", "ivə"): ("french_er",),
+    ("e", "ouə"): ("french_er",),
+    ("e", "ɔpə"): ("french_er",),
+    ("e", "ɔə"): ("diaeresis",),
+    ("e", "ɛlə"): ("french_er",),
+    ("e", "ɛrmə"): ("latin_es",),
+    ("e", "ɛrnə"): ("french_er",),
+    ("e", "ɪllə"): ("latin_es",),
+    ("e", "ɪə"): ("ie_spelling",),
+    ("i", "ɔp"): ("french_er",),
+    ("i", "ɔr"): ("french_er",),
+    ("i", "ɛ"): ("lexical_vowel",),
+    ("i", "ɛl"): ("french_er",),
+    ("idə", "ɪ"): ("inflexion_rhyme",),
+    ("il", "ɛnt"): ("french_er",),
+    ("imə", "ɛ"): ("french_er",),
+    ("inə", "ɪ"): ("inflexion_rhyme",),
+    ("is", "ɛn"): ("french_er",),
+    ("is", "ɪ"): ("en_final",),
+    ("isə", "ɛ"): ("en_final",),
+    ("iv", "ɛl"): ("french_er",),
+    ("iz", "ɪ"): ("en_final",),
+    ("iz", "ɪs"): ("french_spelling",),
+    ("ið", "∅"): ("composite",),
+    ("k", "∅"): ("french_er",),
+    ("l", "∅"): ("french_spelling",),
+    ("lə", "mən"): ("amen",),
+    ("mən", "sə"): ("amen",),
+    ("nt", "r"): ("french_er",),
+    ("s", "∅"): ("learned_final",),
+    ("t", "∅"): ("inexact",),
+    ("u", "ɔ"): ("inexact",),
+    ("undə", "ɪ"): ("inflexion_rhyme",),
+    ("uð", "∅"): ("composite",),
+    ("yw", "ʊ"): ("french_spelling",),
+    ("ɔ", "ʊm"): ("o_u",),
+    ("ɔi", "ɪ"): ("digraph_split",),
+    ("ɔl", "ɛnt"): ("french_er",),
+    ("ɔl", "ɛr"): ("french_er",),
+    ("ɔl", "ʊp"): ("french_er",),
+    ("ɔn", "ɛst"): ("french_er",),
+    ("ɔnə", "ɪ"): ("inflexion_rhyme",),
+    ("ɔð", "∅"): ("composite",),
+    ("ɔŋg", "ɛkstr"): ("french_er",),
+    ("ɛ", "ɪ"): ("lexical_vowel",),
+    ("ɛ", "ɪdʒə"): ("en_final",),
+    ("ɛ", "ʊmmə"): ("en_final",),
+    ("ɛf", "ɪn"): ("both_moved",),
+    ("ɛnt", "ɪs"): ("french_er",),
+    ("ɛr", "ɪs"): ("french_er",),
+    ("ɪl", "ʊ"): ("latin_es",),
+    ("ɪrs", "ʊl"): ("latin_es",),
+}
+# The no_rule tokens: (text id, ref, token) -> why no rule reads it.
+NO_RULE_AUDIT: dict[str, str] = {
+    "c": "the c of the abbreviation &c. (et cetera) in a Latin or English citation: an "
+    "abbreviation, not a word, and no reading of it is given by the text",
+    "xx": "a roman numeral in a Latin citation (Exodi, capitulo xx): which Latin or English "
+    "numeral word was read is not given by the text",
+    "vs": "us written with v for u (bitwix vs two); the reading is not in doubt, but the "
+    "spelling has not been checked against the pinned printed volume 4, as the Iohn/John "
+    "spelling variant was, so no entry is added",
 }
 
 OK = "ok"
@@ -616,6 +804,23 @@ RULES: tuple[Rule, ...] = (
         ],
     ),
     _r(
+        "rhyme_stress",
+        "stress",
+        "the rhyme word of a verse line whose word stress falls before its last full "
+        "(non-schwa) syllable, when its partner rhymes with it only with that syllable stressed "
+        "(trewely / I, Arcite / lyte, fortune / commune, servyse / aryse)",
+        "stress on the last full syllable, whose vowel then takes its stressed value by the "
+        "vowel rules (an open syllable is long: open_syllable_lengthening, french_u)",
+        [
+            ("tenbrink", "word accent: Romance words and derivative suffixes; accent in rhyme"),
+            ("kokeritz", "stress of French loans"),
+            ("minkova2014", "Romance stress in ME"),
+        ],
+        note="the rhyme is the evidence: the rule moves the stress only where the partner "
+        "rhymes with the moved stress and not without it; the locators name topics and were "
+        "not checked against the printed volumes",
+    ),
+    _r(
         "monosyllable",
         "stress",
         "a word of one syllable",
@@ -952,10 +1157,14 @@ def transcribe_line(
     ref: str = "",
     form: str = "heroic_couplet",
     feet: int = 5,
+    rhyme_stress: str | None = None,
 ) -> LineIPA:
     """The IPA of one line by the cited rules, with the scansion's final -e decisions.
 
     ``form`` ``prose`` transcribes without a metre check (see the module notes).
+    ``rhyme_stress`` is one of :func:`rhyme_stress_readings` of the line's rhyme word (its last
+    word), used in place of the word's IPA; :func:`transcribe_text` sets it where the rhyme pair
+    calls for it.
     """
     lex = effective_lexicon(lexicon)
     scan = scan_line(text, lex)
@@ -964,14 +1173,21 @@ def transcribe_line(
     raw = WORD_RE.findall(text)
     out: list[WordLine] = []
     conflicts: list[tuple[str, str]] = []
-    for token, ws in zip(raw, scan.words, strict=True):
+    rhyme_index = max((n for n, token in enumerate(raw) if normalize(token)), default=None)
+    for n, (token, ws) in enumerate(zip(raw, scan.words, strict=True)):
         tr = trace_word(token, lex)
         rules = tr.rules
         if tr.no_rule:
             conflicts.append((NO_RULE, f"{token}: no vowel letter, no rule reads it"))
             out.append(WordLine(tr.word, f"⟨{tr.word}⟩", (), ABSENT))
             continue
-        spoken = spoken_ipa(ws.ipa, ws.syllables, is_elided(ws))
+        ipa = ws.ipa
+        if rhyme_stress is not None and n == rhyme_index:
+            if rhyme_stress not in rhyme_stress_readings(token, lex):
+                raise PronunciationError(f"rhyme_stress cannot read {token!r} as {rhyme_stress}")
+            ipa = rhyme_stress
+            rules = [*rules, "rhyme_stress"]
+        spoken = spoken_ipa(ipa, ws.syllables, is_elided(ws))
         if ws.final_e != ABSENT:
             rid = "e_prose" if prose and ws.final_e in (PRONOUNCED, LINE_END) else None
             rid = rid or _E_STATUS_RULE[ws.final_e]
@@ -997,6 +1213,62 @@ def transcribe_line(
         if kind not in CONFLICT_KINDS:  # pragma: no cover
             raise PronunciationError(kind)
     return LineIPA(ref, text, form, _join(out), out, metre, conflicts)
+
+
+# Inflexional endings (-en, -ed, -eth, -es): the rhyme_stress rule never gives their e full value.
+_INFLEXION_CODAS = frozenset({"n", "d", "th", "s"})
+
+
+def rhyme_stress_readings(word: str, lexicon: Lexicon | None = None) -> tuple[str, ...]:
+    """``word``'s IPA readings under the ``rhyme_stress`` rule, in the order they are tried."""
+    return tuple(ipa for ipa, _ in _rhyme_stress_readings(word, lexicon))
+
+
+def _rhyme_stress_readings(word: str, lexicon: Lexicon | None) -> list[tuple[str, str | None]]:
+    """``(ipa, coda)`` for each reading :func:`rhyme_stress_readings` gives.
+
+    First the stress on the last full (non-schwa) syllable, when the word stress falls before
+    it (``coda`` ``None``). Then, when the inflexion rule reads the ``e`` of the last syllable
+    before any final -e as schwa and that syllable is not an inflexion (``-en``, ``-ed``,
+    ``-eth``, ``-es``), the stress on that syllable with its ``e`` read as a stressed vowel
+    (``-ment``, ``-ent``, ``-er``, ``-el``, ``-et``; ``coda`` is that syllable's coda spelling).
+    None for a word with a lexicon pronunciation or of one syllable.
+    """
+    lex = effective_lexicon(lexicon)
+    norm = normalize(word)
+    entry = lex.get(norm)
+    if entry is not None and entry.ipa is not None:
+        return []
+    out: list[tuple[str, str | None]] = []
+    for full_e in (False, True):
+        units = tokenize(norm)
+        syllables = syllabify(units)
+        if len(syllables) < 2:
+            return []
+        lexical = assign_stress(syllables)
+        assert lexical is not None
+        if full_e:
+            target = max(
+                (i for i, s in enumerate(syllables) if s.nucleus and not s.nucleus.final_e),
+                default=None,
+            )
+            if target is None or not syllables[target].schwa:
+                continue
+            coda: str | None = "".join(u.text for u in syllables[target].coda)
+            if coda in _INFLEXION_CODAS:
+                continue
+            syllables[target].schwa = False
+        else:
+            target = max((i for i, s in enumerate(syllables) if not s.schwa), default=None)
+            if target is None or target <= lexical:
+                continue
+            coda = None
+        syllables[lexical].stressed = False
+        syllables[target].stressed = True
+        ipa = _render(units, syllables, norm, target)
+        if all(ipa != seen for seen, _ in out):
+            out.append((ipa, coda))
+    return out
 
 
 def _final_e_conflict(
@@ -1034,25 +1306,98 @@ def _join(words: list[WordLine]) -> str:
     return "".join(parts)
 
 
-def rhyme_conflicts(
+def _moved_ending(plain: Ending, moved: str) -> Ending:
+    """``plain`` with its rhyme read from the ``rhyme_stress`` reading ``moved``."""
+    key = ipa_rhyme_key(moved)
+    if plain.final_e == NONE:
+        return Ending(plain.word, key, NONE, None, None)
+    bare = key[:-1] if key.endswith("ə") else key
+    transcribed = bare + "ə" if plain.transcribed.endswith("ə") else bare
+    return Ending(plain.word, transcribed, plain.final_e, bare + "ə", bare)
+
+
+def rhyme_analysis(
     lines: list[CorpusLine], lexicon: Lexicon | None = None
-) -> dict[str, list[tuple[str, str]]]:
-    """``ref -> [(kind, detail)]`` for every line in a rhyme pair that does not rhyme in IPA."""
+) -> tuple[dict[str, list[tuple[str, str]]], dict[str, str]]:
+    """Rhyme conflicts and the lines whose rhyme word takes the ``rhyme_stress`` rule.
+
+    Each line's rhyme word is read either as transcribed or by one of its
+    :func:`rhyme_stress_readings`, the same reading in every pair the line is in. The lines
+    linked by rhyme pairs (a couplet; a rhyme-royal stanza's b-rhyme, lines 2, 4 and 5) are read
+    together: of all their combinations of readings the one with the most rhyming pairs is used,
+    then the one moving the fewest stresses, then the earliest readings. A reading that gives a
+    schwa syllable full value is allowed on both sides of a pair only when both are the Romance
+    suffix ``-ent`` / ``-ment`` (``assent`` / ``iugement``); otherwise the partner must rhyme on
+    a syllable of its own, so two native words in ``-el`` or ``-er`` cannot be made to rhyme by
+    the rule alone. A pair that does not rhyme under the readings chosen is a
+    ``rhyme_vs_vowel_rules`` conflict, given with those endings. Returns ``(ref -> [(kind,
+    detail)], ref -> the rhyme word's rhyme_stress reading)``.
+    """
     lex = effective_lexicon(lexicon)
-    out: dict[str, list[tuple[str, str]]] = {}
+    pairs = []
+    words: dict[str, str] = {}
     for a, b in rhyme_pairs(lines):
         wa, wb = _last_word(a.text), _last_word(b.text)
         if wa is None or wb is None:
             continue
-        ea, eb = ending(wa, lex), ending(wb, lex)
-        if classify(ea, eb)["kind"] != NO_IPA_RHYME:
+        words[a.ref], words[b.ref] = wa, wb
+        pairs.append((a.ref, b.ref))
+    # every reading of every rhyme word: (reading or None, ending, coda of a full-e reading)
+    options: dict[str, list[tuple[str | None, Ending, str | None]]] = {}
+    for ref, word in words.items():
+        plain = ending(word, lex)
+        readings = _rhyme_stress_readings(word, lex)
+        options[ref] = [(None, plain, None)]
+        options[ref] += [(ipa, _moved_ending(plain, ipa), coda) for ipa, coda in readings]
+
+    def rhymes(x: tuple, y: tuple) -> bool:
+        if x[2] is not None and y[2] is not None and not x[2] == y[2] == "nt":
+            return False
+        return classify(x[1], y[1])["kind"] != NO_IPA_RHYME
+
+    parent = {ref: ref for ref in words}
+
+    def root(ref: str) -> str:
+        while parent[ref] != ref:
+            ref = parent[ref]
+        return ref
+
+    for x, y in pairs:
+        parent[root(y)] = root(x)
+    groups: dict[str, list[str]] = {}
+    for ref in words:
+        groups.setdefault(root(ref), []).append(ref)
+    chosen: dict[str, int] = {}
+    for refs in groups.values():
+        inner = [(x, y) for x, y in pairs if root(x) == root(refs[0])]
+        best: tuple | None = None
+        for combo in itertools.product(*(range(len(options[r])) for r in refs)):
+            pick = dict(zip(refs, combo, strict=True))
+            good = sum(rhymes(options[x][pick[x]], options[y][pick[y]]) for x, y in inner)
+            score = (-good, sum(1 for c in combo if c), combo)
+            if best is None or score < best[0]:
+                best = (score, pick)
+        assert best is not None
+        chosen.update(best[1])
+    out: dict[str, list[tuple[str, str]]] = {}
+    for x, y in pairs:
+        ox, oy = options[x][chosen[x]], options[y][chosen[y]]
+        if rhymes(ox, oy):
             continue
-        detail = (
-            f"{a.ref} {ea.word} /{ea.transcribed}/ against {b.ref} {eb.word} /{eb.transcribed}/"
-        )
-        out.setdefault(a.ref, []).append((RHYME_VS_VOWEL_RULES, detail))
-        out.setdefault(b.ref, []).append((RHYME_VS_VOWEL_RULES, detail))
-    return out
+        ea, eb = ox[1], oy[1]
+        detail = f"{x} {ea.word} /{ea.transcribed}/ against {y} {eb.word} /{eb.transcribed}/"
+        out.setdefault(x, []).append((RHYME_VS_VOWEL_RULES, detail))
+        out.setdefault(y, []).append((RHYME_VS_VOWEL_RULES, detail))
+    moved = {ref: options[ref][n][0] for ref, n in chosen.items() if n}
+    return out, {ref: ipa for ref, ipa in moved.items() if ipa is not None}
+
+
+def rhyme_conflicts(
+    lines: list[CorpusLine], lexicon: Lexicon | None = None
+) -> dict[str, list[tuple[str, str]]]:
+    """``ref -> [(kind, detail)]`` for every line in a rhyme pair that does not rhyme in IPA
+    under the spelling rules and the ``rhyme_stress`` rule (:func:`rhyme_analysis`)."""
+    return rhyme_analysis(lines, lexicon)[0]
 
 
 def _last_word(text: str) -> str | None:
@@ -1066,10 +1411,17 @@ def transcribe_text(
     """Every line of one text: the verse lines with their rhyme conflicts, then the prose lines,
     each in file order (in every committed text the prose parts follow the verse)."""
     lex = effective_lexicon(lexicon)
-    rhymes = rhyme_conflicts(verse, lex)
+    rhymes, moved = rhyme_analysis(verse, lex)
     out: list[LineIPA] = []
     for line in verse:
-        li = transcribe_line(line.text, lex, ref=line.ref, form=line.form, feet=line.feet)
+        li = transcribe_line(
+            line.text,
+            lex,
+            ref=line.ref,
+            form=line.form,
+            feet=line.feet,
+            rhyme_stress=moved.get(line.ref),
+        )
         li.conflicts += rhymes.get(line.ref, [])
         out.append(li)
     for line in prose:
@@ -1113,7 +1465,6 @@ def _coverage(lines: list[LineIPA]) -> dict[str, Any]:
 
 
 _RHYME_DETAIL = re.compile(r"^(\S+) .+ /(.+)/ against (\S+) .+ /(.+)/$")
-_VOWELS = frozenset("aeiouyəɛɪɔʊɑæɒœɶ")
 
 
 def _sound_difference(a: str, b: str) -> tuple[str, str]:
@@ -1131,17 +1482,9 @@ def _sound_difference(a: str, b: str) -> tuple[str, str]:
     return tuple(sorted((left, right)))
 
 
-def _unsettled_reason(a: str, b: str) -> str:
-    bare = (a + b).replace("ː", "").replace("∅", "")
-    if bare and all(ch in _VOWELS for ch in bare):
-        return "spelling rules do not identify which lexical vowel value applies"
-    if len(a.replace("∅", "")) <= 1 and len(b.replace("∅", "")) <= 1:
-        return "no checked printed rule identifies the consonant variant"
-    return "the differing rime spans need word-specific evidence not supplied by a checked rule"
-
-
 def conflict_classes(lines: list[LineIPA]) -> list[dict[str, Any]]:
-    """Classify rhyme conflicts by their minimal disagreeing IPA spans.
+    """Classify rhyme conflicts by their minimal disagreeing IPA spans, with the causes the
+    audit (:data:`CLASS_AUDIT`) found in each class; a class the audit has not seen has none.
 
     Counts are lines, not pairs.  A line participating in two independently conflicting rhyme
     pairs may therefore occur in two classes; the report says so explicitly.
@@ -1166,7 +1509,7 @@ def conflict_classes(lines: list[LineIPA]) -> list[dict[str, Any]]:
             "sound_b": key[1],
             "lines": len(grouped[key]),
             "example": examples[key],
-            "reason": _unsettled_reason(*key),
+            "causes": list(CLASS_AUDIT.get(key, ())),
         }
         for key in ordered
     ]
@@ -1226,10 +1569,26 @@ def build(
             for r in RULES
         ],
         "conflict_classes": conflict_classes(pooled),
+        "causes": dict(CAUSES),
+        "no_rule": no_rule_lines(all_lines),
         "corpus": _coverage(pooled),
         "by_text": by_text,
     }
     return {"report": report, "lines": all_lines}
+
+
+def no_rule_lines(lines: dict[str, list[LineIPA]]) -> list[dict[str, str]]:
+    """Every ``no_rule`` token: text, ref, token and why no rule reads it (:data:`NO_RULE_AUDIT`;
+    empty for a token the audit has not seen)."""
+    out = []
+    for text_id, text_lines in lines.items():
+        for li in text_lines:
+            for kind, detail in li.conflicts:
+                if kind == NO_RULE:
+                    token = detail.split(":", 1)[0]
+                    reason = NO_RULE_AUDIT.get(normalize(token), "")
+                    out.append({"text": text_id, "ref": li.ref, "token": token, "reason": reason})
+    return out
 
 
 def dumps(report: dict[str, Any]) -> str:
@@ -1295,19 +1654,37 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "The table compares the smallest IPA spans that differ after their shared beginning "
         "and ending are removed. Counts are lines; a line in two independently conflicting "
-        "rhyme pairs can occur in two classes. The example column gives references only. The last "
-        "column is a heuristic label chosen from the shape of the differing spans (vowels only, "
-        "single consonants, or longer spans); it is not a checked finding about the class. "
-        "Each class is listed because the current transcriber still reports its lines as "
-        "conflicts; the table makes no claim about what the cited sources would settle.",
+        "rhyme pairs can occur in two classes. The example column gives references only. "
+        f"Every class was audited (issue {AUDIT_ISSUE}): where a cited rule settles a pair it "
+        "is in the rules below (`rhyme_stress`) and the pair is no longer a conflict; the "
+        "classes left are those no rule settles, with the causes found in their pairs, "
+        "explained under the table. No value is guessed: their lines stay listed as conflicts. "
+        "A class marked *not audited* has appeared since the audit.",
         "",
-        "| Sound A | Sound B | Lines | Example | Heuristic label |",
-        "|---------|---------|------:|---------|---------------------|",
+        "| Sound A | Sound B | Lines | Example | Causes |",
+        "|---------|---------|------:|---------|--------|",
     ]
     for item in report["conflict_classes"]:
+        causes = ", ".join(f"`{c}`" for c in item["causes"]) or "*not audited*"
         out.append(
             f"| /{item['sound_a']}/ | /{item['sound_b']}/ | {item['lines']} | "
-            f"`{item['example']}` | {item['reason']} |"
+            f"`{item['example']}` | {causes} |"
+        )
+    out += ["", "### Causes", ""]
+    for key, text in report["causes"].items():
+        n = sum(1 for item in report["conflict_classes"] if key in item["causes"])
+        out.append(f"- `{key}` ({n} class{'' if n == 1 else 'es'}): {text}.")
+    out += [
+        "",
+        "## Tokens with no rule",
+        "",
+        "| Text | Line | Token | Why no rule reads it |",
+        "|------|------|-------|----------------------|",
+    ]
+    for item in report["no_rule"]:
+        out.append(
+            f"| `{item['text']}` | `{item['ref']}` | `{item['token']}` | "
+            f"{item['reason'] or '*not audited*'} |"
         )
     out += [
         "",
