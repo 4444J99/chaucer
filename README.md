@@ -2273,6 +2273,12 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-03 the review findings on the second apparatus entry (#155) were fixed: Skeat's GP.60
+decision now cites the note to A. 60 and its checked line and retrieval date, rather than the
+source scoped to A. 252-253; the static site copies the GP.60 apparatus and links it both from
+the variants introduction and its GP.60 unit. Focused regression tests cover both findings.
+The repository gate and `PYTHONPATH=src python3 -m chaucer regenerate --check` pass.
+
 On 2026-12-03 the second edition-linked apparatus entry (#139) passed `ruff check .`,
 `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`, and
 `PYTHONPATH=src python3 -m chaucer regenerate --check`. The GP.60 line was checked verbatim

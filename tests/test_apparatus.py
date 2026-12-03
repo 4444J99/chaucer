@@ -45,9 +45,14 @@ def test_gp60_entry_is_sourced_and_matches_the_corpus():
     assert {w.id for w in entry.witnesses} >= {"skeat-text", "riverside"}
     assert all(w.source_id in app.sources and w.locator and w.report for w in entry.witnesses)
     assert {d.source_id for d in entry.decisions} == {
-        "skeat-1900-notes",
+        "skeat-1900-notes-a60",
         "riverside-1987-via-harvard",
     }
+    skeat_source = app.sources["skeat-1900-notes-a60"]
+    assert "note to A. 60" in skeat_source
+    assert "line 1316" in skeat_source
+    assert "retrieved 2026-12-01" in skeat_source
+    assert "A. 252" not in skeat_source
     apparatus.verify_against_corpus(entry, _lines())
 
 

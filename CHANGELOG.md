@@ -15,7 +15,8 @@ reconstruction.
 ### Added
 
 - A second edition-linked apparatus entry and committed page record Skeat's *aryve* and the
-  Riverside *armee* at GP.60, alongside the manuscript readings reported by Skeat.
+  Riverside *armee* at GP.60, alongside the manuscript readings reported by Skeat. Its source
+  now cites Skeat's note to A. 60 specifically, and the static site's variants page links to it.
 - The tale-order integrity checks now verify all 24 recorded link-passage references against
   committed corpus lines, with the intentionally excluded spurious passage recorded explicitly.
 - A daily reconstruction's `full_schedule.served_by_composer` now says whether the scheduled
