@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 27,
-    "passed": 71,
+    "failed": 25,
+    "passed": 73,
     "total": 98
   },
   "candidates": [
@@ -31,19 +31,6 @@
       "word": "hastow"
     },
     {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
-        "CkT.4365",
-        "CkT.4399",
-        "CkT.4413"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "prentis"
-    },
-    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -54,18 +41,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "every"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "CkT.4399",
-        "CkT.4413"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "ioly"
     },
     {
       "broken": 0,
@@ -324,17 +299,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "CkT.4399"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "maister"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "CkP.4338"
       ],
       "gain": 1,
@@ -451,9 +415,42 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "riotous"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CkT.4405"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "same"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CkT.4410"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "servants"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CkT.4408"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "servaunt"
     }
   ],
-  "candidates_considered": 78,
+  "candidates_considered": 75,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ck_skeat.txt"

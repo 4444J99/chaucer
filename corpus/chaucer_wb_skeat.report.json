@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 100,
+      "count": 95,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -40,7 +40,6 @@
         "WBP.316",
         "WBP.327",
         "WBP.341",
-        "WBP.366",
         "WBP.367",
         "WBP.374",
         "WBP.391",
@@ -49,7 +48,6 @@
         "WBP.400",
         "WBP.418",
         "WBP.425",
-        "WBP.456",
         "WBP.465",
         "WBP.466",
         "WBP.500",
@@ -78,7 +76,6 @@
         "WBP.766",
         "WBP.781",
         "WBP.808",
-        "WBT.860",
         "WBT.861",
         "WBT.862",
         "WBT.903",
@@ -91,7 +88,6 @@
         "WBT.981",
         "WBT.986",
         "WBT.992",
-        "WBT.995",
         "WBT.1026",
         "WBT.1027",
         "WBT.1038",
@@ -109,14 +105,13 @@
         "WBT.1155",
         "WBT.1169",
         "WBT.1176",
-        "WBT.1195",
         "WBT.1218",
         "WBT.1247",
         "WBT.1263"
       ]
     },
     "final_e": {
-      "count": 211,
+      "count": 207,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -141,6 +136,7 @@
         "WBP.90",
         "WBP.92",
         "WBP.94",
+        "WBP.98",
         "WBP.101",
         "WBP.103",
         "WBP.110",
@@ -169,7 +165,6 @@
         "WBP.208",
         "WBP.212",
         "WBP.221",
-        "WBP.233",
         "WBP.238",
         "WBP.241",
         "WBP.258",
@@ -209,7 +204,6 @@
         "WBP.444",
         "WBP.446",
         "WBP.447",
-        "WBP.449",
         "WBP.450",
         "WBP.451",
         "WBP.452",
@@ -219,7 +213,6 @@
         "WBP.476",
         "WBP.477",
         "WBP.480",
-        "WBP.487",
         "WBP.493",
         "WBP.501",
         "WBP.511",
@@ -279,7 +272,6 @@
         "WBT.938",
         "WBT.951",
         "WBT.964",
-        "WBT.971",
         "WBT.972",
         "WBT.974",
         "WBT.978",
@@ -304,7 +296,6 @@
         "WBT.1072",
         "WBT.1073",
         "WBT.1087",
-        "WBT.1091",
         "WBT.1094",
         "WBT.1096",
         "WBT.1106",
@@ -366,7 +357,7 @@
       ]
     },
     "lexicon": {
-      "count": 77,
+      "count": 71,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -375,9 +366,7 @@
         "WBP.35",
         "WBP.55",
         "WBP.56",
-        "WBP.98",
         "WBP.115",
-        "WBP.147",
         "WBP.148",
         "WBP.163",
         "WBP.164",
@@ -406,10 +395,8 @@
         "WBP.558",
         "WBP.565",
         "WBP.571",
-        "WBP.595",
         "WBP.608",
         "WBP.622",
-        "WBP.628",
         "WBP.638",
         "WBP.643",
         "WBP.655",
@@ -418,7 +405,6 @@
         "WBP.699",
         "WBP.701",
         "WBP.702",
-        "WBP.713",
         "WBP.717",
         "WBP.728",
         "WBP.729",
@@ -426,7 +412,6 @@
         "WBP.752",
         "WBP.784",
         "WBP.807",
-        "WBP.821",
         "WBP.822",
         "WBP.830",
         "WBP.847",
@@ -1568,11 +1553,11 @@
       "text": "But conseilling is no comandement;"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "WBP.68",
-      "syllables": 11,
+      "syllables": 10,
       "text": "He putte it in our owene Iugement."
     },
     {
@@ -2010,24 +1995,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'make' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -2041,10 +2015,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "WBP.98",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of myn estaat I nil nat make no boost."
     },
     {
@@ -2872,33 +2846,11 @@
       "text": "Our lord Iesu refresshed many a man."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.147",
-      "syllables": 11,
+      "syllables": 10,
       "text": "In swich estaat as god hath cleped us"
     },
     {
@@ -4179,33 +4131,11 @@
       "text": "Shal beren him on hond the cow is wood,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'take' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'take' unsounded",
-            "kind": "unsound_final_e",
-            "word": "take",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.233",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And take witnesse of hir owene mayde"
     },
     {
@@ -4768,8 +4698,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'owene' unsounded",
-          "syncopate an unstressed syllable of 'benedicite'"
+          "leave the final -e of 'owene' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -4780,24 +4709,16 @@
             "kind": "unsound_final_e",
             "word": "owene",
             "word_index": 3
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'benedicite'",
-            "kind": "syncope",
-            "word": "benedicite",
-            "word_index": 6
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "WBP.280",
-      "syllables": 13,
+      "syllables": 12,
       "text": "Out of hir owene hous; a! _benedicite_!"
     },
     {
@@ -6155,31 +6076,11 @@
       "text": "O leve sir shrewe, Iesu shorte thy lyf!"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'prechestow'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'prechestow'",
-            "kind": "syncope",
-            "word": "prechestow",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.366",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Yet prechestow, and seyst, an hateful wyf"
     },
     {
@@ -7010,13 +6911,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
+        "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'wolde' unsounded",
-          "leave the final -e of 'owene' unsounded"
+          "leave the final -e of 'wolde' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -7027,24 +6925,16 @@
             "kind": "unsound_final_e",
             "word": "wolde",
             "word_index": 1
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 7
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "WBP.421",
-      "syllables": 12,
+      "syllables": 11,
       "text": "I wolde nat spare hem at hir owene bord."
     },
     {
@@ -7525,33 +7415,11 @@
       "text": "I coude walke as fresh as is a rose;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.449",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But I wol kepe it for your owene tooth."
     },
     {
@@ -7689,33 +7557,11 @@
       "text": "And I was yong and ful of ragerye,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Ioly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Ioly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Ioly",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.456",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Stiborn and strong, and Ioly as a pye."
     },
     {
@@ -8154,33 +8000,11 @@
       "text": "But certeinly, I made folk swich chere,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.487",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That in his owene grece I made him frye"
     },
     {
@@ -9016,7 +8840,7 @@
         "alternatives": [],
         "cause": "irregular",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
         "repairs": []
@@ -9024,10 +8848,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "WBP.548",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That Iankin clerk, and my gossib dame Alis,"
     },
     {
@@ -9820,33 +9644,11 @@
       "text": "With neighebores, that for him maden sorwe;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iankin",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.595",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And Iankin oure clerk was oon of tho."
     },
     {
@@ -10329,40 +10131,11 @@
       "text": "What sholde I seye, but, at the monthes ende,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable",
-          "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioly",
-            "word_index": 1
-          },
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iankin",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.628",
-      "syllables": 13,
+      "syllables": 11,
       "text": "This Ioly clerk Iankin, that was so hende,"
     },
     {
@@ -11508,31 +11281,11 @@
       "text": "That I was beten for a book, pardee."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iankin",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.713",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Up-on a night Iankin, that was our syre,"
     },
     {
@@ -12884,13 +12637,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
+        "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'seyde' unsounded",
-          "leave the final -e of 'owene' unsounded"
+          "leave the final -e of 'seyde' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -12901,24 +12651,16 @@
             "kind": "unsound_final_e",
             "word": "seyde",
             "word_index": 3
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 5
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "WBP.819",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And that he seyde, \"myn owene trewe wyf,"
     },
     {
@@ -12930,31 +12672,11 @@
       "text": "Do as thee lust the terme of al thy lyf,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.821",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Keep thyn honour, and keep eek myn estaat\"--"
     },
     {
@@ -13520,33 +13242,11 @@
       "text": "All was this land fulfild of fayerye."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'The' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'The' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "The",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.860",
-      "syllables": 12,
+      "syllables": 11,
       "text": "The elf-queen, with hir Ioly companye,"
     },
     {
@@ -14945,13 +14645,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
+        "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'nolde' unsounded",
-          "leave the final -e of 'owene' unsounded"
+          "leave the final -e of 'nolde' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -14962,24 +14659,16 @@
             "kind": "unsound_final_e",
             "word": "nolde",
             "word_index": 1
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 7
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "WBT.964",
-      "syllables": 13,
+      "syllables": 12,
       "text": "She nolde nat telle it for hir owene shame.'"
     },
     {
@@ -15031,31 +14720,11 @@
       "text": "Doun to a mareys faste by she ran;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'came' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'came' unsounded",
-            "kind": "unsound_final_e",
-            "word": "came",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.971",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Til she came there, hir herte was a-fyre,"
     },
     {
@@ -15462,33 +15131,11 @@
       "text": "In hope that som wisdom sholde he lerne."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'certeinly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'certeinly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "certeinly",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.995",
-      "syllables": 12,
+      "syllables": 11,
       "text": "But certeinly, er he came fully there,"
     },
     {
@@ -16959,33 +16606,11 @@
       "text": "Is every knight of his so dangerous?"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.1091",
-      "syllables": 11,
+      "syllables": 10,
       "text": "I am your owene love and eek your wyf;"
     },
     {
@@ -18556,31 +18181,11 @@
       "text": "Bifore the theves he may singe and pleye.\""
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'hateful'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'hateful'",
-            "kind": "syncope",
-            "word": "hateful",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.1195",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Povert is hateful good, and, as I gesse,"
     },
     {
@@ -19513,23 +19118,23 @@
   ],
   "parts": [
     {
-      "failed": 283,
+      "failed": 273,
       "first": "WBP.1",
       "form": "heroic_couplet",
       "last": "WBP.856",
       "part": "WBP",
-      "pass_rate": 0.6694,
-      "passed": 573,
+      "pass_rate": 0.6811,
+      "passed": 583,
       "total": 856
     },
     {
-      "failed": 124,
+      "failed": 119,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.6961,
-      "passed": 284,
+      "pass_rate": 0.7083,
+      "passed": 289,
       "total": 408
     }
   ],
@@ -19539,13 +19144,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 407,
-    "failed_excluding_recognised": 405,
-    "pass_rate": 0.678,
-    "passed": 857,
+    "failed": 392,
+    "failed_excluding_recognised": 390,
+    "pass_rate": 0.6899,
+    "passed": 872,
     "recognised": 2,
     "total": 1264,
-    "valid": 859,
-    "valid_rate": 0.6796
+    "valid": 874,
+    "valid_rate": 0.6915
   }
 }

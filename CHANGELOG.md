@@ -14,6 +14,9 @@ reconstruction.
 
 ### Added
 
+- The Wife of Bath lexicon pass (#135) adds six cited entries (`owene`, `iankin`, `ioly`, `came`,
+  `estaat`, `hateful`): the Wife of Bath scans 872 of 1264 lines (was 857), and 111 lines across
+  the committed texts now pass, none lost.
 - The General Prologue's second lexicon pass (#133) reads `parisshe` as two syllables, as Skeat
   prints "parish": the Prologue scans 680 of 860 lines (was 678) and the Wife of Bath 857 of
   1264 (was 856).

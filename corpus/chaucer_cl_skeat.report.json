@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 59,
+      "count": 56,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -48,14 +48,11 @@
         "ClT.616",
         "ClT.626",
         "ClT.714",
-        "ClT.732",
         "ClT.764",
         "ClT.780",
         "ClT.787",
         "ClT.818",
-        "ClT.909",
         "ClT.914",
-        "ClT.923",
         "ClT.934",
         "ClT.952",
         "ClT.965",
@@ -75,7 +72,7 @@
       ]
     },
     "final_e": {
-      "count": 111,
+      "count": 108,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -94,7 +91,6 @@
         "ClT.137",
         "ClT.138",
         "ClT.142",
-        "ClT.143",
         "ClT.144",
         "ClT.149",
         "ClT.165",
@@ -128,6 +124,7 @@
         "ClT.444",
         "ClT.452",
         "ClT.460",
+        "ClT.468",
         "ClT.469",
         "ClT.470",
         "ClT.471",
@@ -136,7 +133,6 @@
         "ClT.487",
         "ClT.490",
         "ClT.503",
-        "ClT.504",
         "ClT.508",
         "ClT.529",
         "ClT.530",
@@ -149,11 +145,11 @@
         "ClT.567",
         "ClT.569",
         "ClT.601",
+        "ClT.610",
         "ClT.627",
         "ClT.633",
         "ClT.648",
         "ClT.650",
-        "ClT.652",
         "ClT.664",
         "ClT.676",
         "ClT.680",
@@ -168,9 +164,7 @@
         "ClT.811",
         "ClT.863",
         "ClT.876",
-        "ClT.881",
         "ClT.887",
-        "ClT.889",
         "ClT.904",
         "ClT.913",
         "ClT.947",
@@ -209,49 +203,40 @@
       ]
     },
     "lexicon": {
-      "count": 46,
+      "count": 37,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "ClP.8",
         "ClP.45",
         "ClT.104",
-        "ClT.123",
-        "ClT.160",
         "ClT.208",
         "ClT.312",
         "ClT.390",
         "ClT.405",
         "ClT.439",
         "ClT.462",
-        "ClT.468",
         "ClT.472",
-        "ClT.473",
         "ClT.479",
         "ClT.495",
         "ClT.526",
         "ClT.540",
         "ClT.563",
-        "ClT.610",
         "ClT.632",
         "ClT.669",
         "ClT.700",
         "ClT.752",
         "ClT.765",
-        "ClT.767",
         "ClT.783",
         "ClT.831",
         "ClT.869",
         "ClT.883",
         "ClT.917",
-        "ClT.925",
         "ClT.927",
         "ClT.932",
-        "ClT.958",
         "ClT.990",
         "ClT.999",
         "ClT.1048",
-        "ClT.1055",
         "ClT.1074",
         "ClT.1080",
         "ClT.1109",
@@ -1926,36 +1911,14 @@
       "text": "And deeth manaceth every age, and smit"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.123",
       "stanza": 10,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "In ech estaat, for ther escapeth noon:"
     },
     {
@@ -2268,36 +2231,14 @@
       "text": "Made the markis herte han pitee."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.143",
       "stanza": 13,
       "stanza_line": 3,
-      "syllables": 12,
+      "syllables": 11,
       "text": "'Ye wol,' quod he, 'myn owene peple dere,"
     },
     {
@@ -2519,34 +2460,14 @@
       "text": "I truste in goddes bountee, and therfore"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'mariage': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'mariage': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "mariage",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.160",
       "stanza": 15,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "My mariage and myn estaat and reste"
     },
     {
@@ -7138,24 +7059,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'putte' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 4
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -7170,12 +7080,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "ClT.468",
       "stanza": 59,
       "stanza_line": 6,
-      "syllables": 13,
+      "syllables": 12,
       "text": "And putte yow in estaat of heigh noblesse,"
     },
     {
@@ -7307,34 +7217,14 @@
       "text": "Maketh yow nat foryetful for to be"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 6
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.473",
       "stanza": 60,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "That I yow took in povre estaat ful lowe"
     },
     {
@@ -7854,36 +7744,14 @@
       "text": "Ben youres al, and ye mowe save or spille"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.504",
       "stanza": 64,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Your owene thing; werketh after your wille."
     },
     {
@@ -9495,24 +9363,14 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'foure' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -9527,12 +9385,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "ClT.610",
       "stanza": 80,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "In this estaat ther passed been foure yeer"
     },
     {
@@ -10155,36 +10013,14 @@
       "text": "But first siknesse, and after wo and peyne."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 7
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.652",
       "stanza": 86,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Ye been our lord, doth with your owene thing"
     },
     {
@@ -11221,34 +11057,14 @@
       "text": "Made hem that they him hatede therfore;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'mordrer'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'mordrer'",
-            "kind": "syncope",
-            "word": "mordrer",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.732",
       "stanza": 97,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "To been a mordrer is an hateful name."
     },
     {
@@ -11734,34 +11550,14 @@
       "text": "To bringen boom agayn his children two"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.767",
       "stanza": 102,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "In honurable estaat al openly."
     },
     {
@@ -13302,36 +13098,14 @@
       "text": "Lat me nat lyk a worm go by the weye."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'Remembre' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Remembre' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Remembre",
-            "word_index": 0
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.881",
       "stanza": 118,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Remembre yow, myn owene lord so dere,"
     },
     {
@@ -13452,36 +13226,14 @@
       "text": "That was your wyf; and heer take I my leve"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.889",
       "stanza": 119,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of yow, myn owene lord, lest I yow greve.'"
     },
     {
@@ -13714,37 +13466,14 @@
       "text": "Him wolde thinke it were a disparage"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'To' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'To' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "To",
-            "word_index": 0
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.909",
       "stanza": 122,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "To his estaat so lowe for talighte,"
     },
     {
@@ -13963,36 +13692,14 @@
       "text": "Ne shewed she that hir was doon offence;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Ne' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Ne' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Ne",
-            "word_index": 0
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.923",
       "stanza": 124,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ne of hir heigh estaat no remembraunce"
     },
     {
@@ -14007,36 +13714,14 @@
       "text": "Ne hadde she, as by hir countenaunce."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 7
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.925",
       "stanza": 125,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "No wonder is, for in hir grete estaat"
     },
     {
@@ -14494,34 +14179,14 @@
       "text": "And eek that every wight in his degree"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.958",
       "stanza": 129,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Have his estaat in sitting and servyse"
     },
     {
@@ -15925,36 +15590,14 @@
       "text": "As wel as ever womman was, assayed,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.1055",
       "stanza": 143,
       "stanza_line": 5,
-      "syllables": 12,
+      "syllables": 11,
       "text": "In greet estaat, and povreliche arrayed."
     },
     {
@@ -18218,15 +17861,15 @@
       "total": 56
     },
     {
-      "failed": 207,
+      "failed": 192,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8152,
-      "passed": 913,
+      "pass_rate": 0.8286,
+      "passed": 928,
       "stanzas": 160,
-      "stanzas_all_pass": 34,
+      "stanzas_all_pass": 40,
       "total": 1120
     },
     {
@@ -18248,13 +17891,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 220,
-    "failed_excluding_recognised": 219,
-    "pass_rate": 0.8185,
-    "passed": 992,
+    "failed": 205,
+    "failed_excluding_recognised": 204,
+    "pass_rate": 0.8309,
+    "passed": 1007,
     "recognised": 1,
     "total": 1212,
-    "valid": 993,
-    "valid_rate": 0.8193
+    "valid": 1008,
+    "valid_rate": 0.8317
   }
 }

@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 68,
+      "count": 66,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -52,7 +52,6 @@
         "MkT.3570",
         "MkT.3574",
         "MkT.3583",
-        "MkT.3584",
         "MkT.3593",
         "MkT.3597",
         "MkT.3602",
@@ -73,7 +72,6 @@
         "MkT.3867",
         "MkT.3868",
         "MkT.3871",
-        "MkT.3888",
         "MkT.3895",
         "MkT.3898",
         "MkT.3904",
@@ -82,7 +80,7 @@
       ]
     },
     "final_e": {
-      "count": 66,
+      "count": 63,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -90,14 +88,12 @@
         "MkP.3096",
         "MkP.3097",
         "MkP.3112",
-        "MkP.3117",
         "MkP.3123",
         "MkP.3135",
         "MkP.3140",
         "MkP.3154",
         "MkP.3180",
         "MkT.3185",
-        "MkT.3198",
         "MkT.3203",
         "MkT.3208",
         "MkT.3223",
@@ -123,7 +119,6 @@
         "MkT.3566",
         "MkT.3568",
         "MkT.3569",
-        "MkT.3571",
         "MkT.3604",
         "MkT.3615",
         "MkT.3621",
@@ -176,7 +171,7 @@
       ]
     },
     "lexicon": {
-      "count": 63,
+      "count": 59,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -199,8 +194,6 @@
         "MkT.3335",
         "MkT.3337",
         "MkT.3357",
-        "MkT.3359",
-        "MkT.3378",
         "MkT.3409",
         "MkT.3419",
         "MkT.3427",
@@ -216,8 +209,6 @@
         "MkT.3535",
         "MkT.3543",
         "MkT.3588",
-        "MkT.3592",
-        "MkT.3647",
         "MkT.3656",
         "MkT.3658",
         "MkT.3683",
@@ -744,33 +735,11 @@
       "text": "Lo! Rouchestre stant heer faste by!"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkP.3117",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ryd forth, myn owene lord, brek nat our game,"
     },
     {
@@ -1808,36 +1777,14 @@
       "text": "Lo Adam, in the feld of Damassene,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3198",
       "stanza": 3,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "With goddes owene finger wroght was he,"
     },
     {
@@ -4346,34 +4293,14 @@
       "text": "He wende that god, that sit in magestee,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 7
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3359",
       "stanza": 23,
       "stanza_line": 3,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Ne mighte him nat bireve of his estaat:"
     },
     {
@@ -4635,36 +4562,14 @@
       "text": "And eek an ydolastre was he ay."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3378",
       "stanza": 25,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "His hye estaat assured him in pryde."
     },
     {
@@ -7817,36 +7722,14 @@
       "text": "Thou were bitrayed, and lad un-to his tente,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3571",
       "stanza": 49,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Wher-as he with his owene hond slow thee,"
     },
     {
@@ -8022,36 +7905,14 @@
       "text": "Ful many a hethen wroghtestow ful wo,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'envye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'envye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "envye",
-            "word_index": 6
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3584",
       "stanza": 51,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of which thyn owene liges hadde envye,"
     },
     {
@@ -8154,36 +8015,14 @@
       "text": "Why sholde I nat thyn infortune acounte,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3592",
       "stanza": 52,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Sith in estaat thou clombe were so hye?"
     },
     {
@@ -9071,34 +8910,14 @@
       "text": "Thus ended is this mighty Erl of Pyse;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3647",
       "stanza": 59,
       "stanza_line": 3,
-      "syllables": 11,
+      "syllables": 10,
       "text": "From heigh estaat fortune awey him carf."
     },
     {
@@ -12167,8 +11986,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'owene' unsounded",
-          "syncopate an unstressed syllable of 'Empoisoned'"
+          "leave the final -e of 'owene' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -12179,14 +11997,6 @@
             "kind": "unsound_final_e",
             "word": "owene",
             "word_index": 3
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Empoisoned'",
-            "kind": "syncope",
-            "word": "Empoisoned",
-            "word_index": 0
           }
         ]
       },
@@ -12194,12 +12004,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "MkT.3850",
       "stanza": 84,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Empoisoned of thyn owene folk thou were;"
     },
     {
@@ -12848,36 +12658,14 @@
       "text": "But on a tyme Brutus Cassius,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'envye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'envye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "envye",
-            "word_index": 7
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3888",
       "stanza": 89,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "That ever hadde of his hye estaat envye,"
     },
     {
@@ -14015,23 +13803,23 @@
   ],
   "parts": [
     {
-      "failed": 23,
+      "failed": 22,
       "first": "MkP.3079",
       "form": "heroic_couplet",
       "last": "MkP.3180",
       "part": "MkP",
-      "pass_rate": 0.7745,
-      "passed": 79,
+      "pass_rate": 0.7843,
+      "passed": 80,
       "total": 102
     },
     {
-      "failed": 182,
+      "failed": 174,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.7655,
-      "passed": 594,
+      "pass_rate": 0.7758,
+      "passed": 602,
       "stanzas": 97,
       "stanzas_all_pass": 13,
       "total": 776
@@ -14043,13 +13831,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 205,
-    "failed_excluding_recognised": 205,
-    "pass_rate": 0.7665,
-    "passed": 673,
+    "failed": 196,
+    "failed_excluding_recognised": 196,
+    "pass_rate": 0.7768,
+    "passed": 682,
     "recognised": 0,
     "total": 878,
-    "valid": 673,
-    "valid_rate": 0.7665
+    "valid": 682,
+    "valid_rate": 0.7768
   }
 }

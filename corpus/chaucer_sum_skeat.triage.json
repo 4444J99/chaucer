@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 170,
-    "passed": 460,
+    "failed": 165,
+    "passed": 465,
     "total": 630
   },
   "candidates": [
@@ -109,6 +109,19 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
+        "SumT.1732",
+        "SumT.1871",
+        "SumT.1977"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "cristes"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
         "SumP.1690",
         "SumT.2093",
         "SumT.2219"
@@ -156,18 +169,6 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "save"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "SumT.1732",
-        "SumT.1871"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "cristes"
     },
     {
       "broken": 0,
@@ -233,18 +234,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "SumT.2288",
-        "SumT.2293"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iankin"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "SumT.1832",
         "SumT.1838"
       ],
@@ -300,18 +289,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "manere"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "SumT.2220",
-        "SumT.2288"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "matere"
     },
     {
       "broken": 0,
@@ -494,9 +471,31 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "lye"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SumT.1867"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "orisoun"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SumT.1965"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "peny"
     }
   ],
-  "candidates_considered": 396,
+  "candidates_considered": 384,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sum_skeat.txt"
