@@ -76,9 +76,9 @@ CRITERIA: dict[str, dict[str, str]] = {
         ),
         "can_show": (
             "How the validator treats each final -e (sounded, elided before a vowel, elided "
-            "before weak h, kept at line end), how often a sounded -e occurs per line against "
-            "the corpus rate, and which words are spelt with an -e the corpus never gives them, "
-            "or without one the corpus always gives them."
+            "before weak h, kept at line end), how often a sounded or line-final -e occurs per "
+            "line against the corpus rate, and which words are spelt with an -e the corpus "
+            "never gives them, or without one the corpus always gives them."
         ),
         "cannot_show": (
             "It does not check the grammar of -e (weak and plural adjectives, the dative, "
@@ -258,7 +258,7 @@ def profile_corpus(lines: list[CorpusLine], lexicon: Lexicon | None = None) -> C
         scan = scan_line(line.text, lexicon)
         syllables[scan.syllables] += 1
         passed += validate(scan, line.feet).ok
-        sounded += sum(1 for w in scan.words if w.final_e == PRONOUNCED)
+        sounded += sum(1 for w in scan.words if w.final_e in (PRONOUNCED, LINE_END))
         if line.feet == 5:
             stress_checks.append(stress_mod.check_scan(scan))
     pairs: set[frozenset[str]] = set()
@@ -352,7 +352,7 @@ def _final_e(passage: list[CorpusLine], profile: CorpusProfile, lexicon: Lexicon
         _ratio(consistent, consistent + len(contrary)),
         {
             "status_counts": {s: status[s] for s in FINAL_E_STATUSES},
-            "sounded_e_per_line": _ratio(status[PRONOUNCED], len(passage)),
+            "sounded_e_per_line": _ratio(status[PRONOUNCED] + status[LINE_END], len(passage)),
             "consistent_tokens": consistent,
             "contrary_tokens": contrary,
             "no_corpus_evidence": sorted(no_evidence),
@@ -535,7 +535,7 @@ def format_text(report: dict[str, Any]) -> str:
             counts = ", ".join(f"{k} {v}" for k, v in m["status_counts"].items())
             out.append(f"   -e statuses: {counts}")
             out.append(
-                f"   sounded -e per line {m['sounded_e_per_line']}; "
+                f"   sounded or line-final -e per line {m['sounded_e_per_line']}; "
                 f"corpus {b['sounded_e_per_line']}"
             )
             out.append(f"   spelling agrees with corpus on {m['consistent_tokens']} tokens")

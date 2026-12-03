@@ -6,8 +6,9 @@ Usage::
 
 * ``VOL4``: Skeat vol. 4 (Project Gutenberg #22120, ``22120-8.txt``) converted to UTF-8;
 * ``VOL5``: Skeat vol. 5 (Project Gutenberg #43016, ``43016-8.txt``) converted to UTF-8;
-* ``RIVERSIDE``: a plain-text rendering of the archived Harvard General Prologue page in which
-  each verse row reads ``<line number><two or more spaces><text>``;
+* ``RIVERSIDE``: the archived Harvard General Prologue page as downloaded (the pin is the
+  SHA-256 of its bytes); the script renders it to ``<line number><two or more spaces><text>``
+  rows itself (:func:`riverside_rows`), and any Riverside reading not found in its row aborts;
 * ``CORPUS``: ``corpus/chaucer_gp_skeat.txt``;
 * ``OUT``: the JSON file to write.
 
@@ -18,11 +19,64 @@ in the Riverside line; any miss aborts. A lemma that occurs more than once in it
 be marked ``high``.
 """
 
+import contextlib
+import hashlib
+import html
 import json
 import re
 import sys
 
-vol4, vol5, riv, corpus_path, out = sys.argv[1:6]
+# (role, pinned SHA-256, encoding of the pinned file), in the order of the command's arguments.
+# A sequence, not a dict keyed on the path, so each role is checked against its own pin even when
+# two arguments name one file.
+PINS = [
+    (
+        "Skeat vol. 4",
+        "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+        "iso-8859-1",
+    ),
+    (
+        "Skeat vol. 5",
+        "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab",
+        "iso-8859-1",
+    ),
+    ("Riverside", "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774", "utf-8"),
+]
+
+
+def verified_text(role, path, expected, encoding):
+    """The text of ``path`` if it is the pinned file or its lossless UTF-8 conversion."""
+    with open(path, "rb") as source:
+        raw = source.read()
+    if hashlib.sha256(raw).hexdigest() == expected:
+        return raw.decode(encoding)
+    # The two Gutenberg inputs are ISO-8859-1 files, documented as converted to UTF-8: recreate
+    # the archived bytes from the conversion and check those against the pin.
+    if encoding != "utf-8":
+        with contextlib.suppress(UnicodeDecodeError, UnicodeEncodeError):
+            text = raw.decode("utf-8")
+            if hashlib.sha256(text.encode(encoding)).hexdigest() == expected:
+                return text
+    raise SystemExit(f"{path}: SHA-256 does not match the pinned {role} source ({expected})")
+
+
+_BREAK = re.compile(r"<br\s*/?>|</(?:p|tr|div|li|h\d)\s*>", re.I)
+_CELL = re.compile(r"</t[dh]\s*>", re.I)
+_TAG = re.compile(r"<[^>]*>")
+
+
+def riverside_rows(page):
+    """``{line number: text}`` from the archived page: block ends and line breaks become new
+    lines, table cells are separated by two spaces, other tags are dropped and entities decoded;
+    a row reading ``<number><two or more spaces><text>`` is a verse line (the first wins)."""
+    text = _CELL.sub("  ", _BREAK.sub("\n", page))
+    text = html.unescape(_TAG.sub("", text)).replace("\xa0", " ")
+    rows = {}
+    for row in text.splitlines():
+        m = re.match(r"^\s*(\d+)\s{2,}(\S.*?)\s*$", row)
+        if m and int(m.group(1)) not in rows:
+            rows[int(m.group(1))] = m.group(2)
+    return rows
 
 
 def squash(s):
@@ -32,21 +86,6 @@ def squash(s):
 def read(path):
     with open(path, encoding="utf-8") as fh:
         return fh.read()
-
-
-V4 = squash(read(vol4))
-V5 = squash(read(vol5))
-RIV = {}
-for row in read(riv).splitlines():
-    m = re.match(r"^\s*(\d+)\s{2,}(\S.*?)\s*$", row)
-    if m and int(m.group(1)) not in RIV:
-        RIV[int(m.group(1))] = m.group(2)
-CORPUS = {}
-for row in read(corpus_path).splitlines():
-    if row.startswith("#") or "\t" not in row:
-        continue
-    ref, text = row.split("\t", 1)
-    CORPUS[ref] = text
 
 
 def R(text, *w, kind="reading"):
@@ -422,176 +461,206 @@ UNITS = [
     ),
 ]
 
-entries = []
-for n, lemma, riv_read, foot, readings, conf, note, emend, v5 in UNITS:
-    ref = f"GP.{n}"
-    line = CORPUS[ref]
-    hits = len(re.findall(rf"(?<![\w-]){re.escape(lemma)}(?![\w-])", line, re.I))
-    assert hits >= 1, (ref, lemma, line)
-    if hits > 1:
-        assert conf != "high", (ref, lemma, "ambiguous lemma must not be high")
-    assert squash(foot) in V4, (ref, foot)
-    rline = RIV[n]
-    assert re.search(rf"(?<![\w-]){re.escape(riv_read)}(?![\w-])", rline, re.I), (
-        ref,
-        riv_read,
-        rline,
-    )
-    slug = re.sub(r"[^a-z]+", "-", lemma.lower()).strip("-")
-    entry = {
-        "id": f"{ref}-{slug}",
-        "ref": ref,
-        "lemma": lemma,
-        "readings": readings,
-        "editions": [
-            {
-                "witness": "Skeat",
-                "reading": lemma,
-                "line": line,
-                "emendation": emend,
-                "source_id": "skeat-1900-text",
-                "locator": f"A {n}",
-            },
-            {
-                "witness": "Riverside",
-                "reading": riv_read,
-                "line": rline,
-                "emendation": False,
-                "source_id": "riverside-1987-via-harvard",
-                "locator": f"Fragment I, General Prologue, l. {n}",
-            },
-        ],
-        "evidence": [
-            {"source_id": "skeat-1900-text", "locator": f"textual footnote to A {n}", "quote": foot}
-        ],
-        "confidence": conf,
-        "note": note,
-    }
-    if v5:
-        assert squash(v5[1]) in V5, (ref, v5)
-        entry["evidence"].append(
-            {"source_id": "skeat-1900-notes", "locator": v5[0], "quote": v5[1]}
-        )
-    if n == 8:
-        q = (
-            "Thus, in A 8, the grammar and scansion require _half-e_, not _half_; though, curiously "
-            "enough, this correct form appears in Hl. only, among all the seven MSS."
-        )
-        assert q in V4
-        entry["evidence"].append(
-            {"source_id": "skeat-1900-text", "locator": "Introduction, § 4, p. xviii", "quote": q}
-        )
-    entries.append(entry)
 
-data = {
-    "schema": "chaucer.variants/1",
-    "corpus_id": "chaucer-gp-skeat",
-    "corpus_edition": "Skeat",
-    "confidence_levels": {
-        "high": "Every reading, witness and edition line is quoted verbatim from a pinned, checksummed copy of the cited source, and the footnote's scope in the line is unambiguous.",
-        "medium": "Every reading is quoted verbatim, but tying the footnote to one word or phrase of the line takes an inference, which the entry's note states.",
-        "low": "The report rests on a secondary statement or on an inference about what a witness reads. No packaged entry is low; the level exists so contributed entries can be marked honestly.",
-    },
-    "sources": [
-        {
-            "id": "skeat-1900-text",
-            "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900: text, textual footnotes, and Introduction § 4. Read from Project Gutenberg #22120 via GITenberg, file 22120-8.txt (ISO-8859-1) at commit 1e7f4c2ef672531d0676159202f2f9e2520e174c, retrieved 2026-12-01. Quotes keep the transcription's markup: _x_ is italic.",
-            "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120",
-            "sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+def main(argv):
+    vol4, vol5, riv, corpus_path, out = argv
+    v4_text, v5_text, riv_text = (
+        verified_text(role, path, digest, encoding)
+        for (role, digest, encoding), path in zip(PINS, (vol4, vol5, riv), strict=True)
+    )
+    V4 = squash(v4_text)
+    V5 = squash(v5_text)
+    RIV = riverside_rows(riv_text)
+    CORPUS = {}
+    for row in read(corpus_path).splitlines():
+        if row.startswith("#") or "\t" not in row:
+            continue
+        ref, text = row.split("\t", 1)
+        CORPUS[ref] = text
+
+    entries = []
+    for n, lemma, riv_read, foot, readings, conf, note, emend, v5 in UNITS:
+        ref = f"GP.{n}"
+        line = CORPUS[ref]
+        hits = len(re.findall(rf"(?<![\w-]){re.escape(lemma)}(?![\w-])", line, re.I))
+        assert hits >= 1, (ref, lemma, line)
+        if hits > 1:
+            assert conf != "high", (ref, lemma, "ambiguous lemma must not be high")
+        assert squash(foot) in V4, (ref, foot)
+        rline = RIV[n]
+        assert re.search(rf"(?<![\w-]){re.escape(riv_read)}(?![\w-])", rline, re.I), (
+            ref,
+            riv_read,
+            rline,
+        )
+        slug = re.sub(r"[^a-z]+", "-", lemma.lower()).strip("-")
+        entry = {
+            "id": f"{ref}-{slug}",
+            "ref": ref,
+            "lemma": lemma,
+            "readings": readings,
+            "editions": [
+                {
+                    "witness": "Skeat",
+                    "reading": lemma,
+                    "line": line,
+                    "emendation": emend,
+                    "source_id": "skeat-1900-text",
+                    "locator": f"A {n}",
+                },
+                {
+                    "witness": "Riverside",
+                    "reading": riv_read,
+                    "line": rline,
+                    "emendation": False,
+                    "source_id": "riverside-1987-via-harvard",
+                    "locator": f"Fragment I, General Prologue, l. {n}",
+                },
+            ],
+            "evidence": [
+                {
+                    "source_id": "skeat-1900-text",
+                    "locator": f"textual footnote to A {n}",
+                    "quote": foot,
+                }
+            ],
+            "confidence": conf,
+            "note": note,
+        }
+        if v5:
+            assert squash(v5[1]) in V5, (ref, v5)
+            entry["evidence"].append(
+                {"source_id": "skeat-1900-notes", "locator": v5[0], "quote": v5[1]}
+            )
+        if n == 8:
+            q = (
+                "Thus, in A 8, the grammar and scansion require _half-e_, not _half_; though, curiously "
+                "enough, this correct form appears in Hl. only, among all the seven MSS."
+            )
+            assert q in V4
+            entry["evidence"].append(
+                {
+                    "source_id": "skeat-1900-text",
+                    "locator": "Introduction, § 4, p. xviii",
+                    "quote": q,
+                }
+            )
+        entries.append(entry)
+
+    data = {
+        "schema": "chaucer.variants/1",
+        "corpus_id": "chaucer-gp-skeat",
+        "corpus_edition": "Skeat",
+        "confidence_levels": {
+            "high": "Every reading, witness and edition line is quoted verbatim from a pinned, checksummed copy of the cited source, and the footnote's scope in the line is unambiguous.",
+            "medium": "Every reading is quoted verbatim, but tying the footnote to one word or phrase of the line takes an inference, which the entry's note states.",
+            "low": "The report rests on a secondary statement or on an inference about what a witness reads. No packaged entry is low; the level exists so contributed entries can be marked honestly.",
         },
-        {
-            "id": "skeat-1900-notes",
-            "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900. Read from Project Gutenberg #43016 via GITenberg, file 43016-8.txt (ISO-8859-1) at commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, retrieved 2026-12-01. Quotes keep the transcription's markup.",
-            "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-5--of-7----Notes-to-the-Canterbury-Tales_43016",
-            "sha256": "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab",
-        },
-        {
-            "id": "riverside-1987-via-harvard",
-            "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue (Fragment I). Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which states 'The Middle English text is from Larry D. Benson., Gen. ed., The Riverside Chaucer, Houghton-Mifflin Company'; Internet Archive capture 20241231204147, retrieved 2026-12-01. Not collated against the printed volume.",
-            "url": "https://web.archive.org/web/20241231204147/https://chaucer.fas.harvard.edu/pages/general-prologue-0",
-            "sha256": "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774",
-        },
-    ],
-    "witnesses": [
-        {
-            "siglum": "E",
-            "aliases": ["El"],
-            "kind": "manuscript",
-            "label": "Ellesmere MS. (Skeat's no. 40; the base of his text)",
-            "source_id": "skeat-1900-text",
-            "locator": "Introduction, list of MSS. no. 40, and § 4",
-        },
-        {
-            "siglum": "Hn",
-            "aliases": ["Hg"],
-            "kind": "manuscript",
-            "label": "Hengwrt MS. no. 154 (Skeat's no. 41)",
-            "source_id": "skeat-1900-text",
-            "locator": "Introduction, list of MSS. no. 41, and § 4",
-        },
-        {
-            "siglum": "Cm",
-            "kind": "manuscript",
-            "label": "Cambridge University Library MS. Gg. 4. 27 (Skeat's no. 28)",
-            "source_id": "skeat-1900-text",
-            "locator": "Introduction, list of MSS. no. 28, and § 4",
-        },
-        {
-            "siglum": "Cp",
-            "kind": "manuscript",
-            "label": "Corpus Christi College, Oxford, MS. 198 (Skeat's no. 24)",
-            "source_id": "skeat-1900-text",
-            "locator": "Introduction, list of MSS. no. 24, and § 4",
-        },
-        {
-            "siglum": "Pt",
-            "kind": "manuscript",
-            "label": "Petworth MS. (Skeat's no. 42)",
-            "source_id": "skeat-1900-text",
-            "locator": "Introduction, list of MSS. no. 42, and § 4",
-        },
-        {
-            "siglum": "Ln",
-            "kind": "manuscript",
-            "label": "Lansdowne MS. 851 (Skeat's no. 10)",
-            "source_id": "skeat-1900-text",
-            "locator": "Introduction, list of MSS. no. 10, and § 4",
-        },
-        {
-            "siglum": "Hl",
-            "kind": "manuscript",
-            "label": "Harleian MS. 7334 (Skeat's no. 1)",
-            "source_id": "skeat-1900-text",
-            "locator": "Introduction, list of MSS. no. 1, and § 4",
-        },
-        {
-            "siglum": "rest",
-            "kind": "manuscript-group",
-            "label": "Skeat's 'rest': the other manuscripts he collated for the line, which he does not name (not always all seven, since some have gaps)",
-            "source_id": "skeat-1900-text",
-            "locator": "Introduction, § 4",
-        },
-        {
-            "siglum": "Skeat",
-            "kind": "edition",
-            "label": "Skeat's text (1900), the committed corpus",
-            "source_id": "skeat-1900-text",
-            "locator": "text",
-        },
-        {
-            "siglum": "Riverside",
-            "kind": "edition",
-            "label": "The Riverside Chaucer (Benson, 1987)",
-            "source_id": "riverside-1987-via-harvard",
-            "locator": "Fragment I",
-        },
-    ],
-    "entries": entries,
-}
-with open(out, "w", encoding="utf-8") as fh:
-    json.dump(data, fh, indent=2, ensure_ascii=False)
-    fh.write("\n")
-print(
-    len(entries),
-    {c: sum(1 for e in entries if e["confidence"] == c) for c in ("high", "medium", "low")},
-)
+        "sources": [
+            {
+                "id": "skeat-1900-text",
+                "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900: text, textual footnotes, and Introduction § 4. Read from Project Gutenberg #22120 via GITenberg, file 22120-8.txt (ISO-8859-1) at commit 1e7f4c2ef672531d0676159202f2f9e2520e174c, retrieved 2026-12-01. Quotes keep the transcription's markup: _x_ is italic.",
+                "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-4--of-7----The-Canterbury-Tales_22120",
+                "sha256": "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db",
+            },
+            {
+                "id": "skeat-1900-notes",
+                "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900. Read from Project Gutenberg #43016 via GITenberg, file 43016-8.txt (ISO-8859-1) at commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, retrieved 2026-12-01. Quotes keep the transcription's markup.",
+                "url": "https://github.com/GITenberg/Chaucer-s-Works-Volume-5--of-7----Notes-to-the-Canterbury-Tales_43016",
+                "sha256": "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab",
+            },
+            {
+                "id": "riverside-1987-via-harvard",
+                "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue (Fragment I). Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which states 'The Middle English text is from Larry D. Benson., Gen. ed., The Riverside Chaucer, Houghton-Mifflin Company'; Internet Archive capture 20241231204147, retrieved 2026-12-01. Not collated against the printed volume.",
+                "url": "https://web.archive.org/web/20241231204147/https://chaucer.fas.harvard.edu/pages/general-prologue-0",
+                "sha256": "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774",
+            },
+        ],
+        "witnesses": [
+            {
+                "siglum": "E",
+                "aliases": ["El"],
+                "kind": "manuscript",
+                "label": "Ellesmere MS. (Skeat's no. 40; the base of his text)",
+                "source_id": "skeat-1900-text",
+                "locator": "Introduction, list of MSS. no. 40, and § 4",
+            },
+            {
+                "siglum": "Hn",
+                "aliases": ["Hg"],
+                "kind": "manuscript",
+                "label": "Hengwrt MS. no. 154 (Skeat's no. 41)",
+                "source_id": "skeat-1900-text",
+                "locator": "Introduction, list of MSS. no. 41, and § 4",
+            },
+            {
+                "siglum": "Cm",
+                "kind": "manuscript",
+                "label": "Cambridge University Library MS. Gg. 4. 27 (Skeat's no. 28)",
+                "source_id": "skeat-1900-text",
+                "locator": "Introduction, list of MSS. no. 28, and § 4",
+            },
+            {
+                "siglum": "Cp",
+                "kind": "manuscript",
+                "label": "Corpus Christi College, Oxford, MS. 198 (Skeat's no. 24)",
+                "source_id": "skeat-1900-text",
+                "locator": "Introduction, list of MSS. no. 24, and § 4",
+            },
+            {
+                "siglum": "Pt",
+                "kind": "manuscript",
+                "label": "Petworth MS. (Skeat's no. 42)",
+                "source_id": "skeat-1900-text",
+                "locator": "Introduction, list of MSS. no. 42, and § 4",
+            },
+            {
+                "siglum": "Ln",
+                "kind": "manuscript",
+                "label": "Lansdowne MS. 851 (Skeat's no. 10)",
+                "source_id": "skeat-1900-text",
+                "locator": "Introduction, list of MSS. no. 10, and § 4",
+            },
+            {
+                "siglum": "Hl",
+                "kind": "manuscript",
+                "label": "Harleian MS. 7334 (Skeat's no. 1)",
+                "source_id": "skeat-1900-text",
+                "locator": "Introduction, list of MSS. no. 1, and § 4",
+            },
+            {
+                "siglum": "rest",
+                "kind": "manuscript-group",
+                "label": "Skeat's 'rest': the other manuscripts he collated for the line, which he does not name (not always all seven, since some have gaps)",
+                "source_id": "skeat-1900-text",
+                "locator": "Introduction, § 4",
+            },
+            {
+                "siglum": "Skeat",
+                "kind": "edition",
+                "label": "Skeat's text (1900), the committed corpus",
+                "source_id": "skeat-1900-text",
+                "locator": "text",
+            },
+            {
+                "siglum": "Riverside",
+                "kind": "edition",
+                "label": "The Riverside Chaucer (Benson, 1987)",
+                "source_id": "riverside-1987-via-harvard",
+                "locator": "Fragment I",
+            },
+        ],
+        "entries": entries,
+    }
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+    print(
+        len(entries),
+        {c: sum(1 for e in entries if e["confidence"] == c) for c in ("high", "medium", "low")},
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:6]))

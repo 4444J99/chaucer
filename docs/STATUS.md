@@ -44,22 +44,22 @@ Lines and pass counts are verse only. 1,940 prose lines are in the corpus but no
 | Text | `broken_backed` | `elision` | `final_e` | `headless` | `irregular` | `lexicon` | `variant` |
 |------|-----:|-----:|-----:|-----:|-----:|-----:|-----:|
 | The General Prologue | 0 | 68 | 69 | 2 | 4 | 34 | 3 |
-| The Knight's Tale | 2 | 180 | 209 | 3 | 27 | 135 | 0 |
-| The Miller's Prologue and Tale | 0 | 39 | 82 | 0 | 5 | 34 | 0 |
-| The Reeve's Prologue and Tale | 0 | 29 | 44 | 0 | 6 | 37 | 0 |
+| The Knight's Tale | 2 | 181 | 209 | 3 | 27 | 134 | 0 |
+| The Miller's Prologue and Tale | 0 | 39 | 83 | 0 | 5 | 33 | 0 |
+| The Reeve's Prologue and Tale | 0 | 29 | 45 | 0 | 6 | 36 | 0 |
 | The Cook's Prologue and Tale | 0 | 7 | 10 | 0 | 1 | 7 | 0 |
-| The Man of Law's Introduction, Prologue, Tale and Epilogue | 0 | 91 | 138 | 0 | 5 | 100 | 1 |
-| The Wife of Bath's Prologue and Tale | 1 | 95 | 207 | 1 | 17 | 71 | 0 |
+| The Man of Law's Introduction, Prologue, Tale and Epilogue | 0 | 92 | 138 | 0 | 5 | 99 | 1 |
+| The Wife of Bath's Prologue and Tale | 1 | 96 | 209 | 1 | 17 | 68 | 0 |
 | The Friar's Prologue and Tale | 0 | 26 | 59 | 0 | 6 | 26 | 1 |
 | The Summoner's Prologue and Tale | 0 | 47 | 87 | 1 | 6 | 24 | 0 |
 | The Clerk's Prologue, Tale and Envoy | 1 | 56 | 108 | 0 | 3 | 37 | 0 |
-| The Merchant's Prologue, Tale and Epilogue | 1 | 117 | 146 | 2 | 26 | 69 | 0 |
+| The Merchant's Prologue, Tale and Epilogue | 1 | 117 | 147 | 2 | 26 | 68 | 0 |
 | The Squire's Prologue and Tale | 0 | 60 | 74 | 0 | 7 | 35 | 0 |
 | The Franklin's Prologue and Tale | 0 | 82 | 146 | 0 | 9 | 74 | 0 |
 | The Physician's Tale | 0 | 19 | 19 | 0 | 2 | 14 | 0 |
 | The Pardoner's Introduction, Prologue and Tale | 0 | 68 | 67 | 1 | 12 | 38 | 0 |
 | The Shipman's Tale | 0 | 25 | 40 | 0 | 4 | 34 | 0 |
-| The Prioress's Prologue and Tale | 0 | 14 | 14 | 0 | 3 | 16 | 0 |
+| The Prioress's Prologue and Tale | 0 | 15 | 14 | 0 | 3 | 15 | 0 |
 | The Prologue to Sir Thopas and Sir Thopas | 0 | 10 | 12 | 0 | 6 | 12 | 0 |
 | The Prologue to Melibee and the Tale of Melibee | 0 | 5 | 0 | 0 | 0 | 2 | 0 |
 | The Monk's Prologue and Tale | 0 | 66 | 63 | 0 | 8 | 59 | 0 |

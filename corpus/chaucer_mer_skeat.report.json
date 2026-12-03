@@ -133,7 +133,7 @@
       ]
     },
     "final_e": {
-      "count": 146,
+      "count": 147,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -233,6 +233,7 @@
         "MerT.2044",
         "MerT.2051",
         "MerT.2067",
+        "MerT.2069",
         "MerT.2076",
         "MerT.2085",
         "MerT.2088",
@@ -328,7 +329,7 @@
       ]
     },
     "lexicon": {
-      "count": 69,
+      "count": 68,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -377,7 +378,6 @@
         "MerT.1969",
         "MerT.2025",
         "MerT.2061",
-        "MerT.2069",
         "MerT.2084",
         "MerT.2086",
         "MerT.2093",
@@ -12421,20 +12421,18 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'Ianuarie': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "leave the final -e of 'Ianuarie' unsounded"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "lexicon",
+            "cause": "final_e",
             "delta": -1,
-            "detail": "'Ianuarie': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
+            "detail": "leave the final -e of 'Ianuarie' unsounded",
+            "kind": "unsound_final_e",
             "word": "Ianuarie",
             "word_index": 3
           }

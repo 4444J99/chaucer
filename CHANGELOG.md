@@ -14,6 +14,26 @@ reconstruction.
 
 ### Added
 
+- A daily reconstruction's `full_schedule.served_by_composer` now says whether the scheduled
+  slot's teller is one the composer serves (it used to say whether the scheduled slot was the
+  one picked), so saved output for some dates changes from `false` to `true`. Filtered collation
+  reports recount each witness's line total, and the site check catches `URL(` and `@IMPORT`
+  in any letter case. Holding Enter or Space on the reader's word-panel Close button no longer
+  makes the panel flicker.
+- The validator's corpus baseline for sounded -e per line now counts line-final -e as the
+  passage measurement does (GP: 0.8419, was 0.3488), so the two figures are comparable; the
+  report calls the rate "sounded or line-final -e per line".
+- Failure diagnosis no longer credits reading Skeat's initial I as J (MLT.409 `Ioye`) with fixing
+  a line when it restores the elided -e before it; filtered collation reports recount which
+  witness the corpus follows.
+- A `--lexicon` pronunciation is used for a word with no vowel letters, and the collation
+  rebuilds GP.603's Hengwrt line from its own omission only (it now scans).
+- The reader's arrow keys keep moving between words while the word panel is open, and the site
+  check accepts `data:` URLs in linked stylesheets.
+- Commands and generated pages now reject colliding outputs and conflicting selectors, preserve
+  filtered and excerpted scholarly data, measure final -e and reconstruction support accurately,
+  handle short/prose/custom inputs, and enforce the static site's offline guarantee in linked
+  scripts and styles; the variants rebuild also verifies every pinned input checksum.
 - The pronunciation conflict audit (#137) adds the cited rule `rhyme_stress`: a rhyme word
   whose partner rhymes only with the stress on its last full syllable (`trewely` / `I`, `Arcite`
   / `lyte`, `assent` / `Iugement`) is transcribed that way. Tales rhyme conflicts fall from 1425

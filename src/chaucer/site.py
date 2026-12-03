@@ -103,7 +103,7 @@ OTHER_SOURCES = {
 _NETWORK_SCHEME = re.compile(r"^\s*(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)")
 _SCRIPT_NETWORK = re.compile(
     r"\bfetch\s*\(|XMLHttpRequest|\bWebSocket\b|\bEventSource\b|sendBeacon|importScripts"
-    r"|\bimport\s*\(|@import|url\(\s*['\"]?\s*(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)(?!\s*data:)"
+    r"|\bimport\s*\(|(?i:@import)|(?i:url)\(\s*['\"]?\s*(?!(?i:data):)(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)"
 )
 _URL_ATTRS = {"href", "src", "action", "data", "poster", "formaction", "cite", "background"}
 
@@ -901,12 +901,14 @@ def build(root: Path | str = ".") -> dict[str, bytes]:
 
     # Pages rendered here from the data.
     lines = line_index(root, chosen)
-    files["sources/index.html"] = render_sources(sources_mod.load_sources_data(), lines).encode(
-        "utf-8"
-    )
-    files["variants/index.html"] = render_variants(variants_mod.load_variants(), lines).encode(
-        "utf-8"
-    )
+    sources_path = root / "src/chaucer/data/sources_analogues.json"
+    variants_path = root / "src/chaucer/data/variants.json"
+    files["sources/index.html"] = render_sources(
+        sources_mod.load_sources_data(path=sources_path if sources_path.is_file() else None), lines
+    ).encode("utf-8")
+    files["variants/index.html"] = render_variants(
+        variants_mod.load_variants(variants_path if variants_path.is_file() else None), lines
+    ).encode("utf-8")
     status_md = root / "docs" / "STATUS.md"
     if not status_md.is_file():
         raise SiteError(f"missing {status_md}; run chaucer status -o docs/STATUS.md")
@@ -1232,6 +1234,14 @@ def check(site: Path | str) -> CheckResult:
     edges: dict[str, set[str]] = {name: set() for name in all_files}
     known = set(all_files)
     links = 0
+    for name in all_files:
+        if name.endswith((".js", ".css")):
+            text = (site / name).read_text("utf-8")
+            if match := _SCRIPT_NETWORK.search(text):
+                line = text[: match.start()].count("\n") + 1
+                problems.append(
+                    f"{name}:{line}: script or style may load from the network ({match.group(0)!r})"
+                )
     for name, c in pages.items():
         here = PurePosixPath(name).parent
         for tag, attr, value, line in c.urls:

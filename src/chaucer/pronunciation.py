@@ -1093,11 +1093,13 @@ def trace_word(word: str, lexicon: Lexicon | None = None) -> WordTrace:
     entry = lex.get(norm)
     units = tokenize(norm)
     syllables = syllabify(units)
-    if not syllables:
-        return WordTrace(norm, phon.ipa, (), None, phon.from_lexicon, True)
+    # An explicit lexicon pronunciation wins even for a spelling with no vowel (a numeral or an
+    # abbreviation), which the rules alone cannot read.
     if entry is not None and entry.ipa is not None:
         variant = entry is SPELLING_VARIANTS.get(norm)
         return WordTrace(norm, phon.ipa, (), None, True, False, variant)
+    if not syllables:
+        return WordTrace(norm, phon.ipa, (), None, phon.from_lexicon, True)
     assign_stress(syllables)
     multi = len(syllables) > 1
     syl_of: dict[int, Syllable] = {}

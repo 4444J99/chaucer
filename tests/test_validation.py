@@ -54,6 +54,33 @@ def test_report_shape_and_no_combined_score():
         assert c["corpus_baseline"]
 
 
+def test_line_final_e_counts_as_sounded_in_measurement():
+    report = validation.validate_passage(_passage("sote", "rote"), _profile())
+    final_e = _criteria(report)["final_e"]
+    assert final_e["measured"]["sounded_e_per_line"] == 1.0
+
+
+def test_corpus_baseline_counts_line_final_e_the_same_way():
+    """The measured rate and its corpus baseline must use one definition of a sounded -e."""
+    corpus = _passage(
+        "Whan that Aprille with his shoures sote", "The droghte of Marche hath perced to the rote"
+    )
+    profile = validation.profile_corpus(corpus)
+    measured = validation.validate_passage(corpus, profile)
+    final_e = _criteria(measured)["final_e"]
+    assert final_e["measured"]["sounded_e_per_line"] == round(profile.sounded_e_per_line, 4)
+    assert final_e["measured"]["status_counts"]["line_end"] == 2
+
+
+def test_documented_baselines_match_the_general_prologue_profile():
+    """The hand-written figures for the final -e baseline must be what the tool computes."""
+    rate = f"{round(_profile().sounded_e_per_line, 4)}"
+    methods = (ROOT / "docs" / "validation-methods.md").read_text("utf-8")
+    assert f"(corpus: {rate})" in " ".join(methods.split())
+    readme = (ROOT / "README.md").read_text("utf-8")
+    assert f"| {rate} sounded or line-final -e per line |" in readme
+
+
 def test_verbatim_corpus_lines_are_flagged():
     report = validation.validate_passage(
         _passage("Whan that Aprille with his shoures sote", "A line of my owene making here"),
