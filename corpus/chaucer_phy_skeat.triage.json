@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 55,
-    "passed": 231,
+    "failed": 54,
+    "passed": 232,
     "total": 286
   },
   "candidates": [
@@ -147,18 +147,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "thanne"
-    },
-    {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.61",
-        "PhyT.82"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "vertu"
     },
     {
       "broken": 0,
@@ -456,9 +444,20 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "historial"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.45"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "humilitee"
     }
   ],
-  "candidates_considered": 147,
+  "candidates_considered": 144,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_phy_skeat.txt"

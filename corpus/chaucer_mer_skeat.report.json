@@ -43,7 +43,6 @@
         "MerT.1580",
         "MerT.1582",
         "MerT.1584",
-        "MerT.1597",
         "MerT.1600",
         "MerT.1640",
         "MerT.1645",
@@ -103,6 +102,7 @@
         "MerT.2182",
         "MerT.2186",
         "MerT.2206",
+        "MerT.2214",
         "MerT.2217",
         "MerT.2218",
         "MerT.2228",
@@ -133,7 +133,7 @@
       ]
     },
     "final_e": {
-      "count": 152,
+      "count": 146,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -142,7 +142,6 @@
         "MerP.1227",
         "MerP.1237",
         "MerP.1239",
-        "MerP.1243",
         "MerT.1254",
         "MerT.1266",
         "MerT.1276",
@@ -150,7 +149,6 @@
         "MerT.1292",
         "MerT.1293",
         "MerT.1298",
-        "MerT.1299",
         "MerT.1303",
         "MerT.1309",
         "MerT.1327",
@@ -174,8 +172,6 @@
         "MerT.1465",
         "MerT.1471",
         "MerT.1482",
-        "MerT.1488",
-        "MerT.1490",
         "MerT.1492",
         "MerT.1498",
         "MerT.1500",
@@ -217,7 +213,6 @@
         "MerT.1830",
         "MerT.1833",
         "MerT.1838",
-        "MerT.1840",
         "MerT.1841",
         "MerT.1862",
         "MerT.1870",
@@ -258,7 +253,6 @@
         "MerT.2234",
         "MerT.2239",
         "MerT.2251",
-        "MerT.2256",
         "MerT.2272",
         "MerT.2286",
         "MerT.2288",
@@ -301,7 +295,7 @@
       ]
     },
     "irregular": {
-      "count": 27,
+      "count": 26,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -327,7 +321,6 @@
         "MerT.2118",
         "MerT.2134",
         "MerT.2156",
-        "MerT.2214",
         "MerT.2294",
         "MerT.2296",
         "MerT.2412",
@@ -335,7 +328,7 @@
       ]
     },
     "lexicon": {
-      "count": 74,
+      "count": 69,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -343,12 +336,10 @@
         "MerT.1270",
         "MerT.1273",
         "MerT.1279",
-        "MerT.1283",
         "MerT.1284",
         "MerT.1286",
         "MerT.1295",
         "MerT.1314",
-        "MerT.1322",
         "MerT.1337",
         "MerT.1362",
         "MerT.1366",
@@ -360,11 +351,9 @@
         "MerT.1476",
         "MerT.1477",
         "MerT.1478",
-        "MerT.1495",
         "MerT.1496",
         "MerT.1497",
         "MerT.1511",
-        "MerT.1516",
         "MerT.1519",
         "MerT.1568",
         "MerT.1589",
@@ -377,7 +366,6 @@
         "MerT.1784",
         "MerT.1788",
         "MerT.1789",
-        "MerT.1790",
         "MerT.1848",
         "MerT.1859",
         "MerT.1867",
@@ -779,33 +767,11 @@
       "text": "Ful hertely I pray yow telle us part.'"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerP.1243",
-      "syllables": 12,
+      "syllables": 11,
       "text": "'Gladly,' quod he, 'but of myn owene sore,"
     },
     {
@@ -1363,33 +1329,11 @@
       "text": "In libertee, and under non areste,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1283",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Ther-as a wedded man in his estaat"
     },
     {
@@ -1672,33 +1616,11 @@
       "text": "A trewe servant dooth more diligence,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'kepe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'kepe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "kepe",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1299",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Thy good to kepe, than thyn owene wyf."
     },
     {
@@ -1972,33 +1894,11 @@
       "text": "He liveth helplees and al desolat,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1322",
-      "syllables": 11,
+      "syllables": 10,
       "text": "I speke of folk in seculer estaat."
     },
     {
@@ -4305,33 +4205,11 @@
       "text": "But though that Salomon spak swich a word,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1488",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Myn owene dere brother and my lord,"
     },
     {
@@ -4343,33 +4221,11 @@
       "text": "So wisly god my soule bringe at reste,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1490",
-      "syllables": 12,
+      "syllables": 11,
       "text": "I hold your owene conseil is the beste."
     },
     {
@@ -4425,33 +4281,11 @@
       "text": "I have stonden in ful greet degree"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1495",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Abouten lordes of ful heigh estaat;"
     },
     {
@@ -4776,34 +4610,11 @@
       "text": "To take a yong wyf; by my fader kin,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioly",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1516",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Your herte hangeth on a Ioly pin."
     },
     {
@@ -6050,31 +5861,11 @@
       "text": "And leet alle othere from his herte goon,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'owene'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'owene'",
-            "kind": "syncope",
-            "word": "owene",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1597",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And chees hir of his owene auctoritee;"
     },
     {
@@ -8732,34 +8523,11 @@
       "text": "Of mariage, see how thy Damian,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'squyer': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'squyer': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "squyer",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1790",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Thyn owene squyer and thy borne man,"
     },
     {
@@ -9526,33 +9294,11 @@
       "text": "A man may do no sinne with his wyf,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1840",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Ne hurte him-selven with his owene knyf;"
     },
     {
@@ -14796,21 +14542,42 @@
     },
     {
       "cause": {
-        "alternatives": [],
-        "cause": "irregular",
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
         "evidence": [
-          "14 syllables; no set of up to 3 single-syllable repairs scans"
+          "'Ianuarie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+          "leave the final -e of 'owene' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'Ianuarie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "Ianuarie",
+            "word_index": 3
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 5
+          }
+        ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "14 syllables; pentameter needs 10 or feminine 11"
+        "13 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MerT.2214",
-      "syllables": 14,
+      "syllables": 13,
       "text": "Wel bet than Ianuarie, hir owene make."
     },
     {
@@ -15497,33 +15264,11 @@
       "text": "By-cause, allas! that he is blind and old,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.2256",
-      "syllables": 11,
+      "syllables": 10,
       "text": "His owene man shal make him cokewold;"
     },
     {
@@ -18403,23 +18148,23 @@
   ],
   "parts": [
     {
-      "failed": 6,
+      "failed": 5,
       "first": "MerP.1213",
       "form": "heroic_couplet",
       "last": "MerP.1244",
       "part": "MerP",
-      "pass_rate": 0.8125,
-      "passed": 26,
+      "pass_rate": 0.8438,
+      "passed": 27,
       "total": 32
     },
     {
-      "failed": 360,
+      "failed": 349,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.6934,
-      "passed": 814,
+      "pass_rate": 0.7027,
+      "passed": 825,
       "total": 1174
     },
     {
@@ -18439,13 +18184,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 373,
-    "failed_excluding_recognised": 370,
-    "pass_rate": 0.6963,
-    "passed": 855,
+    "failed": 361,
+    "failed_excluding_recognised": 358,
+    "pass_rate": 0.706,
+    "passed": 867,
     "recognised": 3,
     "total": 1228,
-    "valid": 858,
-    "valid_rate": 0.6987
+    "valid": 870,
+    "valid_rate": 0.7085
   }
 }

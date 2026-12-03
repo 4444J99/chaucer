@@ -66,7 +66,7 @@
       ]
     },
     "final_e": {
-      "count": 48,
+      "count": 47,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -105,7 +105,6 @@
         "SNT.366",
         "SNT.379",
         "SNT.382",
-        "SNT.383",
         "SNT.395",
         "SNT.412",
         "SNT.417",
@@ -140,7 +139,7 @@
       ]
     },
     "lexicon": {
-      "count": 45,
+      "count": 44,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -156,7 +155,6 @@
         "SNT.191",
         "SNT.193",
         "SNT.194",
-        "SNT.196",
         "SNT.198",
         "SNT.208",
         "SNT.235",
@@ -3448,37 +3446,14 @@
       "text": "Lo, lyk a bisy bee, with-outen gyle,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Cecile': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Cecile': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Cecile",
-            "word_index": 6
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNT.196",
       "stanza": 11,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thee serveth ay thyn owene thral Cecile!"
     },
     {
@@ -5726,13 +5701,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
+        "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'lese' unsounded",
-          "leave the final -e of 'owene' unsounded"
+          "leave the final -e of 'lese' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -5743,14 +5715,6 @@
             "kind": "unsound_final_e",
             "word": "lese",
             "word_index": 3
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 5
           }
         ]
       },
@@ -5758,12 +5722,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "SNT.321",
       "stanza": 29,
       "stanza_line": 6,
-      "syllables": 13,
+      "syllables": 12,
       "text": "This lyf to lese, myn owene dere brother,"
     },
     {
@@ -6754,36 +6718,14 @@
       "text": "Cecile hem seyde with a ful sobre chere,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNT.383",
       "stanza": 38,
       "stanza_line": 5,
-      "syllables": 12,
+      "syllables": 11,
       "text": "'Now, Cristes owene knightes leve and dere,"
     },
     {
@@ -9594,13 +9536,13 @@
       "total": 119
     },
     {
-      "failed": 115,
+      "failed": 113,
       "first": "SNT.120",
       "form": "rhyme_royal",
       "last": "SNT.553",
       "part": "SNT",
-      "pass_rate": 0.735,
-      "passed": 319,
+      "pass_rate": 0.7396,
+      "passed": 321,
       "stanzas": 62,
       "stanzas_all_pass": 9,
       "total": 434
@@ -9612,13 +9554,13 @@
     "sha256": "524197ea794af7da989d06eae7882ab134b5702d17907b6bfd58d90f1a6c99b5"
   },
   "summary": {
-    "failed": 151,
-    "failed_excluding_recognised": 151,
-    "pass_rate": 0.7269,
-    "passed": 402,
+    "failed": 149,
+    "failed_excluding_recognised": 149,
+    "pass_rate": 0.7306,
+    "passed": 404,
     "recognised": 0,
     "total": 553,
-    "valid": 402,
-    "valid_rate": 0.7269
+    "valid": 404,
+    "valid_rate": 0.7306
   }
 }

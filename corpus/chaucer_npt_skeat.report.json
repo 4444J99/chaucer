@@ -76,7 +76,7 @@
       ]
     },
     "final_e": {
-      "count": 77,
+      "count": 76,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -108,7 +108,6 @@
         "NPT.4126",
         "NPT.4132",
         "NPT.4135",
-        "NPT.4144",
         "NPT.4147",
         "NPT.4151",
         "NPT.4152",
@@ -185,11 +184,10 @@
       ]
     },
     "lexicon": {
-      "count": 49,
+      "count": 48,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "NPP.3965",
         "NPP.3982",
         "NPP.3991",
         "NPP.4000",
@@ -386,31 +384,11 @@
       "text": "And the contrarie is Ioie and greet solas,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPP.3965",
-      "syllables": 11,
+      "syllables": 10,
       "text": "As whan a man hath been in povre estaat,"
     },
     {
@@ -3204,33 +3182,11 @@
       "text": "To purgen yow binethe, and eek above."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4144",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Forget not this, for goddes owene love!"
     },
     {
@@ -10136,23 +10092,23 @@
   ],
   "parts": [
     {
-      "failed": 20,
+      "failed": 19,
       "first": "NPP.3957",
       "form": "heroic_couplet",
       "last": "NPP.4010",
       "part": "NPP",
-      "pass_rate": 0.6296,
-      "passed": 34,
+      "pass_rate": 0.6481,
+      "passed": 35,
       "total": 54
     },
     {
-      "failed": 177,
+      "failed": 176,
       "first": "NPT.4011",
       "form": "heroic_couplet",
       "last": "NPT.4636",
       "part": "NPT",
-      "pass_rate": 0.7173,
-      "passed": 449,
+      "pass_rate": 0.7188,
+      "passed": 450,
       "total": 626
     },
     {
@@ -10172,13 +10128,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 200,
-    "failed_excluding_recognised": 200,
-    "pass_rate": 0.7126,
-    "passed": 496,
+    "failed": 198,
+    "failed_excluding_recognised": 198,
+    "pass_rate": 0.7155,
+    "passed": 498,
     "recognised": 0,
     "total": 696,
-    "valid": 496,
-    "valid_rate": 0.7126
+    "valid": 498,
+    "valid_rate": 0.7155
   }
 }
