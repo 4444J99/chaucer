@@ -381,3 +381,25 @@ def test_filtered_report_recounts_agreement_for_partial_and_empty_selections(rep
     assert empty["units"] == [] and empty["lines"] == []
     assert empty["summary"]["corpus_agrees"] == {c.E: 0, c.HG: 0, c.NEITHER: 0}
     assert empty["summary"]["by_kind"] == dict.fromkeys(c.KIND_LABELS, 0)
+    assert (empty["summary"][c.E], empty["summary"][c.HG]) == (0, 0)
+
+
+def test_filtered_report_counts_each_witness_over_the_retained_lines_only(report):
+    full = report["summary"]
+    assert c.filtered(report, [u["id"] for u in report["units"]]) is report
+    partial = c.filtered(report, c.select(report, kind="line"))
+    for witness in (c.E, c.HG):
+        assert partial["summary"][witness] == sum(
+            x.get(witness) is not None for x in partial["lines"]
+        )
+        assert partial["summary"][witness] < full[witness]
+    # GP.252b/c are in Hg only and GP.637-638 in E only: a selection of those lines counts so.
+    ids = [
+        u
+        for line in report["lines"]
+        if line["ref"] in ("GP.252b", "GP.252c")
+        for u in line["units"]
+    ]
+    only_hg = c.filtered(report, ids)
+    assert only_hg["summary"][c.E] == 0
+    assert only_hg["summary"][c.HG] == only_hg["summary"]["lines"] > 0

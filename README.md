@@ -2237,6 +2237,16 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-03 a third round on #126 fixed the findings of CodeRabbit's review of #130 (a
+duplicate of #126 opened for #128) that still applied to #126's head: a filtered collation
+recounts each witness's line total (`summary.E`, `summary.Hg`) over the retained lines, so an
+empty selection reports 0 and a selection of GP.252b/c counts no Ellesmere lines; and the site
+check matches CSS `URL(` and `@IMPORT` in any letter case, still exempting `data:` URLs in any
+case. The other #130 findings (Enter and Space on the panel's Close button, the initial-J
+adjustment on the glide repair, the lowercase-only `data:` exemption, the served-teller test)
+were already fixed or tested on #126. Ran `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
 On 2026-12-02 a Claude cloud worker fixed, on #126's branch (Codex's fix for #118), the
 findings of Codex's and CodeRabbit's reviews of that PR: `profile_corpus` counts line-final -e in
 the corpus baseline of sounded -e per line, as the passage measurement does (GP baseline 0.8442);
