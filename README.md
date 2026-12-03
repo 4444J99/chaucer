@@ -2233,11 +2233,9 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
-On 2026-12-02 the planning pass for issue #125 checked every open issue and the titles of the last
-60 merged pull requests against the current documentation, then prepared eight complete,
-non-overlapping `workforce` issue bodies in `.github/workforce-plan-125.md`. Review corrections
-were checked by `tests/test_workforce_plan.py`, and the repository gate passed; this planning-only
-change does not alter generated artefacts.
+On 2026-12-03 the review of the superseded issue #125 planning pass removed its stale queue and
+brittle prose assertions. `tests/test_readme.py` now checks that verification entries do not cite
+removed repository files. The repository gate passed.
 
 On 2026-12-02 the twelve unaddressed Codex findings on merged PRs #76, #77, #82, #98, #99, #115
 and #116 (#119) were checked against main: eleven were fixed with tests (consistency, course,
