@@ -2275,7 +2275,7 @@ rhymes and did not before. A schwa syllable is given full value on both sides of
 lines (was 1425) in 93 classes, each given its causes (`CLASS_AUDIT`, 25 named causes such as
 close/open ē and ō unmarked in spelling, ai/ei, ye "eye" read as the pronoun, composite rhymes
 like Rome / to me, Latin names in -es and -us, French -er) in `corpus/ipa/report.md`. Their
-lines stay listed as conflicts, and no value was guessed. The six `no_rule` tokens (`&c.` five
+lines stay listed as conflicts, and no value was guessed. The six `no_rule` tokens (`&c.` four
 times, `xx`, `vs`) are explained and left unread. `final_e_vs_metre` (2707 lines) is unchanged.
 Tales coverage is 79.68% -> 82.87%. Ran `chaucer regenerate`, then `ruff check .`,
 `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and

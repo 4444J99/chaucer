@@ -806,19 +806,33 @@ RULES: tuple[Rule, ...] = (
     _r(
         "rhyme_stress",
         "stress",
-        "the rhyme word of a verse line whose word stress falls before its last full "
-        "(non-schwa) syllable, when its partner rhymes with it only with that syllable stressed "
-        "(trewely / I, Arcite / lyte, fortune / commune, servyse / aryse)",
-        "stress on the last full syllable, whose vowel then takes its stressed value by the "
-        "vowel rules (an open syllable is long: open_syllable_lengthening, french_u)",
+        "the rhyme word of a verse line whose partner rhymes with it only with the stress "
+        "moved: to its last full (non-schwa) syllable (trewely / I, Arcite / lyte, fortune / "
+        "commune), or to a final syllable the inflexion rule reads as schwa, when that syllable "
+        "is not an inflexion -en, -ed, -eth, -es (assent / Iugement, berd / aferd)",
+        "stress on that syllable, whose vowel then takes its stressed value by the vowel rules "
+        "(an open syllable is long: open_syllable_lengthening, french_u; the e of a promoted "
+        "schwa syllable is [ɛ]); a schwa is promoted on both sides of a pair only when both are "
+        "-ent / -ment",
         [
-            ("tenbrink", "word accent: Romance words and derivative suffixes; accent in rhyme"),
-            ("kokeritz", "stress of French loans"),
-            ("minkova2014", "Romance stress in ME"),
+            (
+                "tenbrink",
+                "word accent: Romance words and derivative suffixes; accent in rhyme "
+                "(topic only; not checked against the printed volume)",
+            ),
+            (
+                "kokeritz",
+                "stress of French loans (topic only; not checked against the printed volume)",
+            ),
+            (
+                "minkova2014",
+                "Romance stress in ME (topic only; not checked against the printed volume)",
+            ),
         ],
         note="the rhyme is the evidence: the rule moves the stress only where the partner "
         "rhymes with the moved stress and not without it; the locators name topics and were "
-        "not checked against the printed volumes",
+        "not checked against the printed volumes, and none of them was checked for the "
+        "promotion of a schwa syllable, which rests on the rhymes alone",
     ),
     _r(
         "monosyllable",
@@ -1232,12 +1246,13 @@ def _rhyme_stress_readings(word: str, lexicon: Lexicon | None) -> list[tuple[str
     before any final -e as schwa and that syllable is not an inflexion (``-en``, ``-ed``,
     ``-eth``, ``-es``), the stress on that syllable with its ``e`` read as a stressed vowel
     (``-ment``, ``-ent``, ``-er``, ``-el``, ``-et``; ``coda`` is that syllable's coda spelling).
-    None for a word with a lexicon pronunciation or of one syllable.
+    None for a word with a lexicon pronunciation or syllable count, or of one syllable.
     """
     lex = effective_lexicon(lexicon)
     norm = normalize(word)
     entry = lex.get(norm)
-    if entry is not None and entry.ipa is not None:
+    if entry is not None and (entry.ipa is not None or entry.core is not None):
+        # a lexicon pronunciation, or a syllable count the spoken line may cut a schwa by
         return []
     out: list[tuple[str, str | None]] = []
     for full_e in (False, True):
@@ -1655,11 +1670,13 @@ def render_markdown(report: dict[str, Any]) -> str:
         "The table compares the smallest IPA spans that differ after their shared beginning "
         "and ending are removed. Counts are lines; a line in two independently conflicting "
         "rhyme pairs can occur in two classes. The example column gives references only. "
-        f"Every class was audited (issue {AUDIT_ISSUE}): where a cited rule settles a pair it "
-        "is in the rules below (`rhyme_stress`) and the pair is no longer a conflict; the "
-        "classes left are those no rule settles, with the causes found in their pairs, "
-        "explained under the table. No value is guessed: their lines stay listed as conflicts. "
-        "A class marked *not audited* has appeared since the audit.",
+        f"The audit (issue {AUDIT_ISSUE}) went through every class of the Canterbury Tales "
+        "(`corpus/ipa`): where a cited rule settles a pair it is in the rules below "
+        "(`rhyme_stress`) and the pair is no longer a conflict; the classes left are those no "
+        "rule settles, with the causes found in their pairs, explained under the table. A class "
+        "marked *not audited* was not covered by that audit (a class of Troilus or the short "
+        "poems, or one that has appeared since). No value is guessed: the lines of every class "
+        "stay listed as conflicts.",
         "",
         "| Sound A | Sound B | Lines | Example | Causes |",
         "|---------|---------|------:|---------|--------|",
