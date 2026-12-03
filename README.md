@@ -2269,9 +2269,10 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
-On 2026-12-03 the review of the superseded issue #125 planning pass removed its stale queue and
-brittle prose assertions. `tests/test_readme.py` now checks that verification entries do not cite
-removed repository files. The repository gate passed.
+On 2026-12-03 `tests/test_readme.py` was added. It checks only that backticked paths beginning
+with `.github/` or `tests/` in this section name files that exist; a reference to a removed
+`src/`, `scripts/` or other file is not detected. The earlier planning pass for #125 (pull request
+#127) was closed unmerged, so this change removes nothing from main. The repository gate passed.
 
 On 2026-12-03 all 24 tale-order link passages were checked by order and cited passage against
 the committed corpus lines; the one spurious passage which corpus extraction intentionally omits
