@@ -120,7 +120,7 @@ def test_metre_matches_the_committed_report(course: dict) -> None:
         assert [f["ref"] for f in m["failing"]] == [r["ref"] for r in rows if not r["ok"]]
         for f in m["failing"]:
             assert f["cause"] == report[f["ref"]]["cause"]["cause"]
-    assert sum(lesson["metre"]["passed"] for lesson in course["lessons"]) == 678
+    assert sum(lesson["metre"]["passed"] for lesson in course["lessons"]) == 680
 
 
 def test_answers_come_from_the_data(course: dict) -> None:

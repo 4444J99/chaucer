@@ -20607,10 +20607,10 @@
     {
      "ref": "GP.449",
      "text": "In al the parisshe wyf ne was ther noon",
-     "ipa": "ɪn al ðə ˈpaː.rɪs.ʃ(ə) wɪf neː was θɛr noːn",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ɪn al ðə ˈpa.rɪʃ wɪf neː was θɛr noːn",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.450",
@@ -21043,11 +21043,6 @@
     ],
     "conflicts": [
      {
-      "ref": "GP.449",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in parisshe"
-     },
-     {
       "ref": "GP.450",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in sholde"
@@ -21071,28 +21066,16 @@
    },
    "metre": {
     "lines": 14,
-    "passed": 9,
-    "masculine": 5,
+    "passed": 10,
+    "masculine": 6,
     "feminine": 4,
     "final_e": {
-     "sounded": 9,
+     "sounded": 8,
      "elided_vowel": 4,
      "elided_h": 1,
      "line_end": 4
     },
     "failing": [
-     {
-      "ref": "GP.449",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'parisshe' unsounded"
-      ]
-     },
      {
       "ref": "GP.450",
       "syllables": 11,
@@ -21183,9 +21166,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.449 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'parisshe' unsounded.",
-     "ref": "GP.449",
+     "question": "GP.450 does not scan as printed (11 syllables). What is the diagnosed cause?",
+     "answer": "`elision`: an elision or syncope not applied by the validator; elide the vowel of 'the' before the next word's vowel or weak h.",
+     "ref": "GP.450",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -22122,7 +22105,7 @@
     {
      "ref": "GP.491",
      "text": "Wyd was his parisshe, and houses fer a-sonder,",
-     "ipa": "wɪd was hɪs ˈpaː.rɪsʃ‿and ˈhuː.zəs fɛr aː ˈsɔn.dər",
+     "ipa": "wɪd was hɪs ˈpa.rɪʃ and ˈhuː.zəs fɛr aː ˈsɔn.dər",
      "syllables": 12,
      "ok": false,
      "kind": null
@@ -22146,10 +22129,10 @@
     {
      "ref": "GP.494",
      "text": "The ferreste in his parisshe, muche and lyte,",
-     "ipa": "ðə ˈfɛr.rɛst‿ɪn hɪs ˈpaː.rɪs.ʃ(ə) ˈmyːtʃ‿and ˈliː.tə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ðə ˈfɛr.rɛst‿ɪn hɪs ˈpa.rɪʃ ˈmyːtʃ‿and ˈliː.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.495",
@@ -22763,11 +22746,6 @@
      },
      {
       "ref": "GP.494",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in parisshe"
-     },
-     {
-      "ref": "GP.494",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "GP.493 visyte /ɪtə/ against GP.494 lyte /itə/"
      }
@@ -22775,12 +22753,12 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 20,
+    "passed": 21,
     "masculine": 10,
-    "feminine": 10,
+    "feminine": 11,
     "final_e": {
-     "sounded": 8,
-     "elided_vowel": 6,
+     "sounded": 7,
+     "elided_vowel": 5,
      "elided_h": 5,
      "line_end": 10
     },
@@ -22819,18 +22797,6 @@
       "recognised": false,
       "evidence": [
        "'meschief': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
-      "ref": "GP.494",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'parisshe' unsounded"
       ]
      }
     ],

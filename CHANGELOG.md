@@ -14,6 +14,9 @@ reconstruction.
 
 ### Added
 
+- The General Prologue's second lexicon pass (#133) reads `parisshe` as two syllables, as Skeat
+  prints "parish": the Prologue scans 680 of 860 lines (was 678) and the Wife of Bath 857 of
+  1264 (was 856).
 - Pronunciation reports classify the rhyme-versus-vowel-rule conflicts by their disagreeing IPA
   spans, with a heuristic label for each class; the cited `Iohn`/`John` spelling rule is used by
   the scansion as well as the IPA throughout the corpus and raises Tales coverage to 79.39%.
