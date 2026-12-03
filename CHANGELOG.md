@@ -14,14 +14,10 @@ reconstruction.
 
 ### Added
 
-<<<<<<< HEAD
 - The release-check virtual environment is excluded from source distributions, so a worktree-local
   `.venv-rel` cannot add absolute interpreter links that make a fresh sdist unsafe to extract.
-||||||| b343afc
-=======
 - The tale-order integrity checks now verify all 24 recorded link-passage references against
   committed corpus lines, with the intentionally excluded spurious passage recorded explicitly.
->>>>>>> origin/main
 - A daily reconstruction's `full_schedule.served_by_composer` now says whether the scheduled
   slot's teller is one the composer serves (it used to say whether the scheduled slot was the
   one picked), so saved output for some dates changes from `false` to `true`. Filtered collation

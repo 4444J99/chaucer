@@ -2269,7 +2269,6 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
-<<<<<<< HEAD
 On 2026-12-03 issue #136 ran the complete local pre-tag checklist on the current main-derived
 tree, stopping before the owner-only tag step. Version alignment passed: the `pyproject.toml`
 project version, `chaucer.__version__` and the top changelog heading each printed `0.1.0`, and
@@ -2289,15 +2288,12 @@ building `chaucer-0.1.0.tar.gz` and `chaucer-0.1.0-py3-none-any.whl`; installing
 the venv passed, and `.venv-rel/bin/chaucer --version` printed `chaucer 0.1.0`. Nothing was
 tagged, pushed or published; `site/`, `dist/` and `.venv-rel/` were not committed.
 
-||||||| b343afc
-=======
 On 2026-12-03 all 24 tale-order link passages were checked by order and cited passage against
 the committed corpus lines; the one spurious passage which corpus extraction intentionally omits
 is recorded as such in the test fixture. Regenerated both tale-order HTML pages. Ran
 `ruff check .`, `ruff format --check .`, the focused order tests,
 `PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
->>>>>>> origin/main
 On 2026-12-03 the remaining CodeRabbit test-coverage finding on #126 was fixed: the initial-I/J
 regression now inspects the applicable vowel-split repair and asserts its zero line-level delta
 when the preceding final -e is restored, while the internal-glide cases assert the glide repair's
