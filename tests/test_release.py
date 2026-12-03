@@ -35,6 +35,11 @@ def test_package_version_matches_pyproject():
     assert chaucer.__version__ == _pyproject_version()
 
 
+def test_release_venv_is_excluded_from_distributions():
+    ignores = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert ".venv-rel/" in ignores
+
+
 def test_changelog_top_version_matches_pyproject():
     versions = _changelog_versions()
     assert versions, "CHANGELOG.md has no '## X.Y.Z' entry"
