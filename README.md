@@ -445,8 +445,8 @@ drift apart. Lines where the rules conflict are listed, not guessed:
   example and a heuristic label for the shape of each class (not a checked finding);
 - `no_rule`: a token with no vowel letter (`xx`, `c` as numerals), left as `⟨xx⟩`.
 
-Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,352 lines (79.39%) are
-covered, with no conflict; 2,764 lines have a final -e left open by the metre, 1,425 a rhyme the
+Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,354 lines (79.40%) are
+covered, with no conflict; 2,761 lines have a final -e left open by the metre, 1,425 a rhyme the
 vowel rules do not make, and 6 a token no rule reads. A verse line that fails its metre for
 another reason (headless, a lexicon gap) keeps its transcription and is marked `fail`. The
 per-text table is in [`corpus/ipa/report.md`](corpus/ipa/report.md). Limits: the spelling cannot
