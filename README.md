@@ -2269,6 +2269,12 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-03 the integration audit for #41 confirmed that the glossary pull request #39 is in
+main (commit `8325923`) together with both sides of its original conflict and that the later
+worker pull requests through #150 are present in oldest-first history.  A fresh full regeneration
+reported 0 differing committed artefacts, and `ruff check .`, `ruff format --check .` and the
+full test suite passed locally.
+
 On 2026-12-03 the remaining CodeRabbit test-coverage finding on #126 was fixed: the initial-I/J
 regression now inspects the applicable vowel-split repair and asserts its zero line-level delta
 when the preceding final -e is restored, while the internal-glide cases assert the glide repair's
