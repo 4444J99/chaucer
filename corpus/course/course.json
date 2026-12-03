@@ -12673,20 +12673,20 @@
      {
       "id": "rhyme_stress",
       "category": "stress",
-      "reads": "the rhyme word of a verse line whose word stress falls before its last full (non-schwa) syllable, when its partner rhymes with it only with that syllable stressed (trewely / I, Arcite / lyte, fortune / commune, servyse / aryse)",
-      "writes": "stress on the last full syllable, whose vowel then takes its stressed value by the vowel rules (an open syllable is long: open_syllable_lengthening, french_u)",
+      "reads": "the rhyme word of a verse line whose partner rhymes with it only with the stress moved: to its last full (non-schwa) syllable (trewely / I, Arcite / lyte, fortune / commune), or to a final syllable the inflexion rule reads as schwa, when that syllable is not an inflexion -en, -ed, -eth, -es (assent / Iugement, berd / aferd)",
+      "writes": "stress on that syllable, whose vowel then takes its stressed value by the vowel rules (an open syllable is long: open_syllable_lengthening, french_u; the e of a promoted schwa syllable is [ɛ]); a schwa is promoted on both sides of a pair only when both are -ent / -ment",
       "cites": [
        {
         "source": "tenbrink",
-        "locator": "word accent: Romance words and derivative suffixes; accent in rhyme"
+        "locator": "word accent: Romance words and derivative suffixes; accent in rhyme (topic only; not checked against the printed volume)"
        },
        {
         "source": "kokeritz",
-        "locator": "stress of French loans"
+        "locator": "stress of French loans (topic only; not checked against the printed volume)"
        },
        {
         "source": "minkova2014",
-        "locator": "Romance stress in ME"
+        "locator": "Romance stress in ME (topic only; not checked against the printed volume)"
        }
       ],
       "example": {
@@ -12875,7 +12875,7 @@
     },
     {
      "question": "How is *servyse* in GP.250 pronounced? Which rule does it show?",
-     "answer": "[sɛr.ˈviː.zə]. Rule `rhyme_stress`: the rhyme word of a verse line whose word stress falls before its last full (non-schwa) syllable, when its partner rhymes with it only with that syllable stressed (trewely / I, Arcite / lyte, fortune / commune, servyse / aryse) gives stress on the last full syllable, whose vowel then takes its stressed value by the vowel rules (an open syllable is long: open_syllable_lengthening, french_u).",
+     "answer": "[sɛr.ˈviː.zə]. Rule `rhyme_stress`: the rhyme word of a verse line whose partner rhymes with it only with the stress moved: to its last full (non-schwa) syllable (trewely / I, Arcite / lyte, fortune / commune), or to a final syllable the inflexion rule reads as schwa, when that syllable is not an inflexion -en, -ed, -eth, -es (assent / Iugement, berd / aferd) gives stress on that syllable, whose vowel then takes its stressed value by the vowel rules (an open syllable is long: open_syllable_lengthening, french_u; the e of a promoted schwa syllable is [ɛ]); a schwa is promoted on both sides of a pair only when both are -ent / -ment.",
      "ref": "GP.250",
      "source": "pronunciation rules"
     },
