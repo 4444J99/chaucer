@@ -2244,7 +2244,11 @@ empty selection reports 0 and a selection of GP.252b/c counts no Ellesmere lines
 check matches CSS `URL(` and `@IMPORT` in any letter case, still exempting `data:` URLs in any
 case. The other #130 findings (Enter and Space on the panel's Close button, the initial-J
 adjustment on the glide repair, the lowercase-only `data:` exemption, the served-teller test)
-were already fixed or tested on #126. Ran `ruff check .`, `ruff format --check .`,
+were already fixed or tested on #126. CodeRabbit's review of that commit found two more, also
+fixed: a held (repeated) Enter or Space on the word panel's Close button no longer closes the panel
+it has just opened, and a new test runs the page's own keydown handler under node against a DOM
+stub (arrows from Close move between words; a fresh Enter or Space on Close is left to the
+button; a held one is swallowed). Ran `ruff check .`, `ruff format --check .`,
 `PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
 On 2026-12-02 a Claude cloud worker fixed, on #126's branch (Codex's fix for #118), the

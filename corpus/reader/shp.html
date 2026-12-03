@@ -787,7 +787,10 @@ function lineWord(w, step) {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !tip.hidden) { hide(); if (current) current.focus(); return; }
   const onClose = e.target.closest && e.target.closest("#gloss .close");
-  if (onClose && (e.key === "Enter" || e.key === " ")) return;
+  if (onClose && (e.key === "Enter" || e.key === " ")) {
+    if (e.repeat) e.preventDefault();  // a held key must not close the panel it just opened
+    return;
+  }
   const w = onClose ? current : e.target.closest && e.target.closest(".w");
   if (!w) return;
   const n = AT.get(w);

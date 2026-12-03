@@ -18,7 +18,8 @@ reconstruction.
   slot's teller is one the composer serves (it used to say whether the scheduled slot was the
   one picked), so saved output for some dates changes from `false` to `true`. Filtered collation
   reports recount each witness's line total, and the site check catches `URL(` and `@IMPORT`
-  in any letter case.
+  in any letter case. Holding Enter or Space on the reader's word-panel Close button no longer
+  makes the panel flicker.
 - The validator's corpus baseline for sounded -e per line now counts line-final -e as the
   passage measurement does (GP: 0.8442, was 0.3488), so the two figures are comparable.
 - Failure diagnosis no longer credits reading Skeat's initial I as J (MLT.409 `Ioye`) with fixing
