@@ -14,6 +14,8 @@ reconstruction.
 
 ### Added
 
+- The tale-order integrity checks now verify all 24 recorded link-passage references against
+  committed corpus lines, with the intentionally excluded spurious passage recorded explicitly.
 - A daily reconstruction's `full_schedule.served_by_composer` now says whether the scheduled
   slot's teller is one the composer serves (it used to say whether the scheduled slot was the
   one picked), so saved output for some dates changes from `false` to `true`. Filtered collation
