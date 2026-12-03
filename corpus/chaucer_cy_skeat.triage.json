@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 226,
-    "passed": 702,
+    "failed": 222,
+    "passed": 706,
     "total": 928
   },
   "candidates": [
@@ -336,18 +336,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "CYT.1003",
-        "CYT.1007"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iudas"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "CYT.1331",
         "CYT.1472"
       ],
@@ -492,26 +480,37 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "CYT.1328"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "dide"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "CYP.579"
       ],
       "gain": 1,
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "ioye"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CYT.1370"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "love"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CYT.1310"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "made"
     }
   ],
-  "candidates_considered": 500,
+  "candidates_considered": 492,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cy_skeat.txt"

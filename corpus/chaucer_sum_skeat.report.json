@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 47,
+      "count": 46,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -30,7 +30,6 @@
         "SumT.1877",
         "SumT.1885",
         "SumT.1888",
-        "SumT.1904",
         "SumT.1919",
         "SumT.1921",
         "SumT.1951",
@@ -176,21 +175,19 @@
       ]
     },
     "lexicon": {
-      "count": 24,
+      "count": 22,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "SumT.1722",
         "SumT.1785",
         "SumT.1800",
-        "SumT.1821",
         "SumT.1862",
         "SumT.1878",
         "SumT.1890",
         "SumT.1894",
         "SumT.1917",
         "SumT.1929",
-        "SumT.1961",
         "SumT.1977",
         "SumT.1979",
         "SumT.1996",
@@ -2316,34 +2313,11 @@
       "text": "I walke, and fisshe Cristen mennes soules,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1821",
-      "syllables": 12,
+      "syllables": 11,
       "text": "To yelden Iesu Crist his propre rente;"
     },
     {
@@ -3513,33 +3487,11 @@
       "text": "War that I seye,--namore! for it suffyseth."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Iesu' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Iesu' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Iesu",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1904",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Our lord Iesu, as holy writ devyseth,"
     },
     {
@@ -4238,33 +4190,11 @@
       "text": "To praye for yow ben insufficient?"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iape",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1961",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thomas, that Iape nis nat worth a myte;"
     },
     {
@@ -8948,13 +8878,13 @@
       "total": 44
     },
     {
-      "failed": 153,
+      "failed": 150,
       "first": "SumT.1709",
       "form": "heroic_couplet",
       "last": "SumT.2294",
       "part": "SumT",
-      "pass_rate": 0.7389,
-      "passed": 433,
+      "pass_rate": 0.744,
+      "passed": 436,
       "total": 586
     }
   ],
@@ -8964,13 +8894,13 @@
     "sha256": "28954211580035867d2530e0ce5c5c57360f22de7faeed21fe9aab0d9e838d64"
   },
   "summary": {
-    "failed": 165,
-    "failed_excluding_recognised": 164,
-    "pass_rate": 0.7381,
-    "passed": 465,
+    "failed": 162,
+    "failed_excluding_recognised": 161,
+    "pass_rate": 0.7429,
+    "passed": 468,
     "recognised": 1,
     "total": 630,
-    "valid": 466,
-    "valid_rate": 0.7397
+    "valid": 469,
+    "valid_rate": 0.7444
   }
 }

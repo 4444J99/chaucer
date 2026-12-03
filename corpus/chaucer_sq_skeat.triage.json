@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 176,
-    "passed": 496,
+    "failed": 174,
+    "passed": 498,
     "total": 672
   },
   "candidates": [
@@ -189,18 +189,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "iangle"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "SqT.278",
-        "SqT.344"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iolitee"
     },
     {
       "broken": 0,
@@ -489,9 +477,20 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "sone"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SqT.124"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "stede"
     }
   ],
-  "candidates_considered": 420,
+  "candidates_considered": 417,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sq_skeat.txt"

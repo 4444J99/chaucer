@@ -37,11 +37,10 @@
       "refs": []
     },
     "lexicon": {
-      "count": 2,
+      "count": 1,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "MelP.2134",
         "MelP.2141"
       ]
     },
@@ -294,33 +293,11 @@
       "text": "As thus; ye woot that every evangelist,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MelP.2134",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That telleth us the peyne of Iesu Crist,"
     },
     {
@@ -595,13 +572,13 @@
   ],
   "parts": [
     {
-      "failed": 7,
+      "failed": 6,
       "first": "MelP.2109",
       "form": "heroic_couplet",
       "last": "MelP.2156",
       "part": "MelP",
-      "pass_rate": 0.8542,
-      "passed": 41,
+      "pass_rate": 0.875,
+      "passed": 42,
       "total": 48
     }
   ],
@@ -621,13 +598,13 @@
     "sha256": "eb7e6e60d9145952faa7f288b632fd45b115b5fdd1d84d32de00952d66a8853d"
   },
   "summary": {
-    "failed": 7,
-    "failed_excluding_recognised": 7,
-    "pass_rate": 0.8542,
-    "passed": 41,
+    "failed": 6,
+    "failed_excluding_recognised": 6,
+    "pass_rate": 0.875,
+    "passed": 42,
     "recognised": 0,
     "total": 48,
-    "valid": 41,
-    "valid_rate": 0.8542
+    "valid": 42,
+    "valid_rate": 0.875
   }
 }

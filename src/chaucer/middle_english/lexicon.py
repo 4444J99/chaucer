@@ -246,6 +246,33 @@ DEFAULT_LEXICON: Lexicon = {
     "melodye": LexEntry(ipa="mɛ.lɔ.ˈdiː.ə", core=3, final_e=True),
     "yonge": LexEntry(ipa="ˈjʊŋ.gə", core=1, final_e=True),
     "zephirus": LexEntry(ipa="ˈzɛ.fɪ.rʊs", core=3, final_e=False),
+    # Man of Law's Tale pass (#138). Skeat prints I for the consonant J (see "ielousye" above and
+    # his notes to A.96, B.1172, E.1516 and F.1252, cited in the passes before this), which the
+    # rules read as a vowel syllable. Each form below begins with the consonant, as "ianus" and
+    # "iuste" above. Every entry was checked against every verse line of all committed texts: it
+    # breaks no line that passed without it, and each mends the lines where the name or word
+    # stands (Ianuarie in the Merchant's Tale, Iesu in the Friar's, Iape in the Canon's Yeoman's).
+    # Skeat's printed forms, not a reading of the manuscripts, are what is entered.
+    "ianuarie": LexEntry(ipa="ˈdʒa.nʊ.ar.iə", core=3, final_e=True),
+    "iesu": LexEntry(ipa="ˈdʒeː.zy", core=2, final_e=False),
+    "iape": LexEntry(ipa="ˈdʒaː.pə", core=1, final_e=True),
+    "iapes": LexEntry(ipa="ˈdʒaː.pəs", core=2, final_e=False),
+    "iaped": LexEntry(ipa="ˈdʒaː.pəd", core=2, final_e=False),
+    "iolitee": LexEntry(ipa="dʒɔ.lɪ.ˈteː", core=3, final_e=False),
+    "iulius": LexEntry(ipa="ˈdʒuː.lɪ.ʊs", core=3, final_e=False),
+    "ialousye": LexEntry(ipa="dʒa.lu.ˈziː.ə", core=3, final_e=True),
+    "iolif": LexEntry(ipa="ˈdʒɔ.lɪf", core=2, final_e=False),
+    "iudas": LexEntry(ipa="ˈdʒuː.das", core=2, final_e=False),
+    "iudith": LexEntry(ipa="ˈdʒuː.dɪθ", core=2, final_e=False),
+    "iacob": LexEntry(ipa="ˈdʒaː.kɔb", core=2, final_e=False),
+    "iustice": LexEntry(ipa="ˈdʒʊs.tɪs", core=2, final_e=False),
+    "ioseph": LexEntry(ipa="ˈdʒoː.zɛf", core=2, final_e=False),
+    "iew": LexEntry(ipa="dʒyːw", core=1, final_e=False),
+    # Not entered: "iolynesse" read with one syllable before the -e would mend two lines but is
+    # not a count of the word, and its rhyme ending (-esse) would disagree with the lexicon's IPA.
+    # Not entered, because it breaks a line that passes without it: "ioye" read "joy" (Skeat's
+    # "Ioye", 85 times) mends 50 lines but breaks KnT.3072 ("O parfyt Ioye, lasting ever-mo")
+    # and PhyT.222 ("my laste Ioye also"), which scan with the form as the rules now read it.
 }
 
 
