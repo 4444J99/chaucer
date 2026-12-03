@@ -26,6 +26,9 @@ reconstruction.
   fair, faire, fer, finde, flour, ful, hand, hond, hoste, lyf, myn, pleye, see, self, sende, seye,
   shal, sire, soule, swich, take, tale, ther, unto, wey, yeer, yeve); the remaining 625 unsourced
   seed rows are listed in `glossary_unsettled.tsv` with the reason the scan did not settle them.
+  Where a form's senses come from several entries every sense is cited (`faire` also to Fair adj.,
+  `ful` also to Ful adv., `hoste` also to Ost), and the status page counts only the 39 unsettled
+  forms the seed does not gloss among the forms with no gloss yet.
   Glossary pages show a Source column, `chaucer gloss` a `source:` line, and the reader,
   vocabulary lists and courses show the new glosses.
 - Full-length machine reconstructions for the second of the Prioress's priests (after *Handlyng

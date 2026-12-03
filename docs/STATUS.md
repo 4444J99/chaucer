@@ -76,7 +76,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 - Lexicon: 68 explicit entries.
 - Pronunciation (IPA) tables for 27 texts: the Tales 15,354 of 19,337 lines covered (79.40%), Troilus Book I and the short poems 1,512 of 1,882 (80.34%).
 - Vocabulary study lists for 27 texts: the 25 Tales texts in the ellesmere order (9,657 forms), then Troilus Book I and the short poems after them (673 forms).
-- Glossary: 1320 seed glosses; 1,320 of 9,657 forms glossed; 117,291 of 136,519 tokens (85.92%); 695 glosses cited (835 citations of skeat-1894-vol6); 664 forms checked and left unsettled.
+- Glossary: 1320 seed glosses; 1,320 of 9,657 forms glossed; 117,291 of 136,519 tokens (85.92%); 695 glosses cited (838 citations of skeat-1894-vol6); 664 forms checked and left unsettled (625 seed glosses without a printed source, 39 unglossed forms).
 - Apparatus: 1 entry (gp-252b-c-friar-ferme).
 - Variant readings: 32 units, GP.1 to GP.803.
 
@@ -137,7 +137,7 @@ Has:
 Lacks:
 
 - Playback: Mechanical approximation: a fixed-rule formant synthesiser reading the transcriber's IPA. It is not a recording, not a reconstruction of any speaker, and makes no claim about intonation; it lets you hear syllable count, vowel length and final -e.
-- 8,337 corpus forms have no gloss yet (664 of them checked against the printed glossary and left unsettled).
+- 8,337 corpus forms have no gloss yet (39 of them checked against the printed glossary and left unsettled).
 - 625 seed glosses compiled before the pinned glossary cite no printed source.
 
 ### Tale orders
