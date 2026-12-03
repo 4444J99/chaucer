@@ -460,7 +460,11 @@ def candidate_repairs(scan: Scansion, lexicon: Lexicon | None = None) -> list[Re
         if any(c in _DIAERESIS for c in w.word):
             out.append(Repair(DIAERESIS, i, w.word, +1))
         if a.core >= 2 and _core_split(w.ipa, a.core):
-            out.append(Repair(SPLIT, i, w.word, -1))
+            # Reading Skeat's initial I as consonantal J also stops the preceding final -e from
+            # eliding before it, so the line as a whole gains back the syllable the repair saves.
+            initial_j = norm[:1] == "i" and norm[1:2] in "aeiou"
+            restores_previous_e = initial_j and i > 0 and words[i - 1].final_e == ELIDED_VOWEL
+            out.append(Repair(SPLIT, i, w.word, 0 if restores_previous_e else -1))
         elif _is_name(w.word, i):
             if w.syllables >= 3:
                 out.append(Repair(NAME, i, w.word, -1))

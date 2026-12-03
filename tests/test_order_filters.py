@@ -17,6 +17,43 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "corpus" / "tale_order_filters.html"
 DATA = Path(of.__file__).parent / "data" / "tale_filters.json"
 
+# One row per recorded link passage.  The final field is either the corpus ref
+# that carries the cited line or the reason the passage is intentionally absent.
+# Keeping this as an independent fixture makes a changed data ref fail with the
+# two tales and the passage named in the assertion.
+LINK_PASSAGES = (
+    ("general-prologue", "knight", "GP.845", "GP.845", None),
+    ("knight", "miller", "A 3109", "MilP.3109", None),
+    ("miller", "reeve", "A 3855", "RvP.3855", None),
+    ("reeve", "cook", "A 4325", "CkP.4325", None),
+    ("man-of-law", "shipman", "B 1179", "MLE.1179", None),
+    ("man-of-law", "squire", "B 1163", "MLE.1163", None),
+    ("man-of-law", "summoner", "B 1163", "MLE.1163", None),
+    (
+        "pardoner",
+        "shipman",
+        "B 1163",
+        None,
+        "Skeat marks this spurious link, so corpus extraction deliberately drops it",
+    ),
+    ("shipman", "prioress", "B 1625", "PriW.1625", None),
+    ("prioress", "sir-thopas", "B 1881", "ThP.1881", None),
+    ("sir-thopas", "melibee", "B 2109", "MelP.2109", None),
+    ("melibee", "monk", "B 3079", "MkP.3079", None),
+    ("monk", "nuns-priest", "B 3957", "NPP.3957", None),
+    ("physician", "pardoner", "C 287", "PardW.287", None),
+    ("wife-of-bath", "friar", "D 1265", "FrP.1265", None),
+    ("friar", "summoner", "D 1665", "SumP.1665", None),
+    ("clerk", "merchant", "E 1213", "MerP.1213", None),
+    ("merchant", "squire", "E 2419", "MerE.2419", None),
+    ("merchant", "franklin", "E 2419", "MerE.2419", None),
+    ("squire", "franklin", "F 673", "FranW.673", None),
+    ("squire", "merchant", "F 673", "FranW.673", None),
+    ("second-nun", "canons-yeoman", "G 554", "CYP.554", None),
+    ("manciple", "parson", "I 1", "ParsP.1", None),
+    ("parson", "retraction", "I 1081", "Ret.1081", None),
+)
+
 
 @pytest.fixture(scope="module")
 def cat() -> orders.TaleOrderCatalogue:
@@ -102,6 +139,29 @@ def test_link_quotation_inside_the_committed_miller_corpus(data):
     link = data.links[("knight", "miller")]
     assert link.evidence[0].ref == "A 3109"
     assert mil["MilP.3109"] == link.evidence[0].quote
+
+
+def test_all_24_link_passage_refs_resolve_to_committed_corpus_lines(data):
+    corpus_lines = {}
+    for path in sorted((ROOT / "corpus").glob("chaucer_*_skeat.txt")):
+        corpus_lines.update(_corpus(path.name))
+
+    assert len(LINK_PASSAGES) == 24
+    assert {(source, target) for source, target, *_ in LINK_PASSAGES} == set(data.links)
+    for source, target, passage_ref, corpus_ref, absent_reason in LINK_PASSAGES:
+        label = f"{source}->{target} ({passage_ref})"
+        link = data.links[(source, target)]
+        assert link.evidence[0].ref == passage_ref, label
+        assert re.fullmatch(r"(?:GP\.\d+|[A-I] \d+)", passage_ref), label
+        if corpus_ref is None:
+            assert absent_reason, label
+            assert link.status == "spurious", label
+            continue
+        assert absent_reason is None, label
+        assert corpus_ref in corpus_lines, label
+        assert of.squash(corpus_lines[corpus_ref]).startswith(of.squash(link.evidence[0].quote)), (
+            label
+        )
 
 
 def _fake_skeat(groups: dict[str, str]) -> str:

@@ -329,3 +329,74 @@ def test_render_text_escapes_literal_gloss_and_handles_custom_seed(tmp_path, cap
     page = (tmp_path / "sample.html").read_text("utf-8")
     assert page.count('<span class="mgloss">') == 1
     assert '<span class="mgloss">when that &amp; &lt;which&gt; you</span>' in page
+
+
+def test_arrow_keys_navigate_from_the_open_panels_close_button():
+    """Opening a word moves focus to Close; the arrow keys still move from the open word,
+    while Enter and Space on Close are left to the button itself."""
+    script = reader._SCRIPT
+    assert 'tip.querySelector(".close").focus();' in script
+    assert 'const onClose = e.target.closest && e.target.closest("#gloss .close");' in script
+    assert 'if (onClose && (e.key === "Enter" || e.key === " ")) {' in script
+    assert "const w = onClose ? current :" in script
+
+
+_KEYDOWN_HARNESS = r"""
+const handlers = {};
+const document = { addEventListener: (type, fn) => { handlers[type] = fn; } };
+const tip = { hidden: false };
+const text = { querySelectorAll: () => WS };
+const lineEl = { nextElementSibling: null, previousElementSibling: null };
+function word(n) {
+  const w = { n, closest: (sel) => (sel === ".w" ? w : sel === ".text" ? text
+    : sel === ".line" ? lineEl : null) };
+  return w;
+}
+const WS = [word(0), word(1), word(2)];
+const AT = new Map(WS.map((w, n) => [w, n]));
+const close = { closest: (sel) => (sel === "#gloss .close" || sel === "#gloss" ? close : null) };
+let current = null;
+const log = [];
+function focusWord(w) { current = w; log.push(["focus", w.n]); }
+function select(w) { log.push(["select", w.n]); }
+function hide() { tip.hidden = true; log.push(["hide"]); }
+__HANDLER__
+function press(key, target, at, repeat = false) {
+  current = WS[at];
+  tip.hidden = false;
+  log.length = 0;
+  const e = { key, target, repeat, prevented: false, preventDefault() { this.prevented = true; } };
+  handlers.keydown(e);
+  return { prevented: e.prevented, log: log.slice(), current: current.n };
+}
+process.stdout.write(JSON.stringify({
+  right: press("ArrowRight", close, 0),
+  left: press("ArrowLeft", close, 1),
+  enter: press("Enter", close, 1),
+  space: press(" ", close, 1),
+  heldEnter: press("Enter", close, 1, true),
+  heldSpace: press(" ", close, 1, true),
+  enterOnWord: press("Enter", WS[2], 0),
+}));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node to run the page's script")
+def test_keydown_handler_moves_from_close_and_leaves_its_activation_alone(tmp_path):
+    """Run the page's own keydown handler: arrows on Close move from the open word; a fresh
+    Enter or Space on Close is left to the button; a held (repeated) one is swallowed."""
+    script = reader._SCRIPT
+    start = script.index("function lineWord(")
+    end = script.index("\n});\n", script.index('document.addEventListener("keydown"')) + 4
+    js = tmp_path / "keys.js"
+    js.write_text(_KEYDOWN_HARNESS.replace("__HANDLER__", script[start:end]), "utf-8")
+    run = subprocess.run([shutil.which("node"), str(js)], capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    got = json.loads(run.stdout)
+    assert got["right"] == {"prevented": True, "log": [["focus", 1]], "current": 1}
+    assert got["left"] == {"prevented": True, "log": [["focus", 0]], "current": 0}
+    for key in ("enter", "space"):
+        assert got[key] == {"prevented": False, "log": [], "current": 1}, key
+    for key in ("heldEnter", "heldSpace"):
+        assert got[key] == {"prevented": True, "log": [], "current": 1}, key
+    assert got["enterOnWord"] == {"prevented": True, "log": [["select", 2]], "current": 0}

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 220,
-    "passed": 992,
+    "failed": 205,
+    "passed": 1007,
     "total": 1212
   },
   "candidates": [
@@ -16,24 +16,9 @@
         "ClT.313"
       ],
       "gain": 11,
-      "in_failing_lines": 16,
+      "in_failing_lines": 15,
       "variant": "no_final_e",
       "word": "have"
-    },
-    {
-      "broken": 0,
-      "fixed": 9,
-      "fixed_refs": [
-        "ClT.1055",
-        "ClT.123",
-        "ClT.160",
-        "ClT.473",
-        "ClT.767"
-      ],
-      "gain": 9,
-      "in_failing_lines": 11,
-      "variant": "syncope",
-      "word": "estaat"
     },
     {
       "broken": 0,
@@ -97,36 +82,6 @@
     },
     {
       "broken": 0,
-      "fixed": 5,
-      "fixed_refs": [
-        "ClT.143",
-        "ClT.504",
-        "ClT.652",
-        "ClT.881",
-        "ClT.889"
-      ],
-      "gain": 5,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "owene"
-    },
-    {
-      "broken": 0,
-      "fixed": 5,
-      "fixed_refs": [
-        "ClT.143",
-        "ClT.504",
-        "ClT.652",
-        "ClT.881",
-        "ClT.889"
-      ],
-      "gain": 5,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "owene"
-    },
-    {
-      "broken": 0,
       "fixed": 4,
       "fixed_refs": [
         "ClT.503",
@@ -138,20 +93,6 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "mowe"
-    },
-    {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
-        "ClT.143",
-        "ClT.390",
-        "ClT.490",
-        "ClT.89"
-      ],
-      "gain": 3,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "peple"
     },
     {
       "broken": 0,
@@ -217,6 +158,19 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "coude"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "ClT.390",
+        "ClT.490",
+        "ClT.89"
+      ],
+      "gain": 2,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "peple"
     },
     {
       "broken": 0,
@@ -391,18 +345,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "ClT.160",
-        "ClT.917"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "mariage"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "ClT.1014",
         "ClT.394"
       ],
@@ -521,9 +463,55 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "sholde"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ClT.263"
+      ],
+      "gain": 1,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "bothe"
+    },
+    {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
+        "ClP.8",
+        "ClT.1114",
+        "ClT.79"
+      ],
+      "gain": 1,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "tyme"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ClT.508"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "drede"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ClT.541"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "face"
     }
   ],
-  "candidates_considered": 551,
+  "candidates_considered": 526,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cl_skeat.txt"

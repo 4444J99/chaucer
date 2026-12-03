@@ -10,7 +10,7 @@
       ]
     },
     "elision": {
-      "count": 180,
+      "count": 181,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -33,6 +33,7 @@
         "KnT.1042",
         "KnT.1046",
         "KnT.1053",
+        "KnT.1060",
         "KnT.1065",
         "KnT.1075",
         "KnT.1086",
@@ -457,7 +458,7 @@
       ]
     },
     "lexicon": {
-      "count": 136,
+      "count": 134,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -478,7 +479,6 @@
         "KnT.1028",
         "KnT.1035",
         "KnT.1057",
-        "KnT.1060",
         "KnT.1070",
         "KnT.1084",
         "KnT.1088",
@@ -576,7 +576,6 @@
         "KnT.2726",
         "KnT.2738",
         "KnT.2783",
-        "KnT.2790",
         "KnT.2797",
         "KnT.2813",
         "KnT.2818",
@@ -3345,22 +3344,20 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Ioynant': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "syncopate an unstressed syllable of 'evene'"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "lexicon",
+            "cause": "elision",
             "delta": -1,
-            "detail": "'Ioynant': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioynant",
-            "word_index": 2
+            "detail": "syncopate an unstressed syllable of 'evene'",
+            "kind": "syncope",
+            "word": "evene",
+            "word_index": 1
           }
         ]
       },
@@ -23806,12 +23803,10 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
-          "lexicon"
+          "final_e"
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'ne' before the next word's vowel or weak h",
           "elide the vowel of 'ne' before the next word's vowel or weak h"
         ],
         "recognised": false,
@@ -23823,24 +23818,16 @@
             "kind": "hiatus",
             "word": "ne",
             "word_index": 2
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'ne' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "ne",
-            "word_index": 5
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "KnT.2592",
-      "syllables": 13,
+      "syllables": 12,
       "text": "Of worthinesse, ne of estaat, ne age,"
     },
     {
@@ -26332,31 +26319,11 @@
       "text": "That is to seyn, trouthe, honour, and knighthede,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2790",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Wisdom, humblesse, estaat, and heigh kinrede,"
     },
     {
@@ -30520,13 +30487,13 @@
   ],
   "parts": [
     {
-      "failed": 557,
+      "failed": 556,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7524,
-      "passed": 1693,
+      "pass_rate": 0.7529,
+      "passed": 1694,
       "total": 2250
     }
   ],
@@ -30536,13 +30503,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 557,
-    "failed_excluding_recognised": 552,
-    "pass_rate": 0.7524,
-    "passed": 1693,
+    "failed": 556,
+    "failed_excluding_recognised": 551,
+    "pass_rate": 0.7529,
+    "passed": 1694,
     "recognised": 5,
     "total": 2250,
-    "valid": 1698,
-    "valid_rate": 0.7547
+    "valid": 1699,
+    "valid_rate": 0.7551
   }
 }

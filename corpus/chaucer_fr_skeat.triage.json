@@ -1,25 +1,10 @@
 {
   "baseline": {
-    "failed": 124,
-    "passed": 276,
+    "failed": 118,
+    "passed": 282,
     "total": 400
   },
   "candidates": [
-    {
-      "broken": 0,
-      "fixed": 5,
-      "fixed_refs": [
-        "FrT.1337",
-        "FrT.1517",
-        "FrT.1563",
-        "FrT.1567",
-        "FrT.1626"
-      ],
-      "gain": 5,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "owene"
-    },
     {
       "broken": 0,
       "fixed": 4,
@@ -35,20 +20,6 @@
       "word": "have"
     },
     {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "FrT.1337",
-        "FrT.1563",
-        "FrT.1567",
-        "FrT.1626"
-      ],
-      "gain": 4,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "owene"
-    },
-    {
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
@@ -61,19 +32,6 @@
       "in_failing_lines": 5,
       "variant": "syncope",
       "word": "body"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "FrT.1395",
-        "FrT.1424",
-        "FrT.1567"
-      ],
-      "gain": 3,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "dere"
     },
     {
       "broken": 0,
@@ -203,6 +161,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "FrT.1395",
+        "FrT.1424"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "dere"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "FrT.1319",
         "FrT.1330"
       ],
@@ -236,18 +206,6 @@
       "word": "servant"
     },
     {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "FrT.1337",
-        "FrT.1422"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "spareth"
-    },
-    {
       "broken": 1,
       "fixed": 2,
       "fixed_refs": [
@@ -258,19 +216,6 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "bothe"
-    },
-    {
-      "broken": 2,
-      "fixed": 3,
-      "fixed_refs": [
-        "FrT.1337",
-        "FrT.1352",
-        "FrT.1638"
-      ],
-      "gain": 1,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "maister"
     },
     {
       "broken": 1,
@@ -486,9 +431,53 @@
       "in_failing_lines": 1,
       "variant": "no_final_e",
       "word": "acqueyntance"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "FrT.1342"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "acqueyntance"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "FrT.1647"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "after"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "FrT.1649"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "agryse"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "FrT.1612"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "alas"
     }
   ],
-  "candidates_considered": 283,
+  "candidates_considered": 274,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fr_skeat.txt"

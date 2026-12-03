@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 91,
+      "count": 92,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -47,6 +47,7 @@
         "MLT.372",
         "MLT.374",
         "MLT.389",
+        "MLT.409",
         "MLT.423",
         "MLT.444",
         "MLT.453",
@@ -105,7 +106,7 @@
       ]
     },
     "final_e": {
-      "count": 140,
+      "count": 138,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -131,7 +132,6 @@
         "MLT.144",
         "MLT.147",
         "MLT.155",
-        "MLT.178",
         "MLT.191",
         "MLT.193",
         "MLT.207",
@@ -209,7 +209,6 @@
         "MLT.741",
         "MLT.742",
         "MLT.750",
-        "MLT.759",
         "MLT.770",
         "MLT.776",
         "MLT.784",
@@ -270,7 +269,7 @@
       ]
     },
     "lexicon": {
-      "count": 103,
+      "count": 99,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -305,7 +304,6 @@
         "MLT.333",
         "MLT.387",
         "MLT.400",
-        "MLT.409",
         "MLT.410",
         "MLT.411",
         "MLT.424",
@@ -351,7 +349,6 @@
         "MLT.947",
         "MLT.953",
         "MLT.954",
-        "MLT.973",
         "MLT.983",
         "MLT.993",
         "MLT.994",
@@ -374,9 +371,7 @@
         "MLT.1155",
         "MLT.1160",
         "MLT.1161",
-        "MLE.1172",
-        "MLE.1175",
-        "MLE.1185"
+        "MLE.1175"
       ]
     },
     "variant": {
@@ -1791,13 +1786,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
+        "alternatives": [],
         "cause": "lexicon",
         "evidence": [
-          "'condicion': the rules split a vowel sequence into two syllables",
-          "syncopate an unstressed syllable of 'hateful'"
+          "'condicion': the rules split a vowel sequence into two syllables"
         ],
         "recognised": false,
         "repairs": [
@@ -1808,14 +1800,6 @@
             "kind": "split_vowels",
             "word": "condicion",
             "word_index": 3
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'hateful'",
-            "kind": "syncope",
-            "word": "hateful",
-            "word_index": 1
           }
         ]
       },
@@ -1823,12 +1807,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MLP.99",
       "stanza": 1,
       "stanza_line": 1,
-      "syllables": 13,
+      "syllables": 12,
       "text": "O hateful harm! condicion of poverte!"
     },
     {
@@ -3209,34 +3193,14 @@
       "text": "Of him, that was the sowdan of Surrye;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'came' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'came' unsounded",
-            "kind": "unsound_final_e",
-            "word": "came",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.178",
       "stanza": 7,
       "stanza_line": 3,
-      "syllables": 12,
+      "syllables": 11,
       "text": "For whan they came from any strange place,"
     },
     {
@@ -7310,22 +7274,20 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "syncopate an unstressed syllable of 'welcometh'"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "lexicon",
+            "cause": "elision",
             "delta": -1,
-            "detail": "'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioye",
-            "word_index": 5
+            "detail": "syncopate an unstressed syllable of 'welcometh'",
+            "kind": "syncope",
+            "word": "welcometh",
+            "word_index": 1
           }
         ]
       },
@@ -13364,36 +13326,14 @@
       "text": "But to no wighte he tolde his sorwes sore,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.759",
       "stanza": 90,
       "stanza_line": 3,
-      "syllables": 11,
+      "syllables": 10,
       "text": "But of his owene honde he wroot ageyn,"
     },
     {
@@ -16867,36 +16807,14 @@
       "text": "She was in swich array; ne she nil seye"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.973",
       "stanza": 120,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of hir estaat, althogh she sholde deye."
     },
     {
@@ -20333,31 +20251,11 @@
       "text": "What eyleth the man, so sinfully to swere?'"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iankin",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLE.1172",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Our hoste answerde, 'O Iankin, be ye there?"
     },
     {
@@ -20502,33 +20400,11 @@
       "text": "And therfor, hoste, I warne thee biforn,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioly",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLE.1185",
-      "syllables": 12,
+      "syllables": 11,
       "text": "My Ioly body shal a tale telle,"
     },
     {
@@ -20616,25 +20492,25 @@
       "total": 35
     },
     {
-      "failed": 289,
+      "failed": 286,
       "first": "MLT.134",
       "form": "rhyme_royal",
       "last": "MLT.1162",
       "part": "MLT",
-      "pass_rate": 0.7191,
-      "passed": 740,
+      "pass_rate": 0.7221,
+      "passed": 743,
       "stanzas": 147,
-      "stanzas_all_pass": 12,
+      "stanzas_all_pass": 14,
       "total": 1029
     },
     {
-      "failed": 9,
+      "failed": 7,
       "first": "MLE.1163",
       "form": "heroic_couplet",
       "last": "MLE.1190",
       "part": "MLE",
-      "pass_rate": 0.6786,
-      "passed": 19,
+      "pass_rate": 0.75,
+      "passed": 21,
       "total": 28
     }
   ],
@@ -20644,13 +20520,13 @@
     "sha256": "1f0b3c2594355e09ba96a84851268682bf2f0c6a1c366ea67eb6d9e24831491e"
   },
   "summary": {
-    "failed": 340,
-    "failed_excluding_recognised": 340,
-    "pass_rate": 0.7143,
-    "passed": 850,
+    "failed": 335,
+    "failed_excluding_recognised": 335,
+    "pass_rate": 0.7185,
+    "passed": 855,
     "recognised": 0,
     "total": 1190,
-    "valid": 850,
-    "valid_rate": 0.7143
+    "valid": 855,
+    "valid_rate": 0.7185
   }
 }

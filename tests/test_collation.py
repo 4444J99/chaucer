@@ -192,7 +192,7 @@ def test_summary_counts(report):
         "line": 4,
     }
     assert s["corpus_agrees"] == {"E": 70, "Hg": 40, "neither": 5}
-    assert len(s["metre_differs"]) == 25
+    assert len(s["metre_differs"]) == 26
     assert s["rhyme_differs"] == ["GP.850", "GP.858"]
     assert sum(s["by_kind"].values()) == s["units"] == len(report["units"])
 
@@ -371,7 +371,56 @@ def test_cli_collate(tmp_path, capsys):
     assert page.read_text("utf-8").startswith("<!doctype html>")
     assert main(["collate", "--ref", "GP.9999"]) == 2
     assert "no line" in capsys.readouterr().err
+<<<<<<< HEAD
     assert main(["collate", "--kind", "line", "--format", "json"]) == 0
     filtered = json.loads(capsys.readouterr().out)
     assert filtered["summary"]["units"] == 4
     assert {unit["kind"] for unit in filtered["units"]} == {"line"}
+||||||| e89e69b
+    # a filter that the JSON or HTML output would not apply is refused, not ignored
+    assert main(["collate", "--kind", "line", "--format", "json"]) == 2
+    assert "text output only" in capsys.readouterr().err
+=======
+    assert main(["collate", "--kind", "line", "--format", "json"]) == 0
+    filtered = json.loads(capsys.readouterr().out)
+    assert filtered["summary"]["units"] == 4
+    assert {unit["kind"] for unit in filtered["units"]} == {"line"}
+    agrees = filtered["summary"]["corpus_agrees"]
+    assert sum(agrees.values()) == filtered["summary"]["units"]
+    for witness, count in agrees.items():
+        assert count == sum(u["corpus_agrees"] == witness for u in filtered["units"])
+
+
+def test_filtered_report_recounts_agreement_for_partial_and_empty_selections(report):
+    partial = c.filtered(report, c.select(report, kind="line"))
+    assert partial["summary"]["units"] == len(partial["units"]) > 0
+    assert partial["summary"]["corpus_agrees"] == {
+        w: sum(u["corpus_agrees"] == w for u in partial["units"]) for w in (c.E, c.HG, c.NEITHER)
+    }
+    empty = c.filtered(report, [])
+    assert empty["units"] == [] and empty["lines"] == []
+    assert empty["summary"]["corpus_agrees"] == {c.E: 0, c.HG: 0, c.NEITHER: 0}
+    assert empty["summary"]["by_kind"] == dict.fromkeys(c.KIND_LABELS, 0)
+    assert (empty["summary"][c.E], empty["summary"][c.HG]) == (0, 0)
+
+
+def test_filtered_report_counts_each_witness_over_the_retained_lines_only(report):
+    full = report["summary"]
+    assert c.filtered(report, [u["id"] for u in report["units"]]) is report
+    partial = c.filtered(report, c.select(report, kind="line"))
+    for witness in (c.E, c.HG):
+        assert partial["summary"][witness] == sum(
+            x.get(witness) is not None for x in partial["lines"]
+        )
+        assert partial["summary"][witness] < full[witness]
+    # GP.252b/c are in Hg only and GP.637-638 in E only: a selection of those lines counts so.
+    ids = [
+        u
+        for line in report["lines"]
+        if line["ref"] in ("GP.252b", "GP.252c")
+        for u in line["units"]
+    ]
+    only_hg = c.filtered(report, ids)
+    assert only_hg["summary"][c.E] == 0
+    assert only_hg["summary"][c.HG] == only_hg["summary"]["lines"] > 0
+>>>>>>> origin/main

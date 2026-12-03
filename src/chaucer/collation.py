@@ -599,6 +599,53 @@ def _rhyme(word_a: str, word_b: str, lexicon: Lexicon | None) -> str:
     return str(classify(ending(word_a, lexicon), ending(word_b, lexicon))["kind"])
 
 
+def _refine(
+    ops: list[tuple[str, int, int, int, int]], a: list[str], b: list[str]
+) -> list[tuple[str, int, int, int, int]]:
+    """Split each replacement of several words by several others at the words both sides spell
+    alike, so that a variant inside it does not carry the rest of the replacement with it.
+
+    GP.603: Skeat's ``ne herde ne`` against Hengwrt's ``hierde nor`` becomes the omission of
+    ``ne``, ``herde`` = ``hierde``, and ``ne`` / ``nor``; Ellesmere has ``nor`` too, so only the
+    omission is Hengwrt's own reading."""
+    out: list[tuple[str, int, int, int, int]] = []
+    for tag, i1, i2, j1, j2 in ops:
+        if tag != "replace" or i2 - i1 < 2 or j2 - j1 < 2:
+            out.append((tag, i1, i2, j1, j2))
+            continue
+        # longest run of spelt-alike word pairs, in order (a small LCS over same_word)
+        n, m = i2 - i1, j2 - j1
+        best = [[0] * (m + 1) for _ in range(n + 1)]
+        for x in range(n - 1, -1, -1):
+            for y in range(m - 1, -1, -1):
+                if same_word(a[i1 + x], b[j1 + y]):
+                    best[x][y] = best[x + 1][y + 1] + 1
+                else:
+                    best[x][y] = max(best[x + 1][y], best[x][y + 1])
+        anchors: list[tuple[int, int]] = []
+        x = y = 0
+        while x < n and y < m:
+            if same_word(a[i1 + x], b[j1 + y]) and best[x][y] == best[x + 1][y + 1] + 1:
+                anchors.append((i1 + x, j1 + y))
+                x, y = x + 1, y + 1
+            elif best[x + 1][y] >= best[x][y + 1]:
+                x += 1
+            else:
+                y += 1
+        if not anchors:
+            out.append((tag, i1, i2, j1, j2))
+            continue
+        pa, pb = i1, j1
+        for ai, bj in [*anchors, (i2, j2)]:
+            if pa < ai or pb < bj:
+                gap = "replace" if pa < ai and pb < bj else ("delete" if pa < ai else "insert")
+                out.append((gap, pa, ai, pb, bj))
+            if ai < i2:
+                out.append(("equal", ai, ai + 1, bj, bj + 1))
+            pa, pb = ai + 1, bj + 1
+    return out
+
+
 def _apply(
     corpus_words: list[str],
     witness_words: list[str],
@@ -611,7 +658,7 @@ def _apply(
     against Skeat his words stay; a word put in that Skeat has elsewhere in the line is taken out
     there, so it is not read twice. Returns the rebuilt words and every substantive span (corpus
     i1, i2, witness j1, j2)."""
-    ops = _opcodes(corpus_words, witness_words)
+    ops = _refine(_opcodes(corpus_words, witness_words), corpus_words, witness_words)
     spans = [(i1, i2, j1, j2) for tag, i1, i2, j1, j2 in ops if tag != "equal"]
     chosen = set(spans) if only is None else {s for u, m in only for s in _touching(spans, u, m)}
     for ins in [x for x in chosen if x[0] == x[1]]:
@@ -844,6 +891,7 @@ def dumps(report: dict[str, Any]) -> str:
     return out + "\n}\n"
 
 
+<<<<<<< HEAD
 def filtered(report: dict[str, Any], ids: list[str]) -> dict[str, Any]:
     """Return a self-consistent report containing only the selected variant units."""
     wanted = set(ids)
@@ -874,6 +922,38 @@ def filtered(report: dict[str, Any], ids: list[str]) -> dict[str, Any]:
     return out
 
 
+||||||| e89e69b
+=======
+def filtered(report: dict[str, Any], ids: list[str]) -> dict[str, Any]:
+    """Return a self-consistent report containing only the selected variant units."""
+    wanted = set(ids)
+    if wanted == {unit["id"] for unit in report["units"]}:
+        return report
+    out = {**report, "summary": {**report["summary"]}}
+    out["units"] = [u for u in report["units"] if u["id"] in wanted]
+    out["lines"] = []
+    for line in report["lines"]:
+        unit_ids = [unit_id for unit_id in line.get("units", []) if unit_id in wanted]
+        if unit_ids:
+            out["lines"].append({**line, "units": unit_ids})
+    summary = out["summary"]
+    summary["units"] = len(out["units"])
+    summary["lines"] = len(out["lines"])
+    for witness in (E, HG):
+        summary[witness] = sum(1 for x in out["lines"] if x.get(witness) is not None)
+    summary["lines_with_variants"] = len(out["lines"])
+    summary["by_kind"] = {
+        kind: sum(u["kind"] == kind for u in out["units"]) for kind in KIND_LABELS
+    }
+    summary["corpus_agrees"] = {
+        k: sum(1 for u in out["units"] if u["corpus_agrees"] == k) for k in (E, HG, NEITHER)
+    }
+    for key in ("metre_differs", "rhyme_differs"):
+        summary[key] = [ref for ref in summary[key] if any(x["ref"] == ref for x in out["lines"])]
+    return out
+
+
+>>>>>>> origin/main
 # ---------------------------------------------------------------------------------------------
 # the reader's variants page
 

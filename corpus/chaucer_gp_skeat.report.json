@@ -82,7 +82,7 @@
       ]
     },
     "final_e": {
-      "count": 71,
+      "count": 69,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -113,13 +113,11 @@
         "GP.407",
         "GP.428",
         "GP.438",
-        "GP.449",
         "GP.451",
         "GP.454",
         "GP.460",
         "GP.474",
         "GP.481",
-        "GP.494",
         "GP.506",
         "GP.507",
         "GP.510",
@@ -5782,31 +5780,11 @@
       "text": "She passed hem of Ypres and of Gaunt."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'parisshe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'parisshe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "parisshe",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.449",
-      "syllables": 11,
+      "syllables": 10,
       "text": "In al the parisshe wyf ne was ther noon"
     },
     {
@@ -6491,31 +6469,11 @@
       "text": "In siknes nor in meschief, to visyte"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'parisshe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'parisshe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "parisshe",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.494",
-      "syllables": 12,
+      "syllables": 11,
       "text": "The ferreste in his parisshe, muche and lyte,"
     },
     {
@@ -11048,13 +11006,13 @@
   ],
   "parts": [
     {
-      "failed": 182,
+      "failed": 180,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.7884,
-      "passed": 678,
+      "pass_rate": 0.7907,
+      "passed": 680,
       "total": 860
     }
   ],
@@ -11064,13 +11022,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 182,
-    "failed_excluding_recognised": 180,
-    "pass_rate": 0.7884,
-    "passed": 678,
+    "failed": 180,
+    "failed_excluding_recognised": 178,
+    "pass_rate": 0.7907,
+    "passed": 680,
     "recognised": 2,
     "total": 860,
-    "valid": 680,
-    "valid_rate": 0.7907
+    "valid": 682,
+    "valid_rate": 0.793
   }
 }

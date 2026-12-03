@@ -106,8 +106,19 @@ def test_each_rule_is_introduced_once_with_a_true_example(course: dict) -> None:
         for r in lesson["pronunciation"]["new_rules"]:
             ex = r["example"]
             row = next(x for x in lesson["lines"] if x["ref"] == ex["ref"])
-            li = pron_mod.transcribe_line(row["text"], ref=row["ref"])
+            moved = _rhyme_stress(CORPUS).get(row["ref"])
+            li = pron_mod.transcribe_line(row["text"], ref=row["ref"], rhyme_stress=moved)
             assert any(w.word == ex["form"] and r["id"] in w.rules for w in li.words)
+
+
+_MOVED: dict = {}
+
+
+def _rhyme_stress(path: Path) -> dict:
+    """``ref -> reading`` for the lines of ``path`` whose rhyme word takes rhyme_stress."""
+    if path not in _MOVED:
+        _MOVED[path] = pron_mod.rhyme_analysis(parse_corpus(path.read_bytes(), path.stem))[1]
+    return _MOVED[path]
 
 
 def test_metre_matches_the_committed_report(course: dict) -> None:
@@ -120,7 +131,7 @@ def test_metre_matches_the_committed_report(course: dict) -> None:
         assert [f["ref"] for f in m["failing"]] == [r["ref"] for r in rows if not r["ok"]]
         for f in m["failing"]:
             assert f["cause"] == report[f["ref"]]["cause"]["cause"]
-    assert sum(lesson["metre"]["passed"] for lesson in course["lessons"]) == 678
+    assert sum(lesson["metre"]["passed"] for lesson in course["lessons"]) == 680
 
 
 def test_answers_come_from_the_data(course: dict) -> None:

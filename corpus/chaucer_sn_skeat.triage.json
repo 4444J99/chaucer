@@ -1,22 +1,22 @@
 {
   "baseline": {
-    "failed": 151,
-    "passed": 402,
+    "failed": 149,
+    "passed": 404,
     "total": 553
   },
   "candidates": [
     {
       "broken": 1,
-      "fixed": 11,
+      "fixed": 10,
       "fixed_refs": [
         "SNP.92",
         "SNP.99",
         "SNT.176",
         "SNT.194",
-        "SNT.196"
+        "SNT.275"
       ],
-      "gain": 10,
-      "in_failing_lines": 11,
+      "gain": 9,
+      "in_failing_lines": 10,
       "variant": "syncope",
       "word": "cecile"
     },
@@ -46,7 +46,7 @@
         "SNT.412"
       ],
       "gain": 6,
-      "in_failing_lines": 11,
+      "in_failing_lines": 10,
       "variant": "no_final_e",
       "word": "cecile"
     },
@@ -231,30 +231,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "SNT.196",
-        "SNT.383"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "owene"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "SNT.196",
-        "SNT.383"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "owene"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "SNT.430",
         "SNT.542"
       ],
@@ -346,6 +322,18 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "ioye"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "SNT.229",
+        "SNT.321"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "lese"
     },
     {
       "broken": 0,
@@ -511,9 +499,21 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "almache"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "SNT.362",
+        "SNT.431"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "almache"
     }
   ],
-  "candidates_considered": 382,
+  "candidates_considered": 378,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sn_skeat.txt"

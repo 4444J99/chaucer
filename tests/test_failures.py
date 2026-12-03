@@ -14,11 +14,12 @@ import pytest
 from chaucer import failures
 from chaucer.cli import main
 from chaucer.corpus import parse_corpus
-from chaucer.middle_english import validate_line
+from chaucer.middle_english import scan_line, validate_line
 from chaucer.variants import load_variants
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "corpus"
+<<<<<<< HEAD
 
 
 def test_zero_syllable_token_does_not_crash_hiatus_diagnosis():
@@ -38,6 +39,47 @@ def test_internal_glide_does_not_restore_neighboring_final_e(text, word):
     assert any(r.kind == failures.GLIDE and r.word == word and r.delta == -1 for r in repairs)
 
 
+||||||| e89e69b
+=======
+
+
+def test_zero_syllable_token_does_not_crash_hiatus_diagnosis():
+    diagnosis = failures.diagnose("St. Anne")
+    assert diagnosis is not None
+
+
+def test_initial_i_as_j_accounts_for_restored_neighboring_final_e():
+    # MLT.409: reading Ioye as Joye saves a syllable but stops alle's -e from eliding.
+    scan = scan_line("And welcometh hir with alle Ioye and blis.")
+    repairs = failures.candidate_repairs(scan)
+    assert scan.syllables == 11
+    assert [(repair.kind, repair.delta) for repair in repairs if repair.word == "Ioye"] == [
+        (failures.SPLIT, 0)
+    ]
+    # KnT.1060: the same with evene Ioynant.
+    scan = scan_line("And evene Ioynant to the gardin-wal")
+    repairs = failures.candidate_repairs(scan)
+    assert scan.syllables == 11
+    assert [(repair.kind, repair.delta) for repair in repairs if repair.word == "Ioynant"] == [
+        (failures.SPLIT, 0)
+    ]
+
+
+@pytest.mark.parametrize(
+    ("text", "word"),
+    [
+        ("I trowe ye studie aboute som sophyme,", "studie"),  # ClP.5
+        ("Thy brother sone, that was thy double allye,", "allye"),  # MkT.3593
+    ],
+)
+def test_internal_glide_after_an_elided_final_e_still_saves_a_syllable(text, word):
+    repairs = failures.candidate_repairs(scan_line(text))
+    assert [(repair.kind, repair.delta) for repair in repairs if repair.word == word] == [
+        (failures.GLIDE, -1)
+    ]
+
+
+>>>>>>> origin/main
 STEMS = (
     "gp",
     "knt",
@@ -249,7 +291,7 @@ def test_committed_reports_classify_every_failing_line(stem):
 # Counts per cause per text, as committed (the README table quotes them).
 EXPECTED_COUNTS = {
     "gp": {
-        "final_e": 71,
+        "final_e": 69,
         "elision": 68,
         "lexicon": 34,
         "headless": 2,
@@ -259,26 +301,26 @@ EXPECTED_COUNTS = {
     },
     "knt": {
         "final_e": 209,
-        "elision": 180,
-        "lexicon": 136,
+        "elision": 181,
+        "lexicon": 134,
         "headless": 3,
         "broken_backed": 2,
         "variant": 0,
         "irregular": 27,
     },
     "mil": {
-        "final_e": 81,
-        "elision": 41,
-        "lexicon": 39,
+        "final_e": 83,
+        "elision": 39,
+        "lexicon": 33,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
         "irregular": 5,
     },
     "rv": {
-        "final_e": 44,
-        "elision": 30,
-        "lexicon": 39,
+        "final_e": 45,
+        "elision": 29,
+        "lexicon": 36,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
@@ -287,34 +329,34 @@ EXPECTED_COUNTS = {
     "ck": {
         "final_e": 10,
         "elision": 7,
-        "lexicon": 9,
+        "lexicon": 7,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
         "irregular": 1,
     },
     "ml": {
-        "final_e": 140,
-        "elision": 91,
-        "lexicon": 103,
+        "final_e": 138,
+        "elision": 92,
+        "lexicon": 99,
         "headless": 0,
         "broken_backed": 0,
         "variant": 1,
         "irregular": 5,
     },
     "wb": {
-        "final_e": 212,
-        "elision": 100,
-        "lexicon": 77,
+        "final_e": 209,
+        "elision": 96,
+        "lexicon": 68,
         "headless": 1,
         "broken_backed": 1,
         "variant": 0,
         "irregular": 17,
     },
     "fr": {
-        "final_e": 61,
+        "final_e": 59,
         "elision": 26,
-        "lexicon": 30,
+        "lexicon": 26,
         "headless": 0,
         "broken_backed": 0,
         "variant": 1,
@@ -322,30 +364,30 @@ EXPECTED_COUNTS = {
     },
     "sum": {
         "final_e": 87,
-        "elision": 48,
-        "lexicon": 28,
+        "elision": 47,
+        "lexicon": 24,
         "headless": 1,
         "broken_backed": 0,
         "variant": 0,
         "irregular": 6,
     },
     "cl": {
-        "final_e": 111,
-        "elision": 59,
-        "lexicon": 46,
+        "final_e": 108,
+        "elision": 56,
+        "lexicon": 37,
         "headless": 0,
         "broken_backed": 1,
         "variant": 0,
         "irregular": 3,
     },
     "mer": {
-        "final_e": 152,
+        "final_e": 147,
         "elision": 117,
-        "lexicon": 74,
+        "lexicon": 68,
         "headless": 2,
         "broken_backed": 1,
         "variant": 0,
-        "irregular": 27,
+        "irregular": 26,
     },
     "sq": {
         "final_e": 74,
@@ -358,7 +400,7 @@ EXPECTED_COUNTS = {
     },
     "fkl": {
         "final_e": 146,
-        "elision": 83,
+        "elision": 82,
         "lexicon": 74,
         "headless": 0,
         "broken_backed": 0,
@@ -368,7 +410,7 @@ EXPECTED_COUNTS = {
     "phy": {
         "broken_backed": 0,
         "elision": 19,
-        "final_e": 20,
+        "final_e": 19,
         "headless": 0,
         "irregular": 2,
         "lexicon": 14,
@@ -376,20 +418,20 @@ EXPECTED_COUNTS = {
     },
     "pard": {
         "broken_backed": 0,
-        "elision": 69,
-        "final_e": 71,
+        "elision": 68,
+        "final_e": 67,
         "headless": 1,
         "irregular": 12,
-        "lexicon": 40,
+        "lexicon": 38,
         "variant": 0,
     },
     "shp": {
         "broken_backed": 0,
         "elision": 25,
-        "final_e": 44,
+        "final_e": 40,
         "headless": 0,
         "irregular": 4,
-        "lexicon": 35,
+        "lexicon": 34,
         "variant": 0,
     },
     "pri": {
@@ -398,7 +440,7 @@ EXPECTED_COUNTS = {
         "final_e": 14,
         "headless": 0,
         "irregular": 3,
-        "lexicon": 16,
+        "lexicon": 15,
         "variant": 0,
     },
     "th": {
@@ -421,52 +463,52 @@ EXPECTED_COUNTS = {
     },
     "mk": {
         "broken_backed": 0,
-        "elision": 68,
-        "final_e": 66,
+        "elision": 66,
+        "final_e": 63,
         "headless": 0,
         "irregular": 8,
-        "lexicon": 63,
+        "lexicon": 59,
         "variant": 0,
     },
     "npt": {
         "broken_backed": 0,
         "elision": 62,
-        "final_e": 77,
+        "final_e": 76,
         "headless": 0,
         "irregular": 12,
-        "lexicon": 49,
+        "lexicon": 48,
         "variant": 0,
     },
     "sn": {
         "broken_backed": 0,
         "elision": 52,
-        "final_e": 48,
+        "final_e": 47,
         "headless": 0,
         "irregular": 6,
-        "lexicon": 45,
+        "lexicon": 44,
         "variant": 0,
     },
     "cy": {
         "broken_backed": 1,
-        "elision": 70,
-        "final_e": 103,
+        "elision": 71,
+        "final_e": 101,
         "headless": 0,
         "irregular": 13,
-        "lexicon": 41,
+        "lexicon": 40,
         "variant": 0,
     },
     "mcp": {
         "broken_backed": 0,
         "elision": 28,
-        "final_e": 53,
+        "final_e": 52,
         "headless": 0,
         "irregular": 9,
-        "lexicon": 11,
+        "lexicon": 10,
         "variant": 0,
     },
     "pars": {
         "broken_backed": 0,
-        "elision": 4,
+        "elision": 3,
         "final_e": 6,
         "headless": 0,
         "irregular": 0,
@@ -484,7 +526,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 182 failing lines fail" in page
+    assert "Why the 180 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -494,7 +536,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 678/860 pass; 182 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 680/860 pass; 180 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 
@@ -504,7 +546,7 @@ def test_cli_failure_causes_json(capsys):
     assert main(["failure-causes", str(path), "--format", "json"]) == 0
     data = json.loads(capsys.readouterr().out)["chaucer_ck_skeat.txt"]
     assert data["causes"]["irregular"]["lines"][0]["ref"] == "CkT.4379"
-    assert data["summary"]["failed"] == 27
+    assert data["summary"]["failed"] == 25
 
 
 def test_cli_failure_causes_rejects_unknown_cause(capsys):

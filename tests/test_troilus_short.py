@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -275,7 +276,7 @@ def test_difference_from_the_couplets(profile):
     base_vs = profile["by_group"][forms.BASELINE]["vs_couplets"]
     assert all(base_vs[k].get("intervals_overlap") in (True, None) for k in metrics.KEYS)
     tc = profile["by_group"]["troilus:rhyme_royal"]["metrics"]
-    assert tc["regular"]["count"] == 892  # the committed report's passing lines
+    assert tc["regular"]["count"] == 899  # the committed report's passing lines
 
 
 def test_group_counts_equal_the_texts_counts(profile):
@@ -361,17 +362,30 @@ def test_committed_ipa_files_match_a_fresh_build(tmp_path):
 
 def test_rhyme_conflicts_are_the_other_rhyme_index_unmatched_pairs():
     # rhyme_vs_vowel_rules is read from the same rhyme royal and lyric stanza pairs as the
-    # Troilus / short-poem rhyme index: its lines are exactly those of its no_ipa_rhyme pairs
+    # Troilus / short-poem rhyme index: its pairs are the index's no_ipa_rhyme pairs, less those
+    # the rhyme_stress rule settles (each with a moved stress on one of its lines)
+    from chaucer import pronunciation as pron
+
     index = json.loads((OTHER / "rhyme" / "rhyme_index.json").read_text("utf-8"))
     unmatched = {
-        side["ref"]
-        for p in index["pairs"]
-        if p["kind"] == "no_ipa_rhyme"
-        for side in (p["a"], p["b"])
+        (p["a"]["ref"], p["b"]["ref"]) for p in index["pairs"] if p["kind"] == "no_ipa_rhyme"
     }
+    conflicts: dict = {}
+    moved: dict = {}
+    for path in (TC1, SHORT):
+        found, rule = pron.rhyme_analysis(parse_corpus(path.read_bytes(), path.stem))
+        conflicts.update(found)
+        moved.update(rule)
+    listed = {
+        tuple(re.findall(r"(\S+) \S+ /[^/]+/", detail))
+        for details in conflicts.values()
+        for _, detail in details
+    }
+    assert unmatched and listed <= unmatched
+    assert all(a in moved or b in moved for a, b in unmatched - listed)
     rows = (OTHER / "ipa" / "conflicts.tsv").read_text("utf-8").splitlines()[1:]
     flagged = {r.split("\t")[1] for r in rows if r.split("\t")[2] == "rhyme_vs_vowel_rules"}
-    assert unmatched and flagged == unmatched
+    assert flagged == {ref for pair in listed for ref in pair}
 
 
 def test_committed_vocabulary_files_match_a_fresh_build(tmp_path):

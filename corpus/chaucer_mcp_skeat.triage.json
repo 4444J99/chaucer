@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 101,
-    "passed": 261,
+    "failed": 99,
+    "passed": 263,
     "total": 362
   },
   "candidates": [
@@ -253,18 +253,6 @@
       "word": "awake"
     },
     {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "McT.221",
-        "McT.341"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "dere"
-    },
-    {
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
@@ -389,17 +377,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "McT.217"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "above"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "McT.105"
       ],
       "gain": 1,
@@ -472,9 +449,31 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "availleth"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "McT.149"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "await"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "McT.241"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "biheld"
     }
   ],
-  "candidates_considered": 242,
+  "candidates_considered": 234,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mcp_skeat.txt"

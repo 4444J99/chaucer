@@ -38,6 +38,7 @@ def test_link_check_passes_on_the_built_site(built: Path) -> None:
     assert main(["check-site", str(built)]) == 0
 
 
+<<<<<<< HEAD
 @pytest.mark.parametrize(
     ("name", "content"),
     [("app.js", 'fetch("https://example.invalid/data")'), ("app.css", '@import "https://x";')],
@@ -67,6 +68,45 @@ def test_link_check_allows_data_url_but_rejects_https_url_in_css(tmp_path, funct
     assert any("network" in problem for problem in site.check(tmp_path).problems)
 
 
+||||||| e89e69b
+=======
+@pytest.mark.parametrize(
+    ("name", "content"),
+    [
+        ("app.js", 'fetch("https://example.invalid/data")'),
+        ("app.css", '@import "https://x";'),
+        ("app.css", "@IMPORT 'x.css';"),
+        ("app.css", "a{background:URL(https://example.invalid/a.png)}"),
+        ("app.css", "a{background:Url( '//example.invalid/a.png')}"),
+    ],
+)
+def test_link_check_rejects_network_loads_in_standalone_assets(tmp_path, name, content):
+    (tmp_path / "index.html").write_text(
+        f'<html lang="en"><head><title>x</title></head>'
+        f'<body><a href="{name}">asset</a></body></html>',
+        "utf-8",
+    )
+    (tmp_path / name).write_text(content, "utf-8")
+    assert any("network" in problem for problem in site.check(tmp_path).problems)
+
+
+def test_link_check_allows_embedded_data_urls_in_standalone_styles(tmp_path):
+    (tmp_path / "index.html").write_text(
+        '<html lang="en"><head><title>x</title></head>'
+        '<body><a href="app.css">asset</a></body></html>',
+        "utf-8",
+    )
+    (tmp_path / "app.css").write_text(
+        'a{background:url(data:image/png;base64,AAAA)} b{background:url("DATA:image/gif,x")}'
+        " c{background:URL(DATA:image/png;base64,AAAA)}",
+        "utf-8",
+    )
+    assert not any("network" in problem for problem in site.check(tmp_path).problems)
+    (tmp_path / "app.css").write_text("a{background:url(https://example.invalid/x.png)}", "utf-8")
+    assert any("network" in problem for problem in site.check(tmp_path).problems)
+
+
+>>>>>>> origin/main
 def test_same_input_gives_the_same_bytes(built: Path) -> None:
     assert _files(built) == site.build(ROOT)
 

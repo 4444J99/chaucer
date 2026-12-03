@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 373,
-    "passed": 855,
+    "failed": 361,
+    "passed": 867,
     "total": 1228
   },
   "candidates": [
@@ -51,21 +51,6 @@
       "word": "sholde"
     },
     {
-      "broken": 0,
-      "fixed": 8,
-      "fixed_refs": [
-        "MerP.1243",
-        "MerT.1299",
-        "MerT.1488",
-        "MerT.1490",
-        "MerT.1597"
-      ],
-      "gain": 8,
-      "in_failing_lines": 9,
-      "variant": "syncope",
-      "word": "owene"
-    },
-    {
       "broken": 1,
       "fixed": 8,
       "fixed_refs": [
@@ -79,21 +64,6 @@
       "in_failing_lines": 11,
       "variant": "syncope",
       "word": "never"
-    },
-    {
-      "broken": 0,
-      "fixed": 7,
-      "fixed_refs": [
-        "MerP.1243",
-        "MerT.1299",
-        "MerT.1488",
-        "MerT.1490",
-        "MerT.1790"
-      ],
-      "gain": 7,
-      "in_failing_lines": 9,
-      "variant": "no_final_e",
-      "word": "owene"
     },
     {
       "broken": 0,
@@ -124,20 +94,6 @@
       "in_failing_lines": 8,
       "variant": "syncope",
       "word": "wommen"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "MerE.2420",
-        "MerT.1299",
-        "MerT.1303",
-        "MerT.1681"
-      ],
-      "gain": 4,
-      "in_failing_lines": 7,
-      "variant": "no_final_e",
-      "word": "kepe"
     },
     {
       "broken": 0,
@@ -182,20 +138,6 @@
       "word": "sire"
     },
     {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "MerT.1868",
-        "MerT.1873",
-        "MerT.2203",
-        "MerT.2206"
-      ],
-      "gain": 4,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "speke"
-    },
-    {
       "broken": 1,
       "fixed": 5,
       "fixed_refs": [
@@ -209,6 +151,20 @@
       "in_failing_lines": 6,
       "variant": "no_final_e",
       "word": "whiche"
+    },
+    {
+      "broken": 0,
+      "fixed": 4,
+      "fixed_refs": [
+        "MerT.1868",
+        "MerT.1873",
+        "MerT.2203",
+        "MerT.2206"
+      ],
+      "gain": 4,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "speke"
     },
     {
       "broken": 0,
@@ -418,19 +374,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "MerT.1283",
-        "MerT.1322",
-        "MerT.1495"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "estaat"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "MerT.1270",
         "MerT.2211",
         "MerT.2336"
@@ -546,6 +489,19 @@
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
+        "MerE.2420",
+        "MerT.1303",
+        "MerT.1681"
+      ],
+      "gain": 2,
+      "in_failing_lines": 6,
+      "variant": "no_final_e",
+      "word": "kepe"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
         "MerT.1298",
         "MerT.1498",
         "MerT.1615"
@@ -554,9 +510,47 @@
       "in_failing_lines": 6,
       "variant": "no_final_e",
       "word": "more"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "MerP.1239",
+        "MerT.1511",
+        "MerT.1539"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "coude"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "MerT.1298",
+        "MerT.2281",
+        "MerT.2285"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "trewe"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MerT.1870",
+        "MerT.2317"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "answere"
     }
   ],
-  "candidates_considered": 708,
+  "candidates_considered": 695,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mer_skeat.txt"
