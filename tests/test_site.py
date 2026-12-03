@@ -38,38 +38,6 @@ def test_link_check_passes_on_the_built_site(built: Path) -> None:
     assert main(["check-site", str(built)]) == 0
 
 
-<<<<<<< HEAD
-@pytest.mark.parametrize(
-    ("name", "content"),
-    [("app.js", 'fetch("https://example.invalid/data")'), ("app.css", '@import "https://x";')],
-)
-def test_link_check_rejects_network_loads_in_standalone_assets(tmp_path, name, content):
-    (tmp_path / "index.html").write_text(
-        f'<html lang="en"><head><title>x</title></head>'
-        f'<body><a href="{name}">asset</a></body></html>',
-        "utf-8",
-    )
-    (tmp_path / name).write_text(content, "utf-8")
-    assert any("network" in problem for problem in site.check(tmp_path).problems)
-
-
-@pytest.mark.parametrize("function", ["url", "URL"])
-@pytest.mark.parametrize("scheme", ["data", "DATA"])
-def test_link_check_allows_data_url_but_rejects_https_url_in_css(tmp_path, function, scheme):
-    (tmp_path / "index.html").write_text(
-        '<html lang="en"><head><title>x</title></head>'
-        '<body><a href="app.css">css</a></body></html>',
-        "utf-8",
-    )
-    css = tmp_path / "app.css"
-    css.write_text(f"a{{background:{function}({scheme}:image/png;base64,AAAA)}}", "utf-8")
-    assert site.check(tmp_path).problems == []
-    css.write_text(f'a{{background:{function}("https://example.invalid/a.png")}}', "utf-8")
-    assert any("network" in problem for problem in site.check(tmp_path).problems)
-
-
-||||||| e89e69b
-=======
 @pytest.mark.parametrize(
     ("name", "content"),
     [
@@ -106,7 +74,6 @@ def test_link_check_allows_embedded_data_urls_in_standalone_styles(tmp_path):
     assert any("network" in problem for problem in site.check(tmp_path).problems)
 
 
->>>>>>> origin/main
 def test_same_input_gives_the_same_bytes(built: Path) -> None:
     assert _files(built) == site.build(ROOT)
 

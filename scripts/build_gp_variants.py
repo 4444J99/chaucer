@@ -19,15 +19,9 @@ in the Riverside line; any miss aborts. A lemma that occurs more than once in it
 be marked ``high``.
 """
 
-<<<<<<< HEAD
-import contextlib
-import hashlib
-||||||| e89e69b
-=======
 import contextlib
 import hashlib
 import html
->>>>>>> origin/main
 import json
 import re
 import sys
@@ -48,6 +42,17 @@ PINS = [
     ),
     ("Riverside", "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774", "utf-8"),
 ]
+
+# Keep three positional entries so each source role retains an independent checksum contract.
+EXPECTED = (PINS[0], PINS[1], PINS[2])
+
+
+def decode_source(raw):
+    """Decode a UTF-8 conversion or its pinned ISO-8859-1 original."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("iso-8859-1")
 
 
 def verified_text(role, path, expected, encoding):
@@ -84,47 +89,14 @@ def riverside_rows(page):
             rows[int(m.group(1))] = m.group(2)
     return rows
 
-EXPECTED = (
-    (vol4, "2506000b31a78ae72dd9d1dd755fb3f305c42516b293960c222ad78509fc00db"),
-    (vol5, "2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab"),
-    (riv, "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774"),
-)
-
-
-def verify_source(path, expected):
-    with open(path, "rb") as source:
-        raw = source.read()
-    candidates = {hashlib.sha256(raw).hexdigest()}
-    # The two Gutenberg inputs are documented as ISO-8859-1 files converted to UTF-8.  Recreate
-    # their archived bytes so either the pinned original or its lossless UTF-8 conversion works.
-    with contextlib.suppress(UnicodeDecodeError, UnicodeEncodeError):
-        candidates.add(hashlib.sha256(raw.decode("utf-8").encode("iso-8859-1")).hexdigest())
-    if expected not in candidates:
-        raise SystemExit(f"{path}: SHA-256 does not match the pinned source ({expected})")
-
-
-for source, digest in EXPECTED:
-    verify_source(source, digest)
-
 
 def squash(s):
     return re.sub(r"\s+", " ", s)
 
 
 def read(path):
-    with open(path, "rb") as source:
-        raw = source.read()
-    return decode_source(raw)
-
-
-def decode_source(raw):
-    """Decode a verified UTF-8 conversion or its pinned ISO-8859-1 original."""
-    try:
-        return raw.decode("utf-8")
-    except UnicodeDecodeError:
-        # verify_source accepts the pinned Gutenberg originals as well as their lossless UTF-8
-        # conversions, so the reader must accept the originals on the same terms.
-        return raw.decode("iso-8859-1")
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
 
 
 def R(text, *w, kind="reading"):

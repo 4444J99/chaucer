@@ -19,12 +19,6 @@ from chaucer.variants import load_variants
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "corpus"
-<<<<<<< HEAD
-
-
-def test_zero_syllable_token_does_not_crash_hiatus_diagnosis():
-    diagnosis = failures.diagnose("St. Anne")
-    assert diagnosis is not None
 
 
 def test_initial_i_glide_accounts_for_restored_neighboring_final_e():
@@ -37,10 +31,6 @@ def test_initial_i_glide_accounts_for_restored_neighboring_final_e():
 def test_internal_glide_does_not_restore_neighboring_final_e(text, word):
     repairs = failures.candidate_repairs(failures.scan_line(text))
     assert any(r.kind == failures.GLIDE and r.word == word and r.delta == -1 for r in repairs)
-
-
-||||||| e89e69b
-=======
 
 
 def test_zero_syllable_token_does_not_crash_hiatus_diagnosis():
@@ -79,7 +69,6 @@ def test_internal_glide_after_an_elided_final_e_still_saves_a_syllable(text, wor
     ]
 
 
->>>>>>> origin/main
 STEMS = (
     "gp",
     "knt",

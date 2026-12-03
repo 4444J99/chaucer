@@ -14,15 +14,6 @@ reconstruction.
 
 ### Added
 
-<<<<<<< HEAD
-- `full_schedule.served_by_composer` in daily reconstruction output now says whether the
-  scheduled teller is served by the composer, rather than whether the scheduled slot was picked.
-- Commands and generated pages now reject colliding outputs and conflicting selectors, preserve
-  filtered and excerpted scholarly data, measure final -e and reconstruction support accurately,
-  handle short/prose/custom inputs, and enforce the static site's offline guarantee in linked
-  scripts and styles; the variants rebuild also verifies every pinned input checksum.
-||||||| e89e69b
-=======
 - The tale-order integrity checks now verify all 24 recorded link-passage references against
   committed corpus lines, with the intentionally excluded spurious passage recorded explicitly.
 - A daily reconstruction's `full_schedule.served_by_composer` now says whether the scheduled
@@ -57,7 +48,6 @@ reconstruction.
 - The General Prologue's second lexicon pass (#133) reads `parisshe` as two syllables, as Skeat
   prints "parish": the Prologue scans 680 of 860 lines (was 678) and the Wife of Bath 857 of
   1264 (was 856).
->>>>>>> origin/main
 - Pronunciation reports classify the rhyme-versus-vowel-rule conflicts by their disagreeing IPA
   spans, with a heuristic label for each class; the cited `Iohn`/`John` spelling rule is used by
   the scansion as well as the IPA throughout the corpus and raises Tales coverage to 79.39%.

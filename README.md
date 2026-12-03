@@ -2269,30 +2269,6 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
-<<<<<<< HEAD
-On 2026-12-03 the six CodeRabbit findings on #130 were fixed with regression tests: filtered
-collation witness totals, the daily schedule's served-teller meaning, native gloss-panel control
-activation with panel arrow navigation, and case-insensitive CSS URL functions and data schemes.
-The branch passed the repository gate and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
-
-On 2026-12-02 all eight CodeRabbit findings and the three overlapping Codex findings on #126
-were fixed with regression tests: filtered collation agreement totals, internal and initial
-glides, consistent final-e baselines, reader arrow navigation from the open details panel,
-offline data URLs, distinct source-role checksums, and decoding of pinned original source bytes.
-The branch passed `ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q`,
-and `PYTHONPATH=src python3 -m chaucer regenerate --check` after regenerating committed artefacts.
-
-On 2026-12-02 all twenty-two Codex findings on merged PRs #26, #27, #31, #32, #45, #58, #63,
-#70, #71 and #75 (#118) were checked against current main. Findings already resolved by later
-reader, speech, pronunciation and collation work were retained and covered by their regression
-tests; the remaining issues were fixed with tests for source hashes, selector and output
-collisions, final-e and reconstruction measurements, failure diagnosis, short and prose corpora,
-collation filters and excerpt rhyme alignment, keyboard focus, repository-root data loading, and
-offline standalone assets. The branch passed `ruff check .`, `ruff format --check .`,
-`PYTHONPATH=src python3 -m pytest -q`, and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
-
-||||||| e89e69b
-=======
 On 2026-12-03 all 24 tale-order link passages were checked by order and cited passage against
 the committed corpus lines; the one spurious passage which corpus extraction intentionally omits
 is recorded as such in the test fixture. Regenerated both tale-order HTML pages. Ran
@@ -2414,7 +2390,6 @@ committed corpus. Ran `chaucer regenerate` (48 files), then `ruff check .`,
 `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
 `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
->>>>>>> origin/main
 On 2026-12-02 the twelve unaddressed Codex findings on merged PRs #76, #77, #82, #98, #99, #115
 and #116 (#119) were checked against main: eleven were fixed with tests (consistency, course,
 scoreboard, daily workflow, reconstruction text loading, vocabulary paths, regenerate) and the
