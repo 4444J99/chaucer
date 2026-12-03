@@ -54,6 +54,14 @@ def test_report_shape_and_no_combined_score():
         assert c["corpus_baseline"]
 
 
+def test_line_final_e_uses_the_same_definition_in_corpus_and_passage():
+    lines = _passage("sote", "rote")
+    report = validation.validate_passage(lines, validation.profile_corpus(lines))
+    final_e = _criteria(report)["final_e"]
+    assert final_e["measured"]["sounded_e_per_line"] == 1.0
+    assert final_e["corpus_baseline"]["sounded_e_per_line"] == 1.0
+
+
 def test_line_final_e_counts_as_sounded_in_measurement():
     report = validation.validate_passage(_passage("sote", "rote"), _profile())
     final_e = _criteria(report)["final_e"]

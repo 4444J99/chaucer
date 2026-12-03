@@ -21,6 +21,18 @@ ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "corpus"
 
 
+def test_initial_i_glide_accounts_for_restored_neighboring_final_e():
+    scan = failures.scan_line("alle Ilye")
+    repairs = failures.candidate_repairs(scan)
+    assert any(r.kind == failures.GLIDE and r.word == "Ilye" and r.delta == 0 for r in repairs)
+
+
+@pytest.mark.parametrize("text, word", [("hadde envye", "envye"), ("double allye", "allye")])
+def test_internal_glide_does_not_restore_neighboring_final_e(text, word):
+    repairs = failures.candidate_repairs(failures.scan_line(text))
+    assert any(r.kind == failures.GLIDE and r.word == word and r.delta == -1 for r in repairs)
+
+
 def test_zero_syllable_token_does_not_crash_hiatus_diagnosis():
     diagnosis = failures.diagnose("St. Anne")
     assert diagnosis is not None

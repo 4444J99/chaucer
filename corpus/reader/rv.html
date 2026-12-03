@@ -827,7 +827,11 @@ document.addEventListener("keydown", (e) => {
     if (e.repeat) e.preventDefault();  // a held key must not close the panel it just opened
     return;
   }
-  const w = onClose ? current : e.target.closest && e.target.closest(".w");
+  const targetWord = e.target.closest && e.target.closest(".w");
+  const navigation = ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"]
+    .includes(e.key);
+  const w = onClose ? current : targetWord || (navigation && !tip.hidden && e.target.closest &&
+    e.target.closest("#gloss") ? current : null);
   if (!w) return;
   const n = AT.get(w);
   const line = Array.from(w.closest(".text").querySelectorAll(".w"));
@@ -838,7 +842,9 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowUp") to = lineWord(w, -1);
   else if (e.key === "Home") to = line[0];
   else if (e.key === "End") to = line[line.length - 1];
-  else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(w); return; }
+  else if (targetWord && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault(); select(w); return;
+  }
   else return;
   e.preventDefault();
   if (to) focusWord(to);
