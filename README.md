@@ -2269,13 +2269,10 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
-<<<<<<< HEAD
 On 2026-12-03 the review of the superseded issue #125 planning pass removed its stale queue and
 brittle prose assertions. `tests/test_readme.py` now checks that verification entries do not cite
 removed repository files. The repository gate passed.
 
-||||||| e89e69b
-=======
 On 2026-12-03 all 24 tale-order link passages were checked by order and cited passage against
 the committed corpus lines; the one spurious passage which corpus extraction intentionally omits
 is recorded as such in the test fixture. Regenerated both tale-order HTML pages. Ran
@@ -2397,7 +2394,6 @@ committed corpus. Ran `chaucer regenerate` (48 files), then `ruff check .`,
 `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
 `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
->>>>>>> origin/main
 On 2026-12-02 the twelve unaddressed Codex findings on merged PRs #76, #77, #82, #98, #99, #115
 and #116 (#119) were checked against main: eleven were fixed with tests (consistency, course,
 scoreboard, daily workflow, reconstruction text loading, vocabulary paths, regenerate) and the
