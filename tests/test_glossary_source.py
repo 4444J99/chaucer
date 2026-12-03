@@ -93,23 +93,31 @@ def test_every_new_gloss_is_cited_and_coverage_reaches_85_percent(seed, built):
     later = [r for r in rows[first_cited:] if r and not r.startswith("#")]
     assert all(r.count("\t") == 4 and r.split("\t")[4] for r in later)
     s = gs.summary(seed, gs.load_unsettled())
-    assert s["cited"] == len(later) == 661
-    assert s["citations"] == len(gs.seed_citations(seed)) == 801
+    assert s["cited"] == len(later) == 695
+    assert s["citations"] == len(gs.seed_citations(seed)) == 838
     cov = built["coverage"]["all"]
     assert cov["glossed_tokens"] / cov["tokens"] >= 0.85
     assert built["cited"] == {
-        "forms": 661,
+        "forms": 695,
         "tokens": sum(e["count"] for e in built["entries"] if e["source"]),
     }
 
 
-def test_unsettled_forms_stay_unglossed_and_are_corpus_forms(seed, built):
+def test_unsettled_lists_every_unsourced_seed_row_with_a_reason(seed, built):
     unsettled = gs.load_unsettled()
-    assert len(unsettled) == 39
-    assert not set(unsettled) & set(seed)
+    unsourced = {form for form, g in seed.items() if not g.source}
+    assert unsourced <= set(unsettled), sorted(unsourced - set(unsettled))
+    # no sourced seed row may be unsettled; every listed row keeps a reason
+    sourced = {form for form, g in seed.items() if g.source}
+    assert not (set(unsettled) & sourced)
+    assert all(reason for reason in unsettled.values())
+    # every unsourced seed row stays glossed in the build: only the printed source is absent
     entries = {e["form"]: e for e in built["entries"]}
-    for form, reason in unsettled.items():
-        assert entries[form]["status"] == glossary.UNVERIFIED and reason
+    for form in unsourced:
+        entry = entries[form]
+        assert entry["status"] == glossary.SEEDED
+        assert entry["source"] is None
+        assert entry["gloss"] == seed[form].gloss
 
 
 def test_homographs_keep_lemma_and_part_of_speech_empty(built):
@@ -402,3 +410,19 @@ def test_script_checks_the_glossary_volume(tmp_path, monkeypatch):
     problems = []
     assert module._check_glossary_volume(pinned, False, problems) == 0
     assert "does not match the pinned" in problems[0]
+
+
+@pytest.mark.parametrize(
+    ("form", "entries"),
+    [
+        # adjective "fair" and adverb "fairly, well"
+        ("faire", [("Fair", 19859), ("Faire", 19870)]),
+        # adverb "very" (Ful, adv. ... very, quite) and adjective "full"
+        ("ful", [("Ful", 22477), ("Ful", 22489)]),
+        # "host, innkeeper" and "army"
+        ("hoste", [("Hoste", 26431), ("Ost", 34676)]),
+    ],
+)
+def test_homographs_cite_an_entry_for_every_sense(seed, form, entries):
+    cites = [(c.headword, c.line) for f, c in gs.seed_citations(seed) if f == form]
+    assert cites == entries

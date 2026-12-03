@@ -456,14 +456,27 @@ def summary(seed: Mapping[str, Any], unsettled: Mapping[str, str]) -> dict[str, 
 
 def check_packaged(root: Path | str) -> list[str]:
     """Every offline check of the packaged seed's citations against the committed excerpt, and
-    of the unsettled list against the seed."""
+    of the unsettled list against the seed: the unsettled list names exactly the seed rows that
+    carry no printed source (each with a reason), and none of those rows carries a source."""
     from .glossary import load_seed  # glossary imports this module for parse_citations
 
     source = load()
     seed = load_seed()
     problems = check_excerpt(source, seed_citations(seed), root)
     unsettled = load_unsettled()
-    problems += [
-        f"{form}: listed unsettled but glossed" for form in sorted(set(unsettled) & set(seed))
-    ]
+    unsourced = {form for form, g in seed.items() if not g.source}
+    # every unsourced seed row must be listed with a reason
+    missing = sorted(unsourced - set(unsettled))
+    if missing:
+        problems.append(
+            "glossary_unsettled.tsv is missing these unsourced seed rows: " + ", ".join(missing)
+        )
+    # no sourced seed row may be unsettled
+    for form in sorted(set(unsettled) & set(seed)):
+        if seed[form].source:
+            problems.append(f"{form}: listed unsettled but carries a printed source")
+    # every unsettled entry needs a reason
+    for form, reason in unsettled.items():
+        if not reason:
+            problems.append(f"{form}: unsettled without a reason")
     return problems

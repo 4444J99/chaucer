@@ -2265,6 +2265,15 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-03 the review findings on PR #146 (#134) were fixed: the seed rows `faire`, `ful`
+and `hoste` now cite every sense they gloss (Fair adj. line 19859, Ful adv. line 22489, Ost line
+34676 of the pinned vol. 6), checked against the full pinned file
+(`completeworksofg06chauuoft_djvu.txt`, SHA-256 `5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773`) with
+`scripts/check_printed_sources.py DIR --write` (838 citations found on their lines and pages); and
+`docs/STATUS.md` counts only the 39 unsettled forms outside the seed among the unglossed forms.
+Ran `chaucer regenerate` (30 files), then `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
 On 2026-12-03 the General Prologue's second lexicon pass (#133) added one cited entry,
 `parisshe` (Skeat's text prints "parish" at A.3307, A.3312, A.3341 and B.1166): GP 678 -> 680
 of 860, Wife of Bath 856 -> 857 of 1264, no line lost in any of the 27 texts. Quotations were
