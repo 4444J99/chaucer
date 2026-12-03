@@ -2269,6 +2269,7 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+<<<<<<< HEAD
 On 2026-12-03 the integration audit for #41 confirmed that glossary pull request #39 is in main
 (commit `8325923`) together with both sides of its original conflict. It did **not** complete #41:
 worker pull requests #130 and #132 were still open and conflicted with main, and their commits
@@ -2278,6 +2279,15 @@ open pending their resolution and an issue comment recording what landed. At thi
 `ruff check .`, `ruff format --check .` and `PYTHONPATH=src python3 -m pytest -q` (1589 passed)
 also passed locally.
 
+||||||| b343afc
+=======
+On 2026-12-03 all 24 tale-order link passages were checked by order and cited passage against
+the committed corpus lines; the one spurious passage which corpus extraction intentionally omits
+is recorded as such in the test fixture. Regenerated both tale-order HTML pages. Ran
+`ruff check .`, `ruff format --check .`, the focused order tests,
+`PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
+>>>>>>> origin/main
 On 2026-12-03 the remaining CodeRabbit test-coverage finding on #126 was fixed: the initial-I/J
 regression now inspects the applicable vowel-split repair and asserts its zero line-level delta
 when the preceding final -e is restored, while the internal-glide cases assert the glide repair's
