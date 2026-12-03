@@ -1284,7 +1284,7 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 | Criterion | Score | Corpus baseline |
 |-----------|-------|-----------------|
 | `metre` | share of lines the existing scansion validator accepts | 0.786 |
-| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.3488 sounded -e per line |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8419 sounded or line-final -e per line |
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
@@ -1367,7 +1367,7 @@ fails if any listed pair stops mattering. Every other difference is a unit, clas
 70, Hg in 40 and neither in 5. For the effect on metre, Skeat's line is rebuilt with each
 witness's substantive readings (and only those: where E and Hg agree against Skeat his words stay)
 and scanned by the final -e validator; for the rhyme, the rebuilt last word is classified against the
-partner line's as on the rhyme pages. The witnesses' readings get different pass/fail verdicts on 25 lines
+partner line's as on the rhyme pages. The witnesses' readings get different pass/fail verdicts on 26 lines
 (GP.49: E's `as in hethenesse` gives 12 syllables, Hg's `as hethenesse` 11), and change the rhyme on
 two: GP.850, where Hengwrt as Furnivall prints it lacks the `so` that rhymes with `mo`, and GP.858,
 where Hengwrt ends the Prologue `seyde as ye may heere` against Ellesmere's `seyde in this manere`
@@ -2217,10 +2217,14 @@ committed artefacts against fresh runs.
 ### `scripts/build_gp_variants.py`
 
 Rebuilds `src/chaucer/data/variants.json` from the hand-chosen variation units it lists. It takes
-Skeat's volumes 4 and 5 (Project Gutenberg #22120 and #43016, converted to UTF-8), a plain-text
-rendering of the archived Harvard Riverside page (`<line number>  <text>` rows), the corpus and an
-output path; the pinned URLs and checksums are in its `sources` block. Every quoted footnote and
-note must be found verbatim (whitespace squashed) or the script aborts.
+Skeat's volumes 4 and 5 (Project Gutenberg #22120 and #43016, as downloaded or converted to
+UTF-8), the archived Harvard Riverside page as downloaded, the corpus and an output path; the
+pinned URLs and checksums are in its `sources` block, and each input is checked against its own
+pin. The script renders the page to `<line number>  <text>` rows itself (block ends and line
+breaks become rows, table cells are separated by two spaces). Every quoted footnote and note must
+be found verbatim (whitespace squashed), and every Riverside reading in its row, or the script
+aborts. The renderer is tested on synthetic markup only: the archive could not be reached when it
+was written (2026-12-02), so it has not been run on the pinned page itself.
 
 ### `scripts/check_tale_filters.py`
 
@@ -2270,9 +2274,60 @@ audit) was merged into PR #126's branch (#145). The only source conflict was the
 `tests/test_failures.py`; they were set from the regenerated reports, which combine #126's
 failure-diagnosis fixes with main's lexicon entries. Main's `owene` entry (#135) makes MkT.3584
 scan, so the glide-after-elided-final-e test now uses ClP.5 (`trowe` elided, `studie` a glide),
-and the Cook's failed-line count is 25, as on main. Generated files were rebuilt with
+and the Cook's failed-line count is 25, as on main. The earlier merge of #142 into this branch
+had dropped #126's CHANGELOG lines, README entries and `scripts/build_gp_variants.py` notes;
+they are restored. CodeRabbit's review of 0ac42f3 asked that the validator's rate say it
+includes line-final -e: the `final_e` text report now reads "sounded or line-final -e per line"
+(GP baseline 0.8419). Generated files were rebuilt with
 `chaucer regenerate`, not hand-merged. Ran `ruff check .`, `ruff format --check .`,
 `PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
+On 2026-12-03 a third round on #126 fixed the findings of CodeRabbit's review of #130 (a
+duplicate of #126 opened for #128) that still applied to #126's head: a filtered collation
+recounts each witness's line total (`summary.E`, `summary.Hg`) over the retained lines, so an
+empty selection reports 0 and a selection of GP.252b/c counts no Ellesmere lines; and the site
+check matches CSS `URL(` and `@IMPORT` in any letter case, still exempting `data:` URLs in any
+case. The other #130 findings (Enter and Space on the panel's Close button, the initial-J
+adjustment on the glide repair, the lowercase-only `data:` exemption, the served-teller test)
+were already fixed or tested on #126. CodeRabbit's review of that commit found two more, also
+fixed: a held (repeated) Enter or Space on the word panel's Close button no longer closes the panel
+it has just opened, and a new test runs the page's own keydown handler under node against a DOM
+stub (arrows from Close move between words; a fresh Enter or Space on Close is left to the
+button; a held one is swallowed). Ran `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
+On 2026-12-02 a Claude cloud worker fixed, on #126's branch (Codex's fix for #118), the
+findings of Codex's and CodeRabbit's reviews of that PR: `profile_corpus` counts line-final -e in
+the corpus baseline of sounded -e per line, as the passage measurement does (GP baseline 0.8442 then; 0.8419 after main's later lexicon passes);
+the neighbouring-final-e adjustment for Skeat's initial I read as J moved from the internal-glide
+repair (where it wrongly cancelled MkT.3584 `envye` and MkT.3593 `allye`) to the vowel-split
+repair it concerns (MLT.409 `Ioye`, KnT.1060 `Ioynant`); a filtered collation recounts
+`summary.corpus_agrees`, empty selections included; the site check no longer mistakes a `data:`
+URL in a linked stylesheet for a network load; the reader's arrow keys work while focus is on
+the open panel's Close button (checked in Chromium); and `scripts/build_gp_variants.py` checks
+each source role against its own pin and decodes a pinned ISO-8859-1 original as such. Each has a
+test; reports, reader pages, STATUS and the reconstruction validations were regenerated. Ran
+`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+`PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
+On 2026-12-02 a second round on #126 answered an independent Claude review of 920e935: the two
+#118 findings left open are fixed (#63: a `--lexicon` pronunciation is used for a vowelless
+token; #71: a corpus-to-witness replacement is split at spelt-alike words before a unit is
+applied, so GP.603's Hengwrt line is `Ther nas baillif herde ne other hyne`, 11 syllables, and
+GP.764's Hengwrt line keeps Skeat's `ne` as Ellesmere's already did);
+`scripts/build_gp_variants.py` verifies the archived page the Riverside pin names and renders it
+itself, and is import-safe; and `tests/test_findings_118.py` adds regression tests for every
+#118 fix that had none. Ran `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
+On 2026-12-02 all twenty-two Codex findings on merged PRs #26, #27, #31, #32, #45, #58, #63,
+#70, #71 and #75 (#118) were checked against current main. Findings already resolved by later
+reader, speech, pronunciation and collation work were retained and covered by their regression
+tests; the remaining issues were fixed with tests for source hashes, selector and output
+collisions, final-e and reconstruction measurements, failure diagnosis, short and prose corpora,
+collation filters and excerpt rhyme alignment, keyboard focus, repository-root data loading, and
+offline standalone assets. The branch passed `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q`, and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
 On 2026-12-03 the pronunciation conflicts in `corpus/ipa/conflicts.tsv` were audited (#137).
 Every `rhyme_vs_vowel_rules` class (146 before) was gone through pair by pair. One cited rule was

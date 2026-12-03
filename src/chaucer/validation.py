@@ -76,9 +76,9 @@ CRITERIA: dict[str, dict[str, str]] = {
         ),
         "can_show": (
             "How the validator treats each final -e (sounded, elided before a vowel, elided "
-            "before weak h, kept at line end), how often a sounded -e occurs per line against "
-            "the corpus rate, and which words are spelt with an -e the corpus never gives them, "
-            "or without one the corpus always gives them."
+            "before weak h, kept at line end), how often a sounded or line-final -e occurs per "
+            "line against the corpus rate, and which words are spelt with an -e the corpus "
+            "never gives them, or without one the corpus always gives them."
         ),
         "cannot_show": (
             "It does not check the grammar of -e (weak and plural adjectives, the dative, "
@@ -535,7 +535,7 @@ def format_text(report: dict[str, Any]) -> str:
             counts = ", ".join(f"{k} {v}" for k, v in m["status_counts"].items())
             out.append(f"   -e statuses: {counts}")
             out.append(
-                f"   sounded -e per line {m['sounded_e_per_line']}; "
+                f"   sounded or line-final -e per line {m['sounded_e_per_line']}; "
                 f"corpus {b['sounded_e_per_line']}"
             )
             out.append(f"   spelling agrees with corpus on {m['consistent_tokens']} tokens")
