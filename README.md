@@ -2269,6 +2269,12 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-03 all 24 tale-order link passages were checked by order and cited passage against
+the committed corpus lines; the one spurious passage which corpus extraction intentionally omits
+is recorded as such in the test fixture. Regenerated both tale-order HTML pages. Ran
+`ruff check .`, `ruff format --check .`, the focused order tests,
+`PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
 On 2026-12-03 the remaining CodeRabbit test-coverage finding on #126 was fixed: the initial-I/J
 regression now inspects the applicable vowel-split repair and asserts its zero line-level delta
 when the preceding final -e is restored, while the internal-glide cases assert the glide repair's
