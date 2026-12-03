@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 92,
+      "count": 91,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -58,7 +58,6 @@
         "MLT.531",
         "MLT.532",
         "MLT.537",
-        "MLT.538",
         "MLT.542",
         "MLT.554",
         "MLT.591",
@@ -106,7 +105,7 @@
       ]
     },
     "final_e": {
-      "count": 138,
+      "count": 139,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -153,6 +152,7 @@
         "MLT.293",
         "MLT.298",
         "MLT.311",
+        "MLT.318",
         "MLT.320",
         "MLT.327",
         "MLT.345",
@@ -269,7 +269,7 @@
       ]
     },
     "lexicon": {
-      "count": 99,
+      "count": 92,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -289,7 +289,6 @@
         "MLT.183",
         "MLT.184",
         "MLT.185",
-        "MLT.199",
         "MLT.214",
         "MLT.249",
         "MLT.258",
@@ -299,11 +298,9 @@
         "MLT.289",
         "MLT.300",
         "MLT.313",
-        "MLT.318",
         "MLT.319",
         "MLT.333",
         "MLT.387",
-        "MLT.400",
         "MLT.410",
         "MLT.411",
         "MLT.424",
@@ -314,7 +311,6 @@
         "MLT.533",
         "MLT.539",
         "MLT.562",
-        "MLT.565",
         "MLT.566",
         "MLT.576",
         "MLT.578",
@@ -345,12 +341,10 @@
         "MLT.872",
         "MLT.896",
         "MLT.920",
-        "MLT.939",
         "MLT.947",
         "MLT.953",
         "MLT.954",
         "MLT.983",
-        "MLT.993",
         "MLT.994",
         "MLT.997",
         "MLT.1009",
@@ -369,7 +363,6 @@
         "MLT.1140",
         "MLT.1147",
         "MLT.1155",
-        "MLT.1160",
         "MLT.1161",
         "MLE.1175"
       ]
@@ -3561,34 +3554,14 @@
       "text": "Was writen the deeth of Ector, Achilles,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iulius': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iulius': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iulius",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.199",
       "stanza": 10,
       "stanza_line": 3,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Of Pompey, Iulius, er they were born;"
     },
     {
@@ -5730,25 +5703,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
           "leave the final -e of 'alle' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 1
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -5763,12 +5724,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MLT.318",
       "stanza": 27,
       "stanza_line": 3,
-      "syllables": 13,
+      "syllables": 12,
       "text": "'Now Iesu Crist be with yow alle,' she sayde;"
     },
     {
@@ -7121,34 +7082,14 @@
       "text": "A softe pas solempnely they ryde."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'triumphe': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'triumphe': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "triumphe",
-            "word_index": 4
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.400",
       "stanza": 39,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Noght trowe I the triumphe of Iulius,"
     },
     {
@@ -9458,36 +9399,14 @@
       "text": "In orisons, with many a bitter tere,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Iesu' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Iesu' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Iesu",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.538",
       "stanza": 58,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Til Iesu hath converted thurgh his grace"
     },
     {
@@ -10009,36 +9928,14 @@
       "text": "Lest that hir housbond, shortly for to sayn,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.565",
       "stanza": 62,
       "stanza_line": 5,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Wolde hir for Iesu Cristes love han slayn,"
     },
     {
@@ -16182,34 +16079,14 @@
       "text": "Wel may men seen, it nas but goddes grace!"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iudith': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iudith': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iudith",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.939",
       "stanza": 116,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Who yaf Iudith corage or hardinesse"
     },
     {
@@ -17151,36 +17028,14 @@
       "text": "And putte him in the popes ordinance"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.993",
       "stanza": 123,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "In heigh and low, and Iesu Crist bisoghte"
     },
     {
@@ -19998,36 +19853,14 @@
       "text": "And fareth now weel, my tale is at an ende."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.1160",
       "stanza": 147,
       "stanza_line": 5,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Now Iesu Crist, that of his might may sende"
     },
     {
@@ -20492,13 +20325,13 @@
       "total": 35
     },
     {
-      "failed": 286,
+      "failed": 279,
       "first": "MLT.134",
       "form": "rhyme_royal",
       "last": "MLT.1162",
       "part": "MLT",
-      "pass_rate": 0.7221,
-      "passed": 743,
+      "pass_rate": 0.7289,
+      "passed": 750,
       "stanzas": 147,
       "stanzas_all_pass": 14,
       "total": 1029
@@ -20520,13 +20353,13 @@
     "sha256": "1f0b3c2594355e09ba96a84851268682bf2f0c6a1c366ea67eb6d9e24831491e"
   },
   "summary": {
-    "failed": 335,
-    "failed_excluding_recognised": 335,
-    "pass_rate": 0.7185,
-    "passed": 855,
+    "failed": 328,
+    "failed_excluding_recognised": 328,
+    "pass_rate": 0.7244,
+    "passed": 862,
     "recognised": 0,
     "total": 1190,
-    "valid": 855,
-    "valid_rate": 0.7185
+    "valid": 862,
+    "valid_rate": 0.7244
   }
 }

@@ -14,6 +14,9 @@ reconstruction.
 
 ### Added
 
+- A Man of Law's Tale lexicon pass: fifteen cited entries for Skeat's I-for-J spellings (Ianuarie,
+  Iesu, Iape, Iolitee, Iulius and others) each breaking no passing line; the Man of Law's report
+  passes 862 of 1,190 lines (it was 855), and every other text's report and page regenerates.
 - The tale-order integrity checks now verify all 24 recorded link-passage references against
   committed corpus lines, with the intentionally excluded spurious passage recorded explicitly.
 - A daily reconstruction's `full_schedule.served_by_composer` now says whether the scheduled

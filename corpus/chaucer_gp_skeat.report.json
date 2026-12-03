@@ -68,7 +68,7 @@
         "GP.654",
         "GP.657",
         "GP.658",
-        "GP.705",
+        "GP.680",
         "GP.714",
         "GP.724",
         "GP.733",
@@ -178,7 +178,7 @@
       ]
     },
     "lexicon": {
-      "count": 34,
+      "count": 32,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -209,8 +209,6 @@
         "GP.560",
         "GP.642",
         "GP.646",
-        "GP.680",
-        "GP.698",
         "GP.792",
         "GP.801",
         "GP.805",
@@ -8811,24 +8809,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
           "syncopate an unstressed syllable of 'wered'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolitee",
-            "word_index": 3
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -8842,10 +8829,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "GP.680",
-      "syllables": 12,
+      "syllables": 11,
       "text": "But hood, for Iolitee, ne wered he noon,"
     },
     {
@@ -9049,33 +9036,11 @@
       "text": "That sëynt Peter hadde, whan that he wente"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.698",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Up-on the see, til Iesu Crist him hente."
     },
     {
@@ -9147,33 +9112,11 @@
       "text": "Than that the person gat in monthes tweye."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'flaterye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'flaterye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "flaterye",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.705",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And thus, with feyned flaterye and Iapes,"
     },
     {
@@ -11006,13 +10949,13 @@
   ],
   "parts": [
     {
-      "failed": 180,
+      "failed": 178,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.7907,
-      "passed": 680,
+      "pass_rate": 0.793,
+      "passed": 682,
       "total": 860
     }
   ],
@@ -11022,13 +10965,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 180,
-    "failed_excluding_recognised": 178,
-    "pass_rate": 0.7907,
-    "passed": 680,
+    "failed": 178,
+    "failed_excluding_recognised": 176,
+    "pass_rate": 0.793,
+    "passed": 682,
     "recognised": 2,
     "total": 860,
-    "valid": 682,
-    "valid_rate": 0.793
+    "valid": 684,
+    "valid_rate": 0.7953
   }
 }

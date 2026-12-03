@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 160,
-    "passed": 586,
+    "failed": 152,
+    "passed": 594,
     "total": 746
   },
   "candidates": [
@@ -79,19 +79,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "MilT.3390",
-        "MilT.3799",
-        "MilT.3842"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "iape"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "MilT.3369",
         "MilT.3501",
         "MilT.3662"
@@ -128,18 +115,6 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "sholde"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "MilT.3355",
-        "MilT.3657"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "amorous"
     },
     {
       "broken": 0,
@@ -188,30 +163,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "ialous"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "MilT.3294",
-        "MilT.3851"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "ialousye"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "MilT.3339",
-        "MilT.3355"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iolif"
     },
     {
       "broken": 0,
@@ -442,18 +393,6 @@
       "broken": 1,
       "fixed": 2,
       "fixed_refs": [
-        "MilT.3409",
-        "MilT.3606"
-      ],
-      "gain": 1,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "wolde"
-    },
-    {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
         "MilT.3304",
         "MilT.3674"
       ],
@@ -494,9 +433,65 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "clepe"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MilT.3253"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "coude"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MilT.3411"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "drinke"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MilT.3717"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "iesus"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MilP.3182"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "knowe"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "MilT.3409",
+        "MilT.3596"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "lenger"
     }
   ],
-  "candidates_considered": 381,
+  "candidates_considered": 370,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mil_skeat.txt"
