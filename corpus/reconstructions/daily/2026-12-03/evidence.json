@@ -1,0 +1,713 @@
+{
+  "composition_sha256": "b73eb63a6abb75b11dc4ad15f9c9d7921dc8d91c7462d23d3cd60707407fdfaa",
+  "corpus": {
+    "file": "chaucer_gp_skeat.txt",
+    "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
+  },
+  "counting": "portraits",
+  "date": "2026-12-03",
+  "evidence": {
+    "analogue_for_slot": "gesta-romanorum",
+    "analogues": [
+      {
+        "author": "anonymous",
+        "date": "fifteenth century",
+        "edition": "Sidney J. H. Herrtage (ed.), The Early English Versions of the Gesta Romanorum, Early English Text Society, Extra Series 33, London, 1879.",
+        "id": "gesta-romanorum",
+        "locator": "the form of the collection (tale, then moralisation), not one tale",
+        "public_domain": "Fifteenth-century texts in an edition published in 1879.",
+        "source_id": "analogue:gesta-romanorum",
+        "summary": "A collection of short tales, most set under an emperor of Rome, each followed by a moralisation that reads the story as an allegory for preaching.",
+        "title": "Gesta Romanorum (Middle English versions)",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume."
+        ]
+      },
+      {
+        "author": "Robert Mannyng of Brunne",
+        "date": "begun 1303",
+        "edition": "F. J. Furnivall (ed.), Robert of Brunne's Handlyng Synne, London: Roxburghe Club, 1862.",
+        "id": "handlyng-synne",
+        "locator": "the tale of the dancers of Colbek",
+        "public_domain": "Fourteenth-century text in an edition published in 1862.",
+        "source_id": "analogue:handlyng-synne",
+        "summary": "A sermon exemplum: carollers dance in a churchyard on Christmas Eve while the priest says mass; he curses them to dance for a year, and they cannot stop until the year is out.",
+        "title": "Handlyng Synne: the dancers of Colbek",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume."
+        ]
+      }
+    ],
+    "links": "No link names a third priest; GP.164 is the only line that counts him, and its reading is disputed (see the one-priest counting rule).",
+    "links_scope": "Only the General Prologue is in the local corpus; the statement about links is recorded in the data, not computed from the text of the links.",
+    "mentions_outside_portrait": [],
+    "portrait": {
+      "lines": [
+        {
+          "ref": "GP.164",
+          "text": "That was hir chapeleyne, and PREESTES three."
+        }
+      ],
+      "source": "chaucer-gp-skeat:GP.164"
+    },
+    "teller": {
+      "gp_order": 8,
+      "key": "third-priest-with-prioress",
+      "name": "Third Priest (with Prioress)"
+    },
+    "traits": [
+      {
+        "line": "That was hir chapeleyne, and PREESTES three.",
+        "quote": "PREESTES",
+        "ref": "GP.164",
+        "renderings": [
+          "oon of the preestes three",
+          "the thridde preest",
+          "of the preestes three",
+          "a preest of three"
+        ]
+      },
+      {
+        "line": "Another NONNE with hir hadde she,",
+        "quote": "NONNE",
+        "ref": "GP.163",
+        "renderings": [
+          "that rood with the Nonne",
+          "with the Nonne",
+          "of the Prioresses route"
+        ]
+      }
+    ],
+    "verse_form": "heroic_couplet",
+    "verse_form_reason": "the most common verse form among the surviving tales"
+  },
+  "generator": "template composer chaucer.compose/1",
+  "label": "machine reconstruction",
+  "lines": [
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "preest",
+        "trait": "with the Nonne"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.1",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Hoste"
+          },
+          {
+            "status": "line_end",
+            "word": "seye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.163"
+      ],
+      "template": "prologue-3",
+      "text": "Our Hoste tho bad this preest for to seye;"
+    },
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "preest",
+        "trait": "with the Nonne"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.2",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Nonne"
+          },
+          {
+            "status": "line_end",
+            "word": "obeye"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.163"
+      ],
+      "template": "prologue-3",
+      "text": "And he, with the Nonne, gan obeye."
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a riche emperour",
+        "place": "in Rome"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.3",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "riche"
+          },
+          {
+            "status": "line_end",
+            "word": "gesse"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "opening-2",
+      "text": "Ther was a riche emperour, as I gesse;"
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a riche emperour",
+        "place": "in Rome"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.4",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Rome"
+          },
+          {
+            "status": "elided_h",
+            "word": "dwelte"
+          },
+          {
+            "status": "line_end",
+            "word": "symplesse"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "opening-2",
+      "text": "In Rome dwelte he in gret symplesse."
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "virtue": "rightful"
+      },
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.5",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "hero-3",
+      "text": "He loved God, and ever rightful ay was he,"
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "virtue": "rightful"
+      },
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.6",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "hero-3",
+      "text": "And lyved in pees and humylitee."
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "foe": "a traytour"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.7",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "mette"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "foe-1",
+      "text": "And on a day a traytour him mette,"
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "foe": "a traytour"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.8",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "herte"
+          },
+          {
+            "status": "pronounced",
+            "word": "hadde"
+          },
+          {
+            "status": "line_end",
+            "word": "sette"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "foe-1",
+      "text": "That on his harm his herte hadde sette."
+    },
+    {
+      "beat": 5,
+      "fillers": {
+        "helper": "a povre knyght"
+      },
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.9",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "grace"
+          },
+          {
+            "status": "pronounced",
+            "word": "povre"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "helper-2",
+      "text": "By grace of God a povre knyght ther was,"
+    },
+    {
+      "beat": 5,
+      "fillers": {
+        "helper": "a povre knyght"
+      },
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.10",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "sorwe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "helper-2",
+      "text": "That saugh his sorwe and rewed on his cas."
+    },
+    {
+      "beat": 6,
+      "fillers": {
+        "foe": "a traytour"
+      },
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.11",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "grace"
+          },
+          {
+            "status": "line_end",
+            "word": "trouthe"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "turn-3",
+      "text": "And so bifel, by grace and by his trouthe,"
+    },
+    {
+      "beat": 6,
+      "fillers": {
+        "foe": "a traytour"
+      },
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.12",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "routhe"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "turn-3",
+      "text": "That a traytour was shent; it was no routhe."
+    },
+    {
+      "beat": 7,
+      "fillers": {
+        "reward": "his regne"
+      },
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.13",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "regne"
+          },
+          {
+            "status": "line_end",
+            "word": "therfore"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "reward-1",
+      "text": "And his regne was yeven him therfore,"
+    },
+    {
+      "beat": 7,
+      "fillers": {
+        "reward": "his regne"
+      },
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.14",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "joye"
+          },
+          {
+            "status": "line_end",
+            "word": "evermore"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "reward-1",
+      "text": "Lyved he in joye for evermore."
+    },
+    {
+      "beat": 8,
+      "fillers": {
+        "virtue": "trewe"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.15",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "preye"
+          },
+          {
+            "status": "line_end",
+            "word": "hede"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "moral-2",
+      "text": "Now, lordinges, I preye yow, taketh hede:"
+    },
+    {
+      "beat": 8,
+      "fillers": {
+        "virtue": "trewe"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.16",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "trewe"
+          },
+          {
+            "status": "line_end",
+            "word": "dede"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gesta-romanorum"
+      ],
+      "template": "moral-2",
+      "text": "Beth trewe alwey in word and eek in dede."
+    },
+    {
+      "beat": 9,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.17",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "tale"
+          },
+          {
+            "status": "pronounced",
+            "word": "namore"
+          },
+          {
+            "status": "line_end",
+            "word": "seye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.164"
+      ],
+      "template": "close-3",
+      "text": "My tale is doon; I can namore seye;"
+    },
+    {
+      "beat": 9,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.18",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "telle"
+          },
+          {
+            "status": "line_end",
+            "word": "weye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.164"
+      ],
+      "template": "close-3",
+      "text": "Now lat another telle upon the weye."
+    }
+  ],
+  "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
+  "order": "ellesmere",
+  "plan_id": "four-tales",
+  "schema": "chaucer.daily-reconstruction/1",
+  "selection": {
+    "cycle": 1,
+    "cycle_length": 101,
+    "date": "2026-12-03",
+    "day": 3,
+    "full_schedule": {
+      "cycle": 1,
+      "served_by_composer": true,
+      "slot_id": "third-priest-with-prioress.outbound-1",
+      "slot_number": 3,
+      "slots": 101,
+      "teller": "third-priest-with-prioress"
+    },
+    "pilgrim": "third-priest-with-prioress",
+    "position_in_cycle": 3,
+    "rule": "Day n of the schedule (counted from start_date) takes the missing slot (n - 1) mod count among the missing slots the composer serves, in schedule order.",
+    "slot_id": "third-priest-with-prioress.outbound-1",
+    "start_date": "2026-12-01"
+  },
+  "tale_plan": {
+    "analogue": "gesta-romanorum",
+    "beats": [
+      {
+        "function": "prologue",
+        "gloss": "The preest is introduced from the portrait (GP.163).",
+        "n": 1,
+        "sources": [
+          "chaucer-gp-skeat:GP.163"
+        ],
+        "trait": "GP.163"
+      },
+      {
+        "function": "opening",
+        "gloss": "An emperor of Rome.",
+        "n": 2,
+        "sources": [
+          "analogue:gesta-romanorum"
+        ]
+      },
+      {
+        "function": "hero",
+        "gloss": "He rules justly.",
+        "n": 3,
+        "sources": [
+          "analogue:gesta-romanorum"
+        ]
+      },
+      {
+        "function": "foe",
+        "gloss": "A false knight plots treason.",
+        "n": 4,
+        "sources": [
+          "analogue:gesta-romanorum"
+        ]
+      },
+      {
+        "function": "helper",
+        "gloss": "A poor knight warns him.",
+        "n": 5,
+        "sources": [
+          "analogue:gesta-romanorum"
+        ]
+      },
+      {
+        "function": "turn",
+        "gloss": "The treason is found out.",
+        "n": 6,
+        "sources": [
+          "analogue:gesta-romanorum"
+        ]
+      },
+      {
+        "function": "reward",
+        "gloss": "The emperor keeps his crown.",
+        "n": 7,
+        "sources": [
+          "analogue:gesta-romanorum"
+        ]
+      },
+      {
+        "function": "moral",
+        "gloss": "Moralisation: the emperor is read as Christ, the false knight as the fiend.",
+        "n": 8,
+        "sources": [
+          "analogue:gesta-romanorum"
+        ]
+      },
+      {
+        "function": "close",
+        "gloss": "The teller ends and hands on to the next tale.",
+        "n": 9,
+        "sources": [
+          "chaucer-gp-skeat:GP.164"
+        ]
+      }
+    ],
+    "genre": "moralised tale",
+    "verse_form": "heroic_couplet"
+  }
+}
