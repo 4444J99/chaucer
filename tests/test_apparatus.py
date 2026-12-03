@@ -15,6 +15,7 @@ from chaucer.corpus import parse_corpus
 ROOT = Path(__file__).parent.parent
 CORPUS = ROOT / "corpus" / "chaucer_gp_skeat.txt"
 PAGE = ROOT / "corpus" / "chaucer_apparatus_gp252.html"
+GP60_PAGE = ROOT / "corpus" / "chaucer_apparatus_gp-60-aryve-armee.html"
 
 
 def _raw() -> dict:
@@ -32,6 +33,21 @@ def test_packaged_entry_is_sourced_and_matches_the_corpus():
     assert [d.ref for d in entry.disputed_lines] == ["GP.252b", "GP.252c"]
     for w in entry.witnesses:
         assert w.source_id in app.sources and w.locator and w.report
+    apparatus.verify_against_corpus(entry, _lines())
+
+
+def test_gp60_entry_is_sourced_and_matches_the_corpus():
+    app = apparatus.load_apparatus()
+    entry = app.entries["gp-60-aryve-armee"]
+    assert [(d.ref, d.text) for d in entry.disputed_lines] == [
+        ("GP.60", "At many a noble aryve hadde he be.")
+    ]
+    assert {w.id for w in entry.witnesses} >= {"skeat-text", "riverside"}
+    assert all(w.source_id in app.sources and w.locator and w.report for w in entry.witnesses)
+    assert {d.source_id for d in entry.decisions} == {
+        "skeat-1900-notes",
+        "riverside-1987-via-harvard",
+    }
     apparatus.verify_against_corpus(entry, _lines())
 
 
@@ -88,9 +104,13 @@ def test_select_by_ref_and_unknown_entry():
 
 def test_committed_page_matches_fresh_render():
     app = apparatus.load_apparatus()
-    fresh = apparatus.render_html(app, apparatus.select(app, None))
+    fresh = apparatus.render_html(app, apparatus.select(app, "gp-252b-c-friar-ferme"))
     assert PAGE.read_text("utf-8") == fresh
     assert "nothing is inferred" in fresh and "Verification status" in fresh
+
+    gp60_fresh = apparatus.render_html(app, apparatus.select(app, "gp-60-aryve-armee"))
+    assert GP60_PAGE.read_text("utf-8") == gp60_fresh
+    assert "aryve" in gp60_fresh and "armee" in gp60_fresh
 
 
 def test_cli_formats_and_errors(capsys, tmp_path):
