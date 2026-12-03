@@ -117,7 +117,7 @@
       ]
     },
     "final_e": {
-      "count": 214,
+      "count": 213,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -226,7 +226,6 @@
         "WBP.501",
         "WBP.511",
         "WBP.525",
-        "WBP.532",
         "WBP.534",
         "WBP.539",
         "WBP.540",
@@ -8723,31 +8722,11 @@
       "text": "She knew myn herte and eek my privetee"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'parisshe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'parisshe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "parisshe",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.532",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Bet than our parisshe-preest, so moot I thee!"
     },
     {
@@ -19529,13 +19508,13 @@
   ],
   "parts": [
     {
-      "failed": 284,
+      "failed": 283,
       "first": "WBP.1",
       "form": "heroic_couplet",
       "last": "WBP.856",
       "part": "WBP",
-      "pass_rate": 0.6682,
-      "passed": 572,
+      "pass_rate": 0.6694,
+      "passed": 573,
       "total": 856
     },
     {
@@ -19555,13 +19534,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 408,
-    "failed_excluding_recognised": 406,
-    "pass_rate": 0.6772,
-    "passed": 856,
+    "failed": 407,
+    "failed_excluding_recognised": 405,
+    "pass_rate": 0.678,
+    "passed": 857,
     "recognised": 2,
     "total": 1264,
-    "valid": 858,
-    "valid_rate": 0.6788
+    "valid": 859,
+    "valid_rate": 0.6796
   }
 }

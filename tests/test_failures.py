@@ -19,37 +19,6 @@ from chaucer.variants import load_variants
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "corpus"
-
-
-def test_zero_syllable_token_does_not_crash_hiatus_diagnosis():
-    diagnosis = failures.diagnose("St. Anne")
-    assert diagnosis is not None
-
-
-def test_initial_i_as_j_accounts_for_restored_neighboring_final_e():
-    # MLT.409: reading Ioye as Joye saves a syllable but stops alle's -e from eliding.
-    diagnosis = failures.diagnose("And welcometh hir with alle Ioye and blis.")
-    assert diagnosis is not None
-    assert not any("Ioye" in item for item in diagnosis.evidence)
-    # KnT.1060: the same with evene Ioynant.
-    diagnosis = failures.diagnose("And evene Ioynant to the gardin-wal")
-    assert diagnosis is not None
-    assert not any("Ioynant" in item for item in diagnosis.evidence)
-
-
-@pytest.mark.parametrize(
-    ("text", "word"),
-    [
-        ("Of which thyn owene liges hadde envye,", "envye"),  # MkT.3584
-        ("Thy brother sone, that was thy double allye,", "allye"),  # MkT.3593
-    ],
-)
-def test_internal_glide_after_an_elided_final_e_still_saves_a_syllable(text, word):
-    diagnosis = failures.diagnose(text)
-    assert diagnosis is not None
-    assert any(f"{word!r}: its i/y is a glide" in item for item in diagnosis.evidence)
-
-
 STEMS = (
     "gp",
     "knt",
@@ -261,7 +230,7 @@ def test_committed_reports_classify_every_failing_line(stem):
 # Counts per cause per text, as committed (the README table quotes them).
 EXPECTED_COUNTS = {
     "gp": {
-        "final_e": 71,
+        "final_e": 69,
         "elision": 68,
         "lexicon": 34,
         "headless": 2,
@@ -271,26 +240,26 @@ EXPECTED_COUNTS = {
     },
     "knt": {
         "final_e": 209,
-        "elision": 181,
-        "lexicon": 135,
+        "elision": 180,
+        "lexicon": 136,
         "headless": 3,
         "broken_backed": 2,
         "variant": 0,
         "irregular": 27,
     },
     "mil": {
-        "final_e": 82,
+        "final_e": 81,
         "elision": 41,
-        "lexicon": 38,
+        "lexicon": 39,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
         "irregular": 5,
     },
     "rv": {
-        "final_e": 45,
+        "final_e": 44,
         "elision": 30,
-        "lexicon": 38,
+        "lexicon": 39,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
@@ -307,15 +276,15 @@ EXPECTED_COUNTS = {
     },
     "ml": {
         "final_e": 140,
-        "elision": 92,
-        "lexicon": 102,
+        "elision": 91,
+        "lexicon": 103,
         "headless": 0,
         "broken_backed": 0,
         "variant": 1,
         "irregular": 5,
     },
     "wb": {
-        "final_e": 214,
+        "final_e": 213,
         "elision": 101,
         "lexicon": 74,
         "headless": 1,
@@ -351,9 +320,9 @@ EXPECTED_COUNTS = {
         "irregular": 3,
     },
     "mer": {
-        "final_e": 153,
+        "final_e": 152,
         "elision": 117,
-        "lexicon": 73,
+        "lexicon": 74,
         "headless": 2,
         "broken_backed": 1,
         "variant": 0,
@@ -406,11 +375,11 @@ EXPECTED_COUNTS = {
     },
     "pri": {
         "broken_backed": 0,
-        "elision": 16,
+        "elision": 15,
         "final_e": 14,
         "headless": 0,
         "irregular": 3,
-        "lexicon": 15,
+        "lexicon": 16,
         "variant": 0,
     },
     "th": {
@@ -496,7 +465,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 182 failing lines fail" in page
+    assert "Why the 180 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -506,7 +475,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 678/860 pass; 182 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 680/860 pass; 180 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 

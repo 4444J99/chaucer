@@ -14,25 +14,9 @@ reconstruction.
 
 ### Added
 
-- A daily reconstruction's `full_schedule.served_by_composer` now says whether the scheduled
-  slot's teller is one the composer serves (it used to say whether the scheduled slot was the
-  one picked), so saved output for some dates changes from `false` to `true`. Filtered collation
-  reports recount each witness's line total, and the site check catches `URL(` and `@IMPORT`
-  in any letter case. Holding Enter or Space on the reader's word-panel Close button no longer
-  makes the panel flicker.
-- The validator's corpus baseline for sounded -e per line now counts line-final -e as the
-  passage measurement does (GP: 0.8442, was 0.3488), so the two figures are comparable.
-- Failure diagnosis no longer credits reading Skeat's initial I as J (MLT.409 `Ioye`) with fixing
-  a line when it restores the elided -e before it; filtered collation reports recount which
-  witness the corpus follows.
-- A `--lexicon` pronunciation is used for a word with no vowel letters, and the collation
-  rebuilds GP.603's Hengwrt line from its own omission only (it now scans).
-- The reader's arrow keys keep moving between words while the word panel is open, and the site
-  check accepts `data:` URLs in linked stylesheets.
-- Commands and generated pages now reject colliding outputs and conflicting selectors, preserve
-  filtered and excerpted scholarly data, measure final -e and reconstruction support accurately,
-  handle short/prose/custom inputs, and enforce the static site's offline guarantee in linked
-  scripts and styles; the variants rebuild also verifies every pinned input checksum.
+- The General Prologue's second lexicon pass (#133) reads `parisshe` as two syllables, as Skeat
+  prints "parish": the Prologue scans 680 of 860 lines (was 678) and the Wife of Bath 857 of
+  1264 (was 856).
 - Pronunciation reports classify the rhyme-versus-vowel-rule conflicts by their disagreeing IPA
   spans, with a heuristic label for each class; the cited `Iohn`/`John` spelling rule is used by
   the scansion as well as the IPA throughout the corpus and raises Tales coverage to 79.39%.

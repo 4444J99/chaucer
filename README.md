@@ -445,8 +445,8 @@ drift apart. Lines where the rules conflict are listed, not guessed:
   example and a heuristic label for the shape of each class (not a checked finding);
 - `no_rule`: a token with no vowel letter (`xx`, `c` as numerals), left as `⟨xx⟩`.
 
-Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,352 lines (79.39%) are
-covered, with no conflict; 2,764 lines have a final -e left open by the metre, 1,425 a rhyme the
+Over the whole corpus (19,337 lines: 17,397 verse, 1,940 prose), 15,354 lines (79.40%) are
+covered, with no conflict; 2,761 lines have a final -e left open by the metre, 1,425 a rhyme the
 vowel rules do not make, and 6 a token no rule reads. A verse line that fails its metre for
 another reason (headless, a lexicon gap) keeps its transcription and is marked `fail`. The
 per-text table is in [`corpus/ipa/report.md`](corpus/ipa/report.md). Limits: the spelling cannot
@@ -844,13 +844,13 @@ Melibee, the Parson's Tale and the Retraction is in the files but not scanned, s
 
 | Text | Corpus | Refs | Lines | Pass | Rate |
 |------|--------|------|-------|------|------|
-| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 678 | 78.84% |
+| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 680 | 79.07% |
 | Knight's Tale | `chaucer_knt_skeat.txt` | `KnT.859`-`KnT.3108` | 2250 | 1693 | 75.24% |
 | Miller's Prologue and Tale | `chaucer_mil_skeat.txt` | `MilP.3109`-`MilP.3186`, `MilT.3187`-`MilT.3854` | 746 | 580 | 77.75% |
 | Reeve's Prologue and Tale | `chaucer_rv_skeat.txt` | `RvP.3855`-`RvP.3920`, `RvT.3921`-`RvT.4324` | 470 | 351 | 74.68% |
 | Cook's Prologue and Tale | `chaucer_ck_skeat.txt` | `CkP.4325`-`CkP.4364`, `CkT.4365`-`CkT.4422` | 98 | 71 | 72.45% |
 | Man of Law's Introduction, Prologue, Tale and Epilogue | `chaucer_ml_skeat.txt` | `MLI.1`-`MLI.98`, `MLP.99`-`MLP.133`, `MLT.134`-`MLT.1162`, `MLE.1163`-`MLE.1190` | 1190 | 850 | 71.43% |
-| Wife of Bath's Prologue and Tale | `chaucer_wb_skeat.txt` | `WBP.1`-`WBP.856`, `WBT.857`-`WBT.1264` | 1264 | 856 | 67.72% |
+| Wife of Bath's Prologue and Tale | `chaucer_wb_skeat.txt` | `WBP.1`-`WBP.856`, `WBT.857`-`WBT.1264` | 1264 | 857 | 67.80% |
 | Friar's Prologue and Tale | `chaucer_fr_skeat.txt` | `FrP.1265`-`FrP.1298`, `FrT.1299`-`FrT.1664` | 400 | 276 | 69.00% |
 | Summoner's Prologue and Tale | `chaucer_sum_skeat.txt` | `SumP.1665`-`SumP.1708`, `SumT.1709`-`SumT.2294` | 630 | 460 | 73.02% |
 | Clerk's Prologue, Tale and Envoy | `chaucer_cl_skeat.txt` | `ClP.1`-`ClP.56`, `ClT.57`-`ClT.1176`, `ClEnv.1177`-`ClEnv.1212` | 1212 | 992 | 81.85% |
@@ -882,7 +882,7 @@ Per part (from each report's `parts`; a test pins every number):
 | Man of Law's Prologue `MLP` | rhyme royal, 5 stanzas | 35 | 22 | 62.86% |
 | Man of Law's Tale `MLT` | rhyme royal, 147 stanzas | 1029 | 740 | 71.91% |
 | Man of Law's Epilogue `MLE` | couplets | 28 | 19 | 67.86% |
-| Wife of Bath's Prologue `WBP` | couplets | 856 | 572 | 66.82% |
+| Wife of Bath's Prologue `WBP` | couplets | 856 | 573 | 66.94% |
 | Wife of Bath's Tale `WBT` | couplets | 408 | 284 | 69.61% |
 | Friar's Prologue `FrP` | couplets | 34 | 26 | 76.47% |
 | Friar's Tale `FrT` | couplets | 366 | 250 | 68.31% |
@@ -1166,6 +1166,38 @@ Candidates left out, with the reason:
   lines), `aweye`, `biloved`, `britaigne`, `briteyne`, `floures`, `fyve`, `image`, `leden`,
   `maydenhede`, `riveres`, `guerdon`, `chief`, `iolyer`.
 
+The General Prologue's second pass (#133) worked down `chaucer_gp_skeat.triage.json` (678 of
+860 after the Franklin pass) with the same rule: each candidate was tried against every verse
+line of all 27 texts and entered only if it breaks none and a pinned volume gives evidence for
+the reading. One entry met both (General Prologue 678 -> 680 of 860; Wife of Bath 856 -> 857 of
+1264; no line lost anywhere). `tests/test_lexicon_gp_pass.py` repeats the check, pins the mended
+lines, and checks that Skeat's clipped spelling occurs in his text and scans.
+
+| Entry | Reading | Evidence | Lines mended |
+|-------|---------|----------|--------------|
+| `parisshe` | 2 syllables, `pa-rish`, no final -e | Skeat's text prints the clipped form "parish" (A.3307, A.3312, A.3341, B.1166), as it prints "Lordings" for `lordinges` and "touching" for `touchinge` | GP.449, GP.494; WBP.532 |
+
+Candidates left out, with the reason:
+
+- Skeat's notes say something else: `studie` (the triage's syncope candidate, GP.184, 303,
+  438) has its -e preserved as a redundant syllable at the medial pause of GP.184 (Notes,
+  Introduction, § 21: "At this medial pause there is often a redundant syllable ... Cf. _carie_
+  in l. 130; _studie_ in l. 184"); `highte` (GP.616, 719 with no -e) is a word whose -e Skeat
+  "may fairly preserve ... from elision, for the greater emphasis" (note to F.30); `hadde` "is
+  here emphatic, the final _e_ is not elided. So also in l. 386" (note to A.298), so no global
+  clipped entry fits.
+- Skeat's note to A.120 says "se-ynt seems to be dissyllabic" (also A.509, A.697), but one
+  global two-syllable `seynt` mends GP.120 and breaks GP.697, the line the note cites, and three
+  others (MilT.3771, TC1.910, WBP.604).
+- They break lines somewhere in the 27 texts: `many`, `over`, `sholde` (mends 59, breaks 26),
+  `love`, `come`, `contree`, `redy`, `viage`, `cristes`, `biginne`, `felawe`, `riden`, `ryde`,
+  `bettre`, `cause`, `longe`, `made`, `make`, `mete`, `rome`, `sette`.
+- They break nothing but the pinned volumes give no evidence beyond the count: `sleves` (GP.93,
+  GP.193; Skeat prints only the singular "sleve"), `merye` (GP.782), `maunciple` (GP.567, 586,
+  McP.56; the note to A.567 gives the modern spelling "manciple", not a syllable count), and
+  `thredbar` (GP.260, 290), whose one-syllable reading is not the word's and mends the lines
+  only by covering a miscount elsewhere in them.
+
 ### Why lines fail
 
 Every ingest report now says why each failing line fails. `chaucer.failures` reads the cause
@@ -1252,7 +1284,7 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 | Criterion | Score | Corpus baseline |
 |-----------|-------|-----------------|
 | `metre` | share of lines the existing scansion validator accepts | 0.786 |
-| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.8442 sounded -e per line (line-final -e included) |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded -e per line) | 0.3488 sounded -e per line |
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
@@ -1291,9 +1323,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,618 aligned, 9,398 fit (0.6429: 8,661
-iambic, 636 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 510 of 748
-(0.6818). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,619 aligned, 9,401 fit (0.6431: 8,664
+iambic, 636 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 512 of 749
+(0.6836). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
@@ -1335,7 +1367,7 @@ fails if any listed pair stops mattering. Every other difference is a unit, clas
 70, Hg in 40 and neither in 5. For the effect on metre, Skeat's line is rebuilt with each
 witness's substantive readings (and only those: where E and Hg agree against Skeat his words stay)
 and scanned by the final -e validator; for the rhyme, the rebuilt last word is classified against the
-partner line's as on the rhyme pages. The witnesses' readings get different pass/fail verdicts on 26 lines
+partner line's as on the rhyme pages. The witnesses' readings get different pass/fail verdicts on 25 lines
 (GP.49: E's `as in hethenesse` gives 12 syllables, Hg's `as hethenesse` 11), and change the rhyme on
 two: GP.850, where Hengwrt as Furnivall prints it lacks the `so` that rhymes with `mo`, and GP.858,
 where Hengwrt ends the Prologue `seyde as ye may heere` against Ellesmere's `seyde in this manere`
@@ -2185,14 +2217,10 @@ committed artefacts against fresh runs.
 ### `scripts/build_gp_variants.py`
 
 Rebuilds `src/chaucer/data/variants.json` from the hand-chosen variation units it lists. It takes
-Skeat's volumes 4 and 5 (Project Gutenberg #22120 and #43016, as downloaded or converted to
-UTF-8), the archived Harvard Riverside page as downloaded, the corpus and an output path; the
-pinned URLs and checksums are in its `sources` block, and each input is checked against its own
-pin. The script renders the page to `<line number>  <text>` rows itself (block ends and line
-breaks become rows, table cells are separated by two spaces). Every quoted footnote and note must
-be found verbatim (whitespace squashed), and every Riverside reading in its row, or the script
-aborts. The renderer is tested on synthetic markup only: the archive could not be reached when it
-was written (2026-12-02), so it has not been run on the pinned page itself.
+Skeat's volumes 4 and 5 (Project Gutenberg #22120 and #43016, converted to UTF-8), a plain-text
+rendering of the archived Harvard Riverside page (`<line number>  <text>` rows), the corpus and an
+output path; the pinned URLs and checksums are in its `sources` block. Every quoted footnote and
+note must be found verbatim (whitespace squashed) or the script aborts.
 
 ### `scripts/check_tale_filters.py`
 
@@ -2237,52 +2265,13 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
-On 2026-12-03 a third round on #126 fixed the findings of CodeRabbit's review of #130 (a
-duplicate of #126 opened for #128) that still applied to #126's head: a filtered collation
-recounts each witness's line total (`summary.E`, `summary.Hg`) over the retained lines, so an
-empty selection reports 0 and a selection of GP.252b/c counts no Ellesmere lines; and the site
-check matches CSS `URL(` and `@IMPORT` in any letter case, still exempting `data:` URLs in any
-case. The other #130 findings (Enter and Space on the panel's Close button, the initial-J
-adjustment on the glide repair, the lowercase-only `data:` exemption, the served-teller test)
-were already fixed or tested on #126. CodeRabbit's review of that commit found two more, also
-fixed: a held (repeated) Enter or Space on the word panel's Close button no longer closes the panel
-it has just opened, and a new test runs the page's own keydown handler under node against a DOM
-stub (arrows from Close move between words; a fresh Enter or Space on Close is left to the
-button; a held one is swallowed). Ran `ruff check .`, `ruff format --check .`,
-`PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
-
-On 2026-12-02 a Claude cloud worker fixed, on #126's branch (Codex's fix for #118), the
-findings of Codex's and CodeRabbit's reviews of that PR: `profile_corpus` counts line-final -e in
-the corpus baseline of sounded -e per line, as the passage measurement does (GP baseline 0.8442);
-the neighbouring-final-e adjustment for Skeat's initial I read as J moved from the internal-glide
-repair (where it wrongly cancelled MkT.3584 `envye` and MkT.3593 `allye`) to the vowel-split
-repair it concerns (MLT.409 `Ioye`, KnT.1060 `Ioynant`); a filtered collation recounts
-`summary.corpus_agrees`, empty selections included; the site check no longer mistakes a `data:`
-URL in a linked stylesheet for a network load; the reader's arrow keys work while focus is on
-the open panel's Close button (checked in Chromium); and `scripts/build_gp_variants.py` checks
-each source role against its own pin and decodes a pinned ISO-8859-1 original as such. Each has a
-test; reports, reader pages, STATUS and the reconstruction validations were regenerated. Ran
-`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+On 2026-12-03 the General Prologue's second lexicon pass (#133) added one cited entry,
+`parisshe` (Skeat's text prints "parish" at A.3307, A.3312, A.3341 and B.1166): GP 678 -> 680
+of 860, Wife of Bath 856 -> 857 of 1264, no line lost in any of the 27 texts. Quotations were
+read from the pinned Notes volume (`43016-8.txt`, SHA-256 `2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab`) and the
+committed corpus. Ran `chaucer regenerate` (48 files), then `ruff check .`,
+`ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
 `PYTHONPATH=src python3 -m chaucer regenerate --check`.
-
-On 2026-12-02 a second round on #126 answered an independent Claude review of 920e935: the two
-#118 findings left open are fixed (#63: a `--lexicon` pronunciation is used for a vowelless
-token; #71: a corpus-to-witness replacement is split at spelt-alike words before a unit is
-applied, so GP.603's Hengwrt line is `Ther nas baillif herde ne other hyne`, 11 syllables, and
-GP.764's Hengwrt line keeps Skeat's `ne` as Ellesmere's already did);
-`scripts/build_gp_variants.py` verifies the archived page the Riverside pin names and renders it
-itself, and is import-safe; and `tests/test_findings_118.py` adds regression tests for every
-#118 fix that had none. Ran `ruff check .`, `ruff format --check .`,
-`PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
-
-On 2026-12-02 all twenty-two Codex findings on merged PRs #26, #27, #31, #32, #45, #58, #63,
-#70, #71 and #75 (#118) were checked against current main. Findings already resolved by later
-reader, speech, pronunciation and collation work were retained and covered by their regression
-tests; the remaining issues were fixed with tests for source hashes, selector and output
-collisions, final-e and reconstruction measurements, failure diagnosis, short and prose corpora,
-collation filters and excerpt rhyme alignment, keyboard focus, repository-root data loading, and
-offline standalone assets. The branch passed `ruff check .`, `ruff format --check .`,
-`PYTHONPATH=src python3 -m pytest -q`, and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
 On 2026-12-02 the twelve unaddressed Codex findings on merged PRs #76, #77, #82, #98, #99, #115
 and #116 (#119) were checked against main: eleven were fixed with tests (consistency, course,
