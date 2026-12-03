@@ -859,6 +859,8 @@ def filtered(report: dict[str, Any], ids: list[str]) -> dict[str, Any]:
     summary = out["summary"]
     summary["units"] = len(out["units"])
     summary["lines"] = len(out["lines"])
+    for witness in (E, HG):
+        summary[witness] = sum(bool(line.get(witness)) for line in out["lines"])
     summary["lines_with_variants"] = len(out["lines"])
     summary["by_kind"] = {
         kind: sum(u["kind"] == kind for u in out["units"]) for kind in KIND_LABELS

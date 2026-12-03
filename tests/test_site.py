@@ -52,16 +52,18 @@ def test_link_check_rejects_network_loads_in_standalone_assets(tmp_path, name, c
     assert any("network" in problem for problem in site.check(tmp_path).problems)
 
 
-def test_link_check_allows_data_url_but_rejects_https_url_in_css(tmp_path):
+@pytest.mark.parametrize("function", ["url", "URL"])
+@pytest.mark.parametrize("scheme", ["data", "DATA"])
+def test_link_check_allows_data_url_but_rejects_https_url_in_css(tmp_path, function, scheme):
     (tmp_path / "index.html").write_text(
         '<html lang="en"><head><title>x</title></head>'
         '<body><a href="app.css">css</a></body></html>',
         "utf-8",
     )
     css = tmp_path / "app.css"
-    css.write_text("a{background:url(data:image/png;base64,AAAA)}", "utf-8")
+    css.write_text(f"a{{background:{function}({scheme}:image/png;base64,AAAA)}}", "utf-8")
     assert site.check(tmp_path).problems == []
-    css.write_text('a{background:url("https://example.invalid/a.png")}', "utf-8")
+    css.write_text(f'a{{background:{function}("https://example.invalid/a.png")}}', "utf-8")
     assert any("network" in problem for problem in site.check(tmp_path).problems)
 
 

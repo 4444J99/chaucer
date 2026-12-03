@@ -14,6 +14,8 @@ reconstruction.
 
 ### Added
 
+- `full_schedule.served_by_composer` in daily reconstruction output now says whether the
+  scheduled teller is served by the composer, rather than whether the scheduled slot was picked.
 - Commands and generated pages now reject colliding outputs and conflicting selectors, preserve
   filtered and excerpted scholarly data, measure final -e and reconstruction support accurately,
   handle short/prose/custom inputs, and enforce the static site's offline guarantee in linked

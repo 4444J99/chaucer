@@ -2233,6 +2233,11 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-03 the six CodeRabbit findings on #130 were fixed with regression tests: filtered
+collation witness totals, the daily schedule's served-teller meaning, native gloss-panel control
+activation with panel arrow navigation, and case-insensitive CSS URL functions and data schemes.
+The branch passed the repository gate and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
 On 2026-12-02 all eight CodeRabbit findings and the three overlapping Codex findings on #126
 were fixed with regression tests: filtered collation agreement totals, internal and initial
 glides, consistent final-e baselines, reader arrow navigation from the open details panel,
