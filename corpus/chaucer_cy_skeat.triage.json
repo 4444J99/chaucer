@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 228,
-    "passed": 700,
+    "failed": 226,
+    "passed": 702,
     "total": 928
   },
   "candidates": [
@@ -76,7 +76,7 @@
         "CYT.956"
       ],
       "gain": 5,
-      "in_failing_lines": 6,
+      "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "seye"
     },
@@ -203,30 +203,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "CYT.1154",
-        "CYT.1224"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "owene"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "CYT.1154",
-        "CYT.1224"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "owene"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "CYP.564",
         "CYP.607"
       ],
@@ -283,6 +259,18 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "apayd"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "CYP.583",
+        "CYT.996"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "companye"
     },
     {
       "broken": 0,
@@ -455,6 +443,17 @@
       "word": "bigyled"
     },
     {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CYP.583"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "save"
+    },
+    {
       "broken": 1,
       "fixed": 2,
       "fixed_refs": [
@@ -493,26 +492,26 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "CYT.996"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "companye"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "CYT.1328"
       ],
       "gain": 1,
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "dide"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CYP.579"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "ioye"
     }
   ],
-  "candidates_considered": 502,
+  "candidates_considered": 500,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cy_skeat.txt"

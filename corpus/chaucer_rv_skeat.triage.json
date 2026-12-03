@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 119,
-    "passed": 351,
+    "failed": 116,
+    "passed": 354,
     "total": 470
   },
   "candidates": [
@@ -53,6 +53,20 @@
       "broken": 0,
       "fixed": 4,
       "fixed_refs": [
+        "RvT.3929",
+        "RvT.3931",
+        "RvT.3933",
+        "RvT.4213"
+      ],
+      "gain": 4,
+      "in_failing_lines": 4,
+      "variant": "syncope",
+      "word": "baar"
+    },
+    {
+      "broken": 0,
+      "fixed": 4,
+      "fixed_refs": [
         "RvP.3889",
         "RvP.3907",
         "RvT.3925",
@@ -67,19 +81,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "RvT.3929",
-        "RvT.3933",
-        "RvT.4213"
-      ],
-      "gain": 3,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "baar"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "RvP.3874",
         "RvP.3886",
         "RvP.3898"
@@ -88,18 +89,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "olde"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "RvT.4155",
-        "RvT.4232"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "ioly"
     },
     {
       "broken": 0,
@@ -473,9 +462,20 @@
       "in_failing_lines": 1,
       "variant": "no_final_e",
       "word": "chirche"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "RvT.3990"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "clepen"
     }
   ],
-  "candidates_considered": 277,
+  "candidates_considered": 272,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_rv_skeat.txt"

@@ -188,3 +188,20 @@ def test_pronunciation_and_vocabulary_of_every_text_are_counted():
     md = status_mod.render_markdown(s)
     assert "Pronunciation (IPA) tables for 27 texts" in md
     assert "then Troilus Book I and the short poems after them" in md
+
+
+def test_unglossed_forms_count_only_unsettled_forms_outside_the_seed(status):
+    """Unsourced seed rows are listed as unsettled but keep their gloss, so the "no gloss yet"
+    line counts only the unsettled forms the seed does not gloss."""
+    from chaucer import glossary as glossary_mod
+    from chaucer import glossary_source as gs
+
+    seed = glossary_mod.load_seed()
+    unsettled = gs.load_unsettled()
+    g = status["glossary"]
+    assert g["unsettled"] == len(unsettled)
+    assert g["unsettled_unglossed"] == len(set(unsettled) - set(seed))
+    assert g["unsettled_unglossed"] < g["unsettled"]
+    text = status_mod.render_markdown(status)
+    assert f"({g['unsettled_unglossed']} of them checked against the printed glossary" in text
+    assert f"({g['unsettled'] - g['unsettled_unglossed']} seed glosses without a printed" in text

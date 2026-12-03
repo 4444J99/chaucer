@@ -97,7 +97,9 @@ infinitives, weak preterites) and is metrically live; its correct use is one of 
 tests of a writer's command of Chaucer's English.
 
 *Implemented.* (a) What the validator did with each final -e (sounded, elided before a vowel,
-elided before weak h, kept at line end) and the sounded -e rate per line (corpus: 0.3488).
+elided before weak h, kept at line end) and the sounded or line-final -e rate per line, counting an
+-e sounded within the line or kept at line end, in the passage and in the corpus alike
+(corpus: 0.8419).
 (b) A spelling check: for each word whose -e matters (it has a final -e, or the corpus has the
 same word with one), whether the passage's spelling is one the corpus uses; words the corpus
 spells only the other way are listed. Score: share of such tokens consistent with the corpus.
@@ -161,8 +163,8 @@ or more away from its word's stress). A pentameter line of 9 to 11 syllables fit
 template (iambic; initial inversion; headless; broken-backed, the clash across a word boundary;
 any ten-syllable template plus an unstressed eleventh) puts no stressed syllable on an off-beat
 and no unstressed one on a beat. Lines of other lengths are reported `unaligned` and not scored.
-The score is the share of aligned lines that fit. Baseline: 510 of 748 aligned General Prologue
-lines (0.6818); over the 25 Canterbury texts 9,398 of 14,618 (0.6429).
+The score is the share of aligned lines that fit. Baseline: 512 of 749 aligned General Prologue
+lines (0.6836); over the 25 Canterbury texts 9,461 of 14,689 (0.6441).
 
 *Cannot show.* The word stress is the transcriber's heuristic (lexicon, prefix, Romance ending,
 else initial): it misses *bi-* as a prefix and stresses Romance words one way where Chaucer uses

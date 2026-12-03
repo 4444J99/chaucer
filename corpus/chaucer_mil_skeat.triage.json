@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 166,
-    "passed": 580,
+    "failed": 160,
+    "passed": 586,
     "total": 746
   },
   "candidates": [
@@ -34,36 +34,6 @@
       "in_failing_lines": 9,
       "variant": "no_final_e",
       "word": "love"
-    },
-    {
-      "broken": 0,
-      "fixed": 5,
-      "fixed_refs": [
-        "MilT.3316",
-        "MilT.3348",
-        "MilT.3371",
-        "MilT.3671",
-        "MilT.3688"
-      ],
-      "gain": 5,
-      "in_failing_lines": 6,
-      "variant": "syncope",
-      "word": "ioly"
-    },
-    {
-      "broken": 3,
-      "fixed": 7,
-      "fixed_refs": [
-        "MilT.3197",
-        "MilT.3228",
-        "MilT.3229",
-        "MilT.3414",
-        "MilT.3454"
-      ],
-      "gain": 4,
-      "in_failing_lines": 8,
-      "variant": "no_final_e",
-      "word": "sholde"
     },
     {
       "broken": 1,
@@ -145,17 +115,19 @@
       "word": "undertake"
     },
     {
-      "broken": 1,
-      "fixed": 3,
+      "broken": 4,
+      "fixed": 6,
       "fixed_refs": [
-        "MilT.3341",
-        "MilT.3348",
-        "MilT.3657"
+        "MilT.3197",
+        "MilT.3228",
+        "MilT.3414",
+        "MilT.3454",
+        "MilT.3459"
       ],
       "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "parish"
+      "in_failing_lines": 7,
+      "variant": "no_final_e",
+      "word": "sholde"
     },
     {
       "broken": 0,
@@ -500,9 +472,31 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "ale"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MilP.3177"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "another"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MilT.3577"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "clepe"
     }
   ],
-  "candidates_considered": 387,
+  "candidates_considered": 381,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mil_skeat.txt"

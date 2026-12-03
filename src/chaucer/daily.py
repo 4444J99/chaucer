@@ -110,7 +110,8 @@ def pick_slot(
                 "slot_number": number,
                 "slots": len(ledger.missing),
                 "cycle": cycle,
-                "served_by_composer": scheduled.id == slot.id,
+                "served_by_composer": scheduled.teller.key
+                in {served.teller.key for served in slots},
             },
         },
     }

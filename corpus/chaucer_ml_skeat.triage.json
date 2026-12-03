@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 340,
-    "passed": 850,
+    "failed": 335,
+    "passed": 855,
     "total": 1190
   },
   "candidates": [
@@ -244,20 +244,6 @@
     },
     {
       "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "MLE.1185",
-        "MLI.9",
-        "MLT.335",
-        "MLT.471"
-      ],
-      "gain": 4,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "body"
-    },
-    {
-      "broken": 0,
       "fixed": 3,
       "fixed_refs": [
         "MLT.233",
@@ -268,21 +254,6 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "seye"
-    },
-    {
-      "broken": 2,
-      "fixed": 5,
-      "fixed_refs": [
-        "MLE.1185",
-        "MLI.84",
-        "MLI.90",
-        "MLT.1125",
-        "MLT.374"
-      ],
-      "gain": 3,
-      "in_failing_lines": 7,
-      "variant": "no_final_e",
-      "word": "tale"
     },
     {
       "broken": 0,
@@ -301,19 +272,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "MLE.1170",
-        "MLE.1172",
-        "MLT.570"
-      ],
-      "gain": 3,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "answerde"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "MLT.358",
         "MLT.405",
         "MLT.958"
@@ -322,6 +280,19 @@
       "in_failing_lines": 4,
       "variant": "syncope",
       "word": "sowdanesse"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "MLI.9",
+        "MLT.335",
+        "MLT.471"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "body"
     },
     {
       "broken": 0,
@@ -455,6 +426,20 @@
       "word": "sone"
     },
     {
+      "broken": 2,
+      "fixed": 4,
+      "fixed_refs": [
+        "MLI.84",
+        "MLI.90",
+        "MLT.1125",
+        "MLT.374"
+      ],
+      "gain": 2,
+      "in_failing_lines": 6,
+      "variant": "no_final_e",
+      "word": "tale"
+    },
+    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -465,18 +450,6 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "faire"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "MLE.1170",
-        "MLT.570"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "answerde"
     },
     {
       "broken": 0,
@@ -530,6 +503,30 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "MLE.1170",
+        "MLT.570"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "answerde"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MLE.1170",
+        "MLT.570"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "answerde"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "MLT.471",
         "MLT.959"
       ],
@@ -552,7 +549,7 @@
       "word": "goddes"
     }
   ],
-  "candidates_considered": 741,
+  "candidates_considered": 731,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ml_skeat.txt"

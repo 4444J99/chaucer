@@ -3683,7 +3683,7 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.74
+          "pass_rate": 0.746
         },
         "id": "metre",
         "measured": {
@@ -5097,17 +5097,17 @@
         "title": "Metre (final -e scansion validator)"
       },
       {
-        "can_show": "How the validator treats each final -e (sounded, elided before a vowel, elided before weak h, kept at line end), how often a sounded -e occurs per line against the corpus rate, and which words are spelt with an -e the corpus never gives them, or without one the corpus always gives them.",
+        "can_show": "How the validator treats each final -e (sounded, elided before a vowel, elided before weak h, kept at line end), how often a sounded or line-final -e occurs per line against the corpus rate, and which words are spelt with an -e the corpus never gives them, or without one the corpus always gives them.",
         "cannot_show": "It does not check the grammar of -e (weak and plural adjectives, the dative, infinitives, the preterite of weak verbs): it compares spellings, not functions, and Skeat's spelling largely follows one manuscript (Ellesmere). A word that takes -e in one grammatical position and not in another is accepted with either spelling if the corpus has both. Words absent from the corpus give no evidence.",
         "corpus_baseline": {
-          "sounded_e_per_line": 0.401
+          "sounded_e_per_line": 0.9027
         },
         "id": "final_e",
         "measured": {
           "consistent_tokens": 685,
           "contrary_tokens": [],
           "no_corpus_evidence": [],
-          "sounded_e_per_line": 0.48,
+          "sounded_e_per_line": 1.07,
           "status_counts": {
             "elided_h": 20,
             "elided_vowel": 90,
@@ -7262,11 +7262,11 @@
         "cannot_show": "It is a coarse shape statistic: short passages give noisy distributions, it shares every limit of the validator's syllable count, and a passage can match the distribution with no other resemblance to the corpus.",
         "corpus_baseline": {
           "syllables": {
-            "10": 0.3304,
-            "11": 0.5016,
-            "12": 0.1301,
-            "13": 0.0157,
-            "14": 0.0017,
+            "10": 0.3332,
+            "11": 0.503,
+            "12": 0.1267,
+            "13": 0.0151,
+            "14": 0.0016,
             "15": 0.0002,
             "3": 0.0003,
             "4": 0.0001,
@@ -7284,10 +7284,10 @@
             "10": 0.41,
             "11": 0.59
           },
-          "total_variation_distance": 0.168,
+          "total_variation_distance": 0.1639,
           "words_per_line_mean": 8.545
         },
-        "score": 0.832,
+        "score": 0.8361,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -7295,16 +7295,16 @@
         "can_show": "Whether each line's lexical stresses (the transcriber's: lexicon, then unstressed prefix, then Romance ending, else initial; monosyllables free) can sit on the beats of an allowed template with no stressed syllable on an off-beat and no schwa or stress-adjacent syllable on a beat, and which allowance (iambic, initial inversion, headless, broken-backed; Davis in the Riverside Chaucer, ten Brink) it needs.",
         "cannot_show": "The transcriber's stress is a heuristic: it misses unmarked prefixes (bigan) and stresses Romance words one way where Chaucer uses both (honour, vertu). Free monosyllables make the check permissive, and lines the validator counts outside 9 to 11 syllables are unaligned and not scored. About a third of Chaucer's own aligned lines do not fit (see corpus_baseline), so a misfit is not evidence of a bad line and a fit is not evidence of a good one.",
         "corpus_baseline": {
-          "aligned": 14618,
+          "aligned": 14689,
           "allowances": {
             "broken_backed": 30,
             "headless": 71,
-            "iambic": 8661,
-            "initial_inversion": 636
+            "iambic": 8718,
+            "initial_inversion": 642
           },
-          "feminine": 5348,
-          "fit": 9398,
-          "fit_rate": 0.6429,
+          "feminine": 5381,
+          "fit": 9461,
+          "fit_rate": 0.6441,
           "lines": 17190
         },
         "id": "stress",

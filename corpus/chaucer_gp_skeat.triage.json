@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 182,
-    "passed": 678,
+    "failed": 180,
+    "passed": 680,
     "total": 860
   },
   "candidates": [
@@ -32,19 +32,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "over"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "GP.449",
-        "GP.491",
-        "GP.494"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "parisshe"
     },
     {
       "broken": 0,
@@ -148,18 +135,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "everich"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.449",
-        "GP.494"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "parisshe"
     },
     {
       "broken": 0,
@@ -485,9 +460,33 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "sette"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.792",
+        "GP.814"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "tales"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.792",
+        "GP.831"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "telle"
     }
   ],
-  "candidates_considered": 486,
+  "candidates_considered": 482,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_gp_skeat.txt"

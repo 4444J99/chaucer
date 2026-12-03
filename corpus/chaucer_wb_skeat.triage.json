@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 408,
-    "passed": 856,
+    "failed": 392,
+    "passed": 872,
     "total": 1264
   },
   "candidates": [
@@ -81,6 +81,21 @@
       "word": "many"
     },
     {
+      "broken": 3,
+      "fixed": 9,
+      "fixed_refs": [
+        "WBP.37",
+        "WBP.409",
+        "WBP.421",
+        "WBP.447",
+        "WBP.661"
+      ],
+      "gain": 6,
+      "in_failing_lines": 19,
+      "variant": "no_final_e",
+      "word": "wolde"
+    },
+    {
       "broken": 0,
       "fixed": 6,
       "fixed_refs": [
@@ -111,31 +126,16 @@
       "word": "housbonde"
     },
     {
-      "broken": 3,
-      "fixed": 8,
-      "fixed_refs": [
-        "WBP.37",
-        "WBP.409",
-        "WBP.447",
-        "WBP.661",
-        "WBP.786"
-      ],
-      "gain": 5,
-      "in_failing_lines": 19,
-      "variant": "no_final_e",
-      "word": "wolde"
-    },
-    {
       "broken": 2,
-      "fixed": 6,
+      "fixed": 7,
       "fixed_refs": [
         "WBP.65",
         "WBP.760",
+        "WBP.819",
         "WBT.1001",
-        "WBT.925",
-        "WBT.929"
+        "WBT.925"
       ],
-      "gain": 4,
+      "gain": 5,
       "in_failing_lines": 10,
       "variant": "no_final_e",
       "word": "seyde"
@@ -153,34 +153,6 @@
       "in_failing_lines": 8,
       "variant": "no_final_e",
       "word": "here"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "WBP.233",
-        "WBP.449",
-        "WBP.487",
-        "WBT.1091"
-      ],
-      "gain": 4,
-      "in_failing_lines": 8,
-      "variant": "no_final_e",
-      "word": "owene"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "WBP.233",
-        "WBP.449",
-        "WBP.487",
-        "WBT.1091"
-      ],
-      "gain": 4,
-      "in_failing_lines": 8,
-      "variant": "syncope",
-      "word": "owene"
     },
     {
       "broken": 0,
@@ -254,17 +226,18 @@
       "word": "taketh"
     },
     {
-      "broken": 0,
-      "fixed": 3,
+      "broken": 1,
+      "fixed": 4,
       "fixed_refs": [
-        "WBP.360",
-        "WBP.46",
-        "WBP.625"
+        "WBP.298",
+        "WBP.424",
+        "WBP.848",
+        "WBP.98"
       ],
       "gain": 3,
       "in_failing_lines": 6,
       "variant": "no_final_e",
-      "word": "kepe"
+      "word": "make"
     },
     {
       "broken": 1,
@@ -293,6 +266,19 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "alle"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "WBP.360",
+        "WBP.46",
+        "WBP.625"
+      ],
+      "gain": 3,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "kepe"
     },
     {
       "broken": 0,
@@ -395,22 +381,9 @@
         "WBT.1067"
       ],
       "gain": 2,
-      "in_failing_lines": 10,
+      "in_failing_lines": 9,
       "variant": "no_final_e",
       "word": "love"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
-        "WBP.298",
-        "WBP.424",
-        "WBP.848"
-      ],
-      "gain": 2,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "make"
     },
     {
       "broken": 0,
@@ -428,18 +401,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "WBP.595",
-        "WBP.713"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "iankin"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "WBP.90",
         "WBT.1217"
       ],
@@ -449,16 +410,18 @@
       "word": "knowe"
     },
     {
-      "broken": 0,
-      "fixed": 2,
+      "broken": 2,
+      "fixed": 4,
       "fixed_refs": [
-        "WBP.233",
-        "WBT.1224"
+        "WBP.280",
+        "WBP.421",
+        "WBP.819",
+        "WBT.964"
       ],
       "gain": 2,
       "in_failing_lines": 4,
       "variant": "no_final_e",
-      "word": "take"
+      "word": "owene"
     },
     {
       "broken": 0,
@@ -500,6 +463,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "WBP.280",
+        "WBT.1087"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "benedicite"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "WBP.847",
         "WBT.988"
       ],
@@ -512,30 +487,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "WBP.147",
-        "WBP.821"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "estaat"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "WBP.456",
-        "WBT.860"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "ioly"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "WBT.1113",
         "WBT.1249"
       ],
@@ -543,9 +494,58 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "loke"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "WBP.539",
+        "WBP.540",
+        "WBP.544"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "often"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "WBP.141",
+        "WBP.92"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "parfit"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "WBT.1106",
+        "WBT.1208"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "sire"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "WBP.501",
+        "WBP.525"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "soule"
     }
   ],
-  "candidates_considered": 797,
+  "candidates_considered": 780,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_wb_skeat.txt"
