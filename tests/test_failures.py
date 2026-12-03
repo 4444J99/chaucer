@@ -14,7 +14,7 @@ import pytest
 from chaucer import failures
 from chaucer.cli import main
 from chaucer.corpus import parse_corpus
-from chaucer.middle_english import validate_line
+from chaucer.middle_english import scan_line, validate_line
 from chaucer.variants import load_variants
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,13 +28,19 @@ def test_zero_syllable_token_does_not_crash_hiatus_diagnosis():
 
 def test_initial_i_as_j_accounts_for_restored_neighboring_final_e():
     # MLT.409: reading Ioye as Joye saves a syllable but stops alle's -e from eliding.
-    diagnosis = failures.diagnose("And welcometh hir with alle Ioye and blis.")
-    assert diagnosis is not None
-    assert not any("Ioye" in item for item in diagnosis.evidence)
+    scan = scan_line("And welcometh hir with alle Ioye and blis.")
+    repairs = failures.candidate_repairs(scan)
+    assert scan.syllables == 11
+    assert [(repair.kind, repair.delta) for repair in repairs if repair.word == "Ioye"] == [
+        (failures.SPLIT, 0)
+    ]
     # KnT.1060: the same with evene Ioynant.
-    diagnosis = failures.diagnose("And evene Ioynant to the gardin-wal")
-    assert diagnosis is not None
-    assert not any("Ioynant" in item for item in diagnosis.evidence)
+    scan = scan_line("And evene Ioynant to the gardin-wal")
+    repairs = failures.candidate_repairs(scan)
+    assert scan.syllables == 11
+    assert [(repair.kind, repair.delta) for repair in repairs if repair.word == "Ioynant"] == [
+        (failures.SPLIT, 0)
+    ]
 
 
 @pytest.mark.parametrize(
@@ -45,9 +51,10 @@ def test_initial_i_as_j_accounts_for_restored_neighboring_final_e():
     ],
 )
 def test_internal_glide_after_an_elided_final_e_still_saves_a_syllable(text, word):
-    diagnosis = failures.diagnose(text)
-    assert diagnosis is not None
-    assert any(f"{word!r}: its i/y is a glide" in item for item in diagnosis.evidence)
+    repairs = failures.candidate_repairs(scan_line(text))
+    assert [(repair.kind, repair.delta) for repair in repairs if repair.word == word] == [
+        (failures.GLIDE, -1)
+    ]
 
 
 STEMS = (

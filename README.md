@@ -2269,6 +2269,13 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-03 the remaining CodeRabbit test-coverage finding on #126 was fixed: the initial-I/J
+regression now inspects the applicable vowel-split repair and asserts its zero line-level delta
+when the preceding final -e is restored, while the internal-glide cases assert the glide repair's
+-1 delta directly. The other findings were already fixed and covered at this branch's head. Ran
+`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` (1588 passed) and
+`PYTHONPATH=src python3 -m chaucer regenerate --check` (0 files differed).
+
 On 2026-12-03 main (through #150: the Wife of Bath lexicon pass, the pronunciation conflict
 audit) was merged into PR #126's branch (#145). The only source conflict was the cause counts in
 `tests/test_failures.py`; they were set from the regenerated reports, which combine #126's
