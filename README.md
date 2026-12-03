@@ -2265,6 +2265,22 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-03 the pronunciation conflicts in `corpus/ipa/conflicts.tsv` were audited (#137).
+Every `rhyme_vs_vowel_rules` class (146 before) was gone through pair by pair. One cited rule was
+added, `rhyme_stress` (ten Brink, Kökeritz, Minkova: word accent of Romance words and derivative
+suffixes, by topic; the locators were not checked against printed volumes and the rule's note
+says so). It moves a rhyme word's stress to its last full syllable only where the partner then
+rhymes and did not before. A schwa syllable is given full value on both sides of a pair only for
+`-ent`/`-ment`, and never for an inflexion (`-en`, `-ed`, `-eth`, `-es`). That leaves 710 rhyme
+lines (was 1425) in 93 classes, each given its causes (`CLASS_AUDIT`, 25 named causes such as
+close/open ē and ō unmarked in spelling, ai/ei, ye "eye" read as the pronoun, composite rhymes
+like Rome / to me, Latin names in -es and -us, French -er) in `corpus/ipa/report.md`. Their
+lines stay listed as conflicts, and no value was guessed. The six `no_rule` tokens (`&c.` five
+times, `xx`, `vs`) are explained and left unread. `final_e_vs_metre` (2707 lines) is unchanged.
+Tales coverage is 79.68% -> 82.87%. Ran `chaucer regenerate`, then `ruff check .`,
+`ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+`PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
 On 2026-12-03 the review findings on PR #146 (#134) were fixed: the seed rows `faire`, `ful`
 and `hoste` now cite every sense they gloss (Fair adj. line 19859, Ful adv. line 22489, Ost line
 34676 of the pinned vol. 6), checked against the full pinned file

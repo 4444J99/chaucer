@@ -1,14 +1,14 @@
 {
   "by_text": {
     "short": {
-      "conflict_lines": 183,
+      "conflict_lines": 159,
       "conflicts": {
         "final_e_vs_metre": 125,
         "no_rule": 0,
-        "rhyme_vs_vowel_rules": 74
+        "rhyme_vs_vowel_rules": 43
       },
-      "covered": 607,
-      "covered_share": 0.7684,
+      "covered": 631,
+      "covered_share": 0.7987,
       "lines": 790,
       "metre_fail": 195,
       "open_final_e": 156,
@@ -48,6 +48,7 @@
         "ou": 412,
         "plain_consonant": 4137,
         "r": 1289,
+        "rhyme_stress": 18,
         "s_voiced": 111,
         "s_voiceless": 977,
         "sh": 73,
@@ -72,14 +73,14 @@
       "verse_lines": 790
     },
     "tc1": {
-      "conflict_lines": 180,
+      "conflict_lines": 145,
       "conflicts": {
         "final_e_vs_metre": 117,
         "no_rule": 0,
-        "rhyme_vs_vowel_rules": 69
+        "rhyme_vs_vowel_rules": 34
       },
-      "covered": 912,
-      "covered_share": 0.8352,
+      "covered": 947,
+      "covered_share": 0.8672,
       "lines": 1092,
       "metre_fail": 193,
       "open_final_e": 146,
@@ -119,6 +120,7 @@
         "ou": 346,
         "plain_consonant": 5989,
         "r": 1694,
+        "rhyme_stress": 19,
         "s_voiced": 132,
         "s_voiceless": 1578,
         "sh": 73,
@@ -143,227 +145,267 @@
       "verse_lines": 1092
     }
   },
+  "causes": {
+    "ai_ei": "ai/ay and ei/ey rhyme together (day / wey, fayn / seyn) while the rules write [ai] and [ɛi]; one diphthong for both is the usual account, but the value the cited works give was not checked against the printed volumes, so none is chosen",
+    "amen": "the line closes with an Amen outside the rhyme (companye!--Amen); the rhyme word is the word before it, and the pair is compared on the Amen",
+    "aun_an": "Anglo-French a before a nasal is spelt both a and au (Custance / meschaunce, obeisaunces / observances); the rhyme shows one sound, but the spelling does not say whether it is [a] or [au]",
+    "both_moved": "both rhyme words would need a schwa syllable read as full (apert / desert, effect / infect, Cutberd / answerd); the rule allows that on both sides only for -ent/-ment, and widening it was not checked word by word",
+    "composite": "the rhyme spans the last two words of a line (Rome / to me, sothe / to the, tyme / by me, blame / ba me); rhymes are compared word by word, so the pair cannot match",
+    "consonantal_i": "initial i before a vowel is the consonant [dʒ] in Skeat's spelling (iet 'jet', walet / iet), but the rules read it as a vowel; a limit of the shared transcriber",
+    "diaeresis": "Skeat's diaeresis marks a separate syllable (Noë), but the folded spelling is read as a digraph",
+    "digraph_split": "two vowel letters of separate syllables in a Latin or Greek name or a compound (Theseus, occean, Protheselaus, doinge) are read as one digraph",
+    "en_final": "a final -en that is not an inflexion (Dorigen, Avicen, Galien, Arabien, Percien, wommen) is spelt like the inflexion -en, which rhyme_stress leaves alone",
+    "eye": "the noun eye, spelt ye, yen or eye, is read as the pronoun ye (initial y before a vowel is [j]) or as the diphthong [ɛi]; the rhymes show both [iː] (melodye / ye, dyen / yen) and [ɛi] (preye / ye), so neither one spelling rule nor one lexicon entry keyed by spelling can settle it",
+    "french_er": "a French suffix -er/-ier or -el in rhyme with a word in [eː] (pardoner / neer, squyer / yeer, pikerel / veel) or with another such word (carpenter / tapicer): rhyme_stress gives the e the short value of a closed syllable, the long [eː] the rhyme needs is word-specific, and the spelling does not tell the French suffix from the native unstressed -er, so two such words are not moved together",
+    "french_spelling": "a French spelling read letter by letter (lymaille, huwe / retenue, servyce / devyse with c [s] against intervocalic s [z]); the sound the rhyme shows is word-specific",
+    "ie_spelling": "French ie for one vowel (meschief) is read as i + e",
+    "inexact": "the rhyme is inexact as printed (saveth / significavit, advocats / allas, proporcioun / upon); no rule makes the two endings one sound",
+    "inflexion_rhyme": "an unstressed inflexion rhymes with a stressed monosyllable (clerkes / is, wynes / is, wounded / hid); no rule in the catalogue says which of the two takes the other's value",
+    "latin_es": "a Latin or Greek name in -es (Hercules, Achilles, Socrates, Hermes, Circes, Pierides) rhymes on a full -es; the spelling is that of the plural inflexion -es, which rhyme_stress leaves alone",
+    "latin_us": "a Latin name in -us (Iulius, Claudius, Venus) rhymes with -ous and thus/us; the rules give its unstressed u a short value, and the length the rhyme needs is word-specific",
+    "learned_final": "a learned or foreign word ends in a full vowel the final -e rule reads as schwa (benedicite, quantite, parde, Ptholome, Boece, Ierusalem); the spelling does not tell it from an inflexional -e, so it needs a lexicon entry per word",
+    "lexical_vowel": "the two words have dialect or variant vowels (werche / chirche, yeven / liven, textual / wel); the rhyme shows which form is meant, the spelling of one side does not",
+    "lexicon_syncope": "the lexicon gives ever one syllable for the metre (ˈɛvr), and a lexicon entry is used in every position, so it cannot keep its -er in rhyme with lever / never",
+    "o_u": "o and u both write short [ʊ] (bulle / wolle, curs / wors, tonge / yonge, come / somme); the minim rule reads o as [ʊ] only before m, n or v, and the value is word-specific",
+    "open_close": "the spelling does not show whether a long e or o is close (ē, ō) or open (ę̄, ǭ): the rules write one value from the spelling pattern (ee and oo close, a lengthened vowel open, an open monosyllable close) and the rhyme shows the two words share one; which one depends on each word's etymon and needs a cited lexicon entry, not a spelling rule",
+    "ow_ou": "final ow is [uː] in now and how but [ou] elsewhere; the spelling does not tell them apart",
+    "soft_cg": "an e written after c or g to mark it soft (chaungeable, vengeance, geaunt, ligeaunce) is read with the next vowel as one digraph (ea, eau): a limit of the shared transcriber, whose fix would change the rhyme index and every artefact built on it, outside this audit",
+    "y_prefix": "word-initial y in yre, yle, yve, ydel, yren is the stem vowel ī, but the unstressed-prefix rule reads it as the participle prefix y-; a limit of the shared transcriber, whose fix would change the scansion and every artefact built on it"
+  },
   "conflict_classes": [
     {
-      "example": "TC1.6",
-      "lines": 62,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
-      "sound_a": "i",
-      "sound_b": "ɪ"
-    },
-    {
+      "causes": [
+        "ai_ei",
+        "soft_cg",
+        "digraph_split",
+        "lexical_vowel"
+      ],
       "example": "TC1.352",
       "lines": 9,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "a",
       "sound_b": "ɛ"
     },
     {
+      "causes": [
+        "open_close"
+      ],
       "example": "TC1.72",
       "lines": 6,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "o",
       "sound_b": "ɔ"
     },
     {
+      "causes": [
+        "lexicon_syncope"
+      ],
       "example": "ABC.49",
       "lines": 6,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "ə",
       "sound_b": "∅"
     },
     {
+      "causes": [
+        "eye",
+        "digraph_split"
+      ],
       "example": "TC1.419",
       "lines": 5,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "ɛ",
       "sound_b": "∅"
     },
     {
-      "example": "TC1.841",
+      "causes": [
+        "y_prefix"
+      ],
+      "example": "TC1.953",
       "lines": 4,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
-      "sound_a": "y",
-      "sound_b": "ʊ"
+      "sound_a": "i",
+      "sound_b": "ɪ"
     },
     {
+      "causes": [
+        "soft_cg",
+        "digraph_split"
+      ],
       "example": "ABC.60",
       "lines": 3,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "au",
       "sound_b": "ʊ"
     },
     {
+      "causes": [
+        "eye"
+      ],
       "example": "TC1.303",
       "lines": 3,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "iə",
       "sound_b": "ɛ"
     },
     {
+      "causes": [
+        "learned_final"
+      ],
       "example": "MercB.19",
       "lines": 3,
-      "reason": "no checked printed rule identifies the consonant variant",
       "sound_a": "s",
       "sound_b": "∅"
     },
     {
+      "causes": [],
       "example": "FormAge.45",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "alləs",
       "sound_b": "ɛtə"
     },
     {
+      "causes": [],
       "example": "ABC.182",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "blə",
       "sound_b": "mən"
     },
     {
+      "causes": [],
       "example": "Pity.50",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "e",
       "sound_b": "itə"
     },
     {
+      "causes": [
+        "eye",
+        "french_er"
+      ],
       "example": "TC1.452",
       "lines": 2,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "e",
       "sound_b": "iə"
     },
     {
+      "causes": [],
       "example": "TC1.757",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "e",
       "sound_b": "ɔbə"
     },
     {
+      "causes": [],
       "example": "TC1.4",
       "lines": 2,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "e",
       "sound_b": "ɔiə"
     },
     {
+      "causes": [
+        "french_er"
+      ],
       "example": "TC1.652",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "e",
       "sound_b": "ɔnə"
     },
     {
+      "causes": [],
       "example": "TC1.890",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "e",
       "sound_b": "ɛin"
     },
     {
+      "causes": [
+        "learned_final"
+      ],
       "example": "TC1.778",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "e",
       "sound_b": "ɪtə"
     },
     {
+      "causes": [],
       "example": "ABC.78",
       "lines": 2,
-      "reason": "no checked printed rule identifies the consonant variant",
       "sound_a": "g",
       "sound_b": "∅"
     },
     {
-      "example": "TC1.631",
-      "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
-      "sound_a": "isw",
-      "sound_b": "ym"
-    },
-    {
+      "causes": [],
       "example": "TC1.687",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "isə",
       "sound_b": "ɪ"
     },
     {
+      "causes": [
+        "french_spelling"
+      ],
       "example": "TC1.606",
       "lines": 2,
-      "reason": "no checked printed rule identifies the consonant variant",
       "sound_a": "l",
       "sound_b": "∅"
     },
     {
+      "causes": [],
       "example": "FormAge.33",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "nə",
       "sound_b": "∅"
     },
     {
+      "causes": [],
       "example": "Scog.29",
       "lines": 2,
-      "reason": "no checked printed rule identifies the consonant variant",
       "sound_a": "p",
       "sound_b": "∅"
     },
     {
+      "causes": [],
       "example": "Ven.22",
       "lines": 2,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "u",
       "sound_b": "y"
     },
     {
+      "causes": [],
       "example": "TC1.344",
       "lines": 2,
-      "reason": "no checked printed rule identifies the consonant variant",
       "sound_a": "w",
       "sound_b": "∅"
     },
     {
-      "example": "TC1.8",
-      "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
-      "sound_a": "y",
-      "sound_b": "ɔr"
-    },
-    {
+      "causes": [
+        "o_u"
+      ],
       "example": "Scog.20",
       "lines": 2,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "ɔ",
       "sound_b": "ʊ"
     },
     {
+      "causes": [],
       "example": "Scog.15",
       "lines": 2,
-      "reason": "the differing rime spans need word-specific evidence not supplied by a checked rule",
       "sound_a": "ɔddə",
       "sound_b": "ɪ"
     },
     {
+      "causes": [
+        "lexical_vowel"
+      ],
       "example": "TC1.239",
       "lines": 2,
-      "reason": "spelling rules do not identify which lexical vowel value applies",
       "sound_a": "ɛ",
       "sound_b": "ɪ"
     }
   ],
   "corpus": {
-    "conflict_lines": 363,
+    "conflict_lines": 304,
     "conflicts": {
       "final_e_vs_metre": 242,
       "no_rule": 0,
-      "rhyme_vs_vowel_rules": 143
+      "rhyme_vs_vowel_rules": 77
     },
-    "covered": 1519,
-    "covered_share": 0.8071,
+    "covered": 1578,
+    "covered_share": 0.8385,
     "lines": 1882,
     "metre_fail": 388,
     "open_final_e": 302,
@@ -403,6 +445,7 @@
       "ou": 758,
       "plain_consonant": 10126,
       "r": 2983,
+      "rhyme_stress": 37,
       "s_voiced": 243,
       "s_voiceless": 2555,
       "sh": 146,
@@ -435,6 +478,7 @@
     "locators": "each citation names the topic in the work cited; page numbers are not given",
     "prose": "prose rows are read by the same word and elision rules; with no metre, no final_e_vs_metre conflict can be found in them"
   },
+  "no_rule": [],
   "rules": [
     {
       "category": "consonant",
@@ -1126,6 +1170,27 @@
       "id": "stress_romance",
       "reads": "a Romance ending (-ure, -age, -ye, -ioun, -our, -ice, -tu...)",
       "writes": "stress on the last full (non-schwa) syllable, as in French"
+    },
+    {
+      "category": "stress",
+      "cites": [
+        {
+          "locator": "word accent: Romance words and derivative suffixes; accent in rhyme",
+          "source": "tenbrink"
+        },
+        {
+          "locator": "stress of French loans",
+          "source": "kokeritz"
+        },
+        {
+          "locator": "Romance stress in ME",
+          "source": "minkova2014"
+        }
+      ],
+      "id": "rhyme_stress",
+      "note": "the rhyme is the evidence: the rule moves the stress only where the partner rhymes with the moved stress and not without it; the locators name topics and were not checked against the printed volumes",
+      "reads": "the rhyme word of a verse line whose word stress falls before its last full (non-schwa) syllable, when its partner rhymes with it only with that syllable stressed (trewely / I, Arcite / lyte, fortune / commune, servyse / aryse)",
+      "writes": "stress on the last full syllable, whose vowel then takes its stressed value by the vowel rules (an open syllable is long: open_syllable_lengthening, french_u)"
     },
     {
       "category": "stress",
