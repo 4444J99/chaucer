@@ -7,12 +7,11 @@
       "refs": []
     },
     "elision": {
-      "count": 4,
+      "count": 3,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "ParsP.6",
-        "ParsP.14",
         "ParsP.21",
         "ParsP.26"
       ]
@@ -206,33 +205,11 @@
       "text": "For which our host, as he was wont to gye,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "companye",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ParsP.14",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As in this caas, our Ioly companye,"
     },
     {
@@ -949,13 +926,13 @@
   ],
   "parts": [
     {
-      "failed": 14,
+      "failed": 13,
       "first": "ParsP.1",
       "form": "heroic_couplet",
       "last": "ParsP.74",
       "part": "ParsP",
-      "pass_rate": 0.8108,
-      "passed": 60,
+      "pass_rate": 0.8243,
+      "passed": 61,
       "total": 74
     }
   ],
@@ -983,13 +960,13 @@
     "sha256": "1192011e51948075a185f9bca6805550d220f1b4deeea425ae830d2a63a3feb3"
   },
   "summary": {
-    "failed": 14,
-    "failed_excluding_recognised": 14,
-    "pass_rate": 0.8108,
-    "passed": 60,
+    "failed": 13,
+    "failed_excluding_recognised": 13,
+    "pass_rate": 0.8243,
+    "passed": 61,
     "recognised": 0,
     "total": 74,
-    "valid": 60,
-    "valid_rate": 0.8108
+    "valid": 61,
+    "valid_rate": 0.8243
   }
 }

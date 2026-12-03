@@ -196,7 +196,12 @@ def rhyme_key(word: str, lexicon: Lexicon | None = None) -> str:
     final syllable (``everichon`` / ``anon``) as they do in Chaucer's couplets; dropping length
     marks tolerates the transcriber's syllable-shape guesses about vowel length.
     """
-    syllables = [s.replace("ˈ", "").replace("ˌ", "") for s in analyze(word, lexicon).ipa.split(".")]
+    return ipa_rhyme_key(analyze(word, lexicon).ipa)
+
+
+def ipa_rhyme_key(ipa: str) -> str:
+    """The rhyme of a syllabified IPA word, by the rule :func:`rhyme_key` describes."""
+    syllables = [s.replace("ˈ", "").replace("ˌ", "") for s in ipa.split(".")]
     start = 0
     for i, syl in enumerate(syllables):
         vowels = [ch for ch in syl if ch in IPA_VOWELS]

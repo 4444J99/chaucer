@@ -81,7 +81,8 @@ def _word(line: pron.LineIPA, word: str) -> pron.WordLine:
 
 
 def test_every_rule_is_tested_here():
-    tested = set(GRAPHEME_RULES) | set(STRESS_RULES) | set(LINE_RULES)
+    # rhyme_stress depends on the rhyme partner: it has its own tests below
+    tested = set(GRAPHEME_RULES) | set(STRESS_RULES) | set(LINE_RULES) | {"rhyme_stress"}
     assert tested == set(pron.RULE_BY_ID)
 
 
@@ -224,7 +225,7 @@ def test_spelling_variant_uncovers_no_line(monkeypatch):
 
     before, after = covered(baseline), covered(with_variant)
     assert before <= after
-    assert len(before) == 15309 and len(after) == 15354
+    assert len(before) == 15980 and len(after) == 16025
 
 
 def test_caller_entry_overrides_the_spelling_variant():
@@ -250,10 +251,13 @@ def test_conflict_classes_use_minimal_sound_pairs_and_references_only():
     classes = built["report"]["conflict_classes"]
     assert classes == pron.conflict_classes(built["lines"]["gp"])
     assert any(
-        item["sound_a"] == "i" and item["sound_b"] == "ɪ" and item["example"] == "GP.249"
+        item["sound_a"] == "o"
+        and item["sound_b"] == "ɔ"
+        and item["example"] == "GP.63"
+        and item["causes"] == ["open_close"]
         for item in classes
     )
-    assert all(" " not in item["example"] and item["reason"] for item in classes)
+    assert all(" " not in item["example"] and item["causes"] for item in classes)
 
 
 def test_trace_refuses_a_rule_that_does_not_match_the_engine(monkeypatch):
@@ -322,9 +326,10 @@ def test_committed_files_match_a_fresh_build():
     )
     assert report["corpus"]["lines"] == total
     assert all(li.ipa for lines in built["lines"].values() for li in lines)
-    # the global spelling-variant rule raises coverage and lowers the rhyme conflicts
-    assert report["corpus"]["covered"] == 15354
-    assert report["corpus"]["conflicts"][pron.RHYME_VS_VOWEL_RULES] == 1425
+    # the spelling-variant and rhyme_stress rules raise coverage and lower the rhyme conflicts
+    # (1,425 rhyme lines and 15,407 covered before rhyme_stress)
+    assert report["corpus"]["covered"] == 16025
+    assert report["corpus"]["conflicts"][pron.RHYME_VS_VOWEL_RULES] == 710
     # each text's checksum is its committed file's
     assert set(report["by_text"]) == set(reader.STEMS.values())
 
@@ -347,3 +352,116 @@ def test_cli_line_and_files(tmp_path, capsys):
     assert main(["pronounce", path, "--format", "json"]) == 0
     assert json.loads(capsys.readouterr().out)["texts"] == ["ck"]
     assert main(["pronounce", str(tmp_path / "missing.txt")]) == 2
+
+
+# --------------------------------------------------------------------------- rhyme_stress
+
+
+def _pair(stem: str, *refs: str) -> list:
+    data = (ROOT / "corpus" / f"{stem}.txt").read_bytes()
+    return [ln for ln in parse_corpus(data, stem) if ln.ref in refs]
+
+
+def test_rhyme_stress_readings():
+    # stress moved to the last full syllable, whose open vowel is then long
+    assert pron.rhyme_stress_readings("trewely") == ("trɛu.ɛ.ˈliː",)
+    assert pron.rhyme_stress_readings("Arcite") == ("ar.ˈsiː.tə",)
+    assert pron.rhyme_stress_readings("fortune") == ("fɔr.ˈtyː.nə",)
+    # a Romance -ent / -ment read with a full, stressed e
+    assert pron.rhyme_stress_readings("assent") == ("as.ˈsɛnt",)
+    assert "ɪ.ʊ.dʒɛ.ˈmɛnt" in pron.rhyme_stress_readings("Iugement")
+    # never an inflexion (-en, -ed, -eth, -es), never a monosyllable or a lexicon word
+    assert pron.rhyme_stress_readings("espyen") == ("ɛ.ˈspiː.ən",)
+    assert pron.rhyme_stress_readings("I") == ()
+    assert pron.rhyme_stress_readings("ever") == ()
+
+
+def test_rhyme_stress_settles_a_pair_only_with_the_partner():
+    conflicts, moved = pron.rhyme_analysis(_pair("chaucer_knt_skeat", "KnT.1267", "KnT.1268"))
+    assert conflicts == {} and moved == {"KnT.1267": "trɛu.ɛ.ˈliː"}
+    conflicts, moved = pron.rhyme_analysis(_pair("chaucer_gp_skeat", "GP.777", "GP.778"))
+    assert conflicts == {} and set(moved) == {"GP.777", "GP.778"}  # assent / Iugement
+    conflicts, moved = pron.rhyme_analysis(_pair("chaucer_gp_skeat", "GP.627", "GP.628"))
+    assert conflicts == {} and moved == {"GP.628": "a.ˈfɛrd"}  # berd / aferd
+    # two native -el words are not made to rhyme by giving both schwas full value
+    conflicts, moved = pron.rhyme_analysis(_pair("chaucer_knt_skeat", "KnT.2505", "KnT.2506"))
+    assert set(conflicts) == {"KnT.2505", "KnT.2506"} and moved == {}
+    # a pair that rhymes as transcribed is left alone
+    conflicts, moved = pron.rhyme_analysis(_pair("chaucer_gp_skeat", "GP.1", "GP.2"))
+    assert conflicts == {} and moved == {}
+
+
+def test_rhyme_stress_gives_each_stanza_line_one_reading():
+    # MLT.968 royally / MLT.970 pitously / MLT.971 why: both -ly words move, so all three rhyme
+    stanza = _pair("chaucer_ml_skeat", *(f"MLT.{n}" for n in range(967, 974)))
+    conflicts, moved = pron.rhyme_analysis(stanza)
+    assert set(moved) == {"MLT.968", "MLT.970"}
+    assert not ({"MLT.968", "MLT.970", "MLT.971"} & set(conflicts))
+
+
+def test_rhyme_stress_in_the_line():
+    text = "But we goon wrong ful often, trewely."
+    plain = pron.transcribe_line(text)
+    assert "rhyme_stress" not in _word(plain, "trewely").rules
+    line = pron.transcribe_line(text, rhyme_stress="trɛu.ɛ.ˈliː")
+    word = _word(line, "trewely")
+    assert word.ipa == "trɛu.ɛ.ˈliː" and word.rules[-1] == "rhyme_stress"
+    assert line.ipa.endswith("trɛu.ɛ.ˈliː")
+    with pytest.raises(pron.PronunciationError, match="rhyme_stress"):
+        pron.transcribe_line(text, rhyme_stress="ˈtrɛu.ɛ.lɪ")
+
+
+def test_rhyme_stress_in_the_committed_transcription():
+    rows = {
+        r.split("\t")[0]: r.split("\t")
+        for r in (OUT / "knt.tsv").read_text("utf-8").splitlines()[2:]
+    }
+    assert rows["KnT.1267"][1] == pron.OK and rows["KnT.1267"][3].endswith("trɛu.ɛ.ˈliː")
+    report = json.loads((OUT / "pronunciation_report.json").read_text("utf-8"))
+    assert report["corpus"]["rule_uses"]["rhyme_stress"] > 0
+
+
+# --------------------------------------------------------------------------- the audit
+
+
+def test_every_committed_conflict_class_is_audited():
+    report = json.loads((OUT / "pronunciation_report.json").read_text("utf-8"))
+    assert report["causes"] == pron.CAUSES
+    for item in report["conflict_classes"]:
+        assert item["causes"], item  # no class is left unaudited
+        assert set(item["causes"]) <= set(pron.CAUSES)
+    # every cause is used by the audit, and every audit entry names known causes
+    used = {c for causes in pron.CLASS_AUDIT.values() for c in causes}
+    assert used == set(pron.CAUSES)
+    report_md = (OUT / "report.md").read_text("utf-8")
+    assert "| *not audited* |" not in report_md and "Heuristic label" not in report_md
+
+
+def test_every_no_rule_token_is_explained():
+    report = json.loads((OUT / "pronunciation_report.json").read_text("utf-8"))
+    rows = report["no_rule"]
+    assert len(rows) == report["corpus"]["conflicts"][pron.NO_RULE] == 6
+    assert all(r["reason"] for r in rows)
+    assert {r["token"] for r in rows} == {"c", "xx", "vs"}
+
+
+def test_an_unaudited_class_is_marked_not_audited(monkeypatch):
+    monkeypatch.setattr(pron, "CLASS_AUDIT", {})
+    data = (ROOT / "corpus" / "chaucer_gp_skeat.txt").read_bytes()
+    built = pron.build([("gp", "GP", parse_corpus(data, "chaucer_gp_skeat"), [], data)])
+    assert all(item["causes"] == [] for item in built["report"]["conflict_classes"])
+    assert "| *not audited* |" in pron.render_markdown(built["report"])
+
+
+def test_rhyme_stress_leaves_a_lexicon_syllable_count_alone():
+    # a count-only entry may cut a schwa from the spoken word, so the rule offers no reading
+    # whose ending the line could not show
+    own = {"espyen": LexEntry(ipa=None, core=2, final_e=False)}
+    assert pron.rhyme_stress_readings("espyen") == ("ɛ.ˈspiː.ən",)
+    assert pron.rhyme_stress_readings("espyen", own) == ()
+
+
+def test_rhyme_stress_citations_carry_their_caveat():
+    rule = pron.RULE_BY_ID["rhyme_stress"]
+    assert all("not checked against the printed volume" in loc for _, loc in rule.cites)
+    assert "schwa" in rule.reads and "-ent / -ment" in rule.writes

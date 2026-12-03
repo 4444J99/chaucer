@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 41,
+      "count": 39,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -26,8 +26,6 @@
         "MilT.3294",
         "MilT.3342",
         "MilT.3343",
-        "MilT.3348",
-        "MilT.3371",
         "MilT.3382",
         "MilT.3383",
         "MilT.3388",
@@ -55,7 +53,7 @@
       ]
     },
     "final_e": {
-      "count": 82,
+      "count": 83,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -75,6 +73,7 @@
         "MilT.3235",
         "MilT.3248",
         "MilT.3253",
+        "MilT.3263",
         "MilT.3271",
         "MilT.3277",
         "MilT.3280",
@@ -162,20 +161,17 @@
       ]
     },
     "lexicon": {
-      "count": 38,
+      "count": 33,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "MilP.3179",
         "MilT.3224",
-        "MilT.3229",
         "MilT.3230",
-        "MilT.3263",
         "MilT.3265",
         "MilT.3267",
         "MilT.3298",
         "MilT.3303",
-        "MilT.3316",
         "MilT.3339",
         "MilT.3355",
         "MilT.3366",
@@ -196,8 +192,6 @@
         "MilT.3628",
         "MilT.3638",
         "MilT.3657",
-        "MilT.3671",
-        "MilT.3688",
         "MilT.3708",
         "MilT.3717",
         "MilT.3750",
@@ -1721,34 +1715,11 @@
       "text": "That bad man sholde wedde his similitude."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3229",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Men sholde wedden after hir estaat,"
     },
     {
@@ -2152,24 +2123,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable",
           "leave the final -e of 'Winsinge' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioly",
-            "word_index": 6
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -2183,10 +2143,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "MilT.3263",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Winsinge she was, as is a Ioly colt,"
     },
     {
@@ -2840,33 +2800,11 @@
       "text": "And strouted as a fanne large and brode;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioly",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3316",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ful streight and even lay his Ioly shode."
     },
     {
@@ -3253,33 +3191,11 @@
       "text": "And he a cat, he wolde hir hente anon."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Ioly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Ioly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Ioly",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3348",
-      "syllables": 11,
+      "syllables": 10,
       "text": "This parish-clerk, this Ioly Absolon,"
     },
     {
@@ -3561,33 +3477,11 @@
       "text": "This passeth forth; what wol ye bet than wel?"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Ioly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Ioly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Ioly",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3371",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Fro day to day this Ioly Absolon"
     },
     {
@@ -5599,8 +5493,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'owene' unsounded",
-          "syncopate an unstressed syllable of 'werken'"
+          "leave the final -e of 'owene' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -5611,24 +5504,16 @@
             "kind": "unsound_final_e",
             "word": "owene",
             "word_index": 6
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'werken'",
-            "kind": "syncope",
-            "word": "werken",
-            "word_index": 3
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "MilT.3528",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thou mayst nat werken after thyn owene heed."
     },
     {
@@ -7385,31 +7270,11 @@
       "text": "Wher that he be, I can nat sothly seyn.'"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Absolon': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Absolon': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Absolon",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3671",
-      "syllables": 11,
+      "syllables": 10,
       "text": "This Absolon ful Ioly was and light,"
     },
     {
@@ -7603,33 +7468,11 @@
       "text": "Whan that the firste cok hath crowe, anon"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ioly': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioly",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3688",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Up rist this Ioly lover Absolon,"
     },
     {
@@ -9747,13 +9590,13 @@
       "total": 78
     },
     {
-      "failed": 151,
+      "failed": 145,
       "first": "MilT.3187",
       "form": "heroic_couplet",
       "last": "MilT.3854",
       "part": "MilT",
-      "pass_rate": 0.774,
-      "passed": 517,
+      "pass_rate": 0.7829,
+      "passed": 523,
       "total": 668
     }
   ],
@@ -9763,13 +9606,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 166,
-    "failed_excluding_recognised": 166,
-    "pass_rate": 0.7775,
-    "passed": 580,
+    "failed": 160,
+    "failed_excluding_recognised": 160,
+    "pass_rate": 0.7855,
+    "passed": 586,
     "recognised": 0,
     "total": 746,
-    "valid": 580,
-    "valid_rate": 0.7775
+    "valid": 586,
+    "valid_rate": 0.7855
   }
 }

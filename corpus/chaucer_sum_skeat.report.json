@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 48,
+      "count": 47,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -18,7 +18,6 @@
         "SumP.1705",
         "SumT.1715",
         "SumT.1724",
-        "SumT.1727",
         "SumT.1729",
         "SumT.1749",
         "SumT.1758",
@@ -177,7 +176,7 @@
       ]
     },
     "lexicon": {
-      "count": 28,
+      "count": 24,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -195,8 +194,6 @@
         "SumT.1977",
         "SumT.1979",
         "SumT.1996",
-        "SumT.2018",
-        "SumT.2057",
         "SumT.2082",
         "SumT.2090",
         "SumT.2093",
@@ -206,9 +203,7 @@
         "SumT.2198",
         "SumT.2218",
         "SumT.2252",
-        "SumT.2277",
-        "SumT.2288",
-        "SumT.2293"
+        "SumT.2277"
       ]
     },
     "variant": {
@@ -1041,33 +1036,11 @@
       "text": "Ye, whan that they been hastily y-songe;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Ioly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Ioly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Ioly",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1727",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Nat for to holde a preest Ioly and gay,"
     },
     {
@@ -4484,8 +4457,7 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'builden': the rules split a vowel sequence into two syllables",
-          "leave the final -e of 'owene' unsounded"
+          "'builden': the rules split a vowel sequence into two syllables"
         ],
         "recognised": false,
         "repairs": [
@@ -4496,24 +4468,16 @@
             "kind": "split_vowels",
             "word": "builden",
             "word_index": 3
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 5
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "SumT.1977",
-      "syllables": 13,
+      "syllables": 12,
       "text": "And for to builden Cristes owene chirche."
     },
     {
@@ -5091,31 +5055,11 @@
       "text": "Whilom ther was an irous potestat,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2018",
-      "syllables": 11,
+      "syllables": 10,
       "text": "As seith Senek, that, duringe his estaat,"
     },
     {
@@ -5735,33 +5679,11 @@
       "text": "'The revers shaltou se,' quod he, 'anon;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'experience': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'experience': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "experience",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2057",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And preve it, by thyn owene experience,"
     },
     {
@@ -8958,33 +8880,11 @@
       "text": "The lord, the lady, and ech man, save the frere,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iankin",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2288",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Seyde that Iankin spak, in this matere,"
     },
     {
@@ -9020,33 +8920,11 @@
       "text": "He nis no fool, ne no demoniak."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iankin': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iankin",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2293",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And Iankin hath y-wonne a newe goune.--"
     },
     {
@@ -9070,13 +8948,13 @@
       "total": 44
     },
     {
-      "failed": 158,
+      "failed": 153,
       "first": "SumT.1709",
       "form": "heroic_couplet",
       "last": "SumT.2294",
       "part": "SumT",
-      "pass_rate": 0.7304,
-      "passed": 428,
+      "pass_rate": 0.7389,
+      "passed": 433,
       "total": 586
     }
   ],
@@ -9086,13 +8964,13 @@
     "sha256": "28954211580035867d2530e0ce5c5c57360f22de7faeed21fe9aab0d9e838d64"
   },
   "summary": {
-    "failed": 170,
-    "failed_excluding_recognised": 169,
-    "pass_rate": 0.7302,
-    "passed": 460,
+    "failed": 165,
+    "failed_excluding_recognised": 164,
+    "pass_rate": 0.7381,
+    "passed": 465,
     "recognised": 1,
     "total": 630,
-    "valid": 461,
-    "valid_rate": 0.7317
+    "valid": 466,
+    "valid_rate": 0.7397
   }
 }

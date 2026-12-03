@@ -12,9 +12,9 @@
   "lines": 860,
   "forms": 1798,
   "glossed_forms": 796,
-  "rules_used": 45,
-  "rules": 49,
-  "questions": 246
+  "rules_used": 46,
+  "rules": 50,
+  "questions": 247
  },
  "features": {
   "masculine": "a masculine ending: ten syllables, the line ending on a stressed syllable",
@@ -12184,7 +12184,7 @@
     {
      "ref": "GP.250",
      "text": "Curteys he was, and lowly of servyse.",
-     "ipa": "ˈkʊr.tɛis heː was and ˈlou.lɪ ɔv ˈsɛr.vɪ.zə",
+     "ipa": "ˈkʊr.tɛis heː was and ˈlou.lɪ ɔv sɛr.ˈviː.zə",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -12669,7 +12669,34 @@
     ]
    },
    "pronunciation": {
-    "new_rules": [],
+    "new_rules": [
+     {
+      "id": "rhyme_stress",
+      "category": "stress",
+      "reads": "the rhyme word of a verse line whose partner rhymes with it only with the stress moved: to its last full (non-schwa) syllable (trewely / I, Arcite / lyte, fortune / commune), or to a final syllable the inflexion rule reads as schwa, when that syllable is not an inflexion -en, -ed, -eth, -es (assent / Iugement, berd / aferd)",
+      "writes": "stress on that syllable, whose vowel then takes its stressed value by the vowel rules (an open syllable is long: open_syllable_lengthening, french_u; the e of a promoted schwa syllable is [ɛ]); a schwa is promoted on both sides of a pair only when both are -ent / -ment",
+      "cites": [
+       {
+        "source": "tenbrink",
+        "locator": "word accent: Romance words and derivative suffixes; accent in rhyme (topic only; not checked against the printed volume)"
+       },
+       {
+        "source": "kokeritz",
+        "locator": "stress of French loans (topic only; not checked against the printed volume)"
+       },
+       {
+        "source": "minkova2014",
+        "locator": "Romance stress in ME (topic only; not checked against the printed volume)"
+       }
+      ],
+      "example": {
+       "word": "servyse",
+       "form": "servyse",
+       "ref": "GP.250",
+       "ipa": "sɛr.ˈviː.zə"
+      }
+     }
+    ],
     "rules_again": [
      "kn",
      "gh_velar",
@@ -12714,16 +12741,6 @@
       "ref": "GP.245",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in have, seke"
-     },
-     {
-      "ref": "GP.249",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.249 aryse /izə/ against GP.250 servyse /ɪzə/"
-     },
-     {
-      "ref": "GP.250",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.249 aryse /izə/ against GP.250 servyse /ɪzə/"
      }
     ]
    },
@@ -12855,6 +12872,12 @@
      "answer": "knowen (v): knew.",
      "ref": "GP.240",
      "source": "glossary seed"
+    },
+    {
+     "question": "How is *servyse* in GP.250 pronounced? Which rule does it show?",
+     "answer": "[sɛr.ˈviː.zə]. Rule `rhyme_stress`: the rhyme word of a verse line whose partner rhymes with it only with the stress moved: to its last full (non-schwa) syllable (trewely / I, Arcite / lyte, fortune / commune), or to a final syllable the inflexion rule reads as schwa, when that syllable is not an inflexion -en, -ed, -eth, -es (assent / Iugement, berd / aferd) gives stress on that syllable, whose vowel then takes its stressed value by the vowel rules (an open syllable is long: open_syllable_lengthening, french_u; the e of a promoted schwa syllable is [ɛ]); a schwa is promoted on both sides of a pair only when both are -ent / -ment.",
+     "ref": "GP.250",
+     "source": "pronunciation rules"
     },
     {
      "question": "Which word rhymes with *herte* (GP.229)? What kind of rhyme is it?",
@@ -13039,7 +13062,7 @@
     {
      "ref": "GP.269",
      "text": "This worthy limitour was cleped Huberd.",
-     "ipa": "ðɪs ˈwɔr.θɪ lɪ.mɪ.ˈtuːr was ˈklɛː.pəd ˈhyː.bərd",
+     "ipa": "ðɪs ˈwɔr.θɪ lɪ.mɪ.ˈtuːr was ˈklɛː.pəd hʊ.ˈbɛrd",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -13548,6 +13571,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -13590,11 +13614,6 @@
       "ref": "GP.260",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "GP.259 cloisterer /ɛrər/ against GP.260 scoler /ɔlər/"
-     },
-     {
-      "ref": "GP.269",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.269 huberd /ybərd/ against GP.270 berd /ɛrd/"
      }
     ]
    },
@@ -14270,11 +14289,6 @@
      "lexicon"
     ],
     "conflicts": [
-     {
-      "ref": "GP.270",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.269 huberd /ybərd/ against GP.270 berd /ɛrd/"
-     },
      {
       "ref": "GP.276",
       "kind": "final_e_vs_metre",
@@ -15382,7 +15396,7 @@
     {
      "ref": "GP.314",
      "text": "Iustyce he was ful often in assyse,",
-     "ipa": "ˈiː.ʊ.stɪs‿heː was fʊl ˈɔf.tən ɪn ˈas.sɪ.zə",
+     "ipa": "ˈiː.ʊ.stɪs‿heː was fʊl ˈɔf.tən ɪn as.ˈsiː.zə",
      "syllables": 12,
      "ok": false,
      "kind": null
@@ -15971,6 +15985,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -15979,16 +15994,6 @@
      "lexicon"
     ],
     "conflicts": [
-     {
-      "ref": "GP.313",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.313 wyse /izə/ against GP.314 assyse /ɪzə/"
-     },
-     {
-      "ref": "GP.314",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.313 wyse /izə/ against GP.314 assyse /ɪzə/"
-     },
      {
       "ref": "GP.319",
       "kind": "rhyme_vs_vowel_rules",
@@ -18373,7 +18378,7 @@
     {
      "ref": "GP.402",
      "text": "His stremes and his daungers him bisydes,",
-     "ipa": "hɪs ˈstrɛː.məs and hɪs ˈdauŋ.gərs hɪm ˈbiː.zɪ.dəs",
+     "ipa": "hɪs ˈstrɛː.məs and hɪs ˈdauŋ.gərs hɪm bɪ.ˈziː.dəs",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -18984,6 +18989,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -19021,16 +19027,6 @@
       "ref": "GP.401",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in rekene"
-     },
-     {
-      "ref": "GP.401",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.401 tydes /idəs/ against GP.402 bisydes /ɪdəs/"
-     },
-     {
-      "ref": "GP.402",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.401 tydes /idəs/ against GP.402 bisydes /ɪdəs/"
      },
      {
       "ref": "GP.407",
@@ -19302,7 +19298,7 @@
     {
      "ref": "GP.416",
      "text": "In houres, by his magik naturel.",
-     "ipa": "ɪn ˈhuː.rəs biː hɪs ˈmaː.dʒɪk ˈnaː.tʊ.rəl",
+     "ipa": "ɪn ˈhuː.rəs biː hɪs ˈmaː.dʒɪk na.tʊ.ˈrɛl",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -19310,7 +19306,7 @@
     {
      "ref": "GP.417",
      "text": "Wel coude he fortunen the ascendent",
-     "ipa": "wɛl ˈkuːd‿heː ˈfɔr.tʊ.nən ðə a.ˈssɛn.dənt",
+     "ipa": "wɛl ˈkuːd‿heː ˈfɔr.tʊ.nən ðə a.ssɛn.ˈdɛnt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -19318,7 +19314,7 @@
     {
      "ref": "GP.418",
      "text": "Of his images for his pacient.",
-     "ipa": "ɔv hɪs ɪ.ˈmaː.dʒəs fɔr hɪs ˈpaː.sɪ.ənt",
+     "ipa": "ɔv hɪs ɪ.ˈmaː.dʒəs fɔr hɪs pa.sɪ.ˈɛnt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -19753,6 +19749,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -19761,26 +19758,6 @@
      "lexicon"
     ],
     "conflicts": [
-     {
-      "ref": "GP.415",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.415 del /ɛl/ against GP.416 naturel /ʊrəl/"
-     },
-     {
-      "ref": "GP.416",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.415 del /ɛl/ against GP.416 naturel /ʊrəl/"
-     },
-     {
-      "ref": "GP.417",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.417 ascendent /ɛndənt/ against GP.418 pacient /ɪənt/"
-     },
-     {
-      "ref": "GP.418",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.417 ascendent /ɛndənt/ against GP.418 pacient /ɪənt/"
-     },
      {
       "ref": "GP.428",
       "kind": "final_e_vs_metre",
@@ -19989,7 +19966,7 @@
     {
      "ref": "GP.437",
      "text": "But of greet norissing and digestible.",
-     "ipa": "bʊt ɔv greːt ˈnɔː.rɪs.sɪŋg and ˈdiː.dʒɛ.stɪ.blə",
+     "ipa": "bʊt ɔv greːt ˈnɔː.rɪs.sɪŋg and dɪ.dʒɛ.ˈstiː.blə",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -20398,6 +20375,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -20422,19 +20400,9 @@
       "detail": "11 syllables, 10 needed: sounded -e in diete, mesurable"
      },
      {
-      "ref": "GP.437",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.437 digestible /ɪblə/ against GP.438 bible /iblə/"
-     },
-     {
       "ref": "GP.438",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in studie"
-     },
-     {
-      "ref": "GP.438",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.437 digestible /ɪblə/ against GP.438 bible /iblə/"
      }
     ]
    },
@@ -22041,7 +22009,7 @@
     {
      "ref": "GP.483",
      "text": "Benigne he was, and wonder diligent,",
-     "ipa": "bɛ.ˈnɪgn‿heː was and ˈwɔn.dər ˈdiː.lɪ.dʒənt",
+     "ipa": "bɛ.ˈnɪgn‿heː was and ˈwɔn.dər dɪ.lɪ.ˈdʒɛnt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -22049,7 +22017,7 @@
     {
      "ref": "GP.484",
      "text": "And in adversitee ful pacient;",
-     "ipa": "and ɪn ad.vɛr.sɪ.ˈteː fʊl ˈpaː.sɪ.ənt",
+     "ipa": "and ɪn ad.vɛr.sɪ.ˈteː fʊl pa.sɪ.ˈɛnt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -22121,7 +22089,7 @@
     {
      "ref": "GP.493",
      "text": "In siknes nor in meschief, to visyte",
-     "ipa": "ɪn ˈsɪk.nəs nɔr ɪn ˈmɛs.tʃɪ.əf toː ˈviː.zɪ.tə",
+     "ipa": "ɪn ˈsɪk.nəs nɔr ɪn ˈmɛs.tʃɪ.əf toː vɪ.ˈziː.tə",
      "syllables": 12,
      "ok": false,
      "kind": null
@@ -22716,6 +22684,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -22728,26 +22697,6 @@
       "ref": "GP.481",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in wolde"
-     },
-     {
-      "ref": "GP.483",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.483 diligent /ɪdʒənt/ against GP.484 pacient /ɪənt/"
-     },
-     {
-      "ref": "GP.484",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.483 diligent /ɪdʒənt/ against GP.484 pacient /ɪənt/"
-     },
-     {
-      "ref": "GP.493",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.493 visyte /ɪtə/ against GP.494 lyte /itə/"
-     },
-     {
-      "ref": "GP.494",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.493 visyte /ɪtə/ against GP.494 lyte /itə/"
      }
     ]
    },
@@ -23923,7 +23872,7 @@
     {
      "ref": "GP.540",
      "text": "Bothe of his propre swink and his catel.",
-     "ipa": "ˈbɔːð‿ɔv hɪs ˈprɔː.prə swɪnk and hɪs ˈkaː.təl",
+     "ipa": "ˈbɔːð‿ɔv hɪs ˈprɔː.prə swɪnk and hɪs ka.ˈtɛl",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -24290,6 +24239,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -24308,16 +24258,6 @@
       "ref": "GP.537",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in sake, povre"
-     },
-     {
-      "ref": "GP.539",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.539 wel /ɛl/ against GP.540 catel /atəl/"
-     },
-     {
-      "ref": "GP.540",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.539 wel /ɛl/ against GP.540 catel /atəl/"
      }
     ]
    },
@@ -26415,7 +26355,7 @@
     {
      "ref": "GP.604",
      "text": "That he ne knew his sleighte and his covyne;",
-     "ipa": "ðat heː neː knɛu hɪs ˈslɛiçt‿and hɪs ˈkʊ.vɪ.nə",
+     "ipa": "ðat heː neː knɛu hɪs ˈslɛiçt‿and hɪs kʊ.ˈviː.nə",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -26927,6 +26867,7 @@
      "unstressed_inflection",
      "stress_initial",
      "stress_prefix",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -26939,16 +26880,6 @@
       "ref": "GP.603",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in herde"
-     },
-     {
-      "ref": "GP.603",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.603 hyne /inə/ against GP.604 covyne /ɪnə/"
-     },
-     {
-      "ref": "GP.604",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.603 hyne /inə/ against GP.604 covyne /ɪnə/"
      },
      {
       "ref": "GP.613",
@@ -27120,7 +27051,7 @@
     {
      "ref": "GP.628",
      "text": "Of his visage children were aferd.",
-     "ipa": "ɔv hɪs vɪ.ˈzaː.dʒə ˈtʃɪl.drən ˈwɛːr a.ˈfərd",
+     "ipa": "ɔv hɪs vɪ.ˈzaː.dʒə ˈtʃɪl.drən ˈwɛːr a.ˈfɛrd",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -27752,6 +27683,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -27761,16 +27693,6 @@
      "syncope"
     ],
     "conflicts": [
-     {
-      "ref": "GP.627",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.627 berd /ɛrd/ against GP.628 aferd /afərd/"
-     },
-     {
-      "ref": "GP.628",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.627 berd /ɛrd/ against GP.628 aferd /afərd/"
-     },
      {
       "ref": "GP.629",
       "kind": "final_e_vs_metre",
@@ -28110,7 +28032,7 @@
     {
      "ref": "GP.664",
      "text": "The yonge girles of the diocyse,",
-     "ipa": "ðə ˈjʊŋ.gə ˈdʒɪr.ləs ɔv ðə ˈdiː.ɔ.sɪ.zə",
+     "ipa": "ðə ˈjʊŋ.gə ˈdʒɪr.ləs ɔv ðə dɪ.ɔ.ˈsiː.zə",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -28570,6 +28492,7 @@
      "unstressed_inflection",
      "stress_initial",
      "stress_prefix",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -28612,16 +28535,6 @@
       "ref": "GP.662",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "GP.661 saveth /avəθ/ against GP.662 significavit /ɪt/"
-     },
-     {
-      "ref": "GP.663",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.663 gyse /izə/ against GP.664 diocyse /ɪzə/"
-     },
-     {
-      "ref": "GP.664",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.663 gyse /izə/ against GP.664 diocyse /ɪzə/"
      }
     ]
    },
@@ -30550,7 +30463,7 @@
     {
      "ref": "GP.729",
      "text": "Ne thogh I speke hir wordes properly.",
-     "ipa": "neː ðɔx iː ˈspɛːk‿hɪr ˈwɔr.dəs ˈprɔː.pɛr.lɪ",
+     "ipa": "neː ðɔx iː ˈspɛːk‿hɪr ˈwɔr.dəs prɔ.pɛr.ˈliː",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -30985,6 +30898,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -30997,16 +30911,6 @@
       "ref": "GP.719",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in highte, faste"
-     },
-     {
-      "ref": "GP.729",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.729 properly /ɪ/ against GP.730 i /i/"
-     },
-     {
-      "ref": "GP.730",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.729 properly /ɪ/ against GP.730 i /i/"
      },
      {
       "ref": "GP.742",
@@ -31878,7 +31782,7 @@
     {
      "ref": "GP.777",
      "text": "And if yow lyketh alle, by oon assent,",
-     "ipa": "and ɪf jou ˈliː.kəθ ˈal.lə biː oːn ˈas.sənt",
+     "ipa": "and ɪf jou ˈliː.kəθ ˈal.lə biː oːn as.ˈsɛnt",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -31886,7 +31790,7 @@
     {
      "ref": "GP.778",
      "text": "Now for to stonden at my Iugement,",
-     "ipa": "nou fɔr toː ˈstɔn.dən at miː ˈiː.ʊ.dʒɛ.mənt",
+     "ipa": "nou fɔr toː ˈstɔn.dən at miː ɪ.ʊ.dʒɛ.ˈmɛnt",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -32449,6 +32353,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -32466,16 +32371,6 @@
       "ref": "GP.775",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in therfore"
-     },
-     {
-      "ref": "GP.777",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.777 assent /assənt/ against GP.778 iugement /ɛmənt/"
-     },
-     {
-      "ref": "GP.778",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.777 assent /assənt/ against GP.778 iugement /ɛmənt/"
      },
      {
       "ref": "GP.792",
@@ -32764,7 +32659,7 @@
     {
      "ref": "GP.817",
      "text": "In heigh and lowe; and thus, by oon assent,",
-     "ipa": "ɪn hɛiç and ˈlou‿and ðʊs biː oːn ˈas.sənt",
+     "ipa": "ɪn hɛiç and ˈlou‿and ðʊs biː oːn as.ˈsɛnt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -32772,7 +32667,7 @@
     {
      "ref": "GP.818",
      "text": "We been acorded to his Iugement.",
-     "ipa": "weː beːn a.ˈkɔr.dəd toː hɪs ˈiː.ʊ.dʒɛ.mənt",
+     "ipa": "weː beːn a.ˈkɔr.dəd toː hɪs ɪ.ʊ.dʒɛ.ˈmɛnt",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -33248,6 +33143,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -33269,16 +33165,6 @@
       "ref": "GP.812",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "GP.811 also /ɔ/ against GP.812 so /o/"
-     },
-     {
-      "ref": "GP.817",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.817 assent /assənt/ against GP.818 iugement /ɛmənt/"
-     },
-     {
-      "ref": "GP.818",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.817 assent /assənt/ against GP.818 iugement /ɛmənt/"
      },
      {
       "ref": "GP.825",
@@ -33469,7 +33355,7 @@
     {
      "ref": "GP.833",
      "text": "Who-so be rebel to my Iugement",
-     "ipa": "hwoː soː beː rɛ.ˈbəl toː miː ˈiː.ʊ.dʒɛ.mənt",
+     "ipa": "hwoː soː beː rɛ.ˈbəl toː miː ɪ.ʊ.dʒɛ.ˈmɛnt",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -33613,7 +33499,7 @@
     {
      "ref": "GP.851",
      "text": "As he that wys was and obedient",
-     "ipa": "as heː ðat wɪs was and ˈɔː.bɛ.dɪ.ənt",
+     "ipa": "as heː ðat wɪs was and ɔ.bɛ.dɪ.ˈɛnt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -33621,7 +33507,7 @@
     {
      "ref": "GP.852",
      "text": "To kepe his forward by his free assent,",
-     "ipa": "toː ˈkɛːp‿hɪs ˈfɔr.ward biː hɪs freː ˈas.sənt",
+     "ipa": "toː ˈkɛːp‿hɪs ˈfɔr.ward biː hɪs freː as.ˈsɛnt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -33999,6 +33885,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -34013,34 +33900,14 @@
       "detail": "12 syllables, 10 needed: sounded -e in telle, firste"
      },
      {
-      "ref": "GP.833",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.833 iugement /ɛmənt/ against GP.834 spent /ɛnt/"
-     },
-     {
       "ref": "GP.834",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in paye"
      },
      {
-      "ref": "GP.834",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.833 iugement /ɛmənt/ against GP.834 spent /ɛnt/"
-     },
-     {
       "ref": "GP.837",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in sire"
-     },
-     {
-      "ref": "GP.851",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.851 obedient /ɪənt/ against GP.852 assent /assənt/"
-     },
-     {
-      "ref": "GP.852",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.851 obedient /ɪənt/ against GP.852 assent /assənt/"
      },
      {
       "ref": "GP.853",

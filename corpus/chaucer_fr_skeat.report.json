@@ -40,7 +40,7 @@
       ]
     },
     "final_e": {
-      "count": 61,
+      "count": 59,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -52,7 +52,6 @@
         "FrT.1312",
         "FrT.1313",
         "FrT.1316",
-        "FrT.1337",
         "FrT.1342",
         "FrT.1361",
         "FrT.1362",
@@ -89,7 +88,6 @@
         "FrT.1547",
         "FrT.1548",
         "FrT.1554",
-        "FrT.1567",
         "FrT.1583",
         "FrT.1584",
         "FrT.1585",
@@ -127,11 +125,10 @@
       ]
     },
     "lexicon": {
-      "count": 30,
+      "count": 26,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "FrP.1287",
         "FrP.1288",
         "FrT.1314",
         "FrT.1319",
@@ -153,13 +150,10 @@
         "FrT.1508",
         "FrT.1510",
         "FrT.1513",
-        "FrT.1517",
         "FrT.1561",
-        "FrT.1563",
         "FrT.1564",
         "FrT.1574",
         "FrT.1590",
-        "FrT.1626",
         "FrT.1654"
       ]
     },
@@ -454,31 +448,11 @@
       "text": "Our host tho spak, 'a! sire, ye sholde be hende"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaat': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaat': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaat",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrP.1287",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And curteys, as a man of your estaat;"
     },
     {
@@ -1127,33 +1101,11 @@
       "text": "Now telleth forth, thogh that the Somnour gale,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1337",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ne spareth nat, myn owene maister dere.'"
     },
     {
@@ -3803,33 +3755,11 @@
       "text": "Com ther thee nedeth nat of me to lere."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'experience': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'experience': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "experience",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1517",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For thou shalt by thyn owene experience"
     },
     {
@@ -4472,34 +4402,11 @@
       "text": "And al his handwerk, bothe more and lesse!"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'lyard': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lyard': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lyard",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1563",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That was wel twight, myn owene lyard boy!"
     },
     {
@@ -4547,33 +4454,11 @@
       "text": "'Lo! brother,' quod the feend, 'what tolde I thee?"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1567",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Heer may ye see, myn owene dere brother,"
     },
     {
@@ -5516,34 +5401,11 @@
       "text": "Up-on hir knees, he seyde in this manere,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Mabely': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Mabely': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Mabely",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1626",
-      "syllables": 12,
+      "syllables": 11,
       "text": "'Now Mabely, myn owene moder dere,"
     },
     {
@@ -6087,23 +5949,23 @@
   ],
   "parts": [
     {
-      "failed": 8,
+      "failed": 7,
       "first": "FrP.1265",
       "form": "heroic_couplet",
       "last": "FrP.1298",
       "part": "FrP",
-      "pass_rate": 0.7647,
-      "passed": 26,
+      "pass_rate": 0.7941,
+      "passed": 27,
       "total": 34
     },
     {
-      "failed": 116,
+      "failed": 111,
       "first": "FrT.1299",
       "form": "heroic_couplet",
       "last": "FrT.1664",
       "part": "FrT",
-      "pass_rate": 0.6831,
-      "passed": 250,
+      "pass_rate": 0.6967,
+      "passed": 255,
       "total": 366
     }
   ],
@@ -6113,13 +5975,13 @@
     "sha256": "a96a111b3da7cc38f872929bbcd936953841dbb2e5f71067f32cdcca2a5b42a5"
   },
   "summary": {
-    "failed": 124,
-    "failed_excluding_recognised": 124,
-    "pass_rate": 0.69,
-    "passed": 276,
+    "failed": 118,
+    "failed_excluding_recognised": 118,
+    "pass_rate": 0.705,
+    "passed": 282,
     "recognised": 0,
     "total": 400,
-    "valid": 276,
-    "valid_rate": 0.69
+    "valid": 282,
+    "valid_rate": 0.705
   }
 }

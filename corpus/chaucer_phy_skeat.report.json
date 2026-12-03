@@ -33,7 +33,7 @@
       ]
     },
     "final_e": {
-      "count": 20,
+      "count": 19,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -41,7 +41,6 @@
         "PhyT.32",
         "PhyT.36",
         "PhyT.45",
-        "PhyT.61",
         "PhyT.71",
         "PhyT.81",
         "PhyT.82",
@@ -762,33 +761,11 @@
       "text": "As men in fyr wol casten oile or grece."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.61",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And of hir owene vertu, unconstreyned,"
     },
     {
@@ -3584,13 +3561,13 @@
   ],
   "parts": [
     {
-      "failed": 55,
+      "failed": 54,
       "first": "PhyT.1",
       "form": "heroic_couplet",
       "last": "PhyT.286",
       "part": "PhyT",
-      "pass_rate": 0.8077,
-      "passed": 231,
+      "pass_rate": 0.8112,
+      "passed": 232,
       "total": 286
     }
   ],
@@ -3600,13 +3577,13 @@
     "sha256": "9062a793b9ff9079b341ec86bcaa1e2c76ca3c4e3db941d65759842fc41f7257"
   },
   "summary": {
-    "failed": 55,
-    "failed_excluding_recognised": 55,
-    "pass_rate": 0.8077,
-    "passed": 231,
+    "failed": 54,
+    "failed_excluding_recognised": 54,
+    "pass_rate": 0.8112,
+    "passed": 232,
     "recognised": 0,
     "total": 286,
-    "valid": 231,
-    "valid_rate": 0.8077
+    "valid": 232,
+    "valid_rate": 0.8112
   }
 }

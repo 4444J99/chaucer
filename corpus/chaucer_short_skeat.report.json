@@ -235,11 +235,10 @@
       ]
     },
     "variant": {
-      "count": 2,
+      "count": 1,
       "description": "a likely scribal or editorial variant",
       "recognised": false,
       "refs": [
-        "Pity.41",
         "Pity.105"
       ]
     }
@@ -3879,28 +3878,14 @@
       "text": "Assured Maner, Youthe, and Honestee,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "variant",
-        "evidence": [
-          "Skeat prints part of the line in square brackets (editorial)",
-          "without the bracketed words it scans: 'Wisdom, Estaat, Dreed, and Governaunce,'"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "Pity.41",
       "stanza": 6,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Wisdom, Estaat, [and] Dreed, and Governaunce,"
     },
     {
@@ -13371,13 +13356,13 @@
       "total": 184
     },
     {
-      "failed": 34,
+      "failed": 33,
       "first": "Pity.1",
       "form": "rhyme_royal",
       "last": "Pity.119",
       "part": "Pity",
-      "pass_rate": 0.7143,
-      "passed": 85,
+      "pass_rate": 0.7227,
+      "passed": 86,
       "stanzas": 17,
       "stanzas_all_pass": 0,
       "total": 119
@@ -13545,13 +13530,13 @@
     "sha256": "d344fdbad378c7976422dc690f0c61ea9b213ac46df7b24da511a4c415d75f24"
   },
   "summary": {
-    "failed": 196,
-    "failed_excluding_recognised": 196,
-    "pass_rate": 0.7519,
-    "passed": 594,
+    "failed": 195,
+    "failed_excluding_recognised": 195,
+    "pass_rate": 0.7532,
+    "passed": 595,
     "recognised": 0,
     "total": 790,
-    "valid": 594,
-    "valid_rate": 0.7519
+    "valid": 595,
+    "valid_rate": 0.7532
   }
 }

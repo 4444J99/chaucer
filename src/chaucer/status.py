@@ -87,6 +87,7 @@ def _glossary_sources(root: Path) -> dict[str, Any]:
         "cited": s["cited"],
         "citations": s["citations"],
         "unsettled": s["unsettled"],
+        "unsettled_unglossed": len(set(unsettled) - set(seed)),
         "source": pin.volume.id,
     }
 
@@ -438,8 +439,8 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             ),
             f"Playback: {speech_mod.NOTICE}",
             f"{s['glossary']['forms'] - s['glossary']['glossed_forms']:,} corpus forms have no "
-            f"gloss yet ({s['glossary']['unsettled']} of them checked against the printed glossary "
-            "and left unsettled).",
+            f"gloss yet ({s['glossary']['unsettled_unglossed']} of them checked against the "
+            "printed glossary and left unsettled).",
             f"{s['glossary']['seed_entries'] - s['glossary']['cited']:,} seed glosses compiled "
             "before the pinned glossary cite no printed source.",
         ],
@@ -637,7 +638,9 @@ def render_markdown(s: dict[str, Any]) -> str:
         f"- Glossary: {g['seed_entries']} seed glosses; {g['glossed_forms']:,} of {g['forms']:,} "
         f"forms glossed; {g['glossed_tokens']:,} of {g['tokens']:,} tokens "
         f"({_pct(g['token_share'])}); {g['cited']:,} glosses cited ({g['citations']:,} "
-        f"citations of {g['source']}); {g['unsettled']} forms checked and left unsettled.",
+        f"citations of {g['source']}); {g['unsettled']} forms checked and left unsettled "
+        f"({g['unsettled'] - g['unsettled_unglossed']} seed glosses without a printed source, "
+        f"{g['unsettled_unglossed']} unglossed forms).",
         f"- Apparatus: {a['entries']} entry ({', '.join(a['entry_ids'])}).",
         f"- Variant readings: {a['variant_units']} units, "
         f"{a['variant_refs'][0]} to {a['variant_refs'][-1]}."

@@ -203,6 +203,41 @@ DEFAULT_LEXICON: Lexicon = {
     # with no -e, it mends A.449 and A.494 and the Wife of Bath's D.532 ("Bet than our
     # parisshe-preest").
     "parisshe": LexEntry(ipa="ˈpa.rɪʃ", core=2, final_e=False),
+    # Wife of Bath pass (#135). Each entry below was checked against every verse line of all
+    # committed texts: it breaks no line that passed without it.
+    #
+    # Skeat, Notes, note to B.1058 ("Twyës she swowned in his owne sighte"): "Both _twyes_ and
+    # _owne_ are dissyllabic." His other spelling "owene" is the same word, "ow-ne", one syllable
+    # before an elidable -e: it mends D.233, 449, 487 and 1091.
+    "owene": LexEntry(ipa="ˈou.nə", core=1, final_e=True),
+    # More of Skeat's I for J (see "ielousye" above). His note to B.1172 ("O Iankin, be ye
+    # there?"): "'O Johnny, you are there, are you?'". So "Ian-kin" is two syllables; B.1172
+    # scans only so, and with it D.595 and D.713. His note to E.1516 ("Your herte hangeth on a
+    # Ioly pin"): "'Your heart hangs on a jolly pin,' i. e. is in a merry state." So "Io-ly" is
+    # two syllables; E.1516 scans only so, and with it D.456 and D.860 (and, with both entries,
+    # D.628, "This Ioly clerk Iankin").
+    "iankin": LexEntry(ipa="ˈdʒaŋ.kɪn", core=2, final_e=False),
+    "ioly": LexEntry(ipa="ˈdʒɔː.lɪ", core=2, final_e=False),
+    # Final -e clipped, the clipped form printed in Skeat's own text: beside "came" (D.971, 995)
+    # he prints the preterite "cam" throughout ("The day of wedding cam", E.246; "Whan I first
+    # cam to yow", E.655). Read "cam" it mends D.971 and D.995.
+    "came": LexEntry(ipa="kam", core=1, final_e=False),
+    # A doubled vowel letter is one long vowel, as "caas" and "maad" above: beside "estaat"
+    # Skeat prints "estat" ("his hors in greet estat", A.203; "of heigh or lowe estat", A.522),
+    # two syllables. "Es-taat" mends D.147 and D.821.
+    "estaat": LexEntry(ipa="ˈɛː.staːt", core=2, final_e=False),
+    # Medial e not sounded, as "bokeler" above. Skeat's note to D.1195 ("Povert is hateful
+    # good") records Morris's proposal "to adopt the reading _hatel_ from MSS. Cp. Pt. Ln.
+    # instead of _hateful_": those manuscripts fill the place with a word of two syllables.
+    # Skeat keeps "hateful" for its sense, read "hate-ful", two syllables; it mends D.366 and
+    # D.1195.
+    "hateful": LexEntry(ipa="ˈhaːt.fʊl", core=2, final_e=False),
+    # Not entered, because rhyme sounds what the entry would drop (as "sire", left out of the
+    # Franklin's Tale pass): "housbonde" read "hous-bond" (Skeat prints "housbond", E.698) would
+    # mend D.453, 525, 534 and 745, but at line end it rhymes on a sounded -e with "bonde",
+    # "honde", "fonde" and "understonde" (D.29, 377, 451, 479; B.1357). "Mercurie" with a
+    # slurred -ie, as "glorie" above, would mend D.697, 699, 703 and 705, but it rhymes with
+    # "murye", "murie" and "porphurie" (A.1385, E.1733, G.774), which keep the -ie a syllable.
     # French loans with final stress, or clusters the rules would misread.
     "aprille": LexEntry(ipa="a.ˈprɪl.lə", core=2, final_e=True),
     "vertu": LexEntry(ipa="vɛr.ˈtyː", core=2, final_e=False),

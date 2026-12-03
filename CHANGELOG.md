@@ -14,16 +14,32 @@ reconstruction.
 
 ### Added
 
+- The pronunciation conflict audit (#137) adds the cited rule `rhyme_stress`: a rhyme word
+  whose partner rhymes only with the stress on its last full syllable (`trewely` / `I`, `Arcite`
+  / `lyte`, `assent` / `Iugement`) is transcribed that way. Tales rhyme conflicts fall from 1425
+  lines to 710 and coverage rises from 79.68% to 82.87%. `corpus/ipa/report.md` now gives each
+  remaining conflict class the causes the audit found (25 named causes, replacing the heuristic
+  label) and explains the six tokens with no rule.
+- The Wife of Bath lexicon pass (#135) adds six cited entries (`owene`, `iankin`, `ioly`, `came`,
+  `estaat`, `hateful`): the Wife of Bath scans 872 of 1264 lines (was 857), and 111 lines across
+  the committed texts now pass, none lost.
 - The General Prologue's second lexicon pass (#133) reads `parisshe` as two syllables, as Skeat
   prints "parish": the Prologue scans 680 of 860 lines (was 678) and the Wife of Bath 857 of
   1264 (was 856).
 - Pronunciation reports classify the rhyme-versus-vowel-rule conflicts by their disagreeing IPA
   spans, with a heuristic label for each class; the cited `Iohn`/`John` spelling rule is used by
   the scansion as well as the IPA throughout the corpus and raises Tales coverage to 79.39%.
-- Glossary seed extended to 85.92% of corpus tokens: 661 new glosses, each citing the entry of
-  Skeat's Glossarial Index or Index of Proper Names (vol. 6, pinned by URL and SHA-256) it was
-  checked against; glossary pages show a Source column, `chaucer gloss` a `source:` line, and the
-  reader, vocabulary lists and courses show the new glosses.
+- Glossary seed extended to 85.92% of corpus tokens: 695 of 1,320 seed glosses now cite the entry
+  of Skeat's Glossarial Index or Index of Proper Names (vol. 6, pinned by URL and SHA-256) they
+  were checked against (34 added this release: alwey, child, clerk, counseil, crye, drinke, eek,
+  fair, faire, fer, finde, flour, ful, hand, hond, hoste, lyf, myn, pleye, see, self, sende, seye,
+  shal, sire, soule, swich, take, tale, ther, unto, wey, yeer, yeve); the remaining 625 unsourced
+  seed rows are listed in `glossary_unsettled.tsv` with the reason the scan did not settle them.
+  Where a form's senses come from several entries every sense is cited (`faire` also to Fair adj.,
+  `ful` also to Ful adv., `hoste` also to Ost), and the status page counts only the 39 unsettled
+  forms the seed does not gloss among the forms with no gloss yet.
+  Glossary pages show a Source column, `chaucer gloss` a `source:` line, and the reader,
+  vocabulary lists and courses show the new glosses.
 - Full-length machine reconstructions for the second of the Prioress's priests (after *Handlyng
   Synne*) and the Haberdasher (after *The Tale of Beryn*), each failing no `validate-passage`
   criterion (`chaucer reconstruct-full --tale ...`).

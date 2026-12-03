@@ -7,14 +7,13 @@
       "refs": []
     },
     "elision": {
-      "count": 16,
+      "count": 15,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "PriW.1633",
         "PrP.1667",
         "PrT.1679",
-        "PrT.1682",
         "PrT.1684",
         "PrT.1687",
         "PrT.1698",
@@ -887,34 +886,14 @@
       "text": "For foule usure and lucre of vilanye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 4
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1682",
       "stanza": 1,
       "stanza_line": 5,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Hateful to Crist and to his companye;"
     },
     {
@@ -3923,13 +3902,13 @@
       "total": 35
     },
     {
-      "failed": 39,
+      "failed": 38,
       "first": "PrT.1678",
       "form": "rhyme_royal",
       "last": "PrT.1880",
       "part": "PrT",
-      "pass_rate": 0.8079,
-      "passed": 164,
+      "pass_rate": 0.8128,
+      "passed": 165,
       "stanzas": 29,
       "stanzas_all_pass": 6,
       "total": 203
@@ -3941,13 +3920,13 @@
     "sha256": "bb81082d4deedbe92e19706f8962b45d56034085a44ce8a4498673396567f4ee"
   },
   "summary": {
-    "failed": 48,
-    "failed_excluding_recognised": 48,
-    "pass_rate": 0.8125,
-    "passed": 208,
+    "failed": 47,
+    "failed_excluding_recognised": 47,
+    "pass_rate": 0.8164,
+    "passed": 209,
     "recognised": 0,
     "total": 256,
-    "valid": 208,
-    "valid_rate": 0.8125
+    "valid": 209,
+    "valid_rate": 0.8164
   }
 }
