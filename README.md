@@ -2268,7 +2268,9 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 On 2026-12-03 main (through #150: the Wife of Bath lexicon pass, the pronunciation conflict
 audit) was merged into PR #126's branch (#145). The only source conflict was the cause counts in
 `tests/test_failures.py`; they were set from the regenerated reports, which combine #126's
-failure-diagnosis fixes with main's lexicon entries. Generated files were rebuilt with
+failure-diagnosis fixes with main's lexicon entries. Main's `owene` entry (#135) makes MkT.3584
+scan, so the glide-after-elided-final-e test now uses ClP.5 (`trowe` elided, `studie` a glide),
+and the Cook's failed-line count is 25, as on main. Generated files were rebuilt with
 `chaucer regenerate`, not hand-merged. Ran `ruff check .`, `ruff format --check .`,
 `PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 

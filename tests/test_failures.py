@@ -40,7 +40,7 @@ def test_initial_i_as_j_accounts_for_restored_neighboring_final_e():
 @pytest.mark.parametrize(
     ("text", "word"),
     [
-        ("Of which thyn owene liges hadde envye,", "envye"),  # MkT.3584
+        ("I trowe ye studie aboute som sophyme,", "studie"),  # ClP.5
         ("Thy brother sone, that was thy double allye,", "allye"),  # MkT.3593
     ],
 )
@@ -516,7 +516,7 @@ def test_cli_failure_causes_json(capsys):
     assert main(["failure-causes", str(path), "--format", "json"]) == 0
     data = json.loads(capsys.readouterr().out)["chaucer_ck_skeat.txt"]
     assert data["causes"]["irregular"]["lines"][0]["ref"] == "CkT.4379"
-    assert data["summary"]["failed"] == 27
+    assert data["summary"]["failed"] == 25
 
 
 def test_cli_failure_causes_rejects_unknown_cause(capsys):
