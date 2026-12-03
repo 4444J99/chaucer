@@ -230,7 +230,7 @@ def test_committed_reports_classify_every_failing_line(stem):
 # Counts per cause per text, as committed (the README table quotes them).
 EXPECTED_COUNTS = {
     "gp": {
-        "final_e": 71,
+        "final_e": 69,
         "elision": 68,
         "lexicon": 34,
         "headless": 2,
@@ -284,7 +284,7 @@ EXPECTED_COUNTS = {
         "irregular": 5,
     },
     "wb": {
-        "final_e": 212,
+        "final_e": 211,
         "elision": 100,
         "lexicon": 77,
         "headless": 1,
@@ -465,7 +465,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 182 failing lines fail" in page
+    assert "Why the 180 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -475,7 +475,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 678/860 pass; 182 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 680/860 pass; 180 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 

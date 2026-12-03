@@ -300,7 +300,7 @@ def test_pass_rates_per_text():
 
 # part -> (form, passed, total) and, for a stanzaic part, (stanzas, stanzas passing in every line)
 PARTS = {
-    "chaucer_gp_skeat": {"GP": ("heroic_couplet", 678, 860)},
+    "chaucer_gp_skeat": {"GP": ("heroic_couplet", 680, 860)},
     "chaucer_knt_skeat": {"KnT": ("heroic_couplet", 1693, 2250)},
     "chaucer_mil_skeat": {
         "MilP": ("heroic_couplet", 63, 78),
@@ -321,7 +321,7 @@ PARTS = {
         "MLE": ("heroic_couplet", 19, 28),
     },
     "chaucer_wb_skeat": {
-        "WBP": ("heroic_couplet", 572, 856),
+        "WBP": ("heroic_couplet", 573, 856),
         "WBT": ("heroic_couplet", 284, 408),
     },
     "chaucer_fr_skeat": {

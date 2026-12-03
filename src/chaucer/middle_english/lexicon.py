@@ -193,6 +193,16 @@ DEFAULT_LEXICON: Lexicon = {
     "iustes": LexEntry(ipa="ˈdʒʊs.təs", core=2, final_e=False),
     "iusteth": LexEntry(ipa="ˈdʒʊs.təθ", core=2, final_e=False),
     "iusting": LexEntry(ipa="ˈdʒʊs.tɪŋg", core=2, final_e=False),
+    # General Prologue second pass (#133). Checked against every verse line of all committed
+    # texts: it breaks no line that passed without it.
+    #
+    # Final -e clipped, the clipped form printed in Skeat's own text, as "Lordings" (C.329) for
+    # "lordinges" and "touching" (B.4161) for "touchinge" above: beside "parisshe" (A.449, 491,
+    # 494) Skeat prints "the parish-chirche" (A.3307), "a parish-clerk" (A.3312), "the wyves of
+    # the parish faste" (A.3341) and "Sir parish prest" (B.1166). Read "pa-rish", two syllables
+    # with no -e, it mends A.449 and A.494 and the Wife of Bath's D.532 ("Bet than our
+    # parisshe-preest").
+    "parisshe": LexEntry(ipa="ˈpa.rɪʃ", core=2, final_e=False),
     # French loans with final stress, or clusters the rules would misread.
     "aprille": LexEntry(ipa="a.ˈprɪl.lə", core=2, final_e=True),
     "vertu": LexEntry(ipa="vɛr.ˈtyː", core=2, final_e=False),

@@ -844,13 +844,13 @@ Melibee, the Parson's Tale and the Retraction is in the files but not scanned, s
 
 | Text | Corpus | Refs | Lines | Pass | Rate |
 |------|--------|------|-------|------|------|
-| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 678 | 78.84% |
+| General Prologue | `chaucer_gp_skeat.txt` | `GP.1`-`GP.858`, `GP.252b/c` | 860 | 680 | 79.07% |
 | Knight's Tale | `chaucer_knt_skeat.txt` | `KnT.859`-`KnT.3108` | 2250 | 1693 | 75.24% |
 | Miller's Prologue and Tale | `chaucer_mil_skeat.txt` | `MilP.3109`-`MilP.3186`, `MilT.3187`-`MilT.3854` | 746 | 580 | 77.75% |
 | Reeve's Prologue and Tale | `chaucer_rv_skeat.txt` | `RvP.3855`-`RvP.3920`, `RvT.3921`-`RvT.4324` | 470 | 351 | 74.68% |
 | Cook's Prologue and Tale | `chaucer_ck_skeat.txt` | `CkP.4325`-`CkP.4364`, `CkT.4365`-`CkT.4422` | 98 | 71 | 72.45% |
 | Man of Law's Introduction, Prologue, Tale and Epilogue | `chaucer_ml_skeat.txt` | `MLI.1`-`MLI.98`, `MLP.99`-`MLP.133`, `MLT.134`-`MLT.1162`, `MLE.1163`-`MLE.1190` | 1190 | 850 | 71.43% |
-| Wife of Bath's Prologue and Tale | `chaucer_wb_skeat.txt` | `WBP.1`-`WBP.856`, `WBT.857`-`WBT.1264` | 1264 | 856 | 67.72% |
+| Wife of Bath's Prologue and Tale | `chaucer_wb_skeat.txt` | `WBP.1`-`WBP.856`, `WBT.857`-`WBT.1264` | 1264 | 857 | 67.80% |
 | Friar's Prologue and Tale | `chaucer_fr_skeat.txt` | `FrP.1265`-`FrP.1298`, `FrT.1299`-`FrT.1664` | 400 | 276 | 69.00% |
 | Summoner's Prologue and Tale | `chaucer_sum_skeat.txt` | `SumP.1665`-`SumP.1708`, `SumT.1709`-`SumT.2294` | 630 | 460 | 73.02% |
 | Clerk's Prologue, Tale and Envoy | `chaucer_cl_skeat.txt` | `ClP.1`-`ClP.56`, `ClT.57`-`ClT.1176`, `ClEnv.1177`-`ClEnv.1212` | 1212 | 992 | 81.85% |
@@ -882,7 +882,7 @@ Per part (from each report's `parts`; a test pins every number):
 | Man of Law's Prologue `MLP` | rhyme royal, 5 stanzas | 35 | 22 | 62.86% |
 | Man of Law's Tale `MLT` | rhyme royal, 147 stanzas | 1029 | 740 | 71.91% |
 | Man of Law's Epilogue `MLE` | couplets | 28 | 19 | 67.86% |
-| Wife of Bath's Prologue `WBP` | couplets | 856 | 572 | 66.82% |
+| Wife of Bath's Prologue `WBP` | couplets | 856 | 573 | 66.94% |
 | Wife of Bath's Tale `WBT` | couplets | 408 | 284 | 69.61% |
 | Friar's Prologue `FrP` | couplets | 34 | 26 | 76.47% |
 | Friar's Tale `FrT` | couplets | 366 | 250 | 68.31% |
@@ -1166,6 +1166,38 @@ Candidates left out, with the reason:
   lines), `aweye`, `biloved`, `britaigne`, `briteyne`, `floures`, `fyve`, `image`, `leden`,
   `maydenhede`, `riveres`, `guerdon`, `chief`, `iolyer`.
 
+The General Prologue's second pass (#133) worked down `chaucer_gp_skeat.triage.json` (678 of
+860 after the Franklin pass) with the same rule: each candidate was tried against every verse
+line of all 27 texts and entered only if it breaks none and a pinned volume gives evidence for
+the reading. One entry met both (General Prologue 678 -> 680 of 860; Wife of Bath 856 -> 857 of
+1264; no line lost anywhere). `tests/test_lexicon_gp_pass.py` repeats the check, pins the mended
+lines, and checks that Skeat's clipped spelling occurs in his text and scans.
+
+| Entry | Reading | Evidence | Lines mended |
+|-------|---------|----------|--------------|
+| `parisshe` | 2 syllables, `pa-rish`, no final -e | Skeat's text prints the clipped form "parish" (A.3307, A.3312, A.3341, B.1166), as it prints "Lordings" for `lordinges` and "touching" for `touchinge` | GP.449, GP.494; WBP.532 |
+
+Candidates left out, with the reason:
+
+- Skeat's notes say something else: `studie` (the triage's syncope candidate, GP.184, 303,
+  438) has its -e preserved as a redundant syllable at the medial pause of GP.184 (Notes,
+  Introduction, § 21: "At this medial pause there is often a redundant syllable ... Cf. _carie_
+  in l. 130; _studie_ in l. 184"); `highte` (GP.616, 719 with no -e) is a word whose -e Skeat
+  "may fairly preserve ... from elision, for the greater emphasis" (note to F.30); `hadde` "is
+  here emphatic, the final _e_ is not elided. So also in l. 386" (note to A.298), so no global
+  clipped entry fits.
+- Skeat's note to A.120 says "se-ynt seems to be dissyllabic" (also A.509, A.697), but one
+  global two-syllable `seynt` mends GP.120 and breaks GP.697, the line the note cites, and three
+  others (MilT.3771, TC1.910, WBP.604).
+- They break lines somewhere in the 27 texts: `many`, `over`, `sholde` (mends 59, breaks 26),
+  `love`, `come`, `contree`, `redy`, `viage`, `cristes`, `biginne`, `felawe`, `riden`, `ryde`,
+  `bettre`, `cause`, `longe`, `made`, `make`, `mete`, `rome`, `sette`.
+- They break nothing but the pinned volumes give no evidence beyond the count: `sleves` (GP.93,
+  GP.193; Skeat prints only the singular "sleve"), `merye` (GP.782), `maunciple` (GP.567, 586,
+  McP.56; the note to A.567 gives the modern spelling "manciple", not a syllable count), and
+  `thredbar` (GP.260, 290), whose one-syllable reading is not the word's and mends the lines
+  only by covering a miscount elsewhere in them.
+
 ### Why lines fail
 
 Every ingest report now says why each failing line fails. `chaucer.failures` reads the cause
@@ -1291,9 +1323,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,618 aligned, 9,398 fit (0.6429: 8,661
-iambic, 636 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 510 of 748
-(0.6818). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,619 aligned, 9,401 fit (0.6431: 8,664
+iambic, 636 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 512 of 749
+(0.6836). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
@@ -2232,6 +2264,14 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-03 the General Prologue's second lexicon pass (#133) added one cited entry,
+`parisshe` (Skeat's text prints "parish" at A.3307, A.3312, A.3341 and B.1166): GP 678 -> 680
+of 860, Wife of Bath 856 -> 857 of 1264, no line lost in any of the 27 texts. Quotations were
+read from the pinned Notes volume (`43016-8.txt`, SHA-256 `2469b5084c3026a8671b6406ba43f4540968cfc77def19aefe0395aa41746bab`) and the
+committed corpus. Ran `chaucer regenerate` (48 files), then `ruff check .`,
+`ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+`PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
 On 2026-12-02 the twelve unaddressed Codex findings on merged PRs #76, #77, #82, #98, #99, #115
 and #116 (#119) were checked against main: eleven were fixed with tests (consistency, course,
