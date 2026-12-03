@@ -7,11 +7,10 @@
       "refs": []
     },
     "elision": {
-      "count": 28,
+      "count": 27,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
-        "McP.4",
         "McP.21",
         "McP.55",
         "McP.95",
@@ -123,16 +122,13 @@
       ]
     },
     "lexicon": {
-      "count": 10,
+      "count": 7,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "McP.84",
         "McT.132",
         "McT.144",
-        "McT.145",
         "McT.185",
-        "McT.197",
         "McT.282",
         "McT.343",
         "McT.348",
@@ -194,34 +190,11 @@
       "text": "Under the Blee, in Caunterbury weye?"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McP.4",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ther gan our hoste for to Iape and pleye,"
     },
     {
@@ -1238,31 +1211,11 @@
       "text": "A draught of wyn, ye, of a rype grape,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iape",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McP.84",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And right anon ye shul seen a good Iape."
     },
     {
@@ -2114,33 +2067,11 @@
       "text": "Ialous he was, and wolde have hept hir fayn;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'iaped': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'iaped': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "iaped",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.145",
-      "syllables": 11,
+      "syllables": 10,
       "text": "For him were looth by-iaped for to be."
     },
     {
@@ -2758,33 +2689,11 @@
       "text": "This Phebus, which that thoghte upon no gyle,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolitee",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.197",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Deceyved was, for al his Iolitee;"
     },
     {
@@ -5064,23 +4973,23 @@
   ],
   "parts": [
     {
-      "failed": 29,
+      "failed": 27,
       "first": "McP.1",
       "form": "heroic_couplet",
       "last": "McP.104",
       "part": "McP",
-      "pass_rate": 0.7212,
-      "passed": 75,
+      "pass_rate": 0.7404,
+      "passed": 77,
       "total": 104
     },
     {
-      "failed": 70,
+      "failed": 68,
       "first": "McT.105",
       "form": "heroic_couplet",
       "last": "McT.362",
       "part": "McT",
-      "pass_rate": 0.7287,
-      "passed": 188,
+      "pass_rate": 0.7364,
+      "passed": 190,
       "total": 258
     }
   ],
@@ -5090,13 +4999,13 @@
     "sha256": "5d6683b092fcf1b75818d67692cbece05f519e94bb41d5bf7fa71bbfacbd5441"
   },
   "summary": {
-    "failed": 99,
-    "failed_excluding_recognised": 99,
-    "pass_rate": 0.7265,
-    "passed": 263,
+    "failed": 95,
+    "failed_excluding_recognised": 95,
+    "pass_rate": 0.7376,
+    "passed": 267,
     "recognised": 0,
     "total": 362,
-    "valid": 263,
-    "valid_rate": 0.7265
+    "valid": 267,
+    "valid_rate": 0.7376
   }
 }

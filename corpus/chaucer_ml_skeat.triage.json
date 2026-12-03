@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 335,
-    "passed": 855,
+    "failed": 328,
+    "passed": 862,
     "total": 1190
   },
   "candidates": [
@@ -39,6 +39,21 @@
       "broken": 0,
       "fixed": 10,
       "fixed_refs": [
+        "MLP.118",
+        "MLP.121",
+        "MLT.1162",
+        "MLT.272",
+        "MLT.277"
+      ],
+      "gain": 10,
+      "in_failing_lines": 14,
+      "variant": "no_final_e",
+      "word": "alle"
+    },
+    {
+      "broken": 0,
+      "fixed": 10,
+      "fixed_refs": [
         "MLT.1033",
         "MLT.1147",
         "MLT.151",
@@ -64,21 +79,6 @@
       "in_failing_lines": 12,
       "variant": "syncope",
       "word": "ioye"
-    },
-    {
-      "broken": 0,
-      "fixed": 9,
-      "fixed_refs": [
-        "MLP.118",
-        "MLP.121",
-        "MLT.1162",
-        "MLT.272",
-        "MLT.277"
-      ],
-      "gain": 9,
-      "in_failing_lines": 14,
-      "variant": "no_final_e",
-      "word": "alle"
     },
     {
       "broken": 3,
@@ -213,20 +213,6 @@
       "in_failing_lines": 5,
       "variant": "syncope",
       "word": "fader"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "MLT.1160",
-        "MLT.538",
-        "MLT.565",
-        "MLT.993"
-      ],
-      "gain": 4,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "iesu"
     },
     {
       "broken": 0,
@@ -547,9 +533,21 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "goddes"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MLT.717",
+        "MLT.829"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "kepe"
     }
   ],
-  "candidates_considered": 731,
+  "candidates_considered": 722,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ml_skeat.txt"

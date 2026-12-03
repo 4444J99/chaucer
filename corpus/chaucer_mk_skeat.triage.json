@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 196,
-    "passed": 682,
+    "failed": 190,
+    "passed": 688,
     "total": 878
   },
   "candidates": [
@@ -34,21 +34,6 @@
       "in_failing_lines": 10,
       "variant": "syncope",
       "word": "many"
-    },
-    {
-      "broken": 0,
-      "fixed": 5,
-      "fixed_refs": [
-        "MkT.3863",
-        "MkT.3882",
-        "MkT.3885",
-        "MkT.3890",
-        "MkT.3901"
-      ],
-      "gain": 5,
-      "in_failing_lines": 6,
-      "variant": "syncope",
-      "word": "iulius"
     },
     {
       "broken": 0,
@@ -206,19 +191,6 @@
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
-        "MkT.3669",
-        "MkT.3866",
-        "MkT.3867"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "rome"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
         "MkT.3251",
         "MkT.3593",
         "MkT.3621"
@@ -240,6 +212,19 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "emperour"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "MkT.3669",
+        "MkT.3866",
+        "MkT.3867"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "rome"
     },
     {
       "broken": 0,
@@ -514,9 +499,21 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "brende"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "MkT.3290",
+        "MkT.3604"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "briddes"
     }
   ],
-  "candidates_considered": 469,
+  "candidates_considered": 461,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mk_skeat.txt"

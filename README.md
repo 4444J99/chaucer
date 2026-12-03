@@ -1323,9 +1323,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,689 aligned, 9,461 fit (0.6441: 8,718
-iambic, 642 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 512 of 749
-(0.6836). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,765 aligned, 9,540 fit (0.6461: 8,789
+iambic, 650 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 515 of 752
+(0.6848). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
@@ -2270,9 +2270,16 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ## Verification status
 
 On 2026-12-03 `tests/test_readme.py` was added. It checks only that backticked paths beginning
-with `.github/` or `tests/` in this section name files that exist; a reference to a removed
+with the directory names .github or tests in this section name files that exist; a reference to a removed
 `src/`, `scripts/` or other file is not detected. The earlier planning pass for #125 (pull request
 #127) was closed unmerged, so this change removes nothing from main. The repository gate passed.
+
+On 2026-12-03 the Man of Law's Tale lexicon pass (#138) entered fifteen I-for-J forms (Ianuarie,
+Iesu, Iape, Iolitee and others), each checked to break no passing line in any committed text;
+"ioye" and "iolynesse" were left out because it breaks KnT.3072 and PhyT.222. The Man of Law's report went from
+855 to 862 of 1,190 passing lines (108 lines mended across all texts). Ran `chaucer regenerate`,
+`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+`chaucer regenerate --check`.
 
 On 2026-12-03 all 24 tale-order link passages were checked by order and cited passage against
 the committed corpus lines; the one spurious passage which corpus extraction intentionally omits

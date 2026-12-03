@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 60,
+      "count": 59,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -39,7 +39,6 @@
         "SqT.243",
         "SqT.259",
         "SqT.263",
-        "SqT.278",
         "SqT.288",
         "SqT.307",
         "SqT.322",
@@ -175,7 +174,7 @@
       ]
     },
     "lexicon": {
-      "count": 35,
+      "count": 34,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -202,7 +201,6 @@
         "SqT.289",
         "SqT.304",
         "SqT.341",
-        "SqT.344",
         "SqT.368",
         "SqT.371",
         "SqT.402",
@@ -4111,33 +4109,11 @@
       "text": "And on the daunce he gooth with Canacee."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "the",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.278",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Heer is the revel and the Iolitee"
     },
     {
@@ -5076,31 +5052,11 @@
       "text": "Out of hir sighte; ye gete na-more of me."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolitee",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.344",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But thus I lete in lust and Iolitee"
     },
     {
@@ -9435,13 +9391,13 @@
       "total": 8
     },
     {
-      "failed": 172,
+      "failed": 170,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.741,
-      "passed": 492,
+      "pass_rate": 0.744,
+      "passed": 494,
       "total": 664
     }
   ],
@@ -9451,13 +9407,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 176,
-    "failed_excluding_recognised": 176,
-    "pass_rate": 0.7381,
-    "passed": 496,
+    "failed": 174,
+    "failed_excluding_recognised": 174,
+    "pass_rate": 0.7411,
+    "passed": 498,
     "recognised": 0,
     "total": 672,
-    "valid": 496,
-    "valid_rate": 0.7381
+    "valid": 498,
+    "valid_rate": 0.7411
   }
 }

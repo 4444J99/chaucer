@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 56,
+      "count": 55,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -67,8 +67,7 @@
         "ClT.1118",
         "ClT.1128",
         "ClT.1130",
-        "ClEnv.1190",
-        "ClEnv.1205"
+        "ClEnv.1190"
       ]
     },
     "final_e": {
@@ -17717,36 +17716,14 @@
       "text": "Shal perce his brest, and eek his aventaille;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'Ialousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'Ialousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "Ialousye",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "sixain",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClEnv.1205",
       "stanza": 5,
       "stanza_line": 5,
-      "syllables": 12,
+      "syllables": 11,
       "text": "In Ialousye I rede eek thou him binde,"
     },
     {
@@ -17873,15 +17850,15 @@
       "total": 1120
     },
     {
-      "failed": 7,
+      "failed": 6,
       "first": "ClEnv.1177",
       "form": "sixain",
       "last": "ClEnv.1212",
       "part": "ClEnv",
-      "pass_rate": 0.8056,
-      "passed": 29,
+      "pass_rate": 0.8333,
+      "passed": 30,
       "stanzas": 6,
-      "stanzas_all_pass": 1,
+      "stanzas_all_pass": 2,
       "total": 36
     }
   ],
@@ -17891,13 +17868,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 205,
-    "failed_excluding_recognised": 204,
-    "pass_rate": 0.8309,
-    "passed": 1007,
+    "failed": 204,
+    "failed_excluding_recognised": 203,
+    "pass_rate": 0.8317,
+    "passed": 1008,
     "recognised": 1,
     "total": 1212,
-    "valid": 1008,
-    "valid_rate": 0.8317
+    "valid": 1009,
+    "valid_rate": 0.8325
   }
 }
