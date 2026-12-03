@@ -2278,7 +2278,9 @@ and the Cook's failed-line count is 25, as on main. The earlier merge of #142 in
 had dropped #126's CHANGELOG lines, README entries and `scripts/build_gp_variants.py` notes;
 they are restored. CodeRabbit's review of 0ac42f3 asked that the validator's rate say it
 includes line-final -e: the `final_e` text report now reads "sounded or line-final -e per line"
-(GP baseline 0.8419). Generated files were rebuilt with
+(GP baseline 0.8419), and `docs/validation-methods.md`, which still gave 0.8442, now says
+0.8419; `test_documented_baselines_match_the_general_prologue_profile` checks both hand-written
+figures against the computed profile. Generated files were rebuilt with
 `chaucer regenerate`, not hand-merged. Ran `ruff check .`, `ruff format --check .`,
 `PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 

@@ -72,6 +72,15 @@ def test_corpus_baseline_counts_line_final_e_the_same_way():
     assert final_e["measured"]["status_counts"]["line_end"] == 2
 
 
+def test_documented_baselines_match_the_general_prologue_profile():
+    """The hand-written figures for the final -e baseline must be what the tool computes."""
+    rate = f"{round(_profile().sounded_e_per_line, 4)}"
+    methods = (ROOT / "docs" / "validation-methods.md").read_text("utf-8")
+    assert f"(corpus: {rate})" in " ".join(methods.split())
+    readme = (ROOT / "README.md").read_text("utf-8")
+    assert f"| {rate} sounded or line-final -e per line |" in readme
+
+
 def test_verbatim_corpus_lines_are_flagged():
     report = validation.validate_passage(
         _passage("Whan that Aprille with his shoures sote", "A line of my owene making here"),
