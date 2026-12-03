@@ -451,3 +451,17 @@ def test_an_unaudited_class_is_marked_not_audited(monkeypatch):
     built = pron.build([("gp", "GP", parse_corpus(data, "chaucer_gp_skeat"), [], data)])
     assert all(item["causes"] == [] for item in built["report"]["conflict_classes"])
     assert "| *not audited* |" in pron.render_markdown(built["report"])
+
+
+def test_rhyme_stress_leaves_a_lexicon_syllable_count_alone():
+    # a count-only entry may cut a schwa from the spoken word, so the rule offers no reading
+    # whose ending the line could not show
+    own = {"espyen": LexEntry(ipa=None, core=2, final_e=False)}
+    assert pron.rhyme_stress_readings("espyen") == ("ɛ.ˈspiː.ən",)
+    assert pron.rhyme_stress_readings("espyen", own) == ()
+
+
+def test_rhyme_stress_citations_carry_their_caveat():
+    rule = pron.RULE_BY_ID["rhyme_stress"]
+    assert all("not checked against the printed volume" in loc for _, loc in rule.cites)
+    assert "schwa" in rule.reads and "-ent / -ment" in rule.writes
