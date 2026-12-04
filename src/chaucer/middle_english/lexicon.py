@@ -280,12 +280,14 @@ DEFAULT_LEXICON: Lexicon = {
     # lines in which the form stands scan; the evidence is Skeat's printed lines in the
     # committed corpus (Skeat vol. 5, Knight's Tale, A.859-3108; the glossary entries "Fruyt"
     # and "Meschief" in vol. 6 print the same spellings). Each entry was checked against every
-    # verse line of all 27 committed texts: together they mend 90 lines (49 in the Knight's
+    # verse line of all 27 committed texts: together they mend 82 lines (47 in the Knight's
     # Tale) and break no line that passed without them. Skeat's notes were not checked for these
     # forms; the entries rest on the printed lines alone (README, "Verification status").
     #
     # Not entered, because each breaks a line that passes without it, or changes how a rhyme pair
-    # is classified: "philostrate" and "saturne" (their -e is a rhyme -e: KnT.1727 gate /
+    # is classified, or stop the rhyme pronunciation correction (a count-only entry gives it no
+    # reading: "meschief" against "grief", "iuwyse" against "wyse"):
+    # "philostrate" and "saturne" (their -e is a rhyme -e: KnT.1727 gate /
     # Philostrate, KnT.1327 turne / Saturne), "theseus" (as three
     # syllables, 7 lines), "arcite" (5), "palamon" (19), "athenes" (4), "perotheus" (2), "emelye"
     # (1), "ioye" (KnT.3072, PhyT.222), "ladyes", "bodyes", "special", "cruel", "dyen", "diane",
@@ -306,7 +308,6 @@ DEFAULT_LEXICON: Lexicon = {
     "haried": LexEntry(core=2, final_e=False),
     "carieden": LexEntry(core=3, final_e=False),
     "tarien": LexEntry(core=2, final_e=False),
-    "meschief": LexEntry(core=2, final_e=False),
     "chieftayn": LexEntry(core=2, final_e=False),
     "habergeoun": LexEntry(core=3, final_e=False),
     "diapred": LexEntry(core=2, final_e=False),
@@ -324,7 +325,6 @@ DEFAULT_LEXICON: Lexicon = {
     "disioynt": LexEntry(core=2, final_e=False),
     "atthalante": LexEntry(core=3, final_e=False),
     "clemence": LexEntry(core=1, final_e=True),
-    "iuwyse": LexEntry(core=2, final_e=True),
     "galgopheye": LexEntry(core=2, final_e=True),
     "suyte": LexEntry(core=1, final_e=True),
     "foryeten": LexEntry(core=3, final_e=False),

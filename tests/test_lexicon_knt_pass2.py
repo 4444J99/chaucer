@@ -37,7 +37,6 @@ ENTRIES = {
     "haried": (2, False),
     "carieden": (3, False),
     "tarien": (2, False),
-    "meschief": (2, False),
     "chieftayn": (2, False),
     "habergeoun": (3, False),
     "diapred": (2, False),
@@ -55,7 +54,6 @@ ENTRIES = {
     "disioynt": (2, False),
     "atthalante": (3, False),
     "clemence": (1, True),
-    "iuwyse": (2, True),
     "galgopheye": (2, True),
     "suyte": (1, True),
     "foryeten": (3, False),
@@ -65,6 +63,8 @@ ENTRIES = {
 # forms tried and left out: one breaks a passing line, or changes a rhyme classification
 LEFT_OUT = (
     "philostrate",
+    "meschief",
+    "iuwyse",
     "saturne",
     "theseus",
     "arcite",
@@ -153,10 +153,10 @@ def test_all_entries_together_break_nothing(monkeypatch):
     without = _passing(lines)
     assert without <= with_entries
     fixed = with_entries - without
-    assert len(fixed) == 90
-    assert len({r for r in fixed if r.startswith("KnT.")}) == 49
+    assert len(fixed) == 82
+    assert len({r for r in fixed if r.startswith("KnT.")}) == 47
 
 
 def test_knights_tale_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_knt_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (1746, 2250)
+    assert (summary["passed"], summary["total"]) == (1744, 2250)

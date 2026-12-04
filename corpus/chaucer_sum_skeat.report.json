@@ -175,7 +175,7 @@
       ]
     },
     "lexicon": {
-      "count": 21,
+      "count": 22,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -195,6 +195,7 @@
         "SumT.2090",
         "SumT.2093",
         "SumT.2116",
+        "SumT.2190",
         "SumT.2197",
         "SumT.2198",
         "SumT.2218",
@@ -7431,11 +7432,33 @@
       "text": "'No fors,' quod he, 'but tel me al your grief.'"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'odious': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'odious': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "odious",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "SumT.2190",
-      "syllables": 11,
+      "syllables": 12,
       "text": "'Sire,' quod this frere, 'an odious meschief"
     },
     {
@@ -8855,13 +8878,13 @@
       "total": 44
     },
     {
-      "failed": 149,
+      "failed": 150,
       "first": "SumT.1709",
       "form": "heroic_couplet",
       "last": "SumT.2294",
       "part": "SumT",
-      "pass_rate": 0.7457,
-      "passed": 437,
+      "pass_rate": 0.744,
+      "passed": 436,
       "total": 586
     }
   ],
@@ -8871,13 +8894,13 @@
     "sha256": "28954211580035867d2530e0ce5c5c57360f22de7faeed21fe9aab0d9e838d64"
   },
   "summary": {
-    "failed": 161,
-    "failed_excluding_recognised": 160,
-    "pass_rate": 0.7444,
-    "passed": 469,
+    "failed": 162,
+    "failed_excluding_recognised": 161,
+    "pass_rate": 0.7429,
+    "passed": 468,
     "recognised": 1,
     "total": 630,
-    "valid": 470,
-    "valid_rate": 0.746
+    "valid": 469,
+    "valid_rate": 0.7444
   }
 }

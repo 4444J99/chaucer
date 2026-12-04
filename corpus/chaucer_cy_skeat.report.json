@@ -221,7 +221,7 @@
       ]
     },
     "lexicon": {
-      "count": 32,
+      "count": 33,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -245,6 +245,7 @@
         "CYT.856",
         "CYT.967",
         "CYT.1012",
+        "CYT.1072",
         "CYT.1146",
         "CYT.1175",
         "CYT.1178",
@@ -2247,11 +2248,11 @@
       "text": "And yet, for al my smert and al my grief,"
     },
     {
-      "kind": "masculine",
+      "kind": "feminine",
       "ok": true,
       "reasons": [],
       "ref": "CYP.713",
-      "syllables": 10,
+      "syllables": 11,
       "text": "For al my sorwe, labour, and meschief,"
     },
     {
@@ -7134,11 +7135,33 @@
       "text": "Swich feendly thoughtes in his herte impresse--"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'meschief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'meschief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "meschief",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "CYT.1072",
-      "syllables": 11,
+      "syllables": 12,
       "text": "How Cristes peple he may to meschief bringe;"
     },
     {
@@ -12297,13 +12320,13 @@
       "total": 166
     },
     {
-      "failed": 184,
+      "failed": 185,
       "first": "CYT.720",
       "form": "heroic_couplet",
       "last": "CYT.1481",
       "part": "CYT",
-      "pass_rate": 0.7585,
-      "passed": 578,
+      "pass_rate": 0.7572,
+      "passed": 577,
       "total": 762
     }
   ],
@@ -12313,13 +12336,13 @@
     "sha256": "3810c0833c548c42e40cb73e71671f342f9d6b427a5cd5a0807352cab0111e41"
   },
   "summary": {
-    "failed": 218,
-    "failed_excluding_recognised": 217,
-    "pass_rate": 0.7651,
-    "passed": 710,
+    "failed": 219,
+    "failed_excluding_recognised": 218,
+    "pass_rate": 0.764,
+    "passed": 709,
     "recognised": 1,
     "total": 928,
-    "valid": 711,
-    "valid_rate": 0.7662
+    "valid": 710,
+    "valid_rate": 0.7651
   }
 }

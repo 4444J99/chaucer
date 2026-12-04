@@ -152,4 +152,4 @@ def test_every_orie_word_in_the_corpus_has_an_entry():
 
 def test_knights_tale_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_knt_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (1746, 2250)
+    assert (summary["passed"], summary["total"]) == (1744, 2250)

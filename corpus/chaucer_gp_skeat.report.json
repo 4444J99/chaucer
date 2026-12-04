@@ -177,7 +177,7 @@
       ]
     },
     "lexicon": {
-      "count": 30,
+      "count": 31,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -203,6 +203,7 @@
         "GP.465",
         "GP.466",
         "GP.475",
+        "GP.493",
         "GP.560",
         "GP.642",
         "GP.646",
@@ -6412,11 +6413,33 @@
       "text": "But he ne lafte nat, for reyn ne thonder,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'meschief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'meschief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "meschief",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "GP.493",
-      "syllables": 11,
+      "syllables": 12,
       "text": "In siknes nor in meschief, to visyte"
     },
     {
@@ -10880,13 +10903,13 @@
   ],
   "parts": [
     {
-      "failed": 175,
+      "failed": 176,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.7965,
-      "passed": 685,
+      "pass_rate": 0.7953,
+      "passed": 684,
       "total": 860
     }
   ],
@@ -10896,13 +10919,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 175,
-    "failed_excluding_recognised": 173,
-    "pass_rate": 0.7965,
-    "passed": 685,
+    "failed": 176,
+    "failed_excluding_recognised": 174,
+    "pass_rate": 0.7953,
+    "passed": 684,
     "recognised": 2,
     "total": 860,
-    "valid": 687,
-    "valid_rate": 0.7988
+    "valid": 686,
+    "valid_rate": 0.7977
   }
 }

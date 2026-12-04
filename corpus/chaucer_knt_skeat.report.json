@@ -456,7 +456,7 @@
       ]
     },
     "lexicon": {
-      "count": 84,
+      "count": 86,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -508,6 +508,7 @@
         "KnT.1712",
         "KnT.1719",
         "KnT.1737",
+        "KnT.1739",
         "KnT.1743",
         "KnT.1820",
         "KnT.1864",
@@ -531,6 +532,7 @@
         "KnT.2421",
         "KnT.2528",
         "KnT.2538",
+        "KnT.2551",
         "KnT.2597",
         "KnT.2661",
         "KnT.2673",
@@ -11987,11 +11989,33 @@
       "text": "That I wol dye present in hir sighte."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Iuwyse': Skeat's initial I for J is read by the rules as a vowel syllable"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iuwyse': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iuwyse",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "KnT.1739",
-      "syllables": 11,
+      "syllables": 12,
       "text": "Therfore I axe deeth and my Iuwyse;"
     },
     {
@@ -22542,11 +22566,31 @@
       "text": "Foyne, if him list, on fote, him-self to were."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'meschief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'meschief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "meschief",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "KnT.2551",
-      "syllables": 11,
+      "syllables": 12,
       "text": "And he that is at meschief, shal be take,"
     },
     {
@@ -29228,13 +29272,13 @@
   ],
   "parts": [
     {
-      "failed": 504,
+      "failed": 506,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.776,
-      "passed": 1746,
+      "pass_rate": 0.7751,
+      "passed": 1744,
       "total": 2250
     }
   ],
@@ -29244,13 +29288,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 504,
-    "failed_excluding_recognised": 499,
-    "pass_rate": 0.776,
-    "passed": 1746,
+    "failed": 506,
+    "failed_excluding_recognised": 501,
+    "pass_rate": 0.7751,
+    "passed": 1744,
     "recognised": 5,
     "total": 2250,
-    "valid": 1751,
-    "valid_rate": 0.7782
+    "valid": 1749,
+    "valid_rate": 0.7773
   }
 }

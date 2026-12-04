@@ -1326,9 +1326,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,814 aligned, 9,582 fit (0.6468: 8,814
-iambic, 667 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 516 of 753
-(0.6853). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,807 aligned, 9,578 fit (0.6469: 8,810
+iambic, 667 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 516 of 752
+(0.6862). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
@@ -2273,13 +2273,13 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
-On 2026-12-04 the Knight's Tale second lexicon pass (#165) entered 37 cited-by-printed-line
+On 2026-12-04 the Knight's Tale second lexicon pass (#165) entered 35 printed-line-based
 entries (ladies, rubies, fiers, foryeve, vengeaunce, buried, caried, tarien, meschief, habergeoun,
 -ioun and -ies forms, Egeus, Thebane, Ielous, Iournee and others); the Knight's Tale report went
-from 1,697 to 1,746 of 2,250 passing lines and its lexicon failures from 131 to 84 (90 lines mended
+from 1,697 to 1,744 of 2,250 passing lines and its lexicon failures from 131 to 86 (82 lines mended
 across all texts). Every entry was tried against every verse line of all 27 committed texts and
 breaks no passing line; Philostrate and Saturne were dropped because they changed a rhyme
-classification, and Theseus, Arcite, Palamon, Athenes, Perotheus, Emelye and ioye stay listed
+classification, *meschief* and *iuwyse* because a count-only entry switches off the rhyme-pronunciation correction (Codex review), and Theseus, Arcite, Palamon, Athenes, Perotheus, Emelye and ioye stay listed
 because their counts vary. The entries rest on Skeat's printed verse lines; his notes to these
 forms were not checked against the pinned volumes, so none is cited and that is recorded in the
 lexicon comment. Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,

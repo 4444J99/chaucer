@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 161,
-    "passed": 469,
+    "failed": 162,
+    "passed": 468,
     "total": 630
   },
   "candidates": [
@@ -282,6 +282,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "SumT.2185",
+        "SumT.2190"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "sire"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "SumT.1985",
         "SumT.2013"
       ],
@@ -479,21 +491,9 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "therfore"
-    },
-    {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "SumT.1985",
-        "SumT.2221"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "trowe"
     }
   ],
-  "candidates_considered": 374,
+  "candidates_considered": 376,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sum_skeat.txt"

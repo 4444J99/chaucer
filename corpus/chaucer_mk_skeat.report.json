@@ -172,7 +172,7 @@
       ]
     },
     "lexicon": {
-      "count": 47,
+      "count": 49,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -203,6 +203,7 @@
         "MkT.3465",
         "MkT.3467",
         "MkT.3485",
+        "MkT.3513",
         "MkT.3517",
         "MkT.3527",
         "MkT.3535",
@@ -214,6 +215,7 @@
         "MkT.3756",
         "MkT.3782",
         "MkT.3787",
+        "MkT.3811",
         "MkT.3820",
         "MkT.3838",
         "MkT.3874",
@@ -6791,14 +6793,36 @@
       "text": "Why she conquered and what title had therto,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'meschief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'meschief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "meschief",
+            "word_index": 4
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3513",
       "stanza": 42,
       "stanza_line": 5,
-      "syllables": 10,
+      "syllables": 11,
       "text": "And after of hir meschief and hir wo,"
     },
     {
@@ -11220,14 +11244,36 @@
       "text": "Ne mighte noght for stink of him endure."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'meschief': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'meschief': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "meschief",
+            "word_index": 2
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "MkT.3811",
       "stanza": 79,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 12,
       "text": "In this meschief he wayled and eek wepte,"
     },
     {
@@ -13556,15 +13602,15 @@
       "total": 102
     },
     {
-      "failed": 163,
+      "failed": 165,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.7899,
-      "passed": 613,
+      "pass_rate": 0.7874,
+      "passed": 611,
       "stanzas": 97,
-      "stanzas_all_pass": 16,
+      "stanzas_all_pass": 15,
       "total": 776
     }
   ],
@@ -13574,13 +13620,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 185,
-    "failed_excluding_recognised": 185,
-    "pass_rate": 0.7893,
-    "passed": 693,
+    "failed": 187,
+    "failed_excluding_recognised": 187,
+    "pass_rate": 0.787,
+    "passed": 691,
     "recognised": 0,
     "total": 878,
-    "valid": 693,
-    "valid_rate": 0.7893
+    "valid": 691,
+    "valid_rate": 0.787
   }
 }
