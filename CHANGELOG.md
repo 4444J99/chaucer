@@ -96,7 +96,7 @@ reconstruction.
   `chaucer.practice`).
 - Sourced scholarly tale orders, their comparator and cited filters by genre, verse form,
   estate, link evidence and completeness (`chaucer.orders`, `chaucer.order_filters`).
-- Edition-linked apparatus (one entry, GP.252b/c), variant readings for 32 General Prologue
+- Edition-linked apparatus (two entries: GP.252b/c, and GP.60 listed above), variant readings for 32 General Prologue
   units, and passage validation by five separate criteria with no combined score
   (`chaucer.apparatus`, `chaucer.variants`, `chaucer.validation`).
 - Hengwrt / Ellesmere collation of the General Prologue: 115 units on 108 lines
