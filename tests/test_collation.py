@@ -315,6 +315,16 @@ def test_select_filters_and_rejects_unknowns(report):
         c.select(report, "GP.9999")
 
 
+def test_filtered_report_recalculates_corpus_agreement(report):
+    selected = c.filtered(report, c.select(report, kind="line"))
+    assert selected["summary"]["corpus_agrees"] == {"E": 2, "Hg": 2, "neither": 0}
+    assert selected["summary"]["E"] == sum(bool(line["E"]) for line in selected["lines"])
+    assert selected["summary"]["Hg"] == sum(bool(line["Hg"]) for line in selected["lines"])
+    empty = c.filtered(report, [])
+    assert empty["summary"]["corpus_agrees"] == {"E": 0, "Hg": 0, "neither": 0}
+    assert empty["summary"]["E"] == empty["summary"]["Hg"] == 0
+
+
 # --- the reader's variants view -------------------------------------------------------------
 
 

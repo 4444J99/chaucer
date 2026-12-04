@@ -15,7 +15,6 @@
         "FranT.732",
         "FranT.743",
         "FranT.746",
-        "FranT.748",
         "FranT.750",
         "FranT.755",
         "FranT.762",
@@ -63,6 +62,7 @@
         "FranT.1233",
         "FranT.1265",
         "FranT.1266",
+        "FranT.1271",
         "FranT.1287",
         "FranT.1331",
         "FranT.1343",
@@ -271,7 +271,7 @@
       ]
     },
     "lexicon": {
-      "count": 74,
+      "count": 73,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -324,7 +324,6 @@
         "FranT.1241",
         "FranT.1264",
         "FranT.1268",
-        "FranT.1271",
         "FranT.1272",
         "FranT.1278",
         "FranT.1282",
@@ -1404,33 +1403,11 @@
       "text": "Ne sholde up-on him take no maistrye"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'Ialousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'Ialousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "Ialousye",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.748",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Agayn hir wil, ne kythe hir Ialousye,"
     },
     {
@@ -9584,24 +9561,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Iapes': Skeat's initial I for J is read by the rules as a vowel syllable",
           "syncopate an unstressed syllable of 'maken'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iapes': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iapes",
-            "word_index": 3
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -9615,10 +9581,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "FranT.1271",
-      "syllables": 13,
+      "syllables": 12,
       "text": "To maken his Iapes and his wrecchednesse"
     },
     {
@@ -14913,13 +14879,13 @@
       "total": 20
     },
     {
-      "failed": 296,
+      "failed": 295,
       "first": "FranT.729",
       "form": "heroic_couplet",
       "last": "FranT.1624",
       "part": "FranT",
-      "pass_rate": 0.6696,
-      "passed": 600,
+      "pass_rate": 0.6708,
+      "passed": 601,
       "total": 896
     }
   ],
@@ -14929,13 +14895,13 @@
     "sha256": "e24a84ac87f01077faacb88660f1a99ca1fddf83274b95f2ba462946d8b3834c"
   },
   "summary": {
-    "failed": 311,
-    "failed_excluding_recognised": 311,
-    "pass_rate": 0.6733,
-    "passed": 641,
+    "failed": 310,
+    "failed_excluding_recognised": 310,
+    "pass_rate": 0.6744,
+    "passed": 642,
     "recognised": 0,
     "total": 952,
-    "valid": 641,
-    "valid_rate": 0.6733
+    "valid": 642,
+    "valid_rate": 0.6744
   }
 }

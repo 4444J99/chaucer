@@ -21,11 +21,12 @@
       ]
     },
     "final_e": {
-      "count": 10,
+      "count": 11,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "CkP.4331",
+        "CkP.4343",
         "CkP.4345",
         "CkP.4350",
         "CkP.4355",
@@ -52,13 +53,11 @@
       ]
     },
     "lexicon": {
-      "count": 7,
+      "count": 5,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "CkP.4326",
-        "CkP.4338",
-        "CkP.4343",
         "CkP.4357",
         "CkT.4370",
         "CkT.4402",
@@ -229,31 +228,11 @@
       "text": "Herde I a miller bettre y-set a-werk."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iape",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "CkP.4338",
-      "syllables": 11,
+      "syllables": 10,
       "text": "He hadde a Iape of malice in the derk."
     },
     {
@@ -291,41 +270,31 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable",
-          "syncopate an unstressed syllable of 'litel'"
+          "leave the final -e of 'Iape' unsounded"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "lexicon",
+            "cause": "final_e",
             "delta": -1,
-            "detail": "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
+            "detail": "leave the final -e of 'Iape' unsounded",
+            "kind": "unsound_final_e",
             "word": "Iape",
             "word_index": 2
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'litel'",
-            "kind": "syncope",
-            "word": "litel",
-            "word_index": 1
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "CkP.4343",
-      "syllables": 12,
+      "syllables": 11,
       "text": "A litel Iape that fil in our citee.'"
     },
     {
@@ -1410,13 +1379,13 @@
   ],
   "parts": [
     {
-      "failed": 14,
+      "failed": 13,
       "first": "CkP.4325",
       "form": "heroic_couplet",
       "last": "CkP.4364",
       "part": "CkP",
-      "pass_rate": 0.65,
-      "passed": 26,
+      "pass_rate": 0.675,
+      "passed": 27,
       "total": 40
     },
     {
@@ -1436,13 +1405,13 @@
     "sha256": "a39164459459723cd77cffdab903e05a7dc3bb4db2e7d9970df5af145fa19062"
   },
   "summary": {
-    "failed": 25,
-    "failed_excluding_recognised": 25,
-    "pass_rate": 0.7449,
-    "passed": 73,
+    "failed": 24,
+    "failed_excluding_recognised": 24,
+    "pass_rate": 0.7551,
+    "passed": 74,
     "recognised": 0,
     "total": 98,
-    "valid": 73,
-    "valid_rate": 0.7449
+    "valid": 74,
+    "valid_rate": 0.7551
   }
 }

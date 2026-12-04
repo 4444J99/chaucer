@@ -103,7 +103,7 @@
       ]
     },
     "lexicon": {
-      "count": 34,
+      "count": 33,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -119,7 +119,6 @@
         "ShipT.1348",
         "ShipT.1349",
         "ShipT.1377",
-        "ShipT.1399",
         "ShipT.1411",
         "ShipT.1415",
         "ShipT.1445",
@@ -2718,31 +2717,11 @@
       "text": "'Now, elles god forbede, sire,' quod she,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iolif': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolif': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolif",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1399",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And forth she gooth, as Iolif as a pye,"
     },
     {
@@ -5898,13 +5877,13 @@
   ],
   "parts": [
     {
-      "failed": 103,
+      "failed": 102,
       "first": "ShipT.1191",
       "form": "heroic_couplet",
       "last": "ShipT.1624",
       "part": "ShipT",
-      "pass_rate": 0.7627,
-      "passed": 331,
+      "pass_rate": 0.765,
+      "passed": 332,
       "total": 434
     }
   ],
@@ -5914,13 +5893,13 @@
     "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
   },
   "summary": {
-    "failed": 103,
-    "failed_excluding_recognised": 103,
-    "pass_rate": 0.7627,
-    "passed": 331,
+    "failed": 102,
+    "failed_excluding_recognised": 102,
+    "pass_rate": 0.765,
+    "passed": 332,
     "recognised": 0,
     "total": 434,
-    "valid": 331,
-    "valid_rate": 0.7627
+    "valid": 332,
+    "valid_rate": 0.765
   }
 }

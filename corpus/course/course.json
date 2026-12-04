@@ -28799,8 +28799,8 @@
     {
      "ref": "GP.680",
      "text": "But hood, for Iolitee, ne wered he noon,",
-     "ipa": "bʊt hoːd fɔr ɪ.ɔ.lɪ.ˈteː neː ˈwɛː.rəd heː noːn",
-     "syllables": 12,
+     "ipa": "bʊt hoːd fɔr dʒɔ.lɪ.ˈteː neː ˈwɛː.rəd heː noːn",
+     "syllables": 11,
      "ok": false,
      "kind": null
     },
@@ -29394,14 +29394,13 @@
      },
      {
       "ref": "GP.680",
-      "syllables": 12,
+      "syllables": 11,
       "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
+       "11 syllables but the last word has no unstressed schwa ending"
       ],
-      "cause": "lexicon",
+      "cause": "elision",
       "recognised": false,
       "evidence": [
-       "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
        "syncopate an unstressed syllable of 'wered'"
       ]
      },
@@ -29599,10 +29598,10 @@
     {
      "ref": "GP.698",
      "text": "Up-on the see, til Iesu Crist him hente.",
-     "ipa": "ʊp ɔn ðə seː tɪl ˈiː.ɛ.zʊ krɪst hɪm ˈhɛn.tə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ʊp ɔn ðə seː tɪl ˈdʒeː.zy krɪst hɪm ˈhɛn.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.699",
@@ -29655,10 +29654,10 @@
     {
      "ref": "GP.705",
      "text": "And thus, with feyned flaterye and Iapes,",
-     "ipa": "and ðʊs wɪθ ˈfɛi.nəd fla.tɛ.ˈriː‿and ˈiː.a.pəs",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and ðʊs wɪθ ˈfɛi.nəd fla.tɛ.ˈriː‿and ˈdʒaː.pəs",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.706",
@@ -30212,9 +30211,9 @@
    },
    "metre": {
     "lines": 26,
-    "passed": 21,
+    "passed": 23,
     "masculine": 7,
-    "feminine": 14,
+    "feminine": 16,
     "final_e": {
      "sounded": 11,
      "elided_vowel": 10,
@@ -30222,18 +30221,6 @@
      "line_end": 16
     },
     "failing": [
-     {
-      "ref": "GP.698",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
-      ]
-     },
      {
       "ref": "GP.703",
       "syllables": 12,
@@ -30244,18 +30231,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'more' unsounded"
-      ]
-     },
-     {
-      "ref": "GP.705",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'flaterye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      },
      {
@@ -30335,9 +30310,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.698 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable.",
-     "ref": "GP.698",
+     "question": "GP.703 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'more' unsounded.",
+     "ref": "GP.703",
      "source": "scansion report (failure causes)"
     }
    ]

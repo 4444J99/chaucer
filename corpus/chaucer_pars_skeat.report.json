@@ -42,12 +42,11 @@
       "refs": []
     },
     "lexicon": {
-      "count": 4,
+      "count": 3,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "ParsP.39",
-        "ParsP.48",
         "ParsP.50",
         "ParsP.51"
       ]
@@ -601,34 +600,11 @@
       "text": "To knitte up al this feeste, and make an ende."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ParsP.48",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And Iesu, for his grace, wit me sende"
     },
     {
@@ -926,13 +902,13 @@
   ],
   "parts": [
     {
-      "failed": 13,
+      "failed": 12,
       "first": "ParsP.1",
       "form": "heroic_couplet",
       "last": "ParsP.74",
       "part": "ParsP",
-      "pass_rate": 0.8243,
-      "passed": 61,
+      "pass_rate": 0.8378,
+      "passed": 62,
       "total": 74
     }
   ],
@@ -960,13 +936,13 @@
     "sha256": "1192011e51948075a185f9bca6805550d220f1b4deeea425ae830d2a63a3feb3"
   },
   "summary": {
-    "failed": 13,
-    "failed_excluding_recognised": 13,
-    "pass_rate": 0.8243,
-    "passed": 61,
+    "failed": 12,
+    "failed_excluding_recognised": 12,
+    "pass_rate": 0.8378,
+    "passed": 62,
     "recognised": 0,
     "total": 74,
-    "valid": 61,
-    "valid_rate": 0.8243
+    "valid": 62,
+    "valid_rate": 0.8378
   }
 }

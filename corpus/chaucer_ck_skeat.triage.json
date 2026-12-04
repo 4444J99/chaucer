@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 25,
-    "passed": 73,
+    "failed": 24,
+    "passed": 74,
     "total": 98
   },
   "candidates": [
@@ -34,6 +34,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "CkP.4343",
+        "CkT.4365"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "citee"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "CkP.4331",
         "CkT.4375"
       ],
@@ -41,28 +53,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "every"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "CkT.4365"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "citee"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "CkP.4338"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iape"
     },
     {
       "broken": 0,
@@ -277,6 +267,17 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "CkP.4343"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "iape"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "CkP.4346"
       ],
       "gain": 1,
@@ -288,23 +289,23 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "CkP.4343"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "litel"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "CkP.4345"
       ],
       "gain": 1,
       "in_failing_lines": 1,
       "variant": "no_final_e",
       "word": "loke"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "CkP.4338"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "malice"
     },
     {
       "broken": 0,
@@ -450,7 +451,7 @@
       "word": "servaunt"
     }
   ],
-  "candidates_considered": 75,
+  "candidates_considered": 72,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ck_skeat.txt"

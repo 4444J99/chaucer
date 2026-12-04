@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 165,
-    "passed": 465,
+    "failed": 162,
+    "passed": 468,
     "total": 630
   },
   "candidates": [
@@ -246,18 +246,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "SumT.1821",
-        "SumT.1904"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iesu"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "SumT.2204",
         "SumT.2210"
       ],
@@ -428,18 +416,6 @@
       "word": "grete"
     },
     {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "SumT.1904",
-        "SumT.1999"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "holy"
-    },
-    {
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
@@ -493,9 +469,31 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "peny"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SumT.1938"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "therfore"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SumT.1938"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "therfore"
     }
   ],
-  "candidates_considered": 384,
+  "candidates_considered": 376,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sum_skeat.txt"

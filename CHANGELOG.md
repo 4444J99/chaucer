@@ -14,6 +14,9 @@ reconstruction.
 
 ### Added
 
+- A Man of Law's Tale lexicon pass: fifteen cited entries for Skeat's I-for-J spellings (Ianuarie,
+  Iesu, Iape, Iolitee, Iulius and others) each breaking no passing line; the Man of Law's report
+  passes 862 of 1,190 lines (it was 855), and every other text's report and page regenerates.
 - The release-check virtual environment is excluded from source distributions, so a worktree-local
   `.venv-rel` cannot add absolute interpreter links that make a fresh sdist unsafe to extract.
 - The tale-order integrity checks now verify all 24 recorded link-passage references against
