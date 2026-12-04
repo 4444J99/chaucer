@@ -14,10 +14,10 @@ reconstruction.
 
 ### Added
 
-- A Monk's Prologue and Tale lexicon pass (#166): sixteen entries (*lief*, *bodies*, *guerdon*,
+- A Monk's Prologue and Tale lexicon pass (#166): fifteen entries (*lief*, *bodies*, *guerdon*,
   *thorient*, *Iuppiter*, *Centauros*, *Arpies* and others) giving the syllable count of forms whose
   vowel pairs the rules split, each breaking no passing line in any of the 27 texts; the Monk's
-  report passes 708 of 878 lines (it was 691), its lexicon failures fall from 53 to 30, and 30
+  report passes 707 of 878 lines (it was 691), its lexicon failures fall from 49 to 30, and 29
   lines across the corpus are mended. Forms at the end of a verse line and forms whose count varies
   stay listed. Every other artefact regenerates.
 - A Knight's Tale second lexicon pass: 35 entries for forms whose vowel pairs the rules split

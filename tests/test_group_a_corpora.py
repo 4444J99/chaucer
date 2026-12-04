@@ -289,7 +289,7 @@ def test_pass_rates_per_text():
         "chaucer-pri-skeat": (213, 256),
         "chaucer-th-skeat": (191, 228),
         "chaucer-mel-skeat": (42, 48),
-        "chaucer-mk-skeat": (708, 878),
+        "chaucer-mk-skeat": (707, 878),
         "chaucer-npt-skeat": (502, 696),
         "chaucer-sn-skeat": (409, 553),
         "chaucer-cy-skeat": (709, 928),
@@ -370,7 +370,7 @@ PARTS = {
     "chaucer_mel_skeat": {"MelP": ("heroic_couplet", 42, 48)},
     "chaucer_mk_skeat": {
         "MkP": ("heroic_couplet", 81, 102),
-        "MkT": ("monk_stanza", 627, 776, 97, 20),
+        "MkT": ("monk_stanza", 626, 776, 97, 20),
     },
     "chaucer_npt_skeat": {
         "NPP": ("heroic_couplet", 35, 54),

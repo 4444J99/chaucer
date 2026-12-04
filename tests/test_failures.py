@@ -452,11 +452,11 @@ EXPECTED_COUNTS = {
     },
     "mk": {
         "broken_backed": 0,
-        "elision": 67,
-        "final_e": 65,
+        "elision": 66,
+        "final_e": 66,
         "headless": 0,
         "irregular": 8,
-        "lexicon": 30,
+        "lexicon": 31,
         "variant": 0,
     },
     "npt": {

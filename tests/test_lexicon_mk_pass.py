@@ -33,7 +33,6 @@ ENTRIES = {
     "leouns": (1, False),
     "odenake": (3, False),
     "ioyned": (2, False),
-    "eliachim": (3, False),
     "guerdon": (2, False),
     "thorient": (2, False),
     "estaatly": (3, False),
@@ -126,10 +125,18 @@ def test_all_entries_together_break_nothing(monkeypatch):
     without = _passing(lines)
     assert without <= with_entries
     fixed = with_entries - without
-    assert len(fixed) == 30
-    assert len({r for r in fixed if r.startswith(("MkP.", "MkT."))}) == 17
+    assert len(fixed) == 29
+    assert len({r for r in fixed if r.startswith(("MkP.", "MkT."))}) == 16
 
 
 def test_monks_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_mk_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (708, 878)
+    assert (summary["passed"], summary["total"]) == (707, 878)
+
+
+@pytest.mark.parametrize("word", sorted(ENTRIES))
+def test_entry_ipa_has_the_declared_number_of_syllables(word):
+    core, final_e = ENTRIES[word]
+    entry = lex.DEFAULT_LEXICON[word]
+    assert entry.ipa is not None
+    assert entry.ipa.count(".") + 1 == core + int(final_e)

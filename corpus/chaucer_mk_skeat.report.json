@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 67,
+      "count": 66,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -43,7 +43,6 @@
         "MkT.3455",
         "MkT.3457",
         "MkT.3475",
-        "MkT.3485",
         "MkT.3498",
         "MkT.3504",
         "MkT.3509",
@@ -81,7 +80,7 @@
       ]
     },
     "final_e": {
-      "count": 65,
+      "count": 66,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -116,6 +115,7 @@
         "MkT.3446",
         "MkT.3450",
         "MkT.3480",
+        "MkT.3485",
         "MkT.3486",
         "MkT.3554",
         "MkT.3566",
@@ -174,7 +174,7 @@
       ]
     },
     "lexicon": {
-      "count": 30,
+      "count": 31,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -202,6 +202,7 @@
         "MkT.3656",
         "MkT.3742",
         "MkT.3745",
+        "MkT.3756",
         "MkT.3782",
         "MkT.3787",
         "MkT.3811",
@@ -6150,21 +6151,21 @@
     {
       "cause": {
         "alternatives": [
-          "final_e"
+          "elision"
         ],
-        "cause": "elision",
+        "cause": "final_e",
         "evidence": [
-          "elide the vowel of 'Odenake' before the next word's vowel or weak h"
+          "leave the final -e of 'hadde' unsounded"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "elision",
+            "cause": "final_e",
             "delta": -1,
-            "detail": "elide the vowel of 'Odenake' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Odenake",
-            "word_index": 4
+            "detail": "leave the final -e of 'hadde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hadde",
+            "word_index": 5
           }
         ]
       },
@@ -10189,14 +10190,34 @@
       "text": "Save in Bethulia, a strong citee,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'Eliachim': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Eliachim': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "Eliachim",
+            "word_index": 1
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "MkT.3756",
       "stanza": 72,
       "stanza_line": 8,
-      "syllables": 11,
+      "syllables": 12,
       "text": "Wher Eliachim a prest was of that place."
     },
     {
@@ -13189,13 +13210,13 @@
       "total": 102
     },
     {
-      "failed": 149,
+      "failed": 150,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.808,
-      "passed": 627,
+      "pass_rate": 0.8067,
+      "passed": 626,
       "stanzas": 97,
       "stanzas_all_pass": 20,
       "total": 776
@@ -13207,13 +13228,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 170,
-    "failed_excluding_recognised": 170,
-    "pass_rate": 0.8064,
-    "passed": 708,
+    "failed": 171,
+    "failed_excluding_recognised": 171,
+    "pass_rate": 0.8052,
+    "passed": 707,
     "recognised": 0,
     "total": 878,
-    "valid": 708,
-    "valid_rate": 0.8064
+    "valid": 707,
+    "valid_rate": 0.8052
   }
 }

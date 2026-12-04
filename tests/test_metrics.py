@@ -96,7 +96,7 @@ def test_corpus_figures(built):
     assert (c["verse_lines"], c["rhyme_pairs"]) == (17397, 9031)
     values = {k: c["metrics"][k]["value"] for k in metrics.KEYS}
     assert values == {
-        "regular": 0.7582,
+        "regular": 0.7581,
         "headless": 0.0006,
         "broken_backed": 0.0003,
         "feminine": 0.5581,
