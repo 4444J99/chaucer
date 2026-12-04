@@ -14,6 +14,12 @@ reconstruction.
 
 ### Added
 
+- A Nun's Priest's Prologue, Tale and Epilogue lexicon pass (#167): seven entries (*dyete*,
+  *merier*, *Iust*, *casuelly*, *signified*, *Scariot*, *Iangleth*) giving the syllable count of
+  forms the rules misread, each breaking no passing line in any of the 27 texts; the Nun's Priest's
+  report passes 511 of 696 lines (it was 502) and its lexicon failures fall from 44 to 36. Forms
+  at the end of a verse line and forms whose count varies stay listed. Every other artefact
+  regenerates.
 - A Monk's Prologue and Tale lexicon pass (#166): fifteen entries (*lief*, *bodies*, *guerdon*,
   *thorient*, *Iuppiter*, *Centauros*, *Arpies* and others) giving the syllable count of forms whose
   vowel pairs the rules split, each breaking no passing line in any of the 27 texts; the Monk's

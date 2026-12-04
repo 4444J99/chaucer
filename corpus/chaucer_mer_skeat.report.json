@@ -304,7 +304,7 @@
       ]
     },
     "lexicon": {
-      "count": 57,
+      "count": 56,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -362,7 +362,6 @@
         "MerT.2250",
         "MerT.2281",
         "MerT.2307",
-        "MerT.2322",
         "MerT.2336",
         "MerT.2369"
       ]
@@ -15449,33 +15448,11 @@
       "text": "That in the gardin with his faire May"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'merier': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'merier': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "merier",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.2322",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Singeth, ful merier than the papeiay,"
     },
     {
@@ -17248,13 +17225,13 @@
       "total": 32
     },
     {
-      "failed": 313,
+      "failed": 312,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.7334,
-      "passed": 861,
+      "pass_rate": 0.7342,
+      "passed": 862,
       "total": 1174
     },
     {
@@ -17274,13 +17251,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 325,
-    "failed_excluding_recognised": 322,
-    "pass_rate": 0.7353,
-    "passed": 903,
+    "failed": 324,
+    "failed_excluding_recognised": 321,
+    "pass_rate": 0.7362,
+    "passed": 904,
     "recognised": 3,
     "total": 1228,
-    "valid": 906,
-    "valid_rate": 0.7378
+    "valid": 907,
+    "valid_rate": 0.7386
   }
 }

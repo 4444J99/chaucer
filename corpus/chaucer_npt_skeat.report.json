@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 62,
+      "count": 61,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -18,7 +18,6 @@
         "NPP.4007",
         "NPT.4023",
         "NPT.4024",
-        "NPT.4026",
         "NPT.4041",
         "NPT.4043",
         "NPT.4050",
@@ -184,7 +183,7 @@
       ]
     },
     "lexicon": {
-      "count": 44,
+      "count": 36,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -194,7 +193,6 @@
         "NPP.4002",
         "NPP.4010",
         "NPT.4016",
-        "NPT.4028",
         "NPT.4045",
         "NPT.4060",
         "NPT.4078",
@@ -204,15 +202,11 @@
         "NPT.4149",
         "NPT.4155",
         "NPT.4170",
-        "NPT.4240",
-        "NPT.4244",
         "NPT.4256",
-        "NPT.4291",
         "NPT.4295",
         "NPT.4301",
         "NPT.4302",
         "NPT.4312",
-        "NPT.4330",
         "NPT.4348",
         "NPT.4353",
         "NPT.4354",
@@ -221,8 +215,6 @@
         "NPT.4367",
         "NPT.4390",
         "NPT.4395",
-        "NPT.4417",
-        "NPT.4460",
         "NPT.4484",
         "NPT.4496",
         "NPT.4546",
@@ -230,8 +222,7 @@
         "NPT.4552",
         "NPT.4553",
         "NPT.4568",
-        "NPT.4584",
-        "NPT.4625"
+        "NPT.4584"
       ]
     },
     "variant": {
@@ -1334,34 +1325,11 @@
       "text": "No deyntee morsel passed thurgh hir throte;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4026",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Hir dyete was accordant to hir cote."
     },
     {
@@ -1373,33 +1341,11 @@
       "text": "Repleccioun ne made hir never syk;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'dyete': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'dyete': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "dyete",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4028",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Attempree dyete was al hir phisyk,"
     },
     {
@@ -1500,13 +1446,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
+        "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'mery' before the next word's vowel or weak h",
-          "'merier': the rules split a vowel sequence into two syllables"
+          "elide the vowel of 'mery' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -1517,24 +1460,16 @@
             "kind": "hiatus",
             "word": "mery",
             "word_index": 6
-          },
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'merier': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "merier",
-            "word_index": 3
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "NPT.4041",
-      "syllables": 12,
+      "syllables": 11,
       "text": "His vois was merier than the mery orgon"
     },
     {
@@ -4343,31 +4278,11 @@
       "text": "The dede man, that mordred was al newe."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iust': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iust': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iust",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4240",
-      "syllables": 12,
+      "syllables": 11,
       "text": "O blisful god, that art so Iust and trewe!"
     },
     {
@@ -4395,31 +4310,11 @@
       "text": "Mordre is so wlatsom and abhominable"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iust': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iust': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iust",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4244",
-      "syllables": 12,
+      "syllables": 11,
       "text": "To god, that is so Iust and resonable,"
     },
     {
@@ -5045,34 +4940,11 @@
       "text": "Noot I nat why, ne what mischaunce it eyled,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'casuelly': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'casuelly': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "casuelly",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4291",
-      "syllables": 12,
+      "syllables": 11,
       "text": "But casuelly the shippes botme rente,"
     },
     {
@@ -5570,33 +5442,11 @@
       "text": "Mette he nat that he sat upon a tree,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'signified': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'signified': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "signified",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4330",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Which signified he sholde anhanged be?"
     },
     {
@@ -6726,33 +6576,11 @@
       "text": "O false mordrer, lurking in thy den!"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Scariot': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Scariot': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Scariot",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4417",
-      "syllables": 11,
+      "syllables": 10,
       "text": "O newe Scariot, newe Genilon!"
     },
     {
@@ -7236,33 +7064,11 @@
       "text": "Agayn the sonne; and Chauntecleer so free"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'merier': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'merier': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "merier",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4460",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Song merier than the mermayde in the see;"
     },
     {
@@ -9611,34 +9417,11 @@
       "text": "That is so undiscreet of governaunce,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iangleth': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iangleth': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iangleth",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4625",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That Iangleth whan he sholde holde his pees.'"
     },
     {
@@ -9972,13 +9755,13 @@
       "total": 54
     },
     {
-      "failed": 172,
+      "failed": 163,
       "first": "NPT.4011",
       "form": "heroic_couplet",
       "last": "NPT.4636",
       "part": "NPT",
-      "pass_rate": 0.7252,
-      "passed": 454,
+      "pass_rate": 0.7396,
+      "passed": 463,
       "total": 626
     },
     {
@@ -9998,13 +9781,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 194,
-    "failed_excluding_recognised": 194,
-    "pass_rate": 0.7213,
-    "passed": 502,
+    "failed": 185,
+    "failed_excluding_recognised": 185,
+    "pass_rate": 0.7342,
+    "passed": 511,
     "recognised": 0,
     "total": 696,
-    "valid": 502,
-    "valid_rate": 0.7213
+    "valid": 511,
+    "valid_rate": 0.7342
   }
 }

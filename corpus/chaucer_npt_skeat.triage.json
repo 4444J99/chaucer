@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 194,
-    "passed": 502,
+    "failed": 185,
+    "passed": 511,
     "total": 696
   },
   "candidates": [
@@ -185,6 +185,21 @@
       "broken": 2,
       "fixed": 5,
       "fixed_refs": [
+        "NPP.4005",
+        "NPP.4007",
+        "NPT.4041",
+        "NPT.4261",
+        "NPT.4449"
+      ],
+      "gain": 3,
+      "in_failing_lines": 7,
+      "variant": "syncope",
+      "word": "mery"
+    },
+    {
+      "broken": 2,
+      "fixed": 5,
+      "fixed_refs": [
         "NPT.4024",
         "NPT.4346",
         "NPT.4471",
@@ -247,20 +262,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "another"
-    },
-    {
-      "broken": 2,
-      "fixed": 4,
-      "fixed_refs": [
-        "NPP.4005",
-        "NPP.4007",
-        "NPT.4261",
-        "NPT.4449"
-      ],
-      "gain": 2,
-      "in_failing_lines": 7,
-      "variant": "syncope",
-      "word": "mery"
     },
     {
       "broken": 0,
@@ -339,18 +340,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "NPT.4240",
-        "NPT.4387"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "blisful"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "NPT.4119",
         "NPT.4124"
       ],
@@ -375,30 +364,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "NPT.4026",
-        "NPT.4028"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "dyete"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "NPT.4026",
-        "NPT.4028"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "dyete"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "NPT.4388",
         "NPT.4482"
       ],
@@ -418,18 +383,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "iohn"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "NPT.4240",
-        "NPT.4244"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iust"
     },
     {
       "broken": 0,
@@ -526,9 +479,59 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "streyneth"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "NPT.4113",
+        "NPT.4281"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "swevenes"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "NPT.4137",
+        "NPT.4260"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "tarie"
+    },
+    {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
+        "NPP.3959",
+        "NPT.4483",
+        "NPT.4535"
+      ],
+      "gain": 1,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "more"
+    },
+    {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
+        "NPT.4235",
+        "NPT.4474",
+        "NPT.4515"
+      ],
+      "gain": 1,
+      "in_failing_lines": 4,
+      "variant": "syncope",
+      "word": "allas"
     }
   ],
-  "candidates_considered": 462,
+  "candidates_considered": 439,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_npt_skeat.txt"
