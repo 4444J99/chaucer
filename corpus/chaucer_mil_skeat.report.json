@@ -156,7 +156,7 @@
       ]
     },
     "lexicon": {
-      "count": 30,
+      "count": 28,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -176,8 +176,6 @@
         "MilT.3467",
         "MilT.3487",
         "MilT.3492",
-        "MilT.3501",
-        "MilT.3510",
         "MilT.3526",
         "MilT.3577",
         "MilT.3582",
@@ -5013,33 +5011,11 @@
       "text": "And doun the carpenter by him he sette."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3501",
-      "syllables": 12,
+      "syllables": 11,
       "text": "He seyde, 'Iohn, myn hoste lief and dere,"
     },
     {
@@ -5147,31 +5123,11 @@
       "text": "Quod tho this sely man, 'I nam no labbe,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3510",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ne, though I seye, I nam nat lief to gabbe."
     },
     {
@@ -9410,13 +9366,13 @@
       "total": 78
     },
     {
-      "failed": 137,
+      "failed": 135,
       "first": "MilT.3187",
       "form": "heroic_couplet",
       "last": "MilT.3854",
       "part": "MilT",
-      "pass_rate": 0.7949,
-      "passed": 531,
+      "pass_rate": 0.7979,
+      "passed": 533,
       "total": 668
     }
   ],
@@ -9426,13 +9382,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 152,
-    "failed_excluding_recognised": 152,
-    "pass_rate": 0.7962,
-    "passed": 594,
+    "failed": 150,
+    "failed_excluding_recognised": 150,
+    "pass_rate": 0.7989,
+    "passed": 596,
     "recognised": 0,
     "total": 746,
-    "valid": 594,
-    "valid_rate": 0.7962
+    "valid": 596,
+    "valid_rate": 0.7989
   }
 }

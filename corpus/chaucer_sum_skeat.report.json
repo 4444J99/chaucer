@@ -60,7 +60,7 @@
       ]
     },
     "final_e": {
-      "count": 87,
+      "count": 88,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -94,6 +94,7 @@
         "SumT.1852",
         "SumT.1867",
         "SumT.1871",
+        "SumT.1878",
         "SumT.1902",
         "SumT.1903",
         "SumT.1910",
@@ -175,7 +176,7 @@
       ]
     },
     "lexicon": {
-      "count": 22,
+      "count": 21,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -183,7 +184,6 @@
         "SumT.1785",
         "SumT.1800",
         "SumT.1862",
-        "SumT.1878",
         "SumT.1890",
         "SumT.1894",
         "SumT.1917",
@@ -3086,24 +3086,14 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'guerdon': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'diverse' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'guerdon': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "guerdon",
-            "word_index": 2
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -3117,10 +3107,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "SumT.1878",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And diverse guerdon hadden they ther-by."
     },
     {

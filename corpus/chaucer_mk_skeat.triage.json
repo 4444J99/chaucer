@@ -1,22 +1,22 @@
 {
   "baseline": {
-    "failed": 187,
-    "passed": 691,
+    "failed": 171,
+    "passed": 707,
     "total": 878
   },
   "candidates": [
     {
       "broken": 0,
-      "fixed": 7,
+      "fixed": 8,
       "fixed_refs": [
+        "MkP.3084",
         "MkT.3244",
         "MkT.3309",
         "MkT.3335",
-        "MkT.3443",
-        "MkT.3465"
+        "MkT.3443"
       ],
-      "gain": 7,
-      "in_failing_lines": 13,
+      "gain": 8,
+      "in_failing_lines": 12,
       "variant": "no_final_e",
       "word": "hadde"
     },
@@ -147,32 +147,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "save"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "MkT.3871",
-        "MkT.3875",
-        "MkT.3883"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "thorient"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "MkT.3783",
-        "MkT.3786",
-        "MkT.3820"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "unto"
     },
     {
       "broken": 0,
@@ -386,6 +360,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "MkT.3783",
+        "MkT.3786"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "unto"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "MkT.3358",
         "MkT.3637"
       ],
@@ -489,18 +475,6 @@
       "word": "brende"
     },
     {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "MkT.3290",
-        "MkT.3604"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "briddes"
-    },
-    {
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
@@ -510,9 +484,32 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "capitolie"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "MkT.3627",
+        "MkT.3637"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "hunger"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MkT.3783"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "iewes"
     }
   ],
-  "candidates_considered": 457,
+  "candidates_considered": 418,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mk_skeat.txt"

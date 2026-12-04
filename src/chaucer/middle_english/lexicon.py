@@ -329,6 +329,41 @@ DEFAULT_LEXICON: Lexicon = {
     "suyte": LexEntry(core=1, final_e=True),
     "foryeten": LexEntry(core=3, final_e=False),
     "foryet": LexEntry(core=2, final_e=False),
+    # Monk's Prologue and Tale lexicon pass (#166). Each entry below sets the syllable count
+    # (``core`` and ``final_e``) of a form Skeat prints in the Monk's Prologue or Tale whose vowel
+    # pair the rules split, whose I-for-J spelling they read as a vowel, or whose proper name has
+    # a count the rules cannot see. The count is the one that makes the printed verse lines in
+    # which the form stands scan; the evidence is Skeat's printed lines in the committed corpus
+    # (Skeat vol. 5, Monk's Tale, B. 3079-3942). Each entry was checked against every verse line
+    # of all 27 committed texts and breaks no line that passed without it.
+    # Skeat's notes were not checked for these forms; the entries rest on the printed lines alone
+    # (README, "Verification status"). Each entry also carries an IPA reading with the declared
+    # number of syllables, so that the spoken form agrees with the count (the Codex review of
+    # #175): it is the rules' transcription with the syllables merged to the counted number, and
+    # it was not checked against a pronouncing source.
+    #
+    # Not entered: a form that stands at the end of a verse line (precious, champioun, glorious,
+    # Nabugodonosor, Ierusalem, elaat, dominacioun, Darius, maried, taried, corageous,
+    # subieccioun, presumpcioun, cruelly, science, fantasyes, meschief), because a count-only
+    # entry gives the rhyme pronunciation correction no reading (the #165 review); and forms
+    # whose count varies or that need a final -e decision the printed line cannot settle
+    # (Iohn, Religious, Iuge, Ioye, Iewes, Pompeius, Thymalaoe, twyes, Eliachim). They stay
+    # listed as lexicon failures.
+    "lief": LexEntry(ipa="ˈliːf", core=1, final_e=False),
+    "tragedies": LexEntry(ipa="tra.dʒɛ.ˈdiːs", core=3, final_e=False),
+    "iudicum": LexEntry(ipa="ˈjuː.dɪ.kʊm", core=3, final_e=False),
+    "bodies": LexEntry(ipa="ˈbɔ.dɪs", core=2, final_e=False),
+    "centauros": LexEntry(ipa="sɛn.ˈtaurs", core=2, final_e=False),
+    "arpies": LexEntry(ipa="ar.ˈpiːs", core=2, final_e=False),
+    "reaume": LexEntry(ipa="ˈrɛː.mə", core=1, final_e=True),
+    "heriest": LexEntry(ipa="ˈhɛː.rɪst", core=2, final_e=False),
+    "leouns": LexEntry(ipa="ˈlɛuns", core=1, final_e=False),
+    "odenake": LexEntry(ipa="ˈɔː.dɛ.nak", core=3, final_e=False),
+    "ioyned": LexEntry(ipa="ˈjɔi.nəd", core=2, final_e=False),
+    "guerdon": LexEntry(ipa="ˈgɛr.dɔn", core=2, final_e=False),
+    "thorient": LexEntry(ipa="θɔ.ˈrjɛnt", core=2, final_e=False),
+    "estaatly": LexEntry(ipa="ɛ.ˈstaːt.lɪ", core=3, final_e=False),
+    "iuppiter": LexEntry(ipa="ˈjuː.pɪ.tər", core=3, final_e=False),
 }
 
 

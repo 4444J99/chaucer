@@ -203,7 +203,7 @@
       ]
     },
     "lexicon": {
-      "count": 35,
+      "count": 33,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -217,7 +217,6 @@
         "ClT.439",
         "ClT.462",
         "ClT.472",
-        "ClT.479",
         "ClT.495",
         "ClT.540",
         "ClT.563",
@@ -229,7 +228,6 @@
         "ClT.783",
         "ClT.831",
         "ClT.869",
-        "ClT.883",
         "ClT.917",
         "ClT.927",
         "ClT.932",
@@ -7323,34 +7321,14 @@
       "text": "In-to this hous, it is nat longe ago,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 7
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.479",
       "stanza": 61,
       "stanza_line": 3,
-      "syllables": 12,
+      "syllables": 11,
       "text": "And though to me that ye be lief and dere,"
     },
     {
@@ -13107,34 +13085,14 @@
       "text": "I was your wyf, thogh I unworthy were."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'guerdon': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'guerdon': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "guerdon",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.883",
       "stanza": 119,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Wherfor, in guerdon of my maydenhede,"
     },
     {
@@ -17804,15 +17762,15 @@
       "total": 56
     },
     {
-      "failed": 192,
+      "failed": 190,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8286,
-      "passed": 928,
+      "pass_rate": 0.8304,
+      "passed": 930,
       "stanzas": 160,
-      "stanzas_all_pass": 40,
+      "stanzas_all_pass": 41,
       "total": 1120
     },
     {
@@ -17834,13 +17792,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 203,
-    "failed_excluding_recognised": 202,
-    "pass_rate": 0.8325,
-    "passed": 1009,
+    "failed": 201,
+    "failed_excluding_recognised": 200,
+    "pass_rate": 0.8342,
+    "passed": 1011,
     "recognised": 1,
     "total": 1212,
-    "valid": 1010,
-    "valid_rate": 0.8333
+    "valid": 1012,
+    "valid_rate": 0.835
   }
 }

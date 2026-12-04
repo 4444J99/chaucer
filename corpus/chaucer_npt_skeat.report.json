@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 61,
+      "count": 62,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -23,6 +23,7 @@
         "NPT.4043",
         "NPT.4050",
         "NPT.4051",
+        "NPT.4069",
         "NPT.4091",
         "NPT.4094",
         "NPT.4124",
@@ -183,7 +184,7 @@
       ]
     },
     "lexicon": {
-      "count": 45,
+      "count": 44,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -196,7 +197,6 @@
         "NPT.4028",
         "NPT.4045",
         "NPT.4060",
-        "NPT.4069",
         "NPT.4078",
         "NPT.4113",
         "NPT.4117",
@@ -2071,24 +2071,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables",
           "syncopate an unstressed syllable of 'faren'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 4
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -2102,10 +2091,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "NPT.4069",
-      "syllables": 13,
+      "syllables": 12,
       "text": "In swete accord, 'my lief is faren in londe.'"
     },
     {

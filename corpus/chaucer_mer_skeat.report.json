@@ -117,7 +117,7 @@
       ]
     },
     "final_e": {
-      "count": 154,
+      "count": 155,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -268,6 +268,7 @@
         "MerT.2387",
         "MerT.2388",
         "MerT.2390",
+        "MerT.2391",
         "MerT.2396",
         "MerT.2407",
         "MerE.2420",
@@ -303,7 +304,7 @@
       ]
     },
     "lexicon": {
-      "count": 60,
+      "count": 57,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -340,7 +341,6 @@
         "MerT.1899",
         "MerT.1902",
         "MerT.1955",
-        "MerT.1961",
         "MerT.1962",
         "MerT.1969",
         "MerT.2025",
@@ -360,13 +360,11 @@
         "MerT.2238",
         "MerT.2243",
         "MerT.2250",
-        "MerT.2253",
         "MerT.2281",
         "MerT.2307",
         "MerT.2322",
         "MerT.2336",
-        "MerT.2369",
-        "MerT.2391"
+        "MerT.2369"
       ]
     },
     "variant": {
@@ -10476,33 +10474,11 @@
       "text": "And seyde, hir clothes dide him encombraunce,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1961",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And she obeyeth, be hir lief or looth."
     },
     {
@@ -14511,33 +14487,11 @@
       "text": "A wilde fyr and corrupt pestilence"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'bodies': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'bodies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "bodies",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.2253",
-      "syllables": 11,
+      "syllables": 10,
       "text": "So falle up-on your bodies yet to-night!"
     },
     {
@@ -16570,24 +16524,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'have' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 3
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -16601,10 +16544,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "MerT.2391",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Com doun, my lief, and if I have missayd,"
     },
     {
@@ -17305,13 +17248,13 @@
       "total": 32
     },
     {
-      "failed": 315,
+      "failed": 313,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.7317,
-      "passed": 859,
+      "pass_rate": 0.7334,
+      "passed": 861,
       "total": 1174
     },
     {
@@ -17331,13 +17274,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 327,
-    "failed_excluding_recognised": 324,
-    "pass_rate": 0.7337,
-    "passed": 901,
+    "failed": 325,
+    "failed_excluding_recognised": 322,
+    "pass_rate": 0.7353,
+    "passed": 903,
     "recognised": 3,
     "total": 1228,
-    "valid": 904,
-    "valid_rate": 0.7362
+    "valid": 906,
+    "valid_rate": 0.7378
   }
 }

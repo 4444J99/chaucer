@@ -103,7 +103,7 @@
       ]
     },
     "lexicon": {
-      "count": 32,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -113,11 +113,9 @@
         "ShipT.1258",
         "ShipT.1279",
         "ShipT.1288",
-        "ShipT.1322",
         "ShipT.1343",
         "ShipT.1346",
         "ShipT.1348",
-        "ShipT.1349",
         "ShipT.1377",
         "ShipT.1411",
         "ShipT.1415",
@@ -1663,33 +1661,11 @@
       "text": "For on my porthors here I make an ooth,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1322",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That never in my lyf, for lief ne looth,"
     },
     {
@@ -2074,31 +2050,11 @@
       "text": "'My dere love,' quod she, 'o my daun Iohn,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1349",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ful lief were me this conseil for to hyde,"
     },
     {
@@ -5856,13 +5812,13 @@
   ],
   "parts": [
     {
-      "failed": 101,
+      "failed": 99,
       "first": "ShipT.1191",
       "form": "heroic_couplet",
       "last": "ShipT.1624",
       "part": "ShipT",
-      "pass_rate": 0.7673,
-      "passed": 333,
+      "pass_rate": 0.7719,
+      "passed": 335,
       "total": 434
     }
   ],
@@ -5872,13 +5828,13 @@
     "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
   },
   "summary": {
-    "failed": 101,
-    "failed_excluding_recognised": 101,
-    "pass_rate": 0.7673,
-    "passed": 333,
+    "failed": 99,
+    "failed_excluding_recognised": 99,
+    "pass_rate": 0.7719,
+    "passed": 335,
     "recognised": 0,
     "total": 434,
-    "valid": 333,
-    "valid_rate": 0.7673
+    "valid": 335,
+    "valid_rate": 0.7719
   }
 }

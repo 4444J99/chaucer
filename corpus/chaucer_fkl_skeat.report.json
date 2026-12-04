@@ -96,7 +96,7 @@
       ]
     },
     "final_e": {
-      "count": 146,
+      "count": 147,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -188,6 +188,7 @@
         "FranT.1217",
         "FranT.1218",
         "FranT.1219",
+        "FranT.1220",
         "FranT.1224",
         "FranT.1225",
         "FranT.1230",
@@ -271,7 +272,7 @@
       ]
     },
     "lexicon": {
-      "count": 73,
+      "count": 70,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -285,7 +286,6 @@
         "FranT.810",
         "FranT.815",
         "FranT.869",
-        "FranT.877",
         "FranT.881",
         "FranT.889",
         "FranT.909",
@@ -294,7 +294,6 @@
         "FranT.952",
         "FranT.969",
         "FranT.970",
-        "FranT.973",
         "FranT.993",
         "FranT.1002",
         "FranT.1019",
@@ -316,7 +315,6 @@
         "FranT.1184",
         "FranT.1188",
         "FranT.1215",
-        "FranT.1220",
         "FranT.1221",
         "FranT.1222",
         "FranT.1235",
@@ -3302,33 +3300,11 @@
       "text": "See ye nat, lord, how mankinde it destroyeth?"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'bodies': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'bodies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "bodies",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.877",
-      "syllables": 12,
+      "syllables": 11,
       "text": "An hundred thousand bodies of mankinde"
     },
     {
@@ -4788,31 +4764,11 @@
       "text": "For wel I woot my service is in vayn."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'guerdon': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'guerdon': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "guerdon",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.973",
-      "syllables": 12,
+      "syllables": 11,
       "text": "My guerdon is but bresting of myn herte;"
     },
     {
@@ -8708,24 +8664,14 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'guerdon': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'somme' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'guerdon': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "guerdon",
-            "word_index": 5
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -8739,10 +8685,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "FranT.1220",
-      "syllables": 12,
+      "syllables": 11,
       "text": "What somme sholde this maistres guerdon be,"
     },
     {
@@ -14879,13 +14825,13 @@
       "total": 20
     },
     {
-      "failed": 295,
+      "failed": 293,
       "first": "FranT.729",
       "form": "heroic_couplet",
       "last": "FranT.1624",
       "part": "FranT",
-      "pass_rate": 0.6708,
-      "passed": 601,
+      "pass_rate": 0.673,
+      "passed": 603,
       "total": 896
     }
   ],
@@ -14895,13 +14841,13 @@
     "sha256": "e24a84ac87f01077faacb88660f1a99ca1fddf83274b95f2ba462946d8b3834c"
   },
   "summary": {
-    "failed": 310,
-    "failed_excluding_recognised": 310,
-    "pass_rate": 0.6744,
-    "passed": 642,
+    "failed": 308,
+    "failed_excluding_recognised": 308,
+    "pass_rate": 0.6765,
+    "passed": 644,
     "recognised": 0,
     "total": 952,
-    "valid": 642,
-    "valid_rate": 0.6744
+    "valid": 644,
+    "valid_rate": 0.6765
   }
 }
