@@ -221,7 +221,7 @@
       ]
     },
     "lexicon": {
-      "count": 40,
+      "count": 36,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -230,7 +230,6 @@
         "CYP.575",
         "CYP.579",
         "CYP.596",
-        "CYP.600",
         "CYP.624",
         "CYT.721",
         "CYT.746",
@@ -246,8 +245,6 @@
         "CYT.854",
         "CYT.856",
         "CYT.967",
-        "CYT.1003",
-        "CYT.1007",
         "CYT.1012",
         "CYT.1072",
         "CYT.1146",
@@ -257,7 +254,6 @@
         "CYT.1221",
         "CYT.1258",
         "CYT.1304",
-        "CYT.1312",
         "CYT.1385",
         "CYT.1389",
         "CYT.1397",
@@ -932,31 +928,11 @@
       "text": "'Who, sire? my lord? ye, ye, withouten lye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolitee",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYP.600",
-      "syllables": 11,
+      "syllables": 10,
       "text": "He can of murthe, and eek of Iolitee"
     },
     {
@@ -6336,31 +6312,11 @@
       "text": "That, among Cristes apostelles twelve,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iudas': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iudas': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iudas",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1003",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ther nas no traytour but Iudas him-selve."
     },
     {
@@ -6432,31 +6388,11 @@
       "text": "Save only this, if ye wol herkne me,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iudas': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iudas': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iudas",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1007",
-      "syllables": 11,
+      "syllables": 10,
       "text": "If any Iudas in your covent be,"
     },
     {
@@ -10157,31 +10093,11 @@
       "text": "And in his werking for to stoupe lowe,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iape",
-            "word_index": 9
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1312",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As he dide er, and al nas but a Iape;"
     },
     {
@@ -12464,23 +12380,23 @@
   ],
   "parts": [
     {
-      "failed": 36,
+      "failed": 35,
       "first": "CYP.554",
       "form": "heroic_couplet",
       "last": "CYP.719",
       "part": "CYP",
-      "pass_rate": 0.7831,
-      "passed": 130,
+      "pass_rate": 0.7892,
+      "passed": 131,
       "total": 166
     },
     {
-      "failed": 190,
+      "failed": 187,
       "first": "CYT.720",
       "form": "heroic_couplet",
       "last": "CYT.1481",
       "part": "CYT",
-      "pass_rate": 0.7507,
-      "passed": 572,
+      "pass_rate": 0.7546,
+      "passed": 575,
       "total": 762
     }
   ],
@@ -12490,13 +12406,13 @@
     "sha256": "3810c0833c548c42e40cb73e71671f342f9d6b427a5cd5a0807352cab0111e41"
   },
   "summary": {
-    "failed": 226,
-    "failed_excluding_recognised": 225,
-    "pass_rate": 0.7565,
-    "passed": 702,
+    "failed": 222,
+    "failed_excluding_recognised": 221,
+    "pass_rate": 0.7608,
+    "passed": 706,
     "recognised": 1,
     "total": 928,
-    "valid": 703,
-    "valid_rate": 0.7575
+    "valid": 707,
+    "valid_rate": 0.7619
   }
 }

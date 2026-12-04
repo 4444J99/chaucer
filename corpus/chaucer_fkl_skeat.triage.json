@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 311,
-    "passed": 641,
+    "failed": 310,
+    "passed": 642,
     "total": 952
   },
   "candidates": [
@@ -385,18 +385,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "FranT.748",
-        "FranT.839"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "agayn"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "FranT.1064",
         "FranT.1268"
       ],
@@ -538,9 +526,21 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "colours"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranT.1611",
+        "FranT.803"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "coude"
     }
   ],
-  "candidates_considered": 657,
+  "candidates_considered": 654,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fkl_skeat.txt"

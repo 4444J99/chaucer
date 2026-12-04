@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 99,
-    "passed": 263,
+    "failed": 95,
+    "passed": 267,
     "total": 362
   },
   "candidates": [
@@ -147,18 +147,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "iangler"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "McP.4",
-        "McP.84"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iape"
     },
     {
       "broken": 0,
@@ -471,9 +459,20 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "biheld"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "McP.7"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "bihinde"
     }
   ],
-  "candidates_considered": 234,
+  "candidates_considered": 227,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mcp_skeat.txt"

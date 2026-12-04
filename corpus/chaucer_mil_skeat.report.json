@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 39,
+      "count": 34,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -23,7 +23,6 @@
         "MilT.3226",
         "MilT.3237",
         "MilT.3244",
-        "MilT.3294",
         "MilT.3342",
         "MilT.3343",
         "MilT.3382",
@@ -42,14 +41,10 @@
         "MilT.3662",
         "MilT.3700",
         "MilT.3710",
-        "MilT.3711",
         "MilT.3751",
         "MilT.3753",
-        "MilT.3799",
         "MilT.3810",
-        "MilT.3822",
-        "MilT.3842",
-        "MilT.3851"
+        "MilT.3822"
       ]
     },
     "final_e": {
@@ -161,7 +156,7 @@
       ]
     },
     "lexicon": {
-      "count": 33,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -172,13 +167,10 @@
         "MilT.3267",
         "MilT.3298",
         "MilT.3303",
-        "MilT.3339",
-        "MilT.3355",
         "MilT.3366",
         "MilT.3369",
         "MilT.3384",
         "MilT.3387",
-        "MilT.3390",
         "MilT.3397",
         "MilT.3464",
         "MilT.3467",
@@ -2516,33 +2508,11 @@
       "text": "Whan that she may hir leyser wel espye."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'Ialousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'Ialousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "Ialousye",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3294",
-      "syllables": 12,
+      "syllables": 11,
       "text": "'Myn housbond is so ful of Ialousye,"
     },
     {
@@ -3028,31 +2998,11 @@
       "text": "Of farting, and of speche daungerous."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Absolon': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Absolon': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Absolon",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3339",
-      "syllables": 11,
+      "syllables": 10,
       "text": "This Absolon, that Iolif was and gay,"
     },
     {
@@ -3287,31 +3237,11 @@
       "text": "For paramours, he thoghte for to wake."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iolif': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolif': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolif",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3355",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And forth he gooth, Iolif and amorous,"
     },
     {
@@ -3769,33 +3699,11 @@
       "text": "And thus she maketh Absolon hir ape,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iape': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iape",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3390",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And al his ernest turneth til a Iape."
     },
     {
@@ -4879,7 +4787,7 @@
         "alternatives": [],
         "cause": "irregular",
         "evidence": [
-          "9 syllables; no set of up to 3 single-syllable repairs scans"
+          "8 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
         "repairs": []
@@ -4887,10 +4795,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "9 syllables; pentameter needs 10 or feminine 11"
+        "8 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MilT.3483",
-      "syllables": 9,
+      "syllables": 8,
       "text": "'Iesu Crist, and seynt Benedight,"
     },
     {
@@ -7783,33 +7691,11 @@
       "text": "I love another, and elles I were to blame,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Iesu' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Iesu' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Iesu",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3711",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Wel bet than thee, by Iesu, Absolon!"
     },
     {
@@ -8897,33 +8783,11 @@
       "text": "This Nicholas was risen for to pisse,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "the",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3799",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And thoghte he wolde amenden al the Iape,"
     },
     {
@@ -9410,33 +9274,11 @@
       "text": "In-to the roof they kyken and they gape,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3842",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And turned al his harm un-to a Iape."
     },
     {
@@ -9524,33 +9366,11 @@
       "text": "Thus swyved was the carpenteres wyf,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'Ialousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'Ialousye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "Ialousye",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3851",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For al his keping and his Ialousye;"
     },
     {
@@ -9590,13 +9410,13 @@
       "total": 78
     },
     {
-      "failed": 145,
+      "failed": 137,
       "first": "MilT.3187",
       "form": "heroic_couplet",
       "last": "MilT.3854",
       "part": "MilT",
-      "pass_rate": 0.7829,
-      "passed": 523,
+      "pass_rate": 0.7949,
+      "passed": 531,
       "total": 668
     }
   ],
@@ -9606,13 +9426,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 160,
-    "failed_excluding_recognised": 160,
-    "pass_rate": 0.7855,
-    "passed": 586,
+    "failed": 152,
+    "failed_excluding_recognised": 152,
+    "pass_rate": 0.7962,
+    "passed": 594,
     "recognised": 0,
     "total": 746,
-    "valid": 586,
-    "valid_rate": 0.7855
+    "valid": 594,
+    "valid_rate": 0.7962
   }
 }

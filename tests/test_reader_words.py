@@ -141,6 +141,10 @@ def test_pages_embed_the_word_data_and_make_no_network_calls(corpus):
     assert 'const GLOSSARY_HREF = "../glossary/gp.html";' in gp
 
 
+def test_panel_close_button_keeps_arrow_navigation_on_the_current_word():
+    assert 'e.target.closest("#gloss") ? current : null' in reader._SCRIPT
+
+
 def test_a_page_without_a_glossary_still_shows_scansion(tmp_path):
     lines = parse_corpus(b"X.1\tWhan that Aprille\n", "x")
     page = reader.render_text(lines, "X", "x.txt")

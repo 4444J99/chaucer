@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 54,
-    "passed": 232,
+    "failed": 52,
+    "passed": 234,
     "total": 286
   },
   "candidates": [
@@ -31,18 +31,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "have"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.121",
-        "PhyT.204"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iustice"
     },
     {
       "broken": 0,
@@ -79,18 +67,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "many"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.204",
-        "PhyT.224"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "sentence"
     },
     {
       "broken": 0,
@@ -136,17 +112,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "seyde"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.238"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "thanne"
     },
     {
       "broken": 0,
@@ -455,9 +420,42 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "humilitee"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.240"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "iepte"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.240"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "iepte"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.228"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "iuged"
     }
   ],
-  "candidates_considered": 144,
+  "candidates_considered": 142,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_phy_skeat.txt"

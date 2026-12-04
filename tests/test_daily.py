@@ -64,6 +64,22 @@ def test_a_teller_the_composer_cannot_serve_is_skipped_and_recorded():
     assert sel["slot_id"] == cycle[n].id
 
 
+def test_a_served_scheduled_teller_is_recorded_when_the_picked_slot_has_shifted():
+    cat, data, comp, _ = _inputs()
+    ledger = reconstruct.build_ledger(cat, data, rule_id="portraits-and-canons-yeoman")
+    cycle = daily.served_cycle(ledger, comp)
+    skipped = next(i for i, slot in enumerate(ledger.missing) if slot not in cycle)
+    n = next(
+        i
+        for i, slot in enumerate(ledger.missing[skipped + 1 :], skipped + 1)
+        if slot.teller.key in {served.teller.key for served in cycle} and slot.id != cycle[i].id
+    )
+    sel = daily.pick_slot(data, ledger, comp, data.start_date + dt.timedelta(days=n))["selection"]
+    assert sel["full_schedule"]["slot_id"] == ledger.missing[n].id
+    assert sel["full_schedule"]["served_by_composer"] is True
+    assert sel["slot_id"] == cycle[n].id != sel["full_schedule"]["slot_id"]
+
+
 def test_consecutive_days_walk_the_cycle_and_it_repeats():
     _, data, comp, ledger = _inputs()
     cycle = daily.served_cycle(ledger, comp)
