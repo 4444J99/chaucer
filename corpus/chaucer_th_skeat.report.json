@@ -62,7 +62,7 @@
       ]
     },
     "lexicon": {
-      "count": 11,
+      "count": 9,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -70,10 +70,8 @@
         "Thop.1909",
         "Thop.1910",
         "Thop.1958",
-        "Thop.1970",
         "Thop.1974",
         "Thop.2032",
-        "Thop.2051",
         "Thop.2054",
         "Thop.2065",
         "Thop.2085"
@@ -1524,35 +1522,15 @@
       "text": "For prikinge on the softe gras,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'fiers': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'fiers': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "fiers",
-            "word_index": 1
-          }
-        ]
-      },
       "feet": 3,
       "form": "tail_rhyme",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "8 syllables; trimeter needs 6 or feminine 7"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "Thop.1970",
       "stanza": 12,
       "stanza_line": 3,
-      "syllables": 8,
+      "syllables": 7,
       "text": "So fiers was his corage,"
     },
     {
@@ -2736,37 +2714,15 @@
       "text": "And next his sherte an aketoun,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'habergeoun': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'habergeoun': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "habergeoun",
-            "word_index": 4
-          }
-        ]
-      },
       "feet": 4,
       "form": "tail_rhyme",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "9 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "Thop.2051",
       "stanza": 23,
       "stanza_line": 5,
-      "syllables": 9,
+      "syllables": 8,
       "text": "And over that an habergeoun"
     },
     {
@@ -3617,15 +3573,15 @@
       "total": 21
     },
     {
-      "failed": 36,
+      "failed": 34,
       "first": "Thop.1902",
       "form": "tail_rhyme",
       "last": "Thop.2108",
       "part": "Thop",
-      "pass_rate": 0.8261,
-      "passed": 171,
+      "pass_rate": 0.8357,
+      "passed": 173,
       "stanzas": 32,
-      "stanzas_all_pass": 7,
+      "stanzas_all_pass": 9,
       "total": 207
     }
   ],
@@ -3635,13 +3591,13 @@
     "sha256": "eee162d38a063b4d4128c271a475a8e673d273064455ff165fa82334b05dcfba"
   },
   "summary": {
-    "failed": 39,
-    "failed_excluding_recognised": 39,
-    "pass_rate": 0.8289,
-    "passed": 189,
+    "failed": 37,
+    "failed_excluding_recognised": 37,
+    "pass_rate": 0.8377,
+    "passed": 191,
     "recognised": 0,
     "total": 228,
-    "valid": 189,
-    "valid_rate": 0.8289
+    "valid": 191,
+    "valid_rate": 0.8377
   }
 }

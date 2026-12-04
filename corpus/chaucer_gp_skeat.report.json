@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 68,
+      "count": 67,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -73,7 +73,6 @@
         "GP.724",
         "GP.733",
         "GP.734",
-        "GP.743",
         "GP.764",
         "GP.782",
         "GP.795",
@@ -178,14 +177,13 @@
       ]
     },
     "lexicon": {
-      "count": 32,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "GP.15",
         "GP.16",
         "GP.22",
-        "GP.76",
         "GP.77",
         "GP.120",
         "GP.196",
@@ -205,7 +203,6 @@
         "GP.465",
         "GP.466",
         "GP.475",
-        "GP.493",
         "GP.560",
         "GP.642",
         "GP.646",
@@ -1021,33 +1018,11 @@
       "text": "Of fustian he wered a gipoun"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'habergeoun': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'habergeoun': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "habergeoun",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.76",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Al bismotered with his habergeoun;"
     },
     {
@@ -6437,33 +6412,11 @@
       "text": "But he ne lafte nat, for reyn ne thonder,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'meschief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'meschief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "meschief",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.493",
-      "syllables": 12,
+      "syllables": 11,
       "text": "In siknes nor in meschief, to visyte"
     },
     {
@@ -9569,33 +9522,11 @@
       "text": "The wordes mote be cosin to the dede."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Also' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Also' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Also",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.743",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Also I prey yow to foryeve it me,"
     },
     {
@@ -10949,13 +10880,13 @@
   ],
   "parts": [
     {
-      "failed": 178,
+      "failed": 175,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.793,
-      "passed": 682,
+      "pass_rate": 0.7965,
+      "passed": 685,
       "total": 860
     }
   ],
@@ -10965,13 +10896,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 178,
-    "failed_excluding_recognised": 176,
-    "pass_rate": 0.793,
-    "passed": 682,
+    "failed": 175,
+    "failed_excluding_recognised": 173,
+    "pass_rate": 0.7965,
+    "passed": 685,
     "recognised": 2,
     "total": 860,
-    "valid": 684,
-    "valid_rate": 0.7953
+    "valid": 687,
+    "valid_rate": 0.7988
   }
 }

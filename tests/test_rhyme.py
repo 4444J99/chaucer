@@ -157,7 +157,7 @@ def test_word_evidence(built):
 def test_lexicon_check_reports_agreements_and_conflicts(built):
     check = built["lexicon_check"]
     items = {i["word"]: i for i in check["checked"]}
-    assert check["counts"] == {"agrees": 16, "conflicts": 3, "no rhyme evidence": 17}
+    assert check["counts"] == {"agrees": 18, "conflicts": 3, "no rhyme evidence": 25}
     assert items["melodye"]["result"] == rhyme.AGREES
     were, nose = items["were"], items["nose"]
     assert were["result"] == nose["result"] == rhyme.CONFLICTS

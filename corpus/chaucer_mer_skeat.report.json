@@ -303,7 +303,7 @@
       ]
     },
     "lexicon": {
-      "count": 62,
+      "count": 59,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -318,8 +318,6 @@
         "MerT.1337",
         "MerT.1410",
         "MerT.1420",
-        "MerT.1454",
-        "MerT.1462",
         "MerT.1476",
         "MerT.1477",
         "MerT.1496",
@@ -366,7 +364,6 @@
         "MerT.2307",
         "MerT.2322",
         "MerT.2336",
-        "MerT.2350",
         "MerT.2369",
         "MerT.2391"
       ]
@@ -3499,33 +3496,11 @@
       "text": "Or for that ech of hem sholde helpen other"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'meschief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'meschief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "meschief",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1454",
-      "syllables": 12,
+      "syllables": 11,
       "text": "In meschief, as a suster shal the brother;"
     },
     {
@@ -3629,33 +3604,11 @@
       "text": "Though I be hoor, I fare as dooth a tree"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'fruyt': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'fruyt': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "fruyt",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1462",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That blosmeth er that fruyt y-woxen be;"
     },
     {
@@ -16037,33 +15990,11 @@
       "text": "And caughte hir by a twiste, and up she gooth."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Ladies': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ladies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Ladies",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.2350",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Ladies, I prey yow that ye be nat wrooth;"
     },
     {
@@ -17351,13 +17282,13 @@
       "total": 32
     },
     {
-      "failed": 317,
+      "failed": 314,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.73,
-      "passed": 857,
+      "pass_rate": 0.7325,
+      "passed": 860,
       "total": 1174
     },
     {
@@ -17377,13 +17308,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 329,
-    "failed_excluding_recognised": 326,
-    "pass_rate": 0.7321,
-    "passed": 899,
+    "failed": 326,
+    "failed_excluding_recognised": 323,
+    "pass_rate": 0.7345,
+    "passed": 902,
     "recognised": 3,
     "total": 1228,
-    "valid": 902,
-    "valid_rate": 0.7345
+    "valid": 905,
+    "valid_rate": 0.737
   }
 }

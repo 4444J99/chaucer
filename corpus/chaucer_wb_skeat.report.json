@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 96,
+      "count": 95,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -88,7 +88,6 @@
         "WBT.953",
         "WBT.981",
         "WBT.986",
-        "WBT.992",
         "WBT.1026",
         "WBT.1027",
         "WBT.1038",
@@ -360,7 +359,7 @@
       ]
     },
     "lexicon": {
-      "count": 64,
+      "count": 62,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -408,11 +407,9 @@
         "WBP.740",
         "WBP.752",
         "WBP.784",
-        "WBP.807",
         "WBP.822",
         "WBP.830",
         "WBP.847",
-        "WBT.894",
         "WBT.943",
         "WBT.983",
         "WBT.1018",
@@ -4287,11 +4284,11 @@
       "text": "And prechest on thy bench, with yvel preef!"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "WBP.248",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Thou seist to me, it is a greet meschief"
     },
     {
@@ -12351,31 +12348,11 @@
       "text": "That I have doon, it is thy-self to wyte."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Foryeve': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Foryeve': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Foryeve",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.807",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Foryeve it me, and that I thee biseke\"--"
     },
     {
@@ -13559,33 +13536,11 @@
       "text": "Paraventure, swich was the statut tho;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'ladies': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'ladies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "ladies",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.894",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But that the quene and othere ladies mo"
     },
     {
@@ -14978,33 +14933,11 @@
       "text": "Wher-as he saugh up-on a daunce go"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'twenty' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'twenty' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "twenty",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.992",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Of ladies foure and twenty, and yet mo;"
     },
     {
@@ -19000,23 +18933,23 @@
   ],
   "parts": [
     {
-      "failed": 269,
+      "failed": 268,
       "first": "WBP.1",
       "form": "heroic_couplet",
       "last": "WBP.856",
       "part": "WBP",
-      "pass_rate": 0.6857,
-      "passed": 587,
+      "pass_rate": 0.6869,
+      "passed": 588,
       "total": 856
     },
     {
-      "failed": 119,
+      "failed": 117,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.7083,
-      "passed": 289,
+      "pass_rate": 0.7132,
+      "passed": 291,
       "total": 408
     }
   ],
@@ -19026,13 +18959,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 388,
-    "failed_excluding_recognised": 386,
-    "pass_rate": 0.693,
-    "passed": 876,
+    "failed": 385,
+    "failed_excluding_recognised": 383,
+    "pass_rate": 0.6954,
+    "passed": 879,
     "recognised": 2,
     "total": 1264,
-    "valid": 878,
-    "valid_rate": 0.6946
+    "valid": 881,
+    "valid_rate": 0.697
   }
 }

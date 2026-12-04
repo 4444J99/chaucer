@@ -48,7 +48,7 @@ def test_what_the_suite_checks_is_pinned(result):
     # 21,219 corpus rows (18,201 verse, 3,018 prose), 9,031 + 1,065 rhyme pairs and the evidence
     assert checked["numbering"] == checked["duplicates"] == checked["scansion"] == 21219
     assert checked["glossary"] == 154453  # verse tokens of every glossary, plus unglossed tokens
-    assert checked["rhyme"] == 20832  # with the evidence that cannot decide a final -e
+    assert checked["rhyme"] == 20836  # with the evidence that cannot decide a final -e
     assert result["problems"] == 0
 
 

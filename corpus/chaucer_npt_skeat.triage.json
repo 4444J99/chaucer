@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 196,
-    "passed": 500,
+    "failed": 194,
+    "passed": 502,
     "total": 696
   },
   "candidates": [
@@ -182,6 +182,21 @@
       "word": "seye"
     },
     {
+      "broken": 2,
+      "fixed": 5,
+      "fixed_refs": [
+        "NPT.4024",
+        "NPT.4346",
+        "NPT.4471",
+        "NPT.4491",
+        "NPT.4546"
+      ],
+      "gain": 3,
+      "in_failing_lines": 6,
+      "variant": "syncope",
+      "word": "never"
+    },
+    {
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
@@ -246,20 +261,6 @@
       "in_failing_lines": 7,
       "variant": "syncope",
       "word": "mery"
-    },
-    {
-      "broken": 2,
-      "fixed": 4,
-      "fixed_refs": [
-        "NPT.4024",
-        "NPT.4346",
-        "NPT.4471",
-        "NPT.4491"
-      ],
-      "gain": 2,
-      "in_failing_lines": 6,
-      "variant": "syncope",
-      "word": "never"
     },
     {
       "broken": 0,
@@ -527,7 +528,7 @@
       "word": "streyneth"
     }
   ],
-  "candidates_considered": 470,
+  "candidates_considered": 463,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_npt_skeat.txt"

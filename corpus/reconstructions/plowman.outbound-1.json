@@ -976,7 +976,7 @@
             ]
           },
           "corpus_baseline": {
-            "pass_rate": 0.793
+            "pass_rate": 0.7965
           },
           "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
           "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one."
@@ -1350,22 +1350,22 @@
         {
           "id": "line_length",
           "title": "Line-length distribution",
-          "score": 0.8523,
+          "score": 0.8512,
           "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
           "measured": {
             "syllables": {
               "10": 0.35,
               "11": 0.65
             },
-            "total_variation_distance": 0.1477,
+            "total_variation_distance": 0.1488,
             "words_per_line_mean": 8.05
           },
           "corpus_baseline": {
             "syllables": {
               "9": 0.007,
-              "10": 0.3651,
-              "11": 0.5023,
-              "12": 0.1151,
+              "10": 0.3674,
+              "11": 0.5012,
+              "12": 0.114,
               "13": 0.0105
             },
             "words_per_line_mean": 7.8698,
@@ -1675,12 +1675,12 @@
           },
           "corpus_baseline": {
             "lines": 860,
-            "aligned": 752,
-            "fit": 515,
-            "fit_rate": 0.6848,
+            "aligned": 753,
+            "fit": 516,
+            "fit_rate": 0.6853,
             "feminine": 304,
             "allowances": {
-              "iambic": 488,
+              "iambic": 489,
               "initial_inversion": 23,
               "headless": 3,
               "broken_backed": 1

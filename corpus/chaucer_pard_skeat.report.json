@@ -46,7 +46,7 @@
         "PardT.648",
         "PardT.650",
         "PardT.653",
-        "PardT.665",
+        "PardT.656",
         "PardT.670",
         "PardT.682",
         "PardT.698",
@@ -81,7 +81,7 @@
       ]
     },
     "final_e": {
-      "count": 67,
+      "count": 68,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -127,6 +127,7 @@
         "PardT.749",
         "PardT.767",
         "PardT.776",
+        "PardT.784",
         "PardT.793",
         "PardT.803",
         "PardT.819",
@@ -182,7 +183,7 @@
       ]
     },
     "lexicon": {
-      "count": 35,
+      "count": 31,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -203,19 +204,15 @@
         "PardT.478",
         "PardT.491",
         "PardT.500",
-        "PardT.510",
         "PardT.602",
         "PardT.605",
         "PardT.617",
         "PardT.651",
-        "PardT.656",
         "PardT.685",
         "PardT.752",
         "PardT.768",
         "PardT.775",
         "PardT.782",
-        "PardT.784",
-        "PardT.791",
         "PardT.866",
         "PardT.875",
         "PardT.902",
@@ -3062,33 +3059,11 @@
       "text": "He was in Paradys; and whan that he"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'fruyt': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'fruyt': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "fruyt",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.510",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Eet of the fruyt defended on the tree,"
     },
     {
@@ -5176,24 +5151,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'fruyt': the rules split a vowel sequence into two syllables",
           "syncopate an unstressed syllable of 'cometh'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'fruyt': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "fruyt",
-            "word_index": 1
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -5207,10 +5171,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "PardT.656",
-      "syllables": 12,
+      "syllables": 11,
       "text": "This fruyt cometh of the bicched bones two,"
     },
     {
@@ -5340,33 +5304,11 @@
       "text": "And as they satte, they herde a belle clinke"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.665",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Biforn a cors, was caried to his grave;"
     },
     {
@@ -6822,25 +6764,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'caried': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'mighte' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'caried': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "caried",
-            "word_index": 5
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -6854,10 +6784,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "PardT.784",
-      "syllables": 13,
+      "syllables": 12,
       "text": "But mighte this gold be caried fro this place"
     },
     {
@@ -6920,33 +6850,11 @@
       "text": "And for our owene tresor doon us honge."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'caried': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'caried': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "caried",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.791",
-      "syllables": 12,
+      "syllables": 11,
       "text": "This tresor moste y-caried be by nighte"
     },
     {
@@ -9554,13 +9462,13 @@
       "total": 134
     },
     {
-      "failed": 144,
+      "failed": 141,
       "first": "PardT.463",
       "form": "heroic_couplet",
       "last": "PardT.968",
       "part": "PardT",
-      "pass_rate": 0.7154,
-      "passed": 362,
+      "pass_rate": 0.7213,
+      "passed": 365,
       "total": 506
     }
   ],
@@ -9570,13 +9478,13 @@
     "sha256": "32464378c7c901f8bcfc8a0ea03dca102f25d7d2ca6da79783be0a1567d9ceeb"
   },
   "summary": {
-    "failed": 182,
-    "failed_excluding_recognised": 181,
-    "pass_rate": 0.7331,
-    "passed": 500,
+    "failed": 179,
+    "failed_excluding_recognised": 178,
+    "pass_rate": 0.7375,
+    "passed": 503,
     "recognised": 1,
     "total": 682,
-    "valid": 501,
-    "valid_rate": 0.7346
+    "valid": 504,
+    "valid_rate": 0.739
   }
 }

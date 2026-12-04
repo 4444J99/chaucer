@@ -4326,9 +4326,9 @@
      "ref": "GP.76",
      "text": "Al bismotered with his habergeoun;",
      "ipa": "al ˈbiː.smɔ.tɛ.rəd wɪθ hɪs ha.bɛr.dʒɛ.ˈuːn",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.77",
@@ -4976,8 +4976,8 @@
    },
    "metre": {
     "lines": 18,
-    "passed": 14,
-    "masculine": 9,
+    "passed": 15,
+    "masculine": 10,
     "feminine": 5,
     "final_e": {
      "sounded": 6,
@@ -5008,18 +5008,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'vileinye' unsounded"
-      ]
-     },
-     {
-      "ref": "GP.76",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'habergeoun': the rules split a vowel sequence into two syllables"
       ]
      },
      {
@@ -22089,10 +22077,10 @@
     {
      "ref": "GP.493",
      "text": "In siknes nor in meschief, to visyte",
-     "ipa": "ɪn ˈsɪk.nəs nɔr ɪn ˈmɛs.tʃɪ.əf toː vɪ.ˈziː.tə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ɪn ˈsɪk.nəs nɔr ɪn ˈmɛs.tʃɪf toː vɪ.ˈziː.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.494",
@@ -22690,7 +22678,8 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "syncope"
     ],
     "conflicts": [
      {
@@ -22702,9 +22691,9 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 21,
+    "passed": 22,
     "masculine": 10,
-    "feminine": 11,
+    "feminine": 12,
     "final_e": {
      "sounded": 7,
      "elided_vowel": 5,
@@ -22734,18 +22723,6 @@
       "recognised": false,
       "evidence": [
        "syncopate an unstressed syllable of 'houses'"
-      ]
-     },
-     {
-      "ref": "GP.493",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'meschief': the rules split a vowel sequence into two syllables"
       ]
      }
     ],
@@ -31035,9 +31012,9 @@
      "ref": "GP.743",
      "text": "Also I prey yow to foryeve it me,",
      "ipa": "ˈal.sɔ iː prɛi jou toː ˈfɔː.rɪ.ɛv‿ɪt meː",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.744",
@@ -31604,8 +31581,8 @@
    },
    "metre": {
     "lines": 28,
-    "passed": 25,
-    "masculine": 13,
+    "passed": 26,
+    "masculine": 14,
     "feminine": 12,
     "final_e": {
      "sounded": 10,
@@ -31614,18 +31591,6 @@
      "line_end": 12
     },
     "failing": [
-     {
-      "ref": "GP.743",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "elide the vowel of 'Also' before the next word's vowel or weak h"
-      ]
-     },
      {
       "ref": "GP.751",
       "syllables": 12,
@@ -31663,14 +31628,14 @@
    },
    "questions": [
     {
-     "question": "Count the syllables of GP.744 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "question": "Count the syllables of GP.743 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
      "answer": "10 syllables; a masculine ending.",
-     "ref": "GP.744",
+     "ref": "GP.743",
      "source": "scansion report"
     },
     {
      "question": "In GP.743, is the final -e of *foryeve* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *it*); *foryeve* has 3 syllables here.",
+     "answer": "Elided before the vowel of the next word: it does not count (before *it*); *foryeve* has 2 syllables here.",
      "ref": "GP.743",
      "source": "scansion"
     },
@@ -31693,9 +31658,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.743 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`elision`: an elision or syncope not applied by the validator; elide the vowel of 'Also' before the next word's vowel or weak h.",
-     "ref": "GP.743",
+     "question": "GP.751 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'hoste' unsounded.",
+     "ref": "GP.751",
      "source": "scansion report (failure causes)"
     }
    ]

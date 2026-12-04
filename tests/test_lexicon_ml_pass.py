@@ -115,11 +115,11 @@ def test_all_entries_together_break_nothing(monkeypatch):
     without = _passing(lines)
     assert without <= with_entries
     fixed = with_entries - without
-    assert len(fixed) == 108
+    assert len(fixed) == 109
     assert len({r for r in fixed if r.startswith("ML")}) == 7
 
 
 def test_man_of_laws_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_ml_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (862, 1190)
+    assert (summary["passed"], summary["total"]) == (867, 1190)
     assert summary["passed"] > 850
