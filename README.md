@@ -2300,6 +2300,15 @@ building `chaucer-0.1.0.tar.gz` and `chaucer-0.1.0-py3-none-any.whl`; installing
 the venv passed, and `.venv-rel/bin/chaucer --version` printed `chaucer 0.1.0`. Nothing was
 tagged, pushed or published; `site/`, `dist/` and `.venv-rel/` were not committed.
 
+On 2026-12-03 the integration audit for #41 confirmed that glossary pull request #39 is in main
+(commit `8325923`) together with both sides of its original conflict. Worker pull requests #130
+and #132 have since merged into main (merge commits `57c4cd0d` and `7426ce8f`); their commits
+(`809ba5d`, `fa24954`, `95fbeda` and `7cd6b37`) are now in main. Issue #41 therefore remains
+open pending an issue comment recording what landed. At this commit,
+`PYTHONPATH=src python3 -m chaucer regenerate --check` reported 0 differing committed artefacts;
+`ruff check .`, `ruff format --check .` and `PYTHONPATH=src python3 -m pytest -q` (1636 passed)
+also passed locally.
+
 On 2026-12-03 all 24 tale-order link passages were checked by order and cited passage against
 the committed corpus lines; the one spurious passage which corpus extraction intentionally omits
 is recorded as such in the test fixture. Regenerated both tale-order HTML pages. Ran
