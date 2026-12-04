@@ -2274,9 +2274,10 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ## Verification status
 
 On 2026-12-04 the remaining review findings on #155 were fixed: witnesses may carry a `reading`, so
-the GP.60 stance column and JSON tally (`by_reading`) show who reads *aryve*, *armee* or *arme*; the
-status page pluralises "entries"; the README site table names the GP.60 page; the branch was merged
-with main and `chaucer regenerate` run. The repository gate passed.
+the GP.60 stance column and JSON tally (`by_reading`) preserve each reported form, including the
+separate Harleian *ariue* and Cambridge *aryue* readings; the status page pluralises "entries"; the
+README site table names the GP.60 page; the branch was merged with main and `chaucer regenerate`
+run. The repository gate passed.
 
 On 2026-12-03 the review findings on the second apparatus entry (#155) were fixed: Skeat's GP.60
 decision now cites the note to A. 60 and its checked line and retrieval date, rather than the

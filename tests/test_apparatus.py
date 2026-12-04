@@ -70,12 +70,15 @@ def test_gp60_tally_groups_witnesses_by_the_reading_they_give():
     app = apparatus.load_apparatus()
     data = apparatus.entry_to_dict(app.entries["gp-60-aryve-armee"], app.sources)
     assert data["tally"]["by_reading"] == {
-        "aryve": ["skeat-text", "harley-cambridge"],
+        "aryve": ["skeat-text"],
         "armee": ["riverside", "ellesmere-hengwrt"],
+        "ariue": ["harley"],
+        "aryue": ["cambridge"],
         "arme": ["corpus-lansdowne"],
     }
     stances = {w.id: apparatus._stance(w) for w in app.entries["gp-60-aryve-armee"].witnesses}
     assert stances["riverside"] == "reads 'armee'" and stances["skeat-text"] == "reads 'aryve'"
+    assert stances["harley"] == "reads 'ariue'" and stances["cambridge"] == "reads 'aryue'"
     friar = apparatus.entry_to_dict(app.entries["gp-252b-c-friar-ferme"], app.sources)
     assert friar["tally"]["by_reading"] == {}
 
