@@ -329,6 +329,39 @@ DEFAULT_LEXICON: Lexicon = {
     "suyte": LexEntry(core=1, final_e=True),
     "foryeten": LexEntry(core=3, final_e=False),
     "foryet": LexEntry(core=2, final_e=False),
+    # Monk's Prologue and Tale lexicon pass (#166). Each entry below sets only the syllable count
+    # (``core`` and ``final_e``) of a form Skeat prints in the Monk's Prologue or Tale whose vowel
+    # pair the rules split, whose I-for-J spelling they read as a vowel, or whose proper name has
+    # a count the rules cannot see. The count is the one that makes the printed verse lines in
+    # which the form stands scan; the evidence is Skeat's printed lines in the committed corpus
+    # (Skeat vol. 5, Monk's Tale, B. 3079-3942). Each entry was checked against every verse line
+    # of all 27 committed texts and breaks no line that passed without it.
+    # Skeat's notes were not checked for these forms; the entries rest on the printed lines alone
+    # (README, "Verification status").
+    #
+    # Not entered: a form that stands at the end of a verse line (precious, champioun, glorious,
+    # Nabugodonosor, Ierusalem, elaat, dominacioun, Darius, maried, taried, corageous,
+    # subieccioun, presumpcioun, cruelly, science, fantasyes, meschief), because a count-only
+    # entry gives the rhyme pronunciation correction no reading (the #165 review); and forms
+    # whose count varies or that need a final -e decision the printed line cannot settle
+    # (Iohn, Religious, Iuge, Ioye, Iewes, Pompeius, Thymalaoe, twyes). They stay listed as
+    # lexicon failures.
+    "lief": LexEntry(core=1, final_e=False),
+    "tragedies": LexEntry(core=3, final_e=False),
+    "iudicum": LexEntry(core=3, final_e=False),
+    "bodies": LexEntry(core=2, final_e=False),
+    "centauros": LexEntry(core=2, final_e=False),
+    "arpies": LexEntry(core=2, final_e=False),
+    "reaume": LexEntry(core=1, final_e=True),
+    "heriest": LexEntry(core=2, final_e=False),
+    "leouns": LexEntry(core=1, final_e=False),
+    "odenake": LexEntry(core=3, final_e=False),
+    "ioyned": LexEntry(core=2, final_e=False),
+    "eliachim": LexEntry(core=3, final_e=False),
+    "guerdon": LexEntry(core=2, final_e=False),
+    "thorient": LexEntry(core=2, final_e=False),
+    "estaatly": LexEntry(core=3, final_e=False),
+    "iuppiter": LexEntry(core=3, final_e=False),
 }
 
 

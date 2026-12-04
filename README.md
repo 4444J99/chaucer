@@ -1326,8 +1326,8 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,807 aligned, 9,578 fit (0.6469: 8,810
-iambic, 667 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 516 of 752
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,831 aligned, 9,588 fit (0.6465: 8,819
+iambic, 668 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 516 of 752
 (0.6862). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
@@ -2272,6 +2272,21 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-04 the Monk's Prologue and Tale lexicon pass (#166) entered sixteen count-only
+entries (lief, tragedies, Iudicum, bodies, Centauros, Arpies, reaume, heriest, Leouns, Odenake,
+Ioyned, Eliachim, guerdon, thorient, estaatly, Iuppiter); the Monk's report went from 691 to 708 of
+878 passing lines and its lexicon failures from 53 to 30 (30 lines mended across all texts, 17 of
+them in the Monk's Prologue and Tale). Every entry was tried against every verse line of all 27
+committed texts and breaks no passing line. Forms that stand at the end of a verse line (precious,
+champioun, glorious, Ierusalem, subieccioun and others) were not entered, because a count-only
+entry gives the rhyme-pronunciation correction no reading (the #173 review), and forms whose count
+varies (Iohn, Religious, Iuge, Ioye, Iewes) stay listed. The entries rest on Skeat's printed verse
+lines; his notes to these forms were not checked, so none is cited and the lexicon comment says so.
+The regenerated rhyme index adds two "no rhyme evidence" entries (odenake, reaume) to the lexicon
+check and moves two line references in one evidence list (MkT.3481 out, ShipT.1349 in) because the
+lines now scan. Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-04 the Knight's Tale second lexicon pass (#165) entered 35 printed-line-based
 entries (ladies, rubies, fiers, foryeve, vengeaunce, buried, caried, tarien, meschief, habergeoun,

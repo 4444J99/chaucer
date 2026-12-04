@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 323,
-    "passed": 867,
+    "failed": 322,
+    "passed": 868,
     "total": 1190
   },
   "candidates": [
@@ -297,19 +297,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "MLT.286",
-        "MLT.338",
-        "MLT.991"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "penance"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "MLP.116",
         "MLP.118",
         "MLP.120"
@@ -544,9 +531,21 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "sawe"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MLT.247",
+        "MLT.258"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "shulde"
     }
   ],
-  "candidates_considered": 707,
+  "candidates_considered": 706,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ml_skeat.txt"

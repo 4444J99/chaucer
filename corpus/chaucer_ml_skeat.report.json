@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 91,
+      "count": 90,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -39,7 +39,6 @@
         "MLT.279",
         "MLT.299",
         "MLT.335",
-        "MLT.338",
         "MLT.350",
         "MLT.355",
         "MLT.367",
@@ -6043,36 +6042,14 @@
       "text": "What shulde us tyden of this newe lawe"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.338",
       "stanza": 30,
       "stanza_line": 2,
-      "syllables": 12,
+      "syllables": 11,
       "text": "But thraldom to our bodies and penance?"
     },
     {
@@ -20212,15 +20189,15 @@
       "total": 35
     },
     {
-      "failed": 274,
+      "failed": 273,
       "first": "MLT.134",
       "form": "rhyme_royal",
       "last": "MLT.1162",
       "part": "MLT",
-      "pass_rate": 0.7337,
-      "passed": 755,
+      "pass_rate": 0.7347,
+      "passed": 756,
       "stanzas": 147,
-      "stanzas_all_pass": 15,
+      "stanzas_all_pass": 16,
       "total": 1029
     },
     {
@@ -20240,13 +20217,13 @@
     "sha256": "1f0b3c2594355e09ba96a84851268682bf2f0c6a1c366ea67eb6d9e24831491e"
   },
   "summary": {
-    "failed": 323,
-    "failed_excluding_recognised": 323,
-    "pass_rate": 0.7286,
-    "passed": 867,
+    "failed": 322,
+    "failed_excluding_recognised": 322,
+    "pass_rate": 0.7294,
+    "passed": 868,
     "recognised": 0,
     "total": 1190,
-    "valid": 867,
-    "valid_rate": 0.7286
+    "valid": 868,
+    "valid_rate": 0.7294
   }
 }

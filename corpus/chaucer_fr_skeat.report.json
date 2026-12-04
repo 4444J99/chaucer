@@ -40,7 +40,7 @@
       ]
     },
     "final_e": {
-      "count": 59,
+      "count": 60,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -79,6 +79,7 @@
         "FrT.1494",
         "FrT.1500",
         "FrT.1501",
+        "FrT.1505",
         "FrT.1507",
         "FrT.1514",
         "FrT.1521",
@@ -125,7 +126,7 @@
       ]
     },
     "lexicon": {
-      "count": 21,
+      "count": 18,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -145,11 +146,8 @@
         "FrT.1441",
         "FrT.1443",
         "FrT.1491",
-        "FrT.1505",
-        "FrT.1508",
         "FrT.1510",
-        "FrT.1564",
-        "FrT.1574"
+        "FrT.1564"
       ]
     },
     "variant": {
@@ -3486,25 +3484,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'bodies': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'Make' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'bodies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "bodies",
-            "word_index": 4
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -3518,10 +3504,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "FrT.1505",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Make ye yow newe bodies thus alway"
     },
     {
@@ -3570,34 +3556,11 @@
       "text": "Som-tyme we feyne, and som-tyme we aryse"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'bodies': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'bodies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "bodies",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1508",
-      "syllables": 12,
+      "syllables": 11,
       "text": "With dede bodies in ful sondry wyse,"
     },
     {
@@ -4462,31 +4425,11 @@
       "text": "'Brother,' quod he, 'heer woneth an old rebekke,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1574",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That hadde almost as lief to lese hir nekke"
     },
     {
@@ -5847,13 +5790,13 @@
       "total": 34
     },
     {
-      "failed": 106,
+      "failed": 104,
       "first": "FrT.1299",
       "form": "heroic_couplet",
       "last": "FrT.1664",
       "part": "FrT",
-      "pass_rate": 0.7104,
-      "passed": 260,
+      "pass_rate": 0.7158,
+      "passed": 262,
       "total": 366
     }
   ],
@@ -5863,13 +5806,13 @@
     "sha256": "a96a111b3da7cc38f872929bbcd936953841dbb2e5f71067f32cdcca2a5b42a5"
   },
   "summary": {
-    "failed": 113,
-    "failed_excluding_recognised": 113,
-    "pass_rate": 0.7175,
-    "passed": 287,
+    "failed": 111,
+    "failed_excluding_recognised": 111,
+    "pass_rate": 0.7225,
+    "passed": 289,
     "recognised": 0,
     "total": 400,
-    "valid": 287,
-    "valid_rate": 0.7175
+    "valid": 289,
+    "valid_rate": 0.7225
   }
 }

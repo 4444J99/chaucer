@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 71,
+      "count": 72,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -40,6 +40,7 @@
         "CYT.801",
         "CYT.814",
         "CYT.815",
+        "CYT.825",
         "CYT.835",
         "CYT.861",
         "CYT.865",
@@ -87,7 +88,7 @@
       ]
     },
     "final_e": {
-      "count": 101,
+      "count": 102,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -114,6 +115,7 @@
         "CYT.758",
         "CYT.761",
         "CYT.788",
+        "CYT.820",
         "CYT.822",
         "CYT.841",
         "CYT.857",
@@ -221,7 +223,7 @@
       ]
     },
     "lexicon": {
-      "count": 33,
+      "count": 31,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -237,9 +239,7 @@
         "CYT.790",
         "CYT.798",
         "CYT.811",
-        "CYT.820",
         "CYT.824",
-        "CYT.825",
         "CYT.827",
         "CYT.854",
         "CYT.856",
@@ -3759,25 +3759,15 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'bodies': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'foure' unsounded",
           "syncopate an unstressed syllable of 'spirites'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'bodies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "bodies",
-            "word_index": 5
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -3799,10 +3789,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "14 syllables; pentameter needs 10 or feminine 11"
+        "13 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "CYT.820",
-      "syllables": 14,
+      "syllables": 13,
       "text": "The foure spirites and the bodies sevene,"
     },
     {
@@ -3894,24 +3884,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'bodies': the rules split a vowel sequence into two syllables",
           "syncopate an unstressed syllable of 'sevene'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'bodies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "bodies",
-            "word_index": 1
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -3925,10 +3904,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "CYT.825",
-      "syllables": 12,
+      "syllables": 11,
       "text": "The bodies sevene eek, lo! hem heer anoon:"
     },
     {

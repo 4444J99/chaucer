@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 113,
-    "passed": 287,
+    "failed": 111,
+    "passed": 289,
     "total": 400
   },
   "candidates": [
@@ -37,6 +37,19 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
+        "FrT.1463",
+        "FrT.1505",
+        "FrT.1660"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "make"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
         "FrT.1483",
         "FrT.1501",
         "FrT.1507"
@@ -66,21 +79,9 @@
         "FrT.1633"
       ],
       "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "hadde"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "FrT.1463",
-        "FrT.1660"
-      ],
-      "gain": 2,
       "in_failing_lines": 3,
       "variant": "no_final_e",
-      "word": "make"
+      "word": "hadde"
     },
     {
       "broken": 0,
@@ -267,17 +268,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "FrT.1508"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "bodies"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "FrT.1385"
       ],
       "gain": 1,
@@ -329,6 +319,17 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "fecche"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "FrT.1505"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "newe"
     },
     {
       "broken": 0,
@@ -475,7 +476,7 @@
       "word": "algates"
     }
   ],
-  "candidates_considered": 263,
+  "candidates_considered": 256,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fr_skeat.txt"

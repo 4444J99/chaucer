@@ -43,6 +43,7 @@
         "MkT.3455",
         "MkT.3457",
         "MkT.3475",
+        "MkT.3485",
         "MkT.3498",
         "MkT.3504",
         "MkT.3509",
@@ -72,7 +73,6 @@
         "MkT.3866",
         "MkT.3867",
         "MkT.3868",
-        "MkT.3871",
         "MkT.3895",
         "MkT.3898",
         "MkT.3904",
@@ -81,10 +81,11 @@
       ]
     },
     "final_e": {
-      "count": 63,
+      "count": 65,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
+        "MkP.3084",
         "MkP.3087",
         "MkP.3096",
         "MkP.3097",
@@ -147,6 +148,7 @@
         "MkT.3912",
         "MkT.3915",
         "MkT.3916",
+        "MkT.3934",
         "MkT.3956"
       ]
     },
@@ -172,22 +174,15 @@
       ]
     },
     "lexicon": {
-      "count": 49,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "MkP.3082",
-        "MkP.3084",
         "MkP.3119",
         "MkP.3150",
-        "MkP.3161",
-        "MkT.3236",
         "MkT.3266",
-        "MkT.3278",
         "MkT.3288",
-        "MkT.3289",
-        "MkT.3290",
-        "MkT.3305",
         "MkT.3309",
         "MkT.3333",
         "MkT.3334",
@@ -195,36 +190,24 @@
         "MkT.3337",
         "MkT.3357",
         "MkT.3409",
-        "MkT.3419",
         "MkT.3427",
-        "MkT.3451",
         "MkT.3461",
         "MkT.3463",
         "MkT.3465",
         "MkT.3467",
-        "MkT.3485",
         "MkT.3513",
-        "MkT.3517",
         "MkT.3527",
         "MkT.3535",
         "MkT.3588",
         "MkT.3656",
-        "MkT.3683",
         "MkT.3742",
         "MkT.3745",
-        "MkT.3756",
         "MkT.3782",
         "MkT.3787",
         "MkT.3811",
-        "MkT.3820",
         "MkT.3838",
         "MkT.3874",
-        "MkT.3875",
-        "MkT.3883",
-        "MkT.3902",
-        "MkT.3934",
-        "MkT.3938",
-        "MkT.3942"
+        "MkT.3938"
       ]
     },
     "variant": {
@@ -297,24 +280,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'goode' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 2
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -328,10 +300,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MkP.3084",
-      "syllables": 13,
+      "syllables": 12,
       "text": "That goode lief my wyf hadde herd this tale!"
     },
     {
@@ -1255,33 +1227,11 @@
       "text": "I wol yow seyn the lyf of seint Edward;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Tragedies': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Tragedies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Tragedies",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkP.3161",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Or elles first Tragedies wol I telle"
     },
     {
@@ -2312,34 +2262,14 @@
       "text": "Of which he drank y-nogh, shortly to seye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iudicum': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iudicum': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iudicum",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3236",
       "stanza": 7,
       "stanza_line": 8,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thus heelp him god, as _Iudicum_ can telle."
     },
     {
@@ -2878,36 +2808,14 @@
       "text": "This is to seyn, the princes everichoon,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'bodies': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'bodies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "bodies",
-            "word_index": 4
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3278",
       "stanza": 13,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "And eek three thousand bodies wer ther slayn"
     },
     {
@@ -3054,69 +2962,25 @@
       "text": "He slow, and rafte the skin of the leoun;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Centauros': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Centauros': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Centauros",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3289",
       "stanza": 14,
       "stanza_line": 5,
-      "syllables": 11,
+      "syllables": 10,
       "text": "He of Centauros leyde the boost adoun;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Arpies': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Arpies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Arpies",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3290",
       "stanza": 14,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "He Arpies slow, the cruel briddes felle;"
     },
     {
@@ -3274,36 +3138,14 @@
       "text": "What for his strengthe, and for his heigh bountee,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'reaume': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'reaume': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "reaume",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3305",
       "stanza": 16,
       "stanza_line": 5,
-      "syllables": 11,
+      "syllables": 10,
       "text": "And every reaume wente he for to see."
     },
     {
@@ -5117,37 +4959,14 @@
       "text": "Dronke of the same vessels sondry wynes,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'heriest': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'heriest': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "heriest",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3419",
       "stanza": 30,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 10,
       "text": "And heriest false goddes cursedly;"
     },
     {
@@ -5743,36 +5562,14 @@
       "text": "And whan that she was elder, she wolde kille"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Leouns': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Leouns': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Leouns",
-            "word_index": 0
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3451",
       "stanza": 34,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Leouns, lepardes, and beres al to-rente,"
     },
     {
@@ -6308,13 +6105,13 @@
     },
     {
       "form": "monk_stanza",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "MkT.3481",
       "stanza": 38,
       "stanza_line": 5,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Al were this Odenake wilde or tame,"
     },
     {
@@ -6353,20 +6150,19 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
-          "elision"
+          "final_e"
         ],
-        "cause": "lexicon",
+        "cause": "elision",
         "evidence": [
-          "'Odenake': proper name with no lexicon entry; its count varies"
+          "elide the vowel of 'Odenake' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "lexicon",
+            "cause": "elision",
             "delta": -1,
-            "detail": "'Odenake': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
+            "detail": "elide the vowel of 'Odenake' before the next word's vowel or weak h",
+            "kind": "hiatus",
             "word": "Odenake",
             "word_index": 4
           }
@@ -6859,37 +6655,14 @@
       "text": "That writ y-nough of this, I undertake."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Odenake': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Odenake': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Odenake",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3517",
       "stanza": 43,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "When Odenake was deed, she mightily"
     },
     {
@@ -9432,36 +9205,14 @@
       "text": "And drank anon; non other wo he made."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Ioyned': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ioyned': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioyned",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3683",
       "stanza": 63,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Whan might is Ioyned un-to crueltee,"
     },
     {
@@ -10438,34 +10189,14 @@
       "text": "Save in Bethulia, a strong citee,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Eliachim': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Eliachim': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Eliachim",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3756",
       "stanza": 72,
       "stanza_line": 8,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Wher Eliachim a prest was of that place."
     },
     {
@@ -11387,36 +11118,14 @@
       "text": "That many a man made to wepe and pleyne,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'guerdon': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'guerdon': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "guerdon",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3820",
       "stanza": 80,
       "stanza_line": 8,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Swich guerdon as bilongeth unto pryde."
     },
     {
@@ -12235,36 +11944,14 @@
       "text": "Ageyn Pompeius, fader thyn in lawe,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'chivalrye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'chivalrye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "chivalrye",
-            "word_index": 6
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3871",
       "stanza": 87,
       "stanza_line": 3,
-      "syllables": 12,
+      "syllables": 11,
       "text": "That of thorient hadde al the chivalrye"
     },
     {
@@ -12323,36 +12010,14 @@
       "text": "Save fewe folk that with Pompeius fledde,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'thorient': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'thorient': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "thorient",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3875",
       "stanza": 87,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thurgh which thou puttest al thorient in awe."
     },
     {
@@ -12433,36 +12098,14 @@
       "text": "Of Iulius, and him the heed he broghte."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'thorient': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'thorient': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "thorient",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3883",
       "stanza": 88,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Allas, Pompey, of thorient conquerour,"
     },
     {
@@ -12739,36 +12382,14 @@
       "text": "So manly was this Iulius at herte"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'estaatly': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'estaatly': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "estaatly",
-            "word_index": 4
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3902",
       "stanza": 91,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "And so wel lovede estaatly honestee,"
     },
     {
@@ -13240,25 +12861,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'Iuppiter': Skeat's initial I for J is read by the rules as a vowel syllable",
           "leave the final -e of 'bothe' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuppiter': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuppiter",
-            "word_index": 1
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -13273,12 +12882,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MkT.3934",
       "stanza": 95,
       "stanza_line": 2,
-      "syllables": 13,
+      "syllables": 12,
       "text": "Ther Iuppiter him wesh, bothe bak and syde,"
     },
     {
@@ -13381,36 +12990,14 @@
       "text": "'The tree,' quod she, 'the galwes is to mene,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuppiter': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuppiter': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuppiter",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3942",
       "stanza": 96,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "And Iuppiter bitokneth snow and reyn,"
     },
     {
@@ -13592,25 +13179,25 @@
   ],
   "parts": [
     {
-      "failed": 22,
+      "failed": 21,
       "first": "MkP.3079",
       "form": "heroic_couplet",
       "last": "MkP.3180",
       "part": "MkP",
-      "pass_rate": 0.7843,
-      "passed": 80,
+      "pass_rate": 0.7941,
+      "passed": 81,
       "total": 102
     },
     {
-      "failed": 165,
+      "failed": 149,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.7874,
-      "passed": 611,
+      "pass_rate": 0.808,
+      "passed": 627,
       "stanzas": 97,
-      "stanzas_all_pass": 15,
+      "stanzas_all_pass": 20,
       "total": 776
     }
   ],
@@ -13620,13 +13207,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 187,
-    "failed_excluding_recognised": 187,
-    "pass_rate": 0.787,
-    "passed": 691,
+    "failed": 170,
+    "failed_excluding_recognised": 170,
+    "pass_rate": 0.8064,
+    "passed": 708,
     "recognised": 0,
     "total": 878,
-    "valid": 691,
-    "valid_rate": 0.787
+    "valid": 708,
+    "valid_rate": 0.8064
   }
 }

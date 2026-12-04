@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 152,
-    "passed": 594,
+    "failed": 150,
+    "passed": 596,
     "total": 746
   },
   "candidates": [
@@ -74,19 +74,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "culter"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "MilT.3369",
-        "MilT.3501",
-        "MilT.3662"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "iohn"
     },
     {
       "broken": 0,
@@ -168,6 +155,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "MilT.3369",
+        "MilT.3662"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "iohn"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "MilT.3548",
         "MilT.3621"
       ],
@@ -199,18 +198,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "lever"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "MilT.3501",
-        "MilT.3510"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "lief"
     },
     {
       "broken": 0,
@@ -329,7 +316,7 @@
         "MilT.3848"
       ],
       "gain": 1,
-      "in_failing_lines": 10,
+      "in_failing_lines": 9,
       "variant": "no_final_e",
       "word": "seyde"
     },
@@ -343,17 +330,6 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "here"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "MilT.3414"
-      ],
-      "gain": 1,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "seye"
     },
     {
       "broken": 1,
@@ -377,6 +353,17 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "longinge"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MilT.3414"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "seye"
     },
     {
       "broken": 0,
@@ -489,9 +476,20 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "lenger"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MilT.3578"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "myrie"
     }
   ],
-  "candidates_considered": 370,
+  "candidates_considered": 367,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mil_skeat.txt"

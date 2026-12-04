@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 310,
-    "passed": 642,
+    "failed": 308,
+    "passed": 644,
     "total": 952
   },
   "candidates": [
@@ -54,6 +54,21 @@
       "broken": 0,
       "fixed": 7,
       "fixed_refs": [
+        "FranT.1220",
+        "FranT.1267",
+        "FranT.1478",
+        "FranT.1519",
+        "FranT.1530"
+      ],
+      "gain": 7,
+      "in_failing_lines": 10,
+      "variant": "no_final_e",
+      "word": "sholde"
+    },
+    {
+      "broken": 0,
+      "fixed": 7,
+      "fixed_refs": [
         "FranT.1009",
         "FranT.1323",
         "FranT.1331",
@@ -64,21 +79,6 @@
       "in_failing_lines": 7,
       "variant": "syncope",
       "word": "madame"
-    },
-    {
-      "broken": 0,
-      "fixed": 6,
-      "fixed_refs": [
-        "FranT.1267",
-        "FranT.1478",
-        "FranT.1519",
-        "FranT.1530",
-        "FranT.775"
-      ],
-      "gain": 6,
-      "in_failing_lines": 10,
-      "variant": "no_final_e",
-      "word": "sholde"
     },
     {
       "broken": 0,
@@ -165,7 +165,7 @@
         "FranT.968"
       ],
       "gain": 4,
-      "in_failing_lines": 11,
+      "in_failing_lines": 10,
       "variant": "no_final_e",
       "word": "herte"
     },
@@ -483,6 +483,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "FranT.1194",
+        "FranT.1220"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "somme"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "FranT.1265",
         "FranT.1602"
       ],
@@ -526,21 +538,9 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "colours"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "FranT.1611",
-        "FranT.803"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "coude"
     }
   ],
-  "candidates_considered": 654,
+  "candidates_considered": 652,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fkl_skeat.txt"

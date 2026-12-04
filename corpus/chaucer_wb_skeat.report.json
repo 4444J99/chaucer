@@ -111,7 +111,7 @@
       ]
     },
     "final_e": {
-      "count": 209,
+      "count": 210,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -200,6 +200,7 @@
         "WBP.424",
         "WBP.427",
         "WBP.428",
+        "WBP.431",
         "WBP.432",
         "WBP.440",
         "WBP.444",
@@ -359,7 +360,7 @@
       ]
     },
     "lexicon": {
-      "count": 62,
+      "count": 61,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -379,7 +380,6 @@
         "WBP.383",
         "WBP.396",
         "WBP.406",
-        "WBP.431",
         "WBP.436",
         "WBP.445",
         "WBP.483",
@@ -7027,24 +7027,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'lief': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'Thanne' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lief",
-            "word_index": 5
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -7058,10 +7047,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "WBP.431",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thanne wolde I seye, 'gode lief, tak keep"
     },
     {
