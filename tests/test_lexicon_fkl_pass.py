@@ -136,7 +136,7 @@ def test_all_entries_together_break_nothing(monkeypatch):
     without = _passing(lines)
     assert without <= with_entries
     fixed = with_entries - without
-    assert len(fixed) == 48
+    assert len(fixed) == 49
     assert len({r for r in fixed if r.startswith("Fran")}) == 16
 
 

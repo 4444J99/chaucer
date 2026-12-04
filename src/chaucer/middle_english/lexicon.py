@@ -273,6 +273,62 @@ DEFAULT_LEXICON: Lexicon = {
     # Not entered, because it breaks a line that passes without it: "ioye" read "joy" (Skeat's
     # "Ioye", 85 times) mends 50 lines but breaks KnT.3072 ("O parfyt Ioye, lasting ever-mo")
     # and PhyT.222 ("my laste Ioye also"), which scan with the form as the rules now read it.
+    # Knight's Tale second pass (#165). Each entry below sets only the syllable count (``core``
+    # and ``final_e``) of a form Skeat prints in the Knight's Tale (and, for a few, elsewhere):
+    # the rules split its vowel pair (-ie-, -io-, -eu-, -oe-, -uy-), read his I for J as a vowel,
+    # or leave a proper name's -e sounded. The count is the one that makes the printed verse
+    # lines in which the form stands scan; the evidence is Skeat's printed lines in the
+    # committed corpus (Skeat vol. 5, Knight's Tale, A.859-3108; the glossary entries "Fruyt"
+    # and "Meschief" in vol. 6 print the same spellings). Each entry was checked against every
+    # verse line of all 27 committed texts: together they mend 82 lines (47 in the Knight's
+    # Tale) and break no line that passed without them. Skeat's notes were not checked for these
+    # forms; the entries rest on the printed lines alone (README, "Verification status").
+    #
+    # Not entered, because each breaks a line that passes without it, or changes how a rhyme pair
+    # is classified, or stop the rhyme pronunciation correction (a count-only entry gives it no
+    # reading: "meschief" against "grief", "iuwyse" against "wyse"):
+    # "philostrate" and "saturne" (their -e is a rhyme -e: KnT.1727 gate /
+    # Philostrate, KnT.1327 turne / Saturne), "theseus" (as three
+    # syllables, 7 lines), "arcite" (5), "palamon" (19), "athenes" (4), "perotheus" (2), "emelye"
+    # (1), "ioye" (KnT.3072, PhyT.222), "ladyes", "bodyes", "special", "cruel", "dyen", "diane",
+    # "cryed", "pacience", "duetee", "iuge", "iuno", "arcita", "questioun", "possessioun",
+    # "conclusioun", "destruccioun", "habitacioun" and "disposicioun". Their counts vary in
+    # Chaucer's verse and stay listed as lexicon failures.
+    "egeus": LexEntry(core=3, final_e=False),
+    "ladies": LexEntry(core=2, final_e=False),
+    "rubies": LexEntry(core=2, final_e=False),
+    "fiers": LexEntry(core=1, final_e=False),
+    "fierse": LexEntry(core=1, final_e=True),
+    "foryeve": LexEntry(core=2, final_e=True),
+    "vengeaunce": LexEntry(core=2, final_e=True),
+    "unyolden": LexEntry(core=3, final_e=False),
+    "buried": LexEntry(core=2, final_e=False),
+    "caried": LexEntry(core=2, final_e=False),
+    "carieth": LexEntry(core=2, final_e=False),
+    "haried": LexEntry(core=2, final_e=False),
+    "carieden": LexEntry(core=3, final_e=False),
+    "tarien": LexEntry(core=2, final_e=False),
+    "chieftayn": LexEntry(core=2, final_e=False),
+    "habergeoun": LexEntry(core=3, final_e=False),
+    "diapred": LexEntry(core=2, final_e=False),
+    "deduyt": LexEntry(core=2, final_e=False),
+    "fruyt": LexEntry(core=1, final_e=False),
+    "variacioun": LexEntry(core=4, final_e=False),
+    "progressiouns": LexEntry(core=3, final_e=False),
+    "opiniouns": LexEntry(core=3, final_e=False),
+    "perpetuelly": LexEntry(core=4, final_e=False),
+    "obsequies": LexEntry(core=3, final_e=False),
+    "thebane": LexEntry(core=1, final_e=True),
+    "moevere": LexEntry(core=2, final_e=True),
+    "ielous": LexEntry(core=2, final_e=False),
+    "iournee": LexEntry(core=2, final_e=False),
+    "disioynt": LexEntry(core=2, final_e=False),
+    "atthalante": LexEntry(core=3, final_e=False),
+    "clemence": LexEntry(core=1, final_e=True),
+    "galgopheye": LexEntry(core=2, final_e=True),
+    "suyte": LexEntry(core=1, final_e=True),
+    "foryeten": LexEntry(core=3, final_e=False),
+    "foryet": LexEntry(core=2, final_e=False),
 }
 
 

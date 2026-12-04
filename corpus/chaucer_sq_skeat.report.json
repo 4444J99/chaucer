@@ -174,7 +174,7 @@
       ]
     },
     "lexicon": {
-      "count": 34,
+      "count": 33,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -184,7 +184,6 @@
         "SqT.56",
         "SqT.58",
         "SqT.60",
-        "SqT.73",
         "SqT.74",
         "SqT.79",
         "SqT.192",
@@ -1269,33 +1268,11 @@
       "text": "Ther nis no man that may reporten al."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'tarien': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'tarien': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "tarien",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.73",
-      "syllables": 12,
+      "syllables": 11,
       "text": "I wol nat tarien yow, for it is pryme,"
     },
     {
@@ -9391,13 +9368,13 @@
       "total": 8
     },
     {
-      "failed": 170,
+      "failed": 169,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.744,
-      "passed": 494,
+      "pass_rate": 0.7455,
+      "passed": 495,
       "total": 664
     }
   ],
@@ -9407,13 +9384,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 174,
-    "failed_excluding_recognised": 174,
-    "pass_rate": 0.7411,
-    "passed": 498,
+    "failed": 173,
+    "failed_excluding_recognised": 173,
+    "pass_rate": 0.7426,
+    "passed": 499,
     "recognised": 0,
     "total": 672,
-    "valid": 498,
-    "valid_rate": 0.7411
+    "valid": 499,
+    "valid_rate": 0.7426
   }
 }

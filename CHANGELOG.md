@@ -14,6 +14,11 @@ reconstruction.
 
 ### Added
 
+- A Knight's Tale second lexicon pass: 35 entries for forms whose vowel pairs the rules split
+  (-ie-, -io-, -eu-, -uy-) and for Skeat's I-for-J spellings, each breaking no passing line and
+  leaving every rhyme classification unchanged; the Knight's Tale report passes 1,744 of 2,250
+  lines (it was 1,697), its lexicon failures fall from 131 to 86, and every other artefact
+  regenerates. Forms whose count varies (Theseus, Arcite, Palamon, Athenes, ioye) stay listed.
 - A second edition-linked apparatus entry and committed page record Skeat's *aryve* and the
   Riverside *armee* at GP.60, alongside the manuscript readings reported by Skeat. Its source
   now cites Skeat's note to A. 60 specifically, and the static site's variants page links to it.

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 328,
-    "passed": 862,
+    "failed": 323,
+    "passed": 867,
     "total": 1190
   },
   "candidates": [
@@ -284,19 +284,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "MLT.374",
-        "MLT.521",
-        "MLT.983"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "lenger"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "MLT.1080",
         "MLT.536",
         "MLT.979"
@@ -545,9 +532,21 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "kepe"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MLT.218",
+        "MLT.848"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "sawe"
     }
   ],
-  "candidates_considered": 722,
+  "candidates_considered": 707,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ml_skeat.txt"

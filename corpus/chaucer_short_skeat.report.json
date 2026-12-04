@@ -188,7 +188,7 @@
       ]
     },
     "lexicon": {
-      "count": 37,
+      "count": 36,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -202,7 +202,6 @@
         "ABC.142",
         "ABC.169",
         "Pity.11",
-        "Pity.14",
         "Pity.42",
         "Pity.52",
         "Pity.57",
@@ -3034,13 +3033,13 @@
     },
     {
       "form": "monk_stanza",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ABC.176",
       "stanza": 22,
       "stanza_line": 8,
-      "syllables": 11,
+      "syllables": 10,
       "text": "That ye ben from vengeaunce ay our targe."
     },
     {
@@ -3421,36 +3420,14 @@
       "text": "Or tellen any of my peynes smerte,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'buried': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'buried': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "buried",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "Pity.14",
       "stanza": 2,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "I fond hir deed, and buried in an herte."
     },
     {
@@ -12240,13 +12217,11 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
-          "lexicon"
+          "final_e"
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h",
-          "'Ielous': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "elide the vowel of 'the' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -12257,14 +12232,6 @@
             "kind": "hiatus",
             "word": "the",
             "word_index": 2
-          },
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ielous': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ielous",
-            "word_index": 3
           }
         ]
       },
@@ -12273,12 +12240,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "Ven.62",
       "stanza": 8,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "And let the Ielous putte hit in assay"
     },
     {
@@ -13267,13 +13234,13 @@
       "total": 184
     },
     {
-      "failed": 32,
+      "failed": 31,
       "first": "Pity.1",
       "form": "rhyme_royal",
       "last": "Pity.119",
       "part": "Pity",
-      "pass_rate": 0.7311,
-      "passed": 87,
+      "pass_rate": 0.7395,
+      "passed": 88,
       "stanzas": 17,
       "stanzas_all_pass": 0,
       "total": 119
@@ -13441,13 +13408,13 @@
     "sha256": "d344fdbad378c7976422dc690f0c61ea9b213ac46df7b24da511a4c415d75f24"
   },
   "summary": {
-    "failed": 192,
-    "failed_excluding_recognised": 192,
-    "pass_rate": 0.757,
-    "passed": 598,
+    "failed": 191,
+    "failed_excluding_recognised": 191,
+    "pass_rate": 0.7582,
+    "passed": 599,
     "recognised": 0,
     "total": 790,
-    "valid": 598,
-    "valid_rate": 0.757
+    "valid": 599,
+    "valid_rate": 0.7582
   }
 }

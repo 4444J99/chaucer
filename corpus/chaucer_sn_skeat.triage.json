@@ -1,13 +1,13 @@
 {
   "baseline": {
-    "failed": 148,
-    "passed": 405,
+    "failed": 144,
+    "passed": 409,
     "total": 553
   },
   "candidates": [
     {
-      "broken": 1,
-      "fixed": 10,
+      "broken": 2,
+      "fixed": 9,
       "fixed_refs": [
         "SNP.92",
         "SNP.99",
@@ -15,8 +15,8 @@
         "SNT.194",
         "SNT.275"
       ],
-      "gain": 9,
-      "in_failing_lines": 10,
+      "gain": 7,
+      "in_failing_lines": 9,
       "variant": "syncope",
       "word": "cecile"
     },
@@ -46,7 +46,7 @@
         "SNT.412"
       ],
       "gain": 6,
-      "in_failing_lines": 10,
+      "in_failing_lines": 9,
       "variant": "no_final_e",
       "word": "cecile"
     },
@@ -250,18 +250,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "bisinesse"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "SNT.407",
-        "SNT.548"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "buried"
     },
     {
       "broken": 0,
@@ -511,9 +499,20 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "almache"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SNT.321"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "dere"
     }
   ],
-  "candidates_considered": 376,
+  "candidates_considered": 367,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sn_skeat.txt"

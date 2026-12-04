@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 66,
+      "count": 67,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -57,6 +57,7 @@
         "MkT.3602",
         "MkT.3622",
         "MkT.3648",
+        "MkT.3658",
         "MkT.3669",
         "MkT.3672",
         "MkT.3719",
@@ -171,7 +172,7 @@
       ]
     },
     "lexicon": {
-      "count": 53,
+      "count": 49,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -181,7 +182,6 @@
         "MkP.3150",
         "MkP.3161",
         "MkT.3236",
-        "MkT.3240",
         "MkT.3266",
         "MkT.3278",
         "MkT.3288",
@@ -207,10 +207,8 @@
         "MkT.3517",
         "MkT.3527",
         "MkT.3535",
-        "MkT.3543",
         "MkT.3588",
         "MkT.3656",
-        "MkT.3658",
         "MkT.3683",
         "MkT.3742",
         "MkT.3745",
@@ -224,7 +222,6 @@
         "MkT.3875",
         "MkT.3883",
         "MkT.3902",
-        "MkT.3932",
         "MkT.3934",
         "MkT.3938",
         "MkT.3942"
@@ -2379,36 +2376,14 @@
       "text": "The gates of the toun he hath up-plight,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'caried': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'caried': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "caried",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3240",
       "stanza": 8,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "And on his bak y-caried hem hath he"
     },
     {
@@ -7236,36 +7211,14 @@
       "text": "Of Rome cam in-to his hondes tweye,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'vengeaunce': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'vengeaunce': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "vengeaunce",
-            "word_index": 8
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3543",
       "stanza": 46,
       "stanza_line": 3,
-      "syllables": 12,
+      "syllables": 11,
       "text": "He shoop up-on this queen to do vengeaunce,"
     },
     {
@@ -9070,24 +9023,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'rubies': the rules split a vowel sequence into two syllables",
           "syncopate an unstressed syllable of 'saphires'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'rubies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "rubies",
-            "word_index": 1
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -9102,12 +9044,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MkT.3658",
       "stanza": 60,
       "stanza_line": 6,
-      "syllables": 13,
+      "syllables": 12,
       "text": "Of rubies, saphires, and of perles whyte"
     },
     {
@@ -13275,37 +13217,14 @@
       "text": "Of which he was so proud and eek so fayn,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'vengeaunce': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'vengeaunce': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "vengeaunce",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3932",
       "stanza": 94,
       "stanza_line": 8,
-      "syllables": 12,
+      "syllables": 11,
       "text": "That in vengeaunce he al his herte sette."
     },
     {
@@ -13683,13 +13602,13 @@
       "total": 102
     },
     {
-      "failed": 168,
+      "failed": 165,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.7835,
-      "passed": 608,
+      "pass_rate": 0.7874,
+      "passed": 611,
       "stanzas": 97,
       "stanzas_all_pass": 15,
       "total": 776
@@ -13701,13 +13620,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 190,
-    "failed_excluding_recognised": 190,
-    "pass_rate": 0.7836,
-    "passed": 688,
+    "failed": 187,
+    "failed_excluding_recognised": 187,
+    "pass_rate": 0.787,
+    "passed": 691,
     "recognised": 0,
     "total": 878,
-    "valid": 688,
-    "valid_rate": 0.7836
+    "valid": 691,
+    "valid_rate": 0.787
   }
 }

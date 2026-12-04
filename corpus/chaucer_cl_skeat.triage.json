@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 204,
-    "passed": 1008,
+    "failed": 203,
+    "passed": 1009,
     "total": 1212
   },
   "candidates": [
@@ -465,17 +465,6 @@
       "word": "sholde"
     },
     {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "ClT.263"
-      ],
-      "gain": 1,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "bothe"
-    },
-    {
       "broken": 2,
       "fixed": 3,
       "fixed_refs": [
@@ -487,6 +476,17 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "tyme"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ClT.263"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "bothe"
     },
     {
       "broken": 0,
@@ -511,7 +511,7 @@
       "word": "face"
     }
   ],
-  "candidates_considered": 523,
+  "candidates_considered": 521,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cl_skeat.txt"

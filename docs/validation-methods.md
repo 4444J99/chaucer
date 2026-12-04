@@ -163,8 +163,8 @@ or more away from its word's stress). A pentameter line of 9 to 11 syllables fit
 template (iambic; initial inversion; headless; broken-backed, the clash across a word boundary;
 any ten-syllable template plus an unstressed eleventh) puts no stressed syllable on an off-beat
 and no unstressed one on a beat. Lines of other lengths are reported `unaligned` and not scored.
-The score is the share of aligned lines that fit. Baseline: 515 of 752 aligned General Prologue
-lines (0.6848); over the 25 Canterbury texts 9,540 of 14,765 (0.6461).
+The score is the share of aligned lines that fit. Baseline: 516 of 752 aligned General Prologue
+lines (0.6862); over the 25 Canterbury texts 9,578 of 14,807 (0.6469).
 
 *Cannot show.* The word stress is the transcriber's heuristic (lexicon, prefix, Romance ending,
 else initial): it misses *bi-* as a prefix and stresses Romance words one way where Chaucer uses

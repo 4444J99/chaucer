@@ -221,11 +221,10 @@
       ]
     },
     "lexicon": {
-      "count": 36,
+      "count": 33,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "CYP.567",
         "CYP.574",
         "CYP.575",
         "CYP.579",
@@ -250,8 +249,6 @@
         "CYT.1146",
         "CYT.1175",
         "CYT.1178",
-        "CYT.1219",
-        "CYT.1221",
         "CYT.1258",
         "CYT.1304",
         "CYT.1385",
@@ -418,33 +415,11 @@
       "text": "A male tweyfold on his croper lay,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'caried': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'caried': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "caried",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYP.567",
-      "syllables": 11,
+      "syllables": 10,
       "text": "It semed that he caried lyte array."
     },
     {
@@ -8877,33 +8852,11 @@
       "text": "They opened and shette, and wente hir weye."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'carieden': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'carieden': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "carieden",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1219",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And forth with hem they carieden the keye,"
     },
     {
@@ -8935,34 +8888,11 @@
       "text": "And come agayn with-outen any delay."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'tarien': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'tarien': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "tarien",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1221",
-      "syllables": 11,
+      "syllables": 10,
       "text": "What sholde I tarien al the longe day?"
     },
     {
@@ -12380,23 +12310,23 @@
   ],
   "parts": [
     {
-      "failed": 35,
+      "failed": 34,
       "first": "CYP.554",
       "form": "heroic_couplet",
       "last": "CYP.719",
       "part": "CYP",
-      "pass_rate": 0.7892,
-      "passed": 131,
+      "pass_rate": 0.7952,
+      "passed": 132,
       "total": 166
     },
     {
-      "failed": 187,
+      "failed": 185,
       "first": "CYT.720",
       "form": "heroic_couplet",
       "last": "CYT.1481",
       "part": "CYT",
-      "pass_rate": 0.7546,
-      "passed": 575,
+      "pass_rate": 0.7572,
+      "passed": 577,
       "total": 762
     }
   ],
@@ -12406,13 +12336,13 @@
     "sha256": "3810c0833c548c42e40cb73e71671f342f9d6b427a5cd5a0807352cab0111e41"
   },
   "summary": {
-    "failed": 222,
-    "failed_excluding_recognised": 221,
-    "pass_rate": 0.7608,
-    "passed": 706,
+    "failed": 219,
+    "failed_excluding_recognised": 218,
+    "pass_rate": 0.764,
+    "passed": 709,
     "recognised": 1,
     "total": 928,
-    "valid": 707,
-    "valid_rate": 0.7619
+    "valid": 710,
+    "valid_rate": 0.7651
   }
 }

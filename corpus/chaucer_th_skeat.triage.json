@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 39,
-    "passed": 189,
+    "failed": 37,
+    "passed": 191,
     "total": 228
   },
   "candidates": [
@@ -91,45 +91,12 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "Thop.1970"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "corage"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "Thop.2085"
       ],
       "gain": 1,
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "drury"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "Thop.1970"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "fiers"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "Thop.2051"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "habergeoun"
     },
     {
       "broken": 0,
@@ -449,9 +416,38 @@
       "in_failing_lines": 1,
       "variant": "no_final_e",
       "word": "ale"
+    },
+    {
+      "broken": 1,
+      "fixed": 1,
+      "fixed_refs": [
+        "Thop.1987"
+      ],
+      "gain": 0,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "anoon"
+    },
+    {
+      "broken": 0,
+      "fixed": 0,
+      "fixed_refs": [],
+      "gain": 0,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "armoure"
+    },
+    {
+      "broken": 0,
+      "fixed": 0,
+      "fixed_refs": [],
+      "gain": 0,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "benedicite"
     }
   ],
-  "candidates_considered": 82,
+  "candidates_considered": 77,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_th_skeat.txt"

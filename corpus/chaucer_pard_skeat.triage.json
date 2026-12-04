@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 182,
-    "passed": 500,
+    "failed": 179,
+    "passed": 503,
     "total": 682
   },
   "candidates": [
@@ -93,6 +93,19 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
+        "PardT.656",
+        "PardT.910",
+        "PardT.925"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "cometh"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
         "PardT.484",
         "PardT.497",
         "PardT.549"
@@ -114,19 +127,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "firste"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "PardT.791",
-        "PardT.799",
-        "PardT.800"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "tresor"
     },
     {
       "broken": 2,
@@ -170,30 +170,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "PardT.665",
-        "PardT.791"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "caried"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "PardT.910",
-        "PardT.925"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "cometh"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "PardP.462",
         "PardT.602"
       ],
@@ -201,6 +177,18 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "holde"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "PardT.784",
+        "PardT.846"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "mighte"
     },
     {
       "broken": 0,
@@ -455,6 +443,18 @@
       "word": "taverner"
     },
     {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "PardT.799",
+        "PardT.800"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "tresor"
+    },
+    {
       "broken": 2,
       "fixed": 3,
       "fixed_refs": [
@@ -504,7 +504,7 @@
       "word": "live"
     }
   ],
-  "candidates_considered": 435,
+  "candidates_considered": 430,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_pard_skeat.txt"

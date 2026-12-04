@@ -196,13 +196,12 @@
       ]
     },
     "lexicon": {
-      "count": 29,
+      "count": 27,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "TC1.4",
         "TC1.9",
-        "TC1.45",
         "TC1.52",
         "TC1.67",
         "TC1.118",
@@ -211,7 +210,6 @@
         "TC1.187",
         "TC1.197",
         "TC1.264",
-        "TC1.385",
         "TC1.508",
         "TC1.529",
         "TC1.569",
@@ -964,36 +962,14 @@
       "text": "That god hem graunte ay good perseveraunce,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'ladies': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'ladies': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "ladies",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "TC1.45",
       "stanza": 7,
       "stanza_line": 3,
-      "syllables": 12,
+      "syllables": 11,
       "text": "And sende hem might hir ladies so to plese,"
     },
     {
@@ -5801,36 +5777,14 @@
       "text": "Remembring him, that love to wyde y-blowe"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'fruyt': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'fruyt': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "fruyt",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "TC1.385",
       "stanza": 55,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Yelt bittre fruyt, though swete seed be sowe."
     },
     {
@@ -16246,13 +16200,13 @@
   ],
   "parts": [
     {
-      "failed": 190,
+      "failed": 188,
       "first": "TC1.1",
       "form": "rhyme_royal",
       "last": "TC1.1092",
       "part": "TC1",
-      "pass_rate": 0.826,
-      "passed": 902,
+      "pass_rate": 0.8278,
+      "passed": 904,
       "stanzas": 156,
       "stanzas_all_pass": 42,
       "total": 1092
@@ -16264,13 +16218,13 @@
     "sha256": "643a0e96abb6a5d6578a2863570edb1e5a5eb3a7c4cfdf5aa7478f5832b15fa4"
   },
   "summary": {
-    "failed": 190,
-    "failed_excluding_recognised": 189,
-    "pass_rate": 0.826,
-    "passed": 902,
+    "failed": 188,
+    "failed_excluding_recognised": 187,
+    "pass_rate": 0.8278,
+    "passed": 904,
     "recognised": 1,
     "total": 1092,
-    "valid": 903,
-    "valid_rate": 0.8269
+    "valid": 905,
+    "valid_rate": 0.8288
   }
 }
