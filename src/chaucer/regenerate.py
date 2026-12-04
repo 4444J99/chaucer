@@ -280,10 +280,35 @@ def steps(root: Path | str = ".") -> list[Step]:
             ),
         ),
         Step(
-            "Apparatus page (GP.252b/c)",
-            "chaucer apparatus --format html -o corpus/chaucer_apparatus_gp252.html",
-            (("apparatus", "--format", "html", "-o", "corpus/chaucer_apparatus_gp252.html"),),
-            ("corpus/chaucer_apparatus_gp252.html",),
+            "Apparatus pages (GP.60 and GP.252b/c)",
+            "chaucer apparatus --entry gp-252b-c-friar-ferme --format html -o "
+            "corpus/chaucer_apparatus_gp252.html; chaucer apparatus --entry "
+            "gp-60-aryve-armee --format html -o "
+            "corpus/chaucer_apparatus_gp-60-aryve-armee.html",
+            (
+                (
+                    "apparatus",
+                    "--entry",
+                    "gp-252b-c-friar-ferme",
+                    "--format",
+                    "html",
+                    "-o",
+                    "corpus/chaucer_apparatus_gp252.html",
+                ),
+                (
+                    "apparatus",
+                    "--entry",
+                    "gp-60-aryve-armee",
+                    "--format",
+                    "html",
+                    "-o",
+                    "corpus/chaucer_apparatus_gp-60-aryve-armee.html",
+                ),
+            ),
+            (
+                "corpus/chaucer_apparatus_gp252.html",
+                "corpus/chaucer_apparatus_gp-60-aryve-armee.html",
+            ),
             ("tests/test_apparatus.py::test_committed_page_matches_fresh_render",),
         ),
         Step(

@@ -76,6 +76,10 @@ CORPUS_WORKS: dict[str, tuple[str, ...]] = {
 }
 
 
+def _entries(n: int) -> str:
+    return f"{n} entry" if n == 1 else f"{n} entries"
+
+
 def _glossary_sources(root: Path) -> dict[str, Any]:
     """How many seed glosses cite the pinned printed glossary, and how many forms checked
     against it were left unglossed."""
@@ -520,7 +524,7 @@ def _asks(s: dict[str, Any], catalogue: orders_mod.TaleOrderCatalogue) -> list[d
             f"A stress check (iambic, initial inversion, headless, broken-backed, feminine "
             f"ending; monosyllables free): {st['fit']:,} of {st['aligned']:,} aligned corpus "
             f"pentameter lines fit ({_pct(st['fit'] / st['aligned'])}), the corpus baseline.",
-            f"An apparatus ({s['apparatus']['entries']} entry) and "
+            f"An apparatus ({_entries(s['apparatus']['entries'])}) and "
             f"{s['apparatus']['variant_units']} variant-reading units.",
         ],
         "lacks": [
@@ -641,7 +645,7 @@ def render_markdown(s: dict[str, Any]) -> str:
         f"citations of {g['source']}); {g['unsettled']} forms checked and left unsettled "
         f"({g['unsettled'] - g['unsettled_unglossed']} seed glosses without a printed source, "
         f"{g['unsettled_unglossed']} unglossed forms).",
-        f"- Apparatus: {a['entries']} entry ({', '.join(a['entry_ids'])}).",
+        f"- Apparatus: {_entries(a['entries'])} ({', '.join(a['entry_ids'])}).",
         f"- Variant readings: {a['variant_units']} units, "
         f"{a['variant_refs'][0]} to {a['variant_refs'][-1]}."
         if a["variant_refs"]
@@ -744,7 +748,7 @@ def format_text(s: dict[str, Any]) -> str:
         f"Lexicon: {s['lexicon']['entries']} entries",
         f"Glossary: {g['glossed_forms']:,}/{g['forms']:,} forms, {_pct(g['token_share'])} tokens, "
         f"{g['cited']:,} cited",
-        f"Apparatus: {s['apparatus']['entries']} entry; variants: "
+        f"Apparatus: {_entries(s['apparatus']['entries'])}; variants: "
         f"{s['apparatus']['variant_units']} units",
         f"Tale orders: {len(s['orders']['orders'])}; filters: "
         + ", ".join(s["orders"]["filter_dimensions"]),

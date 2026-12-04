@@ -89,6 +89,10 @@ COPIED_PAGES: tuple[tuple[str, str], ...] = (
     ("canterbury_tale_orders.html", "orders/comparison.html"),
     ("tale_order_filters.html", "orders/filters.html"),
     ("chaucer_apparatus_gp252.html", "variants/apparatus_gp252.html"),
+    (
+        "chaucer_apparatus_gp-60-aryve-armee.html",
+        "variants/apparatus_gp-60-aryve-armee.html",
+    ),
     ("missing_tales_ledger.html", "reconstructions/ledger.html"),
 )
 
@@ -528,8 +532,9 @@ def render_variants(
         f"(<code>{esc(vs.corpus_id)}</code>): what the manuscripts and editions read at each "
         "lemma, quoted from the cited sources, with a confidence level. Line references link to "
         "the line in the reader. Data: <code>src/chaucer/data/variants.json</code>; the same "
-        "listing is <code>chaucer variants</code>. The disputed Friar lines have their own "
-        '<a href="apparatus_gp252.html">apparatus page (GP.252b/c)</a>.</p>',
+        "listing is <code>chaucer variants</code>. The disputed readings have apparatus pages "
+        'for <a href="apparatus_gp-60-aryve-armee.html">GP.60</a> and '
+        '<a href="apparatus_gp252.html">GP.252b/c</a>.</p>',
         '<h2>Confidence levels</h2><dl class="entry">',
     ]
     for k, v in vs.confidence_levels.items():
@@ -546,6 +551,11 @@ def render_variants(
             f"<dt>{_ref_link(e.ref, lines, site_path)} <em>{esc(e.lemma)}</em>]"
             f'<span class="tag">{esc(e.confidence)}</span></dt><dd>{readings}</dd>'
         )
+        if e.id == "GP.60-aryve":
+            body.append(
+                '<dd><a href="apparatus_gp-60-aryve-armee.html">Editorial apparatus for '
+                "GP.60</a></dd>"
+            )
         for ed in e.editions:
             mark = " (emendation)" if ed.emendation else ""
             body.append(

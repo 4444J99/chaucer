@@ -40,7 +40,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
 | Cited language and narrative filters over a tale order (genre, verse form, teller's estate, link evidence, completeness) | `chaucer.order_filters`, `src/chaucer/data/tale_filters.json` | implemented |
-| Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (one entry: GP.252b/c) |
+| Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (two entries: GP.60 and GP.252b/c) |
 | Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (32 General Prologue units) |
 | Passage validation (six separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
 | Stress check (word stress against the iambic line and its cited variations; corpus baseline) | `chaucer.stress` | implemented (transcriber's heuristic stress) |
@@ -275,7 +275,7 @@ vocabulary list, scansion report, practice sheet and IPA table:
 | `ipa/`, `other/ipa/` | The IPA tables per text and the pronunciation reports as pages | `corpus/ipa/`, `corpus/other/ipa/` (each `report.md` rendered) |
 | `reports/`, `practice/` | The scansion report page and practice sheet of each text (Troilus and the short poems get report pages rendered from their committed reports) | `corpus/*.report.html`, `*.report.json`, `*.practice.html` |
 | `sources/` | Sources and analogues of every tale, and the pilgrims who tell no tale, every corpus quotation linked to its line in the reader | rendered here from `src/chaucer/data/sources_analogues.json` |
-| `variants/` | Every variant reading with its witnesses, editions and quoted evidence, lines linked to the reader; the GP.252b/c apparatus | rendered here from `src/chaucer/data/variants.json`; `corpus/chaucer_apparatus_gp252.html` |
+| `variants/` | Every variant reading with its witnesses, editions and quoted evidence, lines linked to the reader; the GP.252b/c and GP.60 apparatus pages (`corpus/chaucer_apparatus_gp252.html`, `corpus/chaucer_apparatus_gp-60-aryve-armee.html`) | rendered here from `src/chaucer/data/variants.json`; `corpus/chaucer_apparatus_gp252.html`, `corpus/chaucer_apparatus_gp-60-aryve-armee.html` |
 | `orders/` | The tale-order comparison and the filters page | `corpus/canterbury_tale_orders.html`, `corpus/tale_order_filters.html` |
 | `reconstructions/` | The missing-tales ledger and every reconstruction run (labelled machine reconstruction) | `corpus/missing_tales_ledger.html`, `corpus/reconstructions/` |
 | `status/` | The project status page | `docs/STATUS.md` rendered |
@@ -1253,13 +1253,16 @@ Prologue units, so the tales' variants show up only through Skeat's brackets.
 ### Edition-linked apparatus
 
 `chaucer apparatus` shows, for a disputed reading, which witnesses attest or omit it, what each
-editor did, and where each statement comes from. The first entry covers the Friar's two lines
+editor did, and where each statement comes from. One entry covers the Friar's two lines
 `GP.252b` / `GP.252c` (Hengwrt has them; Skeat reports the other manuscripts omit them; the
 black-letter editions and Tyrwhitt carry them; the Six-Text edition prints them uncounted). Every
 report is Skeat's wording from the *Notes* volume, with a locator (the one inference is marked); no manuscript image or later
 edition has been collated, and the entry says so. `--corpus corpus/chaucer_gp_skeat.txt` fails if a
-disputed line is missing or reads differently. `corpus/chaucer_apparatus_gp252.html` is the page; a
-test verifies it matches a fresh render. Add witnesses only with a source and locator.
+disputed line is missing or reads differently. A second entry records Skeat's *aryve* and the
+Riverside *armee* at GP.60, with Skeat's manuscript reports and each edition's line. The committed
+pages are `corpus/chaucer_apparatus_gp252.html` and
+`corpus/chaucer_apparatus_gp-60-aryve-armee.html`; a test verifies both against fresh renders.
+Add witnesses only with a source and locator.
 
 ### Variant readings and passage validation
 
@@ -2118,6 +2121,7 @@ entry per text, with the pass totals of its report.
 | `chaucer_tc1_skeat.report.json`, `chaucer_short_skeat.report.json` | Their scansion reports |
 | `chaucer_pars_skeat.practice.html` | `practice-sheet` for ParsP.1–ParsP.12 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
+| `chaucer_apparatus_gp-60-aryve-armee.html` | Apparatus page for the disputed *aryve* / *armee* reading at GP.60 |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
 | `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
 | `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
@@ -2269,6 +2273,25 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-04 the remaining review findings on #155 were fixed: witnesses may carry a `reading`, so
+the GP.60 stance column and JSON tally (`by_reading`) preserve each reported form, including the
+separate Harleian *ariue* and Cambridge *aryue* readings; the status page pluralises "entries"; the
+README site table names the GP.60 page; the branch was merged with main and `chaucer regenerate`
+run. The repository gate passed.
+
+On 2026-12-03 the review findings on the second apparatus entry (#155) were fixed: Skeat's GP.60
+decision now cites the note to A. 60 and its checked line and retrieval date, rather than the
+source scoped to A. 252-253; the static site copies the GP.60 apparatus and links it both from
+the variants introduction and its GP.60 unit. Focused regression tests cover both findings.
+The repository gate and `PYTHONPATH=src python3 -m chaucer regenerate --check` pass.
+
+On 2026-12-03 the second edition-linked apparatus entry (#139) passed `ruff check .`,
+`ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`, and
+`PYTHONPATH=src python3 -m chaucer regenerate --check`. The GP.60 line was checked verbatim
+against the committed Skeat corpus; Skeat's *aryve*, Riverside's *armee*, the manuscript readings,
+and every locator are carried over from the checked evidence in `variants.json`. The Riverside
+reading was checked through the cited archived Harvard transcription, not the printed volume,
+and no manuscript image was consulted.
 On 2026-12-03 `tests/test_readme.py` was added. It checks only that backticked paths beginning
 with the directory names .github or tests in this section name files that exist; a reference to a removed
 `src/`, `scripts/` or other file is not detected. The earlier planning pass for #125 (pull request

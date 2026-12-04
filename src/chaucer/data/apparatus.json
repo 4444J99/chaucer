@@ -8,6 +8,14 @@
     {
       "id": "skeat-1900-notes",
       "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900, note to A. 252, 253 (Project Gutenberg #43016, GITenberg commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, file 43016-8.txt, retrieved 2026-11-30)."
+    },
+    {
+      "id": "skeat-1900-notes-a60",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900, note to A. 60 (Project Gutenberg #43016, GITenberg commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, file 43016-8.txt, line 1316, retrieved 2026-12-01)."
+    },
+    {
+      "id": "riverside-1987-via-harvard",
+      "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue, line 60. Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which identifies its Middle English text as from The Riverside Chaucer; Internet Archive capture 20241231204147, retrieved 2026-12-01. Not collated against the printed volume."
     }
   ],
   "entries": [
@@ -15,10 +23,19 @@
       "id": "gp-252b-c-friar-ferme",
       "title": "The Friar's two lines on the 'ferme' (GP.252b, GP.252c)",
       "corpus_id": "chaucer-gp-skeat",
-      "context_refs": ["GP.252", "GP.253"],
+      "context_refs": [
+        "GP.252",
+        "GP.253"
+      ],
       "disputed_lines": [
-        {"ref": "GP.252b", "text": "[And yaf a certeyn ferme for the graunt;"},
-        {"ref": "GP.252c", "text": "Noon of his bretheren cam ther in his haunt;]"}
+        {
+          "ref": "GP.252b",
+          "text": "[And yaf a certeyn ferme for the graunt;"
+        },
+        {
+          "ref": "GP.252c",
+          "text": "Noon of his bretheren cam ther in his haunt;]"
+        }
       ],
       "question": "Are these two lines, which sit between lines 252 and 253 of the General Prologue, Chaucer's, and should they be counted in the line numbering?",
       "witnesses": [
@@ -89,10 +106,119 @@
       ],
       "meter": {
         "note": "Both lines are copied verbatim from the corpus and are scanned like any other row; their pass or fail in the ingest report is a property of the lexicon, not evidence for or against authenticity.",
-        "ingest_refs": ["GP.252b", "GP.252c"]
+        "ingest_refs": [
+          "GP.252b",
+          "GP.252c"
+        ]
       },
       "gloss": "Skeat's gloss: 'And gave a certain annual payment for the grant (to be licensed to beg; in consequence of which) none of his brethren came with his limit.'",
       "verification": "Every witness report here is Skeat's statement, except where a report marks an inference; manuscript names and shelfmarks beyond Skeat's wording are not given. No manuscript image, facsimile or later edition (Manly-Rickert, Riverside) has been consulted; add witnesses only with a source and locator."
+    },
+    {
+      "id": "gp-60-aryve-armee",
+      "title": "The Knight's 'aryve' or 'armee' (GP.60)",
+      "corpus_id": "chaucer-gp-skeat",
+      "context_refs": [
+        "GP.59",
+        "GP.61"
+      ],
+      "disputed_lines": [
+        {
+          "ref": "GP.60",
+          "text": "At many a noble aryve hadde he be."
+        }
+      ],
+      "question": "At GP.60, should the Knight's campaigns be described with 'aryve' (arrival or disembarkation) or 'armee' (army)?",
+      "witnesses": [
+        {
+          "id": "skeat-text",
+          "label": "Skeat's text (1900)",
+          "kind": "critical-edition",
+          "attests": true,
+          "reading": "aryve",
+          "counted_in_numbering": true,
+          "source_id": "skeat-1900-text",
+          "locator": "A 60",
+          "report": "Skeat prints: 'At many a noble aryve hadde he be.'"
+        },
+        {
+          "id": "riverside",
+          "label": "The Riverside Chaucer (Benson, 1987)",
+          "kind": "critical-edition",
+          "attests": true,
+          "reading": "armee",
+          "counted_in_numbering": true,
+          "source_id": "riverside-1987-via-harvard",
+          "locator": "Fragment I, General Prologue, l. 60",
+          "report": "Riverside prints: 'At many a noble armee hadde he be.'"
+        },
+        {
+          "id": "harley",
+          "label": "Harleian MS. 7334",
+          "kind": "manuscript",
+          "attests": true,
+          "reading": "ariue",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 60",
+          "report": "Skeat's footnote reports 'Hl. ariue'."
+        },
+        {
+          "id": "cambridge",
+          "label": "Cambridge University Library MS. Gg. 4. 27",
+          "kind": "manuscript",
+          "attests": true,
+          "reading": "aryue",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 60",
+          "report": "Skeat's footnote reports 'Cm. aryue'."
+        },
+        {
+          "id": "ellesmere-hengwrt",
+          "label": "Ellesmere and Hengwrt manuscripts",
+          "kind": "manuscript-group",
+          "attests": true,
+          "reading": "armee",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 60",
+          "report": "Skeat's footnote reports 'E. Hn. armee'."
+        },
+        {
+          "id": "corpus-lansdowne",
+          "label": "Corpus Christi College, Oxford, MS. 198 and Lansdowne MS. 851",
+          "kind": "manuscript-group",
+          "attests": true,
+          "reading": "arme",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text",
+          "locator": "textual footnote to A 60",
+          "report": "Skeat's footnote reports 'Cp. Ln. arme'."
+        }
+      ],
+      "editorial_decisions": [
+        {
+          "editor": "Skeat (1900)",
+          "treatment": "prints 'aryve'",
+          "judgement": "Skeat glosses it as 'arrival or disembarkation of troops', identifies the Harleian and Cambridge manuscripts as support, and says that 'armee' gives no good sense and probably arose by misreading 'ariue' as 'arme'.",
+          "source_id": "skeat-1900-notes-a60"
+        },
+        {
+          "editor": "Benson (1987), Riverside Chaucer",
+          "treatment": "prints 'armee'",
+          "judgement": "The edition's line supplies this reading; no editorial rationale is claimed here.",
+          "source_id": "riverside-1987-via-harvard"
+        }
+      ],
+      "meter": {
+        "note": "The line is copied verbatim from the Skeat-based corpus and scanned like any other row; its ingest result is not evidence for either editorial reading.",
+        "ingest_refs": [
+          "GP.60"
+        ]
+      },
+      "gloss": "Skeat's note glosses 'aryve' as 'arrival or disembarkation of troops'. No gloss for Riverside's 'armee' is inferred here.",
+      "verification": "The two edition lines agree with the edition evidence recorded in variants.json and Skeat's line agrees verbatim with the committed corpus. Skeat's manuscript readings and explanation were checked in the cited Text and Notes volumes. Riverside was checked through the cited archived Harvard transcription, not against the printed volume; no manuscript image or facsimile was consulted."
     }
   ]
 }

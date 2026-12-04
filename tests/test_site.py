@@ -106,6 +106,16 @@ def test_both_reading_courses_are_in_the_site(built: Path) -> None:
     assert 'href="../index.html"' in knt
 
 
+def test_both_apparatus_pages_are_linked_from_variants(built: Path) -> None:
+    variants = (built / "variants/index.html").read_text("utf-8")
+    for page in ("apparatus_gp252.html", "apparatus_gp-60-aryve-armee.html"):
+        assert (built / "variants" / page).is_file()
+        assert f'href="{page}"' in variants
+    gp60_unit = variants[variants.index('id="var-GP.60-aryve"') :]
+    gp60_unit = gp60_unit[: gp60_unit.index("</dl>")]
+    assert 'href="apparatus_gp-60-aryve-armee.html"' in gp60_unit
+
+
 def test_committed_pages_are_copied_unchanged_apart_from_the_navigation(built: Path) -> None:
     nav = re.compile(
         r"<style>" + re.escape(site.NAV_CSS) + r"</style>|"
@@ -118,6 +128,10 @@ def test_committed_pages_are_copied_unchanged_apart_from_the_navigation(built: P
         ("corpus/rhyme/index.html", "rhyme/index.html"),
         ("corpus/metre/index.html", "metre/index.html"),
         ("corpus/tale_order_filters.html", "orders/filters.html"),
+        (
+            "corpus/chaucer_apparatus_gp-60-aryve-armee.html",
+            "variants/apparatus_gp-60-aryve-armee.html",
+        ),
         ("corpus/chaucer_gp_skeat.report.html", "reports/gp.html"),
         (
             "corpus/reconstructions/full/2026-12-01/index.html",

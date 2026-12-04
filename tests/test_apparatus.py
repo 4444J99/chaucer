@@ -15,6 +15,7 @@ from chaucer.corpus import parse_corpus
 ROOT = Path(__file__).parent.parent
 CORPUS = ROOT / "corpus" / "chaucer_gp_skeat.txt"
 PAGE = ROOT / "corpus" / "chaucer_apparatus_gp252.html"
+GP60_PAGE = ROOT / "corpus" / "chaucer_apparatus_gp-60-aryve-armee.html"
 
 
 def _raw() -> dict:
@@ -35,6 +36,26 @@ def test_packaged_entry_is_sourced_and_matches_the_corpus():
     apparatus.verify_against_corpus(entry, _lines())
 
 
+def test_gp60_entry_is_sourced_and_matches_the_corpus():
+    app = apparatus.load_apparatus()
+    entry = app.entries["gp-60-aryve-armee"]
+    assert [(d.ref, d.text) for d in entry.disputed_lines] == [
+        ("GP.60", "At many a noble aryve hadde he be.")
+    ]
+    assert {w.id for w in entry.witnesses} >= {"skeat-text", "riverside"}
+    assert all(w.source_id in app.sources and w.locator and w.report for w in entry.witnesses)
+    assert {d.source_id for d in entry.decisions} == {
+        "skeat-1900-notes-a60",
+        "riverside-1987-via-harvard",
+    }
+    skeat_source = app.sources["skeat-1900-notes-a60"]
+    assert "note to A. 60" in skeat_source
+    assert "line 1316" in skeat_source
+    assert "retrieved 2026-12-01" in skeat_source
+    assert "A. 252" not in skeat_source
+    apparatus.verify_against_corpus(entry, _lines())
+
+
 def test_witness_tally_reflects_skeats_report():
     app = apparatus.load_apparatus()
     data = apparatus.entry_to_dict(app.entries["gp-252b-c-friar-ferme"], app.sources)
@@ -43,6 +64,23 @@ def test_witness_tally_reflects_skeats_report():
     numbered = {w["id"]: w["counted_in_numbering"] for w in data["witnesses"]}
     assert numbered["tyrwhitt"] is True and numbered["six-text"] is False
     assert set(data["sources"]) == {"skeat-1900-notes"}
+
+
+def test_gp60_tally_groups_witnesses_by_the_reading_they_give():
+    app = apparatus.load_apparatus()
+    data = apparatus.entry_to_dict(app.entries["gp-60-aryve-armee"], app.sources)
+    assert data["tally"]["by_reading"] == {
+        "aryve": ["skeat-text"],
+        "armee": ["riverside", "ellesmere-hengwrt"],
+        "ariue": ["harley"],
+        "aryue": ["cambridge"],
+        "arme": ["corpus-lansdowne"],
+    }
+    stances = {w.id: apparatus._stance(w) for w in app.entries["gp-60-aryve-armee"].witnesses}
+    assert stances["riverside"] == "reads 'armee'" and stances["skeat-text"] == "reads 'aryve'"
+    assert stances["harley"] == "reads 'ariue'" and stances["cambridge"] == "reads 'aryue'"
+    friar = apparatus.entry_to_dict(app.entries["gp-252b-c-friar-ferme"], app.sources)
+    assert friar["tally"]["by_reading"] == {}
 
 
 def test_corpus_drift_is_detected():
@@ -65,6 +103,8 @@ def test_corpus_drift_is_detected():
         (lambda d: d["entries"][0]["witnesses"][0].update(kind="rumour"), "unknown kind"),
         (lambda d: d["entries"][0]["witnesses"][1].update(counted_in_numbering=True), "omits"),
         (lambda d: d["entries"][0]["witnesses"][0].update(attests="yes"), "boolean"),
+        (lambda d: d["entries"][1]["witnesses"][0].update(reading=""), "reading"),
+        (lambda d: d["entries"][0]["witnesses"][1].update(reading="x"), "omits"),
         (lambda d: d["entries"][0]["witnesses"].append(d["entries"][0]["witnesses"][0]), "dup"),
         (lambda d: d["entries"][0]["meter"].update(ingest_refs=["GP.1"]), "disputed lines"),
         (lambda d: d["entries"][0].pop("verification"), "verification"),
@@ -88,9 +128,13 @@ def test_select_by_ref_and_unknown_entry():
 
 def test_committed_page_matches_fresh_render():
     app = apparatus.load_apparatus()
-    fresh = apparatus.render_html(app, apparatus.select(app, None))
+    fresh = apparatus.render_html(app, apparatus.select(app, "gp-252b-c-friar-ferme"))
     assert PAGE.read_text("utf-8") == fresh
     assert "nothing is inferred" in fresh and "Verification status" in fresh
+
+    gp60_fresh = apparatus.render_html(app, apparatus.select(app, "gp-60-aryve-armee"))
+    assert GP60_PAGE.read_text("utf-8") == gp60_fresh
+    assert "aryve" in gp60_fresh and "armee" in gp60_fresh
 
 
 def test_cli_formats_and_errors(capsys, tmp_path):

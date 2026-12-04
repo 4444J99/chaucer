@@ -14,6 +14,12 @@ reconstruction.
 
 ### Added
 
+- A second edition-linked apparatus entry and committed page record Skeat's *aryve* and the
+  Riverside *armee* at GP.60, alongside the manuscript readings reported by Skeat. Its source
+  now cites Skeat's note to A. 60 specifically, and the static site's variants page links to it.
+  Each GP.60 witness states its exact reported reading (including Harleian *ariue* and Cambridge
+  *aryue* separately), the stance column shows it, and the JSON tally groups witnesses
+  `by_reading` instead of implying all support Skeat's.
 - A Man of Law's Tale lexicon pass: fifteen cited entries for Skeat's I-for-J spellings (Ianuarie,
   Iesu, Iape, Iolitee, Iulius and others) each breaking no passing line; the Man of Law's report
   passes 862 of 1,190 lines (it was 855), and every other text's report and page regenerates.
