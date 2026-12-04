@@ -43,6 +43,17 @@ PINS = [
     ("Riverside", "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774", "utf-8"),
 ]
 
+# Keep three positional entries so each source role retains an independent checksum contract.
+EXPECTED = (PINS[0], PINS[1], PINS[2])
+
+
+def decode_source(raw):
+    """Decode a UTF-8 conversion or its pinned ISO-8859-1 original."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("iso-8859-1")
+
 
 def verified_text(role, path, expected, encoding):
     """The text of ``path`` if it is the pinned file or its lossless UTF-8 conversion."""

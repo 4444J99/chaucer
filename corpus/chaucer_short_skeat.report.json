@@ -71,7 +71,7 @@
       ]
     },
     "final_e": {
-      "count": 88,
+      "count": 90,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -152,7 +152,9 @@
         "Ven.10",
         "Ven.25",
         "Ven.26",
+        "Ven.43",
         "Ven.51",
+        "Ven.53",
         "Ven.55",
         "Ven.57",
         "Ven.59",
@@ -186,14 +188,13 @@
       ]
     },
     "lexicon": {
-      "count": 42,
+      "count": 37,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "ABC.4",
         "ABC.8",
         "ABC.14",
-        "ABC.30",
         "ABC.38",
         "ABC.59",
         "ABC.134",
@@ -202,7 +203,6 @@
         "ABC.169",
         "Pity.11",
         "Pity.14",
-        "Pity.39",
         "Pity.42",
         "Pity.52",
         "Pity.57",
@@ -225,10 +225,7 @@
         "Sted.17",
         "Scog.47",
         "Buk.22",
-        "Ven.33",
-        "Ven.43",
         "Ven.46",
-        "Ven.53",
         "Ven.67",
         "Purse.16",
         "Purse.26"
@@ -737,34 +734,14 @@
       "text": "Were now the bowe bent in swich manere,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iustice': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iustice': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iustice",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ABC.30",
       "stanza": 4,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "As it was first, of Iustice and of yre,"
     },
     {
@@ -3834,36 +3811,14 @@
       "text": "Bountee parfit, wel armed and richely,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolitee",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "Pity.39",
       "stanza": 6,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "And fresshe Beautee, Lust, and Iolitee,"
     },
     {
@@ -11634,38 +11589,15 @@
       "text": "Al the revers of any glad feling."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Ialousye': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ialousye': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ialousye",
-            "word_index": 0
-          }
-        ]
-      },
       "feet": 5,
       "form": "lyric",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "Ven.33",
       "stanza": 5,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ialousye be hanged by a cable!"
     },
     {
@@ -11830,31 +11762,21 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'Ialousye': Skeat's initial I for J is read by the rules as a vowel syllable",
-          "syncopate an unstressed syllable of 'sotel'"
+          "leave the final -e of 'Ialousye' unsounded"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "lexicon",
+            "cause": "final_e",
             "delta": -1,
-            "detail": "'Ialousye': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
+            "detail": "leave the final -e of 'Ialousye' unsounded",
+            "kind": "unsound_final_e",
             "word": "Ialousye",
             "word_index": 2
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'sotel'",
-            "kind": "syncope",
-            "word": "sotel",
-            "word_index": 1
           }
         ]
       },
@@ -11863,12 +11785,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "Ven.43",
       "stanza": 6,
       "stanza_line": 3,
-      "syllables": 13,
+      "syllables": 12,
       "text": "For sotel Ialousye, the deceyvable,"
     },
     {
@@ -12061,24 +11983,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'Ialousye': Skeat's initial I for J is read by the rules as a vowel syllable",
           "leave the final -e of 'force' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ialousye': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ialousye",
-            "word_index": 3
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -12094,12 +12005,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "Ven.53",
       "stanza": 7,
       "stanza_line": 5,
-      "syllables": 13,
+      "syllables": 12,
       "text": "No force thogh Ialousye me tormente;"
     },
     {
@@ -13344,25 +13255,25 @@
   ],
   "parts": [
     {
-      "failed": 46,
+      "failed": 45,
       "first": "ABC.1",
       "form": "monk_stanza",
       "last": "ABC.184",
       "part": "ABC",
-      "pass_rate": 0.75,
-      "passed": 138,
+      "pass_rate": 0.7554,
+      "passed": 139,
       "stanzas": 23,
       "stanzas_all_pass": 0,
       "total": 184
     },
     {
-      "failed": 33,
+      "failed": 32,
       "first": "Pity.1",
       "form": "rhyme_royal",
       "last": "Pity.119",
       "part": "Pity",
-      "pass_rate": 0.7227,
-      "passed": 86,
+      "pass_rate": 0.7311,
+      "passed": 87,
       "stanzas": 17,
       "stanzas_all_pass": 0,
       "total": 119
@@ -13488,13 +13399,13 @@
       "total": 32
     },
     {
-      "failed": 27,
+      "failed": 26,
       "first": "Ven.1",
       "form": "lyric",
       "last": "Ven.82",
       "part": "Ven",
-      "pass_rate": 0.6707,
-      "passed": 55,
+      "pass_rate": 0.6829,
+      "passed": 56,
       "stanzas": 10,
       "stanzas_all_pass": 1,
       "total": 82
@@ -13530,13 +13441,13 @@
     "sha256": "d344fdbad378c7976422dc690f0c61ea9b213ac46df7b24da511a4c415d75f24"
   },
   "summary": {
-    "failed": 195,
-    "failed_excluding_recognised": 195,
-    "pass_rate": 0.7532,
-    "passed": 595,
+    "failed": 192,
+    "failed_excluding_recognised": 192,
+    "pass_rate": 0.757,
+    "passed": 598,
     "recognised": 0,
     "total": 790,
-    "valid": 595,
-    "valid_rate": 0.7532
+    "valid": 598,
+    "valid_rate": 0.757
   }
 }

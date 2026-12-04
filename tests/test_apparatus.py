@@ -66,6 +66,20 @@ def test_witness_tally_reflects_skeats_report():
     assert set(data["sources"]) == {"skeat-1900-notes"}
 
 
+def test_gp60_tally_groups_witnesses_by_the_reading_they_give():
+    app = apparatus.load_apparatus()
+    data = apparatus.entry_to_dict(app.entries["gp-60-aryve-armee"], app.sources)
+    assert data["tally"]["by_reading"] == {
+        "aryve": ["skeat-text", "harley-cambridge"],
+        "armee": ["riverside", "ellesmere-hengwrt"],
+        "arme": ["corpus-lansdowne"],
+    }
+    stances = {w.id: apparatus._stance(w) for w in app.entries["gp-60-aryve-armee"].witnesses}
+    assert stances["riverside"] == "reads 'armee'" and stances["skeat-text"] == "reads 'aryve'"
+    friar = apparatus.entry_to_dict(app.entries["gp-252b-c-friar-ferme"], app.sources)
+    assert friar["tally"]["by_reading"] == {}
+
+
 def test_corpus_drift_is_detected():
     entry = apparatus.load_apparatus().entries["gp-252b-c-friar-ferme"]
     lines = [
@@ -86,6 +100,8 @@ def test_corpus_drift_is_detected():
         (lambda d: d["entries"][0]["witnesses"][0].update(kind="rumour"), "unknown kind"),
         (lambda d: d["entries"][0]["witnesses"][1].update(counted_in_numbering=True), "omits"),
         (lambda d: d["entries"][0]["witnesses"][0].update(attests="yes"), "boolean"),
+        (lambda d: d["entries"][1]["witnesses"][0].update(reading=""), "reading"),
+        (lambda d: d["entries"][0]["witnesses"][1].update(reading="x"), "omits"),
         (lambda d: d["entries"][0]["witnesses"].append(d["entries"][0]["witnesses"][0]), "dup"),
         (lambda d: d["entries"][0]["meter"].update(ingest_refs=["GP.1"]), "disputed lines"),
         (lambda d: d["entries"][0].pop("verification"), "verification"),

@@ -275,7 +275,7 @@ vocabulary list, scansion report, practice sheet and IPA table:
 | `ipa/`, `other/ipa/` | The IPA tables per text and the pronunciation reports as pages | `corpus/ipa/`, `corpus/other/ipa/` (each `report.md` rendered) |
 | `reports/`, `practice/` | The scansion report page and practice sheet of each text (Troilus and the short poems get report pages rendered from their committed reports) | `corpus/*.report.html`, `*.report.json`, `*.practice.html` |
 | `sources/` | Sources and analogues of every tale, and the pilgrims who tell no tale, every corpus quotation linked to its line in the reader | rendered here from `src/chaucer/data/sources_analogues.json` |
-| `variants/` | Every variant reading with its witnesses, editions and quoted evidence, lines linked to the reader; the GP.252b/c apparatus | rendered here from `src/chaucer/data/variants.json`; `corpus/chaucer_apparatus_gp252.html` |
+| `variants/` | Every variant reading with its witnesses, editions and quoted evidence, lines linked to the reader; the GP.252b/c and GP.60 apparatus pages (`corpus/chaucer_apparatus_gp252.html`, `corpus/chaucer_apparatus_gp-60-aryve-armee.html`) | rendered here from `src/chaucer/data/variants.json`; `corpus/chaucer_apparatus_gp252.html`, `corpus/chaucer_apparatus_gp-60-aryve-armee.html` |
 | `orders/` | The tale-order comparison and the filters page | `corpus/canterbury_tale_orders.html`, `corpus/tale_order_filters.html` |
 | `reconstructions/` | The missing-tales ledger and every reconstruction run (labelled machine reconstruction) | `corpus/missing_tales_ledger.html`, `corpus/reconstructions/` |
 | `status/` | The project status page | `docs/STATUS.md` rendered |
@@ -1326,9 +1326,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,689 aligned, 9,461 fit (0.6441: 8,718
-iambic, 642 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 512 of 749
-(0.6836). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,765 aligned, 9,540 fit (0.6461: 8,789
+iambic, 650 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 515 of 752
+(0.6848). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
@@ -2273,6 +2273,11 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-04 the remaining review findings on #155 were fixed: witnesses may carry a `reading`, so
+the GP.60 stance column and JSON tally (`by_reading`) show who reads *aryve*, *armee* or *arme*; the
+status page pluralises "entries"; the README site table names the GP.60 page; the branch was merged
+with main and `chaucer regenerate` run. The repository gate passed.
+
 On 2026-12-03 the review findings on the second apparatus entry (#155) were fixed: Skeat's GP.60
 decision now cites the note to A. 60 and its checked line and retrieval date, rather than the
 source scoped to A. 252-253; the static site copies the GP.60 apparatus and links it both from
@@ -2286,6 +2291,36 @@ against the committed Skeat corpus; Skeat's *aryve*, Riverside's *armee*, the ma
 and every locator are carried over from the checked evidence in `variants.json`. The Riverside
 reading was checked through the cited archived Harvard transcription, not the printed volume,
 and no manuscript image was consulted.
+On 2026-12-03 `tests/test_readme.py` was added. It checks only that backticked paths beginning
+with the directory names .github or tests in this section name files that exist; a reference to a removed
+`src/`, `scripts/` or other file is not detected. The earlier planning pass for #125 (pull request
+#127) was closed unmerged, so this change removes nothing from main. The repository gate passed.
+
+On 2026-12-03 the Man of Law's Tale lexicon pass (#138) entered fifteen I-for-J forms (Ianuarie,
+Iesu, Iape, Iolitee and others), each checked to break no passing line in any committed text;
+"ioye" and "iolynesse" were left out because it breaks KnT.3072 and PhyT.222. The Man of Law's report went from
+855 to 862 of 1,190 passing lines (108 lines mended across all texts). Ran `chaucer regenerate`,
+`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+`chaucer regenerate --check`.
+
+On 2026-12-03 issue #136 ran the complete local pre-tag checklist on the current main-derived
+tree, stopping before the owner-only tag step. Version alignment passed: the `pyproject.toml`
+project version, `chaucer.__version__` and the top changelog heading each printed `0.1.0`, and
+`PYTHONPATH=src python3 -m pytest -q tests/test_release.py` passed (7 tests after adding the
+release-environment regression). `PYTHONPATH=src python3 -m chaucer regenerate --check` passed
+under `/Volumes/Archive4T/Runtime/tmp/heavy.lock` with `0 file(s) differ from a fresh build`.
+The gate `ruff check . && ruff format --check . && PYTHONPATH=src python3 -m pytest -q` passed
+under the lock for pytest: Ruff reported `All checks passed!` and `96 files already formatted`,
+and pytest reported 1589 passed. `PYTHONPATH=src python3 -m chaucer build-site -o site` followed
+by `PYTHONPATH=src python3 -m chaucer check-site site` passed under the lock; the explicit check's
+last line was `site: 408 files, 293 pages, 7807 links checked, 0 problems`. In the fresh
+worktree-local `.venv-rel`, `.venv-rel/bin/python -m pip install build` passed. The first
+`.venv-rel/bin/python -m build --outdir dist .` correctly failed verification because the sdist
+included `.venv-rel` and Python rejected its absolute interpreter symlink; `.venv-rel/` is now
+excluded and a regression test protects that release requirement. The clean rerun passed,
+building `chaucer-0.1.0.tar.gz` and `chaucer-0.1.0-py3-none-any.whl`; installing that wheel in
+the venv passed, and `.venv-rel/bin/chaucer --version` printed `chaucer 0.1.0`. Nothing was
+tagged, pushed or published; `site/`, `dist/` and `.venv-rel/` were not committed.
 
 On 2026-12-03 all 24 tale-order link passages were checked by order and cited passage against
 the committed corpus lines; the one spurious passage which corpus extraction intentionally omits

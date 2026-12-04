@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 68,
+      "count": 67,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -17,7 +17,6 @@
         "PardW.315",
         "PardP.351",
         "PardP.364",
-        "PardP.366",
         "PardP.387",
         "PardP.402",
         "PardP.407",
@@ -183,7 +182,7 @@
       ]
     },
     "lexicon": {
-      "count": 38,
+      "count": 35,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -192,7 +191,6 @@
         "PardW.305",
         "PardW.313",
         "PardW.314",
-        "PardW.319",
         "PardW.320",
         "PardP.343",
         "PardP.346",
@@ -215,14 +213,12 @@
         "PardT.752",
         "PardT.768",
         "PardT.775",
-        "PardT.780",
         "PardT.782",
         "PardT.784",
         "PardT.791",
         "PardT.866",
         "PardT.875",
         "PardT.902",
-        "PardT.916",
         "PardT.923",
         "PardT.951"
       ]
@@ -736,33 +732,11 @@
       "text": "Thou bel amy, thou Pardoner,' he seyde,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iapes': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iapes': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iapes",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardW.319",
-      "syllables": 11,
+      "syllables": 10,
       "text": "'Tel us som mirthe or Iapes right anon.'"
     },
     {
@@ -1276,33 +1250,11 @@
       "text": "His bestes and his stoor shal multiplye."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'also' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'also' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "also",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardP.366",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And, sirs, also it heleth Ialousye;"
     },
     {
@@ -6815,31 +6767,11 @@
       "text": "This tresor hath fortune un-to us yiven,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolitee': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolitee",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.780",
-      "syllables": 12,
+      "syllables": 11,
       "text": "In mirthe and Iolitee our lyf to liven,"
     },
     {
@@ -8726,33 +8658,11 @@
       "text": "As ye were born; and, lo, sirs, thus I preche."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iesu': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iesu",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.916",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And Iesu Crist, that is our soules leche,"
     },
     {
@@ -9624,33 +9534,33 @@
   ],
   "parts": [
     {
-      "failed": 13,
+      "failed": 12,
       "first": "PardW.287",
       "form": "heroic_couplet",
       "last": "PardW.328",
       "part": "PardW",
-      "pass_rate": 0.6905,
-      "passed": 29,
+      "pass_rate": 0.7143,
+      "passed": 30,
       "total": 42
     },
     {
-      "failed": 27,
+      "failed": 26,
       "first": "PardP.329",
       "form": "heroic_couplet",
       "last": "PardP.462",
       "part": "PardP",
-      "pass_rate": 0.7985,
-      "passed": 107,
+      "pass_rate": 0.806,
+      "passed": 108,
       "total": 134
     },
     {
-      "failed": 146,
+      "failed": 144,
       "first": "PardT.463",
       "form": "heroic_couplet",
       "last": "PardT.968",
       "part": "PardT",
-      "pass_rate": 0.7115,
-      "passed": 360,
+      "pass_rate": 0.7154,
+      "passed": 362,
       "total": 506
     }
   ],
@@ -9660,13 +9570,13 @@
     "sha256": "32464378c7c901f8bcfc8a0ea03dca102f25d7d2ca6da79783be0a1567d9ceeb"
   },
   "summary": {
-    "failed": 186,
-    "failed_excluding_recognised": 185,
-    "pass_rate": 0.7273,
-    "passed": 496,
+    "failed": 182,
+    "failed_excluding_recognised": 181,
+    "pass_rate": 0.7331,
+    "passed": 500,
     "recognised": 1,
     "total": 682,
-    "valid": 497,
-    "valid_rate": 0.7287
+    "valid": 501,
+    "valid_rate": 0.7346
   }
 }

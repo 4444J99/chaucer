@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 392,
-    "passed": 872,
+    "failed": 388,
+    "passed": 876,
     "total": 1264
   },
   "candidates": [
@@ -67,15 +67,15 @@
     },
     {
       "broken": 1,
-      "fixed": 8,
+      "fixed": 9,
       "fixed_refs": [
         "WBP.140",
+        "WBP.146",
         "WBP.216",
         "WBP.399",
-        "WBP.42",
-        "WBP.58"
+        "WBP.42"
       ],
-      "gain": 7,
+      "gain": 8,
       "in_failing_lines": 9,
       "variant": "syncope",
       "word": "many"
@@ -271,6 +271,19 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
+        "WBT.1075",
+        "WBT.1252",
+        "WBT.1258"
+      ],
+      "gain": 3,
+      "in_failing_lines": 5,
+      "variant": "syncope",
+      "word": "ioye"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
         "WBP.360",
         "WBP.46",
         "WBP.625"
@@ -361,6 +374,19 @@
     },
     {
       "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "WBP.141",
+        "WBP.92",
+        "WBT.1258"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "parfit"
+    },
+    {
+      "broken": 0,
       "fixed": 2,
       "fixed_refs": [
         "WBP.186",
@@ -384,18 +410,6 @@
       "in_failing_lines": 9,
       "variant": "no_final_e",
       "word": "love"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "WBT.1075",
-        "WBT.1252"
-      ],
-      "gain": 2,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "ioye"
     },
     {
       "broken": 0,
@@ -512,18 +526,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "WBP.141",
-        "WBP.92"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "parfit"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "WBT.1106",
         "WBT.1208"
       ],
@@ -545,7 +547,7 @@
       "word": "soule"
     }
   ],
-  "candidates_considered": 780,
+  "candidates_considered": 774,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_wb_skeat.txt"

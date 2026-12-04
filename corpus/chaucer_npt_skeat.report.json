@@ -38,7 +38,7 @@
         "NPT.4259",
         "NPT.4260",
         "NPT.4261",
-        "NPT.4264",
+        "NPT.4281",
         "NPT.4283",
         "NPT.4299",
         "NPT.4306",
@@ -184,7 +184,7 @@
       ]
     },
     "lexicon": {
-      "count": 48,
+      "count": 46,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -208,13 +208,11 @@
         "NPT.4240",
         "NPT.4244",
         "NPT.4256",
-        "NPT.4281",
         "NPT.4291",
         "NPT.4295",
         "NPT.4301",
         "NPT.4302",
         "NPT.4312",
-        "NPT.4320",
         "NPT.4330",
         "NPT.4348",
         "NPT.4353",
@@ -4222,8 +4220,7 @@
         ],
         "cause": "elision",
         "evidence": [
-          "'felonye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-          "'Vengeaunce': the rules split a vowel sequence into two syllables"
+          "'felonye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
         ],
         "recognised": false,
         "repairs": [
@@ -4234,24 +4231,16 @@
             "kind": "glide",
             "word": "felonye",
             "word_index": 5
-          },
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Vengeaunce': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Vengeaunce",
-            "word_index": 0
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "NPT.4230",
-      "syllables": 13,
+      "syllables": 12,
       "text": "Vengeaunce and Iustice of this felonye:--"
     },
     {
@@ -4727,33 +4716,11 @@
       "text": "The wind gan chaunge, and blew right as hem leste."
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4264",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Iolif and glad they wente un-to hir reste,"
     },
     {
@@ -4928,24 +4895,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Iapes': Skeat's initial I for J is read by the rules as a vowel syllable",
           "syncopate an unstressed syllable of 'swevenes'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iapes': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iapes",
-            "word_index": 6
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -4959,10 +4915,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "NPT.4281",
-      "syllables": 13,
+      "syllables": 12,
       "text": "For swevenes been but vanitees and Iapes."
     },
     {
@@ -5529,31 +5485,11 @@
       "text": "If he held dremes any vanitee."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Ioseph': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ioseph': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ioseph",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4320",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Reed eek of Ioseph, and ther shul ye see"
     },
     {
@@ -10102,13 +10038,13 @@
       "total": 54
     },
     {
-      "failed": 176,
+      "failed": 174,
       "first": "NPT.4011",
       "form": "heroic_couplet",
       "last": "NPT.4636",
       "part": "NPT",
-      "pass_rate": 0.7188,
-      "passed": 450,
+      "pass_rate": 0.722,
+      "passed": 452,
       "total": 626
     },
     {
@@ -10128,13 +10064,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 198,
-    "failed_excluding_recognised": 198,
-    "pass_rate": 0.7155,
-    "passed": 498,
+    "failed": 196,
+    "failed_excluding_recognised": 196,
+    "pass_rate": 0.7184,
+    "passed": 500,
     "recognised": 0,
     "total": 696,
-    "valid": 498,
-    "valid_rate": 0.7155
+    "valid": 500,
+    "valid_rate": 0.7184
   }
 }

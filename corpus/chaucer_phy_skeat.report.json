@@ -74,14 +74,13 @@
       ]
     },
     "lexicon": {
-      "count": 14,
+      "count": 12,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "PhyT.14",
         "PhyT.29",
         "PhyT.40",
-        "PhyT.121",
         "PhyT.123",
         "PhyT.125",
         "PhyT.142",
@@ -89,7 +88,6 @@
         "PhyT.156",
         "PhyT.191",
         "PhyT.198",
-        "PhyT.204",
         "PhyT.213",
         "PhyT.240"
       ]
@@ -1427,31 +1425,11 @@
       "text": "As is of yonge maydens the manere."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iustice': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iustice': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iustice",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.121",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Now was ther thanne a Iustice in that toun,"
     },
     {
@@ -2513,31 +2491,11 @@
       "text": "And whan this worthy knight Virginius,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iustice': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iustice': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iustice",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.204",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Thurgh sentence of this Iustice Apius,"
     },
     {
@@ -3561,13 +3519,13 @@
   ],
   "parts": [
     {
-      "failed": 54,
+      "failed": 52,
       "first": "PhyT.1",
       "form": "heroic_couplet",
       "last": "PhyT.286",
       "part": "PhyT",
-      "pass_rate": 0.8112,
-      "passed": 232,
+      "pass_rate": 0.8182,
+      "passed": 234,
       "total": 286
     }
   ],
@@ -3577,13 +3535,13 @@
     "sha256": "9062a793b9ff9079b341ec86bcaa1e2c76ca3c4e3db941d65759842fc41f7257"
   },
   "summary": {
-    "failed": 54,
-    "failed_excluding_recognised": 54,
-    "pass_rate": 0.8112,
-    "passed": 232,
+    "failed": 52,
+    "failed_excluding_recognised": 52,
+    "pass_rate": 0.8182,
+    "passed": 234,
     "recognised": 0,
     "total": 286,
-    "valid": 232,
-    "valid_rate": 0.8112
+    "valid": 234,
+    "valid_rate": 0.8182
   }
 }

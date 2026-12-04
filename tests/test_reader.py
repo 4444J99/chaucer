@@ -214,6 +214,16 @@ def test_pages_are_offline_and_complete():
     assert f"{passed} ({rate:.2%})" in index  # the same totals as the committed report
 
 
+def test_gloss_panel_keyboard_preserves_controls_and_navigates_words():
+    gp = (PAGES / "gp.html").read_text("utf-8")
+    assert 'const targetWord = e.target.closest && e.target.closest(".w");' in gp
+    navigation = '["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"]'
+    assert f"const navigation = {navigation}" in gp
+    assert 'targetWord && (e.key === "Enter" || e.key === " ")' in gp
+    assert "navigation && !tip.hidden && e.target.closest &&" in gp
+    assert 'e.target.closest("#gloss") ? current : null' in gp
+
+
 def test_rhyme_royal_stanzas_open_with_a_rule_on_the_reader_page():
     page = (PAGES / "ml.html").read_text("utf-8")
     # 5 stanzas in the Prologue and 147 in the Tale; the couplet parts get no stanza rule

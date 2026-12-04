@@ -41,6 +41,7 @@ class Witness:
     source_id: str
     locator: str
     report: str
+    reading: str | None = None
 
 
 @dataclass(frozen=True)
@@ -139,6 +140,11 @@ def validate_apparatus(data: Any) -> Apparatus:
                 raise ApparatusError(f"{where} witness {wid}: bad 'counted_in_numbering'")
             if counted is not None and not w["attests"]:
                 raise ApparatusError(f"{where} witness {wid}: cannot number lines it omits")
+            reading = w.get("reading")
+            if reading is not None and (not isinstance(reading, str) or not reading.strip()):
+                raise ApparatusError(f"{where} witness {wid}: bad 'reading'")
+            if reading is not None and not w["attests"]:
+                raise ApparatusError(f"{where} witness {wid}: cannot give a reading it omits")
             sid = _str(w, "source_id", f"{where} witness {wid}")
             need_source(sid, f"{where} witness {wid}")
             witnesses.append(
@@ -151,6 +157,7 @@ def validate_apparatus(data: Any) -> Apparatus:
                     sid,
                     _str(w, "locator", f"{where} witness {wid}"),
                     _str(w, "report", f"{where} witness {wid}"),
+                    reading,
                 )
             )
         if len({w.id for w in witnesses}) != len(witnesses):
@@ -259,6 +266,7 @@ def entry_to_dict(entry: Entry, sources: dict[str, str]) -> dict[str, Any]:
                 "source_id": w.source_id,
                 "locator": w.locator,
                 "report": w.report,
+                "reading": w.reading,
             }
             for w in entry.witnesses
         ],
@@ -274,6 +282,7 @@ def entry_to_dict(entry: Entry, sources: dict[str, str]) -> dict[str, Any]:
         "tally": {
             "attesting": [w.id for w in entry.witnesses if w.attests],
             "omitting": [w.id for w in entry.witnesses if not w.attests],
+            "by_reading": _by_reading(entry),
         },
         "meter": {"note": entry.meter_note, "ingest_refs": list(entry.meter_refs)},
         "gloss": entry.gloss,
@@ -291,9 +300,20 @@ def dumps(apparatus: Apparatus, entries: list[Entry]) -> str:
     return json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
+def _by_reading(entry: Entry) -> dict[str, list[str]]:
+    """Witness ids grouped by the variant they read (unstated readings are left out)."""
+    groups: dict[str, list[str]] = {}
+    for w in entry.witnesses:
+        if w.reading is not None:
+            groups.setdefault(w.reading, []).append(w.id)
+    return groups
+
+
 def _stance(w: Witness) -> str:
     if not w.attests:
         return "omits"
+    if w.reading is not None:
+        return f"reads '{w.reading}'"
     if w.counted_in_numbering is True:
         return "has, numbered"
     if w.counted_in_numbering is False:

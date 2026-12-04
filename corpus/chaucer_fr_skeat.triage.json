@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 118,
-    "passed": 282,
+    "failed": 113,
+    "passed": 287,
     "total": 400
   },
   "candidates": [
@@ -37,32 +37,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "FrT.1350",
-        "FrT.1352",
-        "FrT.1633"
-      ],
-      "gain": 3,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "hadde"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "FrT.1561",
-        "FrT.1590",
-        "FrT.1654"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "iesu"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "FrT.1483",
         "FrT.1501",
         "FrT.1507"
@@ -83,6 +57,18 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "wolde"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FrT.1352",
+        "FrT.1633"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "hadde"
     },
     {
       "broken": 0,
@@ -204,6 +190,18 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "servant"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FrT.1440",
+        "FrT.1649"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "swiche"
     },
     {
       "broken": 1,
@@ -369,17 +367,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "FrT.1649"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "swiche"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "FrT.1619"
       ],
       "gain": 1,
@@ -475,9 +462,20 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "alas"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "FrT.1514"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "algates"
     }
   ],
-  "candidates_considered": 274,
+  "candidates_considered": 263,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fr_skeat.txt"
