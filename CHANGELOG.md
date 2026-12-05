@@ -14,6 +14,8 @@ reconstruction.
 
 ### Added
 
+- Graded Miller's course (#171): `chaucer course --text mil` adds 29 printable lessons covering all 746 lines of the Miller's Prologue and Tale, continuing the General Prologue and Knight's Tale courses; the static site links the committed, reproducible course.
+
 - Pronunciation (#172): `report.md` and `pronunciation_report.json` (both `corpus/ipa/` and
   `corpus/other/ipa/`) now say why each uncovered line is uncovered: conflict kinds per line, the
   final -e conflicts by direction and size of the miss, and the words whose -e is left open most
