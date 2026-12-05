@@ -86,7 +86,9 @@ def test_second_pass_volumes_and_entries(checks):
         c = by_target[f"sources_analogues:tales.{tale}.{eid}"]
         assert c.outcome == "kept"
         assert {e.volume for e in c.evidence} >= {"skeat-1900-vol1"}
-        assert "1305" in c.replacement and "1269-1278" in c.replacement
+        before, _, after = c.replacement.partition("Skeat (1900, vol. 1)")
+        assert "usually dated c. 1269-1278" in before and "1269" not in after.split(";")[0]
+        assert "finished about 1305" in after and "range here is the cited modern notes'" in after
     added = [
         "franklin.vetala-panchavinsati",
         "pardoner.vedabbha-jataka",
@@ -100,6 +102,12 @@ def test_second_pass_volumes_and_entries(checks):
         c = by_target[f"sources_analogues:tales.{name}"]
         assert c.outcome == "new-entry" and c.evidence
         assert all(e.quote for e in c.evidence)
+        assert any(e.volume == "furnivall-1887-oa" for e in c.evidence)
+    sa = printed.load_data_file("sources_analogues")
+    griselda = next(
+        e for e in sa["tales"]["clerk"]["entries"] if e["id"] == "le-grand-griselda-fabliau"
+    )
+    assert griselda["date"].startswith("undated")
 
 
 def test_volumes_are_pinned_and_excerpts_carry_their_checksums(checks):

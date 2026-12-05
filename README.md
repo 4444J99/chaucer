@@ -1529,8 +1529,8 @@ as absent from the links is named in one.
 
 `src/chaucer/data/printed_checks.json` (schema `chaucer.printed-checks/1`) takes every recorded
 uncertainty in `tale_orders.json` (the six orders and their sources: 14) and in the entries and
-notes of `sources_analogues.json` (46 entries and one note), and records what a public-domain
-printed volume says about it. Seven volumes were fetched at a pinned URL, and each one's SHA-256 is
+notes of `sources_analogues.json` (46 entries and one note; the seven entries added later carry no uncertainty), and records what a public-domain
+printed volume says about it. Nine volumes were fetched at a pinned URL, and each one's SHA-256 is
 in the file:
 
 | Volume | Pinned file |
@@ -1542,6 +1542,8 @@ in the file:
 | Macaulay, *The English Works of John Gower*, vol. I (EETS e.s. 81, 1900) | Internet Archive OCR text, `englishworksjoh02macagoog_djvu.txt` |
 | Kaluza (ed.), *Libeaus Desconus* (Altenglische Bibliothek 5, Leipzig, 1890) | Internet Archive OCR text, `libeausdesconusd00kaluuoft_djvu.txt` |
 | Paris (ed.), *Le Livre du Voir-Dit* of Guillaume de Machaut (Société des bibliophiles françois, 1875) | Internet Archive OCR text, `lelivreduvoirdit00guil_djvu.txt` |
+| Skeat, vol. 1 (1900): *The Romaunt of the Rose; Minor Poems* | Project Gutenberg #43089 via GITenberg, `43089-8.txt` |
+| Furnivall, Brock and Clouston (eds.), *Originals and Analogues of some of Chaucer's Canterbury Tales* (Chaucer Society, 1872-1887): Clouston's essays | Internet Archive OCR text, `originalsanalogu00furnuoft_djvu.txt` |
 
 Every piece of evidence is a verbatim quotation (whitespace squashed; Skeat's `_italic_`
 underscores and the OCR's misreadings kept) with a locator and the line range of the pinned file it
@@ -1553,7 +1555,7 @@ is on. Each check has one outcome:
 | `corrected` | the entry now says what the printed text says; the uncertainty is removed or narrowed | 5 |
 | `kept` | no pinned volume settles it; `settle_with` names the volume that would (four are reworded to record what Skeat says against the entry; others are narrowed to what a pinned volume does say) | 47 |
 | `added` | a pinned volume contradicts a claim that was not flagged; the disagreement is now an uncertainty | 4 |
-| `new-entry` | an entry added from the printed text (the Cook's Tale had none) | 1 |
+| `new-entry` | an entry added from the printed text (the Cook's Tale had one; the Franklin, Pardoner, Man of Law, Manciple and Clerk gained seven more in the second pass) | 8 |
 
 Cleared: Furnivall's pages 9-44 are exactly his § 3 on the order of the tales; Skeat lists
 Tyrwhitt's order tale by tale, and it is the Ellesmere sequence; Furnivall reports Bradshaw's move
