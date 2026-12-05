@@ -57,6 +57,22 @@
       "encoding": "utf-8",
       "sha256": "3367be0cb8aa2dcc848c949f8db5a9d2cb533278d8bba010636beacd913d3f65",
       "excerpt": "corpus/printed/paris-1875.txt"
+    },
+    {
+      "id": "skeat-1900-vol1",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 1, The Romaunt of the Rose; Minor Poems, 2nd ed., Oxford: Clarendon Press, 1900. Read from Project Gutenberg #43089 via GITenberg, file 43089-8.txt (ISO-8859-1) at commit e53a707b645977b90d1cb95da3c11a8cfda1f98d, retrieved 2026-12-05. Quotes keep the transcription's markup: _x_ is italic.",
+      "url": "https://raw.githubusercontent.com/GITenberg/Chaucer-s-Works-Volume-1--of-7----Romaunt-of-the-Rose--Minor-Poems_43089/e53a707b645977b90d1cb95da3c11a8cfda1f98d/43089-8.txt",
+      "encoding": "iso-8859-1",
+      "sha256": "25a7736f1c70f8b9a9d05dfb226184a0c8af99a4007275e0d527b74bbbf1f0ed",
+      "excerpt": "corpus/printed/skeat-1900-vol1.txt"
+    },
+    {
+      "id": "furnivall-1887-oa",
+      "citation": "F. J. Furnivall, Edmund Brock and W. A. Clouston (eds.), Originals and Analogues of some of Chaucer's Canterbury Tales, Chaucer Society, Second Series nos. 7, 10, 15, 20, 22, London: N. Trübner, 1872-1887 (Furnivall's foreword dated 1888): the volume of these parts that carries W. A. Clouston's essays on the Franklin's, Merchant's, Man of Law's, Pardoner's, Manciple's, Wife of Bath's and Clerk's Tales (pp. 289-536 of the series). Read from the Internet Archive's OCR text of the University of Toronto copy (item originalsanalogu00furnuoft, file originalsanalogu00furnuoft_djvu.txt, UTF-8), retrieved 2026-12-05. Quotes are the OCR text with whitespace squashed; the OCR garbles some diacritics and names, and the quotes keep its errors.",
+      "url": "https://archive.org/download/originalsanalogu00furnuoft/originalsanalogu00furnuoft_djvu.txt",
+      "encoding": "utf-8",
+      "sha256": "c95d8dc98ada5c44dd98cb0c0a86a8137bb34203685f8bd72e1dcdbfd86d02a0",
+      "excerpt": "corpus/printed/furnivall-1887-oa.txt"
     }
   ],
   "checks": [
@@ -544,10 +560,38 @@
             22899
           ],
           "quote": "such as the Roman de la Rose; Valerius ad Rufinum de non ducenda uxore; and particularly, Hieronymus contra Iouinianum."
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Introduction to the Romaunt of the Rose, § 27 (The French text)",
+          "lines": [
+            2850,
+            2851
+          ],
+          "quote": "It was continued, a little more than 40 years after Guillaume's death, by Jean de Meun (or Meung)"
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Introduction to the Romaunt of the Rose, § 27 (The French text)",
+          "lines": [
+            2873,
+            2874
+          ],
+          "quote": "He probably lived into the beginning of the fourteenth century, and died about 1318."
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Notes to the Book of the Duchesse, note to l. 334",
+          "lines": [
+            26349,
+            26350
+          ],
+          "quote": "it was finished about the year 1305."
         }
       ],
-      "finding": "Skeat (quoting Tyrwhitt) confirms the Roman de la Rose among the Prologue's sources but gives no date.",
-      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass."
+      "finding": "Skeat (vol. 1) does date the continuation, and later than this entry's range: begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, Jean dead about 1318. The entry keeps the range of the cited modern notes and records the disagreement; the dates of the Roman are not settled by a pinned volume that postdates Skeat's.",
+      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass (a 1914-1924 edition not found as a pinned public-domain text).",
+      "replacement": "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies. Skeat (1900, vol. 1) says it was begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, and that Jean died about 1318; the range here is the cited modern notes'."
     },
     {
       "target": "sources_analogues:tales.wife-of-bath.dissuasio-valerii",
@@ -711,9 +755,18 @@
             23405
           ],
           "quote": "Hence it is evidently the source of the similar story in Boccaccio's Decamerone, Day 7, Nov. 9"
+        },
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Enchanted Tree', closing paragraphs",
+          "lines": [
+            5244,
+            5245
+          ],
+          "quote": "The model of both Boccaccio's and Chaucer's tales seems to have been the version found in the Comedia Lydiae, or one similar to it."
         }
       ],
-      "finding": "Skeat confirms the novella's number and derives it from the Comoedia Lydiae, not from Chaucer's source.",
+      "finding": "Skeat confirms the novella's number and derives it from the Comoedia Lydiae, not from Chaucer's source. Clouston (1887) names the Comedia Lydiae, without an author, as the probable model of both Boccaccio's novella and Chaucer's tale, which supports the entry's place for the poem but does not settle its author or date.",
       "settle_with": "A dispute needs both sides in print. Skeat (vol. 3) gives one side only and denies that Chaucer read the Decameron; the other side is in the modern notes. Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
     },
     {
@@ -729,9 +782,18 @@
             23400
           ],
           "quote": "A third Latin 'Pear-tree' story occurs in the Comoedia Lydiae, by Matthieu de Vendôme"
+        },
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Enchanted Tree', closing paragraphs",
+          "lines": [
+            5244,
+            5245
+          ],
+          "quote": "The model of both Boccaccio's and Chaucer's tales seems to have been the version found in the Comedia Lydiae, or one similar to it."
         }
       ],
-      "finding": "The printed volume names a different author. The entry keeps the attribution of the cited modern notes and records the disagreement.",
+      "finding": "The printed volume names a different author. The entry keeps the attribution of the cited modern notes and records the disagreement. Clouston (1887) names the Comedia Lydiae, without an author, as the probable model of both Boccaccio's novella and Chaucer's tale, which supports the entry's place for the poem but does not settle its author or date.",
       "replacement": "The attribution and date were not checked: Skeat (1900, vol. 3, § 66) gives the poem to Matthew of Vendôme, against the attribution to Arnulf of Orléans here.",
       "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
     },
@@ -819,9 +881,27 @@
             25776
           ],
           "quote": "It had previously appeared in the fifth book of his Philocopo, a juvenile work."
+        },
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Damsel's Rash Promise', Boccaccio's Italian version",
+          "lines": [
+            3426,
+            3428
+          ],
+          "quote": "which, notwithstanding, some \" annotators \" of Chaucer still assert to have been borrowed from Boccaccio"
+        },
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Damsel's Rash Promise', Boccaccio's Italian version",
+          "lines": [
+            3428,
+            3429
+          ],
+          "quote": "The illustrious Florentine first introduced it in his prose tale of Filocolo"
         }
       ],
-      "finding": "The printed volume takes the minority side. That confirms the claim is disputed, and the uncertainty now records Skeat's view and his book number.",
+      "finding": "The printed volume takes the minority side. That confirms the claim is disputed, and the uncertainty now records Skeat's view and his book number. Clouston (1887) reports that the poet claims a Breton lai, that some annotators still assert the tale was borrowed from Boccaccio, and that Boccaccio first told the story in the Filocolo; the dispute is therefore in print on both sides, and it is still not settled.",
       "replacement": "That Chaucer used the Filocolo rather than a lost intermediary is the majority view, not a certainty: Skeat (1900, vol. 3, § 71) held that Chaucer took the story from a Breton lay and not from the Italian, and placed it in the fifth book of the Philocopo.",
       "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
     },
@@ -838,9 +918,18 @@
             24140
           ],
           "quote": "It must be said once more, that Chaucer does not seem to have read the Decamerone."
+        },
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Damsel's Rash Promise', Boccaccio's Italian version",
+          "lines": [
+            3431,
+            3432
+          ],
+          "quote": "He reproduced it in his Decameron, Gior. x., Nov. 5"
         }
       ],
-      "finding": "Skeat gives one side of the dispute: Chaucer did not read the Decameron.",
+      "finding": "Skeat gives one side of the dispute: Chaucer did not read the Decameron. Clouston (1887) confirms the novella's number (Decameron X.5) and that the Filocolo told it first.",
       "settle_with": "A dispute needs both sides in print. Skeat (vol. 3) gives one side only and denies that Chaucer read the Decameron; the other side is in the modern notes. Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
     },
     {
@@ -856,10 +945,38 @@
             22433
           ],
           "quote": "Although he appeals to Livy as his author, he really follows the account in Le Roman de la Rose, ll. 5613-82"
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Introduction to the Romaunt of the Rose, § 27 (The French text)",
+          "lines": [
+            2850,
+            2851
+          ],
+          "quote": "It was continued, a little more than 40 years after Guillaume's death, by Jean de Meun (or Meung)"
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Introduction to the Romaunt of the Rose, § 27 (The French text)",
+          "lines": [
+            2873,
+            2874
+          ],
+          "quote": "He probably lived into the beginning of the fourteenth century, and died about 1318."
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Notes to the Book of the Duchesse, note to l. 334",
+          "lines": [
+            26349,
+            26350
+          ],
+          "quote": "it was finished about the year 1305."
         }
       ],
-      "finding": "Skeat confirms the Roman de la Rose as the source, but gives no date.",
-      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass."
+      "finding": "Skeat (vol. 1) does date the continuation, and later than this entry's range: begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, Jean dead about 1318. The entry keeps the range of the cited modern notes and records the disagreement; the dates of the Roman are not settled by a pinned volume that postdates Skeat's.",
+      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass (a 1914-1924 edition not found as a pinned public-domain text).",
+      "replacement": "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies. Skeat (1900, vol. 1) says it was begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, and that Jean died about 1318; the range here is the cited modern notes'."
     },
     {
       "target": "sources_analogues:tales.physician.livy-3",
@@ -918,9 +1035,38 @@
       "target": "sources_analogues:tales.pardoner.rose-faus-semblant",
       "uncertainty": "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies.",
       "outcome": "kept",
-      "evidence": [],
-      "finding": "None of the pinned volumes dates Jean de Meun's continuation.",
-      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass."
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Introduction to the Romaunt of the Rose, § 27 (The French text)",
+          "lines": [
+            2850,
+            2851
+          ],
+          "quote": "It was continued, a little more than 40 years after Guillaume's death, by Jean de Meun (or Meung)"
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Introduction to the Romaunt of the Rose, § 27 (The French text)",
+          "lines": [
+            2873,
+            2874
+          ],
+          "quote": "He probably lived into the beginning of the fourteenth century, and died about 1318."
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Notes to the Book of the Duchesse, note to l. 334",
+          "lines": [
+            26349,
+            26350
+          ],
+          "quote": "it was finished about the year 1305."
+        }
+      ],
+      "finding": "Skeat (vol. 1) does date the continuation, and later than this entry's range: begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, Jean dead about 1318. The entry keeps the range of the cited modern notes and records the disagreement; the dates of the Roman are not settled by a pinned volume that postdates Skeat's.",
+      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass (a 1914-1924 edition not found as a pinned public-domain text).",
+      "replacement": "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies. Skeat (1900, vol. 1) says it was begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, and that Jean died about 1318; the range here is the cited modern notes'."
     },
     {
       "target": "sources_analogues:tales.pardoner.novellino-treasure",
@@ -1123,10 +1269,38 @@
             22189
           ],
           "quote": "since the stories of Nero and Croesus are both taken from the Romaunt of the Rose"
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Introduction to the Romaunt of the Rose, § 27 (The French text)",
+          "lines": [
+            2850,
+            2851
+          ],
+          "quote": "It was continued, a little more than 40 years after Guillaume's death, by Jean de Meun (or Meung)"
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Introduction to the Romaunt of the Rose, § 27 (The French text)",
+          "lines": [
+            2873,
+            2874
+          ],
+          "quote": "He probably lived into the beginning of the fourteenth century, and died about 1318."
+        },
+        {
+          "volume": "skeat-1900-vol1",
+          "locator": "Notes to the Book of the Duchesse, note to l. 334",
+          "lines": [
+            26349,
+            26350
+          ],
+          "quote": "it was finished about the year 1305."
         }
       ],
-      "finding": "Skeat confirms the Roman de la Rose as the source of Nero and Croesus, but gives no date.",
-      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass."
+      "finding": "Skeat (vol. 1) does date the continuation, and later than this entry's range: begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, Jean dead about 1318. The entry keeps the range of the cited modern notes and records the disagreement; the dates of the Roman are not settled by a pinned volume that postdates Skeat's.",
+      "settle_with": "Ernest Langlois (ed.), Le Roman de la Rose, Société des anciens textes français, 1914-1924, vol. I, Introduction, which dates Jean de Meun's continuation: not fetched in this pass (a 1914-1924 edition not found as a pinned public-domain text).",
+      "replacement": "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies. Skeat (1900, vol. 1) says it was begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, and that Jean died about 1318; the range here is the cited modern notes'."
     },
     {
       "target": "sources_analogues:tales.nuns-priest.renart-branch-2",
@@ -1372,6 +1546,145 @@
         }
       ],
       "finding": "The Cook's Tale had no entry. Skeat's note to A 4406 gives the Ayenbite of Inwyt (1340, Kentish) as an earlier English use of the Cook's rotten-apple proverb (CkT.4406-4407). It is recorded as an analogue of those two lines, not of the story: the tale's note still says no source or analogue of the story is known, and now cites Skeat for the 58 lines. The author is named in Skeat's account of the Parson's Tale."
+    },
+    {
+      "target": "sources_analogues:tales.franklin.vetala-panchavinsati",
+      "outcome": "new-entry",
+      "evidence": [
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Damsel's Rash Promise', opening",
+          "lines": [
+            1826,
+            1827
+          ],
+          "quote": "THE oldest known form of Chaucer's well-told tale of the chaste Dorigeu is probably found in a group of Indian fictions entitled"
+        },
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Damsel's Rash Promise', opening",
+          "lines": [
+            1828,
+            1829
+          ],
+          "quote": "'Twenty-five Tales of a Vetala,' or Vampyre, which are incorporated with the great Sanskrit collection"
+        }
+      ],
+      "finding": "The Franklin's Tale had no Indian entry. Clouston (1887) puts the Vetala tales at the head of the variants as probably the oldest known form of the story. The volume gives no date for the tale itself, so none is claimed here; it is recorded as an analogue, since Chaucer cannot have known it."
+    },
+    {
+      "target": "sources_analogues:tales.pardoner.vedabbha-jataka",
+      "outcome": "new-entry",
+      "evidence": [
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Robbers and the Treasure-trove', opening paragraphs",
+          "lines": [
+            7412,
+            7413
+          ],
+          "quote": "The original form of the story seems to be one of the Buddhist Birth-Stories, entitled"
+        }
+      ],
+      "finding": "The Pardoner's Tale had no Buddhist entry. Clouston (1887) names the Vedabbha Jataka as the original form of the story. The volume gives no date for the Birth-Story and none is claimed; it is an analogue, not a source Chaucer could have used."
+    },
+    {
+      "target": "sources_analogues:tales.man-of-law.contes-devots",
+      "outcome": "new-entry",
+      "evidence": [
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Innocent Persecuted Wife', European versions",
+          "lines": [
+            6597,
+            6599
+          ],
+          "quote": "The oldest written form of the story seems to be found in the Conies Dcvots, a collection of miracles of the Virgin Mary, first composed in Latin, in the 12th century, by Hugues Farsi"
+        },
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Innocent Persecuted Wife', European versions",
+          "lines": [
+            6600,
+            6602
+          ],
+          "quote": "Coinsi, a monk (afterwards prior) of St. Medard de Soissons, who died in 1236."
+        }
+      ],
+      "finding": "The Man of Law's Tale had no entry for the Contes dévots. Clouston (1887) gives the Latin collection as 12th-century, by Hugues Farsi, and Coinsi, who versified selections, as dying in 1236. Chaucer's own source is Trivet; this is an analogue."
+    },
+    {
+      "target": "sources_analogues:tales.man-of-law.vincent-speculum",
+      "outcome": "new-entry",
+      "evidence": [
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Innocent Persecuted Wife', European versions",
+          "lines": [
+            6705,
+            6707
+          ],
+          "quote": "Vincent de Beauvais, who was born in 1190 and died in 1264, and who gives the story in two parts (Speculum Historiale)"
+        }
+      ],
+      "finding": "The Man of Law's Tale had no entry for Vincent of Beauvais. Clouston (1887) gives his life dates and the Speculum historiale as the place of the story. The date of the work itself is not given and none is claimed beyond Vincent's life; it is an analogue."
+    },
+    {
+      "target": "sources_analogues:tales.man-of-law.gesta-romanorum-constance",
+      "outcome": "new-entry",
+      "evidence": [
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Innocent Persecuted Wife', comparison of the versions",
+          "lines": [
+            7250,
+            7251
+          ],
+          "quote": "the Gesta Romanorum most closely preserve the Asiatic story in the principal details."
+        }
+      ],
+      "finding": "The Man of Law's Tale had no entry for the Gesta Romanorum. Clouston (1887) gives its version, with the Contes dévots, as the closest to the Asiatic story. No date is given in the volume and none is claimed; the entry does not say which text or manuscript of the collection."
+    },
+    {
+      "target": "sources_analogues:tales.manciple.romans-des-sept-sages",
+      "outcome": "new-entry",
+      "evidence": [
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Tell-Tale Bird', the Seven Sages version",
+          "lines": [
+            8614,
+            8616
+          ],
+          "quote": "it is found in the oldest French metrical version, Li Romans des Se.pt Sages, written probably towards the end of the 13th century"
+        }
+      ],
+      "finding": "The Manciple's Tale had no entry for the Seven Sages. Clouston (1887) says 'probably' of the date and the entry keeps his word; it is an analogue, not Chaucer's source (Ovid)."
+    },
+    {
+      "target": "sources_analogues:tales.clerk.le-grand-griselda-fabliau",
+      "outcome": "new-entry",
+      "evidence": [
+        {
+          "volume": "furnivall-1887-oa",
+          "locator": "Clouston, 'The Patient Griselda', opening",
+          "lines": [
+            13884,
+            13886
+          ],
+          "quote": "My only object in presenting the following translation of Le Grand's prose version of the fabliau of Griselda"
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Account of the Sources, § 64",
+          "lines": [
+            23238,
+            23239
+          ],
+          "quote": "an Early French version of this story which was printed in Le Grand's Fabliaux ou Contes"
+        }
+      ],
+      "finding": "The Clerk's Tale had no entry for the early French fabliau of Griselda. Skeat (vol. 3, § 64) and Clouston (1887) both point to it; neither dates the fabliau itself, so the date given is only the span of the title of the collection that prints it, and the relationship to Petrarch is left open (common source, or one taken from the other)."
     }
   ]
 }

@@ -68,8 +68,38 @@ def test_summary_counts(checks):
     assert s["checks"] == len(checks.checks) == sum(s["outcomes"].values())
     assert s["by_file"]["tale_orders"] == 14
     assert s["quotations"] == sum(len(c.evidence) for c in checks.checks)
-    assert s["volumes"] == 7
-    assert s["outcomes"]["confirmed"] >= 10 and s["outcomes"]["new-entry"] == 1
+    assert s["volumes"] == 9
+    assert s["outcomes"]["confirmed"] >= 10 and s["outcomes"]["new-entry"] == 8
+
+
+def test_second_pass_volumes_and_entries(checks):
+    """Skeat vol. 1 dates the Roman de la Rose later than the modern range; Clouston's essays
+    supply seven entries, each quoted from the pinned OCR and none given a guessed date."""
+    assert {"skeat-1900-vol1", "furnivall-1887-oa"} <= set(checks.volumes)
+    by_target = {c.target: c for c in checks.checks}
+    for tale, eid in [
+        ("wife-of-bath", "rose-vieille"),
+        ("physician", "rose-virginia"),
+        ("pardoner", "rose-faus-semblant"),
+        ("monk", "rose-monk"),
+    ]:
+        c = by_target[f"sources_analogues:tales.{tale}.{eid}"]
+        assert c.outcome == "kept"
+        assert {e.volume for e in c.evidence} >= {"skeat-1900-vol1"}
+        assert "1305" in c.replacement and "1269-1278" in c.replacement
+    added = [
+        "franklin.vetala-panchavinsati",
+        "pardoner.vedabbha-jataka",
+        "man-of-law.contes-devots",
+        "man-of-law.vincent-speculum",
+        "man-of-law.gesta-romanorum-constance",
+        "manciple.romans-des-sept-sages",
+        "clerk.le-grand-griselda-fabliau",
+    ]
+    for name in added:
+        c = by_target[f"sources_analogues:tales.{name}"]
+        assert c.outcome == "new-entry" and c.evidence
+        assert all(e.quote for e in c.evidence)
 
 
 def test_volumes_are_pinned_and_excerpts_carry_their_checksums(checks):
@@ -397,7 +427,7 @@ def test_script_reports_missing_pinned_files(tmp_path, capsys):
 def test_cli_sources_check_runs_the_printed_checks(tmp_path, capsys):
     args = ["sources", "--check", "--corpus", *CORPORA]
     assert main([*args, "--printed-root", str(ROOT)]) == 0
-    assert "81 printed-volume quotations in 68 checks, 0 problem(s)" in capsys.readouterr().err
+    assert "108 printed-volume quotations in 75 checks, 0 problem(s)" in capsys.readouterr().err
     # without the excerpts every volume is a problem
     assert main([*args, "--printed-root", str(tmp_path)]) == 1
     assert "excerpt corpus/printed/skeat-1900-vol3.txt is missing" in capsys.readouterr().err

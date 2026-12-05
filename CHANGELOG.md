@@ -14,6 +14,12 @@ reconstruction.
 
 ### Added
 
+- Sources and analogues (#169, second pass): two more pinned public-domain volumes (Skeat vol. 1;
+  Furnivall's *Originals and Analogues*, Clouston's essays). The four *Roman de la Rose* entries now
+  record that Skeat dates Jean de Meun's continuation later (about 1305) than the modern range, and
+  seven entries are added from the printed text (Vetala tales, *Vedabbha Jataka*, *Contes devots*,
+  Vincent of Beauvais, *Gesta Romanorum*, *Romans des Sept Sages*, the Griselda fabliau): 78 entries,
+  75 checks, 41 uncertain. STATUS and the printed excerpts regenerate.
 - Sources and analogues (#169): two more pinned public-domain volumes (Kaluza's *Libeaus Desconus*,
   1890; Paris's *Voir-Dit*, 1875). The *Voir-Dit* date is confirmed as 1363-1364 and its uncertainty
   cleared (41 uncertain entries, down from 42); the *Libeaus Desconus* entry records Kaluza's view that

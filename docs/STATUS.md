@@ -97,10 +97,10 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 
 ## Sources and analogues
 
-- Tales covered: 24; entries: 71 (analogue 33, direct-source 25, disputed 13); marked uncertain: 41.
+- Tales covered: 24; entries: 78 (analogue 40, direct-source 25, disputed 13); marked uncertain: 41.
 - Tales with no source or analogue entry: none.
 - Pilgrims who tell no tale, with quoted corpus evidence: 10.
-- Checked against pinned public-domain printed volumes (`src/chaucer/data/printed_checks.json`): 68 checks, 81 quotations from 7 volumes; confirmed 11, corrected 5, kept 47, added 4, new-entry 1.
+- Checked against pinned public-domain printed volumes (`src/chaucer/data/printed_checks.json`): 75 checks, 108 quotations from 9 volumes; confirmed 11, corrected 5, kept 47, added 4, new-entry 8.
 
 ## Reconstruction
 
@@ -146,13 +146,13 @@ Has:
 
 - 6 sourced orders over 26 works: ellesmere, bradshaw-skeat, bradshaw-shift, hengwrt, hengwrt-reconstructed, harley-7334.
 - Cited filters on genre (16 values), verse_form (5 values), estate (4 values), completeness (3 values), and 24 link passages.
-- Sources and analogues for all 24 tales: 71 cited entries.
-- 68 recorded uncertainties and claims checked against 7 pinned public-domain printed volumes (81 verbatim quotations): 11 confirmed, 5 corrected, 47 kept, 4 added, 1 new-entry.
+- Sources and analogues for all 24 tales: 78 cited entries.
+- 75 recorded uncertainties and claims checked against 9 pinned public-domain printed volumes (108 verbatim quotations): 11 confirmed, 5 corrected, 47 kept, 4 added, 8 new-entry.
 
 Lacks:
 
 - 9 recorded uncertainties in the orders and their sources that no pinned public-domain volume settles (each check names the volume that would).
-- 41 of 71 source and analogue entries are marked uncertain.
+- 41 of 78 source and analogue entries are marked uncertain.
 
 ### Reconstruction of the tales Chaucer planned and did not write
 

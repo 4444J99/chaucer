@@ -180,7 +180,7 @@ def test_troilus_and_short_poem_stanzas_are_in_the_link_check(built: Path, tmp_p
 def test_new_pages_link_line_references_to_the_reader(built: Path) -> None:
     sources = (built / "sources/index.html").read_text("utf-8")
     assert 'href="../reader/knt.html#KnT.2294"' in sources  # "In Stace of Thebes"
-    assert "71 entries over 24 tales" in sources
+    assert "78 entries over 24 tales" in sources
     assert 'id="pilgrims"' in sources
     variants = (built / "variants/index.html").read_text("utf-8")
     assert re.search(r'href="\.\./reader/gp\.html#GP\.\d+"', variants)

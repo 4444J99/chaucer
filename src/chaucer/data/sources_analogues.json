@@ -75,6 +75,14 @@
     {
       "id": "paris-1875",
       "citation": "Paulin Paris (ed.), Le Livre du Voir-Dit de Guillaume de Machaut, publié sur trois manuscrits du XIVe siècle (Société des bibliophiles françois), Paris: Aubry, 1875: Introduction, 'Sur le poème du Voir-Dit'."
+    },
+    {
+      "id": "skeat-1900-vol1",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 1, The Romaunt of the Rose; Minor Poems, 2nd ed., Oxford: Clarendon Press, 1900 (Project Gutenberg #43089), as pinned in src/chaucer/data/printed_checks.json."
+    },
+    {
+      "id": "furnivall-1887-oa",
+      "citation": "F. J. Furnivall, Edmund Brock and W. A. Clouston (eds.), Originals and Analogues of some of Chaucer's Canterbury Tales, Chaucer Society, Second Series, London: N. Trübner, 1872-1887: the pages with W. A. Clouston's essays on the Franklin's, Merchant's, Man of Law's, Pardoner's, Manciple's, Wife of Bath's and Clerk's Tales, as pinned in src/chaucer/data/printed_checks.json (Internet Archive OCR text)."
     }
   ],
   "tales": {
@@ -495,6 +503,57 @@
             }
           ],
           "uncertain": []
+        },
+        {
+          "id": "contes-devots",
+          "author": "Hugues Farsi (Latin collection); Coinsi (French verse)",
+          "work": "Contes dévots (miracles of the Virgin Mary), with Coinsi's French verse rendering",
+          "language": "Latin and Old French",
+          "date": "Latin collection, 12th century; Coinsi, who made the French verse selections, died in 1236",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Clouston finds the oldest written form of the story of the innocent persecuted wife in this collection of Marian miracles.",
+          "citations": [
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Innocent Persecuted Wife' (the Man of Law's Tale), European versions"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "vincent-speculum",
+          "author": "Vincent of Beauvais",
+          "work": "Speculum historiale (the story of the empress, caps. xc-xci)",
+          "language": "Latin",
+          "date": "Vincent was born in 1190 and died in 1264",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "A Latin telling of the story of the innocent persecuted empress in two chapters, which Clouston translates alongside the Contes dévots.",
+          "citations": [
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Innocent Persecuted Wife' (the Man of Law's Tale), European versions"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "gesta-romanorum-constance",
+          "author": "anonymous",
+          "work": "Gesta Romanorum (the version of the story of the innocent persecuted wife)",
+          "language": "Latin",
+          "date": "undated here",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Clouston ranks this version with the Contes dévots as keeping the Asiatic story most closely in its principal details; Chaucer's tale follows Trivet, which elaborates the story.",
+          "citations": [
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Innocent Persecuted Wife' (the Man of Law's Tale), the comparison of the versions"
+            }
+          ],
+          "uncertain": []
         }
       ]
     },
@@ -538,10 +597,14 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Wife of Bath's Prologue and Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol1",
+              "locator": "Introduction to the Romaunt of the Rose, § 27; Notes to the Book of the Duchesse, note to l. 334"
             }
           ],
           "uncertain": [
-            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies."
+            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies. Skeat (1900, vol. 1) says it was begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, and that Jean died about 1318; the range here is the cited modern notes'."
           ]
         },
         {
@@ -837,6 +900,27 @@
           "uncertain": [
             "Whether Chaucer knew the Decameron at all is disputed; it is recorded as an analogue, not as a source."
           ]
+        },
+        {
+          "id": "le-grand-griselda-fabliau",
+          "author": "anonymous (printed by Legrand d'Aussy)",
+          "work": "the early French prose version of the story of Griselda, as printed in Le Grand's Fabliaux ou Contes (ed. 1781, tome ii)",
+          "language": "Old French",
+          "date": "13th or 14th century, the span of the title of Le Grand's collection",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Clouston translates Le Grand's prose version of the fabliau of Griselda to show how closely it parallels Petrarch's Latin; he says either a common source or borrowing must explain the likeness.",
+          "citations": [
+            {
+              "source_id": "skeat-1900-vol3",
+              "locator": "An Account of the Sources of the Canterbury Tales, § 64"
+            },
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Patient Griselda' (the Clerk's Tale)"
+            }
+          ],
+          "uncertain": []
         }
       ]
     },
@@ -859,6 +943,10 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Merchant's Tale"
+            },
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Enchanted Tree' (the Merchant's Tale), closing paragraphs"
             }
           ],
           "uncertain": [
@@ -886,6 +974,10 @@
             {
               "source_id": "skeat-1900-vol3",
               "locator": "An Account of the Sources of the Canterbury Tales, § 66"
+            },
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Enchanted Tree' (the Merchant's Tale), closing paragraphs"
             }
           ],
           "uncertain": [
@@ -1079,6 +1171,10 @@
             {
               "source_id": "skeat-1900-vol3",
               "locator": "An Account of the Sources of the Canterbury Tales, § 71 and footnote 160"
+            },
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Damsel's Rash Promise' (the Franklin's Tale), Boccaccio's Italian version"
             }
           ],
           "uncertain": [
@@ -1102,6 +1198,10 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Franklin's Tale"
+            },
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Damsel's Rash Promise' (the Franklin's Tale), Boccaccio's Italian version"
             }
           ],
           "uncertain": [
@@ -1129,6 +1229,23 @@
             }
           ],
           "uncertain": []
+        },
+        {
+          "id": "vetala-panchavinsati",
+          "author": "anonymous",
+          "work": "Vetāla-pañcaviṃśati (Twenty-five Tales of a Vetala), as incorporated in the Kathā-sarit-sāgara",
+          "language": "Sanskrit",
+          "date": "undated here; Clouston takes it as the oldest known form of the story",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "The Indian tale of the lady who is released from a rash promise to a lover by his generosity, which Clouston places at the head of the Asiatic and European variants of the Franklin's Tale.",
+          "citations": [
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Damsel's Rash Promise' (the Franklin's Tale), opening"
+            }
+          ],
+          "uncertain": []
         }
       ]
     },
@@ -1151,10 +1268,14 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Physician's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol1",
+              "locator": "Introduction to the Romaunt of the Rose, § 27; Notes to the Book of the Duchesse, note to l. 334"
             }
           ],
           "uncertain": [
-            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies."
+            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies. Skeat (1900, vol. 1) says it was begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, and that Jean died about 1318; the range here is the cited modern notes'."
           ]
         },
         {
@@ -1226,10 +1347,14 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Pardoner's Prologue and Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol1",
+              "locator": "Introduction to the Romaunt of the Rose, § 27; Notes to the Book of the Duchesse, note to l. 334"
             }
           ],
           "uncertain": [
-            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies."
+            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies. Skeat (1900, vol. 1) says it was begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, and that Jean died about 1318; the range here is the cited modern notes'."
           ]
         },
         {
@@ -1275,6 +1400,23 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Pardoner's Prologue and Tale"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "vedabbha-jataka",
+          "author": "anonymous",
+          "work": "Vedabbha Jātaka (a Buddhist Birth-Story of the Pali Jātaka-book)",
+          "language": "Pali",
+          "date": "undated (a Buddhist Birth-Story)",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Clouston takes this Birth-Story, in which a Brahman's spell brings treasure and death to the robbers who greedily use it, as the original form of the tale of the finders of the treasure.",
+          "citations": [
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Robbers and the Treasure-trove' (the Pardoner's Tale), opening paragraphs"
             }
           ],
           "uncertain": []
@@ -1636,10 +1778,14 @@
             {
               "source_id": "cooper-1996",
               "locator": "chapter on the Monk's Tale"
+            },
+            {
+              "source_id": "skeat-1900-vol1",
+              "locator": "Introduction to the Romaunt of the Rose, § 27; Notes to the Book of the Duchesse, note to l. 334"
             }
           ],
           "uncertain": [
-            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies."
+            "Jean de Meun's continuation is usually dated c. 1269-1278; the range varies. Skeat (1900, vol. 1) says it was begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, and that Jean died about 1318; the range here is the cited modern notes'."
           ]
         },
         {
@@ -2020,6 +2166,23 @@
             {
               "source_id": "paris-1875",
               "locator": "Introduction, p. xxxi"
+            }
+          ],
+          "uncertain": []
+        },
+        {
+          "id": "romans-des-sept-sages",
+          "author": "anonymous",
+          "work": "Li Romans des Sept Sages (the story of the husband and his magpie)",
+          "language": "Old French",
+          "date": "probably towards the end of the 13th century (Clouston)",
+          "relationship": "analogue",
+          "part": "tale",
+          "note": "Clouston gives the oldest French metrical version of the Seven Sages as the earliest European telling of the tell-tale bird story that comes from the Book of Sindibad rather than through Ovid.",
+          "citations": [
+            {
+              "source_id": "furnivall-1887-oa",
+              "locator": "W. A. Clouston, 'The Tell-Tale Bird' (the Manciple's Tale), the Seven Sages version"
             }
           ],
           "uncertain": []
