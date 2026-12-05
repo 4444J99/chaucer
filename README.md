@@ -1529,8 +1529,8 @@ as absent from the links is named in one.
 
 `src/chaucer/data/printed_checks.json` (schema `chaucer.printed-checks/1`) takes every recorded
 uncertainty in `tale_orders.json` (the six orders and their sources: 14) and in the entries and
-notes of `sources_analogues.json` (46 entries and one note), and records what a public-domain
-printed volume says about it. Seven volumes were fetched at a pinned URL, and each one's SHA-256 is
+notes of `sources_analogues.json` (46 entries and one note; the seven entries added later carry no uncertainty), and records what a public-domain
+printed volume says about it. Nine volumes were fetched at a pinned URL, and each one's SHA-256 is
 in the file:
 
 | Volume | Pinned file |
@@ -1542,6 +1542,8 @@ in the file:
 | Macaulay, *The English Works of John Gower*, vol. I (EETS e.s. 81, 1900) | Internet Archive OCR text, `englishworksjoh02macagoog_djvu.txt` |
 | Kaluza (ed.), *Libeaus Desconus* (Altenglische Bibliothek 5, Leipzig, 1890) | Internet Archive OCR text, `libeausdesconusd00kaluuoft_djvu.txt` |
 | Paris (ed.), *Le Livre du Voir-Dit* of Guillaume de Machaut (Société des bibliophiles françois, 1875) | Internet Archive OCR text, `lelivreduvoirdit00guil_djvu.txt` |
+| Skeat, vol. 1 (1900): *The Romaunt of the Rose; Minor Poems* | Project Gutenberg #43089 via GITenberg, `43089-8.txt` |
+| Furnivall, Brock and Clouston (eds.), *Originals and Analogues of some of Chaucer's Canterbury Tales* (Chaucer Society, 1872-1887): Clouston's essays | Internet Archive OCR text, `originalsanalogu00furnuoft_djvu.txt` |
 
 Every piece of evidence is a verbatim quotation (whitespace squashed; Skeat's `_italic_`
 underscores and the OCR's misreadings kept) with a locator and the line range of the pinned file it
@@ -1553,7 +1555,7 @@ is on. Each check has one outcome:
 | `corrected` | the entry now says what the printed text says; the uncertainty is removed or narrowed | 5 |
 | `kept` | no pinned volume settles it; `settle_with` names the volume that would (four are reworded to record what Skeat says against the entry; others are narrowed to what a pinned volume does say) | 47 |
 | `added` | a pinned volume contradicts a claim that was not flagged; the disagreement is now an uncertainty | 4 |
-| `new-entry` | an entry added from the printed text (the Cook's Tale had none) | 1 |
+| `new-entry` | an entry added from the printed text (the Cook's Tale had one; the Franklin, Pardoner, Man of Law, Manciple and Clerk gained seven more in the second pass) | 8 |
 
 Cleared: Furnivall's pages 9-44 are exactly his § 3 on the order of the tales; Skeat lists
 Tyrwhitt's order tale by tale, and it is the Ellesmere sequence; Furnivall reports Bradshaw's move
@@ -2125,7 +2127,7 @@ entry per text, with the pass totals of its report.
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `chaucer_apparatus_gp-60-aryve-armee.html` | Apparatus page for the disputed *aryve* / *armee* reading at GP.60 |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
-| `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt`, `kaluza-1890.txt`, `paris-1875.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
+| `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt`, `kaluza-1890.txt`, `paris-1875.txt`, `skeat-1900-vol1.txt`, `furnivall-1887-oa.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
 | `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
@@ -2274,6 +2276,23 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-05 a second sources-and-analogues check pass (#169) pinned two more public-domain volumes
+(SHA-256 in `printed_checks.json`): Skeat's vol. 1 (Gutenberg #43089) and the volume of Furnivall's
+*Originals and Analogues* that carries Clouston's essays (Internet Archive OCR). Fifteen checks were
+added or extended. Skeat vol. 1 dates Jean de Meun's continuation later than the cited modern notes
+(begun a little more than forty years after Guillaume de Lorris's death, finished about 1305, Jean dead
+about 1318), so the four *Roman de la Rose* uncertainties (Wife of Bath, Physician, Pardoner, Monk) now
+record that disagreement, with the modern range kept (outcome `kept`; no uncertainty cleared, so the
+count stays 41 of 78). Clouston's text was added as evidence to the Franklin (*Filocolo*, *Decameron* X.5)
+and Merchant (*Comedia Lydiae*, *Decameron* VII.9) checks; it shows the *Filocolo* / Breton-lai dispute
+in print on both sides but settles neither it nor the author of the *Comedia*. Seven entries were added
+from the printed text (outcome `new-entry`): the Vetala tales (Franklin), the *Vedabbha Jataka*
+(Pardoner), the *Contes devots*, Vincent of Beauvais's *Speculum historiale* and the *Gesta Romanorum*
+(Man of Law), *Li Romans des Sept Sages* (Manciple) and the early French fabliau of Griselda (Clerk);
+none carries a guessed date or page. Excerpts rebuilt with `scripts/check_printed_sources.py --write`
+against all nine pinned volumes and the glossary volume. Ran `chaucer regenerate`, `ruff check .`,
+`ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-05 the sources-and-analogues check pass (#169) fetched two more public-domain volumes at
 pinned URLs (SHA-256 in `printed_checks.json`): Kaluza's *Libeaus Desconus* (1890) and Paris's
