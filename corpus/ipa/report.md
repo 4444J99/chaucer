@@ -110,6 +110,29 @@ The table compares the smallest IPA spans that differ after their shared beginni
 | /ɪl/ | /ʊ/ | 2 | `MLT.198` | `latin_es` |
 | /ɪrs/ | /ʊl/ | 2 | `KnT.1943` | `latin_es` |
 
+## Why lines are not covered
+
+| Conflict kinds on the line | Lines |
+|----------------------------|------:|
+| final_e_vs_metre | 2552 |
+| final_e_vs_metre + rhyme_vs_vowel_rules | 108 |
+| no_rule | 5 |
+| no_rule + rhyme_vs_vowel_rules | 1 |
+| rhyme_vs_vowel_rules | 601 |
+
+`final_e_vs_metre`, by direction and by how many syllables the line misses its length (a sounded -e in a line that is too long, an elided one in a line that is too short):
+
+| Direction and miss | Lines |
+|--------------------|------:|
+| elided 1 | 65 |
+| sounded 1 | 1035 |
+| sounded 2 | 1358 |
+| sounded 3 | 183 |
+| sounded 4 | 15 |
+| sounded 5 | 4 |
+
+Words whose final -e is left open most often: `have` (216), `wolde` (88), `more` (77), `hadde` (69), `seye` (68), `love` (64), `alle` (63), `sholde` (63), `seyde` (58), `mighte` (42), `tyme` (42), `bothe` (41). These are the -e's the metre would move; no rule decides them, so the lines stay listed.
+
 ### Causes
 
 - `open_close` (2 classes): the spelling does not show whether a long e or o is close (ē, ō) or open (ę̄, ǭ): the rules write one value from the spelling pattern (ee and oo close, a lengthened vowel open, an open monosyllable close) and the rhyme shows the two words share one; which one depends on each word's etymon and needs a cited lexicon entry, not a spelling rule.
