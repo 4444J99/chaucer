@@ -143,15 +143,19 @@ def test_the_checks_against_the_newly_pinned_volumes(checks):
     libeaus = _check(checks, "sources_analogues:tales.sir-thopas.libeaus-desconus", "corrected")
     assert {e.volume for e in libeaus.evidence} == {"kaluza-1890"}
     assert "revised" in entry["libeaus-desconus"].uncertain[0]
+    assert entry["libeaus-desconus"].author.startswith("anonymous (the surviving version")
+    assert "reviser" in entry["libeaus-desconus"].author
     assert "kaluza-1890" in {c.source_id for c in entry["libeaus-desconus"].citations}
     # Paris (1875) dates the Voir-Dit: the uncertainty is cleared and the entry cites him
     voir = _check(checks, "sources_analogues:tales.manciple.voir-dit", "confirmed")
     assert [e.volume for e in voir.evidence] == ["paris-1875"]
     assert entry["voir-dit"].certain and entry["voir-dit"].date == "1363-1364"
+    assert "paris-1875" in {c.source_id for c in entry["voir-dit"].citations}
     # Skeat's vol. 5 notes narrow the Claudian and Dante questions and date the Ménagier text
     for target in ("merchant.de-raptu-proserpinae", "prioress.paradiso-33-prioress"):
         c = _check(checks, f"sources_analogues:tales.{target}", "corrected")
-        assert {e.volume for e in c.evidence} <= {"skeat-1900-vol5", "skeat-1900-vol3"}
+        volumes = {e.volume for e in c.evidence}
+        assert "skeat-1900-vol5" in volumes and volumes <= {"skeat-1900-vol5", "skeat-1900-vol3"}
         assert c.remaining and "Skeat (1900, vol. 5" in c.remaining
     melibee = _check(checks, "sources_analogues:tales.melibee.livre-de-mellibee", "kept")
     assert any("1393" in e.quote for e in melibee.evidence)

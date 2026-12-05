@@ -1495,7 +1495,7 @@ known) cites at least one scholarly source: the Riverside explanatory notes (Ben
 *Oxford Guide* (1996) throughout, and Severs (1942), Petersen (1901), Loomis (1940) and Reames
 (1978) where their studies make the case. Anything not verified (a date, an attribution, a
 novella's number, whether Chaucer used the text at all) is written into the entry's `uncertain`
-list; 42 entries carry one and are reported as uncertain. Skeat's *Account of the Sources* (vol. 3)
+list; 41 entries carry one and are reported as uncertain. Skeat's *Account of the Sources* (vol. 3)
 and *Notes* (vol. 5) and Macaulay's Gower (1900), read at pinned URLs, are cited with their section
 or note; no page numbers are given for the modern studies, because those were not checked against
 the printed volumes, and line numbers are given only for the committed corpus.
@@ -2125,7 +2125,7 @@ entry per text, with the pass totals of its report.
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `chaucer_apparatus_gp-60-aryve-armee.html` | Apparatus page for the disputed *aryve* / *armee* reading at GP.60 |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
-| `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
+| `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt`, `kaluza-1890.txt`, `paris-1875.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
 | `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
