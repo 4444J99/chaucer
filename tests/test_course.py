@@ -504,7 +504,7 @@ def test_knt_pages_link_both_courses_the_reader_and_each_lesson(knt: dict) -> No
 
 def test_unknown_text_is_refused() -> None:
     with pytest.raises(course_mod.CourseError, match="no course"):
-        course_mod.build(text="mil", root=ROOT)
+        course_mod.build(text="nope", root=ROOT)
 
 
 def test_cli_writes_the_knt_course(tmp_path: Path) -> None:
@@ -521,3 +521,65 @@ def test_cli_knt_json(capsys: pytest.CaptureFixture[str]) -> None:
     data = json.loads(capsys.readouterr().out)
     assert data["text"] == "knt" and data["totals"]["lines"] == 2250
     assert data["continues"][0]["text"] == "gp"
+
+
+# ---------------------------------------------------------------------------
+# The Miller's Prologue and Tale, continuing both earlier courses
+# ---------------------------------------------------------------------------
+
+MIL = course_mod.TEXTS["mil"]
+MIL_CORPUS = ROOT / MIL.corpus
+MIL_COMMITTED = ROOT / MIL.output
+
+
+@pytest.fixture(scope="module")
+def mil() -> dict:
+    return course_mod.build(text="mil", root=ROOT)
+
+
+def test_mil_covers_every_line_and_follows_skeats_divisions(mil: dict) -> None:
+    lines = parse_corpus(MIL_CORPUS.read_bytes(), MIL_CORPUS.stem)
+    refs = [row["ref"] for lesson in mil["lessons"] for row in lesson["lines"]]
+    assert refs == [line.ref for line in lines]
+    assert len(refs) == len(set(refs)) == 746
+    assert mil["parts"] == [
+        {"title": "The Miller's Prologue", "start": "MilP.3109", "end": "MilP.3186"},
+        {"title": "The Miller's Tale", "start": "MilT.3187", "end": "MilT.3854"},
+    ]
+    assert "Skeat" in mil["parts_source"] and "vol. 4" in mil["parts_source"]
+    starts = {lesson["start"] for lesson in mil["lessons"]}
+    assert {"MilP.3109", "MilT.3187"} <= starts
+
+
+def test_mil_continues_gp_and_knt_without_reintroducing_material(
+    course: dict, knt: dict, mil: dict
+) -> None:
+    prior_forms, prior_rules, prior_features = (
+        left | right
+        for left, right in zip(course_mod.met_in(course), course_mod.met_in(knt), strict=True)
+    )
+    mil_forms, mil_rules, mil_features = course_mod.met_in(mil)
+    assert not mil_forms & prior_forms
+    assert not mil_rules & prior_rules
+    assert not mil_features & prior_features
+    assert [row["text"] for row in mil["continues"]] == ["gp", "knt"]
+
+
+def test_mil_course_is_deterministic_and_matches_committed_files(mil: dict) -> None:
+    assert course_mod.render(mil) == course_mod.render(course_mod.build(text="mil", root=ROOT))
+    files = course_mod.render(mil)
+    assert sorted(path.name for path in MIL_COMMITTED.iterdir()) == sorted(files)
+    for name, content in files.items():
+        assert (MIL_COMMITTED / name).read_text("utf-8") == content, name
+
+
+def test_mil_committed_course_matches_a_fresh_build(mil: dict) -> None:
+    files = course_mod.render(mil)
+    assert {path.name for path in MIL_COMMITTED.iterdir()} == set(files)
+    assert all((MIL_COMMITTED / name).read_text("utf-8") == data for name, data in files.items())
+
+
+def test_cli_writes_mil_course(tmp_path: Path) -> None:
+    out = tmp_path / "mil"
+    assert main(["course", "--text", "mil", "-o", str(out)]) == 0
+    assert (out / "course.json").read_bytes() == (MIL_COMMITTED / "course.json").read_bytes()

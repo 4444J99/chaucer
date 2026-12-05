@@ -1,4 +1,4 @@
-"""A graded reading course through the General Prologue and the Knight's Tale, generated from
+"""Graded reading courses through the General Prologue, Knight's Tale and Miller's Tale, from
 the project's data.
 
 :func:`build` splits a text (:data:`TEXTS`) into short passages and makes one lesson of each, in
@@ -32,7 +32,7 @@ Everything is computed from the corpus file, the seed glossary, the lexicon, the
 rules, the rhyme pairing and the committed scansion report; the output has no timestamps, so the
 same input gives the same bytes. :func:`write` writes ``index.html``, one printable page per
 lesson and ``course.json``: the General Prologue course in ``corpus/course/``, the Knight's Tale
-course in ``corpus/course/knt/``.
+course in ``corpus/course/knt/``, and the Miller's course in ``corpus/course/mil/``.
 """
 
 from __future__ import annotations
@@ -142,6 +142,7 @@ class CourseText:
     output: str
     reader: str  # the reader page, relative to the output directory
     parts: tuple[tuple[str, str], ...] = ()  # (first ref, title); empty: the GP portraits
+    parts_source: str | None = None
     after: tuple[str, ...] = ()  # courses whose words, rules and features count as met
 
     @property
@@ -169,7 +170,24 @@ TEXTS: dict[str, CourseText] = {
         output="corpus/course/knt",
         reader="../../reader/knt.html",
         parts=KNT_PARTS,
+        parts_source=KNT_PARTS_SOURCE,
         after=("gp",),
+    ),
+    "mil": CourseText(
+        id="mil",
+        name="the Miller's Prologue and Tale",
+        short="Mil",
+        corpus="corpus/chaucer_mil_skeat.txt",
+        report="corpus/chaucer_mil_skeat.report.json",
+        output="corpus/course/mil",
+        reader="../../reader/mil.html",
+        parts=(("MilP.3109", "The Miller's Prologue"), ("MilT.3187", "The Miller's Tale")),
+        parts_source=(
+            "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, 2nd ed., "
+            "1900: The Wordes bitwene the Host and the Millere, A 3109-3186, and The "
+            "Milleres Tale, A 3187-3854 (Project Gutenberg #22120, 22120-8.txt)"
+        ),
+        after=("gp", "knt"),
     ),
 }
 
@@ -654,7 +672,7 @@ def build(
             {"title": t, "start": lines[p.start].ref, "end": lines[p.end - 1].ref}
             for (_r, t), p in zip(spec.parts, part_spans(lines, spec.parts), strict=True)
         ]
-        course["parts_source"] = KNT_PARTS_SOURCE
+        course["parts_source"] = spec.parts_source
         last = {lines[p.end - 1].ref for p in part_spans(lines, spec.parts)}
         course["mid_sentence_cuts"] = [
             x["end"]
@@ -1108,7 +1126,7 @@ def render_index(course: dict[str, Any]) -> str:
 
 
 def _render_continued_index(course: dict[str, Any]) -> str:
-    """The contents page of a course that continues another (the Knight's Tale)."""
+    """The contents page of a course that continues an earlier course."""
     esc = html.escape
     spec = text_spec(course["text"])
     t = course["totals"]
@@ -1124,7 +1142,7 @@ def _render_continued_index(course: dict[str, Any]) -> str:
         f"<p>{t['lessons']} short lessons through all {t['lines']:,} lines of {esc(spec.name)}, "
         "in order, continuing the course through "
         + " and ".join(esc(text_spec(a).name) for a in spec.after)
-        + ". The passages follow Skeat's parts of the tale, each cut where a rhyme pair closes, "
+        + ". The passages follow the text's cited divisions, each cut where a rhyme pair closes, "
         f"at the end of a sentence wherever one falls within {course['max_lines']} lines ("
         + (
             f"all but {mid}: " + ", ".join(esc(r) for r in course["mid_sentence_cuts"])
