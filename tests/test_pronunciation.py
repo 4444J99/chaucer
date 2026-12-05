@@ -465,3 +465,23 @@ def test_rhyme_stress_citations_carry_their_caveat():
     rule = pron.RULE_BY_ID["rhyme_stress"]
     assert all("not checked against the printed volume" in loc for _, loc in rule.cites)
     assert "schwa" in rule.reads and "-ent / -ment" in rule.writes
+
+
+def test_uncovered_causes_account_for_every_uncovered_line():
+    report = json.loads((OUT / "pronunciation_report.json").read_text("utf-8"))
+    corpus = report["corpus"]
+    u = report["uncovered"]
+    assert sum(u["lines"].values()) == corpus["conflict_lines"]
+    assert sum(u["final_e_direction"].values()) == corpus["conflicts"]["final_e_vs_metre"]
+    assert sum(u["final_e_miss"].values()) == corpus["conflicts"]["final_e_vs_metre"]
+    assert all(" 0" not in k for k in u["final_e_miss"])
+    assert len(u["final_e_words"]) == pron.TOP_WORDS
+    md = (OUT / "report.md").read_text("utf-8")
+    assert "## Why lines are not covered" in md
+
+
+def test_uncovered_causes_on_small_input():
+    short = pron.transcribe_line("Whan that Aprill with his shoures soote", ref="X.1")
+    prose = pron.transcribe_line("Hello 1 world", ref="X.2", form="prose")
+    out = pron.uncovered_causes([short, prose])
+    assert sum(out["lines"].values()) == sum(1 for li in (short, prose) if li.conflicts)

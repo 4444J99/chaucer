@@ -14,6 +14,10 @@ reconstruction.
 
 ### Added
 
+- Pronunciation (#172): `report.md` and `pronunciation_report.json` (both `corpus/ipa/` and
+  `corpus/other/ipa/`) now say why each uncovered line is uncovered: conflict kinds per line, the
+  final -e conflicts by direction and size of the miss, and the words whose -e is left open most
+  often. Coverage is unchanged (16,070 of 19,337 Tales lines).
 - Sources and analogues (#169, second pass): two more pinned public-domain volumes (Skeat vol. 1;
   Furnivall's *Originals and Analogues*, Clouston's essays). The four *Roman de la Rose* entries now
   record that Skeat dates Jean de Meun's continuation later (about 1305) than the modern range, and

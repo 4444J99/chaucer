@@ -1481,6 +1481,45 @@ def _coverage(lines: list[LineIPA]) -> dict[str, Any]:
     }
 
 
+_METRE_DETAIL = re.compile(r"^(\d+) syllables, (\d+) needed: (sounded|elided) -e in (.+)$")
+TOP_WORDS = 12
+
+
+def uncovered_causes(lines: list[LineIPA]) -> dict[str, Any]:
+    """Why the lines that are not covered are not: a count by cause, from the listed conflicts.
+
+    ``lines`` counts each uncovered line once under the set of conflict kinds it has;
+    ``final_e_vs_metre`` is split by direction (a sounded -e in a line that is too long, an
+    elided one in a line that is too short), by the size of the miss in syllables, and by the
+    words whose -e is left open.  Nothing here changes a line: it only explains the listing.
+    """
+    combos: Counter[str] = Counter()
+    direction: Counter[str] = Counter()
+    miss: Counter[str] = Counter()
+    words: Counter[str] = Counter()
+    for li in lines:
+        if not li.conflicts:
+            continue
+        combos[" + ".join(sorted({k for k, _ in li.conflicts}))] += 1
+        for kind, detail in li.conflicts:
+            if kind != FINAL_E_VS_METRE:
+                continue
+            match = _METRE_DETAIL.match(detail)
+            if match is None:  # pragma: no cover - detail is made by _final_e_conflict
+                raise PronunciationError(f"cannot classify metre conflict: {detail}")
+            got, target, how, names = match.groups()
+            direction[how] += 1
+            miss[f"{how} {abs(int(got) - int(target))}"] += 1
+            words.update(set(names.split(", ")))
+    top = sorted(words.items(), key=lambda kv: (-kv[1], kv[0]))[:TOP_WORDS]
+    return {
+        "lines": dict(sorted(combos.items())),
+        "final_e_direction": dict(sorted(direction.items())),
+        "final_e_miss": dict(sorted(miss.items())),
+        "final_e_words": [{"word": w, "lines": n} for w, n in top],
+    }
+
+
 _RHYME_DETAIL = re.compile(r"^(\S+) .+ /(.+)/ against (\S+) .+ /(.+)/$")
 
 
@@ -1587,6 +1626,7 @@ def build(
         ],
         "conflict_classes": conflict_classes(pooled),
         "causes": dict(CAUSES),
+        "uncovered": uncovered_causes(pooled),
         "no_rule": no_rule_lines(all_lines),
         "corpus": _coverage(pooled),
         "by_text": by_text,
@@ -1689,6 +1729,27 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"| /{item['sound_a']}/ | /{item['sound_b']}/ | {item['lines']} | "
             f"`{item['example']}` | {causes} |"
         )
+    u = report["uncovered"]
+    out += ["", "## Why lines are not covered", ""]
+    out += ["| Conflict kinds on the line | Lines |", "|----------------------------|------:|"]
+    out += [f"| {k} | {n} |" for k, n in u["lines"].items()]
+    out += [
+        "",
+        "`final_e_vs_metre`, by direction and by how many syllables the line misses its "
+        "length (a sounded -e in a line that is too long, an elided one in a line that is "
+        "too short):",
+        "",
+        "| Direction and miss | Lines |",
+        "|--------------------|------:|",
+    ]
+    out += [f"| {k} | {n} |" for k, n in u["final_e_miss"].items()]
+    out += [
+        "",
+        "Words whose final -e is left open most often: "
+        + ", ".join(f"`{x['word']}` ({x['lines']})" for x in u["final_e_words"])
+        + ". These are the -e's the metre would move; no rule decides them, so the lines "
+        "stay listed.",
+    ]
     out += ["", "### Causes", ""]
     for key, text in report["causes"].items():
         n = sum(1 for item in report["conflict_classes"] if key in item["causes"])
