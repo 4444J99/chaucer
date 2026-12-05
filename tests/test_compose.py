@@ -308,3 +308,65 @@ def test_lazy_texts_read_a_text_only_when_it_is_looked_up(tmp_path):
         texts["other"]
     real = compose.LazyTexts(ROOT / "corpus", ["chaucer_knt_skeat"])
     assert real["chaucer_knt_skeat"] is real["chaucer_knt_skeat"]
+
+
+def test_validated_couplets_serve_only_their_own_analogue_and_teller():
+    cat, data, comp = _inputs()
+    scoped = [t for t in comp.templates if t.id.endswith("-validated")]
+    assert scoped and all(t.analogue or t.teller for t in scoped)
+    ledger = reconstruct.build_ledger(cat, data)
+    by_id = {t.id: t for t in comp.templates}
+    seen = set()
+    for slot in [s for s in ledger.missing if s.teller.key in TALELESS]:
+        result = compose.reconstruct_tale(
+            cat, data, comp, ledger, _lines(), slot.teller.key, slot.id
+        )
+        analogue = result["evidence"]["analogue_for_slot"]
+        teller = comp.profile(result["evidence"]["teller"]["gp_order"]).teller
+        for line in result["lines"]:
+            t = by_id[line["template"]]
+            assert t.analogue in (None, analogue), (slot.id, t.id)
+            if t.teller is not None:
+                assert teller == t.teller, (slot.id, t.id)
+            if t.id.endswith("-validated"):
+                seen.add(t.id)
+    assert any(i.endswith("-gest-validated") for i in seen)
+    assert any(i in seen for i in ("hero-validated", "opening-validated"))
+
+
+def test_the_committed_yeoman_draft_follows_its_own_analogue_not_the_plowmans():
+    text = (ROOT / "corpus/reconstructions/daily/2026-12-01/draft.txt").read_text("utf-8")
+    assert "analogue:gest-robyn-hode" in text
+    assert "Piers" not in text and "lowman" not in text
+    assert "yeman" in text and "knight" in text and "abbot" in text
+    sample = SAMPLE.read_text("utf-8")
+    assert "analogue:piers-plowman-b" in sample and "Piers" in sample
+
+
+def test_a_validated_template_for_an_unknown_analogue_or_teller_is_refused(tmp_path):
+    raw = _raw()
+    next(t for t in raw["templates"] if t["id"] == "hero-validated")["analogue"] = "nowhere"
+    path = tmp_path / "composition.json"
+    path.write_text(json.dumps(raw), "utf-8")
+    cat = orders.load_catalogue()
+    data = reconstruct.load_data(cat)
+    with pytest.raises(compose.CompositionError, match="nowhere"):
+        compose.load_composition(cat, data, path)
+
+
+def test_a_preferred_template_that_fails_scansion_falls_back_to_the_ordinary_ones():
+    from chaucer.middle_english.lexicon import DEFAULT_LEXICON, LexEntry
+
+    cat, data, comp = _inputs()
+    ledger = reconstruct.build_ledger(cat, data)
+    baseline = compose.reconstruct_tale(cat, data, comp, ledger, _lines(), "plowman", None)
+    assert baseline["lines"][0]["template"].endswith("-validated")
+    # a caller's lexicon that makes the validated prologue couplet fail to scan
+    squashed = {**DEFAULT_LEXICON, "hoste": LexEntry(core=1, final_e=False)}
+    squashed["ryde"] = LexEntry(core=1, final_e=False)
+    result = compose.reconstruct_tale(
+        cat, data, comp, ledger, _lines(), "plowman", None, lexicon=squashed
+    )
+    first = result["lines"][0]
+    assert not first["template"].endswith("-validated")
+    assert first["text"] == "And than spak this Plowman for to seye,"

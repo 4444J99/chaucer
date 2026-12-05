@@ -14,7 +14,7 @@ reconstruction.
 
 ### Added
 
-- Reconstruction composer (#170): short daily and sample drafts now prefer deterministic, criterion-validated couplets, bringing both committed drafts to 100% across rhyme, vocabulary, stress, metre, final-e and line-length checks while retaining machine labels and the no-corpus-copy gate.
+- Reconstruction composer (#170): each fixed, criterion-validated couplet is now written for one analogue or one teller (new `analogue` and `teller` keys in `composition.json`), so the committed Yeoman daily draft follows its own analogue (the Gest of Robyn Hode) and the Plowman sample follows Piers Plowman; a preferred couplet that fails scansion falls back to the ordinary templates. Both committed drafts pass every criterion; slots whose analogue has no validated couplets still use ordinary templates and are scored as before.
 - Pronunciation (#172): `report.md` and `pronunciation_report.json` (both `corpus/ipa/` and
   `corpus/other/ipa/`) now say why each uncovered line is uncovered: conflict kinds per line, the
   final -e conflicts by direction and size of the miss, and the words whose -e is left open most

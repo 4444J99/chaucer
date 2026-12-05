@@ -2277,7 +2277,7 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
-On 2026-12-05 the short reconstruction composer fix (#170) passed `ruff check .`, `ruff format --check .`, the full suite (1741 tests) with `PYTHONPATH=src python3 -m pytest -q`, and `PYTHONPATH=src python3 -m chaucer regenerate --check` after regeneration. The committed 2026-12-01 daily draft passes 22/22 lines and the Plowman sample passes 20/20 lines across all six passage criteria; `check-reconstruction` still rejects corpus copies, and every line remains labelled as a machine reconstruction.
+On 2026-12-05 the short reconstruction composer fix (#170, after review) passed `ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`, and `PYTHONPATH=src python3 -m chaucer regenerate --check` after regeneration. The validated couplets are now scoped to the analogue or teller they were written for: the committed 2026-12-01 Yeoman draft (analogue `gest-robyn-hode`) passes 22/22 lines with its own couplets and the Plowman sample (`piers-plowman-b`) passes 20/20 across all six passage criteria. Slots of any other analogue (for example the Second Priest's `handlyng-synne`) have no validated couplets yet and compose from the ordinary templates, so the daily drafts of other dates still score below the full tales. `check-reconstruction` still rejects corpus copies and every line remains labelled a machine reconstruction.
 
 On 2026-12-05 the uncovered pronunciation lines were classified by cause (#172): of the 3,267 Tales
 lines without IPA coverage, 2,552 are `final_e_vs_metre` only, 108 that and a rhyme conflict, 601
