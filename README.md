@@ -652,7 +652,7 @@ Thop.2010. The rhymes speak for the line end, where Chaucer sounds these -e's; t
 the clipping Skeat describes in medial position, before a consonant. A single global entry cannot
 carry both, as with the context-dependent readings listed under triage. The other thirteen
 entries (`aprille`, `aurelie`, `gonne`, `iuste`, `lovede`, `nere`, `othere`, `statue`, `thise`,
-`touchinge`, `welcome`, `yeve`, `yonge`) never stand in rhyme in these texts, and twenty-nine
+`touchinge`, `welcome`, `yeve`, `yonge`) never stand in rhyme in these texts, and twenty-eight
 entries (`every`, `loved`, `lordinges`, `beautee`, `iupiter`, `stories`, `sovereyn`, `warisshed`,
 `ianus`...) concern words with no final -e in the spelling, which rhyme cannot test. Tests pin every number here and check the
 committed JSON and page against a fresh build. `chaucer rhymes WORD...` looks up a word's rhyme
@@ -1326,8 +1326,8 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,830 aligned, 9,593 fit (0.6469: 8,824
-iambic, 668 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 516 of 752
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,836 aligned, 9,600 fit (0.6471: 8,830
+iambic, 669 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 516 of 752
 (0.6862). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
@@ -2272,6 +2272,22 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-04 the Nun's Priest's Prologue, Tale and Epilogue lexicon pass (#167) entered seven
+entries with IPA readings (dyete, merier, Iust, casuelly, signified, Scariot, Iangleth); the
+Nun's Priest's report went from 502 to 511 of 696 passing lines and its lexicon failures from 44
+to 36 (the issue's figure of 46 was stale; 44 is the count at the merge base); two more lines
+mend in the Summoner's and Merchant's Tales. Every entry was tried against every verse line of
+all 27 committed texts and breaks no passing line. Forms that stand at the end of a verse line
+(Pertelote, audience, pacience, ascencioun and others) were not entered, because a count-only
+entry gives the rhyme-pronunciation correction no reading (the #173 review); forms whose count
+the printed line cannot settle (Iohn, Ioye, Iakke, Kenulphus, Mercenrike, Priam, syen, Mulier)
+stay listed; and Piers was dropped because a one-syllable count breaks the committed Plowman
+reconstruction, which reads it as two. The entries rest on Skeat's printed verse lines; his notes
+to these forms were not checked, so none is cited and the lexicon comment says so; each entry's
+IPA is the rules' transcription merged to the counted syllables, not checked against a
+pronouncing source. Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-04 the Monk's Prologue and Tale lexicon pass (#166) entered fifteen entries
 with IPA readings (lief, tragedies, Iudicum, bodies, Centauros, Arpies, reaume, heriest, Leouns, Odenake,

@@ -176,7 +176,7 @@
       ]
     },
     "lexicon": {
-      "count": 21,
+      "count": 20,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -192,7 +192,6 @@
         "SumT.1979",
         "SumT.1996",
         "SumT.2082",
-        "SumT.2090",
         "SumT.2093",
         "SumT.2116",
         "SumT.2190",
@@ -6098,31 +6097,11 @@
       "text": "Now Thomas, leve brother, lef thyn ire;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iust': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iust': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iust",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2090",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thou shall me finde as Iust as is a squire."
     },
     {
@@ -8868,13 +8847,13 @@
       "total": 44
     },
     {
-      "failed": 150,
+      "failed": 149,
       "first": "SumT.1709",
       "form": "heroic_couplet",
       "last": "SumT.2294",
       "part": "SumT",
-      "pass_rate": 0.744,
-      "passed": 436,
+      "pass_rate": 0.7457,
+      "passed": 437,
       "total": 586
     }
   ],
@@ -8884,13 +8863,13 @@
     "sha256": "28954211580035867d2530e0ce5c5c57360f22de7faeed21fe9aab0d9e838d64"
   },
   "summary": {
-    "failed": 162,
-    "failed_excluding_recognised": 161,
-    "pass_rate": 0.7429,
-    "passed": 468,
+    "failed": 161,
+    "failed_excluding_recognised": 160,
+    "pass_rate": 0.7444,
+    "passed": 469,
     "recognised": 1,
     "total": 630,
-    "valid": 469,
-    "valid_rate": 0.7444
+    "valid": 470,
+    "valid_rate": 0.746
   }
 }

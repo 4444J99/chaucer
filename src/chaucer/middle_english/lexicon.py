@@ -364,6 +364,32 @@ DEFAULT_LEXICON: Lexicon = {
     "thorient": LexEntry(ipa="θɔ.ˈrjɛnt", core=2, final_e=False),
     "estaatly": LexEntry(ipa="ɛ.ˈstaːt.lɪ", core=3, final_e=False),
     "iuppiter": LexEntry(ipa="ˈjuː.pɪ.tər", core=3, final_e=False),
+    # Nun's Priest's Prologue, Tale and Epilogue lexicon pass (#167). Each entry below sets the
+    # syllable count (``core`` and ``final_e``) of a form Skeat prints in the Nun's Priest's
+    # Prologue or Tale whose vowel pair the rules split, or whose I-for-J spelling they read as a
+    # vowel. The count is the one that makes the printed verse lines in which the form stands
+    # scan; the evidence is Skeat's printed lines in the committed corpus (Skeat vol. 4, Nun's
+    # Priest's Tale, B. 3961-4636). Each entry was checked against every verse line of all 27
+    # committed texts and breaks no line that passed without it. Skeat's notes were not checked
+    # for these forms; the entries rest on the printed lines alone (README, "Verification
+    # status"). Each entry carries an IPA reading with the declared number of syllables; it is the
+    # rules' transcription merged to the counted number and was not checked against a
+    # pronouncing source.
+    #
+    # Not entered: a form that stands at the end of a verse line (Pertelote, audience, pacience,
+    # ascencioun, replecciouns, compleccioun, superfluitee, terciane, beryis, principio, Ilioun,
+    # Iade), because a count-only entry gives the rhyme pronunciation correction no reading (the
+    # #165 review); and forms whose count the printed line cannot settle (Iohn, Ioye, Iakke,
+    # Kenulphus, Mercenrike, Priam, syen, Mulier, Boece, cryen, Hasdrubales); and Piers, whose
+    # one-syllable count would break the committed Plowman reconstruction, which reads it as two.
+    # They stay listed as lexicon failures.
+    "dyete": LexEntry(ipa="ˈdjɛ.tə", core=1, final_e=True),
+    "merier": LexEntry(ipa="ˈmɛr.jər", core=2, final_e=False),
+    "iust": LexEntry(ipa="ˈdʒʊst", core=1, final_e=False),
+    "casuelly": LexEntry(ipa="ˈka.zjʊ.lɪ", core=3, final_e=False),
+    "signified": LexEntry(ipa="ˈsɪg.nɪ.faɪd", core=3, final_e=False),
+    "scariot": LexEntry(ipa="ˈskar.jɔt", core=2, final_e=False),
+    "iangleth": LexEntry(ipa="ˈdʒaŋg.lɛθ", core=2, final_e=False),
 }
 
 

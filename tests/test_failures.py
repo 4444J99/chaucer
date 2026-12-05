@@ -354,7 +354,7 @@ EXPECTED_COUNTS = {
     "sum": {
         "final_e": 88,
         "elision": 46,
-        "lexicon": 21,
+        "lexicon": 20,
         "headless": 1,
         "broken_backed": 0,
         "variant": 0,
@@ -372,7 +372,7 @@ EXPECTED_COUNTS = {
     "mer": {
         "final_e": 155,
         "elision": 101,
-        "lexicon": 57,
+        "lexicon": 56,
         "headless": 2,
         "broken_backed": 1,
         "variant": 0,
@@ -461,11 +461,11 @@ EXPECTED_COUNTS = {
     },
     "npt": {
         "broken_backed": 0,
-        "elision": 62,
+        "elision": 61,
         "final_e": 76,
         "headless": 0,
         "irregular": 12,
-        "lexicon": 44,
+        "lexicon": 36,
         "variant": 0,
     },
     "sn": {
