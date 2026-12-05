@@ -2274,9 +2274,9 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ## Verification status
 
 On 2026-12-05 the glossary citation pass (#168) checked the 625 unsourced seed glosses against the
-full pinned Skeat 1894 vol. 6 (SHA-256 matches) and cited 244 to the Glossarial Index entry whose
-printed sense agrees with the gloss (939 cited, 381 unsourced). Forms whose printed entry gives a
-different or narrower sense (for example *doth*, *hende*, *wher*, *trouthe*, *chere*) were left
+full pinned Skeat 1894 vol. 6 (SHA-256 matches) and cited 240 to the Glossarial Index entry whose
+printed sense agrees with the gloss (935 cited, 385 unsourced). Forms whose printed entry gives a
+different or narrower sense (for example *doth*, *hende*, *most*, *mo*, *save*, *wher*, *trouthe*, *chere*) were left
 unsourced rather than guessed; no gloss was found wrong. The excerpt `corpus/printed/skeat-1894-vol6.txt`
 and the listed pages were rebuilt with `scripts/check_printed_sources.py --write`; the glossary
 citations check clean against the full file. Ran `chaucer regenerate`, `ruff check .`,

@@ -14,8 +14,8 @@ reconstruction.
 
 ### Added
 
-- Glossary (#168): 244 more seed glosses (*age*, *berd*, *leoun*, *wyn* and others) now cite the
-  printed entry in Skeat vol. 6 (939 cited, up from 695); 381 seed glosses stay unsourced and listed
+- Glossary (#168): 240 more seed glosses (*age*, *berd*, *leoun*, *wyn* and others) now cite the
+  printed entry in Skeat vol. 6 (935 cited, up from 695); 385 seed glosses stay unsourced and listed
   with their reason, none guessed. Glossary pages, reader, STATUS and the printed excerpt
   regenerate.
 - A Nun's Priest's Prologue, Tale and Epilogue lexicon pass (#167): seven entries (*dyete*,
