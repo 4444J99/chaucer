@@ -76,7 +76,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 - Lexicon: 146 explicit entries.
 - Pronunciation (IPA) tables for 27 texts: the Tales 16,070 of 19,337 lines covered (83.10%), Troilus Book I and the short poems 1,581 of 1,882 (84.01%).
 - Vocabulary study lists for 27 texts: the 25 Tales texts in the ellesmere order (9,657 forms), then Troilus Book I and the short poems after them (673 forms).
-- Glossary: 1320 seed glosses; 1,320 of 9,657 forms glossed; 117,291 of 136,519 tokens (85.92%); 942 glosses cited (1,095 citations of skeat-1894-vol6); 417 forms checked and left unsettled (378 seed glosses without a printed source, 39 unglossed forms).
+- Glossary: 1320 seed glosses; 1,320 of 9,657 forms glossed; 117,291 of 136,519 tokens (85.92%); 939 glosses cited (1,092 citations of skeat-1894-vol6); 420 forms checked and left unsettled (381 seed glosses without a printed source, 39 unglossed forms).
 - Apparatus: 2 entries (gp-252b-c-friar-ferme, gp-60-aryve-armee).
 - Variant readings: 32 units, GP.1 to GP.803.
 
@@ -129,7 +129,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 Has:
 
 - Reader pages with per-line IPA, final -e, syllable pattern, verdict and synthesised playback for 25 of 25 committed texts (17,397 lines).
-- Glossary over every corpus form: 1,320 of 9,657 forms glossed, covering 85.92% of tokens; 942 glosses cite the pinned printed glossary (skeat-1894-vol6).
+- Glossary over every corpus form: 1,320 of 9,657 forms glossed, covering 85.92% of tokens; 939 glosses cite the pinned printed glossary (skeat-1894-vol6).
 - Lexicon of 146 explicit entries for irregular words.
 - Pronunciation (IPA) tables for 27 texts: the Tales 16,070 of 19,337 lines covered (83.10%), Troilus Book I and the short poems 1,581 of 1,882 (84.01%).
 - Vocabulary study lists for 27 texts: the 25 Tales texts in the ellesmere order (9,657 forms), then Troilus Book I and the short poems after them (673 forms).
@@ -138,7 +138,7 @@ Lacks:
 
 - Playback: Mechanical approximation: a fixed-rule formant synthesiser reading the transcriber's IPA. It is not a recording, not a reconstruction of any speaker, and makes no claim about intonation; it lets you hear syllable count, vowel length and final -e.
 - 8,337 corpus forms have no gloss yet (39 of them checked against the printed glossary and left unsettled).
-- 378 seed glosses compiled before the pinned glossary cite no printed source.
+- 381 seed glosses compiled before the pinned glossary cite no printed source.
 
 ### Tale orders
 
