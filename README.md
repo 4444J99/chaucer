@@ -2279,7 +2279,7 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 On 2026-12-05 the uncovered pronunciation lines were classified by cause (#172): of the 3,267 Tales
 lines without IPA coverage, 2,552 are `final_e_vs_metre` only, 108 that and a rhyme conflict, 601
-rhyme conflicts only, 6 `no_rule`. 2,596 of the 2,660 final -e conflicts are a sounded -e in a line
+rhyme conflicts only, 6 `no_rule`. 2,595 of the 2,660 final -e conflicts are a sounded -e in a line
 that is too long (216 involve `have`). Closing them needs a metre or a printed reading for each -e,
 which the rules do not give, so no line was moved and coverage stays 16,070 of 19,337 (83.10%);
 the rhyme classes were already audited. Added `uncovered_causes` and a report section; regenerated

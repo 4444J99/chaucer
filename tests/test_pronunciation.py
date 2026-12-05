@@ -475,6 +475,18 @@ def test_uncovered_causes_account_for_every_uncovered_line():
     assert sum(u["final_e_direction"].values()) == corpus["conflicts"]["final_e_vs_metre"]
     assert sum(u["final_e_miss"].values()) == corpus["conflicts"]["final_e_vs_metre"]
     assert all(" 0" not in k for k in u["final_e_miss"])
+    assert set(u["lines"]) <= {
+        "final_e_vs_metre",
+        "final_e_vs_metre + rhyme_vs_vowel_rules",
+        "no_rule",
+        "no_rule + rhyme_vs_vowel_rules",
+        "rhyme_vs_vowel_rules",
+    }
+    assert u["lines"]["final_e_vs_metre"] > 0 and u["lines"]["rhyme_vs_vowel_rules"] > 0
+    assert set(u["final_e_direction"]) == {"elided", "sounded"}
+    assert u["final_e_direction"]["sounded"] == sum(
+        n for k, n in u["final_e_miss"].items() if k.startswith("sounded")
+    )
     assert len(u["final_e_words"]) == pron.TOP_WORDS
     md = (OUT / "report.md").read_text("utf-8")
     assert "## Why lines are not covered" in md
@@ -485,3 +497,21 @@ def test_uncovered_causes_on_small_input():
     prose = pron.transcribe_line("Hello 1 world", ref="X.2", form="prose")
     out = pron.uncovered_causes([short, prose])
     assert sum(out["lines"].values()) == sum(1 for li in (short, prose) if li.conflicts)
+    # a hand-built line pins the labels: one sounded -e, two syllables over, one rhyme conflict
+    line = pron.LineIPA(
+        "X.3",
+        "t",
+        "heroic_couplet",
+        "",
+        [],
+        "fail",
+        [
+            (pron.FINAL_E_VS_METRE, "12 syllables, 10 needed: sounded -e in have, alle"),
+            (pron.RHYME_VS_VOWEL_RULES, "X.3 a /o/ against X.4 b /ɔ/"),
+        ],
+    )
+    built = pron.uncovered_causes([line])
+    assert built["lines"] == {"final_e_vs_metre + rhyme_vs_vowel_rules": 1}
+    assert built["final_e_direction"] == {"sounded": 1}
+    assert built["final_e_miss"] == {"sounded 2": 1}
+    assert built["final_e_words"] == [{"word": "alle", "lines": 1}, {"word": "have", "lines": 1}]
