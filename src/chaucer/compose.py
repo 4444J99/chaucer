@@ -44,6 +44,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
+from . import stress as stress_mod
 from . import validation
 from .corpus import SCHEMES, CorpusLine, parse_corpus, part_of, runs
 from .corpus import _parse as _parse_rows
@@ -902,32 +903,122 @@ def _normalise(text: str) -> str:
     return re.sub(r"[^\w]+", " ", text.lower()).strip()
 
 
+class _Judge:
+    """Counts, for a candidate line or couplet, the reasons the full-tale criteria would fail it.
+
+    The reasons are the ones :func:`chaucer.validation.validate_passage` reports for a line:
+    a word form the corpus never uses (``vocabulary``), a pentameter line whose word stress fits
+    no allowed template (``stress``) and, for a couplet, a rhyme pair that is not attested in the
+    corpus or that the transcriber's IPA does not rhyme (``rhyme``). Metre is not counted here:
+    a line that the final -e validator rejects is never a candidate. Without a corpus profile
+    nothing is counted and the first scanning reading wins, as before.
+    """
+
+    def __init__(self, profile: validation.CorpusProfile | None, lexicon: Lexicon | None):
+        self.profile = profile
+        self.lexicon = lexicon
+        self._lines: dict[str, int] = {}
+        self._rhymes: dict[tuple[str, str], int] = {}
+
+    def line(self, text: str) -> int:
+        if self.profile is None:
+            return 0
+        if text not in self._lines:
+            unattested = [w for w in validation.words(text) if w not in self.profile.forms]
+            cost = 1 if unattested else 0
+            check = stress_mod.check_scan(scan_line(text, self.lexicon))
+            if check.aligned and not check.ok:
+                cost += 1
+            self._lines[text] = cost
+        return self._lines[text]
+
+    def rhyme(self, first: str, second: str) -> int:
+        """0 when the couplet's last words are an attested rhyme pair that the IPA rhymes."""
+        if self.profile is None:
+            return 0
+        wa, wb = validation.words(first)[-1:], validation.words(second)[-1:]
+        if not wa or not wb:
+            return 0
+        key = (wa[0], wb[0])
+        if key not in self._rhymes:
+            attested = frozenset(key) in self.profile.rhyme_pairs
+            same = validation.rhyme_key(key[0], self.lexicon) == validation.rhyme_key(
+                key[1], self.lexicon
+            )
+            self._rhymes[key] = 0 if attested and same else 1
+        return self._rhymes[key]
+
+
+def _readings(line: str, lexicon: Lexicon | None, known: set[str], judge: _Judge):
+    """The scanning, non-copying readings of ``line`` as ``(cost, text)``, cheapest first."""
+    found: list[tuple[int, str]] = []
+    seen: set[str] = set()
+    for candidate in _choices(line):
+        text = _tidy(candidate)
+        if text in seen or _normalise(text) in known:
+            continue
+        seen.add(text)
+        if validate(scan_line(text, lexicon)).ok:
+            found.append((judge.line(text), text))
+    found.sort(key=lambda x: x[0])  # stable: the template's own order breaks ties
+    return found
+
+
+def _best_lines(per_line: list[list[tuple[int, str]]], judge: _Judge) -> tuple[int, list[str]]:
+    """The cheapest choice of one reading per line; a couplet's rhyme is counted too."""
+    if len(per_line) == 2:
+        best: tuple[int, list[str]] | None = None
+        for ca, ta in per_line[0]:
+            if best is not None and ca >= best[0]:
+                break
+            for cb, tb in per_line[1]:
+                cost = ca + cb
+                if best is not None and cost >= best[0]:
+                    break
+                cost += judge.rhyme(ta, tb)
+                if best is None or cost < best[0]:
+                    best = (cost, [ta, tb])
+                    if cost == 0:
+                        return best
+        assert best is not None
+        return best
+    return sum(r[0][0] for r in per_line), [r[0][1] for r in per_line]
+
+
 def _couplet(
     template: Template,
     fields: dict[str, tuple[str, ...]],
     seed: int,
     lexicon: Lexicon | None,
     known: set[str],
-) -> tuple[tuple[str, ...], dict[str, str]] | None:
-    """The first filling of ``template`` whose lines all scan, or ``None``.
+    judge: _Judge | None = None,
+) -> tuple[tuple[str, ...], dict[str, str], int] | None:
+    """The cheapest filling of ``template`` whose lines all scan, its fillers and its cost.
 
     The template is a couplet or a stanza; the name is kept from when it was always a couplet.
+    The cost counts the criteria the lines would fail (see :class:`_Judge`); the search stops at
+    the first filling that fails none, and otherwise keeps the cheapest, earliest one. ``None``
+    when no filling scans.
     """
+    judge = judge or _Judge(None, lexicon)
     names = sorted(template_fields(template))
     pools = [_rotate(fields[name], seed + i) for i, name in enumerate(names)]
+    best: tuple[int, tuple[str, ...], dict[str, str]] | None = None
     for count, combo in enumerate(itertools.product(*pools)):
         if count >= MAX_COMBINATIONS:
             break
         values = dict(zip(names, combo, strict=True))
-        made: list[str] = []
-        for line in template.lines:
-            text = _first_scanning(_fill(line, values), lexicon, known)
-            if text is None:
+        per_line = [
+            _readings(_fill(line, values), lexicon, known, judge) for line in template.lines
+        ]
+        if not all(per_line):
+            continue
+        cost, made = _best_lines(per_line, judge)
+        if best is None or cost < best[0]:
+            best = (cost, tuple(made), values)
+            if cost == 0:
                 break
-            made.append(text)
-        else:
-            return tuple(made), values
-    return None
+    return None if best is None else (best[1], best[2], best[0])
 
 
 def _serves(template: Template, profile: PilgrimProfile) -> bool:
@@ -945,8 +1036,14 @@ def compose(
     corpus_lines: list[CorpusLine],
     lexicon: Lexicon | None = None,
     texts: Mapping[str, list[CorpusLine]] | None = None,
+    profile_of_corpus: validation.CorpusProfile | None = None,
 ) -> list[dict[str, Any]]:
-    """One couplet (or stanza) per beat, every line scanned; deterministic for a slot and data."""
+    """One couplet (or stanza) per beat, every line scanned; deterministic for a slot and data.
+
+    With ``profile_of_corpus`` (see :func:`chaucer.validation.profile_corpus`) each beat takes
+    the template, fillers and readings whose lines fail the fewest of the vocabulary, stress and
+    rhyme criteria, the first that fails none; without it, the first filling that scans.
+    """
     profile = comp.profile(slot.teller.gp_order)
     assert profile is not None  # dossier() has refused a teller with no profile
     adaptation = comp.adaptations[plan["analogue"]]
@@ -956,6 +1053,7 @@ def compose(
         for tale in profile.tales:
             known |= {_normalise(line.text) for line in (texts or {}).get(tale.text, [])}
     seed = _seed(slot.id)
+    judge = _Judge(profile_of_corpus, lexicon)
     used: set[str] = set()
     out: list[dict[str, Any]] = []
     for beat in plan["beats"]:
@@ -970,17 +1068,21 @@ def compose(
         ]
         fresh = [t for t in candidates if t.id not in used] or candidates
         chosen = None
-        for template in _rotate(fresh, seed + beat["n"]):
-            found = _couplet(template, fields, seed + beat["n"], lexicon, known)
-            if found is not None:
-                chosen = (template, *found)
+        for pool in (fresh, [t for t in candidates if t not in fresh]):
+            for template in _rotate(pool, seed + beat["n"]):
+                found = _couplet(template, fields, seed + beat["n"], lexicon, known, judge)
+                if found is not None and (chosen is None or found[2] < chosen[3]):
+                    chosen = (template, *found)
+                if chosen is not None and chosen[3] == 0:
+                    break
+            if chosen is not None and chosen[3] == 0:
                 break
         if chosen is None:
             raise CompositionError(
                 f"no {form} template for beat {beat['n']} ({beat['function']}) gives lines "
                 f"that scan with the {adaptation.analogue} fillers"
             )
-        template, couplet, values = chosen
+        template, couplet, values, _cost = chosen
         used.add(template.id)
         for text in couplet:
             out.append(
@@ -1081,8 +1183,13 @@ def reconstruct_tale(
     lexicon: Lexicon | None = None,
     texts: Mapping[str, list[CorpusLine]] | None = None,
     sources: SourcesData | None = None,
+    judging_lines: list[CorpusLine] | None = None,
 ) -> dict[str, Any]:
     """Evidence, plan, draft and score for one missing slot.
+
+    ``judging_lines`` (every committed Canterbury text, as the scoreboard reads them) is what the
+    composer judges its candidate lines against and keeps them from copying; by default it is
+    ``corpus_lines``.
 
     ``texts`` (committed corpus texts by file stem, see :func:`load_texts`) is needed for a
     teller with a surviving tale, whose tale the evidence cites by range.
@@ -1093,14 +1200,18 @@ def reconstruct_tale(
     made_on = made_on or schedule_date(data, ledger, slot)
     evidence = dossier(catalogue, data, comp, ledger, slot, corpus_lines, texts, sources)
     plan = plan_tale(data, comp, slot, evidence)
-    lines = compose(comp, slot, plan, corpus_lines, lexicon, texts)
+    corpus_profile = validation.profile_corpus(corpus_lines, lexicon)
+    judging = judging_lines or corpus_lines
+    judging_profile = corpus_profile if judging is corpus_lines else None
+    judging_profile = judging_profile or validation.profile_corpus(judging, lexicon)
+    lines = compose(comp, slot, plan, judging, lexicon, texts, judging_profile)
     text = render_file(data, comp, ledger, slot, plan, lines, made_on)
     check = check_reconstruction(
         text, catalogue, data, corpus_lines, lexicon, extra_sources=analogue_sources(comp)
     )
     passage = validation.validate_passage(
         parse_corpus(text.encode("utf-8"), "draft"),
-        validation.profile_corpus(corpus_lines, lexicon),
+        corpus_profile,
         lexicon,
         data.corpus_id,
     )

@@ -189,6 +189,7 @@ def daily_run(
     corpus_sha256: str,
     lexicon: Lexicon | None = None,
     texts: Mapping[str, list[CorpusLine]] | None = None,
+    judging_lines: list[CorpusLine] | None = None,
 ) -> dict[str, str]:
     """Run the day's reconstruction; return ``{file name: content}`` for the dated folder.
 
@@ -208,6 +209,7 @@ def daily_run(
         date,
         lexicon,
         texts,
+        judging_lines=judging_lines,
     )
     draft = result["file"]
 

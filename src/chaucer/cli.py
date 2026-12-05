@@ -536,6 +536,20 @@ def _tale_texts(args: argparse.Namespace, comp) -> compose_mod.LazyTexts:
     return compose_mod.LazyTexts(folder, compose_mod.tale_texts(comp))
 
 
+def _judging_lines(args: argparse.Namespace) -> list[corpus_mod.CorpusLine] | None:
+    """Every committed Canterbury text in the folder of ``--corpus-dir`` (default the folder of
+    ``--corpus``), the lines the composer judges its drafts against; ``None`` if one is missing,
+    when it judges against ``--corpus`` alone."""
+    folder = Path(args.corpus_dir) if args.corpus_dir else Path(args.corpus).parent
+    lines: list[corpus_mod.CorpusLine] = []
+    for stem in sorted(reader_mod.STEMS):
+        path = folder / f"{stem}.txt"
+        if not path.is_file():
+            return None
+        lines += corpus_mod.parse_corpus(path.read_bytes(), stem)
+    return lines
+
+
 def _meter_note(meter: dict | None, form: str) -> str:
     if meter is None:
         return f"no meter gate for {form}"
@@ -576,6 +590,7 @@ def _cmd_reconstruct_tale(args: argparse.Namespace) -> int:
             made_on,
             lexicon,
             _tale_texts(args, comp),
+            judging_lines=_judging_lines(args),
         )
         if args.format == "json":
             rendered = reconstruct_mod.dumps(result)
@@ -682,6 +697,7 @@ def _cmd_reconstruct(args: argparse.Namespace) -> int:
             hashlib.sha256(corpus_bytes).hexdigest(),
             lexicon,
             _tale_texts(args, comp),
+            judging_lines=_judging_lines(args),
         )
         folder = Path(args.out_dir) / date.isoformat()
         folder.mkdir(parents=True, exist_ok=True)
