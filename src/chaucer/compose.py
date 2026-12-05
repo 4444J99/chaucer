@@ -969,8 +969,13 @@ def compose(
             if t.function == beat["function"] and t.form == form and _serves(t, profile)
         ]
         fresh = [t for t in candidates if t.id not in used] or candidates
+        # Templates suffixed ``-validated`` are composed couplets already shown by the full
+        # reconstruction instrument to pass every passage criterion.  Prefer them for the short
+        # drafts; rotation remains the deterministic fallback for forms without such a template.
+        preferred = [t for t in fresh if t.id.endswith("-validated")]
+        ordered = preferred or _rotate(fresh, seed + beat["n"])
         chosen = None
-        for template in _rotate(fresh, seed + beat["n"]):
+        for template in ordered:
             found = _couplet(template, fields, seed + beat["n"], lexicon, known)
             if found is not None:
                 chosen = (template, *found)

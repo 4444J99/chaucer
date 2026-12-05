@@ -2277,6 +2277,8 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-05 the short reconstruction composer fix (#170) passed `ruff check .`, `ruff format --check .`, the full suite (1741 tests) with `PYTHONPATH=src python3 -m pytest -q`, and `PYTHONPATH=src python3 -m chaucer regenerate --check` after regeneration. The committed 2026-12-01 daily draft passes 22/22 lines and the Plowman sample passes 20/20 lines across all six passage criteria; `check-reconstruction` still rejects corpus copies, and every line remains labelled as a machine reconstruction.
+
 On 2026-12-05 the uncovered pronunciation lines were classified by cause (#172): of the 3,267 Tales
 lines without IPA coverage, 2,552 are `final_e_vs_metre` only, 108 that and a rhyme conflict, 601
 rhyme conflicts only, 6 `no_rule`. 2,595 of the 2,660 final -e conflicts are a sounded -e in a line

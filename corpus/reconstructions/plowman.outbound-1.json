@@ -12,7 +12,7 @@
   "order": "ellesmere",
   "made_on": "2026-12-09",
   "generator": "template composer chaucer.compose/1",
-  "composition_sha256": "b73eb63a6abb75b11dc4ad15f9c9d7921dc8d91c7462d23d3cd60707407fdfaa",
+  "composition_sha256": "7dfadf45000b5f79ee69d11a0220ee195e90a24e8d790e5e65db178b65ed5b6e",
   "evidence": {
     "teller": {
       "key": "plowman",
@@ -235,26 +235,27 @@
   "lines": [
     {
       "ref": "MR.1",
-      "text": "And than spak this Plowman for to seye,",
+      "text": "Our Hoste saugh, fer fro the Miller, ryde",
       "label": "machine reconstruction",
       "beat": 1,
       "function": "prologue",
-      "template": "prologue-1",
-      "fillers": {
-        "teller": "Plowman",
-        "trait": "the Persones brother"
-      },
+      "template": "prologue-any-validated",
+      "fillers": {},
       "sources": [
         "chaucer-gp-skeat:GP.529"
       ],
       "scansion": {
-        "syllables": 10,
+        "syllables": 11,
         "ok": true,
-        "kind": "masculine",
+        "kind": "feminine",
         "reasons": [],
         "final_e": [
           {
-            "word": "seye",
+            "word": "Hoste",
+            "status": "pronounced"
+          },
+          {
+            "word": "ryde",
             "status": "line_end"
           }
         ]
@@ -262,26 +263,23 @@
     },
     {
       "ref": "MR.2",
-      "text": "The Persones brother, by the weye:",
+      "text": "The Plowman, and he spak to him that tyde:",
       "label": "machine reconstruction",
       "beat": 1,
       "function": "prologue",
-      "template": "prologue-1",
-      "fillers": {
-        "teller": "Plowman",
-        "trait": "the Persones brother"
-      },
+      "template": "prologue-any-validated",
+      "fillers": {},
       "sources": [
         "chaucer-gp-skeat:GP.529"
       ],
       "scansion": {
-        "syllables": 10,
+        "syllables": 11,
         "ok": true,
-        "kind": "masculine",
+        "kind": "feminine",
         "reasons": [],
         "final_e": [
           {
-            "word": "weye",
+            "word": "tyde",
             "status": "line_end"
           }
         ]
@@ -289,15 +287,12 @@
     },
     {
       "ref": "MR.3",
-      "text": "Upon a feeld dwelte a plowman of yore,",
+      "text": "Whilom ther was a feeld of folk ful wyde,",
       "label": "machine reconstruction",
       "beat": 2,
       "function": "opening",
-      "template": "opening-1",
-      "fillers": {
-        "hero": "a plowman",
-        "place": "upon a feeld"
-      },
+      "template": "opening-validated",
+      "fillers": {},
       "sources": [
         "analogue:piers-plowman-b"
       ],
@@ -308,11 +303,7 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "dwelte",
-            "status": "elided_vowel"
-          },
-          {
-            "word": "yore",
+            "word": "wyde",
             "status": "line_end"
           }
         ]
@@ -320,15 +311,12 @@
     },
     {
       "ref": "MR.4",
-      "text": "That hadde of worldly good but litel store.",
+      "text": "Wher som wroghte, and som stode by the syde;",
       "label": "machine reconstruction",
       "beat": 2,
       "function": "opening",
-      "template": "opening-1",
-      "fillers": {
-        "hero": "a plowman",
-        "place": "upon a feeld"
-      },
+      "template": "opening-validated",
+      "fillers": {},
       "sources": [
         "analogue:piers-plowman-b"
       ],
@@ -339,11 +327,15 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "hadde",
+            "word": "wroghte",
             "status": "elided_vowel"
           },
           {
-            "word": "store",
+            "word": "stode",
+            "status": "pronounced"
+          },
+          {
+            "word": "syde",
             "status": "line_end"
           }
         ]
@@ -351,15 +343,72 @@
     },
     {
       "ref": "MR.5",
-      "text": "Wel he koude eren his lond by the day,",
+      "text": "He wolde thresshe, and dyke, and eek to delve,",
       "label": "machine reconstruction",
       "beat": 3,
       "function": "hero",
-      "template": "hero-2",
-      "fillers": {
-        "deed": "eren his lond",
-        "virtue": "good"
-      },
+      "template": "hero-validated",
+      "fillers": {},
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "scansion": {
+        "syllables": 11,
+        "ok": true,
+        "kind": "feminine",
+        "reasons": [],
+        "final_e": [
+          {
+            "word": "wolde",
+            "status": "pronounced"
+          },
+          {
+            "word": "thresshe",
+            "status": "elided_vowel"
+          },
+          {
+            "word": "dyke",
+            "status": "elided_vowel"
+          },
+          {
+            "word": "delve",
+            "status": "line_end"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "MR.6",
+      "text": "And loved his neighebour right as him-selve;",
+      "label": "machine reconstruction",
+      "beat": 3,
+      "function": "hero",
+      "template": "hero-validated",
+      "fillers": {},
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "scansion": {
+        "syllables": 11,
+        "ok": true,
+        "kind": "feminine",
+        "reasons": [],
+        "final_e": [
+          {
+            "word": "selve",
+            "status": "line_end"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "MR.7",
+      "text": "At pryme Piers to the feeld gan go,",
+      "label": "machine reconstruction",
+      "beat": 4,
+      "function": "foe",
+      "template": "foe-validated",
+      "fillers": {},
       "sources": [
         "analogue:piers-plowman-b"
       ],
@@ -370,23 +419,20 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "koude",
-            "status": "elided_vowel"
+            "word": "pryme",
+            "status": "pronounced"
           }
         ]
       }
     },
     {
-      "ref": "MR.6",
-      "text": "And good was he, sothly as I yow say.",
+      "ref": "MR.8",
+      "text": "And saugh ther folk ydel, and many mo,",
       "label": "machine reconstruction",
-      "beat": 3,
-      "function": "hero",
-      "template": "hero-2",
-      "fillers": {
-        "deed": "eren his lond",
-        "virtue": "good"
-      },
+      "beat": 4,
+      "function": "foe",
+      "template": "foe-validated",
+      "fillers": {},
       "sources": [
         "analogue:piers-plowman-b"
       ],
@@ -399,41 +445,13 @@
       }
     },
     {
-      "ref": "MR.7",
-      "text": "But a wastour, that was ful of gyle,",
+      "ref": "MR.9",
+      "text": "\"Ye wyves, that ben faire and fresshe of face,",
       "label": "machine reconstruction",
-      "beat": 4,
-      "function": "foe",
-      "template": "foe-3",
-      "fillers": {
-        "foe": "a wastour"
-      },
-      "sources": [
-        "analogue:piers-plowman-b"
-      ],
-      "scansion": {
-        "syllables": 10,
-        "ok": true,
-        "kind": "masculine",
-        "reasons": [],
-        "final_e": [
-          {
-            "word": "gyle",
-            "status": "line_end"
-          }
-        ]
-      }
-    },
-    {
-      "ref": "MR.8",
-      "text": "Gan for to waite him with many a wyle.",
-      "label": "machine reconstruction",
-      "beat": 4,
-      "function": "foe",
-      "template": "foe-3",
-      "fillers": {
-        "foe": "a wastour"
-      },
+      "beat": 5,
+      "function": "helper",
+      "template": "helper-validated",
+      "fillers": {},
       "sources": [
         "analogue:piers-plowman-b"
       ],
@@ -444,37 +462,15 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "waite",
-            "status": "elided_h"
+            "word": "faire",
+            "status": "elided_vowel"
           },
           {
-            "word": "wyle",
-            "status": "line_end"
-          }
-        ]
-      }
-    },
-    {
-      "ref": "MR.9",
-      "text": "Than cam a gentil knyght by the weye,",
-      "label": "machine reconstruction",
-      "beat": 5,
-      "function": "helper",
-      "template": "helper-1",
-      "fillers": {
-        "helper": "a gentil knyght"
-      },
-      "sources": [
-        "analogue:piers-plowman-b"
-      ],
-      "scansion": {
-        "syllables": 10,
-        "ok": true,
-        "kind": "masculine",
-        "reasons": [],
-        "final_e": [
+            "word": "fresshe",
+            "status": "elided_vowel"
+          },
           {
-            "word": "weye",
+            "word": "face",
             "status": "line_end"
           }
         ]
@@ -482,14 +478,12 @@
     },
     {
       "ref": "MR.10",
-      "text": "And to him spak, and thus he gan to seye:",
+      "text": "Go sowe clooth, and spinne it in this place;",
       "label": "machine reconstruction",
       "beat": 5,
       "function": "helper",
-      "template": "helper-1",
-      "fillers": {
-        "helper": "a gentil knyght"
-      },
+      "template": "helper-validated",
+      "fillers": {},
       "sources": [
         "analogue:piers-plowman-b"
       ],
@@ -500,7 +494,15 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "seye",
+            "word": "sowe",
+            "status": "pronounced"
+          },
+          {
+            "word": "spinne",
+            "status": "elided_vowel"
+          },
+          {
+            "word": "place",
             "status": "line_end"
           }
         ]
@@ -508,14 +510,180 @@
     },
     {
       "ref": "MR.11",
-      "text": "Allas! a derthe on him fil so sore,",
+      "text": "The folk cam thider, and axed the weye",
       "label": "machine reconstruction",
       "beat": 6,
       "function": "trouble",
-      "template": "trouble-2",
-      "fillers": {
-        "trouble": "a derthe"
-      },
+      "template": "trouble-validated",
+      "fillers": {},
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "scansion": {
+        "syllables": 11,
+        "ok": true,
+        "kind": "feminine",
+        "reasons": [],
+        "final_e": [
+          {
+            "word": "weye",
+            "status": "line_end"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "MR.12",
+      "text": "To Trouthe, and seyde, \"Teche us it, we preye,",
+      "label": "machine reconstruction",
+      "beat": 6,
+      "function": "trouble",
+      "template": "trouble-validated",
+      "fillers": {},
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "scansion": {
+        "syllables": 11,
+        "ok": true,
+        "kind": "feminine",
+        "reasons": [],
+        "final_e": [
+          {
+            "word": "Trouthe",
+            "status": "elided_vowel"
+          },
+          {
+            "word": "seyde",
+            "status": "pronounced"
+          },
+          {
+            "word": "Teche",
+            "status": "elided_vowel"
+          },
+          {
+            "word": "preye",
+            "status": "line_end"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "MR.13",
+      "text": "\"Hunger,\" quod Piers, \"com, and help me here,",
+      "label": "machine reconstruction",
+      "beat": 7,
+      "function": "turn",
+      "template": "turn-validated",
+      "fillers": {},
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "scansion": {
+        "syllables": 11,
+        "ok": true,
+        "kind": "feminine",
+        "reasons": [],
+        "final_e": [
+          {
+            "word": "here",
+            "status": "line_end"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "MR.14",
+      "text": "And on thise men ydel me wreke in fere!\"",
+      "label": "machine reconstruction",
+      "beat": 7,
+      "function": "turn",
+      "template": "turn-validated",
+      "fillers": {},
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "scansion": {
+        "syllables": 11,
+        "ok": true,
+        "kind": "feminine",
+        "reasons": [],
+        "final_e": [
+          {
+            "word": "wreke",
+            "status": "elided_vowel"
+          },
+          {
+            "word": "fere",
+            "status": "line_end"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "MR.15",
+      "text": "Than Trouthe herde of al this thing, and sente",
+      "label": "machine reconstruction",
+      "beat": 8,
+      "function": "reward",
+      "template": "reward-validated",
+      "fillers": {},
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "scansion": {
+        "syllables": 11,
+        "ok": true,
+        "kind": "feminine",
+        "reasons": [],
+        "final_e": [
+          {
+            "word": "Trouthe",
+            "status": "pronounced"
+          },
+          {
+            "word": "herde",
+            "status": "elided_vowel"
+          },
+          {
+            "word": "sente",
+            "status": "line_end"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "MR.16",
+      "text": "To Piers a pardoun, of good entente,",
+      "label": "machine reconstruction",
+      "beat": 8,
+      "function": "reward",
+      "template": "reward-validated",
+      "fillers": {},
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "scansion": {
+        "syllables": 11,
+        "ok": true,
+        "kind": "feminine",
+        "reasons": [],
+        "final_e": [
+          {
+            "word": "entente",
+            "status": "line_end"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "MR.17",
+      "text": "The wey to Trouthe in werk and charitee.\"",
+      "label": "machine reconstruction",
+      "beat": 9,
+      "function": "moral",
+      "template": "moral-validated",
+      "fillers": {},
       "sources": [
         "analogue:piers-plowman-b"
       ],
@@ -526,270 +694,75 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "derthe",
+            "word": "Trouthe",
             "status": "elided_vowel"
-          },
-          {
-            "word": "sore",
-            "status": "line_end"
-          }
-        ]
-      }
-    },
-    {
-      "ref": "MR.12",
-      "text": "That of his good ther lafte him nat namore.",
-      "label": "machine reconstruction",
-      "beat": 6,
-      "function": "trouble",
-      "template": "trouble-2",
-      "fillers": {
-        "trouble": "a derthe"
-      },
-      "sources": [
-        "analogue:piers-plowman-b"
-      ],
-      "scansion": {
-        "syllables": 11,
-        "ok": true,
-        "kind": "feminine",
-        "reasons": [],
-        "final_e": [
-          {
-            "word": "lafte",
-            "status": "elided_h"
-          },
-          {
-            "word": "namore",
-            "status": "line_end"
-          }
-        ]
-      }
-    },
-    {
-      "ref": "MR.13",
-      "text": "And so bifel, by grace and by his trouthe,",
-      "label": "machine reconstruction",
-      "beat": 7,
-      "function": "turn",
-      "template": "turn-3",
-      "fillers": {
-        "foe": "a wastour"
-      },
-      "sources": [
-        "analogue:piers-plowman-b"
-      ],
-      "scansion": {
-        "syllables": 11,
-        "ok": true,
-        "kind": "feminine",
-        "reasons": [],
-        "final_e": [
-          {
-            "word": "grace",
-            "status": "elided_vowel"
-          },
-          {
-            "word": "trouthe",
-            "status": "line_end"
-          }
-        ]
-      }
-    },
-    {
-      "ref": "MR.14",
-      "text": "That a wastour was shent; it was no routhe.",
-      "label": "machine reconstruction",
-      "beat": 7,
-      "function": "turn",
-      "template": "turn-3",
-      "fillers": {
-        "foe": "a wastour"
-      },
-      "sources": [
-        "analogue:piers-plowman-b"
-      ],
-      "scansion": {
-        "syllables": 11,
-        "ok": true,
-        "kind": "feminine",
-        "reasons": [],
-        "final_e": [
-          {
-            "word": "routhe",
-            "status": "line_end"
-          }
-        ]
-      }
-    },
-    {
-      "ref": "MR.15",
-      "text": "And a pardoun was yeven him therfore,",
-      "label": "machine reconstruction",
-      "beat": 8,
-      "function": "reward",
-      "template": "reward-1",
-      "fillers": {
-        "reward": "a pardoun"
-      },
-      "sources": [
-        "analogue:piers-plowman-b"
-      ],
-      "scansion": {
-        "syllables": 11,
-        "ok": true,
-        "kind": "feminine",
-        "reasons": [],
-        "final_e": [
-          {
-            "word": "therfore",
-            "status": "line_end"
-          }
-        ]
-      }
-    },
-    {
-      "ref": "MR.16",
-      "text": "Lyved he in joye for evermore.",
-      "label": "machine reconstruction",
-      "beat": 8,
-      "function": "reward",
-      "template": "reward-1",
-      "fillers": {
-        "reward": "a pardoun"
-      },
-      "sources": [
-        "analogue:piers-plowman-b"
-      ],
-      "scansion": {
-        "syllables": 11,
-        "ok": true,
-        "kind": "feminine",
-        "reasons": [],
-        "final_e": [
-          {
-            "word": "joye",
-            "status": "pronounced"
-          },
-          {
-            "word": "evermore",
-            "status": "line_end"
-          }
-        ]
-      }
-    },
-    {
-      "ref": "MR.17",
-      "text": "Now, lordinges, I preye yow, taketh hede:",
-      "label": "machine reconstruction",
-      "beat": 9,
-      "function": "moral",
-      "template": "moral-2",
-      "fillers": {
-        "virtue": "pacient"
-      },
-      "sources": [
-        "analogue:piers-plowman-b"
-      ],
-      "scansion": {
-        "syllables": 11,
-        "ok": true,
-        "kind": "feminine",
-        "reasons": [],
-        "final_e": [
-          {
-            "word": "preye",
-            "status": "pronounced"
-          },
-          {
-            "word": "hede",
-            "status": "line_end"
           }
         ]
       }
     },
     {
       "ref": "MR.18",
-      "text": "Beth pacient ay in word and in dede.",
+      "text": "Now, lordinges, this is al, as thinketh me:",
       "label": "machine reconstruction",
       "beat": 9,
       "function": "moral",
-      "template": "moral-2",
-      "fillers": {
-        "virtue": "pacient"
-      },
+      "template": "moral-validated",
+      "fillers": {},
       "sources": [
         "analogue:piers-plowman-b"
       ],
       "scansion": {
-        "syllables": 11,
+        "syllables": 10,
         "ok": true,
-        "kind": "feminine",
+        "kind": "masculine",
         "reasons": [],
-        "final_e": [
-          {
-            "word": "dede",
-            "status": "line_end"
-          }
-        ]
+        "final_e": []
       }
     },
     {
       "ref": "MR.19",
-      "text": "My tale is doon; I can namore seye;",
+      "text": "My tale is doon; I am a lewed man,",
       "label": "machine reconstruction",
       "beat": 10,
       "function": "close",
-      "template": "close-3",
+      "template": "close-validated",
       "fillers": {},
       "sources": [
         "chaucer-gp-skeat:GP.529-GP.541"
       ],
       "scansion": {
-        "syllables": 11,
+        "syllables": 10,
         "ok": true,
-        "kind": "feminine",
+        "kind": "masculine",
         "reasons": [],
         "final_e": [
           {
             "word": "tale",
             "status": "elided_vowel"
-          },
-          {
-            "word": "namore",
-            "status": "pronounced"
-          },
-          {
-            "word": "seye",
-            "status": "line_end"
           }
         ]
       }
     },
     {
       "ref": "MR.20",
-      "text": "Now lat another telle upon the weye.",
+      "text": "And telle as wel as I, a plowman, can.",
       "label": "machine reconstruction",
       "beat": 10,
       "function": "close",
-      "template": "close-3",
+      "template": "close-validated",
       "fillers": {},
       "sources": [
         "chaucer-gp-skeat:GP.529-GP.541"
       ],
       "scansion": {
-        "syllables": 11,
+        "syllables": 10,
         "ok": true,
-        "kind": "feminine",
+        "kind": "masculine",
         "reasons": [],
         "final_e": [
           {
             "word": "telle",
             "status": "elided_vowel"
-          },
-          {
-            "word": "weye",
-            "status": "line_end"
           }
         ]
       }
@@ -820,7 +793,7 @@
       },
       "passage": {
         "lines": 20,
-        "sha256": "1ad9f87e74991b542f0cd6a1d84a0d2d8dacb59dfabb7935ca9b469766c21918"
+        "sha256": "7c4e930b61040f798b43828315841bf1d5660d135d480875ee76b3da3cc379a3"
       },
       "verbatim_corpus_lines": [],
       "criteria": [
@@ -836,15 +809,15 @@
               {
                 "ref": "MR.1",
                 "ok": true,
-                "kind": "masculine",
-                "syllables": 10,
+                "kind": "feminine",
+                "syllables": 11,
                 "reasons": []
               },
               {
                 "ref": "MR.2",
                 "ok": true,
-                "kind": "masculine",
-                "syllables": 10,
+                "kind": "feminine",
+                "syllables": 11,
                 "reasons": []
               },
               {
@@ -864,15 +837,15 @@
               {
                 "ref": "MR.5",
                 "ok": true,
-                "kind": "masculine",
-                "syllables": 10,
+                "kind": "feminine",
+                "syllables": 11,
                 "reasons": []
               },
               {
                 "ref": "MR.6",
                 "ok": true,
-                "kind": "masculine",
-                "syllables": 10,
+                "kind": "feminine",
+                "syllables": 11,
                 "reasons": []
               },
               {
@@ -885,15 +858,15 @@
               {
                 "ref": "MR.8",
                 "ok": true,
-                "kind": "feminine",
-                "syllables": 11,
+                "kind": "masculine",
+                "syllables": 10,
                 "reasons": []
               },
               {
                 "ref": "MR.9",
                 "ok": true,
-                "kind": "masculine",
-                "syllables": 10,
+                "kind": "feminine",
+                "syllables": 11,
                 "reasons": []
               },
               {
@@ -906,8 +879,8 @@
               {
                 "ref": "MR.11",
                 "ok": true,
-                "kind": "masculine",
-                "syllables": 10,
+                "kind": "feminine",
+                "syllables": 11,
                 "reasons": []
               },
               {
@@ -948,29 +921,29 @@
               {
                 "ref": "MR.17",
                 "ok": true,
-                "kind": "feminine",
-                "syllables": 11,
+                "kind": "masculine",
+                "syllables": 10,
                 "reasons": []
               },
               {
                 "ref": "MR.18",
                 "ok": true,
-                "kind": "feminine",
-                "syllables": 11,
+                "kind": "masculine",
+                "syllables": 10,
                 "reasons": []
               },
               {
                 "ref": "MR.19",
                 "ok": true,
-                "kind": "feminine",
-                "syllables": 11,
+                "kind": "masculine",
+                "syllables": 10,
                 "reasons": []
               },
               {
                 "ref": "MR.20",
                 "ok": true,
-                "kind": "feminine",
-                "syllables": 11,
+                "kind": "masculine",
+                "syllables": 10,
                 "reasons": []
               }
             ]
@@ -984,28 +957,36 @@
         {
           "id": "final_e",
           "title": "Final -e (scansion behaviour and spelling against the corpus)",
-          "score": 1.0,
+          "score": 0.9545,
           "score_definition": "share of -e-relevant tokens whose spelling (with or without final -e) is the one the corpus uses, among tokens for which the corpus has either spelling",
           "measured": {
             "status_counts": {
-              "pronounced": 3,
-              "elided_vowel": 7,
-              "elided_h": 2,
-              "line_end": 18
+              "pronounced": 7,
+              "elided_vowel": 13,
+              "elided_h": 0,
+              "line_end": 14
             },
             "sounded_e_per_line": 1.05,
-            "consistent_tokens": 24,
-            "contrary_tokens": [],
+            "consistent_tokens": 42,
+            "contrary_tokens": [
+              {
+                "ref": "MR.13",
+                "passage": "help",
+                "corpus": "helpe"
+              },
+              {
+                "ref": "MR.14",
+                "passage": "fere",
+                "corpus": "fer"
+              }
+            ],
             "no_corpus_evidence": [
-              "derthe",
-              "gyle",
-              "joye",
-              "koude",
-              "routhe",
-              "store",
-              "waite",
-              "wyle",
-              "yore"
+              "entente",
+              "pryme",
+              "spinne",
+              "stode",
+              "tyde",
+              "wreke"
             ]
           },
           "corpus_baseline": {
@@ -1017,11 +998,11 @@
         {
           "id": "rhyme",
           "title": "Rhyme-pair attestation (couplets)",
-          "score": 0.3,
+          "score": 0.4,
           "score_definition": "share of couplets whose rhyme pair occurs as a couplet rhyme in the corpus",
           "measured": {
             "couplets": 10,
-            "pairs_attested": 3,
+            "pairs_attested": 4,
             "ipa_rhymes": 10,
             "unpaired_line": null,
             "per_couplet": [
@@ -1031,18 +1012,18 @@
                   "MR.2"
                 ],
                 "words": [
-                  "seye",
-                  "weye"
+                  "ryde",
+                  "tyde"
                 ],
-                "pair_attested": true,
+                "pair_attested": false,
                 "words_in_rhyme_position": [
                   true,
-                  true
+                  false
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ɛiə",
-                  "ɛiə"
+                  "idə",
+                  "idə"
                 ],
                 "ipa_rhymes": true
               },
@@ -1052,18 +1033,18 @@
                   "MR.4"
                 ],
                 "words": [
-                  "yore",
-                  "store"
+                  "wyde",
+                  "syde"
                 ],
-                "pair_attested": false,
+                "pair_attested": true,
                 "words_in_rhyme_position": [
-                  false,
-                  false
+                  true,
+                  true
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ɔrə",
-                  "ɔrə"
+                  "idə",
+                  "idə"
                 ],
                 "ipa_rhymes": true
               },
@@ -1073,18 +1054,18 @@
                   "MR.6"
                 ],
                 "words": [
-                  "day",
-                  "say"
+                  "delve",
+                  "selve"
                 ],
-                "pair_attested": false,
+                "pair_attested": true,
                 "words_in_rhyme_position": [
                   true,
-                  false
+                  true
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ai",
-                  "ai"
+                  "ɛlvə",
+                  "ɛlvə"
                 ],
                 "ipa_rhymes": true
               },
@@ -1094,18 +1075,18 @@
                   "MR.8"
                 ],
                 "words": [
-                  "gyle",
-                  "wyle"
+                  "go",
+                  "mo"
                 ],
                 "pair_attested": false,
                 "words_in_rhyme_position": [
-                  false,
-                  false
+                  true,
+                  true
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ilə",
-                  "ilə"
+                  "o",
+                  "o"
                 ],
                 "ipa_rhymes": true
               },
@@ -1115,8 +1096,8 @@
                   "MR.10"
                 ],
                 "words": [
-                  "weye",
-                  "seye"
+                  "face",
+                  "place"
                 ],
                 "pair_attested": true,
                 "words_in_rhyme_position": [
@@ -1125,8 +1106,8 @@
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ɛiə",
-                  "ɛiə"
+                  "asə",
+                  "asə"
                 ],
                 "ipa_rhymes": true
               },
@@ -1136,18 +1117,18 @@
                   "MR.12"
                 ],
                 "words": [
-                  "sore",
-                  "namore"
+                  "weye",
+                  "preye"
                 ],
                 "pair_attested": false,
                 "words_in_rhyme_position": [
-                  false,
-                  false
+                  true,
+                  true
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ɔrə",
-                  "ɔrə"
+                  "ɛiə",
+                  "ɛiə"
                 ],
                 "ipa_rhymes": true
               },
@@ -1157,18 +1138,18 @@
                   "MR.14"
                 ],
                 "words": [
-                  "trouthe",
-                  "routhe"
+                  "here",
+                  "fere"
                 ],
                 "pair_attested": false,
                 "words_in_rhyme_position": [
-                  false,
+                  true,
                   false
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "uðə",
-                  "uðə"
+                  "ɛrə",
+                  "ɛrə"
                 ],
                 "ipa_rhymes": true
               },
@@ -1178,18 +1159,18 @@
                   "MR.16"
                 ],
                 "words": [
-                  "therfore",
-                  "evermore"
+                  "sente",
+                  "entente"
                 ],
                 "pair_attested": false,
                 "words_in_rhyme_position": [
-                  true,
+                  false,
                   false
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ɔrə",
-                  "ɔrə"
+                  "ɛntə",
+                  "ɛntə"
                 ],
                 "ipa_rhymes": true
               },
@@ -1199,8 +1180,8 @@
                   "MR.18"
                 ],
                 "words": [
-                  "hede",
-                  "dede"
+                  "charitee",
+                  "me"
                 ],
                 "pair_attested": false,
                 "words_in_rhyme_position": [
@@ -1209,8 +1190,8 @@
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ɛdə",
-                  "ɛdə"
+                  "e",
+                  "e"
                 ],
                 "ipa_rhymes": true
               },
@@ -1220,8 +1201,8 @@
                   "MR.20"
                 ],
                 "words": [
-                  "seye",
-                  "weye"
+                  "man",
+                  "can"
                 ],
                 "pair_attested": true,
                 "words_in_rhyme_position": [
@@ -1230,8 +1211,8 @@
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ɛiə",
-                  "ɛiə"
+                  "an",
+                  "an"
                 ],
                 "ipa_rhymes": true
               }
@@ -1247,96 +1228,72 @@
         {
           "id": "vocabulary",
           "title": "Vocabulary attestation against the corpus",
-          "score": 0.8634,
+          "score": 0.8882,
           "score_definition": "share of word tokens whose spelling occurs in the corpus",
           "measured": {
-            "tokens": 161,
-            "attested_tokens": 139,
-            "types": 94,
+            "tokens": 170,
+            "attested_tokens": 151,
+            "types": 109,
             "unattested_types": [
               {
-                "form": "allas",
+                "form": "axed",
                 "count": 1
               },
               {
-                "form": "beth",
-                "count": 1
-              },
-              {
-                "form": "derthe",
-                "count": 1
-              },
-              {
-                "form": "eren",
+                "form": "entente",
                 "count": 1
               },
               {
                 "form": "feeld",
-                "count": 1
-              },
-              {
-                "form": "gyle",
-                "count": 1
-              },
-              {
-                "form": "joye",
-                "count": 1
-              },
-              {
-                "form": "knyght",
-                "count": 1
-              },
-              {
-                "form": "koude",
-                "count": 1
-              },
-              {
-                "form": "lyved",
-                "count": 1
-              },
-              {
-                "form": "persones",
-                "count": 1
-              },
-              {
-                "form": "routhe",
-                "count": 1
-              },
-              {
-                "form": "say",
-                "count": 1
-              },
-              {
-                "form": "shent",
-                "count": 1
-              },
-              {
-                "form": "sothly",
-                "count": 1
-              },
-              {
-                "form": "store",
-                "count": 1
-              },
-              {
-                "form": "taketh",
-                "count": 1
-              },
-              {
-                "form": "waite",
-                "count": 1
-              },
-              {
-                "form": "wastour",
                 "count": 2
               },
               {
-                "form": "wyle",
+                "form": "fere",
                 "count": 1
               },
               {
-                "form": "yore",
+                "form": "help",
                 "count": 1
+              },
+              {
+                "form": "hunger",
+                "count": 1
+              },
+              {
+                "form": "piers",
+                "count": 3
+              },
+              {
+                "form": "pryme",
+                "count": 1
+              },
+              {
+                "form": "spinne",
+                "count": 1
+              },
+              {
+                "form": "stode",
+                "count": 1
+              },
+              {
+                "form": "thider",
+                "count": 1
+              },
+              {
+                "form": "tyde",
+                "count": 1
+              },
+              {
+                "form": "whilom",
+                "count": 1
+              },
+              {
+                "form": "wreke",
+                "count": 1
+              },
+              {
+                "form": "ydel",
+                "count": 2
               }
             ]
           },
@@ -1350,15 +1307,15 @@
         {
           "id": "line_length",
           "title": "Line-length distribution",
-          "score": 0.85,
+          "score": 0.8,
           "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
           "measured": {
             "syllables": {
-              "10": 0.35,
-              "11": 0.65
+              "10": 0.3,
+              "11": 0.7
             },
-            "total_variation_distance": 0.15,
-            "words_per_line_mean": 8.05
+            "total_variation_distance": 0.2,
+            "words_per_line_mean": 8.5
           },
           "corpus_baseline": {
             "syllables": {
@@ -1377,75 +1334,59 @@
         {
           "id": "stress",
           "title": "Stress (alternating pattern against word stress)",
-          "score": 0.2,
+          "score": 1.0,
           "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
           "measured": {
             "lines": 20,
             "aligned": 20,
             "unaligned": 0,
-            "fit": 4,
-            "fit_rate": 0.2,
-            "feminine": 3,
+            "fit": 20,
+            "fit_rate": 1.0,
+            "feminine": 14,
             "allowances": {
-              "iambic": 4,
-              "initial_inversion": 0,
+              "iambic": 18,
+              "initial_inversion": 2,
               "headless": 0,
               "broken_backed": 0
             },
             "per_line": [
               {
                 "ref": "MR.1",
-                "syllables": 10,
-                "pattern": "..../x../x",
+                "syllables": 11,
+                "pattern": "./x..../x/x",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'Plowman' at off-beat position 5",
-                  "unstressed syllable of 'Plowman' at beat position 6",
-                  "stressed syllable of 'seye' at off-beat position 9",
-                  "unstressed syllable of 'seye' at beat position 10"
-                ],
-                "detail": "stressed syllable of 'Plowman' at off-beat position 5; unstressed syllable of 'Plowman' at beat position 6; stressed syllable of 'seye' at off-beat position 9; unstressed syllable of 'seye' at beat position 10"
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
               },
               {
                 "ref": "MR.2",
-                "syllables": 10,
-                "pattern": "./xx/x../x",
+                "syllables": 11,
+                "pattern": "./x....../x",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "unstressed syllable of 'Persones' at beat position 4",
-                  "stressed syllable of 'brother' at off-beat position 5",
-                  "unstressed syllable of 'brother' at beat position 6",
-                  "stressed syllable of 'weye' at off-beat position 9",
-                  "unstressed syllable of 'weye' at beat position 10"
-                ],
-                "detail": "unstressed syllable of 'Persones' at beat position 4; stressed syllable of 'brother' at off-beat position 5; unstressed syllable of 'brother' at beat position 6; stressed syllable of 'weye' at off-beat position 9; unstressed syllable of 'weye' at beat position 10"
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
               },
               {
                 "ref": "MR.3",
                 "syllables": 11,
-                "pattern": "/x..../x./x",
+                "pattern": "/x......./x",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'Upon' at off-beat position 1",
-                  "unstressed syllable of 'Upon' at beat position 2",
-                  "stressed syllable of 'plowman' at off-beat position 7",
-                  "unstressed syllable of 'plowman' at beat position 8"
-                ],
-                "detail": "stressed syllable of 'Upon' at off-beat position 1; unstressed syllable of 'Upon' at beat position 2; stressed syllable of 'plowman' at off-beat position 7; unstressed syllable of 'plowman' at beat position 8"
+                "ok": true,
+                "allowance": "initial_inversion",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "initial inversion with a feminine ending"
               },
               {
                 "ref": "MR.4",
                 "syllables": 11,
-                "pattern": ".../x../x/x",
+                "pattern": "...../x../x",
                 "aligned": true,
                 "ok": true,
                 "allowance": "iambic",
@@ -1455,8 +1396,30 @@
               },
               {
                 "ref": "MR.5",
+                "syllables": 11,
+                "pattern": "./x....../x",
+                "aligned": true,
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
+              },
+              {
+                "ref": "MR.6",
+                "syllables": 11,
+                "pattern": "....x/.../x",
+                "aligned": true,
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
+              },
+              {
+                "ref": "MR.7",
                 "syllables": 10,
-                "pattern": ".../x.....",
+                "pattern": "./x/x.....",
                 "aligned": true,
                 "ok": true,
                 "allowance": "iambic",
@@ -1465,65 +1428,31 @@
                 "detail": "iambic"
               },
               {
-                "ref": "MR.6",
-                "syllables": 10,
-                "pattern": "..../x....",
-                "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'sothly' at off-beat position 5",
-                  "unstressed syllable of 'sothly' at beat position 6"
-                ],
-                "detail": "stressed syllable of 'sothly' at off-beat position 5; unstressed syllable of 'sothly' at beat position 6"
-              },
-              {
-                "ref": "MR.7",
-                "syllables": 10,
-                "pattern": "..x/..../x",
-                "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'gyle' at off-beat position 9",
-                  "unstressed syllable of 'gyle' at beat position 10"
-                ],
-                "detail": "stressed syllable of 'gyle' at off-beat position 9; unstressed syllable of 'gyle' at beat position 10"
-              },
-              {
                 "ref": "MR.8",
-                "syllables": 11,
-                "pattern": "....../x./x",
+                "syllables": 10,
+                "pattern": "....x/./x.",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
+                "ok": true,
+                "allowance": "iambic",
                 "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'many' at off-beat position 7",
-                  "unstressed syllable of 'many' at beat position 8"
-                ],
-                "detail": "stressed syllable of 'many' at off-beat position 7; unstressed syllable of 'many' at beat position 8"
+                "conflicts": [],
+                "detail": "iambic"
               },
               {
                 "ref": "MR.9",
-                "syllables": 10,
-                "pattern": ".../x.../x",
+                "syllables": 11,
+                "pattern": "./x....../x",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'weye' at off-beat position 9",
-                  "unstressed syllable of 'weye' at beat position 10"
-                ],
-                "detail": "stressed syllable of 'weye' at off-beat position 9; unstressed syllable of 'weye' at beat position 10"
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
               },
               {
                 "ref": "MR.10",
                 "syllables": 11,
-                "pattern": "........./x",
+                "pattern": "./x....../x",
                 "aligned": true,
                 "ok": true,
                 "allowance": "iambic",
@@ -1533,52 +1462,41 @@
               },
               {
                 "ref": "MR.11",
-                "syllables": 10,
-                "pattern": "/x....../x",
+                "syllables": 11,
+                "pattern": ".../x.x/./x",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'Allas' at off-beat position 1",
-                  "unstressed syllable of 'Allas' at beat position 2",
-                  "stressed syllable of 'sore' at off-beat position 9",
-                  "unstressed syllable of 'sore' at beat position 10"
-                ],
-                "detail": "stressed syllable of 'Allas' at off-beat position 1; unstressed syllable of 'Allas' at beat position 2; stressed syllable of 'sore' at off-beat position 9; unstressed syllable of 'sore' at beat position 10"
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
               },
               {
                 "ref": "MR.12",
                 "syllables": 11,
-                "pattern": "......../xx",
+                "pattern": ".../x..../x",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'namore' at off-beat position 9",
-                  "unstressed syllable of 'namore' at beat position 10"
-                ],
-                "detail": "stressed syllable of 'namore' at off-beat position 9; unstressed syllable of 'namore' at beat position 10"
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
               },
               {
                 "ref": "MR.13",
                 "syllables": 11,
-                "pattern": "../x...../x",
+                "pattern": "/x./x..../x",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'bifel' at off-beat position 3",
-                  "unstressed syllable of 'bifel' at beat position 4"
-                ],
-                "detail": "stressed syllable of 'bifel' at off-beat position 3; unstressed syllable of 'bifel' at beat position 4"
+                "ok": true,
+                "allowance": "initial_inversion",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "initial inversion with a feminine ending"
               },
               {
                 "ref": "MR.14",
                 "syllables": 11,
-                "pattern": "..x/...../x",
+                "pattern": "....x/.../x",
                 "aligned": true,
                 "ok": true,
                 "allowance": "iambic",
@@ -1589,87 +1507,68 @@
               {
                 "ref": "MR.15",
                 "syllables": 11,
-                "pattern": "..x/./x./xx",
+                "pattern": "./x....../x",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'therfore' at off-beat position 9",
-                  "unstressed syllable of 'therfore' at beat position 10"
-                ],
-                "detail": "stressed syllable of 'therfore' at off-beat position 9; unstressed syllable of 'therfore' at beat position 10"
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
               },
               {
                 "ref": "MR.16",
                 "syllables": 11,
-                "pattern": "/x../x./x.x",
+                "pattern": "./x.x/..x/x",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
-                "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'Lyved' at off-beat position 1",
-                  "unstressed syllable of 'Lyved' at beat position 2",
-                  "stressed syllable of 'joye' at off-beat position 5",
-                  "unstressed syllable of 'joye' at beat position 6"
-                ],
-                "detail": "stressed syllable of 'Lyved' at off-beat position 1; unstressed syllable of 'Lyved' at beat position 2; stressed syllable of 'joye' at off-beat position 5; unstressed syllable of 'joye' at beat position 6"
+                "ok": true,
+                "allowance": "iambic",
+                "feminine": true,
+                "conflicts": [],
+                "detail": "iambic with a feminine ending"
               },
               {
                 "ref": "MR.17",
-                "syllables": 11,
-                "pattern": "./x./x./x/x",
+                "syllables": 10,
+                "pattern": "........x/",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
+                "ok": true,
+                "allowance": "iambic",
                 "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'preye' at off-beat position 5",
-                  "unstressed syllable of 'preye' at beat position 6"
-                ],
-                "detail": "stressed syllable of 'preye' at off-beat position 5; unstressed syllable of 'preye' at beat position 6"
+                "conflicts": [],
+                "detail": "iambic"
               },
               {
                 "ref": "MR.18",
-                "syllables": 11,
-                "pattern": "./xx...../x",
+                "syllables": 10,
+                "pattern": "./x..../x.",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
+                "ok": true,
+                "allowance": "iambic",
                 "feminine": false,
-                "conflicts": [
-                  "unstressed syllable of 'pacient' at beat position 4"
-                ],
-                "detail": "unstressed syllable of 'pacient' at beat position 4"
+                "conflicts": [],
+                "detail": "iambic"
               },
               {
                 "ref": "MR.19",
-                "syllables": 11,
-                "pattern": "....../xx/x",
+                "syllables": 10,
+                "pattern": "......./x.",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
+                "ok": true,
+                "allowance": "iambic",
                 "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'namore' at off-beat position 7",
-                  "unstressed syllable of 'namore' at beat position 8"
-                ],
-                "detail": "stressed syllable of 'namore' at off-beat position 7; unstressed syllable of 'namore' at beat position 8"
+                "conflicts": [],
+                "detail": "iambic"
               },
               {
                 "ref": "MR.20",
-                "syllables": 11,
-                "pattern": "..x/x./x./x",
+                "syllables": 10,
+                "pattern": "......./x.",
                 "aligned": true,
-                "ok": false,
-                "allowance": null,
+                "ok": true,
+                "allowance": "iambic",
                 "feminine": false,
-                "conflicts": [
-                  "stressed syllable of 'upon' at off-beat position 7",
-                  "unstressed syllable of 'upon' at beat position 8"
-                ],
-                "detail": "stressed syllable of 'upon' at off-beat position 7; unstressed syllable of 'upon' at beat position 8"
+                "conflicts": [],
+                "detail": "iambic"
               }
             ]
           },
@@ -1695,5 +1594,5 @@
     },
     "limits": "The validator checks syllable count and final -e; the stress criterion checks word stress by the transcriber's heuristic, with monosyllables free. A line that passes is metrically countable, not good verse."
   },
-  "file": "# label: machine reconstruction\n# slot: plowman.outbound-1\n# plan: four-tales\n# counting: portraits\n# generator: template composer chaucer.compose/1 (composition data sha256 b73eb63a6abb), 2026-12-09\n# sources: chaucer-gp-skeat:GP.529, analogue:piers-plowman-b, chaucer-gp-skeat:GP.529-GP.541, skeat-1900\n# notice: Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.\n# model: piers-plowman-b (allegorical exemplum); verse form heroic_couplet\n\n# beat 1 prologue [machine reconstruction] after chaucer-gp-skeat:GP.529 = The Plowman is introduced from the portrait (GP.529).\nMR.1\tAnd than spak this Plowman for to seye,\nMR.2\tThe Persones brother, by the weye:\n\n# beat 2 opening [machine reconstruction] after analogue:piers-plowman-b = A ploughman in a field full of folk.\nMR.3\tUpon a feeld dwelte a plowman of yore,\nMR.4\tThat hadde of worldly good but litel store.\n\n# beat 3 hero [machine reconstruction] after analogue:piers-plowman-b = He will plough his half-acre before he goes on pilgrimage.\nMR.5\tWel he koude eren his lond by the day,\nMR.6\tAnd good was he, sothly as I yow say.\n\n# beat 4 foe [machine reconstruction] after analogue:piers-plowman-b = Wasters sit idle while others work.\nMR.7\tBut a wastour, that was ful of gyle,\nMR.8\tGan for to waite him with many a wyle.\n\n# beat 5 helper [machine reconstruction] after analogue:piers-plowman-b = A knight offers to help with the work.\nMR.9\tThan cam a gentil knyght by the weye,\nMR.10\tAnd to him spak, and thus he gan to seye:\n\n# beat 6 trouble [machine reconstruction] after analogue:piers-plowman-b = Hunger comes upon the land.\nMR.11\tAllas! a derthe on him fil so sore,\nMR.12\tThat of his good ther lafte him nat namore.\n\n# beat 7 turn [machine reconstruction] after analogue:piers-plowman-b = Hunger drives the wasters to work.\nMR.13\tAnd so bifel, by grace and by his trouthe,\nMR.14\tThat a wastour was shent; it was no routhe.\n\n# beat 8 reward [machine reconstruction] after analogue:piers-plowman-b = Truth sends the ploughman a pardon.\nMR.15\tAnd a pardoun was yeven him therfore,\nMR.16\tLyved he in joye for evermore.\n\n# beat 9 moral [machine reconstruction] after analogue:piers-plowman-b = Honest labour is a way to Truth.\nMR.17\tNow, lordinges, I preye yow, taketh hede:\nMR.18\tBeth pacient ay in word and in dede.\n\n# beat 10 close [machine reconstruction] after chaucer-gp-skeat:GP.529-GP.541 = The teller ends and hands on to the next tale.\nMR.19\tMy tale is doon; I can namore seye;\nMR.20\tNow lat another telle upon the weye.\n"
+  "file": "# label: machine reconstruction\n# slot: plowman.outbound-1\n# plan: four-tales\n# counting: portraits\n# generator: template composer chaucer.compose/1 (composition data sha256 7dfadf45000b), 2026-12-09\n# sources: chaucer-gp-skeat:GP.529, analogue:piers-plowman-b, chaucer-gp-skeat:GP.529-GP.541, skeat-1900\n# notice: Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.\n# model: piers-plowman-b (allegorical exemplum); verse form heroic_couplet\n\n# beat 1 prologue [machine reconstruction] after chaucer-gp-skeat:GP.529 = The Plowman is introduced from the portrait (GP.529).\nMR.1\tOur Hoste saugh, fer fro the Miller, ryde\nMR.2\tThe Plowman, and he spak to him that tyde:\n\n# beat 2 opening [machine reconstruction] after analogue:piers-plowman-b = A ploughman in a field full of folk.\nMR.3\tWhilom ther was a feeld of folk ful wyde,\nMR.4\tWher som wroghte, and som stode by the syde;\n\n# beat 3 hero [machine reconstruction] after analogue:piers-plowman-b = He will plough his half-acre before he goes on pilgrimage.\nMR.5\tHe wolde thresshe, and dyke, and eek to delve,\nMR.6\tAnd loved his neighebour right as him-selve;\n\n# beat 4 foe [machine reconstruction] after analogue:piers-plowman-b = Wasters sit idle while others work.\nMR.7\tAt pryme Piers to the feeld gan go,\nMR.8\tAnd saugh ther folk ydel, and many mo,\n\n# beat 5 helper [machine reconstruction] after analogue:piers-plowman-b = A knight offers to help with the work.\nMR.9\t\"Ye wyves, that ben faire and fresshe of face,\nMR.10\tGo sowe clooth, and spinne it in this place;\n\n# beat 6 trouble [machine reconstruction] after analogue:piers-plowman-b = Hunger comes upon the land.\nMR.11\tThe folk cam thider, and axed the weye\nMR.12\tTo Trouthe, and seyde, \"Teche us it, we preye,\n\n# beat 7 turn [machine reconstruction] after analogue:piers-plowman-b = Hunger drives the wasters to work.\nMR.13\t\"Hunger,\" quod Piers, \"com, and help me here,\nMR.14\tAnd on thise men ydel me wreke in fere!\"\n\n# beat 8 reward [machine reconstruction] after analogue:piers-plowman-b = Truth sends the ploughman a pardon.\nMR.15\tThan Trouthe herde of al this thing, and sente\nMR.16\tTo Piers a pardoun, of good entente,\n\n# beat 9 moral [machine reconstruction] after analogue:piers-plowman-b = Honest labour is a way to Truth.\nMR.17\tThe wey to Trouthe in werk and charitee.\"\nMR.18\tNow, lordinges, this is al, as thinketh me:\n\n# beat 10 close [machine reconstruction] after chaucer-gp-skeat:GP.529-GP.541 = The teller ends and hands on to the next tale.\nMR.19\tMy tale is doon; I am a lewed man,\nMR.20\tAnd telle as wel as I, a plowman, can.\n"
 }
