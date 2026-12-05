@@ -68,7 +68,7 @@ def test_summary_counts(checks):
     assert s["checks"] == len(checks.checks) == sum(s["outcomes"].values())
     assert s["by_file"]["tale_orders"] == 14
     assert s["quotations"] == sum(len(c.evidence) for c in checks.checks)
-    assert s["volumes"] == 5
+    assert s["volumes"] == 7
     assert s["outcomes"]["confirmed"] >= 10 and s["outcomes"]["new-entry"] == 1
 
 
@@ -134,6 +134,31 @@ def test_the_cleared_and_corrected_claims(checks):
     assert "Jean de Boves" in entry["gombert"].uncertain[0]
     assert "1275 and 1283" in entry["cleomades"].uncertain[0]
     assert "Matthew of Vendôme" in entry["comoedia-lydiae"].uncertain[0]
+
+
+def test_the_checks_against_the_newly_pinned_volumes(checks):
+    data = src.load_sources_data(orders.load_catalogue())
+    entry = {e.id: e for t in data.tales.values() for e in t.entries}
+    # Kaluza (1890) gives Chestre a revision, not the whole poem
+    libeaus = _check(checks, "sources_analogues:tales.sir-thopas.libeaus-desconus", "corrected")
+    assert {e.volume for e in libeaus.evidence} == {"kaluza-1890"}
+    assert "revised" in entry["libeaus-desconus"].uncertain[0]
+    assert entry["libeaus-desconus"].author.startswith("anonymous (the surviving version")
+    assert "reviser" in entry["libeaus-desconus"].author
+    assert "kaluza-1890" in {c.source_id for c in entry["libeaus-desconus"].citations}
+    # Paris (1875) dates the Voir-Dit: the uncertainty is cleared and the entry cites him
+    voir = _check(checks, "sources_analogues:tales.manciple.voir-dit", "confirmed")
+    assert [e.volume for e in voir.evidence] == ["paris-1875"]
+    assert entry["voir-dit"].certain and entry["voir-dit"].date == "1363-1364"
+    assert "paris-1875" in {c.source_id for c in entry["voir-dit"].citations}
+    # Skeat's vol. 5 notes narrow the Claudian and Dante questions and date the Ménagier text
+    for target in ("merchant.de-raptu-proserpinae", "prioress.paradiso-33-prioress"):
+        c = _check(checks, f"sources_analogues:tales.{target}", "kept")
+        volumes = {e.volume for e in c.evidence}
+        assert "skeat-1900-vol5" in volumes and volumes <= {"skeat-1900-vol5", "skeat-1900-vol3"}
+        assert c.remaining and "Skeat (1900, vol. 5" in c.remaining and c.replacement
+    melibee = _check(checks, "sources_analogues:tales.melibee.livre-de-mellibee", "kept")
+    assert any("1393" in e.quote for e in melibee.evidence)
 
 
 def test_kept_uncertainties_name_a_volume_that_would_settle_them(checks):
@@ -372,7 +397,7 @@ def test_script_reports_missing_pinned_files(tmp_path, capsys):
 def test_cli_sources_check_runs_the_printed_checks(tmp_path, capsys):
     args = ["sources", "--check", "--corpus", *CORPORA]
     assert main([*args, "--printed-root", str(ROOT)]) == 0
-    assert "73 printed-volume quotations in 68 checks, 0 problem(s)" in capsys.readouterr().err
+    assert "81 printed-volume quotations in 68 checks, 0 problem(s)" in capsys.readouterr().err
     # without the excerpts every volume is a problem
     assert main([*args, "--printed-root", str(tmp_path)]) == 1
     assert "excerpt corpus/printed/skeat-1900-vol3.txt is missing" in capsys.readouterr().err

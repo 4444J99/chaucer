@@ -1495,7 +1495,7 @@ known) cites at least one scholarly source: the Riverside explanatory notes (Ben
 *Oxford Guide* (1996) throughout, and Severs (1942), Petersen (1901), Loomis (1940) and Reames
 (1978) where their studies make the case. Anything not verified (a date, an attribution, a
 novella's number, whether Chaucer used the text at all) is written into the entry's `uncertain`
-list; 42 entries carry one and are reported as uncertain. Skeat's *Account of the Sources* (vol. 3)
+list; 41 entries carry one and are reported as uncertain. Skeat's *Account of the Sources* (vol. 3)
 and *Notes* (vol. 5) and Macaulay's Gower (1900), read at pinned URLs, are cited with their section
 or note; no page numbers are given for the modern studies, because those were not checked against
 the printed volumes, and line numbers are given only for the committed corpus.
@@ -1530,7 +1530,7 @@ as absent from the links is named in one.
 `src/chaucer/data/printed_checks.json` (schema `chaucer.printed-checks/1`) takes every recorded
 uncertainty in `tale_orders.json` (the six orders and their sources: 14) and in the entries and
 notes of `sources_analogues.json` (46 entries and one note), and records what a public-domain
-printed volume says about it. Five volumes were fetched at a pinned URL, and each one's SHA-256 is
+printed volume says about it. Seven volumes were fetched at a pinned URL, and each one's SHA-256 is
 in the file:
 
 | Volume | Pinned file |
@@ -1540,6 +1540,8 @@ in the file:
 | Skeat, vol. 5 (1900): *Notes to the Canterbury Tales* | #43016, `43016-8.txt` (the file `build_gp_variants.py` pins) |
 | Furnivall, *A Temporary Preface to the Six-Text Edition* (1868) | Internet Archive OCR text, `temporarypreface00furnrich_djvu.txt` |
 | Macaulay, *The English Works of John Gower*, vol. I (EETS e.s. 81, 1900) | Internet Archive OCR text, `englishworksjoh02macagoog_djvu.txt` |
+| Kaluza (ed.), *Libeaus Desconus* (Altenglische Bibliothek 5, Leipzig, 1890) | Internet Archive OCR text, `libeausdesconusd00kaluuoft_djvu.txt` |
+| Paris (ed.), *Le Livre du Voir-Dit* of Guillaume de Machaut (Société des bibliophiles françois, 1875) | Internet Archive OCR text, `lelivreduvoirdit00guil_djvu.txt` |
 
 Every piece of evidence is a verbatim quotation (whitespace squashed; Skeat's `_italic_`
 underscores and the OCR's misreadings kept) with a locator and the line range of the pinned file it
@@ -1547,9 +1549,9 @@ is on. Each check has one outcome:
 
 | Outcome | Meaning | Checks |
 |---------|---------|--------|
-| `confirmed` | the printed text confirms the claim; the uncertainty is removed and the entry cites the volume | 10 |
-| `corrected` | the entry now says what the printed text says; the uncertainty is removed or narrowed | 4 |
-| `kept` | no pinned volume settles it; `settle_with` names the volume that would (four are reworded to record what Skeat says against the entry) | 49 |
+| `confirmed` | the printed text confirms the claim; the uncertainty is removed and the entry cites the volume | 11 |
+| `corrected` | the entry now says what the printed text says; the uncertainty is removed or narrowed | 5 |
+| `kept` | no pinned volume settles it; `settle_with` names the volume that would (four are reworded to record what Skeat says against the entry; others are narrowed to what a pinned volume does say) | 47 |
 | `added` | a pinned volume contradicts a claim that was not flagged; the disagreement is now an uncertainty | 4 |
 | `new-entry` | an entry added from the printed text (the Cook's Tale had none) | 1 |
 
@@ -1563,7 +1565,7 @@ dates the first recension of the *Confessio Amantis* 1390 (against Skeat's 1382-
 which clears the four Gower entries; Skeat reads B 77-89 as aimed at Gower; the four stanzas of the
 Man of Law's Tale from the *De miseria* are B 421-7, 771-7, 925-31 and 1135-41; the Pardoner's
 novella is no. lxxxiii (1525) or lxxxii (1572); Skeat names the two Latin versions of the Friar's
-story. Recorded against the entries: Skeat numbers Masuccio's novella 49 (not 29), gives *Gombert*
+story; Paris dates Machaut's *Voir-Dit* 1363-1364 (p. xxxi). Recorded against the entries: Skeat numbers Masuccio's novella 49 (not 29), gives *Gombert*
 to Jean de Boves, dates *Cléomadès* 1275-1283, gives the *Comoedia Lydiae* to Matthew of Vendôme
 and the French *Melibee* to Jean de Meun, derives the Second Nun's second source from Simeon
 Metaphrastes, denies that Chaucer took the Franklin's story from the Italian, and (before Petersen)
@@ -2123,7 +2125,7 @@ entry per text, with the pass totals of its report.
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `chaucer_apparatus_gp-60-aryve-armee.html` | Apparatus page for the disputed *aryve* / *armee* reading at GP.60 |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
-| `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
+| `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt`, `kaluza-1890.txt`, `paris-1875.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
 | `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
@@ -2272,6 +2274,23 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-05 the sources-and-analogues check pass (#169) fetched two more public-domain volumes at
+pinned URLs (SHA-256 in `printed_checks.json`): Kaluza's *Libeaus Desconus* (1890) and Paris's
+*Voir-Dit* (1875), and read Skeat's vols. 3 and 5 again against the 42 uncertain entries. Five checks
+changed: the *Voir-Dit* date (c. 1363-1365 → 1363-1364, Paris p. xxxi) is confirmed and its
+uncertainty cleared (uncertain entries 42 → 41); Kaluza (p. clxiii) gives Chestre a revision of
+*Libeaus Desconus*, not the whole poem, so the entry now says so; the Claudian and Paradiso XXXIII
+uncertainties were narrowed (outcome `kept`, with the new evidence) to what Skeat's vol. 5 notes (E 2038, B 1664) and vol. 3 say; the
+*Melibee* check gained Skeat's terminus ante quem (Ménagier de Paris, about 1393). The issue asked
+for at least 15 more entries checked; only these five could be settled from public-domain volumes
+that could be fetched: the Riverside, Manly-Rickert, Benson and Severs are in copyright, and the
+fetched Furnivall *Originals and Analogues* OCR (`originalsanalogu00furnuoft`), Langlois's
+*Origines et sources du Roman de la Rose* (1891) and the first volume of Strange's *Dialogus* give
+no date or chapter for the entries still uncertain, so those stay `kept` with the volume that would
+settle them named. Excerpts rebuilt with `scripts/check_printed_sources.py --write`. Ran `chaucer
+regenerate`, `ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+`chaucer regenerate --check`.
 
 On 2026-12-05 the glossary citation pass (#168) checked the 625 unsourced seed glosses against the
 full pinned Skeat 1894 vol. 6 (SHA-256 matches) and cited 240 to the Glossarial Index entry whose
