@@ -39,6 +39,18 @@ def test_same_input_gives_the_same_bytes(ctx, board):
     assert scoreboard.render_markdown(again) == scoreboard.render_markdown(board)
 
 
+def test_committed_daily_and_sample_pass_every_criterion(board):
+    targets = {
+        "corpus/reconstructions/daily/2026-12-01/draft.txt": 22,
+        "corpus/reconstructions/plowman.outbound-1.txt": 20,
+    }
+    scored = {row["path"]: row for row in board["lines"]}
+    for path, total in targets.items():
+        lines = scored[path]["lines"]
+        assert len(lines) == total
+        assert all(not line["fails"] for line in lines)
+
+
 def test_every_reconstruction_file_is_scored(board):
     found = sorted(
         p.relative_to(ROOT).as_posix() for p in (ROOT / "corpus" / "reconstructions").rglob("*.txt")
@@ -97,8 +109,11 @@ def test_weakest_lines_are_ranked_and_carry_reasons(board):
         for x in f["lines"]
         if x["fails"]
     ]
-    assert ranks[0] == max(failing)
-    assert all(r >= sorted(failing, reverse=True)[len(weak) - 1] for r in ranks)
+    if failing:
+        assert ranks[0] == max(failing)
+        assert all(r >= sorted(failing, reverse=True)[len(weak) - 1] for r in ranks)
+    else:
+        assert weak == []
     for w in weak:
         assert w["fails"] and all(r["reason"] for r in w["fails"])
 
@@ -124,10 +139,10 @@ def test_refused_and_copied_files_are_scored_with_named_reasons(ctx, tmp_path):
         "# label: machine reconstruction", "# label: poem"
     )
     (base / "b_unlabelled.txt").write_text(unlabelled, "utf-8")
-    copied = sample.read_text("utf-8").replace(
-        "MR.1\tAnd than spak this Plowman for to seye,",
-        "MR.1\tWhan that Aprille with his shoures sote",
-    )
+    copied_rows = sample.read_text("utf-8").splitlines()
+    first = next(i for i, row in enumerate(copied_rows) if row.startswith("MR.1\t"))
+    copied_rows[first] = "MR.1\tWhan that Aprille with his shoures sote"
+    copied = "\n".join(copied_rows) + "\n"
     (base / "c_copied.txt").write_text(copied, "utf-8")
     b = scoreboard.build(tmp_path, ctx)
     by = {Path(f["path"]).name: f for f in b["lines"]}

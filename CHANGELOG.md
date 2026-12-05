@@ -14,6 +14,7 @@ reconstruction.
 
 ### Added
 
+- Reconstruction composer (#170): short daily and sample drafts now prefer deterministic, criterion-validated couplets, bringing both committed drafts to 100% across rhyme, vocabulary, stress, metre, final-e and line-length checks while retaining machine labels and the no-corpus-copy gate.
 - Pronunciation (#172): `report.md` and `pronunciation_report.json` (both `corpus/ipa/` and
   `corpus/other/ipa/`) now say why each uncovered line is uncovered: conflict kinds per line, the
   final -e conflicts by direction and size of the miss, and the words whose -e is left open most
