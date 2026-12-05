@@ -100,7 +100,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 - Tales covered: 24; entries: 71 (analogue 33, direct-source 25, disputed 13); marked uncertain: 41.
 - Tales with no source or analogue entry: none.
 - Pilgrims who tell no tale, with quoted corpus evidence: 10.
-- Checked against pinned public-domain printed volumes (`src/chaucer/data/printed_checks.json`): 68 checks, 80 quotations from 7 volumes; confirmed 11, corrected 7, kept 45, added 4, new-entry 1.
+- Checked against pinned public-domain printed volumes (`src/chaucer/data/printed_checks.json`): 68 checks, 81 quotations from 7 volumes; confirmed 11, corrected 5, kept 47, added 4, new-entry 1.
 
 ## Reconstruction
 
@@ -147,7 +147,7 @@ Has:
 - 6 sourced orders over 26 works: ellesmere, bradshaw-skeat, bradshaw-shift, hengwrt, hengwrt-reconstructed, harley-7334.
 - Cited filters on genre (16 values), verse_form (5 values), estate (4 values), completeness (3 values), and 24 link passages.
 - Sources and analogues for all 24 tales: 71 cited entries.
-- 68 recorded uncertainties and claims checked against 7 pinned public-domain printed volumes (80 verbatim quotations): 11 confirmed, 7 corrected, 45 kept, 4 added, 1 new-entry.
+- 68 recorded uncertainties and claims checked against 7 pinned public-domain printed volumes (81 verbatim quotations): 11 confirmed, 5 corrected, 47 kept, 4 added, 1 new-entry.
 
 Lacks:
 

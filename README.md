@@ -1550,8 +1550,8 @@ is on. Each check has one outcome:
 | Outcome | Meaning | Checks |
 |---------|---------|--------|
 | `confirmed` | the printed text confirms the claim; the uncertainty is removed and the entry cites the volume | 11 |
-| `corrected` | the entry now says what the printed text says; the uncertainty is removed or narrowed | 7 |
-| `kept` | no pinned volume settles it; `settle_with` names the volume that would (four are reworded to record what Skeat says against the entry) | 45 |
+| `corrected` | the entry now says what the printed text says; the uncertainty is removed or narrowed | 5 |
+| `kept` | no pinned volume settles it; `settle_with` names the volume that would (four are reworded to record what Skeat says against the entry; others are narrowed to what a pinned volume does say) | 47 |
 | `added` | a pinned volume contradicts a claim that was not flagged; the disagreement is now an uncertainty | 4 |
 | `new-entry` | an entry added from the printed text (the Cook's Tale had none) | 1 |
 
@@ -2281,7 +2281,7 @@ pinned URLs (SHA-256 in `printed_checks.json`): Kaluza's *Libeaus Desconus* (189
 changed: the *Voir-Dit* date (c. 1363-1365 → 1363-1364, Paris p. xxxi) is confirmed and its
 uncertainty cleared (uncertain entries 42 → 41); Kaluza (p. clxiii) gives Chestre a revision of
 *Libeaus Desconus*, not the whole poem, so the entry now says so; the Claudian and Paradiso XXXIII
-uncertainties were narrowed to what Skeat's vol. 5 notes (E 2038, B 1664) and vol. 3 say; the
+uncertainties were narrowed (outcome `kept`, with the new evidence) to what Skeat's vol. 5 notes (E 2038, B 1664) and vol. 3 say; the
 *Melibee* check gained Skeat's terminus ante quem (Ménagier de Paris, about 1393). The issue asked
 for at least 15 more entries checked; only these five could be settled from public-domain volumes
 that could be fetched: the Riverside, Manly-Rickert, Benson and Severs are in copyright, and the
