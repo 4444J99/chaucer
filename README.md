@@ -50,7 +50,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Reconstruction scoreboard (every reconstructed line in the repository re-scored by the validation instrument; per pilgrim: lines, passing, failing by named reason; the ten weakest lines with their reasons; every line labelled a modern machine reconstruction) | `chaucer.scoreboard`, `docs/RECONSTRUCTION_SCOREBOARD.md` | implemented (page generated; a test keeps it current) |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key; a word panel with gloss, part of speech, senses, other lines, rhyme and scansion in the line, by mouse, touch or keyboard; report of unglossed words) | `chaucer.reader`, `chaucer.speech`, `corpus/reader/unglossed.tsv` | implemented (mechanical approximation) |
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 85.92% of tokens; 661 glosses cited to Skeat's Glossarial Index) |
-| Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (71 entries over 24 tales; 10 pilgrims; every recorded uncertainty checked against pinned printed volumes) |
+| Sources and analogues of every tale (author, work, language, date, relationship, citations, uncertainty), and quoted corpus evidence for the ten pilgrims who tell no tale | `chaucer.sources`, `src/chaucer/data/sources_analogues.json` | implemented (78 entries over 24 tales; 10 pilgrims; every recorded uncertainty checked against pinned printed volumes) |
 | Project status (every text's lines, pass rate and failure causes; lexicon, glossary, apparatus, orders, reconstruction runs; what each of the four asks has and lacks) | `chaucer.status`, `docs/STATUS.md` | implemented (page generated from the data; a test keeps it current) |
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV; Troilus Book I and the short poems read after the Tales) | `chaucer.vocabulary`, `corpus/vocabulary/`, `corpus/other/vocabulary/` | implemented (Ellesmere order committed; 27 texts) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
@@ -1481,13 +1481,13 @@ given.
 ### Sources and analogues, and the pilgrims who tell no tale
 
 `src/chaucer/data/sources_analogues.json` lists, for each of the 24 tales in the tale-order
-catalogue, the texts it is known to draw on and the texts that tell the same story: 71 entries,
+catalogue, the texts it is known to draw on and the texts that tell the same story: 78 entries,
 each with author, work, language, date, the part of the tale it bears on, and a relationship:
 
 | Relationship | Meaning | Entries |
 |--------------|---------|---------|
 | `direct-source` | a text Chaucer worked from (Boccaccio's *Teseida* for the Knight, Petrarch and *Le Livre Griseldis* for the Clerk, Trevet for the Man of Law, Renaud de Louens for Melibee) | 25 |
-| `analogue` | the same or a similar story that Chaucer is not shown to have used, earlier or later (every *Decameron* novella is listed here, with the caveat that whether Chaucer knew the *Decameron* is disputed; the Cook's one entry, the *Ayenbite of Inwyt* beside his rotten-apple proverb, bears on two lines only) | 33 |
+| `analogue` | the same or a similar story that Chaucer is not shown to have used, earlier or later (every *Decameron* novella is listed here, with the caveat that whether Chaucer knew the *Decameron* is disputed; the Cook's one entry, the *Ayenbite of Inwyt* beside his rotten-apple proverb, bears on two lines only) | 40 |
 | `disputed` | scholars disagree whether Chaucer used it, or whether it was only an ultimate source (Gower's Constance; Peraldus and Raymond of Peñafort for the Parson) | 13 |
 
 Every entry and every tale-level note (for example, that no source of the Cook's Tale's story is
