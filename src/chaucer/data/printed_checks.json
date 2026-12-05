@@ -41,6 +41,22 @@
       "encoding": "utf-8",
       "sha256": "afc99bd5cbd3830c69e5c1faaaa9326b24eef8127f718660fc3f4960e86ad45e",
       "excerpt": "corpus/printed/macaulay-1900.txt"
+    },
+    {
+      "id": "kaluza-1890",
+      "citation": "Max Kaluza (ed.), Libeaus Desconus, die mittelenglische Romanze vom Schönen Unbekannten, nach sechs Handschriften kritisch herausgegeben (Altenglische Bibliothek 5), Leipzig: O. R. Reisland, 1890. Read from the Internet Archive's OCR text of the University of Toronto copy (item libeausdesconusd00kaluuoft, file libeausdesconusd00kaluuoft_djvu.txt, UTF-8), retrieved 2026-12-05. Quotes are the OCR text with whitespace squashed and its misreadings kept (u/ii for ü, iiber for über); Roman page numbers are the running heads the OCR keeps.",
+      "url": "https://archive.org/download/libeausdesconusd00kaluuoft/libeausdesconusd00kaluuoft_djvu.txt",
+      "encoding": "utf-8",
+      "sha256": "3f6eb19f66d81d2fe81175cd6e7ad58feb2789d9af9021abfaa79b574671738b",
+      "excerpt": "corpus/printed/kaluza-1890.txt"
+    },
+    {
+      "id": "paris-1875",
+      "citation": "Paulin Paris (ed.), Le Livre du Voir-Dit de Guillaume de Machaut, publié sur trois manuscrits du XIVe siècle (Société des bibliophiles françois), Paris: Aubry, 1875: Introduction, 'Sur le poème du Voir-Dit'. Read from the Internet Archive's OCR text (item lelivreduvoirdit00guil, file lelivreduvoirdit00guil_djvu.txt, UTF-8), retrieved 2026-12-05. Quotes are the OCR text with whitespace squashed; the long s of the print is read as f, and Roman page numbers are the running heads the OCR keeps.",
+      "url": "https://archive.org/download/lelivreduvoirdit00guil/lelivreduvoirdit00guil_djvu.txt",
+      "encoding": "utf-8",
+      "sha256": "3367be0cb8aa2dcc848c949f8db5a9d2cb533278d8bba010636beacd913d3f65",
+      "excerpt": "corpus/printed/paris-1875.txt"
     }
   ],
   "checks": [
@@ -730,10 +746,30 @@
     {
       "target": "sources_analogues:tales.merchant.de-raptu-proserpinae",
       "uncertainty": "How far Chaucer used Claudian beyond naming him was not checked; the entry is marked disputed for that reason.",
-      "outcome": "kept",
-      "evidence": [],
-      "finding": "Skeat's account of the Merchant's Tale (vol. 3, § 66) does not discuss Claudian.",
-      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+      "outcome": "corrected",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol5",
+          "locator": "Notes to the Merchant's Tale, note to E 2038",
+          "lines": [
+            21190,
+            21191
+          ],
+          "quote": "Chaucer refers us to Claudian as his authority for Pluto and Proserpine"
+        },
+        {
+          "volume": "skeat-1900-vol3",
+          "locator": "Notes to the House of Fame, note to l. 449",
+          "lines": [
+            13482,
+            13483
+          ],
+          "quote": "Claudian_, Claudius Claudianus, who wrote De raptu Proserpinae about A.D. 400."
+        }
+      ],
+      "finding": "Skeat confirms that the tale names Claudian for Pluto and Proserpine (the entry's claim) and, with Tyrwhitt, that the fairy-machinery is Chaucer's own addition; he dates the poem about A.D. 400. Whether more than the naming is borrowed is not settled.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume.",
+      "replacement": "How far Chaucer used Claudian beyond naming him was not checked. Skeat (1900, vol. 5, note to E 2038) says Chaucer refers to Claudian as his authority for Pluto and Proserpine, and quotes Tyrwhitt that the machinery of the Fairies was probably added by Chaucer himself; he dates the poem about A.D. 400, against the c. 395-397 given here; the entry is marked disputed for that reason."
     },
     {
       "target": "sources_analogues:tales.squire.meliacin",
@@ -958,18 +994,49 @@
     {
       "target": "sources_analogues:tales.prioress.paradiso-33-prioress",
       "uncertainty": "Whether the Prioress's Prologue draws on Dante is not settled.",
-      "outcome": "kept",
-      "evidence": [],
-      "finding": "Skeat's account of the Prioress's Tale (vol. 3, § 42) does not raise Dante.",
-      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
+      "outcome": "corrected",
+      "evidence": [
+        {
+          "volume": "skeat-1900-vol5",
+          "locator": "Notes to the Prioress's Prologue, note to B 1664",
+          "lines": [
+            10635,
+            10635
+          ],
+          "quote": "1664. Partly imitated from Dante, Paradiso, xxxiii. 16:--"
+        }
+      ],
+      "finding": "Skeat's account of the Prioress's Tale (vol. 3, § 42) does not raise Dante, but his note to B 1664 (vol. 5) does: one line is partly imitated from Paradiso XXXIII. 16 (the same canto as the Second Nun's Invocation). The entry now says so and keeps the wider question open.",
+      "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume.",
+      "replacement": "Skeat (1900, vol. 5, note to B 1664) calls that line of the Prioress's Prologue partly imitated from Dante, Paradiso XXXIII. 16; whether the Prologue draws on Dante beyond that line is not settled."
     },
     {
       "target": "sources_analogues:tales.sir-thopas.libeaus-desconus",
       "uncertainty": "The attribution to Thomas Chestre is not certain.",
-      "outcome": "kept",
-      "evidence": [],
-      "finding": "None of the pinned volumes discusses the attribution.",
-      "settle_with": "Max Kaluza (ed.), Libeaus Desconus (Altenglische Bibliothek 5, Leipzig, 1890), Introduction: public domain, not fetched in this pass."
+      "outcome": "corrected",
+      "evidence": [
+        {
+          "volume": "kaluza-1890",
+          "locator": "Introduction, p. clxiii",
+          "lines": [
+            8439,
+            8441
+          ],
+          "quote": "Demnach kann Chestre, der diese veranderte ein- leitung vor sich hatte, nicht verfasser des ganzen Lib. Desc. sein"
+        },
+        {
+          "volume": "kaluza-1890",
+          "locator": "Introduction, p. clxiii",
+          "lines": [
+            8460,
+            8461
+          ],
+          "quote": "Thomas Chestre, der dichter des Launfal, hat den Lib. Desc. spater iiberarbeitet"
+        }
+      ],
+      "finding": "Kaluza answers the question and does not settle it for Chestre: against Sarrazin and Bülbring he denies that Chestre wrote the whole poem and gives him a later revision. The entry now says so.",
+      "settle_with": "Kaluza's own proposal is that a detailed study of the question is still wanted ('eine detailuntersuchung ... ware allerdings sehr erwunscht'); the studies after 1890 are not in a pinned public-domain volume.",
+      "replacement": "Kaluza (1890, p. clxiii) does not give the whole poem to Thomas Chestre: he holds that Chestre, author of Launfal, revised an earlier Libeaus Desconus (whose author also wrote Octovian) and wrote its opening stanzas and stanzas 143-146; the attribution to Chestre of the poem as it survives is therefore not certain."
     },
     {
       "target": "sources_analogues:tales.sir-thopas.auchinleck-ms",
@@ -992,9 +1059,18 @@
             22070
           ],
           "quote": "Le Livre de Melibee is likewise not an original work, but an adaptation, with some omissions and alterations, probably made by Jean de Meun"
+        },
+        {
+          "volume": "skeat-1900-vol5",
+          "locator": "Notes to the Tale of Melibeus, introductory note",
+          "lines": [
+            12033,
+            12034
+          ],
+          "quote": "It is also printed, as forming part of _Le Menagier de Paris_, the author of which embodied it in his book, written about 1393"
         }
       ],
-      "finding": "The printed volume confirms the French Livre as Chaucer's source but names a different translator. The entry keeps Renaud de Louens and records the disagreement.",
+      "finding": "The printed volume confirms the French Livre as Chaucer's source but names a different translator. The entry keeps Renaud de Louens and records the disagreement. Skeat's only date is a terminus ante quem: the French text is printed in the Ménagier de Paris, written about 1393, so it is not later than that; he gives no date for Renaud.",
       "replacement": "Renaud's date is given only as after 1336. Skeat (1900, vol. 3, § 46) attributes the French version to Jean de Meun ('probably'); the attribution to Renaud de Louens is the cited modern notes'.",
       "settle_with": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed. (1987), explanatory notes: in copyright, not available as a public-domain volume."
     },
@@ -1196,10 +1272,19 @@
     {
       "target": "sources_analogues:tales.manciple.voir-dit",
       "uncertainty": "The date is approximate.",
-      "outcome": "kept",
-      "evidence": [],
-      "finding": "Skeat's account of the Manciple's Tale (vol. 3, § 75) does not mention Machaut.",
-      "settle_with": "Paulin Paris (ed.), Le Livre du Voir-Dit de Guillaume de Machaut (Société des bibliophiles françois, 1875), Introduction: public domain, not fetched in this pass."
+      "outcome": "confirmed",
+      "evidence": [
+        {
+          "volume": "paris-1875",
+          "locator": "Introduction, p. xxxi",
+          "lines": [
+            1272,
+            1273
+          ],
+          "quote": "Il fut écrit en 1363 & 1364 par Guillaume de Machaut"
+        }
+      ],
+      "finding": "Paris, the poem's editor, dates the Voir-Dit 1363-1364 after weighing its internal and historical evidence; the entry's range c. 1363-1365 contains his dates and now gives them."
     },
     {
       "target": "sources_analogues:tales.parson.summa-de-paenitentia",

@@ -14,6 +14,11 @@ reconstruction.
 
 ### Added
 
+- Sources and analogues (#169): two more pinned public-domain volumes (Kaluza's *Libeaus Desconus*,
+  1890; Paris's *Voir-Dit*, 1875). The *Voir-Dit* date is confirmed as 1363-1364 and its uncertainty
+  cleared (41 uncertain entries, down from 42); the *Libeaus Desconus* entry records Kaluza's view that
+  Chestre revised the poem rather than wrote it; the Claudian, Paradiso XXXIII and *Melibee* checks
+  cite Skeat's vol. 5 notes. STATUS and the printed excerpts regenerate.
 - Glossary (#168): 240 more seed glosses (*age*, *berd*, *leoun*, *wyn* and others) now cite the
   printed entry in Skeat vol. 6 (935 cited, up from 695); 385 seed glosses stay unsourced and listed
   with their reason, none guessed. Glossary pages, reader, STATUS and the printed excerpt
