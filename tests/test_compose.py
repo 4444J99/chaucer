@@ -343,7 +343,7 @@ def test_the_committed_yeoman_draft_follows_its_own_analogue_not_the_plowmans():
     assert "analogue:piers-plowman-b" in sample and "Piers" in sample
 
 
-def test_a_validated_template_for_an_unknown_analogue_or_teller_is_refused(tmp_path):
+def test_a_validated_template_for_an_unknown_analogue_is_refused(tmp_path):
     raw = _raw()
     next(t for t in raw["templates"] if t["id"] == "hero-validated")["analogue"] = "nowhere"
     path = tmp_path / "composition.json"
@@ -352,6 +352,15 @@ def test_a_validated_template_for_an_unknown_analogue_or_teller_is_refused(tmp_p
     data = reconstruct.load_data(cat)
     with pytest.raises(compose.CompositionError, match="nowhere"):
         compose.load_composition(cat, data, path)
+
+
+def test_the_plowman_templates_carry_the_planned_events_and_teller():
+    templates = {t.id: t for t in _inputs()[2].templates}
+    assert "The Plowman, and he spak" in templates["prologue-any-validated"].lines[1]
+    assert "Half of my feeld" in templates["hero-validated"].lines[0]
+    assert "pilgrim" in templates["hero-validated"].lines[1]
+    assert "Hunger droof the folk anon to swinke" in templates["turn-validated"].lines[0]
+    assert templates["close-validated"].teller == "Plowman"
 
 
 def test_a_preferred_template_that_fails_scansion_falls_back_to_the_ordinary_ones():

@@ -12,7 +12,7 @@
   "order": "ellesmere",
   "made_on": "2026-12-09",
   "generator": "template composer chaucer.compose/1",
-  "composition_sha256": "995c2d7faa62255ee2a91aeafec53ca6c67dffa1ee9f1b246dcebe2846340476",
+  "composition_sha256": "5534edbc044569bc8c324e87b12fe886d70e6233a91776f8274f8e1dc31abbd1",
   "evidence": {
     "teller": {
       "key": "plowman",
@@ -343,7 +343,7 @@
     },
     {
       "ref": "MR.5",
-      "text": "He wolde thresshe, and dyke, and eek to delve,",
+      "text": "Half of my feeld to ere, and al this place,",
       "label": "machine reconstruction",
       "beat": 3,
       "function": "hero",
@@ -359,19 +359,11 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "wolde",
-            "status": "pronounced"
-          },
-          {
-            "word": "thresshe",
+            "word": "ere",
             "status": "elided_vowel"
           },
           {
-            "word": "dyke",
-            "status": "elided_vowel"
-          },
-          {
-            "word": "delve",
+            "word": "place",
             "status": "line_end"
           }
         ]
@@ -379,7 +371,7 @@
     },
     {
       "ref": "MR.6",
-      "text": "And loved his neighebour right as him-selve;",
+      "text": "Er pilgrim forth I goon to seken grace.",
       "label": "machine reconstruction",
       "beat": 3,
       "function": "hero",
@@ -395,7 +387,7 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "selve",
+            "word": "grace",
             "status": "line_end"
           }
         ]
@@ -545,7 +537,7 @@
     },
     {
       "ref": "MR.13",
-      "text": "\"Hunger,\" quod Piers, \"com, and help me here,",
+      "text": "And Hunger droof the folk anon to swinke,",
       "label": "machine reconstruction",
       "beat": 7,
       "function": "turn",
@@ -561,7 +553,7 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "here",
+            "word": "swinke",
             "status": "line_end"
           }
         ]
@@ -569,7 +561,7 @@
     },
     {
       "ref": "MR.14",
-      "text": "And on thise men ydel me wreke in fere!\"",
+      "text": "They thresshe and dyke, and han no tyme drinke,",
       "label": "machine reconstruction",
       "beat": 7,
       "function": "turn",
@@ -585,11 +577,19 @@
         "reasons": [],
         "final_e": [
           {
-            "word": "wreke",
+            "word": "thresshe",
             "status": "elided_vowel"
           },
           {
-            "word": "fere",
+            "word": "dyke",
+            "status": "elided_vowel"
+          },
+          {
+            "word": "tyme",
+            "status": "pronounced"
+          },
+          {
+            "word": "drinke",
             "status": "line_end"
           }
         ]
@@ -768,7 +768,7 @@
       },
       "passage": {
         "lines": 20,
-        "sha256": "755245286abf05c9c7e4d3fd993ee95cec7465f9262b2d7b612b2c4ce1d04623"
+        "sha256": "126a479b125de0fda97ded691368c4e8988c8d017954fdc8fd8dc5c16017f46f"
       },
       "verbatim_corpus_lines": [],
       "criteria": [
@@ -932,7 +932,7 @@
         {
           "id": "final_e",
           "title": "Final -e (scansion behaviour and spelling against the corpus)",
-          "score": 0.8974,
+          "score": 0.8947,
           "score_definition": "share of -e-relevant tokens whose spelling (with or without final -e) is the one the corpus uses, among tokens for which the corpus has either spelling",
           "measured": {
             "status_counts": {
@@ -942,8 +942,13 @@
               "line_end": 12
             },
             "sounded_e_per_line": 0.95,
-            "consistent_tokens": 35,
+            "consistent_tokens": 34,
             "contrary_tokens": [
+              {
+                "ref": "MR.5",
+                "passage": "ere",
+                "corpus": "er"
+              },
               {
                 "ref": "MR.10",
                 "passage": "thee",
@@ -956,13 +961,8 @@
               },
               {
                 "ref": "MR.13",
-                "passage": "help",
-                "corpus": "helpe"
-              },
-              {
-                "ref": "MR.14",
-                "passage": "fere",
-                "corpus": "fer"
+                "passage": "swinke",
+                "corpus": "swink"
               }
             ],
             "no_corpus_evidence": [
@@ -970,8 +970,7 @@
               "pryme",
               "stode",
               "tyde",
-              "whete",
-              "wreke"
+              "whete"
             ]
           },
           "corpus_baseline": {
@@ -983,11 +982,11 @@
         {
           "id": "rhyme",
           "title": "Rhyme-pair attestation (couplets)",
-          "score": 0.3,
+          "score": 0.2,
           "score_definition": "share of couplets whose rhyme pair occurs as a couplet rhyme in the corpus",
           "measured": {
             "couplets": 10,
-            "pairs_attested": 3,
+            "pairs_attested": 2,
             "ipa_rhymes": 10,
             "unpaired_line": null,
             "per_couplet": [
@@ -1039,18 +1038,18 @@
                   "MR.6"
                 ],
                 "words": [
-                  "delve",
-                  "selve"
+                  "place",
+                  "grace"
                 ],
-                "pair_attested": true,
+                "pair_attested": false,
                 "words_in_rhyme_position": [
                   true,
                   true
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ɛlvə",
-                  "ɛlvə"
+                  "asə",
+                  "asə"
                 ],
                 "ipa_rhymes": true
               },
@@ -1123,18 +1122,18 @@
                   "MR.14"
                 ],
                 "words": [
-                  "here",
-                  "fere"
+                  "swinke",
+                  "drinke"
                 ],
                 "pair_attested": false,
                 "words_in_rhyme_position": [
-                  true,
-                  false
+                  false,
+                  true
                 ],
                 "identical_word": false,
                 "ipa_rhyme": [
-                  "ɛrə",
-                  "ɛrə"
+                  "ɪnkə",
+                  "ɪnkə"
                 ],
                 "ipa_rhymes": true
               },
@@ -1213,28 +1212,28 @@
         {
           "id": "vocabulary",
           "title": "Vocabulary attestation against the corpus",
-          "score": 0.8779,
+          "score": 0.8786,
           "score_definition": "share of word tokens whose spelling occurs in the corpus",
           "measured": {
-            "tokens": 172,
-            "attested_tokens": 151,
-            "types": 106,
+            "tokens": 173,
+            "attested_tokens": 152,
+            "types": 108,
             "unattested_types": [
+              {
+                "form": "droof",
+                "count": 1
+              },
               {
                 "form": "entente",
                 "count": 1
               },
               {
+                "form": "ere",
+                "count": 1
+              },
+              {
                 "form": "feeld",
-                "count": 3
-              },
-              {
-                "form": "fere",
-                "count": 1
-              },
-              {
-                "form": "help",
-                "count": 1
+                "count": 4
               },
               {
                 "form": "hunger",
@@ -1242,7 +1241,11 @@
               },
               {
                 "form": "piers",
-                "count": 3
+                "count": 2
+              },
+              {
+                "form": "pilgrim",
+                "count": 1
               },
               {
                 "form": "pryme",
@@ -1250,6 +1253,10 @@
               },
               {
                 "form": "stode",
+                "count": 1
+              },
+              {
+                "form": "swinke",
                 "count": 1
               },
               {
@@ -1273,12 +1280,8 @@
                 "count": 1
               },
               {
-                "form": "wreke",
-                "count": 1
-              },
-              {
                 "form": "ydel",
-                "count": 2
+                "count": 1
               }
             ]
           },
@@ -1300,7 +1303,7 @@
               "11": 0.6
             },
             "total_variation_distance": 0.1326,
-            "words_per_line_mean": 8.6
+            "words_per_line_mean": 8.65
           },
           "corpus_baseline": {
             "syllables": {
@@ -1329,8 +1332,8 @@
             "fit_rate": 1.0,
             "feminine": 12,
             "allowances": {
-              "iambic": 18,
-              "initial_inversion": 2,
+              "iambic": 19,
+              "initial_inversion": 1,
               "headless": 0,
               "broken_backed": 0
             },
@@ -1382,7 +1385,7 @@
               {
                 "ref": "MR.5",
                 "syllables": 11,
-                "pattern": "./x....../x",
+                "pattern": "........./x",
                 "aligned": true,
                 "ok": true,
                 "allowance": "iambic",
@@ -1393,7 +1396,7 @@
               {
                 "ref": "MR.6",
                 "syllables": 11,
-                "pattern": "....x/.../x",
+                "pattern": "./x..../x/x",
                 "aligned": true,
                 "ok": true,
                 "allowance": "iambic",
@@ -1470,18 +1473,18 @@
               {
                 "ref": "MR.13",
                 "syllables": 11,
-                "pattern": "/x./x..../x",
+                "pattern": "./x...x/./x",
                 "aligned": true,
                 "ok": true,
-                "allowance": "initial_inversion",
+                "allowance": "iambic",
                 "feminine": true,
                 "conflicts": [],
-                "detail": "initial inversion with a feminine ending"
+                "detail": "iambic with a feminine ending"
               },
               {
                 "ref": "MR.14",
                 "syllables": 11,
-                "pattern": "....x/.../x",
+                "pattern": "......./x/x",
                 "aligned": true,
                 "ok": true,
                 "allowance": "iambic",
@@ -1579,5 +1582,5 @@
     },
     "limits": "The validator checks syllable count and final -e; the stress criterion checks word stress by the transcriber's heuristic, with monosyllables free. A line that passes is metrically countable, not good verse."
   },
-  "file": "# label: machine reconstruction\n# slot: plowman.outbound-1\n# plan: four-tales\n# counting: portraits\n# generator: template composer chaucer.compose/1 (composition data sha256 995c2d7faa62), 2026-12-09\n# sources: chaucer-gp-skeat:GP.529, analogue:piers-plowman-b, chaucer-gp-skeat:GP.529-GP.541, skeat-1900\n# notice: Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.\n# model: piers-plowman-b (allegorical exemplum); verse form heroic_couplet\n\n# beat 1 prologue [machine reconstruction] after chaucer-gp-skeat:GP.529 = The Plowman is introduced from the portrait (GP.529).\nMR.1\tOur Hoste saugh, fer fro the Miller, ryde\nMR.2\tThe Plowman, and he spak to him that tyde:\n\n# beat 2 opening [machine reconstruction] after analogue:piers-plowman-b = A ploughman in a field full of folk.\nMR.3\tWhilom ther was a feeld of folk ful wyde,\nMR.4\tWher som wroghte, and som stode by the syde;\n\n# beat 3 hero [machine reconstruction] after analogue:piers-plowman-b = He will plough his half-acre before he goes on pilgrimage.\nMR.5\tHe wolde thresshe, and dyke, and eek to delve,\nMR.6\tAnd loved his neighebour right as him-selve;\n\n# beat 4 foe [machine reconstruction] after analogue:piers-plowman-b = Wasters sit idle while others work.\nMR.7\tAt pryme Piers to the feeld gan go,\nMR.8\tAnd saugh ther folk ydel, and many mo,\n\n# beat 5 helper [machine reconstruction] after analogue:piers-plowman-b = A knight offers to help with the work.\nMR.9\tA knight cam to the feeld with al his might,\nMR.10\t\"I wol thee helpe to werke, as is right.\"\n\n# beat 6 trouble [machine reconstruction] after analogue:piers-plowman-b = Hunger comes upon the land.\nMR.11\tThan cam greet Hunger on the lond ful sore,\nMR.12\tAnd breed was noon, ne whete, ne no more.\n\n# beat 7 turn [machine reconstruction] after analogue:piers-plowman-b = Hunger drives the wasters to work.\nMR.13\t\"Hunger,\" quod Piers, \"com, and help me here,\nMR.14\tAnd on thise men ydel me wreke in fere!\"\n\n# beat 8 reward [machine reconstruction] after analogue:piers-plowman-b = Truth sends the ploughman a pardon.\nMR.15\tThan Trouthe herde of al this thing, and sente\nMR.16\tTo Piers a pardoun, of good entente,\n\n# beat 9 moral [machine reconstruction] after analogue:piers-plowman-b = Honest labour is a way to Truth.\nMR.17\tThe wey to Trouthe in werk and charitee.\"\nMR.18\tNow, lordinges, this is al, as thinketh me:\n\n# beat 10 close [machine reconstruction] after chaucer-gp-skeat:GP.529-GP.541 = The teller ends and hands on to the next tale.\nMR.19\tMy tale is doon; I am a lewed man,\nMR.20\tAnd telle as wel as I, a plowman, can.\n"
+  "file": "# label: machine reconstruction\n# slot: plowman.outbound-1\n# plan: four-tales\n# counting: portraits\n# generator: template composer chaucer.compose/1 (composition data sha256 5534edbc0445), 2026-12-09\n# sources: chaucer-gp-skeat:GP.529, analogue:piers-plowman-b, chaucer-gp-skeat:GP.529-GP.541, skeat-1900\n# notice: Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.\n# model: piers-plowman-b (allegorical exemplum); verse form heroic_couplet\n\n# beat 1 prologue [machine reconstruction] after chaucer-gp-skeat:GP.529 = The Plowman is introduced from the portrait (GP.529).\nMR.1\tOur Hoste saugh, fer fro the Miller, ryde\nMR.2\tThe Plowman, and he spak to him that tyde:\n\n# beat 2 opening [machine reconstruction] after analogue:piers-plowman-b = A ploughman in a field full of folk.\nMR.3\tWhilom ther was a feeld of folk ful wyde,\nMR.4\tWher som wroghte, and som stode by the syde;\n\n# beat 3 hero [machine reconstruction] after analogue:piers-plowman-b = He will plough his half-acre before he goes on pilgrimage.\nMR.5\tHalf of my feeld to ere, and al this place,\nMR.6\tEr pilgrim forth I goon to seken grace.\n\n# beat 4 foe [machine reconstruction] after analogue:piers-plowman-b = Wasters sit idle while others work.\nMR.7\tAt pryme Piers to the feeld gan go,\nMR.8\tAnd saugh ther folk ydel, and many mo,\n\n# beat 5 helper [machine reconstruction] after analogue:piers-plowman-b = A knight offers to help with the work.\nMR.9\tA knight cam to the feeld with al his might,\nMR.10\t\"I wol thee helpe to werke, as is right.\"\n\n# beat 6 trouble [machine reconstruction] after analogue:piers-plowman-b = Hunger comes upon the land.\nMR.11\tThan cam greet Hunger on the lond ful sore,\nMR.12\tAnd breed was noon, ne whete, ne no more.\n\n# beat 7 turn [machine reconstruction] after analogue:piers-plowman-b = Hunger drives the wasters to work.\nMR.13\tAnd Hunger droof the folk anon to swinke,\nMR.14\tThey thresshe and dyke, and han no tyme drinke,\n\n# beat 8 reward [machine reconstruction] after analogue:piers-plowman-b = Truth sends the ploughman a pardon.\nMR.15\tThan Trouthe herde of al this thing, and sente\nMR.16\tTo Piers a pardoun, of good entente,\n\n# beat 9 moral [machine reconstruction] after analogue:piers-plowman-b = Honest labour is a way to Truth.\nMR.17\tThe wey to Trouthe in werk and charitee.\"\nMR.18\tNow, lordinges, this is al, as thinketh me:\n\n# beat 10 close [machine reconstruction] after chaucer-gp-skeat:GP.529-GP.541 = The teller ends and hands on to the next tale.\nMR.19\tMy tale is doon; I am a lewed man,\nMR.20\tAnd telle as wel as I, a plowman, can.\n"
 }

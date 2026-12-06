@@ -14,6 +14,9 @@ reconstruction.
 
 ### Added
 
+- Reconstruction composer (#184 review): the short Plowman draft now makes the Plowman begin his
+  tale, preserves the half-acre-before-pilgrimage condition, shows Hunger driving the wasters to
+  work, and reserves its first-person Plowman close for that teller.
 - Reconstruction composer (#170): each fixed, criterion-validated couplet is now written for one analogue or one teller (new `analogue` and `teller` keys in `composition.json`), so the committed Yeoman daily draft follows its own analogue (the Gest of Robyn Hode) and the Plowman sample follows Piers Plowman; a preferred couplet that fails scansion falls back to the ordinary templates. Both committed drafts pass every criterion; slots whose analogue has no validated couplets still use ordinary templates and are scored as before.
 - Pronunciation (#172): `report.md` and `pronunciation_report.json` (both `corpus/ipa/` and
   `corpus/other/ipa/`) now say why each uncovered line is uncovered: conflict kinds per line, the
