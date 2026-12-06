@@ -471,6 +471,12 @@ def test_uncovered_causes_account_for_every_uncovered_line():
     report = json.loads((OUT / "pronunciation_report.json").read_text("utf-8"))
     corpus = report["corpus"]
     u = report["uncovered"]
+    assert u["causes"] == {
+        "missing_rule": corpus["conflicts"]["rhyme_vs_vowel_rules"],
+        "no_rule": corpus["conflicts"]["no_rule"],
+        "prose": 5,
+        "unglossed_forms": corpus["conflicts"]["final_e_vs_metre"],
+    }
     assert sum(u["lines"].values()) == corpus["conflict_lines"]
     assert sum(u["final_e_direction"].values()) == corpus["conflicts"]["final_e_vs_metre"]
     assert sum(u["final_e_miss"].values()) == corpus["conflicts"]["final_e_vs_metre"]
@@ -493,9 +499,15 @@ def test_uncovered_causes_account_for_every_uncovered_line():
 
 
 def test_uncovered_causes_on_small_input():
-    short = pron.transcribe_line("Whan that Aprill with his shoures soote", ref="X.1")
-    prose = pron.transcribe_line("Hello 1 world", ref="X.2", form="prose")
+    short = pron.transcribe_line("But natheles, whyl I have tyme and space,", ref="X.1")
+    prose = pron.transcribe_line("Hello xx world", ref="X.2", form="prose")
     out = pron.uncovered_causes([short, prose])
+    assert out["causes"] == {
+        "prose": 1,
+        "unglossed_forms": 1,
+        "missing_rule": 0,
+        "no_rule": 1,
+    }
     assert sum(out["lines"].values()) == sum(1 for li in (short, prose) if li.conflicts)
     # a hand-built line pins the labels: one sounded -e, two syllables over, one rhyme conflict
     line = pron.LineIPA(

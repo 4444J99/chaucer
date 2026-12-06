@@ -46,6 +46,17 @@ The table compares the smallest IPA spans that differ after their shared beginni
 
 ## Why lines are not covered
 
+The workforce review buckets are additive (one line can have more than one cause):
+
+| Review cause | Lines |
+|--------------|------:|
+| `prose` | 0 |
+| `unglossed_forms` | 239 |
+| `missing_rule` | 77 |
+| `no_rule` | 0 |
+
+`prose` means an uncovered prose row; `unglossed_forms` means that a final-e reading needs lexical evidence; `missing_rule` means the rhyme requires a reading not supplied by the cited rule table; `no_rule` means that no rule can read a token. Zero is reported rather than silently omitting a cause.
+
 | Conflict kinds on the line | Lines |
 |----------------------------|------:|
 | final_e_vs_metre | 224 |

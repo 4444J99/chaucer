@@ -1515,7 +1515,22 @@ def uncovered_causes(lines: list[LineIPA]) -> dict[str, Any]:
             miss[f"{how} {abs(int(got) - int(target))}"] += 1
             words.update(set(names.split(", ")))
     top = sorted(words.items(), key=lambda kv: (-kv[1], kv[0]))[:TOP_WORDS]
+    # These are the four review buckets used by the workforce audit.  They are
+    # deliberately additive: a no-rule token in prose is both prose and
+    # no_rule, and a line can need both a lexical reading and a spelling rule.
+    uncovered = [li for li in lines if li.conflicts]
+    cause_lines = {
+        "prose": sum(li.form == PROSE for li in uncovered),
+        "unglossed_forms": sum(
+            any(kind == FINAL_E_VS_METRE for kind, _ in li.conflicts) for li in uncovered
+        ),
+        "missing_rule": sum(
+            any(kind == RHYME_VS_VOWEL_RULES for kind, _ in li.conflicts) for li in uncovered
+        ),
+        "no_rule": sum(any(kind == NO_RULE for kind, _ in li.conflicts) for li in uncovered),
+    }
     return {
+        "causes": cause_lines,
         "lines": dict(sorted(combos.items())),
         "final_e_direction": dict(sorted(direction.items())),
         "final_e_miss": dict(sorted(miss.items())),
@@ -1734,6 +1749,21 @@ def render_markdown(report: dict[str, Any]) -> str:
         )
     u = report["uncovered"]
     out += ["", "## Why lines are not covered", ""]
+    out += [
+        "The workforce review buckets are additive (one line can have more than one cause):",
+        "",
+        "| Review cause | Lines |",
+        "|--------------|------:|",
+    ]
+    out += [f"| `{k}` | {n} |" for k, n in u["causes"].items()]
+    out += [
+        "",
+        "`prose` means an uncovered prose row; `unglossed_forms` means that a final-e reading "
+        "needs lexical evidence; `missing_rule` means the rhyme requires a reading not supplied "
+        "by the cited rule table; `no_rule` means that no rule can read a token. Zero is reported "
+        "rather than silently omitting a cause.",
+        "",
+    ]
     out += ["| Conflict kinds on the line | Lines |", "|----------------------------|------:|"]
     out += [f"| {k} | {n} |" for k, n in u["lines"].items()]
     out += [

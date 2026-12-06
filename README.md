@@ -2279,6 +2279,12 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-06 the pronunciation coverage audit (#172) was completed with explicit `prose`,
+`unglossed_forms`, `missing_rule`, and `no_rule` buckets in both generated reports. The committed
+Tales coverage is 16,070 of 19,337 lines (83.10%), up from the issue baseline of 16,044 (82.97%);
+the remaining lines retain their conflict rather than receiving an uncited reading. The full gate
+and a regenerate followed by `chaucer regenerate --check` passed locally on Python 3.11.
+
 On 2026-12-06 the follow-up for #186 (unknown template `teller` refused in `compose.load_composition`, with a test) passed `ruff check .`, `ruff format --check .` and the full suite.
 
 On 2026-12-06 the follow-up for #193 (a test-only change to `tests/test_compose.py`) passed `ruff check .`, `ruff format --check .` and the full suite.
