@@ -14,6 +14,7 @@ reconstruction.
 
 ### Added
 
+- Tests (#193): the Parson Piers-couplet test now composes `parson.homeward-1`, a slot modelled on Piers Plowman, so it exercises the teller scoping.
 - Reconstruction composer (#184 review, #187 follow-up): the short Plowman draft now makes the
   Plowman begin his tale, preserves the half-acre-before-pilgrimage condition, shows Hunger
   driving the wasters to work, and reserves its first-person Plowman close for that teller. Its

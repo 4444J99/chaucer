@@ -2279,6 +2279,8 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-06 the follow-up for #193 (a test-only change to `tests/test_compose.py`) passed `ruff check .`, `ruff format --check .` and the full suite.
+
 On 2026-12-06 the reconstruction text and test follow-ups from the #184 review (#187) passed the
 repository gate and `PYTHONPATH=src python3 -m chaucer regenerate --check`. The Plowman draft's
 turn now says that the workers have no time to drink and closes before the reward; its moral has

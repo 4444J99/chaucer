@@ -339,12 +339,16 @@ def test_no_piers_couplet_is_told_by_the_parson(capsys, monkeypatch):
     _cat, _data, comp = _inputs()
     piers = [t for t in comp.templates if t.analogue == "piers-plowman-b"]
     assert len(piers) >= 11 and all(t.teller == "Plowman" for t in piers)
-    assert main(["reconstruct-tale", "--pilgrim", "parson", "--format", "json"]) == 0
+    # parson.homeward-1 is modelled on piers-plowman-b, so only the teller scoping keeps the
+    # Plowman's couplets out of it (the default slot, parson.outbound-2, could never pick them).
+    argv = ["reconstruct-tale", "--pilgrim", "parson", "--slot", "parson.homeward-1"]
+    assert main([*argv, "--format", "json"]) == 0
     result = json.loads(capsys.readouterr().out)
+    assert result["lines"]
     used = {line["template"] for line in result["lines"]}
     assert not used & {t.id for t in piers}
     text = "\n".join(line["text"] for line in result["lines"] if "text" in line)
-    assert "Piers" not in text and "plowman" not in text
+    assert "Piers" not in text and "Half of my feeld" not in text
 
 
 def test_the_committed_yeoman_draft_follows_its_own_analogue_not_the_plowmans():
