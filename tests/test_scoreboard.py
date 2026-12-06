@@ -118,6 +118,25 @@ def test_weakest_lines_are_ranked_and_carry_reasons(board):
         assert w["fails"] and all(r["reason"] for r in w["fails"])
 
 
+def test_weakest_ranking_on_a_board_with_failing_lines(ctx, tmp_path):
+    base = tmp_path / "corpus" / "reconstructions"
+    base.mkdir(parents=True)
+    sample = ROOT / "corpus" / "reconstructions" / "plowman.outbound-1.txt"
+    rows = sample.read_text("utf-8").splitlines()
+    first = next(i for i, row in enumerate(rows) if row.startswith("MR.1\t"))
+    rows[first] = "MR.1\tWhan that Aprille with his shoures sote"
+    (base / "copied.txt").write_text("\n".join(rows) + "\n", "utf-8")
+    (base / "good.txt").write_text(sample.read_text("utf-8"), "utf-8")
+    b = scoreboard.build(tmp_path, ctx)
+    weak = b["weakest"]
+    assert b["totals"]["failing"] > 0 and weak
+    ranks = [len({r["criterion"] for r in w["fails"]}) for w in weak]
+    assert ranks == sorted(ranks, reverse=True)
+    most = max(len({r["criterion"] for r in x["fails"]}) for f in b["lines"] for x in f["lines"])
+    assert ranks[0] == most
+    assert weak[0]["fails"][0]["criterion"] in {"refused", "verbatim"}
+
+
 def test_reconstruction_is_labelled_modern_wherever_it_appears(board):
     page = scoreboard.render_markdown(board)
     assert "modern machine reconstruction" in page.splitlines()[2]

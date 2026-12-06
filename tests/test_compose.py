@@ -334,6 +334,19 @@ def test_validated_couplets_serve_only_their_own_analogue_and_teller():
     assert any(i in seen for i in ("hero-validated", "opening-validated"))
 
 
+def test_no_piers_couplet_is_told_by_the_parson(capsys, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    _cat, _data, comp = _inputs()
+    piers = [t for t in comp.templates if t.analogue == "piers-plowman-b"]
+    assert len(piers) >= 11 and all(t.teller == "Plowman" for t in piers)
+    assert main(["reconstruct-tale", "--pilgrim", "parson", "--format", "json"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    used = {line["template"] for line in result["lines"]}
+    assert not used & {t.id for t in piers}
+    text = "\n".join(line["text"] for line in result["lines"] if "text" in line)
+    assert "Piers" not in text and "plowman" not in text
+
+
 def test_the_committed_yeoman_draft_follows_its_own_analogue_not_the_plowmans():
     text = (ROOT / "corpus/reconstructions/daily/2026-12-01/draft.txt").read_text("utf-8")
     assert "analogue:gest-robyn-hode" in text

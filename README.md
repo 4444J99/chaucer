@@ -2279,6 +2279,8 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-06 the round-6 review fixes for #170 (#184) passed `ruff check .`, `ruff format --check .`, the full suite and `chaucer regenerate`: every Piers Plowman couplet is now scoped to the Plowman (not only the close), so the Persoun's draft takes none of them; a test composes the Persoun slot and asserts it, and a scoreboard test now checks the ranking of the weakest lines on a board that has failing lines.
+
 On 2026-12-05 the review fixes for the short Plowman reconstruction (#184) passed the repository
 gate (`ruff check .`, `ruff format --check .`, and all 1746 tests with `PYTHONPATH=src python3 -m
 pytest -q`) and `PYTHONPATH=src python3 -m chaucer regenerate --check` reported 0 files differing.
