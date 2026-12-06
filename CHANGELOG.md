@@ -7,6 +7,8 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- The Miller's Tale course names the spelling variant that actually changes a failing line's syllable count, instead of always naming Iohn.
+
 First version. It records what the repository holds today, as listed in README.md, "What is
 here"; nothing in it is attributed to Chaucer beyond the corpus texts taken from Skeat's and
 Furnivall's printed editions, and every reconstructed line is labelled a modern machine
