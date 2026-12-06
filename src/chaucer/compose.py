@@ -505,6 +505,10 @@ def validate_composition(
     for template in templates:
         if template.analogue is not None and template.analogue not in adaptations:
             raise CompositionError(f"template {template.id!r}: no adaptation {template.analogue!r}")
+    known_tellers = {p.teller for p in [*pilgrims.values(), *tellers.values()]}
+    for template in templates:
+        if template.teller is not None and template.teller not in known_tellers:
+            raise CompositionError(f"template {template.id!r}: unknown teller {template.teller!r}")
     for profile in [*pilgrims.values(), *tellers.values()]:
         for aid in profile.analogues:
             if aid not in adaptations:

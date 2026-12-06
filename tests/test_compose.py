@@ -339,12 +339,16 @@ def test_no_piers_couplet_is_told_by_the_parson(capsys, monkeypatch):
     _cat, _data, comp = _inputs()
     piers = [t for t in comp.templates if t.analogue == "piers-plowman-b"]
     assert len(piers) >= 11 and all(t.teller == "Plowman" for t in piers)
-    assert main(["reconstruct-tale", "--pilgrim", "parson", "--format", "json"]) == 0
+    # parson.homeward-1 is modelled on piers-plowman-b, so only the teller scoping keeps the
+    # Plowman's couplets out of it (the default slot, parson.outbound-2, could never pick them).
+    argv = ["reconstruct-tale", "--pilgrim", "parson", "--slot", "parson.homeward-1"]
+    assert main([*argv, "--format", "json"]) == 0
     result = json.loads(capsys.readouterr().out)
+    assert result["lines"]
     used = {line["template"] for line in result["lines"]}
     assert not used & {t.id for t in piers}
     text = "\n".join(line["text"] for line in result["lines"] if "text" in line)
-    assert "Piers" not in text and "plowman" not in text
+    assert "Piers" not in text and "Half of my feeld" not in text
 
 
 def test_the_committed_yeoman_draft_follows_its_own_analogue_not_the_plowmans():
@@ -364,6 +368,18 @@ def test_a_validated_template_for_an_unknown_analogue_is_refused(tmp_path):
     cat = orders.load_catalogue()
     data = reconstruct.load_data(cat)
     with pytest.raises(compose.CompositionError, match="nowhere"):
+        compose.load_composition(cat, data, path)
+
+
+def test_a_validated_template_for_an_unknown_teller_is_refused(tmp_path):
+    raw = _raw()
+    scoped = next(t for t in raw["templates"] if t.get("teller") == "Plowman")
+    scoped["teller"] = "Plowmann"
+    path = tmp_path / "composition.json"
+    path.write_text(json.dumps(raw), "utf-8")
+    cat = orders.load_catalogue()
+    data = reconstruct.load_data(cat)
+    with pytest.raises(compose.CompositionError, match="Plowmann"):
         compose.load_composition(cat, data, path)
 
 
