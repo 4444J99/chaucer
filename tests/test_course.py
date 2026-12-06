@@ -3,6 +3,7 @@ new words across both courses, answers from the data."""
 
 from __future__ import annotations
 
+import copy
 import html
 import itertools
 import json
@@ -633,6 +634,28 @@ def test_a_failing_line_lists_all_its_evidence_and_the_spelling_variant(mil: dic
     assert taught is not None
     assert "with them the line counts 10 syllables and scans" in taught.group(0)
     assert by_ref["MilT.3369"]["with_spelling_variants"]["syllables"] == 10
+    assert [w["word"] for w in by_ref["MilT.3369"]["with_spelling_variants"]["words"]] == ["Iohn"]
+    assert "such as Iohn [dʒɔːn]; with them" in taught.group(0)
+
+
+def test_the_spelling_variant_note_names_the_word_that_changed_the_count(mil: dict) -> None:
+    for x in mil["lessons"]:
+        for f in x["metre"]["failing"]:
+            v = f.get("with_spelling_variants")
+            if v:
+                assert v["words"], f["ref"]
+    changed = copy.deepcopy(mil)
+    f = next(
+        f for x in changed["lessons"] for f in x["metre"]["failing"] if f["ref"] == "MilT.3369"
+    )
+    f["with_spelling_variants"]["words"] = [
+        {"word": "Iohn", "ipa": "dʒɔːn"},
+        {"word": "X", "ipa": "ks"},
+    ]
+    assert course_mod._variant_examples(f["with_spelling_variants"]["words"]) == (
+        "such as Iohn [dʒɔːn], X [ks]"
+    )
+    assert course_mod._variant_examples([]) == "in this line"
 
 
 def test_rhyme_notes_show_the_keys_the_index_compared(mil: dict) -> None:

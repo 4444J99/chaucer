@@ -609,6 +609,7 @@ def build(
                     entry["with_spelling_variants"] = {
                         "syllables": taught.syllables,
                         "ok": taught.ok,
+                        "words": _variant_words(lines[i], variant_lex, taught.syllables),
                     }
                 failing.append(entry)
             line_rows.append(
@@ -954,6 +955,35 @@ def _reader(spec: CourseText, ref: str) -> str:
     return f"{spec.reader}#{quote(ref, safe='.')}"
 
 
+def _variant_words(line: CorpusLine, variant_lex: Lexicon, taught: int) -> list[dict[str, str]]:
+    """The spelling-variant words of ``line`` that change its syllable count.
+
+    A word counts when it is one of :data:`pronunciation.SPELLING_VARIANTS`, is read from that
+    built-in entry, and the line scans to a count other than ``taught`` (its count with every
+    variant) once that one entry is taken out.
+    """
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for token in WORD_RE.findall(line.text):
+        key = token.lower()
+        if key in seen or key not in pron_mod.SPELLING_VARIANTS:
+            continue
+        seen.add(key)
+        if variant_lex.get(key) != pron_mod.SPELLING_VARIANTS[key]:
+            continue
+        without = pron_mod._EffectiveLexicon(variant_lex)
+        del without[key]
+        if validate(scan_line(line.text, without), line.feet).syllables != taught:
+            out.append({"word": token, "ipa": pron_mod.SPELLING_VARIANTS[key].ipa})
+    return out
+
+
+def _variant_examples(words: list[dict[str, str]]) -> str:
+    """The note's example clause, naming the variants that changed this line's count."""
+    named = ", ".join(f"{html.escape(w['word'])} [{html.escape(w['ipa'])}]" for w in words)
+    return f"such as {named}" if named else "in this line"
+
+
 def render_lesson(course: dict[str, Any], number: int, lexicon: Lexicon | None = None) -> str:
     """One printable lesson page."""
     esc = html.escape
@@ -1087,7 +1117,7 @@ def render_lesson(course: dict[str, Any], number: int, lexicon: Lexicon | None =
                 f"<code>{esc(f['cause'])}</code>{valid}{ev}"
                 + (
                     f" (the report scans without the spelling variants this course teaches, "
-                    f"such as Iohn [dʒɔːn]; with them the line counts "
+                    f"{_variant_examples(taught['words'])}; with them the line counts "
                     f"{taught['syllables']} syllables and "
                     f"{'scans' if taught['ok'] else 'still does not scan'})"
                     if taught
