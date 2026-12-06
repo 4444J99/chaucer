@@ -371,6 +371,18 @@ def test_a_validated_template_for_an_unknown_analogue_is_refused(tmp_path):
         compose.load_composition(cat, data, path)
 
 
+def test_a_validated_template_for_an_unknown_teller_is_refused(tmp_path):
+    raw = _raw()
+    scoped = next(t for t in raw["templates"] if t.get("teller") == "Plowman")
+    scoped["teller"] = "Plowmann"
+    path = tmp_path / "composition.json"
+    path.write_text(json.dumps(raw), "utf-8")
+    cat = orders.load_catalogue()
+    data = reconstruct.load_data(cat)
+    with pytest.raises(compose.CompositionError, match="Plowmann"):
+        compose.load_composition(cat, data, path)
+
+
 def test_the_plowman_draft_uses_its_planned_events_in_beat_order():
     result = _tale()
     planned_functions = [beat["function"] for beat in result["tale_plan"]["beats"]]
