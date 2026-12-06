@@ -39,14 +39,14 @@
   "lessons": 29,
   "lines": 746,
   "forms": 1430,
-  "glossed_forms": 751,
+  "glossed_forms": 470,
   "rules_used": 46,
   "rules": 50,
   "questions": 199
  },
  "features": {
   "masculine": "a masculine ending: ten syllables, the line ending on a stressed syllable",
-  "feminine": "a feminine ending: eleven syllables, the last a final -e kept at the line end (Chaucer's -e is sounded there)",
+  "feminine": "a feminine ending: eleven syllables, the last an unstressed weak syllable (the validator's test: a final -e kept at the line end, or an ending such as -er, -es, -en, as in brother)",
   "e_sounded": "a final -e sounded inside the line, as its own syllable",
   "e_elided_vowel": "a final -e elided before a word that begins with a vowel",
   "e_elided_h": "a final -e elided before h in a weak word (he, his, hath, have...) or a French word with a silent h",
@@ -460,12 +460,12 @@
      {
       "ref": "MilP.3123",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in abyde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in abyde"
      },
      {
       "ref": "MilP.3127",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in quyte"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in quyte"
      },
      {
       "ref": "MilP.3134",
@@ -549,7 +549,11 @@
        "thriftily",
        "i"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪ",
+       "i"
+      ]
      }
     ],
     "new_features": []
@@ -563,13 +567,13 @@
     },
     {
      "question": "In MilP.3109, is the final -e of *tale* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *y*); *tale* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *y*); *tale* has 1 syllable here.",
      "ref": "MilP.3109",
      "source": "scansion"
     },
     {
      "question": "In MilP.3110, is the final -e of *route* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *nas*); *route* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *nas*); *route* has 2 syllables here.",
      "ref": "MilP.3110",
      "source": "scansion"
     },
@@ -1162,7 +1166,11 @@
        "now",
        "thou"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ou",
+       "u"
+      ]
      }
     ],
     "new_features": []
@@ -1176,13 +1184,13 @@
     },
     {
      "question": "In MilP.3136, is the final -e of *alle* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *alle* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *alle* has 1 syllable here.",
      "ref": "MilP.3136",
      "source": "scansion"
     },
     {
      "question": "In MilP.3144, is the final -e of *seyde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *stint*); *seyde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *stint*); *seyde* has 2 syllables here.",
      "ref": "MilP.3144",
      "source": "scansion"
     },
@@ -1644,17 +1652,17 @@
      {
       "ref": "MilP.3172",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      },
      {
       "ref": "MilP.3173",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in entente"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in entente"
      },
      {
       "ref": "MilP.3176",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in therfore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in therfore"
      },
      {
       "ref": "MilP.3182",
@@ -1669,7 +1677,7 @@
      {
       "ref": "MilP.3185",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in putte"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in putte"
      }
     ]
    },
@@ -1801,13 +1809,13 @@
     },
     {
      "question": "In MilP.3167, is the final -e of *sholde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *I*); *sholde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *I*); *sholde* has 1 syllable here.",
      "ref": "MilP.3167",
      "source": "scansion"
     },
     {
      "question": "In MilP.3165, is the final -e of *finde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *goddes*); *finde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *goddes*); *finde* has 2 syllables here.",
      "ref": "MilP.3165",
      "source": "scansion"
     },
@@ -2063,20 +2071,20 @@
       "count": 1,
       "count_in_text": 33,
       "first_ref": "MilT.3199",
-      "status": "seeded",
-      "lemma": "Nicholas",
-      "pos": "name",
-      "gloss": "Nicholas, the clerk in the Miller's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "hende",
       "count": 1,
       "count_in_text": 10,
       "first_ref": "MilT.3199",
-      "status": "seeded",
-      "lemma": "hende",
-      "pos": "adj",
-      "gloss": "courteous, gracious; handy"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "axed",
@@ -2326,17 +2334,17 @@
      {
       "ref": "MilT.3196",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "MilT.3197",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sholde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in sholde"
      },
      {
       "ref": "MilT.3204",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in allone"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in allone"
      },
      {
       "ref": "MilT.3209",
@@ -2445,7 +2453,11 @@
        "carpenter",
        "scoler"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛntər",
+       "ɔlər"
+      ]
      }
     ],
     "new_features": []
@@ -2459,20 +2471,20 @@
     },
     {
      "question": "In MilT.3187, is the final -e of *dwellinge* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *at*); *dwellinge* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *at*); *dwellinge* has 2 syllables here.",
      "ref": "MilT.3187",
      "source": "scansion"
     },
     {
      "question": "In MilT.3188, is the final -e of *riche* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *gnof*); *riche* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *gnof*); *riche* has 2 syllables here.",
      "ref": "MilT.3188",
      "source": "scansion"
     },
     {
-     "question": "What does *nicholas* mean (first in this passage at MilT.3199)?",
-     "answer": "Nicholas (name): Nicholas, the clerk in the Miller's Tale.",
-     "ref": "MilT.3199",
+     "question": "What does *privee* mean (first in this passage at MilT.3201)?",
+     "answer": "privee: secret, private, intimate; privy.",
+     "ref": "MilT.3201",
      "source": "glossary seed"
     },
     {
@@ -3001,12 +3013,12 @@
      {
       "ref": "MilT.3213",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in above"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in above"
      },
      {
       "ref": "MilT.3228",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sholde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in sholde"
      },
      {
       "ref": "MilT.3235",
@@ -3138,7 +3150,11 @@
        "rude",
        "similitude"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ydə",
+       "ʊdə"
+      ]
      }
     ],
     "new_features": []
@@ -3152,13 +3168,13 @@
     },
     {
      "question": "In MilT.3214, is the final -e of *made* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *a*); *made* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *a*); *made* has 1 syllable here.",
      "ref": "MilT.3214",
      "source": "scansion"
     },
     {
      "question": "In MilT.3213, is the final -e of *above* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *ther*); *above* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *ther*); *above* has 3 syllables here.",
      "ref": "MilT.3213",
      "source": "scansion"
     },
@@ -3414,10 +3430,10 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "MilT.3263",
-      "status": "seeded",
-      "lemma": "ioly",
-      "pos": "adj",
-      "gloss": "jolly, merry; pretty"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "colt",
@@ -3888,7 +3904,7 @@
      {
       "ref": "MilT.3253",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in there, coude"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in there, coude"
      },
      {
       "ref": "MilT.3263",
@@ -3898,7 +3914,7 @@
      {
       "ref": "MilT.3265",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in lowe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in lowe"
      },
      {
       "ref": "MilT.3265",
@@ -3999,7 +4015,11 @@
        "voluper",
        "coler"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ʊpər",
+       "ɔlər"
+      ]
      },
      {
       "a": "MilT.3243",
@@ -4008,7 +4028,11 @@
        "hye",
        "ye"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "iə",
+       "e"
+      ]
      },
      {
       "a": "MilT.3265",
@@ -4017,7 +4041,11 @@
        "coler",
        "bocler"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔlər",
+       "ɔklər"
+      ]
      }
     ],
     "new_features": []
@@ -4031,20 +4059,20 @@
     },
     {
      "question": "In MilT.3242, is the final -e of *suyte* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *suyte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *suyte* has 1 syllable here. The IPA above splits *suyte* into 2 syllables: the rules and the validator count it differently.",
      "ref": "MilT.3242",
      "source": "scansion"
     },
     {
      "question": "In MilT.3241, is the final -e of *whyte* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *voluper*); *whyte* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *voluper*); *whyte* has 2 syllables here.",
      "ref": "MilT.3241",
      "source": "scansion"
     },
     {
-     "question": "What does *ioly* mean (first in this passage at MilT.3263)?",
-     "answer": "ioly (adj): jolly, merry; pretty.",
-     "ref": "MilT.3263",
+     "question": "What does *wenche* mean (first in this passage at MilT.3254)?",
+     "answer": "wenche (n): wench, girl.",
+     "ref": "MilT.3254",
      "source": "glossary seed"
     },
     {
@@ -4055,7 +4083,7 @@
     },
     {
      "question": "Which word rhymes with *voluper* (MilT.3241)? What kind of rhyme is it?",
-     "answer": "*coler* (MilT.3242): the transcription does not make the two words rhyme.",
+     "answer": "*coler* (MilT.3242): the transcription does not make the two words rhyme (the rhyme index compared the keys [ʊpər] and [ɔlər]).",
      "ref": "MilT.3241",
      "source": "rhyme index"
     },
@@ -4585,12 +4613,12 @@
      {
       "ref": "MilT.3277",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "MilT.3280",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in seyde, love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in seyde, love"
      },
      {
       "ref": "MilT.3284",
@@ -4686,7 +4714,11 @@
        "kent",
        "comandement"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛnt",
+       "ɛmənt"
+      ]
      }
     ],
     "new_features": []
@@ -4700,13 +4732,13 @@
     },
     {
      "question": "In MilT.3268, is the final -e of *prymerole* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *a*); *prymerole* has 3 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *a*); *prymerole* has 3 syllables here.",
      "ref": "MilT.3268",
      "source": "scansion"
     },
     {
-     "question": "In MilT.3271, is the final -e of *sire* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *so*); *sire* has 2 syllables here.",
+     "question": "In MilT.3271, is the final -e of *sire*, the one before *so* sounded or not?",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *so*); *sire* has 2 syllables here.",
      "ref": "MilT.3271",
      "source": "scansion"
     },
@@ -4978,10 +5010,10 @@
       "count": 1,
       "count_in_text": 30,
       "first_ref": "MilT.3313",
-      "status": "seeded",
-      "lemma": "Absolon",
-      "pos": "name",
-      "gloss": "Absolon, the parish clerk in the Miller's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "parish",
@@ -5365,7 +5397,11 @@
        "whyle",
        "bigyle"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ilə",
+       "ɪlə"
+      ]
      },
      {
       "a": "MilT.3313",
@@ -5374,7 +5410,11 @@
        "absolon",
        "shoon"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔn",
+       "on"
+      ]
      },
      {
       "a": "MilT.3321",
@@ -5383,7 +5423,11 @@
        "wachet",
        "set"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "atʃət",
+       "ɛt"
+      ]
      }
     ],
     "new_features": []
@@ -5397,20 +5441,20 @@
     },
     {
      "question": "In MilT.3297, is the final -e of *derne* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *as*); *derne* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *as*); *derne* has 1 syllable here.",
      "ref": "MilT.3297",
      "source": "scansion"
     },
     {
      "question": "In MilT.3297, is the final -e of *moste* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *been*); *moste* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *been*); *moste* has 2 syllables here.",
      "ref": "MilT.3297",
      "source": "scansion"
     },
     {
-     "question": "What does *absolon* mean (first in this passage at MilT.3313)?",
-     "answer": "Absolon (name): Absolon, the parish clerk in the Miller's Tale.",
-     "ref": "MilT.3313",
+     "question": "What does *werkes* mean (first in this passage at MilT.3308)?",
+     "answer": "werkes: works, deeds; ache.",
+     "ref": "MilT.3308",
      "source": "glossary seed"
     },
     {
@@ -5691,10 +5735,10 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "MilT.3343",
-      "status": "seeded",
-      "lemma": "carpenter",
-      "pos": "n",
-      "gloss": "carpenter's"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "loke",
@@ -5995,17 +6039,17 @@
      {
       "ref": "MilT.3328",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in manere"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in manere"
      },
      {
       "ref": "MilT.3341",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sensinge"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in sensinge"
      },
      {
       "ref": "MilT.3349",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in herte, love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in herte, love"
      },
      {
       "ref": "MilT.3352",
@@ -6118,20 +6162,20 @@
     },
     {
      "question": "In MilT.3326, is the final -e of *coude* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *he*); *coude* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *he*); *coude* has 1 syllable here.",
      "ref": "MilT.3326",
      "source": "scansion"
     },
     {
      "question": "In MilT.3328, is the final -e of *manere* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *coude*); *manere* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *coude*); *manere* has 3 syllables here.",
      "ref": "MilT.3328",
      "source": "scansion"
     },
     {
-     "question": "What does *carpenteres* mean (first in this passage at MilT.3343)?",
-     "answer": "carpenter (n): carpenter's.",
-     "ref": "MilT.3343",
+     "question": "What does *loke* mean (first in this passage at MilT.3344)?",
+     "answer": "loke: look, see, take heed; lock up.",
+     "ref": "MilT.3344",
      "source": "glossary seed"
     },
     {
@@ -6380,10 +6424,10 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "MilT.3366",
-      "status": "seeded",
-      "lemma": "Alison",
-      "pos": "name",
-      "gloss": "Alison, the carpenter's wife in the Miller's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "iohn",
@@ -6613,11 +6657,11 @@
       "id": "lexicon_spelling_variant",
       "category": "word",
       "reads": "Iohn and John, Skeat's two spellings of the same name",
-      "writes": "[dʒɔːn]: initial I is consonantal J and h is not a separate sound",
+      "writes": "[dʒɔːn]: initial I is consonantal J and h is not a separate sound (a model inference: the pages show the spellings and the rhymes, not the initial consonant)",
       "cites": [
        {
         "source": "skeat_text",
-        "locator": "vol. 4, pp. 97, 102 and 117-125"
+        "locator": "vol. 4, pp. 97, 102 and 117-125: the spellings Iohn and John"
        }
       ],
       "example": {
@@ -6707,7 +6751,11 @@
       "recognised": false,
       "evidence": [
        "'Iohn': Skeat's initial I for J is read by the rules as a vowel syllable"
-      ]
+      ],
+      "with_spelling_variants": {
+       "syllables": 10,
+       "ok": true
+      }
      },
      {
       "ref": "MilT.3374",
@@ -6741,25 +6789,25 @@
     },
     {
      "question": "In MilT.3357, is the final -e of *hadde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *y*); *hadde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *y*); *hadde* has 1 syllable here.",
      "ref": "MilT.3357",
      "source": "scansion"
     },
     {
      "question": "In MilT.3361, is the final -e of *dere* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *lady*); *dere* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *lady*); *dere* has 2 syllables here.",
      "ref": "MilT.3361",
      "source": "scansion"
     },
     {
-     "question": "What does *alison* mean (first in this passage at MilT.3366)?",
-     "answer": "Alison (name): Alison, the carpenter's wife in the Miller's Tale.",
-     "ref": "MilT.3366",
+     "question": "What does *iohn* mean (first in this passage at MilT.3369)?",
+     "answer": "Iohn (name): John, the carpenter in the Miller's Tale; John, a clerk in the Reeve's Tale; daun John, the monk in the Shipman's Tale; (dan or sir) John, the Host's name for the Monk and the Nun's Priest; Saint John.",
+     "ref": "MilT.3369",
      "source": "glossary seed"
     },
     {
      "question": "How is *Iohn* in MilT.3369 pronounced? Which rule does it show?",
-     "answer": "[dʒɔːn]. Rule `lexicon_spelling_variant`: Iohn and John, Skeat's two spellings of the same name gives [dʒɔːn]: initial I is consonantal J and h is not a separate sound.",
+     "answer": "[dʒɔːn]. Rule `lexicon_spelling_variant`: Iohn and John, Skeat's two spellings of the same name gives [dʒɔːn]: initial I is consonantal J and h is not a separate sound (a model inference: the pages show the spellings and the rhymes, not the initial consonant).",
      "ref": "MilT.3369",
      "source": "pronunciation rules"
     },
@@ -7068,7 +7116,7 @@
      {
       "ref": "MilT.3383",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in somtyme"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in somtyme"
      },
      {
       "ref": "MilT.3387",
@@ -7190,13 +7238,13 @@
     },
     {
      "question": "In MilT.3383, is the final -e of *shewe* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *shewe* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *shewe* has 1 syllable here.",
      "ref": "MilT.3383",
      "source": "scansion"
     },
     {
      "question": "In MilT.3383, is the final -e of *Somtyme* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *to*); *Somtyme* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *to*); *Somtyme* has 3 syllables here.",
      "ref": "MilT.3383",
      "source": "scansion"
     },
@@ -7462,10 +7510,10 @@
       "count": 1,
       "count_in_text": 7,
       "first_ref": "MilT.3401",
-      "status": "seeded",
-      "lemma": "Alison",
-      "pos": "name",
-      "gloss": "Alison, the carpenter's wife in the Miller's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "sely",
@@ -7605,22 +7653,22 @@
      {
       "ref": "MilT.3409",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in wolde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in wolde"
      },
      {
       "ref": "MilT.3410",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in chambre"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in chambre"
      },
      {
       "ref": "MilT.3411",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bothe, drinke"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bothe, drinke"
      },
      {
       "ref": "MilT.3412",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in housbonde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in housbonde"
      },
      {
       "ref": "MilT.3414",
@@ -7640,7 +7688,7 @@
      {
       "ref": "MilT.3418",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in answere, mighte"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in answere, mighte"
      }
     ]
    },
@@ -7756,7 +7804,11 @@
        "wyle",
        "bigyle"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ilə",
+       "ɪlə"
+      ]
      },
      {
       "a": "MilT.3407",
@@ -7765,7 +7817,11 @@
        "also",
        "mo"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      },
      {
       "a": "MilT.3415",
@@ -7774,7 +7830,11 @@
        "ye",
        "maladye"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "e",
+       "iə"
+      ]
      }
     ],
     "new_features": []
@@ -7788,20 +7848,20 @@
     },
     {
      "question": "In MilT.3405, is the final -e of *wente* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *aright*); *wente* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *aright*); *wente* has 1 syllable here.",
      "ref": "MilT.3405",
      "source": "scansion"
     },
     {
      "question": "In MilT.3401, is the final -e of *hende* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *Nicholas*); *hende* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *Nicholas*); *hende* has 2 syllables here.",
      "ref": "MilT.3401",
      "source": "scansion"
     },
     {
-     "question": "What does *alisoun* mean (first in this passage at MilT.3401)?",
-     "answer": "Alison (name): Alison, the carpenter's wife in the Miller's Tale.",
-     "ref": "MilT.3401",
+     "question": "What does *sely* mean (first in this passage at MilT.3404)?",
+     "answer": "sely (adj): innocent, simple, poor, good.",
+     "ref": "MilT.3404",
      "source": "glossary seed"
     },
     {
@@ -8082,10 +8142,10 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "MilT.3437",
-      "status": "seeded",
-      "lemma": "Nicholas",
-      "pos": "name",
-      "gloss": "Nicholas, the clerk in the Miller's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "knave",
@@ -8403,20 +8463,20 @@
     },
     {
      "question": "In MilT.3431, is the final -e of *knave* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *anoon*); *knave* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *anoon*); *knave* has 1 syllable here.",
      "ref": "MilT.3431",
      "source": "scansion"
     },
     {
      "question": "In MilT.3427, is the final -e of *shilde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *that*); *shilde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *that*); *shilde* has 2 syllables here.",
      "ref": "MilT.3427",
      "source": "scansion"
     },
     {
-     "question": "What does *nicholay* mean (first in this passage at MilT.3437)?",
-     "answer": "Nicholas (name): Nicholas, the clerk in the Miller's Tale.",
-     "ref": "MilT.3437",
+     "question": "What does *knave* mean (first in this passage at MilT.3431)?",
+     "answer": "knave (n): boy, servant.",
+     "ref": "MilT.3431",
      "source": "glossary seed"
     },
     {
@@ -9079,7 +9139,7 @@
      {
       "ref": "MilT.3459",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sholde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in sholde"
      },
      {
       "ref": "MilT.3464",
@@ -9099,12 +9159,12 @@
      {
       "ref": "MilT.3482",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in dore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in dore"
      },
      {
       "ref": "MilT.3485",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in verye, white"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in verye, white"
      }
     ]
    },
@@ -9209,7 +9269,11 @@
        "anon",
        "stoon"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔn",
+       "on"
+      ]
      }
     ],
     "new_features": []
@@ -9223,13 +9287,13 @@
     },
     {
      "question": "In MilT.3457, is the final -e of *ferde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *another*); *ferde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *another*); *ferde* has 1 syllable here.",
      "ref": "MilT.3457",
      "source": "scansion"
     },
     {
      "question": "In MilT.3459, is the final -e of *sholde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *bifalle*); *sholde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *bifalle*); *sholde* has 2 syllables here.",
      "ref": "MilT.3459",
      "source": "scansion"
     },
@@ -9656,17 +9720,17 @@
      {
       "ref": "MilT.3492",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in answerde, fecche"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in answerde, fecche"
      },
      {
       "ref": "MilT.3502",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in trouthe, swere"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in trouthe, swere"
      },
      {
       "ref": "MilT.3505",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in are"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in are"
      }
     ]
    },
@@ -9749,13 +9813,13 @@
     },
     {
      "question": "In MilT.3488, is the final -e of *sore* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *sore* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *sore* has 1 syllable here.",
      "ref": "MilT.3488",
      "source": "scansion"
     },
     {
      "question": "In MilT.3487, is the final -e of *atte* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *laste*); *atte* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *laste*); *atte* has 2 syllables here.",
      "ref": "MilT.3487",
      "source": "scansion"
     },
@@ -10393,7 +10457,11 @@
        "me",
        "noe"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "e",
+       "ɔə"
+      ]
      }
     ],
     "new_features": []
@@ -10407,13 +10475,13 @@
     },
     {
      "question": "In MilT.3514, is the final -e of *have* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *y*); *have* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *y*); *have* has 1 syllable here.",
      "ref": "MilT.3514",
      "source": "scansion"
     },
     {
      "question": "In MilT.3515, is the final -e of *have* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *loked*); *have* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *loked*); *have* has 2 syllables here.",
      "ref": "MilT.3515",
      "source": "scansion"
     },
@@ -10894,22 +10962,22 @@
      {
       "ref": "MilT.3542",
       "kind": "final_e_vs_metre",
-      "detail": "15 syllables, 10 needed: sounded -e in thilke, tyme, alle, hise"
+      "detail": "15 syllables, 10 needed (or 11 with its feminine ending): sounded -e in thilke, tyme, alle, hise"
      },
      {
       "ref": "MilT.3544",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in fore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in fore"
      },
      {
       "ref": "MilT.3549",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in loke"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in loke"
      },
      {
       "ref": "MilT.3550",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in whiche, mowe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in whiche, mowe"
      },
      {
       "ref": "MilT.3551",
@@ -11029,7 +11097,11 @@
        "felawshipe",
        "shipe"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪpə",
+       "ipə"
+      ]
      }
     ],
     "new_features": []
@@ -11043,13 +11115,13 @@
     },
     {
      "question": "In MilT.3537, is the final -e of *yore* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *ago*); *yore* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *ago*); *yore* has 1 syllable here.",
      "ref": "MilT.3537",
      "source": "scansion"
     },
     {
      "question": "In MilT.3539, is the final -e of *Noë* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *with*); *Noë* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *with*); *Noë* has 2 syllables here.",
      "ref": "MilT.3539",
      "source": "scansion"
     },
@@ -11528,7 +11600,7 @@
      {
       "ref": "MilT.3587",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in clepe, crye"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in clepe, crye"
      }
     ]
    },
@@ -11656,7 +11728,11 @@
        "atwo",
        "go"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      },
      {
       "a": "MilT.3577",
@@ -11665,7 +11741,11 @@
        "john",
        "anon"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔhn",
+       "ɔn"
+      ]
      }
     ],
     "new_features": []
@@ -11679,13 +11759,13 @@
     },
     {
      "question": "In MilT.3565, is the final -e of *hange* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *hem*); *hange* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *hem*); *hange* has 1 syllable here.",
      "ref": "MilT.3565",
      "source": "scansion"
     },
     {
      "question": "In MilT.3566, is the final -e of *purveyaunce* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *spye*); *purveyaunce* has 4 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *spye*); *purveyaunce* has 4 syllables here.",
      "ref": "MilT.3566",
      "source": "scansion"
     },
@@ -12051,17 +12131,17 @@
      {
       "ref": "MilT.3589",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in mote, hange"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in mote, hange"
      },
      {
       "ref": "MilT.3596",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "MilT.3606",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in wolde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in wolde"
      }
     ]
    },
@@ -12132,13 +12212,13 @@
     },
     {
      "question": "In MilT.3591, is the final -e of *more* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *more* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *more* has 1 syllable here.",
      "ref": "MilT.3591",
      "source": "scansion"
     },
     {
      "question": "In MilT.3589, is the final -e of *mote* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *hange*); *mote* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *hange*); *mote* has 2 syllables here.",
      "ref": "MilT.3589",
      "source": "scansion"
     },
@@ -12679,7 +12759,11 @@
        "also",
        "go"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      }
     ],
     "new_features": []
@@ -12693,13 +12777,13 @@
     },
     {
      "question": "In MilT.3612, is the final -e of *dye* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *dye* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *dye* has 1 syllable here.",
      "ref": "MilT.3612",
      "source": "scansion"
     },
     {
      "question": "In MilT.3613, is the final -e of *depe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *may*); *depe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *may*); *depe* has 2 syllables here.",
      "ref": "MilT.3613",
      "source": "scansion"
     },
@@ -13198,13 +13282,13 @@
     },
     {
      "question": "In MilT.3634, is the final -e of *shette* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *shette* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *shette* has 1 syllable here.",
      "ref": "MilT.3634",
      "source": "scansion"
     },
     {
      "question": "In MilT.3634, is the final -e of *dore* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *with*); *dore* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *with*); *dore* has 2 syllables here.",
      "ref": "MilT.3634",
      "source": "scansion"
     },
@@ -13627,17 +13711,17 @@
      {
       "ref": "MilT.3664",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in here"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in here"
      },
      {
       "ref": "MilT.3674",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in dore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in dore"
      },
      {
       "ref": "MilT.3679",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      }
     ]
    },
@@ -13675,7 +13759,11 @@
       "recognised": false,
       "evidence": [
        "elide the vowel of 'prively' before the next word's vowel or weak h"
-      ]
+      ],
+      "with_spelling_variants": {
+       "syllables": 11,
+       "ok": true
+      }
      },
      {
       "ref": "MilT.3664",
@@ -13728,7 +13816,11 @@
        "cloisterer",
        "carpenter"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛrər",
+       "ɛntər"
+      ]
      }
     ],
     "new_features": []
@@ -13742,13 +13834,13 @@
     },
     {
      "question": "In MilT.3658, is the final -e of *love* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *alwey*); *love* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *alwey*); *love* has 1 syllable here.",
      "ref": "MilT.3658",
      "source": "scansion"
     },
     {
      "question": "In MilT.3664, is the final -e of *here* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *nat*); *here* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *nat*); *here* has 2 syllables here.",
      "ref": "MilT.3664",
      "source": "scansion"
     },
@@ -14248,7 +14340,11 @@
        "cinamome",
        "me"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔmə",
+       "e"
+      ]
      }
     ],
     "new_features": []
@@ -14262,13 +14358,13 @@
     },
     {
      "question": "In MilT.3683, is the final -e of *signe* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *signe* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *signe* has 1 syllable here.",
      "ref": "MilT.3683",
      "source": "scansion"
     },
     {
      "question": "In MilT.3681, is the final -e of *have* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *parfay*); *have* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *parfay*); *have* has 2 syllables here.",
      "ref": "MilT.3681",
      "source": "scansion"
     },
@@ -14670,17 +14766,17 @@
      {
       "ref": "MilT.3705",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in have, love"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have, love"
      },
      {
       "ref": "MilT.3707",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in ete, more"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in ete, more"
      },
      {
       "ref": "MilT.3708",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in iakke"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in iakke"
      },
      {
       "ref": "MilT.3709",
@@ -14695,7 +14791,7 @@
      {
       "ref": "MilT.3715",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in trewe, love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in trewe, love"
      },
      {
       "ref": "MilT.3720",
@@ -14846,7 +14942,11 @@
        "me",
        "blame"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "e",
+       "amə"
+      ]
      },
      {
       "a": "MilT.3715",
@@ -14855,7 +14955,11 @@
        "biset",
        "bet"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "izət",
+       "ɛt"
+      ]
      }
     ],
     "new_features": []
@@ -14869,13 +14973,13 @@
     },
     {
      "question": "In MilT.3703, is the final -e of *swelte* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *swelte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *swelte* has 1 syllable here.",
      "ref": "MilT.3703",
      "source": "scansion"
     },
     {
      "question": "In MilT.3705, is the final -e of *have* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *swich*); *have* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *swich*); *have* has 2 syllables here.",
      "ref": "MilT.3705",
      "source": "scansion"
     },
@@ -14899,7 +15003,7 @@
     },
     {
      "question": "MilT.3705 does not scan as printed (13 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'have' unsounded.",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'have' unsounded; leave the final -e of 'love' unsounded.",
      "ref": "MilT.3705",
      "source": "scansion report (failure causes)"
     }
@@ -15410,7 +15514,7 @@
      {
       "ref": "MilT.3728",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "MilT.3740",
@@ -15503,13 +15607,13 @@
     },
     {
      "question": "In MilT.3730, is the final -e of *wype* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *wype* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *wype* has 1 syllable here.",
      "ref": "MilT.3730",
      "source": "scansion"
     },
     {
      "question": "In MilT.3728, is the final -e of *Have* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *do*); *Have* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *do*); *Have* has 2 syllables here.",
      "ref": "MilT.3728",
      "source": "scansion"
     },
@@ -16028,7 +16132,7 @@
      {
       "ref": "MilT.3760",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in softe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in softe"
      },
      {
       "ref": "MilT.3767",
@@ -16038,7 +16142,7 @@
      {
       "ref": "MilT.3768",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in ryse"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in ryse"
      },
      {
       "ref": "MilT.3768",
@@ -16048,12 +16152,12 @@
      {
       "ref": "MilT.3776",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in hote"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in hote"
      },
      {
       "ref": "MilT.3777",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      }
     ]
    },
@@ -16180,7 +16284,11 @@
        "tree",
        "benedicite"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "e",
+       "ɪtə"
+      ]
      }
     ],
     "new_features": []
@@ -16194,13 +16302,13 @@
     },
     {
      "question": "In MilT.3753, is the final -e of *hadde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *y*); *hadde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *y*); *hadde* has 1 syllable here.",
      "ref": "MilT.3753",
      "source": "scansion"
     },
     {
      "question": "In MilT.3754, is the final -e of *hote* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *love*); *hote* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *love*); *hote* has 2 syllables here.",
      "ref": "MilT.3754",
      "source": "scansion"
     },
@@ -16558,7 +16666,7 @@
      {
       "ref": "MilT.3785",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in caughte, colde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in caughte, colde"
      },
      {
       "ref": "MilT.3789",
@@ -16639,13 +16747,13 @@
     },
     {
      "question": "In MilT.3780, is the final -e of *alle* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *untold*); *alle* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *untold*); *alle* has 1 syllable here.",
      "ref": "MilT.3780",
      "source": "scansion"
     },
     {
      "question": "In MilT.3779, is the final -e of *answerde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *certes*); *answerde* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *certes*); *answerde* has 3 syllables here.",
      "ref": "MilT.3779",
      "source": "scansion"
     },
@@ -17153,7 +17261,7 @@
      {
       "ref": "MilT.3822",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in ale"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in ale"
      },
      {
       "ref": "MilT.3828",
@@ -17253,13 +17361,13 @@
     },
     {
      "question": "In MilT.3801, is the final -e of *dide* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *he*); *dide* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *he*); *dide* has 1 syllable here.",
      "ref": "MilT.3801",
      "source": "scansion"
     },
     {
      "question": "In MilT.3801, is the final -e of *windowe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *dide*); *windowe* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *dide*); *windowe* has 3 syllables here.",
      "ref": "MilT.3801",
      "source": "scansion"
     },
@@ -17603,7 +17711,7 @@
      {
       "ref": "MilT.3848",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in seyde, leve"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in seyde, leve"
      },
      {
       "ref": "MilT.3851",
@@ -17680,7 +17788,11 @@
        "ialousye",
        "ye"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "iə",
+       "e"
+      ]
      }
     ],
     "new_features": []
@@ -17694,13 +17806,13 @@
     },
     {
      "question": "In MilT.3836, is the final -e of *hadde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *y*); *hadde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *y*); *hadde* has 1 syllable here.",
      "ref": "MilT.3836",
      "source": "scansion"
     },
     {
      "question": "In MilT.3831, is the final -e of *bore* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *doun*); *bore* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *doun*); *bore* has 2 syllables here.",
      "ref": "MilT.3831",
      "source": "scansion"
     },

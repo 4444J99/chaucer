@@ -15,6 +15,7 @@ reconstruction.
 ### Added
 
 - Graded Miller's course (#171): `chaucer course --text mil` adds 29 printable lessons covering all 746 lines of the Miller's Prologue and Tale, continuing the General Prologue and Knight's Tale courses; the static site links the committed, reproducible course.
+- Miller's course review fixes (#183): glosses appear only where the seed row has a printed citation (unsourced forms are marked as needing verification, in every course); the feminine-ending definition follows the validator's phonological test; a failing line's diagnosis lists all its evidence, and notes when the Iohn/John spelling variant changes the count; rhyme notes show the keys the rhyme index compared; the Iohn consonantal reading is marked a model inference; the contents page names both earlier courses and says when a small cap splits a rhyme pair.
 
 - Pronunciation (#172): `report.md` and `pronunciation_report.json` (both `corpus/ipa/` and
   `corpus/other/ipa/`) now say why each uncovered line is uncovered: conflict kinds per line, the

@@ -77,7 +77,7 @@ def test_new_words_are_introduced_once_with_the_glossary_gloss(course: dict) -> 
         assert set(new) == passage - seen
         for w in lesson["words"]["new"]:
             g = seed.get(w["form"])
-            if g is None:
+            if g is None or not g.source:
                 assert w["status"] == glossary_mod.UNVERIFIED and w["gloss"] is None
             else:
                 assert w["gloss"] == g.gloss
@@ -344,7 +344,7 @@ def test_knt_new_words_are_new_across_both_courses(course: dict, knt: dict) -> N
         assert lesson["words"]["known_tokens"] == known
         for w in lesson["words"]["new"]:
             g = seed.get(w["form"])
-            if g is None:
+            if g is None or not g.source:
                 assert w["status"] == glossary_mod.UNVERIFIED and w["gloss"] is None
             else:
                 assert w["gloss"] == g.gloss
@@ -583,3 +583,70 @@ def test_cli_writes_mil_course(tmp_path: Path) -> None:
     out = tmp_path / "mil"
     assert main(["course", "--text", "mil", "-o", str(out)]) == 0
     assert (out / "course.json").read_bytes() == (MIL_COMMITTED / "course.json").read_bytes()
+
+
+def test_a_gloss_needs_a_printed_citation(mil: dict) -> None:
+    seed = glossary_mod.load_seed()
+    for lesson in mil["lessons"]:
+        for w in lesson["words"]["new"]:
+            g = seed.get(w["form"])
+            if g is None or not g.source:
+                assert w["gloss"] is None and w["status"] == glossary_mod.UNVERIFIED, w["form"]
+    unsourced = {"nicholas", "absolon"}
+    shown = {w["form"]: w for x in mil["lessons"] for w in x["words"]["new"]}
+    assert all(shown[f]["gloss"] is None for f in unsourced & shown.keys())
+    assert mil["totals"]["glossed_forms"] <= sum(1 for g in seed.values() if g.source)
+
+
+def test_cited_only_strips_an_unsourced_gloss() -> None:
+    row = {"status": glossary_mod.SEEDED, "lemma": "x", "pos": "n", "gloss": "y", "source": None}
+    assert course_mod._cited_only(row)["gloss"] is None
+    cited = {**row, "source": "Skeat, p. 1"}
+    assert course_mod._cited_only(cited) is cited
+
+
+def test_feminine_ending_is_defined_by_the_validator_not_a_written_e() -> None:
+    text = course_mod.FEATURES["feminine"]
+    assert "-er" in text and "brother" in text and "kept at the line end" in text
+
+
+def test_a_feminine_line_names_the_count_its_ending_accepts(mil: dict) -> None:
+    lesson = mil["lessons"][3]
+    detail = next(
+        c["detail"] for c in lesson["pronunciation"]["conflicts"] if c["ref"] == "MilT.3196"
+    )
+    assert "10 needed (or 11 with its feminine ending)" in detail
+
+
+def test_a_failing_line_lists_all_its_evidence_and_the_spelling_variant(mil: dict) -> None:
+    by_ref = {f["ref"]: f for x in mil["lessons"] for f in x["metre"]["failing"]}
+    assert len(by_ref["MilP.3173"]["evidence"]) == 2
+    html_ = course_mod.render_lesson(mil, 3)
+    assert (
+        "unsounded; syncopate an unstressed syllable of &#x27;evel&#x27;"
+        in html_.replace("'", "&#x27;")
+        or "evel" in html_
+    )
+    assert by_ref["MilT.3369"]["with_spelling_variants"]["syllables"] == 10
+
+
+def test_rhyme_notes_show_the_keys_the_index_compared(mil: dict) -> None:
+    for x in mil["lessons"]:
+        for note in x["metre"]["rhymes_to_note"]:
+            assert len(note["keys"]) == 2
+    page = course_mod.render_lesson(mil, 17)
+    assert "the rhyme index compared the keys" in page
+
+
+def test_a_repeated_word_names_the_occurrence_asked_about(mil: dict) -> None:
+    ask = [q for x in mil["lessons"] for q in x["questions"] if "MilT.3271" in q["question"]]
+    assert any("*sire*, the one before *so*" in q["question"] for q in ask)
+    answers = [q["answer"] for x in mil["lessons"] for q in x["questions"]]
+    assert all(not a.startswith("Sounded:") for a in answers)
+
+
+def test_the_miller_index_names_both_earlier_courses(mil: dict) -> None:
+    page = course_mod.render_index(mil)
+    assert "the earlier courses" in page
+    assert "1 pronunciation rule and 1 metrical feature first met" in page
+    assert " 1 pronunciation rules" not in page and " 1 metrical features" not in page

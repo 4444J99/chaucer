@@ -903,10 +903,13 @@ RULES: tuple[Rule, ...] = (
         "lexicon_spelling_variant",
         "word",
         "Iohn and John, Skeat's two spellings of the same name",
-        "[dʒɔːn]: initial I is consonantal J and h is not a separate sound",
-        [("skeat_text", "vol. 4, pp. 97, 102 and 117-125")],
-        note="checked against the pinned 1900 volume 4; the entry is used in every position, "
-        "not only in the rhymes with anon, gon and on",
+        "[dʒɔːn]: initial I is consonantal J and h is not a separate sound (a model inference: "
+        "the pages show the spellings and the rhymes, not the initial consonant)",
+        [("skeat_text", "vol. 4, pp. 97, 102 and 117-125: the spellings Iohn and John")],
+        note="the pinned 1900 volume 4 shows the spellings Iohn and John and the rhymes with "
+        "anon, gon and on; it does not state the initial consonant, so the consonantal reading "
+        "is the project's inference (uncertain); the entry is used in every position, not only "
+        "in the rhymes with anon, gon and on",
     ),
     _r(
         "lexicon",

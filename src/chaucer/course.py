@@ -79,8 +79,9 @@ SENTENCE_END = re.compile(r"[.?!][\"')\]]*\s*$")
 # Metrical features, in the order a lesson lists them, with what each means.
 FEATURES: dict[str, str] = {
     "masculine": "a masculine ending: ten syllables, the line ending on a stressed syllable",
-    "feminine": "a feminine ending: eleven syllables, the last a final -e kept at the line end "
-    "(Chaucer's -e is sounded there)",
+    "feminine": "a feminine ending: eleven syllables, the last an unstressed weak syllable "
+    "(the validator's test: a final -e kept at the line end, or an ending such as -er, -es, "
+    "-en, as in brother)",
     "e_sounded": "a final -e sounded inside the line, as its own syllable",
     "e_elided_vowel": "a final -e elided before a word that begins with a vowel",
     "e_elided_h": "a final -e elided before h in a weak word (he, his, hath, have...) or a "
@@ -435,6 +436,31 @@ def text_spec(text: str) -> CourseText:
     return TEXTS[text]
 
 
+def _accepted(detail: str, scan: Any, feet: int) -> str:
+    """A final-e conflict detail ("12 syllables, 10 needed: ...") that names the count a
+    feminine ending also accepts when the line has one."""
+    target = 2 * feet
+    if scan.feminine_ending:
+        return detail.replace(
+            f", {target} needed:", f", {target} needed (or {target + 1} with its feminine ending):"
+        )
+    return detail
+
+
+def _cited_only(entry: dict[str, Any]) -> dict[str, Any]:
+    """The glossary entry, or, for a seed row with no printed citation, the entry as needing
+    verification with no gloss: the course shows a gloss only where a source backs it."""
+    if entry["status"] == glossary_mod.SEEDED and not entry.get("source"):
+        return {
+            **entry,
+            "status": glossary_mod.UNVERIFIED,
+            "lemma": None,
+            "pos": None,
+            "gloss": None,
+        }
+    return entry
+
+
 def build(
     corpus_path: Path | str | None = None,
     report_path: Path | str | None = None,
@@ -460,9 +486,10 @@ def build(
         raise CourseError(f"{report_path} was made from another version of {corpus_path}")
     rows = _report_lines(report, lines)
     lex = merge(lexicon)
+    variant_lex = pron_mod.effective_lexicon(lexicon)
     seed = glossary_mod.load_seed() if seed is None else seed
     gloss = glossary_mod.build([(spec.id, lines)], seed)
-    entries = {e["form"]: e for e in gloss["entries"]}
+    entries = {e["form"]: _cited_only(e) for e in gloss["entries"]}
     ipa_lines = pron_mod.transcribe_text(lines, [], lex)
     rhymes = rhyme_mod.build([(spec.id, lines)], lex)["pairs"]
     rhyme_by_ref = {p["a"]["ref"]: p for p in rhymes}
@@ -536,7 +563,10 @@ def build(
                     rule_examples.setdefault(
                         rid, {"word": token, "form": w.word, "ref": li.ref, "ipa": w.ipa}
                     )
-            conflicts += [{"ref": li.ref, "kind": k, "detail": d} for k, d in li.conflicts]
+            conflicts += [
+                {"ref": li.ref, "kind": k, "detail": _accepted(d, scans[i], lines[i].feet)}
+                for k, d in li.conflicts
+            ]
         new_rules = [
             {**_rule_dict(r), "example": rule_examples[r.id]}
             for r in pron_mod.RULES
@@ -566,16 +596,21 @@ def build(
                 cause = row.get("cause") or {}
                 name = cause.get("cause", "irregular")
                 features.setdefault(f"fail_{name}", lines[i].ref)
-                failing.append(
-                    {
-                        "ref": lines[i].ref,
-                        "syllables": row["syllables"],
-                        "reasons": row["reasons"],
-                        "cause": name,
-                        "recognised": bool(cause.get("recognised")),
-                        "evidence": cause.get("evidence", []),
+                entry = {
+                    "ref": lines[i].ref,
+                    "syllables": row["syllables"],
+                    "reasons": row["reasons"],
+                    "cause": name,
+                    "recognised": bool(cause.get("recognised")),
+                    "evidence": cause.get("evidence", []),
+                }
+                taught = validate(scan_line(lines[i].text, variant_lex), lines[i].feet)
+                if taught.syllables != row["syllables"]:
+                    entry["with_spelling_variants"] = {
+                        "syllables": taught.syllables,
+                        "ok": taught.ok,
                     }
-                )
+                failing.append(entry)
             line_rows.append(
                 {
                     "ref": lines[i].ref,
@@ -630,6 +665,7 @@ def build(
                         "b": pr["b"]["ref"],
                         "words": [pr["a"]["word"], pr["b"]["word"]],
                         "kind": pr["kind"],
+                        "keys": pr["endings"],
                     }
                     for pr in pairs
                     if pr["kind"] in (rhyme_mod.E_DEPENDENT, rhyme_mod.NO_IPA_RHYME)
@@ -679,6 +715,10 @@ def build(
             for x in lessons
             if x["end"] not in last and not SENTENCE_END.search(x["lines"][-1]["text"])
         ]
+        seconds = {b.ref for _a, b in rhyme_pairs(lines)}
+        split = [x["end"] for x in lessons if x["end"] not in last and x["end"] not in seconds]
+        if split:  # only a cap too small to keep every couplet whole puts a cut inside one
+            course["pair_splits"] = split
     if before:
         course["continues"] = before
     return course | {
@@ -737,10 +777,23 @@ def _questions(
             for k, (token, w) in enumerate(zip(words, scans[i].words, strict=True)):
                 if w.final_e in statuses:
                     nxt = f" (before *{words[k + 1]}*)" if k + 1 < len(words) else ""
+                    where = (
+                        f", the one before *{words[k + 1]}*"
+                        if k + 1 < len(words) and words.count(token) > 1
+                        else ""
+                    )
+                    ipa_n = ipa_lines[i].words[k].ipa.count(".") + 1
+                    split = (
+                        f" The IPA above splits *{token}* into {ipa_n} syllables: the rules "
+                        "and the validator count it differently."
+                        if ipa_n != w.syllables
+                        else ""
+                    )
                     ask(
-                        f"In {lines[i].ref}, is the final -e of *{token}* sounded or not?",
-                        f"{_E_STATUS_TEXT[w.final_e].capitalize()}{nxt}; *{token}* has "
-                        f"{w.syllables} syllable{'s' if w.syllables != 1 else ''} here.",
+                        f"In {lines[i].ref}, is the final -e of *{token}*{where} sounded or not?",
+                        f"As the validator reads it, {_E_STATUS_TEXT[w.final_e]}{nxt}; "
+                        f"*{token}* has {w.syllables} syllable{'s' if w.syllables != 1 else ''} "
+                        f"here.{split}",
                         lines[i].ref,
                         "scansion",
                     )
@@ -802,14 +855,21 @@ def _questions(
             # the General Prologue course is kept byte for byte; it prints [None] for a pair
             # the transcription gives no rhyme sound
             + (f", on [{pr['sound']}]" if pr["sound"] is not None or not continued else "")
-            + f": {_KIND_TEXT[pr['kind']]}.",
+            + f": {_KIND_TEXT[pr['kind']]}"
+            + (
+                f" (the rhyme index compared the keys [{pr['endings'][0]}] and "
+                f"[{pr['endings'][1]}])"
+                if continued and pr["kind"] == rhyme_mod.NO_IPA_RHYME
+                else ""
+            )
+            + ".",
             pr["a"]["ref"],
             "rhyme index",
         )
     # 7. a failing line
     if failing:
         f = failing[0]
-        evidence = f"; {f['evidence'][0]}" if f["evidence"] else ""
+        evidence = f"; {'; '.join(f['evidence'])}" if f["evidence"] else ""
         ask(
             f"{f['ref']} does not scan as printed ({f['syllables']} syllables). What is the "
             "diagnosed cause?",
@@ -1020,17 +1080,29 @@ def render_lesson(course: dict[str, Any], number: int, lexicon: Lexicon | None =
         body.append("<p>Lines that do not scan as printed, with the diagnosed cause:</p><ul>")
         for f in me["failing"]:
             valid = " (a recognised variant: valid)" if f["recognised"] else ""
-            ev = f": {esc(f['evidence'][0])}" if f["evidence"] else ""
+            taught = f.get("with_spelling_variants")
+            ev = f": {esc('; '.join(f['evidence']))}" if f["evidence"] else ""
             body.append(
                 f"<li>{esc(f['ref'])}, {f['syllables']} syllables: "
-                f"<code>{esc(f['cause'])}</code>{valid}{ev}</li>"
+                f"<code>{esc(f['cause'])}</code>{valid}{ev}"
+                + (
+                    f" (the report scans without the spelling variants this course teaches, "
+                    f"such as Iohn [dʒɔːn]; with them the line counts "
+                    f"{taught['syllables']} syllables and "
+                    f"{'scans' if taught['ok'] else 'still does not scan'})"
+                    if taught
+                    else ""
+                )
+                + "</li>"
             )
         body.append("</ul>")
     if me["rhymes_to_note"]:
         body.append("<p>Rhymes to note:</p><ul>")
         body += [
             f"<li>{esc(x['a'])}&ndash;{esc(x['b'])} <em>{esc(x['words'][0])} / "
-            f"{esc(x['words'][1])}</em>: {esc(_KIND_TEXT[x['kind']])}</li>"
+            f"{esc(x['words'][1])}</em>: {esc(_KIND_TEXT[x['kind']])} "
+            f"(the rhyme index compared the keys [{esc(x['keys'][0])}] and "
+            f"[{esc(x['keys'][1])}], which drop stress and length)</li>"
             for x in me["rhymes_to_note"]
         ]
         body.append("</ul>")
@@ -1132,9 +1204,15 @@ def _render_continued_index(course: dict[str, Any]) -> str:
     t = course["totals"]
     new_forms = sum(len(x["words"]["new"]) for x in course["lessons"])
     new_rules = sum(len(x["pronunciation"]["new_rules"]) for x in course["lessons"])
+    earlier = "the earlier course" if len(spec.after) == 1 else "the earlier courses"
+
+    def _n(count: int, noun: str) -> str:
+        return f"{count:,} {noun}{'' if count == 1 else 's'}"
+
     before = "; ".join(
-        f"{c['forms']:,} word forms, {c['rules']} pronunciation rules and {c['features']} "
-        f"metrical features met in the course through {esc(text_spec(c['text']).name)}"
+        f"{_n(c['forms'], 'word form')}, {_n(c['rules'], 'pronunciation rule')} and "
+        f"{_n(c['features'], 'metrical feature')} first met in the course through "
+        f"{esc(text_spec(c['text']).name)}"
         for c in course.get("continues", [])
     )
     body = [
@@ -1142,8 +1220,17 @@ def _render_continued_index(course: dict[str, Any]) -> str:
         f"<p>{t['lessons']} short lessons through all {t['lines']:,} lines of {esc(spec.name)}, "
         "in order, continuing the course through "
         + " and ".join(esc(text_spec(a).name) for a in spec.after)
-        + ". The passages follow the text's cited divisions, each cut where a rhyme pair closes, "
-        f"at the end of a sentence wherever one falls within {course['max_lines']} lines ("
+        + ". The passages follow the text's cited divisions, "
+        + (
+            f"{len(course['pair_splits'])} of the cuts ("
+            + ", ".join(esc(r) for r in course["pair_splits"])
+            + ") fall inside a rhyme pair because a cap of "
+            f"{course['max_lines']} lines cannot keep every pair whole; the others are cut "
+            "where a rhyme pair closes, "
+            if course.get("pair_splits")
+            else "each cut where a rhyme pair closes, "
+        )
+        + f"at the end of a sentence wherever one falls within {course['max_lines']} lines ("
         + (
             f"all but {mid}: " + ", ".join(esc(r) for r in course["mid_sentence_cuts"])
             if (mid := len(course.get("mid_sentence_cuts", [])))
@@ -1152,10 +1239,10 @@ def _render_continued_index(course: dict[str, Any]) -> str:
         + "); each lesson gives the passage's new words with their "
         "glosses, the pronunciation rules it uses for the first time, its metrical points, and "
         "questions to check yourself, with answers read off the project's data. Everything met "
-        f"in the earlier course counts as met here ({before}), so a lesson introduces only what "
+        f"in {earlier} counts as met here ({before}), so a lesson introduces only what "
         "is new after it.</p>",
         f'<p class="muted">{t["forms"]:,} word forms in {esc(spec.name)}, {new_forms:,} of them '
-        f"new after the earlier course; {t['glossed_forms']:,} of the tale's forms glossed by "
+        f"new after {earlier}; {t['glossed_forms']:,} of the tale's forms glossed by "
         f"the seed glossary (the rest are marked needs verification); {t['rules_used']} of the "
         f"{t['rules']} pronunciation rules, {new_rules} of them new here; {t['questions']} "
         "questions. Generated by <code>chaucer course --text "
