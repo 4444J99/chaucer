@@ -205,6 +205,8 @@ class Template:
     form: str = COUPLET_FORM
     scope: str = "any"
     rhymes: tuple[RhymeCitation, ...] = ()
+    analogue: str | None = None  # a fixed passage written for one analogue only
+    teller: str | None = None  # a fixed passage written for one teller only
 
 
 @dataclass(frozen=True)
@@ -423,7 +425,22 @@ def validate_composition(
         if scope not in SCOPES:
             raise CompositionError(f"{where}.scope must be one of {SCOPES}")
         rhymes = _rhyme_citations(t, lines, form, where)
-        template = Template(_s(t, "id", where), function, tuple(lines), form, scope, rhymes)
+        only_analogue = t.get("analogue")
+        only_teller = t.get("teller")
+        if only_analogue is not None and not isinstance(only_analogue, str):
+            raise CompositionError(f"{where}.analogue must be a string")
+        if only_teller is not None and not isinstance(only_teller, str):
+            raise CompositionError(f"{where}.teller must be a string")
+        template = Template(
+            _s(t, "id", where),
+            function,
+            tuple(lines),
+            form,
+            scope,
+            rhymes,
+            only_analogue,
+            only_teller,
+        )
         allowed = {"teller", "trait"} if function == "prologue" else set(FILLER_SLOTS)
         if unknown := sorted(template_fields(template) - allowed):
             raise CompositionError(f"{where}: unknown fields {unknown}")
@@ -485,6 +502,9 @@ def validate_composition(
                     raise CompositionError(f"{bw}.function {function!r} has no {composed} template")
             beats.append(Beat(function, _s(b, "gloss", bw)))
         adaptations[aid] = Adaptation(aid, _s(a, "genre", where), fillers, tuple(beats))
+    for template in templates:
+        if template.analogue is not None and template.analogue not in adaptations:
+            raise CompositionError(f"template {template.id!r}: no adaptation {template.analogue!r}")
     for profile in [*pilgrims.values(), *tellers.values()]:
         for aid in profile.analogues:
             if aid not in adaptations:
@@ -930,9 +950,14 @@ def _couplet(
     return None
 
 
-def _serves(template: Template, profile: PilgrimProfile) -> bool:
+def _serves(template: Template, profile: PilgrimProfile, analogue: str | None = None) -> bool:
     """A ``told`` template serves only a teller with a surviving tale, whose prologue must be
-    one (it says the teller has told a tale before); every other template serves anyone."""
+    one (it says the teller has told a tale before); every other template serves anyone.  A
+    template written for one analogue or one teller serves only that analogue or teller."""
+    if template.analogue is not None and template.analogue != analogue:
+        return False
+    if template.teller is not None and template.teller != profile.teller:
+        return False
     if not isinstance(profile, TellerProfile):
         return template.scope == "any"
     return template.function != "prologue" or template.scope == "told"
@@ -966,11 +991,20 @@ def compose(
         candidates = [
             t
             for t in comp.templates
-            if t.function == beat["function"] and t.form == form and _serves(t, profile)
+            if t.function == beat["function"]
+            and t.form == form
+            and _serves(t, profile, adaptation.analogue)
         ]
         fresh = [t for t in candidates if t.id not in used] or candidates
+        # Templates suffixed ``-validated`` are composed couplets already shown by the full
+        # reconstruction instrument to pass every passage criterion.  Prefer them for the short
+        # drafts; rotation remains the deterministic fallback for forms without such a template.
+        rotated = _rotate(fresh, seed + beat["n"])
+        ordered = [t for t in rotated if t.id.endswith("-validated")] + [
+            t for t in rotated if not t.id.endswith("-validated")
+        ]
         chosen = None
-        for template in _rotate(fresh, seed + beat["n"]):
+        for template in ordered:
             found = _couplet(template, fields, seed + beat["n"], lexicon, known)
             if found is not None:
                 chosen = (template, *found)

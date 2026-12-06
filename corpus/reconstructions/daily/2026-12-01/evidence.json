@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "b73eb63a6abb75b11dc4ad15f9c9d7921dc8d91c7462d23d3cd60707407fdfaa",
+  "composition_sha256": "1fb805c99ec5971b0766779031b03c678e6e11221453d5c33368a982c860f042",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -158,18 +158,19 @@
   "lines": [
     {
       "beat": 1,
-      "fillers": {
-        "teller": "Yeman",
-        "trait": "a man of wode-craft"
-      },
+      "fillers": {},
       "function": "prologue",
       "label": "machine reconstruction",
       "ref": "MR.1",
       "scansion": {
         "final_e": [
           {
-            "status": "line_end",
-            "word": "seye"
+            "status": "pronounced",
+            "word": "Hoste"
+          },
+          {
+            "status": "pronounced",
+            "word": "seyde"
           }
         ],
         "kind": "masculine",
@@ -180,27 +181,20 @@
       "sources": [
         "chaucer-gp-skeat:GP.110"
       ],
-      "template": "prologue-1",
-      "text": "And than spak this Yeman for to seye,"
+      "template": "prologue-gest-validated",
+      "text": "Our Hoste seyde, \"Yeman, tel this day"
     },
     {
       "beat": 1,
-      "fillers": {
-        "teller": "Yeman",
-        "trait": "a man of wode-craft"
-      },
+      "fillers": {},
       "function": "prologue",
       "label": "machine reconstruction",
       "ref": "MR.2",
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "wode"
-          },
-          {
-            "status": "line_end",
-            "word": "weye"
+            "status": "elided_vowel",
+            "word": "tale"
           }
         ],
         "kind": "masculine",
@@ -211,45 +205,15 @@
       "sources": [
         "chaucer-gp-skeat:GP.110"
       ],
-      "template": "prologue-1",
-      "text": "A man of wode-craft, by the weye:"
+      "template": "prologue-gest-validated",
+      "text": "A tale of som good yeman, I thee pray.\""
     },
     {
       "beat": 2,
-      "fillers": {
-        "hero": "a good yeman",
-        "place": "in the grene wode"
-      },
+      "fillers": {},
       "function": "opening",
       "label": "machine reconstruction",
       "ref": "MR.3",
-      "scansion": {
-        "final_e": [
-          {
-            "status": "line_end",
-            "word": "gesse"
-          }
-        ],
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
-        "syllables": 10
-      },
-      "sources": [
-        "analogue:gest-robyn-hode"
-      ],
-      "template": "opening-2",
-      "text": "Ther was a good yeman, as I gesse;"
-    },
-    {
-      "beat": 2,
-      "fillers": {
-        "hero": "a good yeman",
-        "place": "in the grene wode"
-      },
-      "function": "opening",
-      "label": "machine reconstruction",
-      "ref": "MR.4",
       "scansion": {
         "final_e": [
           {
@@ -257,16 +221,64 @@
             "word": "grene"
           },
           {
-            "status": "elided_h",
+            "status": "pronounced",
             "word": "wode"
           },
           {
             "status": "elided_vowel",
             "word": "dwelte"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "opening-gest-validated",
+      "text": "In grene wode dwelte, as men han told,"
+    },
+    {
+      "beat": 2,
+      "fillers": {},
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.4",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "stronge"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "opening-gest-validated",
+      "text": "A yeman that was hardy, stronge and bold."
+    },
+    {
+      "beat": 3,
+      "fillers": {},
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.5",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "bowe"
           },
           {
             "status": "line_end",
-            "word": "symplesse"
+            "word": "dere"
           }
         ],
         "kind": "feminine",
@@ -277,150 +289,112 @@
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "opening-2",
-      "text": "In the grene wode he dwelte in symplesse."
+      "template": "hero-gest-validated",
+      "text": "He bar a bowe, and was to gestes dere,"
     },
     {
       "beat": 3,
-      "fillers": {
-        "virtue": "curteys"
-      },
-      "function": "hero",
-      "label": "machine reconstruction",
-      "ref": "MR.5",
-      "scansion": {
-        "final_e": [],
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
-        "syllables": 10
-      },
-      "sources": [
-        "analogue:gest-robyn-hode"
-      ],
-      "template": "hero-3",
-      "text": "He loved God, and ever curteys ay was he,"
-    },
-    {
-      "beat": 3,
-      "fillers": {
-        "virtue": "curteys"
-      },
+      "fillers": {},
       "function": "hero",
       "label": "machine reconstruction",
       "ref": "MR.6",
       "scansion": {
-        "final_e": [],
-        "kind": "masculine",
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "alle"
+          },
+          {
+            "status": "pronounced",
+            "word": "made"
+          },
+          {
+            "status": "pronounced",
+            "word": "faire"
+          },
+          {
+            "status": "line_end",
+            "word": "chere"
+          }
+        ],
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "hero-3",
-      "text": "And lyved in pees and humylitee."
+      "template": "hero-gest-validated",
+      "text": "And to hem alle he made faire chere."
     },
     {
       "beat": 4,
-      "fillers": {
-        "helper": "Litel John"
-      },
+      "fillers": {},
       "function": "helper",
       "label": "machine reconstruction",
       "ref": "MR.7",
       "scansion": {
         "final_e": [
           {
-            "status": "line_end",
-            "word": "weye"
+            "status": "pronounced",
+            "word": "broghte"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "helper-1",
-      "text": "Than cam Litel John ryding by the weye,"
+      "template": "helper-gest-validated",
+      "text": "His man cam in, and broghte, by the light,"
     },
     {
       "beat": 4,
-      "fillers": {
-        "helper": "Litel John"
-      },
+      "fillers": {},
       "function": "helper",
       "label": "machine reconstruction",
       "ref": "MR.8",
       "scansion": {
         "final_e": [
           {
-            "status": "line_end",
-            "word": "seye"
+            "status": "elided_vowel",
+            "word": "broghte"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "poure"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "helper-1",
-      "text": "And to him spak, and thus he gan to seye:"
+      "template": "helper-gest-validated",
+      "text": "And broghte a gest, a poure and sory knight."
     },
     {
       "beat": 5,
-      "fillers": {
-        "trouble": "a knyght in dette"
-      },
+      "fillers": {},
       "function": "trouble",
       "label": "machine reconstruction",
       "ref": "MR.9",
       "scansion": {
         "final_e": [
           {
-            "status": "elided_vowel",
+            "status": "pronounced",
+            "word": "grete"
+          },
+          {
+            "status": "line_end",
             "word": "dette"
-          },
-          {
-            "status": "line_end",
-            "word": "sore"
-          }
-        ],
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
-        "syllables": 10
-      },
-      "sources": [
-        "analogue:gest-robyn-hode"
-      ],
-      "template": "trouble-2",
-      "text": "A knyght in dette on him fil so sore,"
-    },
-    {
-      "beat": 5,
-      "fillers": {
-        "trouble": "a knyght in dette"
-      },
-      "function": "trouble",
-      "label": "machine reconstruction",
-      "ref": "MR.10",
-      "scansion": {
-        "final_e": [
-          {
-            "status": "elided_h",
-            "word": "lafte"
-          },
-          {
-            "status": "line_end",
-            "word": "namore"
           }
         ],
         "kind": "feminine",
@@ -431,106 +405,19 @@
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "trouble-2",
-      "text": "That of his good ther lafte him nat namore."
+      "template": "trouble-gest-validated",
+      "text": "The knight was fallen in a grete dette,"
     },
     {
-      "beat": 6,
-      "fillers": {
-        "virtue": "trewe"
-      },
-      "function": "speech",
+      "beat": 5,
+      "fillers": {},
+      "function": "trouble",
       "label": "machine reconstruction",
-      "ref": "MR.11",
+      "ref": "MR.10",
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "trewe"
-          },
-          {
-            "status": "pronounced",
-            "word": "drede"
-          }
-        ],
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
-        "syllables": 10
-      },
-      "sources": [
-        "analogue:gest-robyn-hode"
-      ],
-      "template": "speech-1",
-      "text": "\"Be trewe,\" quod he, \"and drede thee noght;"
-    },
-    {
-      "beat": 6,
-      "fillers": {
-        "virtue": "trewe"
-      },
-      "function": "speech",
-      "label": "machine reconstruction",
-      "ref": "MR.12",
-      "scansion": {
-        "final_e": [],
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
-        "syllables": 10
-      },
-      "sources": [
-        "analogue:gest-robyn-hode"
-      ],
-      "template": "speech-1",
-      "text": "God quyteth him that trewely hath wroght.\""
-    },
-    {
-      "beat": 7,
-      "fillers": {
-        "foe": "the sherreve"
-      },
-      "function": "foe",
-      "label": "machine reconstruction",
-      "ref": "MR.13",
-      "scansion": {
-        "final_e": [
-          {
-            "status": "elided_h",
-            "word": "sherreve"
-          },
-          {
-            "status": "line_end",
-            "word": "mette"
-          }
-        ],
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
-        "syllables": 10
-      },
-      "sources": [
-        "analogue:gest-robyn-hode"
-      ],
-      "template": "foe-1",
-      "text": "And on a day the sherreve him mette,"
-    },
-    {
-      "beat": 7,
-      "fillers": {
-        "foe": "the sherreve"
-      },
-      "function": "foe",
-      "label": "machine reconstruction",
-      "ref": "MR.14",
-      "scansion": {
-        "final_e": [
-          {
-            "status": "elided_h",
-            "word": "herte"
-          },
-          {
-            "status": "pronounced",
+            "status": "elided_vowel",
             "word": "hadde"
           },
           {
@@ -538,6 +425,25 @@
             "word": "sette"
           }
         ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "trouble-gest-validated",
+      "text": "And for his lond the abbot hadde it sette."
+    },
+    {
+      "beat": 6,
+      "fillers": {},
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.11",
+      "scansion": {
+        "final_e": [],
         "kind": "masculine",
         "ok": true,
         "reasons": [],
@@ -546,8 +452,79 @@
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "foe-1",
-      "text": "That on his harm his herte hadde sette."
+      "template": "speech-gest-validated",
+      "text": "\"Sir knight,\" quod he, \"my silver shal be sent,"
+    },
+    {
+      "beat": 6,
+      "fillers": {},
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.12",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "paye"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "dette"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "speech-gest-validated",
+      "text": "To paye thy dette, er that thou be went.\""
+    },
+    {
+      "beat": 7,
+      "fillers": {},
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.13",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "foe-gest-validated",
+      "text": "The abbot sat and wayted for the lond;"
+    },
+    {
+      "beat": 7,
+      "fillers": {},
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.14",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "wolde"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gest-robyn-hode"
+      ],
+      "template": "foe-gest-validated",
+      "text": "He wolde han had it fully in his hond."
     },
     {
       "beat": 8,
@@ -558,12 +535,8 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "Fortune"
-          },
-          {
-            "status": "line_end",
-            "word": "whele"
+            "status": "elided_h",
+            "word": "payde"
           }
         ],
         "kind": "masculine",
@@ -574,8 +547,8 @@
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "turn-2",
-      "text": "But Fortune tho turned hir whele,"
+      "template": "turn-gest-validated",
+      "text": "The knight cam eft, and payde him on that day;"
     },
     {
       "beat": 8,
@@ -586,38 +559,36 @@
       "scansion": {
         "final_e": [
           {
-            "status": "line_end",
-            "word": "wele"
+            "status": "elided_vowel",
+            "word": "kepte"
+          },
+          {
+            "status": "elided_h",
+            "word": "wente"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "turn-2",
-      "text": "And chaunged for him al his wo to wele."
+      "template": "turn-gest-validated",
+      "text": "His lond he kepte, and so he wente his way."
     },
     {
       "beat": 9,
-      "fillers": {
-        "reward": "his good"
-      },
+      "fillers": {},
       "function": "reward",
       "label": "machine reconstruction",
       "ref": "MR.17",
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "hadde"
-          },
-          {
-            "status": "line_end",
-            "word": "mede"
+            "status": "elided_vowel",
+            "word": "payde"
           }
         ],
         "kind": "masculine",
@@ -628,60 +599,44 @@
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "reward-3",
-      "text": "And his good he hadde for his mede,"
+      "template": "reward-gest-validated",
+      "text": "The knight him payde agayn, as it was right,"
     },
     {
       "beat": 9,
-      "fillers": {
-        "reward": "his good"
-      },
+      "fillers": {},
       "function": "reward",
       "label": "machine reconstruction",
       "ref": "MR.18",
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "trewe"
-          },
-          {
-            "status": "pronounced",
-            "word": "have"
-          },
-          {
-            "status": "pronounced",
-            "word": "withoute"
-          },
-          {
-            "status": "line_end",
-            "word": "drede"
+            "status": "elided_vowel",
+            "word": "herte"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "reward-3",
-      "text": "As trewe men have, withoute drede."
+      "template": "reward-gest-validated",
+      "text": "And thanked him with al his herte and might."
     },
     {
       "beat": 10,
-      "fillers": {
-        "virtue": "curteys"
-      },
+      "fillers": {},
       "function": "moral",
       "label": "machine reconstruction",
       "ref": "MR.19",
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "tale"
+            "status": "elided_vowel",
+            "word": "curteisye"
           }
         ],
         "kind": "masculine",
@@ -692,19 +647,22 @@
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "moral-1",
-      "text": "Lo, lordinges, by this tale may ye see"
+      "template": "moral-gest-validated",
+      "text": "Lo, lordinges, curteisye is ay ful good,"
     },
     {
       "beat": 10,
-      "fillers": {
-        "virtue": "curteys"
-      },
+      "fillers": {},
       "function": "moral",
       "label": "machine reconstruction",
       "ref": "MR.20",
       "scansion": {
-        "final_e": [],
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "dide"
+          }
+        ],
         "kind": "masculine",
         "ok": true,
         "reasons": [],
@@ -713,8 +671,8 @@
       "sources": [
         "analogue:gest-robyn-hode"
       ],
-      "template": "moral-1",
-      "text": "That curteys folk ben ay in Goddes gree."
+      "template": "moral-gest-validated",
+      "text": "And so it dide, as ye han understood."
     },
     {
       "beat": 11,
@@ -725,24 +683,24 @@
       "scansion": {
         "final_e": [
           {
-            "status": "elided_vowel",
-            "word": "have"
+            "status": "pronounced",
+            "word": "tale"
           },
           {
-            "status": "elided_vowel",
-            "word": "tale"
+            "status": "line_end",
+            "word": "grace"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "chaucer-gp-skeat:GP.101-GP.117"
       ],
-      "template": "close-2",
-      "text": "Now have I told my tale, and I am do;"
+      "template": "close-gest-validated",
+      "text": "Now is my tale doon; God yeve us grace"
     },
     {
       "beat": 11,
@@ -753,24 +711,24 @@
       "scansion": {
         "final_e": [
           {
-            "status": "elided_vowel",
-            "word": "bringe"
+            "status": "pronounced",
+            "word": "come"
           },
           {
-            "status": "pronounced",
-            "word": "alle"
+            "status": "line_end",
+            "word": "place"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "chaucer-gp-skeat:GP.101-GP.117"
       ],
-      "template": "close-2",
-      "text": "God bringe us alle ther as we shul go."
+      "template": "close-gest-validated",
+      "text": "That we may come to his blisful place."
     }
   ],
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
