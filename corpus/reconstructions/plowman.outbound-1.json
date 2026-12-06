@@ -12,7 +12,7 @@
   "order": "ellesmere",
   "made_on": "2026-12-09",
   "generator": "template composer chaucer.compose/1",
-  "composition_sha256": "1fb805c99ec5971b0766779031b03c678e6e11221453d5c33368a982c860f042",
+  "composition_sha256": "502115503c578f87cdf1fd6d73f72bde6baf469408751657deb23aa5739caa8a",
   "evidence": {
     "teller": {
       "key": "plowman",
@@ -561,7 +561,7 @@
     },
     {
       "ref": "MR.14",
-      "text": "They thresshe and dyke, and han no tyme drinke,",
+      "text": "They thresshe, and han no tyme at al to drinke.",
       "label": "machine reconstruction",
       "beat": 7,
       "function": "turn",
@@ -581,12 +581,8 @@
             "status": "elided_vowel"
           },
           {
-            "word": "dyke",
-            "status": "elided_vowel"
-          },
-          {
             "word": "tyme",
-            "status": "pronounced"
+            "status": "elided_vowel"
           },
           {
             "word": "drinke",
@@ -653,7 +649,7 @@
     },
     {
       "ref": "MR.17",
-      "text": "The wey to Trouthe in werk and charitee.\"",
+      "text": "The wey to Trouthe in werk and charitee.",
       "label": "machine reconstruction",
       "beat": 9,
       "function": "moral",
@@ -768,7 +764,7 @@
       },
       "passage": {
         "lines": 20,
-        "sha256": "126a479b125de0fda97ded691368c4e8988c8d017954fdc8fd8dc5c16017f46f"
+        "sha256": "1171a4a49eca79686ed5b4a907827c9d6b6c4ceb03e9a42d6e58d04632c9e408"
       },
       "verbatim_corpus_lines": [],
       "criteria": [
@@ -936,12 +932,12 @@
           "score_definition": "share of -e-relevant tokens whose spelling (with or without final -e) is the one the corpus uses, among tokens for which the corpus has either spelling",
           "measured": {
             "status_counts": {
-              "pronounced": 7,
+              "pronounced": 6,
               "elided_vowel": 9,
               "elided_h": 0,
               "line_end": 12
             },
-            "sounded_e_per_line": 0.95,
+            "sounded_e_per_line": 0.9,
             "consistent_tokens": 34,
             "contrary_tokens": [
               {
@@ -1212,12 +1208,12 @@
         {
           "id": "vocabulary",
           "title": "Vocabulary attestation against the corpus",
-          "score": 0.8786,
+          "score": 0.8793,
           "score_definition": "share of word tokens whose spelling occurs in the corpus",
           "measured": {
-            "tokens": 173,
-            "attested_tokens": 152,
-            "types": 108,
+            "tokens": 174,
+            "attested_tokens": 153,
+            "types": 107,
             "unattested_types": [
               {
                 "form": "droof",
@@ -1303,7 +1299,7 @@
               "11": 0.6
             },
             "total_variation_distance": 0.1326,
-            "words_per_line_mean": 8.65
+            "words_per_line_mean": 8.7
           },
           "corpus_baseline": {
             "syllables": {
@@ -1484,7 +1480,7 @@
               {
                 "ref": "MR.14",
                 "syllables": 11,
-                "pattern": "......./x/x",
+                "pattern": "........./x",
                 "aligned": true,
                 "ok": true,
                 "allowance": "iambic",
@@ -1582,5 +1578,5 @@
     },
     "limits": "The validator checks syllable count and final -e; the stress criterion checks word stress by the transcriber's heuristic, with monosyllables free. A line that passes is metrically countable, not good verse."
   },
-  "file": "# label: machine reconstruction\n# slot: plowman.outbound-1\n# plan: four-tales\n# counting: portraits\n# generator: template composer chaucer.compose/1 (composition data sha256 1fb805c99ec5), 2026-12-09\n# sources: chaucer-gp-skeat:GP.529, analogue:piers-plowman-b, chaucer-gp-skeat:GP.529-GP.541, skeat-1900\n# notice: Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.\n# model: piers-plowman-b (allegorical exemplum); verse form heroic_couplet\n\n# beat 1 prologue [machine reconstruction] after chaucer-gp-skeat:GP.529 = The Plowman is introduced from the portrait (GP.529).\nMR.1\tOur Hoste saugh, fer fro the Miller, ryde\nMR.2\tThe Plowman, and he spak to him that tyde:\n\n# beat 2 opening [machine reconstruction] after analogue:piers-plowman-b = A ploughman in a field full of folk.\nMR.3\tWhilom ther was a feeld of folk ful wyde,\nMR.4\tWher som wroghte, and som stode by the syde;\n\n# beat 3 hero [machine reconstruction] after analogue:piers-plowman-b = He will plough his half-acre before he goes on pilgrimage.\nMR.5\tHalf of my feeld to ere, and al this place,\nMR.6\tEr pilgrim forth I goon to seken grace.\n\n# beat 4 foe [machine reconstruction] after analogue:piers-plowman-b = Wasters sit idle while others work.\nMR.7\tAt pryme Piers to the feeld gan go,\nMR.8\tAnd saugh ther folk ydel, and many mo,\n\n# beat 5 helper [machine reconstruction] after analogue:piers-plowman-b = A knight offers to help with the work.\nMR.9\tA knight cam to the feeld with al his might,\nMR.10\t\"I wol thee helpe to werke, as is right.\"\n\n# beat 6 trouble [machine reconstruction] after analogue:piers-plowman-b = Hunger comes upon the land.\nMR.11\tThan cam greet Hunger on the lond ful sore,\nMR.12\tAnd breed was noon, ne whete, ne no more.\n\n# beat 7 turn [machine reconstruction] after analogue:piers-plowman-b = Hunger drives the wasters to work.\nMR.13\tAnd Hunger droof the folk anon to swinke,\nMR.14\tThey thresshe and dyke, and han no tyme drinke,\n\n# beat 8 reward [machine reconstruction] after analogue:piers-plowman-b = Truth sends the ploughman a pardon.\nMR.15\tThan Trouthe herde of al this thing, and sente\nMR.16\tTo Piers a pardoun, of good entente,\n\n# beat 9 moral [machine reconstruction] after analogue:piers-plowman-b = Honest labour is a way to Truth.\nMR.17\tThe wey to Trouthe in werk and charitee.\"\nMR.18\tNow, lordinges, this is al, as thinketh me:\n\n# beat 10 close [machine reconstruction] after chaucer-gp-skeat:GP.529-GP.541 = The teller ends and hands on to the next tale.\nMR.19\tMy tale is doon; I am a lewed man,\nMR.20\tAnd telle as wel as I, a plowman, can.\n"
+  "file": "# label: machine reconstruction\n# slot: plowman.outbound-1\n# plan: four-tales\n# counting: portraits\n# generator: template composer chaucer.compose/1 (composition data sha256 502115503c57), 2026-12-09\n# sources: chaucer-gp-skeat:GP.529, analogue:piers-plowman-b, chaucer-gp-skeat:GP.529-GP.541, skeat-1900\n# notice: Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.\n# model: piers-plowman-b (allegorical exemplum); verse form heroic_couplet\n\n# beat 1 prologue [machine reconstruction] after chaucer-gp-skeat:GP.529 = The Plowman is introduced from the portrait (GP.529).\nMR.1\tOur Hoste saugh, fer fro the Miller, ryde\nMR.2\tThe Plowman, and he spak to him that tyde:\n\n# beat 2 opening [machine reconstruction] after analogue:piers-plowman-b = A ploughman in a field full of folk.\nMR.3\tWhilom ther was a feeld of folk ful wyde,\nMR.4\tWher som wroghte, and som stode by the syde;\n\n# beat 3 hero [machine reconstruction] after analogue:piers-plowman-b = He will plough his half-acre before he goes on pilgrimage.\nMR.5\tHalf of my feeld to ere, and al this place,\nMR.6\tEr pilgrim forth I goon to seken grace.\n\n# beat 4 foe [machine reconstruction] after analogue:piers-plowman-b = Wasters sit idle while others work.\nMR.7\tAt pryme Piers to the feeld gan go,\nMR.8\tAnd saugh ther folk ydel, and many mo,\n\n# beat 5 helper [machine reconstruction] after analogue:piers-plowman-b = A knight offers to help with the work.\nMR.9\tA knight cam to the feeld with al his might,\nMR.10\t\"I wol thee helpe to werke, as is right.\"\n\n# beat 6 trouble [machine reconstruction] after analogue:piers-plowman-b = Hunger comes upon the land.\nMR.11\tThan cam greet Hunger on the lond ful sore,\nMR.12\tAnd breed was noon, ne whete, ne no more.\n\n# beat 7 turn [machine reconstruction] after analogue:piers-plowman-b = Hunger drives the wasters to work.\nMR.13\tAnd Hunger droof the folk anon to swinke,\nMR.14\tThey thresshe, and han no tyme at al to drinke.\n\n# beat 8 reward [machine reconstruction] after analogue:piers-plowman-b = Truth sends the ploughman a pardon.\nMR.15\tThan Trouthe herde of al this thing, and sente\nMR.16\tTo Piers a pardoun, of good entente,\n\n# beat 9 moral [machine reconstruction] after analogue:piers-plowman-b = Honest labour is a way to Truth.\nMR.17\tThe wey to Trouthe in werk and charitee.\nMR.18\tNow, lordinges, this is al, as thinketh me:\n\n# beat 10 close [machine reconstruction] after chaucer-gp-skeat:GP.529-GP.541 = The teller ends and hands on to the next tale.\nMR.19\tMy tale is doon; I am a lewed man,\nMR.20\tAnd telle as wel as I, a plowman, can.\n"
 }

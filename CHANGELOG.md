@@ -14,12 +14,24 @@ reconstruction.
 
 ### Added
 
+<<<<<<< HEAD
 - Pronunciation (#172): the generated uncovered-line audit now reports the requested `prose`,
   `unglossed_forms`, `missing_rule`, and `no_rule` review buckets explicitly, including zero
   counts, while retaining the detailed conflict breakdown and its cited-or-uncertain policy.
 - Reconstruction composer (#184 review): the short Plowman draft now makes the Plowman begin his
   tale, preserves the half-acre-before-pilgrimage condition, shows Hunger driving the wasters to
   work, and reserves its first-person Plowman close for that teller.
+||||||| 913cff8
+- Reconstruction composer (#184 review): the short Plowman draft now makes the Plowman begin his
+  tale, preserves the half-acre-before-pilgrimage condition, shows Hunger driving the wasters to
+  work, and reserves its first-person Plowman close for that teller.
+=======
+- Reconstruction composer (#184 review, #187 follow-up): the short Plowman draft now makes the
+  Plowman begin his tale, preserves the half-acre-before-pilgrimage condition, shows Hunger
+  driving the wasters to work, and reserves its first-person Plowman close for that teller. Its
+  turn now gives the workers no time **to** drink and ends the beat cleanly, and its moral no
+  longer has an unmatched closing quotation mark.
+>>>>>>> origin/main
 - Reconstruction composer (#170): each fixed, criterion-validated couplet is now written for one analogue or one teller (new `analogue` and `teller` keys in `composition.json`), so the committed Yeoman daily draft follows its own analogue (the Gest of Robyn Hode) and the Plowman sample follows Piers Plowman; a preferred couplet that fails scansion falls back to the ordinary templates. Both committed drafts pass every criterion; slots whose analogue has no validated couplets still use ordinary templates and are scored as before.
 - Graded Miller's course (#171): `chaucer course --text mil` adds 29 printable lessons covering all 746 lines of the Miller's Prologue and Tale, continuing the General Prologue and Knight's Tale courses; the static site links the committed, reproducible course.
 - Miller's course review fixes (#183): glosses appear only where the seed row has a printed citation (unsourced forms are marked as needing verification, in every course); the feminine-ending definition follows the validator's phonological test; a failing line's diagnosis lists all its evidence, and notes when the Iohn/John spelling variant changes the count; rhyme notes show the keys the rhyme index compared; the Iohn consonantal reading is marked a model inference; the contents page names both earlier courses and says when a small cap splits a rhyme pair.
