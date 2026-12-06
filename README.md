@@ -2279,6 +2279,12 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-06 the pronunciation coverage audit (#172) was completed with explicit `prose`,
+`unglossed_forms`, `missing_rule`, and `no_rule` buckets in both generated reports. The committed
+Tales coverage is 16,070 of 19,337 lines (83.10%), up from the issue baseline of 16,044 (82.97%);
+the remaining lines retain their conflict rather than receiving an uncited reading. The full gate
+and a regenerate followed by `chaucer regenerate --check` passed locally on Python 3.11.
+
 On 2026-12-06 the round-6 review fixes for #170 (#184) passed `ruff check .`, `ruff format --check .`, the full suite and `chaucer regenerate`: every Piers Plowman couplet is now scoped to the Plowman (not only the close), so the Persoun's draft takes none of them; a test composes the Persoun slot and asserts it, and a scoreboard test now checks the ranking of the weakest lines on a board that has failing lines.
 
 On 2026-12-05 the review fixes for the short Plowman reconstruction (#184) passed the repository

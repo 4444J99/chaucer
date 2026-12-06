@@ -14,6 +14,9 @@ reconstruction.
 
 ### Added
 
+- Pronunciation (#172): the generated uncovered-line audit now reports the requested `prose`,
+  `unglossed_forms`, `missing_rule`, and `no_rule` review buckets explicitly, including zero
+  counts, while retaining the detailed conflict breakdown and its cited-or-uncertain policy.
 - Reconstruction composer (#184 review): the short Plowman draft now makes the Plowman begin his
   tale, preserves the half-acre-before-pilgrimage condition, shows Hunger driving the wasters to
   work, and reserves its first-person Plowman close for that teller.
