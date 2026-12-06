@@ -367,19 +367,28 @@ def test_a_validated_template_for_an_unknown_analogue_is_refused(tmp_path):
         compose.load_composition(cat, data, path)
 
 
-def test_the_plowman_templates_carry_the_planned_events_and_teller():
-    comp = _inputs()[2]
-    templates = {t.id: t for t in comp.templates}
-    assert "The Plowman, and he spak" in templates["prologue-any-validated"].lines[1]
-    assert "Half of my feeld" in templates["hero-validated"].lines[0]
-    assert "pilgrim" in templates["hero-validated"].lines[1]
-    assert "knight" in templates["helper-validated"].lines[0]
-    assert "helpe to werke" in templates["helper-validated"].lines[1]
-    assert "Hunger on the lond" in templates["trouble-validated"].lines[0]
-    assert "Hunger droof the folk anon to swinke" in templates["turn-validated"].lines[0]
-    assert templates["close-validated"].teller == "Plowman"
-    assert compose._serves(templates["close-validated"], comp.profile(25), "piers-plowman-b")
-    assert not compose._serves(templates["close-validated"], comp.profile(24), "piers-plowman-b")
+def test_the_plowman_draft_uses_its_planned_events_in_beat_order():
+    result = _tale()
+    planned_functions = [beat["function"] for beat in result["tale_plan"]["beats"]]
+    drafted_functions = [line["function"] for line in result["lines"]]
+    assert drafted_functions == [beat for beat in planned_functions for _ in range(2)]
+
+    chosen_templates = [result["lines"][n]["template"] for n in range(0, 20, 2)]
+    assert chosen_templates == [
+        "prologue-any-validated",
+        "opening-validated",
+        "hero-validated",
+        "foe-validated",
+        "helper-validated",
+        "trouble-validated",
+        "turn-validated",
+        "reward-validated",
+        "moral-validated",
+        "close-validated",
+    ]
+    assert result["evidence"]["portrait"]["lines"][0]["text"].startswith(
+        "With him ther was a PLOWMAN"
+    )
 
 
 def test_a_preferred_template_that_fails_scansion_falls_back_to_the_ordinary_ones():
