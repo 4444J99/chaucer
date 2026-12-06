@@ -60,7 +60,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
 | Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 115 units on 108 lines) |
-| Graded reading course through the General Prologue (40 printable lessons: passage with final -e and IPA, new words with glosses, pronunciation and metrical points, self-check questions answered from the data), continued through the Knight's Tale (90 lessons in Skeat's four parts; what the GP course met counts as met) | `chaucer.course`, `corpus/course/`, `corpus/course/knt/` | implemented |
+| Graded reading course through the General Prologue (40 printable lessons: passage with final -e and IPA, new words with glosses, pronunciation and metrical points, self-check questions answered from the data), continued through the Knight's Tale (90 lessons) and the Miller's Prologue and Tale (29 lessons; earlier material counts as met) | `chaucer.course`, `corpus/course/`, `corpus/course/knt/`, `corpus/course/mil/` | implemented |
 | One static site (reader, reading courses, glossary, vocabulary, rhyme index, metrical profiles, pronunciation, sources and analogues, variants, tale orders, reconstructions, status page; cross-linked, offline) and its link checker | `chaucer.site` | implemented (built to `site/`, not committed) |
 | Regenerate every committed artefact in dependency order (reports, triage, report pages, practice sheets, collation, rhyme index, glossary, reader, IPA, vocabulary, metre, forms, course, orders, apparatus, ledger, reconstructions, scoreboard, status), with `--check`; worker instructions | `chaucer.regenerate`, `CLAUDE.md` | implemented (22 steps, 421 files) |
 | Release readiness (`chaucer --version`, changelog, release checklist; a read-only workflow that builds the wheel, sdist and site with its link check and uploads them as workflow artifacts, publishing nothing) | `CHANGELOG.md`, `docs/RELEASING.md`, `.github/workflows/release-bundle.yml` | implemented (0.1.0 not tagged; publishing is an owner decision) |
@@ -179,6 +179,7 @@ chaucer consistency                          # corpus, glossary, rhyme index and
 chaucer consistency --write-unglossed        # rewrite corpus/glossary/unglossed.json first
 chaucer course                               # writes corpus/course/: graded General Prologue lessons
 chaucer course --text knt                    # writes corpus/course/knt/: the Knight's Tale, continuing it
+chaucer course --text mil                    # writes corpus/course/mil/: the Miller's, continuing both
 chaucer regenerate                           # every committed artefact rebuilt in order (--check: list what differs)
 chaucer build-site                           # writes site/: every page in one offline site, links checked
 chaucer check-site site                      # the link check alone, over a built site
@@ -267,7 +268,7 @@ vocabulary list, scansion report, practice sheet and IPA table:
 | `index.html`, `files.html` | Home (sections, and each text in every view); every file in the site | rendered here |
 | `reader/` | The read-aloud reader for the 25 Tales texts, `unglossed.tsv` | `corpus/reader/` |
 | `other/reader/` | The reader for Troilus Book I and the short poems, each stanza named by its form with its rhyme scheme marked from the rhyme index (the printable glossaries in `corpus/other/glossary/` link to it) | rendered here from `corpus/chaucer_tc1_skeat.txt`, `chaucer_short_skeat.txt` |
-| `course/`, `course/knt/` | The graded reading courses through the General Prologue and, continuing it, the Knight's Tale (the home page and the navigation bar link them) | `corpus/course/` |
+| `course/`, `course/knt/`, `course/mil/` | The graded reading courses through the General Prologue, Knight's Tale and Miller's Prologue and Tale (the home page and navigation link them) | `corpus/course/` |
 | `glossary/`, `other/glossary/` | The printable glossaries and `glossary.json`, with an index page | `corpus/glossary/`, `corpus/other/glossary/` |
 | `vocabulary/`, `other/vocabulary/` | The study lists per tale; those of Troilus Book I and the short poems, read after the Tales | `corpus/vocabulary/`, `corpus/other/vocabulary/` |
 | `rhyme/`, `other/rhyme/` | The rhyme indexes | `corpus/rhyme/`, `corpus/other/rhyme/` |
@@ -2147,6 +2148,7 @@ entry per text, with the pass totals of its report.
 | `forms/forms_profile.json`, `forms/index.html`, `forms/report.md` | `chaucer compare-forms`: the metrical profile by work and verse form, each group against the Tales' couplets |
 | `course/index.html`, `course/lesson-01.html` ... `lesson-40.html`, `course/course.json` | `chaucer course`: the graded reading course through the General Prologue, printable |
 | `course/knt/index.html`, `course/knt/lesson-01.html` ... `lesson-90.html`, `course/knt/course.json` | `chaucer course --text knt`: the course continued through the Knight's Tale, printable |
+| `course/mil/index.html`, `course/mil/lesson-01.html` ... `lesson-29.html`, `course/mil/course.json` | `chaucer course --text mil`: the course continued through the Miller's Prologue and Tale, printable |
 
 ## scripts/
 
@@ -2277,6 +2279,7 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+<<<<<<< HEAD
 On 2026-12-05 the review fixes for the short Plowman reconstruction (#184) passed the repository
 gate (`ruff check .`, `ruff format --check .`, and all 1746 tests with `PYTHONPATH=src python3 -m
 pytest -q`) and `PYTHONPATH=src python3 -m chaucer regenerate --check` reported 0 files differing.
@@ -2287,6 +2290,12 @@ that the close serves the Plowman but not the Persoun.
 
 On 2026-12-05 the short reconstruction composer fix (#170, after review) passed `ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`, and `PYTHONPATH=src python3 -m chaucer regenerate --check` after regeneration. The validated couplets are now scoped to the analogue or teller they were written for: the committed 2026-12-01 Yeoman draft (analogue `gest-robyn-hode`) passes 22/22 lines with its own couplets and the Plowman sample (`piers-plowman-b`) passes 20/20 across all six passage criteria. Slots of any other analogue (for example the Second Priest's `handlyng-synne`) have no validated couplets yet and compose from the ordinary templates, so the daily drafts of other dates still score below the full tales. `check-reconstruction` still rejects corpus copies and every line remains labelled a machine reconstruction.
 
+||||||| abee9d9
+=======
+
+On 2026-12-05 the Miller's Prologue and Tale course (#171) passed `ruff check .`, `ruff format --check .` and the full suite (1745 tests) with `PYTHONPATH=src python3 -m pytest -q`. Its 29 lessons cover all 746 lines once, in order, divided at MilT.3187 as in Skeat vol. 4; material introduced by the General Prologue and Knight's Tale courses counts as met. `chaucer regenerate` committed all generated pages, `chaucer regenerate --check` found 0 differing files, and `chaucer build-site` wrote 440 files and checked 8,563 links on 324 pages with 0 problems. The course shows a gloss only where the glossary seed row carries a printed citation: a form whose seed row has no source (385 rows, including `nicholas` and `absolon`) is marked as needing verification and shown with no gloss, in every course. The Iohn/John reading [dʒɔːn] is recorded as a model inference (uncertain), because the cited pages show the spellings and rhymes, not the initial consonant.
+
+>>>>>>> origin/main
 On 2026-12-05 the uncovered pronunciation lines were classified by cause (#172): of the 3,267 Tales
 lines without IPA coverage, 2,552 are `final_e_vs_metre` only, 108 that and a rhyme conflict, 601
 rhyme conflicts only, 6 `no_rule`. 2,595 of the 2,660 final -e conflicts are a sounded -e in a line

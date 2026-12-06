@@ -77,7 +77,7 @@ def test_new_words_are_introduced_once_with_the_glossary_gloss(course: dict) -> 
         assert set(new) == passage - seen
         for w in lesson["words"]["new"]:
             g = seed.get(w["form"])
-            if g is None:
+            if g is None or not g.source:
                 assert w["status"] == glossary_mod.UNVERIFIED and w["gloss"] is None
             else:
                 assert w["gloss"] == g.gloss
@@ -344,7 +344,7 @@ def test_knt_new_words_are_new_across_both_courses(course: dict, knt: dict) -> N
         assert lesson["words"]["known_tokens"] == known
         for w in lesson["words"]["new"]:
             g = seed.get(w["form"])
-            if g is None:
+            if g is None or not g.source:
                 assert w["status"] == glossary_mod.UNVERIFIED and w["gloss"] is None
             else:
                 assert w["gloss"] == g.gloss
@@ -504,7 +504,7 @@ def test_knt_pages_link_both_courses_the_reader_and_each_lesson(knt: dict) -> No
 
 def test_unknown_text_is_refused() -> None:
     with pytest.raises(course_mod.CourseError, match="no course"):
-        course_mod.build(text="mil", root=ROOT)
+        course_mod.build(text="nope", root=ROOT)
 
 
 def test_cli_writes_the_knt_course(tmp_path: Path) -> None:
@@ -521,3 +521,132 @@ def test_cli_knt_json(capsys: pytest.CaptureFixture[str]) -> None:
     data = json.loads(capsys.readouterr().out)
     assert data["text"] == "knt" and data["totals"]["lines"] == 2250
     assert data["continues"][0]["text"] == "gp"
+
+
+# ---------------------------------------------------------------------------
+# The Miller's Prologue and Tale, continuing both earlier courses
+# ---------------------------------------------------------------------------
+
+MIL = course_mod.TEXTS["mil"]
+MIL_CORPUS = ROOT / MIL.corpus
+MIL_COMMITTED = ROOT / MIL.output
+
+
+@pytest.fixture(scope="module")
+def mil() -> dict:
+    return course_mod.build(text="mil", root=ROOT)
+
+
+def test_mil_covers_every_line_and_follows_skeats_divisions(mil: dict) -> None:
+    lines = parse_corpus(MIL_CORPUS.read_bytes(), MIL_CORPUS.stem)
+    refs = [row["ref"] for lesson in mil["lessons"] for row in lesson["lines"]]
+    assert refs == [line.ref for line in lines]
+    assert len(refs) == len(set(refs)) == 746
+    assert mil["parts"] == [
+        {"title": "The Miller's Prologue", "start": "MilP.3109", "end": "MilP.3186"},
+        {"title": "The Miller's Tale", "start": "MilT.3187", "end": "MilT.3854"},
+    ]
+    assert "Skeat" in mil["parts_source"] and "vol. 4" in mil["parts_source"]
+    starts = {lesson["start"] for lesson in mil["lessons"]}
+    assert {"MilP.3109", "MilT.3187"} <= starts
+
+
+def test_mil_continues_gp_and_knt_without_reintroducing_material(
+    course: dict, knt: dict, mil: dict
+) -> None:
+    prior_forms, prior_rules, prior_features = (
+        left | right
+        for left, right in zip(course_mod.met_in(course), course_mod.met_in(knt), strict=True)
+    )
+    mil_forms, mil_rules, mil_features = course_mod.met_in(mil)
+    assert not mil_forms & prior_forms
+    assert not mil_rules & prior_rules
+    assert not mil_features & prior_features
+    assert [row["text"] for row in mil["continues"]] == ["gp", "knt"]
+
+
+def test_mil_course_is_deterministic_and_matches_committed_files(mil: dict) -> None:
+    assert course_mod.render(mil) == course_mod.render(course_mod.build(text="mil", root=ROOT))
+    files = course_mod.render(mil)
+    assert sorted(path.name for path in MIL_COMMITTED.iterdir()) == sorted(files)
+    for name, content in files.items():
+        assert (MIL_COMMITTED / name).read_text("utf-8") == content, name
+
+
+def test_mil_committed_course_matches_a_fresh_build(mil: dict) -> None:
+    files = course_mod.render(mil)
+    assert {path.name for path in MIL_COMMITTED.iterdir()} == set(files)
+    assert all((MIL_COMMITTED / name).read_text("utf-8") == data for name, data in files.items())
+
+
+def test_cli_writes_mil_course(tmp_path: Path) -> None:
+    out = tmp_path / "mil"
+    assert main(["course", "--text", "mil", "-o", str(out)]) == 0
+    assert (out / "course.json").read_bytes() == (MIL_COMMITTED / "course.json").read_bytes()
+
+
+def test_a_gloss_needs_a_printed_citation(mil: dict) -> None:
+    seed = glossary_mod.load_seed()
+    for lesson in mil["lessons"]:
+        for w in lesson["words"]["new"]:
+            g = seed.get(w["form"])
+            if g is None or not g.source:
+                assert w["gloss"] is None and w["status"] == glossary_mod.UNVERIFIED, w["form"]
+    unsourced = {"nicholas", "absolon"}
+    shown = {w["form"]: w for x in mil["lessons"] for w in x["words"]["new"]}
+    assert all(shown[f]["gloss"] is None for f in unsourced & shown.keys())
+    assert mil["totals"]["glossed_forms"] <= sum(1 for g in seed.values() if g.source)
+
+
+def test_cited_only_strips_an_unsourced_gloss() -> None:
+    row = {"status": glossary_mod.SEEDED, "lemma": "x", "pos": "n", "gloss": "y", "source": None}
+    assert course_mod._cited_only(row)["gloss"] is None
+    cited = {**row, "source": "Skeat, p. 1"}
+    assert course_mod._cited_only(cited) is cited
+
+
+def test_feminine_ending_is_defined_by_the_validator_not_a_written_e() -> None:
+    text = course_mod.FEATURES["feminine"]
+    assert "-er" in text and "brother" in text and "kept at the line end" in text
+
+
+def test_a_feminine_line_names_the_count_its_ending_accepts(mil: dict) -> None:
+    lesson = mil["lessons"][3]
+    detail = next(
+        c["detail"] for c in lesson["pronunciation"]["conflicts"] if c["ref"] == "MilT.3196"
+    )
+    assert "10 needed (or 11 with its feminine ending)" in detail
+
+
+def test_a_failing_line_lists_all_its_evidence_and_the_spelling_variant(mil: dict) -> None:
+    by_ref = {f["ref"]: f for x in mil["lessons"] for f in x["metre"]["failing"]}
+    assert len(by_ref["MilP.3173"]["evidence"]) == 2
+    html_ = course_mod.render_lesson(mil, 3)
+    assert (
+        "unsounded; syncopate an unstressed syllable of &#x27;evel&#x27;"
+        in html_.replace("'", "&#x27;")
+        or "evel" in html_
+    )
+    assert by_ref["MilT.3369"]["with_spelling_variants"]["syllables"] == 10
+
+
+def test_rhyme_notes_show_the_keys_the_index_compared(mil: dict) -> None:
+    for x in mil["lessons"]:
+        for note in x["metre"]["rhymes_to_note"]:
+            assert len(note["keys"]) == 2
+    page = course_mod.render_lesson(mil, 17)
+    assert "the rhyme index compared the keys" in page
+
+
+def test_a_repeated_word_names_the_occurrence_asked_about(mil: dict) -> None:
+    ask = [q for x in mil["lessons"] for q in x["questions"] if "MilT.3271" in q["question"]]
+    assert any("*sire*, the one before *so*" in q["question"] for q in ask)
+    answers = [q["answer"] for x in mil["lessons"] for q in x["questions"]]
+    assert all(not a.startswith("Sounded:") for a in answers)
+
+
+def test_the_miller_index_names_both_earlier_courses(mil: dict) -> None:
+    page = course_mod.render_index(mil)
+    assert "the earlier courses" in page
+    assert "1 pronunciation rule and 1 metrical feature first met" in page
+    assert " 1 pronunciation rules" not in page and " 1 metrical features" not in page

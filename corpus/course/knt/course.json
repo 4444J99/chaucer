@@ -48,14 +48,14 @@
   "lessons": 90,
   "lines": 2250,
   "forms": 2875,
-  "glossed_forms": 1037,
+  "glossed_forms": 675,
   "rules_used": 47,
   "rules": 50,
   "questions": 618
  },
  "features": {
   "masculine": "a masculine ending: ten syllables, the line ending on a stressed syllable",
-  "feminine": "a feminine ending: eleven syllables, the last a final -e kept at the line end (Chaucer's -e is sounded there)",
+  "feminine": "a feminine ending: eleven syllables, the last an unstressed weak syllable (the validator's test: a final -e kept at the line end, or an ending such as -er, -es, -en, as in brother)",
   "e_sounded": "a final -e sounded inside the line, as its own syllable",
   "e_elided_vowel": "a final -e elided before a word that begins with a vowel",
   "e_elided_h": "a final -e elided before h in a weak word (he, his, hath, have...) or a French word with a silent h",
@@ -338,20 +338,20 @@
       "count": 2,
       "count_in_text": 48,
       "first_ref": "KnT.860",
-      "status": "seeded",
-      "lemma": "Theseus",
-      "pos": "name",
-      "gloss": "Theseus, Duke of Athens in the Knight's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "emelye",
       "count": 1,
       "count_in_text": 45,
       "first_ref": "KnT.871",
-      "status": "seeded",
-      "lemma": "Emelye",
-      "pos": "name",
-      "gloss": "Emily, the lady in the Knight's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "duk",
@@ -368,50 +368,50 @@
       "count": 1,
       "count_in_text": 18,
       "first_ref": "KnT.874",
-      "status": "seeded",
-      "lemma": "arm",
-      "pos": "n",
-      "gloss": "arms; weapons, armour"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "athenes",
       "count": 3,
       "count_in_text": 16,
       "first_ref": "KnT.861",
-      "status": "seeded",
-      "lemma": "Athenes",
-      "pos": "name",
-      "gloss": "Athens"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "quene",
       "count": 2,
       "count_in_text": 13,
       "first_ref": "KnT.868",
-      "status": "seeded",
-      "lemma": "quene",
-      "pos": "n",
-      "gloss": "queen"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "bataille",
       "count": 1,
       "count_in_text": 11,
       "first_ref": "KnT.879",
-      "status": "seeded",
-      "lemma": "bataille",
-      "pos": "n",
-      "gloss": "battle"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "fully",
       "count": 1,
       "count_in_text": 8,
       "first_ref": "KnT.876",
-      "status": "seeded",
-      "lemma": "fully",
-      "pos": "adv",
-      "gloss": "fully"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "victorie",
@@ -448,20 +448,20 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.870",
-      "status": "seeded",
-      "lemma": "glorie",
-      "pos": "n",
-      "gloss": "glory"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "regne",
       "count": 2,
       "count_in_text": 6,
       "first_ref": "KnT.866",
-      "status": "seeded",
-      "lemma": "regne",
-      "pos": "n",
-      "gloss": "kingdom, reign"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "suster",
@@ -783,27 +783,27 @@
      {
       "ref": "KnT.864",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in riche"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in riche"
      },
      {
       "ref": "KnT.873",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in noble"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in noble"
      },
      {
       "ref": "KnT.879",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in grete, bataille"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in grete, bataille"
      },
      {
       "ref": "KnT.883",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in feste"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in feste"
      },
      {
       "ref": "KnT.886",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have, large"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have, large"
      }
     ]
    },
@@ -942,7 +942,11 @@
        "us",
        "theseus"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ʊs",
+       "ɛus"
+      ]
      },
      {
       "a": "KnT.873",
@@ -951,7 +955,11 @@
        "ryde",
        "bisyde"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "idə",
+       "ɪdə"
+      ]
      }
     ],
     "new_features": []
@@ -965,19 +973,19 @@
     },
     {
      "question": "In KnT.864, is the final -e of *hadde* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *he*); *hadde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *he*); *hadde* has 1 syllable here.",
      "ref": "KnT.864",
      "source": "scansion"
     },
     {
      "question": "In KnT.859, is the final -e of *olde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *stories*); *olde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *stories*); *olde* has 2 syllables here.",
      "ref": "KnT.859",
      "source": "scansion"
     },
     {
-     "question": "What does *theseus* mean (first in this passage at KnT.860)?",
-     "answer": "Theseus (name): Theseus, Duke of Athens in the Knight's Tale.",
+     "question": "What does *duk* mean (first in this passage at KnT.860)?",
+     "answer": "duk (n): duke.",
      "ref": "KnT.860",
      "source": "glossary seed"
     },
@@ -989,7 +997,7 @@
     },
     {
      "question": "Which word rhymes with *us* (KnT.859)? What kind of rhyme is it?",
-     "answer": "*theseus* (KnT.860): the transcription does not make the two words rhyme.",
+     "answer": "*theseus* (KnT.860): the transcription does not make the two words rhyme (the rhyme index compared the keys [ʊs] and [ɛus]).",
      "ref": "KnT.859",
      "source": "rhyme index"
     },
@@ -1179,20 +1187,20 @@
       "count": 1,
       "count_in_text": 11,
       "first_ref": "KnT.896",
-      "status": "seeded",
-      "lemma": "casten",
-      "pos": "v",
-      "gloss": "cast; considered, planned"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "nis",
       "count": 1,
       "count_in_text": 11,
       "first_ref": "KnT.901",
-      "status": "seeded",
-      "lemma": "been",
-      "pos": "v",
-      "gloss": "is not"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "creature",
@@ -1209,10 +1217,10 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.899",
-      "status": "seeded",
-      "lemma": "cloth",
-      "pos": "n",
-      "gloss": "clothes"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "ladies",
@@ -1229,10 +1237,10 @@
       "count": 1,
       "count_in_text": 5,
       "first_ref": "KnT.894",
-      "status": "seeded",
-      "lemma": "whan",
-      "pos": "conj",
-      "gloss": "when"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "wele",
@@ -1454,7 +1462,7 @@
      {
       "ref": "KnT.890",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in felawe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in felawe"
      }
     ]
    },
@@ -1501,20 +1509,20 @@
     },
     {
      "question": "In KnT.890, is the final -e of *telle* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *telle* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *telle* has 1 syllable here.",
      "ref": "KnT.890",
      "source": "scansion"
     },
     {
      "question": "In KnT.890, is the final -e of *felawe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *telle*); *felawe* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *telle*); *felawe* has 3 syllables here.",
      "ref": "KnT.890",
      "source": "scansion"
     },
     {
-     "question": "What does *caste* mean (first in this passage at KnT.896)?",
-     "answer": "casten (v): cast; considered, planned.",
-     "ref": "KnT.896",
+     "question": "What does *creature* mean (first in this passage at KnT.901)?",
+     "answer": "creature (n): creature.",
+     "ref": "KnT.901",
      "source": "glossary seed"
     },
     {
@@ -1731,20 +1739,20 @@
       "count": 1,
       "count_in_text": 59,
       "first_ref": "KnT.921",
-      "status": "seeded",
-      "lemma": "thou",
-      "pos": "pron",
-      "gloss": "thou (you, singular)"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "thy",
       "count": 2,
       "count_in_text": 44,
       "first_ref": "KnT.920",
-      "status": "seeded",
-      "lemma": "thy",
-      "pos": "pron",
-      "gloss": "thy (your, singular)"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "thurgh",
@@ -1781,10 +1789,10 @@
       "count": 2,
       "count_in_text": 12,
       "first_ref": "KnT.918",
-      "status": "seeded",
-      "lemma": "mercy",
-      "pos": "n",
-      "gloss": "mercy"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "fortune",
@@ -2136,12 +2144,12 @@
      {
       "ref": "KnT.913",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in hadde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in hadde"
      },
      {
       "ref": "KnT.919",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      }
     ]
    },
@@ -2212,20 +2220,20 @@
     },
     {
      "question": "In KnT.915, is the final -e of *Fortune* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *hath*); *Fortune* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *hath*); *Fortune* has 2 syllables here.",
      "ref": "KnT.915",
      "source": "scansion"
     },
     {
      "question": "In KnT.912, is the final -e of *alle* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *spak*); *alle* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *spak*); *alle* has 2 syllables here.",
      "ref": "KnT.912",
      "source": "scansion"
     },
     {
-     "question": "What does *thou* mean (first in this passage at KnT.921)?",
-     "answer": "thou (pron): thou (you, singular).",
-     "ref": "KnT.921",
+     "question": "What does *thurgh* mean (first in this passage at KnT.920)?",
+     "answer": "thurgh (prep): through.",
+     "ref": "KnT.920",
      "source": "glossary seed"
     },
     {
@@ -2484,20 +2492,20 @@
       "count": 2,
       "count_in_text": 20,
       "first_ref": "KnT.933",
-      "status": "seeded",
-      "lemma": "Thebes",
-      "pos": "name",
-      "gloss": "Thebes"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "thyn",
       "count": 1,
       "count_in_text": 16,
       "first_ref": "KnT.951",
-      "status": "seeded",
-      "lemma": "thy",
-      "pos": "pron",
-      "gloss": "thy, thine"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "citee",
@@ -2544,10 +2552,10 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.946",
-      "status": "seeded",
-      "lemma": "neither",
-      "pos": "conj",
-      "gloss": "neither"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "courser",
@@ -2594,10 +2602,10 @@
       "count": 1,
       "count_in_text": 4,
       "first_ref": "KnT.947",
-      "status": "seeded",
-      "lemma": "maken",
-      "pos": "v",
-      "gloss": "makes"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "brent",
@@ -2893,12 +2901,12 @@
      {
       "ref": "KnT.942",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in dede"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in dede"
      },
      {
       "ref": "KnT.944",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in alle"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in alle"
      },
      {
       "ref": "KnT.948",
@@ -3007,7 +3015,11 @@
        "thus",
        "capaneus"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ʊs",
+       "ɛus"
+      ]
      },
      {
       "a": "KnT.945",
@@ -3016,7 +3028,11 @@
        "assent",
        "brent"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "assənt",
+       "ɛnt"
+      ]
      }
     ],
     "new_features": []
@@ -3030,13 +3046,13 @@
     },
     {
      "question": "In KnT.931, is the final -e of *wepe* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *wepe* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *wepe* has 1 syllable here.",
      "ref": "KnT.931",
      "source": "scansion"
     },
     {
      "question": "In KnT.931, is the final -e of *wrecche* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *which*); *wrecche* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *which*); *wrecche* has 2 syllables here.",
      "ref": "KnT.931",
      "source": "scansion"
     },
@@ -3054,7 +3070,7 @@
     },
     {
      "question": "Which word rhymes with *thus* (KnT.931)? What kind of rhyme is it?",
-     "answer": "*capaneus* (KnT.932): the transcription does not make the two words rhyme.",
+     "answer": "*capaneus* (KnT.932): the transcription does not make the two words rhyme (the rhyme index compared the keys [ʊs] and [ɛus]).",
      "ref": "KnT.931",
      "source": "rhyme index"
     },
@@ -3276,20 +3292,20 @@
       "count": 1,
       "count_in_text": 25,
       "first_ref": "KnT.975",
-      "status": "seeded",
-      "lemma": "Mars",
-      "pos": "name",
-      "gloss": "Mars, the god of war"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "dwelle",
       "count": 1,
       "count_in_text": 8,
       "first_ref": "KnT.973",
-      "status": "seeded",
-      "lemma": "dwellen",
-      "pos": "v",
-      "gloss": "dwell"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "baner",
@@ -3306,20 +3322,20 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.975",
-      "status": "seeded",
-      "lemma": "statue",
-      "pos": "n",
-      "gloss": "statue"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "anoon",
       "count": 2,
       "count_in_text": 5,
       "first_ref": "KnT.965",
-      "status": "seeded",
-      "lemma": "anon",
-      "pos": "adv",
-      "gloss": "at once, immediately"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "bete",
@@ -3560,7 +3576,7 @@
      {
       "ref": "KnT.974",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in namore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in namore"
      },
      {
       "ref": "KnT.977",
@@ -3621,7 +3637,11 @@
        "bisyde",
        "ryde"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪdə",
+       "idə"
+      ]
      }
     ],
     "new_features": []
@@ -3635,20 +3655,20 @@
     },
     {
      "question": "In KnT.957, is the final -e of *alle* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *up*); *alle* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *up*); *alle* has 1 syllable here.",
      "ref": "KnT.957",
      "source": "scansion"
     },
     {
      "question": "In KnT.959, is the final -e of *trewe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *knight*); *trewe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *knight*); *trewe* has 2 syllables here.",
      "ref": "KnT.959",
      "source": "scansion"
     },
     {
-     "question": "What does *mars* mean (first in this passage at KnT.975)?",
-     "answer": "Mars (name): Mars, the god of war.",
-     "ref": "KnT.975",
+     "question": "What does *entente* mean (first in this passage at KnT.958)?",
+     "answer": "entente (n): intent, purpose.",
+     "ref": "KnT.958",
      "source": "glossary seed"
     },
     {
@@ -3889,10 +3909,10 @@
       "count": 1,
       "count_in_text": 3,
       "first_ref": "KnT.984",
-      "status": "seeded",
-      "lemma": "thinken",
-      "pos": "v",
-      "gloss": "thought"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "brenninge",
@@ -3919,10 +3939,10 @@
       "count": 1,
       "count_in_text": 2,
       "first_ref": "KnT.999",
-      "status": "seeded",
-      "lemma": "doon",
-      "pos": "v",
-      "gloss": "does"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "sparre",
@@ -4053,7 +4073,7 @@
      {
       "ref": "KnT.990",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bothe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bothe"
      }
     ]
    },
@@ -4173,13 +4193,13 @@
     },
     {
      "question": "In KnT.984, is the final -e of *Faire* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *Faire* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *Faire* has 1 syllable here.",
      "ref": "KnT.984",
      "source": "scansion"
     },
     {
      "question": "In KnT.982, is the final -e of *chivalrye* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *the*); *chivalrye* has 4 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *the*); *chivalrye* has 4 syllables here.",
      "ref": "KnT.982",
      "source": "scansion"
     },
@@ -4419,40 +4439,40 @@
       "count": 1,
       "count_in_text": 40,
       "first_ref": "KnT.1014",
-      "status": "seeded",
-      "lemma": "Palamon",
-      "pos": "name",
-      "gloss": "Palamon, a Theban knight in the Knight's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "prisoun",
       "count": 1,
       "count_in_text": 16,
       "first_ref": "KnT.1023",
-      "status": "seeded",
-      "lemma": "prisoun",
-      "pos": "n",
-      "gloss": "prison"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "knightes",
       "count": 1,
       "count_in_text": 11,
       "first_ref": "KnT.1011",
-      "status": "seeded",
-      "lemma": "knight",
-      "pos": "n",
-      "gloss": "knights; knight's"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "arcita",
       "count": 1,
       "count_in_text": 10,
       "first_ref": "KnT.1013",
-      "status": "seeded",
-      "lemma": "Arcite",
-      "pos": "name",
-      "gloss": "Arcite, a Theban knight in the Knight's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "harneys",
@@ -4795,7 +4815,7 @@
      {
       "ref": "KnT.1004",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in dide"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in dide"
      },
      {
       "ref": "KnT.1013",
@@ -4938,7 +4958,11 @@
        "theseus",
        "thus"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛus",
+       "ʊs"
+      ]
      },
      {
       "a": "KnT.1011",
@@ -4947,7 +4971,11 @@
        "by",
        "richely"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "i",
+       "ɪ"
+      ]
      },
      {
       "a": "KnT.1013",
@@ -4956,7 +4984,11 @@
        "oon",
        "palamon"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "on",
+       "ɔn"
+      ]
      },
      {
       "a": "KnT.1015",
@@ -4965,7 +4997,11 @@
        "were",
        "gere"
       ],
-      "kind": "e_dependent"
+      "kind": "e_dependent",
+      "keys": [
+       "ɛr",
+       "ɛrə"
+      ]
      }
     ],
     "new_features": []
@@ -4979,20 +5015,20 @@
     },
     {
      "question": "In KnT.1003, is the final -e of *Stille* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *Stille* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *Stille* has 1 syllable here.",
      "ref": "KnT.1003",
      "source": "scansion"
     },
     {
      "question": "In KnT.1002, is the final -e of *wonne* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *Thebes*); *wonne* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *Thebes*); *wonne* has 2 syllables here.",
      "ref": "KnT.1002",
      "source": "scansion"
     },
     {
-     "question": "What does *palamon* mean (first in this passage at KnT.1014)?",
-     "answer": "Palamon (name): Palamon, a Theban knight in the Knight's Tale.",
-     "ref": "KnT.1014",
+     "question": "What does *harneys* mean (first in this passage at KnT.1006)?",
+     "answer": "harneys (n): armour, equipment.",
+     "ref": "KnT.1006",
      "source": "glossary seed"
     },
     {
@@ -5003,7 +5039,7 @@
     },
     {
      "question": "Which word rhymes with *theseus* (KnT.1001)? What kind of rhyme is it?",
-     "answer": "*thus* (KnT.1002): the transcription does not make the two words rhyme.",
+     "answer": "*thus* (KnT.1002): the transcription does not make the two words rhyme (the rhyme index compared the keys [ɛus] and [ʊs]).",
      "ref": "KnT.1001",
      "source": "rhyme index"
     },
@@ -5241,30 +5277,30 @@
       "count": 1,
       "count_in_text": 59,
       "first_ref": "KnT.1031",
-      "status": "seeded",
-      "lemma": "Arcite",
-      "pos": "name",
-      "gloss": "Arcite, a Theban knight in the Knight's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "palamoun",
       "count": 1,
       "count_in_text": 22,
       "first_ref": "KnT.1031",
-      "status": "seeded",
-      "lemma": "Palamon",
-      "pos": "name",
-      "gloss": "Palamon, a Theban knight in the Knight's Tale"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "ioye",
       "count": 1,
       "count_in_text": 11,
       "first_ref": "KnT.1028",
-      "status": "seeded",
-      "lemma": "ioye",
-      "pos": "n",
-      "gloss": "joy"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "don",
@@ -5555,17 +5591,17 @@
      {
       "ref": "KnT.1032",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in evermore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in evermore"
      },
      {
       "ref": "KnT.1035",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in emelye"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in emelye"
      },
      {
       "ref": "KnT.1036",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in stalke"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in stalke"
      },
      {
       "ref": "KnT.1040",
@@ -5580,7 +5616,7 @@
      {
       "ref": "KnT.1046",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      }
     ]
    },
@@ -5696,7 +5732,11 @@
        "arcite",
        "quyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      }
     ],
     "new_features": []
@@ -5710,20 +5750,20 @@
     },
     {
      "question": "In KnT.1028, is the final -e of *there* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *he*); *there* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *he*); *there* has 1 syllable here.",
      "ref": "KnT.1028",
      "source": "scansion"
     },
     {
      "question": "In KnT.1032, is the final -e of *evermore* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *ther*); *evermore* has 4 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *ther*); *evermore* has 4 syllables here.",
      "ref": "KnT.1032",
      "source": "scansion"
     },
     {
-     "question": "What does *arcite* mean (first in this passage at KnT.1031)?",
-     "answer": "Arcite (name): Arcite, a Theban knight in the Knight's Tale.",
-     "ref": "KnT.1031",
+     "question": "What does *don* mean (first in this passage at KnT.1025)?",
+     "answer": "doon (v): do; done.",
+     "ref": "KnT.1025",
      "source": "glossary seed"
     },
     {
@@ -5740,7 +5780,7 @@
     },
     {
      "question": "KnT.1028 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable.",
+     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable; syncopate an unstressed syllable of 'liveth'.",
      "ref": "KnT.1028",
      "source": "scansion report (failure causes)"
     }
@@ -5988,30 +6028,30 @@
       "count": 1,
       "count_in_text": 9,
       "first_ref": "KnT.1063",
-      "status": "seeded",
-      "lemma": "woful",
-      "pos": "adj",
-      "gloss": "woeful, wretched"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "goth",
       "count": 1,
       "count_in_text": 7,
       "first_ref": "KnT.1071",
-      "status": "seeded",
-      "lemma": "goon",
-      "pos": "v",
-      "gloss": "goes"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "bright",
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.1062",
-      "status": "seeded",
-      "lemma": "bright",
-      "pos": "adj",
-      "gloss": "bright"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "gardin",
@@ -6028,30 +6068,30 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.1064",
-      "status": "seeded",
-      "lemma": "leve",
-      "pos": "n",
-      "gloss": "leave, permission"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "tolde",
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.1059",
-      "status": "seeded",
-      "lemma": "tellen",
-      "pos": "v",
-      "gloss": "told"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "chambre",
       "count": 2,
       "count_in_text": 5,
       "first_ref": "KnT.1065",
-      "status": "seeded",
-      "lemma": "chambre",
-      "pos": "n",
-      "gloss": "chamber, room"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "prisoner",
@@ -6178,10 +6218,10 @@
       "count": 1,
       "count_in_text": 2,
       "first_ref": "KnT.1075",
-      "status": "seeded",
-      "lemma": "window",
-      "pos": "n",
-      "gloss": "window"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "aungel",
@@ -6538,7 +6578,11 @@
        "prisoner",
        "gayler"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔnər",
+       "ailər"
+      ]
      }
     ],
     "new_features": []
@@ -6552,20 +6596,20 @@
     },
     {
      "question": "In KnT.1051, is the final -e of *sonne* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *up*); *sonne* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *up*); *sonne* has 1 syllable here.",
      "ref": "KnT.1051",
      "source": "scansion"
     },
     {
      "question": "In KnT.1056, is the final -e of *grete* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *tour*); *grete* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *tour*); *grete* has 2 syllables here.",
      "ref": "KnT.1056",
      "source": "scansion"
     },
     {
-     "question": "What does *woful* mean (first in this passage at KnT.1063)?",
-     "answer": "woful (adj): woeful, wretched.",
-     "ref": "KnT.1063",
+     "question": "What does *gardin* mean (first in this passage at KnT.1051)?",
+     "answer": "gardin (n): garden.",
+     "ref": "KnT.1051",
      "source": "glossary seed"
     },
     {
@@ -6782,30 +6826,30 @@
       "count": 2,
       "count_in_text": 33,
       "first_ref": "KnT.1081",
-      "status": "seeded",
-      "lemma": "thou",
-      "pos": "pron",
-      "gloss": "thee (you, object)"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "prison",
       "count": 1,
       "count_in_text": 15,
       "first_ref": "KnT.1095",
-      "status": "seeded",
-      "lemma": "prisoun",
-      "pos": "n",
-      "gloss": "prison"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "hast",
       "count": 1,
       "count_in_text": 11,
       "first_ref": "KnT.1094",
-      "status": "seeded",
-      "lemma": "haven",
-      "pos": "v",
-      "gloss": "hast (have, with thou)"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "sworn",
@@ -7084,7 +7128,7 @@
      {
       "ref": "KnT.1084",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      },
      {
       "ref": "KnT.1088",
@@ -7207,7 +7251,11 @@
        "crye",
        "ye"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "iə",
+       "e"
+      ]
      }
     ],
     "new_features": []
@@ -7221,20 +7269,20 @@
     },
     {
      "question": "In KnT.1080, is the final -e of *Arcite* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *anon*); *Arcite* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *anon*); *Arcite* has 2 syllables here.",
      "ref": "KnT.1080",
      "source": "scansion"
     },
     {
      "question": "In KnT.1081, is the final -e of *seyde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *Cosin*); *seyde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *Cosin*); *seyde* has 2 syllables here.",
      "ref": "KnT.1081",
      "source": "scansion"
     },
     {
-     "question": "What does *thee* mean (first in this passage at KnT.1081)?",
-     "answer": "thou (pron): thee (you, object).",
-     "ref": "KnT.1081",
+     "question": "What does *sworn* mean (first in this passage at KnT.1089)?",
+     "answer": "sweren (v): sworn.",
+     "ref": "KnT.1089",
      "source": "glossary seed"
     },
     {
@@ -7451,20 +7499,20 @@
       "count": 2,
       "count_in_text": 20,
       "first_ref": "KnT.1102",
-      "status": "seeded",
-      "lemma": "Venus",
-      "pos": "name",
-      "gloss": "Venus, the goddess of love"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "broght",
       "count": 1,
       "count_in_text": 10,
       "first_ref": "KnT.1111",
-      "status": "seeded",
-      "lemma": "bringen",
-      "pos": "v",
-      "gloss": "brought"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "eterne",
@@ -7511,10 +7559,10 @@
       "count": 1,
       "count_in_text": 5,
       "first_ref": "KnT.1109",
-      "status": "seeded",
-      "lemma": "dyen",
-      "pos": "v",
-      "gloss": "die"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "knees",
@@ -7541,10 +7589,10 @@
       "count": 1,
       "count_in_text": 3,
       "first_ref": "KnT.1122",
-      "status": "seeded",
-      "lemma": "been",
-      "pos": "v",
-      "gloss": "am not"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "compassioun",
@@ -7601,10 +7649,10 @@
       "count": 1,
       "count_in_text": 2,
       "first_ref": "KnT.1104",
-      "status": "seeded",
-      "lemma": "willen",
-      "pos": "v",
-      "gloss": "will"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "espye",
@@ -7725,7 +7773,7 @@
      {
       "ref": "KnT.1106",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bifore, wrecche"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bifore, wrecche"
      },
      {
       "ref": "KnT.1109",
@@ -7740,7 +7788,7 @@
      {
       "ref": "KnT.1122",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in namore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in namore"
      }
     ]
    },
@@ -7835,20 +7883,20 @@
     },
     {
      "question": "In KnT.1110, is the final -e of *linage* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *have*); *linage* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *have*); *linage* has 2 syllables here.",
      "ref": "KnT.1110",
      "source": "scansion"
     },
     {
      "question": "In KnT.1104, is the final -e of *seyde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *Venus*); *seyde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *Venus*); *seyde* has 2 syllables here.",
      "ref": "KnT.1104",
      "source": "scansion"
     },
     {
-     "question": "What does *venus* mean (first in this passage at KnT.1102)?",
-     "answer": "Venus (name): Venus, the goddess of love.",
-     "ref": "KnT.1102",
+     "question": "What does *eterne* mean (first in this passage at KnT.1109)?",
+     "answer": "eterne (adj): eternal.",
+     "ref": "KnT.1109",
      "source": "glossary seed"
     },
     {
@@ -8065,10 +8113,10 @@
       "count": 1,
       "count_in_text": 9,
       "first_ref": "KnT.1133",
-      "status": "seeded",
-      "lemma": "peyne",
-      "pos": "n",
-      "gloss": "pain, suffering; effort"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "serve",
@@ -8095,10 +8143,10 @@
       "count": 1,
       "count_in_text": 5,
       "first_ref": "KnT.1140",
-      "status": "seeded",
-      "lemma": "witen",
-      "pos": "v",
-      "gloss": "know(s)"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "nay",
@@ -8346,17 +8394,17 @@
      {
       "ref": "KnT.1127",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in yvele"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in yvele"
      },
      {
       "ref": "KnT.1135",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      },
      {
       "ref": "KnT.1143",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      }
     ]
    },
@@ -8451,20 +8499,20 @@
     },
     {
      "question": "In KnT.1126, is the final -e of *Arcite* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *Arcite* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *Arcite* has 2 syllables here.",
      "ref": "KnT.1126",
      "source": "scansion"
     },
     {
      "question": "In KnT.1127, is the final -e of *yvele* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *pleye*); *yvele* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *pleye*); *yvele* has 3 syllables here.",
      "ref": "KnT.1127",
      "source": "scansion"
     },
     {
-     "question": "What does *peyne* mean (first in this passage at KnT.1133)?",
-     "answer": "peyne (n): pain, suffering; effort.",
-     "ref": "KnT.1133",
+     "question": "What does *serve* mean (first in this passage at KnT.1143)?",
+     "answer": "serven (v): serve.",
+     "ref": "KnT.1143",
      "source": "glossary seed"
     },
     {
@@ -8665,20 +8713,20 @@
       "count": 2,
       "count_in_text": 9,
       "first_ref": "KnT.1145",
-      "status": "seeded",
-      "lemma": "shal",
-      "pos": "v",
-      "gloss": "shalt (shall, with thou)"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "dar",
       "count": 1,
       "count_in_text": 4,
       "first_ref": "KnT.1151",
-      "status": "seeded",
-      "lemma": "durren",
-      "pos": "v",
-      "gloss": "dare"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "bounden",
@@ -8972,7 +9020,11 @@
        "i",
        "utterly"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "i",
+       "ɪ"
+      ]
      }
     ],
     "new_features": []
@@ -8986,20 +9038,20 @@
     },
     {
      "question": "In KnT.1159, is the final -e of *love* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *as*); *love* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *as*); *love* has 1 syllable here.",
      "ref": "KnT.1159",
      "source": "scansion"
     },
     {
      "question": "In KnT.1145, is the final -e of *Arcite* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *thou*); *Arcite* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *thou*); *Arcite* has 3 syllables here.",
      "ref": "KnT.1145",
      "source": "scansion"
     },
     {
-     "question": "What does *shalt* mean (first in this passage at KnT.1145)?",
-     "answer": "shal (v): shalt (shall, with thou).",
-     "ref": "KnT.1145",
+     "question": "What does *clerkes* mean (first in this passage at KnT.1163)?",
+     "answer": "clerk (n): clerks, scholars.",
+     "ref": "KnT.1163",
      "source": "glossary seed"
     },
     {
@@ -9216,10 +9268,10 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.1178",
-      "status": "seeded",
-      "lemma": "part",
-      "pos": "n",
-      "gloss": "part"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "kinges",
@@ -9574,7 +9626,11 @@
        "i",
        "verraily"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "i",
+       "ɪ"
+      ]
      }
     ],
     "new_features": []
@@ -9588,20 +9644,20 @@
     },
     {
      "question": "In KnT.1165, is the final -e of *Love* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *is*); *Love* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *is*); *Love* has 1 syllable here.",
      "ref": "KnT.1165",
      "source": "scansion"
     },
     {
      "question": "In KnT.1165, is the final -e of *lawe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *by*); *lawe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *by*); *lawe* has 2 syllables here.",
      "ref": "KnT.1165",
      "source": "scansion"
     },
     {
-     "question": "What does *part* mean (first in this passage at KnT.1178)?",
-     "answer": "part (n): part.",
-     "ref": "KnT.1178",
+     "question": "What does *kinges* mean (first in this passage at KnT.1181)?",
+     "answer": "king (n): kings; king's.",
+     "ref": "KnT.1181",
      "source": "glossary seed"
     },
     {
@@ -9828,10 +9884,10 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.1189",
-      "status": "seeded",
-      "lemma": "the effect",
-      "pos": "n",
-      "gloss": "the substance, the gist"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "preyere",
@@ -9858,10 +9914,10 @@
       "count": 1,
       "count_in_text": 4,
       "first_ref": "KnT.1195",
-      "status": "seeded",
-      "lemma": "wont",
-      "pos": "adj",
-      "gloss": "accustomed"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "requeste",
@@ -10016,12 +10072,12 @@
      {
       "ref": "KnT.1194",
       "kind": "final_e_vs_metre",
-      "detail": "15 syllables, 10 needed: sounded -e in come, felawe"
+      "detail": "15 syllables, 10 needed (or 11 with its feminine ending): sounded -e in come, felawe"
      },
      {
       "ref": "KnT.1200",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in felawe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in felawe"
      }
     ]
    },
@@ -10124,7 +10180,11 @@
        "lyte",
        "visyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "itə",
+       "ɪtə"
+      ]
      },
      {
       "a": "KnT.1201",
@@ -10133,7 +10193,11 @@
        "wryte",
        "arcite"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "itə",
+       "ɪtə"
+      ]
      }
     ],
     "new_features": []
@@ -10147,13 +10211,13 @@
     },
     {
      "question": "In KnT.1187, is the final -e of *bitwixe* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *hem*); *bitwixe* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *hem*); *bitwixe* has 2 syllables here.",
      "ref": "KnT.1187",
      "source": "scansion"
     },
     {
      "question": "In KnT.1188, is the final -e of *hadde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *leyser*); *hadde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *leyser*); *hadde* has 2 syllables here.",
      "ref": "KnT.1188",
      "source": "scansion"
     },
@@ -10377,10 +10441,10 @@
       "count": 2,
       "count_in_text": 21,
       "first_ref": "KnT.1223",
-      "status": "seeded",
-      "lemma": "allas",
-      "pos": "interj",
-      "gloss": "alas"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "sleen",
@@ -10665,7 +10729,7 @@
      {
       "ref": "KnT.1211",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in arcite"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in arcite"
      },
      {
       "ref": "KnT.1213",
@@ -10771,7 +10835,11 @@
        "theseus",
        "thus"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛus",
+       "ʊs"
+      ]
      },
      {
       "a": "KnT.1219",
@@ -10780,7 +10848,11 @@
        "arcite",
        "smyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      }
     ],
     "new_features": []
@@ -10794,20 +10866,20 @@
     },
     {
      "question": "In KnT.1215, is the final -e of *lese* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *lese* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *lese* has 1 syllable here.",
      "ref": "KnT.1215",
      "source": "scansion"
     },
     {
      "question": "In KnT.1211, is the final -e of *Arcite* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *were*); *Arcite* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *were*); *Arcite* has 3 syllables here.",
      "ref": "KnT.1211",
      "source": "scansion"
     },
     {
-     "question": "What does *allas* mean (first in this passage at KnT.1223)?",
-     "answer": "allas (interj): alas.",
-     "ref": "KnT.1223",
+     "question": "What does *sleen* mean (first in this passage at KnT.1222)?",
+     "answer": "sleen (v): slay.",
+     "ref": "KnT.1222",
      "source": "glossary seed"
     },
     {
@@ -11050,20 +11122,20 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.1243",
-      "status": "seeded",
-      "lemma": "desyr",
-      "pos": "n",
-      "gloss": "desire"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "mayst",
       "count": 1,
       "count_in_text": 5,
       "first_ref": "KnT.1243",
-      "status": "seeded",
-      "lemma": "mowen",
-      "pos": "v",
-      "gloss": "mayest, canst"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "only",
@@ -11377,7 +11449,7 @@
      {
       "ref": "KnT.1232",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in grace"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in grace"
      },
      {
       "ref": "KnT.1241",
@@ -11454,7 +11526,11 @@
        "able",
        "chaungeable"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ablə",
+       "ɛblə"
+      ]
      },
      {
       "a": "KnT.1251",
@@ -11463,7 +11539,11 @@
        "commune",
        "fortune"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ynə",
+       "ʊnə"
+      ]
      }
     ],
     "new_features": []
@@ -11477,13 +11557,13 @@
     },
     {
      "question": "In KnT.1231, is the final -e of *sighte* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *sighte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *sighte* has 1 syllable here.",
      "ref": "KnT.1231",
      "source": "scansion"
     },
     {
      "question": "In KnT.1232, is the final -e of *grace* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *may*); *grace* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *may*); *grace* has 2 syllables here.",
      "ref": "KnT.1232",
      "source": "scansion"
     },
@@ -11763,10 +11843,10 @@
       "count": 3,
       "count_in_text": 3,
       "first_ref": "KnT.1261",
-      "status": "seeded",
-      "lemma": "drinken",
-      "pos": "v",
-      "gloss": "drunk"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "harmes",
@@ -11994,7 +12074,7 @@
      {
       "ref": "KnT.1259",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in infinite"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in infinite"
      }
     ]
    },
@@ -12073,7 +12153,11 @@
        "trewely",
        "i"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪ",
+       "i"
+      ]
      }
     ],
     "new_features": []
@@ -12087,13 +12171,13 @@
     },
     {
      "question": "In KnT.1256, is the final -e of *cause* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *is*); *cause* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *is*); *cause* has 1 syllable here.",
      "ref": "KnT.1256",
      "source": "scansion"
     },
     {
      "question": "In KnT.1259, is the final -e of *Infinite* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *harmes*); *Infinite* has 4 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *harmes*); *Infinite* has 4 syllables here.",
      "ref": "KnT.1259",
      "source": "scansion"
     },
@@ -12333,10 +12417,10 @@
       "count": 1,
       "count_in_text": 10,
       "first_ref": "KnT.1302",
-      "status": "seeded",
-      "lemma": "cold",
-      "pos": "adj",
-      "gloss": "cold"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "mot",
@@ -12353,20 +12437,20 @@
       "count": 1,
       "count_in_text": 8,
       "first_ref": "KnT.1280",
-      "status": "seeded",
-      "lemma": "teer",
-      "pos": "n",
-      "gloss": "tears"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "ielousye",
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.1299",
-      "status": "seeded",
-      "lemma": "ialousye",
-      "pos": "n",
-      "gloss": "jealousy"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "biholde",
@@ -12665,12 +12749,12 @@
      {
       "ref": "KnT.1280",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bittre, salte"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bittre, salte"
      },
      {
       "ref": "KnT.1286",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in alle"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in alle"
      },
      {
       "ref": "KnT.1287",
@@ -12685,7 +12769,7 @@
      {
       "ref": "KnT.1294",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in more, sterve"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in more, sterve"
      },
      {
       "ref": "KnT.1297",
@@ -12806,7 +12890,11 @@
        "also",
        "wo"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      }
     ],
     "new_features": []
@@ -12820,20 +12908,20 @@
     },
     {
      "question": "In KnT.1287, is the final -e of *make* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *a*); *make* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *a*); *make* has 1 syllable here.",
      "ref": "KnT.1287",
      "source": "scansion"
     },
     {
      "question": "In KnT.1279, is the final -e of *pure* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *fettres*); *pure* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *fettres*); *pure* has 2 syllables here.",
      "ref": "KnT.1279",
      "source": "scansion"
     },
     {
-     "question": "What does *colde* mean (first in this passage at KnT.1302)?",
-     "answer": "cold (adj): cold.",
-     "ref": "KnT.1302",
+     "question": "What does *mot* mean (first in this passage at KnT.1290)?",
+     "answer": "moten (v): must; may.",
+     "ref": "KnT.1290",
      "source": "glossary seed"
     },
     {
@@ -13060,20 +13148,20 @@
       "count": 1,
       "count_in_text": 7,
       "first_ref": "KnT.1307",
-      "status": "seeded",
-      "lemma": "holden",
-      "pos": "v",
-      "gloss": "hold"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "care",
       "count": 1,
       "count_in_text": 5,
       "first_ref": "KnT.1321",
-      "status": "seeded",
-      "lemma": "care",
-      "pos": "n",
-      "gloss": "care, sorrow"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "cruel",
@@ -13333,7 +13421,7 @@
      {
       "ref": "KnT.1317",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sake"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in sake"
      },
      {
       "ref": "KnT.1322",
@@ -13445,13 +13533,13 @@
     },
     {
      "question": "In KnT.1303, is the final -e of *seyde* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *he*); *seyde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *he*); *seyde* has 1 syllable here.",
      "ref": "KnT.1303",
      "source": "scansion"
     },
     {
      "question": "In KnT.1306, is the final -e of *eterne* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *graunt*); *eterne* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *graunt*); *eterne* has 3 syllables here.",
      "ref": "KnT.1306",
      "source": "scansion"
     },
@@ -13739,10 +13827,10 @@
       "count": 1,
       "count_in_text": 10,
       "first_ref": "KnT.1338",
-      "status": "seeded",
-      "lemma": "strong",
-      "pos": "adj",
-      "gloss": "strong"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "fere",
@@ -14020,7 +14108,7 @@
      {
       "ref": "KnT.1338",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in double, wyse"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in double, wyse"
      },
      {
       "ref": "KnT.1339",
@@ -14151,7 +14239,11 @@
        "arcite",
        "lyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      },
      {
       "a": "KnT.1339",
@@ -14160,7 +14252,11 @@
        "prisoner",
        "mester"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔnər",
+       "ɛstər"
+      ]
      }
     ],
     "new_features": []
@@ -14174,20 +14270,20 @@
     },
     {
      "question": "In KnT.1327, is the final -e of *large* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *large* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *large* has 1 syllable here.",
      "ref": "KnT.1327",
      "source": "scansion"
     },
     {
      "question": "In KnT.1326, is the final -e of *trewe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *man*); *trewe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *man*); *trewe* has 2 syllables here.",
      "ref": "KnT.1326",
      "source": "scansion"
     },
     {
-     "question": "What does *stronge* mean (first in this passage at KnT.1338)?",
-     "answer": "strong (adj): strong.",
-     "ref": "KnT.1338",
+     "question": "What does *fere* mean (first in this passage at KnT.1333)?",
+     "answer": "fere: fear; company (y-fere, in-fere: together).",
+     "ref": "KnT.1333",
      "source": "glossary seed"
     },
     {
@@ -14684,7 +14780,7 @@
      {
       "ref": "KnT.1372",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in gere"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in gere"
      }
     ]
    },
@@ -14763,7 +14859,11 @@
        "instrument",
        "stent"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ymənt",
+       "ɛnt"
+      ]
      }
     ],
     "new_features": []
@@ -14777,13 +14877,13 @@
     },
     {
      "question": "In KnT.1356, is the final -e of *ofte* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *a*); *ofte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *a*); *ofte* has 1 syllable here.",
      "ref": "KnT.1356",
      "source": "scansion"
     },
     {
      "question": "In KnT.1355, is the final -e of *Arcite* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *to*); *Arcite* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *to*); *Arcite* has 3 syllables here.",
      "ref": "KnT.1355",
      "source": "scansion"
     },
@@ -15216,12 +15316,12 @@
      {
       "ref": "KnT.1379",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in lovere"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in lovere"
      },
      {
       "ref": "KnT.1385",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in thoughte"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in thoughte"
      }
     ]
    },
@@ -15337,7 +15437,11 @@
        "arcite",
        "endyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      }
     ],
     "new_features": []
@@ -15351,13 +15455,13 @@
     },
     {
      "question": "In KnT.1380, is the final -e of *sholde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *I*); *sholde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *I*); *sholde* has 1 syllable here.",
      "ref": "KnT.1380",
      "source": "scansion"
     },
     {
      "question": "In KnT.1378, is the final -e of *Bothe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *habit*); *Bothe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *habit*); *Bothe* has 2 syllables here.",
      "ref": "KnT.1378",
      "source": "scansion"
     },
@@ -15645,10 +15749,10 @@
       "count": 1,
       "count_in_text": 9,
       "first_ref": "KnT.1422",
-      "status": "seeded",
+      "status": "needs verification",
       "lemma": null,
       "pos": null,
-      "gloss": "bear, carry; bear (the animal); bier"
+      "gloss": null
      },
      {
       "form": "serveth",
@@ -15932,7 +16036,7 @@
      {
       "ref": "KnT.1404",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in maladye"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in maladye"
      },
      {
       "ref": "KnT.1409",
@@ -15952,7 +16056,7 @@
      {
       "ref": "KnT.1416",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in drawe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in drawe"
      },
      {
       "ref": "KnT.1417",
@@ -15967,7 +16071,7 @@
      {
       "ref": "KnT.1427",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in emelye"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in emelye"
      }
     ]
    },
@@ -16094,7 +16198,11 @@
        "disfigured",
        "endured"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ʊrəd",
+       "yrəd"
+      ]
      },
      {
       "a": "KnT.1409",
@@ -16103,7 +16211,11 @@
        "laborer",
        "squyer"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔrər",
+       "iər"
+      ]
      },
      {
       "a": "KnT.1415",
@@ -16112,7 +16224,11 @@
        "servyse",
        "devyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪzə",
+       "izə"
+      ]
      },
      {
       "a": "KnT.1425",
@@ -16121,7 +16237,11 @@
        "devyse",
        "servyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "izə",
+       "ɪzə"
+      ]
      }
     ],
     "new_features": []
@@ -16135,20 +16255,20 @@
     },
     {
      "question": "In KnT.1399, is the final -e of *caughte* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *a*); *caughte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *a*); *caughte* has 1 syllable here.",
      "ref": "KnT.1399",
      "source": "scansion"
     },
     {
      "question": "In KnT.1403, is the final -e of *face* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *was*); *face* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *was*); *face* has 2 syllables here.",
      "ref": "KnT.1403",
      "source": "scansion"
     },
     {
-     "question": "What does *bere* mean (first in this passage at KnT.1422)?",
-     "answer": "bere: bear, carry; bear (the animal); bier.",
-     "ref": "KnT.1422",
+     "question": "What does *gate* mean (first in this passage at KnT.1415)?",
+     "answer": "gate (n): gate.",
+     "ref": "KnT.1415",
      "source": "glossary seed"
     },
     {
@@ -16459,10 +16579,10 @@
       "count": 1,
       "count_in_text": 2,
       "first_ref": "KnT.1456",
-      "status": "seeded",
-      "lemma": "goon",
-      "pos": "v",
-      "gloss": "goes"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "ladde",
@@ -16833,7 +16953,11 @@
        "neer",
        "squyer"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "er",
+       "iər"
+      ]
      },
      {
       "a": "KnT.1449",
@@ -16842,7 +16966,11 @@
        "arcite",
        "lyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      },
      {
       "a": "KnT.1457",
@@ -16851,7 +16979,11 @@
        "prisoner",
        "yeer"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔnər",
+       "er"
+      ]
      }
     ],
     "new_features": []
@@ -16865,13 +16997,13 @@
     },
     {
      "question": "In KnT.1434, is the final -e of *wolde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *enhauncen*); *wolde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *enhauncen*); *wolde* has 1 syllable here.",
      "ref": "KnT.1434",
      "source": "scansion"
     },
     {
      "question": "In KnT.1438, is the final -e of *goode* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *tonge*); *goode* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *tonge*); *goode* has 2 syllables here.",
      "ref": "KnT.1438",
      "source": "scansion"
     },
@@ -17127,10 +17259,10 @@
       "count": 2,
       "count_in_text": 9,
       "first_ref": "KnT.1478",
-      "status": "seeded",
-      "lemma": "grove",
-      "pos": "n",
-      "gloss": "grove"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "thridde",
@@ -17457,7 +17589,11 @@
        "proprely",
        "i"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪ",
+       "i"
+      ]
      }
     ],
     "new_features": []
@@ -17471,20 +17607,20 @@
     },
     {
      "question": "In KnT.1459, is the final -e of *ryme* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *ryme* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *ryme* has 1 syllable here.",
      "ref": "KnT.1459",
      "source": "scansion"
     },
     {
      "question": "In KnT.1459, is the final -e of *coude* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *ryme*); *coude* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *ryme*); *coude* has 2 syllables here.",
      "ref": "KnT.1459",
      "source": "scansion"
     },
     {
-     "question": "What does *grove* mean (first in this passage at KnT.1478)?",
-     "answer": "grove (n): grove.",
-     "ref": "KnT.1478",
+     "question": "What does *thridde* mean (first in this passage at KnT.1463)?",
+     "answer": "thridde (num): third.",
+     "ref": "KnT.1463",
      "source": "glossary seed"
     },
     {
@@ -17495,7 +17631,7 @@
     },
     {
      "question": "Which word rhymes with *proprely* (KnT.1459)? What kind of rhyme is it?",
-     "answer": "*i* (KnT.1460): the transcription does not make the two words rhyme.",
+     "answer": "*i* (KnT.1460): the transcription does not make the two words rhyme (the rhyme index compared the keys [ɪ] and [i]).",
      "ref": "KnT.1459",
      "source": "rhyme index"
     },
@@ -18068,7 +18204,7 @@
      {
       "ref": "KnT.1489",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in wiste"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in wiste"
      },
      {
       "ref": "KnT.1497",
@@ -18227,13 +18363,13 @@
     },
     {
      "question": "In KnT.1485, is the final -e of *lese* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *lese* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *lese* has 1 syllable here.",
      "ref": "KnT.1485",
      "source": "scansion"
     },
     {
      "question": "In KnT.1485, is the final -e of *wolde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *lese*); *wolde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *lese*); *wolde* has 2 syllables here.",
      "ref": "KnT.1485",
      "source": "scansion"
     },
@@ -18489,20 +18625,20 @@
       "count": 1,
       "count_in_text": 6,
       "first_ref": "KnT.1537",
-      "status": "seeded",
-      "lemma": "herte",
-      "pos": "n",
-      "gloss": "hearts"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "queynte",
       "count": 1,
       "count_in_text": 4,
       "first_ref": "KnT.1531",
-      "status": "seeded",
-      "lemma": "queynte",
-      "pos": "adj",
-      "gloss": "strange, curious; clever"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "bush",
@@ -18823,7 +18959,7 @@
      {
       "ref": "KnT.1514",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in grove"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in grove"
      },
      {
       "ref": "KnT.1516",
@@ -18833,12 +18969,12 @@
      {
       "ref": "KnT.1520",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.1531",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in queynte"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in queynte"
      }
     ]
    },
@@ -18941,7 +19077,11 @@
        "arcite",
        "lyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      }
     ],
     "new_features": []
@@ -18955,20 +19095,20 @@
     },
     {
      "question": "In KnT.1517, is the final -e of *mighte* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *him*); *mighte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *him*); *mighte* has 1 syllable here.",
      "ref": "KnT.1517",
      "source": "scansion"
     },
     {
      "question": "In KnT.1514, is the final -e of *grove* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *ful*); *grove* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *ful*); *grove* has 2 syllables here.",
      "ref": "KnT.1514",
      "source": "scansion"
     },
     {
-     "question": "What does *hertes* mean (first in this passage at KnT.1537)?",
-     "answer": "herte (n): hearts.",
-     "ref": "KnT.1537",
+     "question": "What does *gon* mean (first in this passage at KnT.1521)?",
+     "answer": "gon (v): go; gone.",
+     "ref": "KnT.1521",
      "source": "glossary seed"
     },
     {
@@ -19568,17 +19708,17 @@
      {
       "ref": "KnT.1555",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in more"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in more"
      },
      {
       "ref": "KnT.1556",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in biknowe, owne"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in biknowe, owne"
      },
      {
       "ref": "KnT.1558",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in philostrate"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in philostrate"
      },
      {
       "ref": "KnT.1559",
@@ -19588,7 +19728,7 @@
      {
       "ref": "KnT.1565",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in trewe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in trewe"
      }
     ]
    },
@@ -19703,7 +19843,11 @@
        "arcite",
        "myte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      }
     ],
     "new_features": []
@@ -19717,13 +19861,13 @@
     },
     {
      "question": "In KnT.1539, is the final -e of *Selde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *is*); *Selde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *is*); *Selde* has 1 syllable here.",
      "ref": "KnT.1539",
      "source": "scansion"
     },
     {
      "question": "In KnT.1547, is the final -e of *firste* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *man*); *firste* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *man*); *firste* has 2 syllables here.",
      "ref": "KnT.1547",
      "source": "scansion"
     },
@@ -20247,12 +20391,12 @@
      {
       "ref": "KnT.1571",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in coude"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in coude"
      },
      {
       "ref": "KnT.1574",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in thoughte"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in thoughte"
      },
      {
       "ref": "KnT.1584",
@@ -20272,7 +20416,7 @@
      {
       "ref": "KnT.1588",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      },
      {
       "ref": "KnT.1589",
@@ -20385,7 +20529,11 @@
        "theseus",
        "thus"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛus",
+       "ʊs"
+      ]
      },
      {
       "a": "KnT.1589",
@@ -20394,7 +20542,11 @@
        "namo",
        "fo"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      }
     ],
     "new_features": []
@@ -20408,13 +20560,13 @@
     },
     {
      "question": "In KnT.1570, is the final -e of *sette* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *I*); *sette* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *I*); *sette* has 1 syllable here.",
      "ref": "KnT.1570",
      "source": "scansion"
     },
     {
      "question": "In KnT.1568, is the final -e of *cause* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *wherfor*); *cause* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *wherfor*); *cause* has 2 syllables here.",
      "ref": "KnT.1568",
      "source": "scansion"
     },
@@ -20670,10 +20822,10 @@
       "count": 1,
       "count_in_text": 13,
       "first_ref": "KnT.1599",
-      "status": "seeded",
-      "lemma": "above",
-      "pos": "prep",
-      "gloss": "above"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "leoun",
@@ -20690,10 +20842,10 @@
       "count": 1,
       "count_in_text": 5,
       "first_ref": "KnT.1606",
-      "status": "seeded",
-      "lemma": "fool",
-      "pos": "n",
-      "gloss": "fool"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "darreyne",
@@ -20962,7 +21114,7 @@
      {
       "ref": "KnT.1602",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in grove"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in grove"
      },
      {
       "ref": "KnT.1604",
@@ -20987,7 +21139,7 @@
      {
       "ref": "KnT.1610",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in have, trouthe"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have, trouthe"
      },
      {
       "ref": "KnT.1614",
@@ -20997,7 +21149,7 @@
      {
       "ref": "KnT.1618",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in wode"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in wode"
      },
      {
       "ref": "KnT.1619",
@@ -21171,20 +21323,20 @@
     },
     {
      "question": "In KnT.1597, is the final -e of *hadde* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *hadde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *hadde* has 1 syllable here.",
      "ref": "KnT.1597",
      "source": "scansion"
     },
     {
      "question": "In KnT.1596, is the final -e of *Arcitë* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *with*); *Arcitë* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *with*); *Arcitë* has 3 syllables here.",
      "ref": "KnT.1596",
      "source": "scansion"
     },
     {
-     "question": "What does *above* mean (first in this passage at KnT.1599)?",
-     "answer": "above (prep): above.",
-     "ref": "KnT.1599",
+     "question": "What does *leoun* mean (first in this passage at KnT.1598)?",
+     "answer": "leoun (n): lion.",
+     "ref": "KnT.1598",
      "source": "glossary seed"
     },
     {
@@ -21569,10 +21721,10 @@
       "count": 1,
       "count_in_text": 2,
       "first_ref": "KnT.1624",
-      "status": "seeded",
-      "lemma": "willen",
-      "pos": "v",
-      "gloss": "wilt (will, with thou)"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "borwe",
@@ -21779,17 +21931,17 @@
      {
       "ref": "KnT.1626",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in have"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.1631",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bothe, mete"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bothe, mete"
      },
      {
       "ref": "KnT.1641",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in come"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in come"
      }
     ]
    },
@@ -21907,7 +22059,11 @@
        "enemy",
        "i"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪ",
+       "i"
+      ]
      }
     ],
     "new_features": []
@@ -21921,13 +22077,13 @@
     },
     {
      "question": "In KnT.1623, is the final -e of *Cupide* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *out*); *Cupide* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *out*); *Cupide* has 2 syllables here.",
      "ref": "KnT.1623",
      "source": "scansion"
     },
     {
      "question": "In KnT.1623, is the final -e of *alle* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *charitee*); *alle* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *charitee*); *alle* has 2 syllables here.",
      "ref": "KnT.1623",
      "source": "scansion"
     },
@@ -21951,7 +22107,7 @@
     },
     {
      "question": "KnT.1624 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'regne' unsounded.",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'regne' unsounded; leave the final -e of 'have' unsounded.",
      "ref": "KnT.1624",
      "source": "scansion report (failure causes)"
     }
@@ -22764,7 +22920,11 @@
        "arcite",
        "smyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      },
      {
       "a": "KnT.1673",
@@ -22773,7 +22933,11 @@
        "theseus",
        "desirous"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛus",
+       "us"
+      ]
      },
      {
       "a": "KnT.1677",
@@ -22782,7 +22946,11 @@
        "ryde",
        "bisyde"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "idə",
+       "ɪdə"
+      ]
      }
     ],
     "new_features": []
@@ -22796,13 +22964,13 @@
     },
     {
      "question": "In KnT.1659, is the final -e of *whyte* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *as*); *whyte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *as*); *whyte* has 1 syllable here.",
      "ref": "KnT.1659",
      "source": "scansion"
     },
     {
      "question": "In KnT.1652, is the final -e of *owne* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *brother*); *owne* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *brother*); *owne* has 2 syllables here.",
      "ref": "KnT.1652",
      "source": "scansion"
     },
@@ -23074,10 +23242,10 @@
       "count": 1,
       "count_in_text": 10,
       "first_ref": "KnT.1682",
-      "status": "seeded",
-      "lemma": "Diane",
-      "pos": "name",
-      "gloss": "Diana, the goddess"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "ook",
@@ -23429,7 +23597,11 @@
        "royally",
        "by"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪ",
+       "i"
+      ]
      }
     ],
     "new_features": []
@@ -23443,20 +23615,20 @@
     },
     {
      "question": "In KnT.1680, is the final -e of *Ioye* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *Ioye* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *Ioye* has 2 syllables here.",
      "ref": "KnT.1680",
      "source": "scansion"
     },
     {
      "question": "In KnT.1681, is the final -e of *grete* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *hertes*); *grete* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *hertes*); *grete* has 2 syllables here.",
      "ref": "KnT.1681",
      "source": "scansion"
     },
     {
-     "question": "What does *diane* mean (first in this passage at KnT.1682)?",
-     "answer": "Diane (name): Diana, the goddess.",
-     "ref": "KnT.1682",
+     "question": "What does *fayre* mean (first in this passage at KnT.1685)?",
+     "answer": "fayre: fair; fairly, well; fair, market.",
+     "ref": "KnT.1685",
      "source": "glossary seed"
     },
     {
@@ -23924,7 +24096,11 @@
        "caytyves",
        "lyves"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪvəs",
+       "ivəs"
+      ]
      },
      {
       "a": "KnT.1719",
@@ -23933,7 +24109,11 @@
        "iuge",
        "refuge"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ʊdʒə",
+       "ydʒə"
+      ]
      },
      {
       "a": "KnT.1723",
@@ -23942,7 +24122,11 @@
        "lyte",
        "arcite"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "itə",
+       "ɪtə"
+      ]
      }
     ],
     "new_features": []
@@ -23956,13 +24140,13 @@
     },
     {
      "question": "In KnT.1707, is the final -e of *Namore* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *up*); *Namore* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *up*); *Namore* has 2 syllables here.",
      "ref": "KnT.1707",
      "source": "scansion"
     },
     {
      "question": "In KnT.1714, is the final -e of *answerde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *hastily*); *answerde* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *hastily*); *answerde* has 3 syllables here.",
      "ref": "KnT.1714",
      "source": "scansion"
     },
@@ -24186,30 +24370,30 @@
       "count": 1,
       "count_in_text": 11,
       "first_ref": "KnT.1747",
-      "status": "seeded",
-      "lemma": "shal",
-      "pos": "v",
-      "gloss": "shall"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "loveth",
       "count": 2,
       "count_in_text": 5,
       "first_ref": "KnT.1731",
-      "status": "seeded",
-      "lemma": "loven",
-      "pos": "v",
-      "gloss": "loves"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "same",
       "count": 1,
       "count_in_text": 5,
       "first_ref": "KnT.1740",
-      "status": "seeded",
-      "lemma": "same",
-      "pos": "adj",
-      "gloss": "same"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "conclusioun",
@@ -24357,17 +24541,17 @@
      {
       "ref": "KnT.1732",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in come"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in come"
      },
      {
       "ref": "KnT.1737",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in emelye"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in emelye"
      },
      {
       "ref": "KnT.1739",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in axe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in axe"
      },
      {
       "ref": "KnT.1743",
@@ -24377,12 +24561,12 @@
      {
       "ref": "KnT.1746",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in pyne"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in pyne"
      },
      {
       "ref": "KnT.1750",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in alle"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in alle"
      }
     ]
    },
@@ -24497,7 +24681,11 @@
        "yeer",
        "squyer"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "er",
+       "iər"
+      ]
      },
      {
       "a": "KnT.1735",
@@ -24506,7 +24694,11 @@
        "wikkedly",
        "i"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪ",
+       "i"
+      ]
      },
      {
       "a": "KnT.1739",
@@ -24515,7 +24707,11 @@
        "iuwyse",
        "wyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪzə",
+       "izə"
+      ]
      }
     ],
     "new_features": []
@@ -24529,20 +24725,20 @@
     },
     {
      "question": "In KnT.1737, is the final -e of *hote* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *Emelye*); *hote* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *Emelye*); *hote* has 1 syllable here.",
      "ref": "KnT.1737",
      "source": "scansion"
     },
     {
      "question": "In KnT.1732, is the final -e of *come* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *that*); *come* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *that*); *come* has 2 syllables here.",
      "ref": "KnT.1732",
      "source": "scansion"
     },
     {
-     "question": "What does *shul* mean (first in this passage at KnT.1747)?",
-     "answer": "shal (v): shall.",
-     "ref": "KnT.1747",
+     "question": "What does *conclusioun* mean (first in this passage at KnT.1743)?",
+     "answer": "conclusioun (n): conclusion, decision, result.",
+     "ref": "KnT.1743",
      "source": "glossary seed"
     },
     {
@@ -24553,7 +24749,7 @@
     },
     {
      "question": "Which word rhymes with *yeer* (KnT.1729)? What kind of rhyme is it?",
-     "answer": "*squyer* (KnT.1730): the transcription does not make the two words rhyme.",
+     "answer": "*squyer* (KnT.1730): the transcription does not make the two words rhyme (the rhyme index compared the keys [er] and [iər]).",
      "ref": "KnT.1729",
      "source": "rhyme index"
     },
@@ -25057,7 +25253,7 @@
      {
       "ref": "KnT.1757",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.1759",
@@ -25187,7 +25383,11 @@
        "accused",
        "excused"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ʊzəd",
+       "yzəd"
+      ]
      },
      {
       "a": "KnT.1773",
@@ -25196,7 +25396,11 @@
        "fy",
        "mercy"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "i",
+       "ɪ"
+      ]
      }
     ],
     "new_features": []
@@ -25210,13 +25414,13 @@
     },
     {
      "question": "In KnT.1751, is the final -e of *thoughte* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *hem*); *thoughte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *hem*); *thoughte* has 1 syllable here.",
      "ref": "KnT.1751",
      "source": "scansion"
     },
     {
      "question": "In KnT.1752, is the final -e of *chaunce* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *sholde*); *chaunce* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *sholde*); *chaunce* has 2 syllables here.",
      "ref": "KnT.1752",
      "source": "scansion"
     },
@@ -25727,7 +25931,11 @@
        "benedicite",
        "he"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "e"
+      ]
      },
      {
       "a": "KnT.1795",
@@ -25736,7 +25944,11 @@
        "also",
        "two"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      }
     ],
     "new_features": []
@@ -25750,13 +25962,13 @@
     },
     {
      "question": "In KnT.1781, is the final -e of *pryde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *pryde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *pryde* has 1 syllable here.",
      "ref": "KnT.1781",
      "source": "scansion"
     },
     {
      "question": "In KnT.1784, is the final -e of *same* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *wordes*); *same* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *wordes*); *same* has 2 syllables here.",
      "ref": "KnT.1784",
      "source": "scansion"
     },
@@ -26151,32 +26363,32 @@
      {
       "ref": "KnT.1800",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sake"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in sake"
      },
      {
       "ref": "KnT.1801",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in blede"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in blede"
      },
      {
       "ref": "KnT.1805",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      },
      {
       "ref": "KnT.1815",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in therfore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in therfore"
      },
      {
       "ref": "KnT.1819",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in quene"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in quene"
      },
      {
       "ref": "KnT.1820",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in emelye"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in emelye"
      }
     ]
    },
@@ -26279,7 +26491,11 @@
        "servyse",
        "wyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪzə",
+       "izə"
+      ]
      }
     ],
     "new_features": []
@@ -26293,13 +26509,13 @@
     },
     {
      "question": "In KnT.1802, is the final -e of *love* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *y*); *love* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *y*); *love* has 1 syllable here.",
      "ref": "KnT.1802",
      "source": "scansion"
     },
     {
      "question": "In KnT.1800, is the final -e of *sake* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *that*); *sake* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *that*); *sake* has 2 syllables here.",
      "ref": "KnT.1800",
      "source": "scansion"
     },
@@ -26666,7 +26882,7 @@
      {
       "ref": "KnT.1834",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      }
     ]
    },
@@ -26749,13 +26965,13 @@
     },
     {
      "question": "In KnT.1821, is the final -e of *bothe* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *anon*); *bothe* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *anon*); *bothe* has 1 syllable here.",
      "ref": "KnT.1821",
      "source": "scansion"
     },
     {
      "question": "In KnT.1823, is the final -e of *make* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *werre*); *make* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *werre*); *make* has 2 syllables here.",
      "ref": "KnT.1823",
      "source": "scansion"
     },
@@ -26995,20 +27211,20 @@
       "count": 1,
       "count_in_text": 9,
       "first_ref": "KnT.1852",
-      "status": "seeded",
-      "lemma": "armen",
-      "pos": "v",
-      "gloss": "armed"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "hundred",
       "count": 2,
       "count_in_text": 7,
       "first_ref": "KnT.1851",
-      "status": "seeded",
-      "lemma": "hundred",
-      "pos": "num",
-      "gloss": "hundred"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "rewe",
@@ -27206,12 +27422,12 @@
      {
       "ref": "KnT.1861",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in fortune"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in fortune"
      },
      {
       "ref": "KnT.1864",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in iuge"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in iuge"
      }
     ]
    },
@@ -27303,7 +27519,11 @@
        "daunger",
        "ner"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "auŋgər",
+       "ɛr"
+      ]
      },
      {
       "a": "KnT.1857",
@@ -27312,7 +27532,11 @@
        "thou",
        "now"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "u",
+       "ou"
+      ]
      }
     ],
     "new_features": []
@@ -27326,20 +27550,20 @@
     },
     {
      "question": "In KnT.1841, is the final -e of *putte* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *putte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *putte* has 1 syllable here.",
      "ref": "KnT.1841",
      "source": "scansion"
     },
     {
      "question": "In KnT.1852, is the final -e of *alle* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *rightes*); *alle* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *rightes*); *alle* has 2 syllables here.",
      "ref": "KnT.1852",
      "source": "scansion"
     },
     {
-     "question": "What does *armed* mean (first in this passage at KnT.1852)?",
-     "answer": "armen (v): armed.",
-     "ref": "KnT.1852",
+     "question": "What does *rewe* mean (first in this passage at KnT.1863)?",
+     "answer": "rewe: rue, have pity; row, line (on a rewe, by rewe, in order).",
+     "ref": "KnT.1863",
      "source": "glossary seed"
     },
     {
@@ -27628,12 +27852,12 @@
      {
       "ref": "KnT.1871",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in ioye"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in ioye"
      },
      {
       "ref": "KnT.1873",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in ioye"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in ioye"
      }
     ]
    },
@@ -27700,7 +27924,11 @@
        "arcite",
        "endyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      }
     ],
     "new_features": []
@@ -27714,13 +27942,13 @@
     },
     {
      "question": "In KnT.1869, is the final -e of *ende* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *ende* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *ende* has 1 syllable here.",
      "ref": "KnT.1869",
      "source": "scansion"
     },
     {
      "question": "In KnT.1865, is the final -e of *ende* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *with*); *ende* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *with*); *ende* has 2 syllables here.",
      "ref": "KnT.1865",
      "source": "scansion"
     },
@@ -28335,12 +28563,12 @@
      {
       "ref": "KnT.1881",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in trowe, wolde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in trowe, wolde"
      },
      {
       "ref": "KnT.1882",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in foryete"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in foryete"
      },
      {
       "ref": "KnT.1885",
@@ -28455,7 +28683,11 @@
        "devyse",
        "sacrifyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "izə",
+       "ɪzə"
+      ]
      }
     ],
     "new_features": []
@@ -28469,13 +28701,13 @@
     },
     {
      "question": "In KnT.1881, is the final -e of *deme* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *it*); *deme* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *it*); *deme* has 1 syllable here.",
      "ref": "KnT.1881",
      "source": "scansion"
     },
     {
      "question": "In KnT.1881, is the final -e of *trowe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *men*); *trowe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *men*); *trowe* has 2 syllables here.",
      "ref": "KnT.1881",
      "source": "scansion"
     },
@@ -29109,12 +29341,12 @@
      {
       "ref": "KnT.1926",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in youthe, bauderie"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in youthe, bauderie"
      },
      {
       "ref": "KnT.1927",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in force"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in force"
      },
      {
       "ref": "KnT.1929",
@@ -29124,7 +29356,7 @@
      {
       "ref": "KnT.1932",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in alle"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in alle"
      }
     ]
    },
@@ -29215,7 +29447,11 @@
        "enduren",
        "assuren"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "yrən",
+       "ʊrən"
+      ]
      }
     ],
     "new_features": []
@@ -29229,13 +29465,13 @@
     },
     {
      "question": "In KnT.1912, is the final -e of *Dyane* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *Dyane* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *Dyane* has 2 syllables here.",
      "ref": "KnT.1912",
      "source": "scansion"
     },
     {
      "question": "In KnT.1910, is the final -e of *alabastre* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *whyt*); *alabastre* has 4 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *whyt*); *alabastre* has 4 syllables here.",
      "ref": "KnT.1910",
      "source": "scansion"
     },
@@ -29840,7 +30076,7 @@
      {
       "ref": "KnT.1948",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sleighte, strengthe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in sleighte, strengthe"
      },
      {
       "ref": "KnT.1951",
@@ -29967,7 +30203,11 @@
        "hercules",
        "circes"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ʊləs",
+       "ɪrsəs"
+      ]
      }
     ],
     "new_features": []
@@ -29980,14 +30220,14 @@
      "source": "scansion report"
     },
     {
-     "question": "In KnT.1933, is the final -e of *rekne* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *rekne* has 1 syllable here.",
+     "question": "In KnT.1933, is the final -e of *rekne*, the one before *and* sounded or not?",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *rekne* has 1 syllable here.",
      "ref": "KnT.1933",
      "source": "scansion"
     },
     {
      "question": "In KnT.1933, is the final -e of *love* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *whiche*); *love* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *whiche*); *love* has 2 syllables here.",
      "ref": "KnT.1933",
      "source": "scansion"
     },
@@ -30011,7 +30251,7 @@
     },
     {
      "question": "KnT.1933 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'love' unsounded.",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'love' unsounded; leave the final -e of 'whiche' unsounded.",
      "ref": "KnT.1933",
      "source": "scansion report (failure causes)"
     }
@@ -30618,12 +30858,12 @@
      {
       "ref": "KnT.1969",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in inne"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in inne"
      },
      {
       "ref": "KnT.1972",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in highte, grete"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in highte, grete"
      },
      {
       "ref": "KnT.1980",
@@ -30731,7 +30971,11 @@
        "cupido",
        "two"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      }
     ],
     "new_features": []
@@ -30745,13 +30989,13 @@
     },
     {
      "question": "In KnT.1959, is the final -e of *citole* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *citole* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *citole* has 2 syllables here.",
      "ref": "KnT.1959",
      "source": "scansion"
     },
     {
      "question": "In KnT.1959, is the final -e of *hadde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *she*); *hadde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *she*); *hadde* has 2 syllables here.",
      "ref": "KnT.1959",
      "source": "scansion"
     },
@@ -31484,7 +31728,7 @@
      {
       "ref": "KnT.2002",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in werre"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in werre"
      },
      {
       "ref": "KnT.2005",
@@ -31566,7 +31810,11 @@
        "ther",
        "heer"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛr",
+       "er"
+      ]
      }
     ],
     "new_features": []
@@ -31580,13 +31828,13 @@
     },
     {
      "question": "In KnT.1985, is the final -e of *rage* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *rage* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *rage* has 1 syllable here.",
      "ref": "KnT.1985",
      "source": "scansion"
     },
     {
      "question": "In KnT.1993, is the final -e of *temple* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *to*); *temple* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *to*); *temple* has 2 syllables here.",
      "ref": "KnT.1993",
      "source": "scansion"
     },
@@ -32354,17 +32602,17 @@
      {
       "ref": "KnT.2011",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in woodnesse"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in woodnesse"
      },
      {
       "ref": "KnT.2019",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sowe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in sowe"
      },
      {
       "ref": "KnT.2020",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in longe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in longe"
      },
      {
       "ref": "KnT.2027",
@@ -32539,13 +32787,13 @@
     },
     {
      "question": "In KnT.2013, is the final -e of *careyne* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *careyne* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *careyne* has 2 syllables here.",
      "ref": "KnT.2013",
      "source": "scansion"
     },
     {
      "question": "In KnT.2011, is the final -e of *woodnesse* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *laughing*); *woodnesse* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *laughing*); *woodnesse* has 3 syllables here.",
      "ref": "KnT.2011",
      "source": "scansion"
     },
@@ -33121,7 +33369,11 @@
        "rubeus",
        "thus"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛus",
+       "ʊs"
+      ]
      }
     ],
     "new_features": []
@@ -33135,13 +33387,13 @@
     },
     {
      "question": "In KnT.2039, is the final -e of *ensample* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *ensample* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *ensample* has 2 syllables here.",
      "ref": "KnT.2039",
      "source": "scansion"
     },
     {
      "question": "In KnT.2040, is the final -e of *alle* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *thogh*); *alle* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *thogh*); *alle* has 2 syllables here.",
      "ref": "KnT.2040",
      "source": "scansion"
     },
@@ -33165,7 +33417,7 @@
     },
     {
      "question": "KnT.2043 does not scan as printed (13 syllables). What is the diagnosed cause?",
-     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'over'.",
+     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'over'; syncopate an unstressed syllable of 'shynen'.",
      "ref": "KnT.2043",
      "source": "scansion report (failure causes)"
     }
@@ -33637,17 +33889,17 @@
      {
       "ref": "KnT.2066",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in vengeaunce"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in vengeaunce"
      },
      {
       "ref": "KnT.2074",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in whiche"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in whiche"
      },
      {
       "ref": "KnT.2078",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in sholde, wanie"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in sholde, wanie"
      },
      {
       "ref": "KnT.2083",
@@ -33759,13 +34011,13 @@
     },
     {
      "question": "In KnT.2066, is the final -e of *Diane* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *al*); *Diane* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *al*); *Diane* has 2 syllables here.",
      "ref": "KnT.2066",
      "source": "scansion"
     },
     {
      "question": "In KnT.2066, is the final -e of *vengeaunce* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *that*); *vengeaunce* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *that*); *vengeaunce* has 3 syllables here. The IPA above splits *vengeaunce* into 4 syllables: the rules and the validator count it differently.",
      "ref": "KnT.2066",
      "source": "scansion"
     },
@@ -34191,17 +34443,17 @@
      {
       "ref": "KnT.2097",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bataille"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bataille"
      },
      {
       "ref": "KnT.2105",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in fewe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in fewe"
      },
      {
       "ref": "KnT.2108",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in mighte"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in mighte"
      },
      {
       "ref": "KnT.2110",
@@ -34358,7 +34610,11 @@
        "theseus",
        "thus"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛus",
+       "ʊs"
+      ]
      },
      {
       "a": "KnT.2093",
@@ -34367,7 +34623,11 @@
        "lyte",
        "arcite"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "itə",
+       "ɪtə"
+      ]
      }
     ],
     "new_features": []
@@ -34381,13 +34641,13 @@
     },
     {
      "question": "In KnT.2091, is the final -e of *theatre* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *every*); *theatre* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *every*); *theatre* has 1 syllable here. The IPA above splits *theatre* into 2 syllables: the rules and the validator count it differently.",
      "ref": "KnT.2091",
      "source": "scansion"
     },
     {
      "question": "In KnT.2090, is the final -e of *grete* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *cost*); *grete* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *cost*); *grete* has 2 syllables here.",
      "ref": "KnT.2090",
      "source": "scansion"
     },
@@ -34399,7 +34659,7 @@
     },
     {
      "question": "Which word rhymes with *theseus* (KnT.2089)? What kind of rhyme is it?",
-     "answer": "*thus* (KnT.2090): the transcription does not make the two words rhyme.",
+     "answer": "*thus* (KnT.2090): the transcription does not make the two words rhyme (the rhyme index compared the keys [ɛus] and [ʊs]).",
      "ref": "KnT.2089",
      "source": "rhyme index"
     },
@@ -34653,10 +34913,10 @@
       "count": 4,
       "count_in_text": 10,
       "first_ref": "KnT.2121",
-      "status": "seeded",
-      "lemma": "som",
-      "pos": "pron",
-      "gloss": "some"
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
      },
      {
       "form": "rounde",
@@ -34957,7 +35217,7 @@
      {
       "ref": "KnT.2115",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in fighte"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in fighte"
      },
      {
       "ref": "KnT.2115",
@@ -34982,12 +35242,12 @@
      {
       "ref": "KnT.2121",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in somme, peyre"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in somme, peyre"
      },
      {
       "ref": "KnT.2122",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in somme, pruce"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in somme, pruce"
      },
      {
       "ref": "KnT.2123",
@@ -35118,7 +35378,11 @@
        "benedicite",
        "see"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "e"
+      ]
      },
      {
       "a": "KnT.2117",
@@ -35127,7 +35391,11 @@
        "palamon",
        "oon"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔn",
+       "on"
+      ]
      }
     ],
     "new_features": []
@@ -35141,20 +35409,20 @@
     },
     {
      "question": "In KnT.2121, is the final -e of *have* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *a*); *have* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *a*); *have* has 1 syllable here.",
      "ref": "KnT.2121",
      "source": "scansion"
     },
     {
      "question": "In KnT.2115, is the final -e of *fighte* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *for*); *fighte* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *for*); *fighte* has 2 syllables here.",
      "ref": "KnT.2115",
      "source": "scansion"
     },
     {
-     "question": "What does *somme* mean (first in this passage at KnT.2121)?",
-     "answer": "som (pron): some.",
-     "ref": "KnT.2121",
+     "question": "What does *harde* mean (first in this passage at KnT.2135)?",
+     "answer": "harde: hard, cruel; tightly, firmly.",
+     "ref": "KnT.2135",
      "source": "glossary seed"
     },
     {
@@ -35165,7 +35433,7 @@
     },
     {
      "question": "Which word rhymes with *benedicite* (KnT.2115)? What kind of rhyme is it?",
-     "answer": "*see* (KnT.2116): the transcription does not make the two words rhyme.",
+     "answer": "*see* (KnT.2116): the transcription does not make the two words rhyme (the rhyme index compared the keys [ɪtə] and [e]).",
      "ref": "KnT.2115",
      "source": "rhyme index"
     },
@@ -35791,7 +36059,7 @@
      {
       "ref": "KnT.2163",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in shuldre"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in shuldre"
      }
     ]
    },
@@ -35863,13 +36131,13 @@
     },
     {
      "question": "In KnT.2143, is the final -e of *bihinde* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *bihinde* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *bihinde* has 2 syllables here.",
      "ref": "KnT.2143",
      "source": "scansion"
     },
     {
      "question": "In KnT.2143, is the final -e of *longe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *heer*); *longe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *heer*); *longe* has 2 syllables here.",
      "ref": "KnT.2143",
      "source": "scansion"
     },
@@ -35893,7 +36161,7 @@
     },
     {
      "question": "KnT.2144 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'ravenes'.",
+     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'ravenes'; syncopate an unstressed syllable of 'fether'.",
      "ref": "KnT.2144",
      "source": "scansion report (failure causes)"
     }
@@ -36478,7 +36746,7 @@
      {
       "ref": "KnT.2183",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in noble"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in noble"
      },
      {
       "ref": "KnT.2185",
@@ -36493,7 +36761,7 @@
      {
       "ref": "KnT.2187",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in wyse"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in wyse"
      }
     ]
    },
@@ -36648,13 +36916,13 @@
     },
     {
      "question": "In KnT.2168, is the final -e of *rounde* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *rounde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *rounde* has 1 syllable here.",
      "ref": "KnT.2168",
      "source": "scansion"
     },
     {
      "question": "In KnT.2169, is the final -e of *fewe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *fraknes*); *fewe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *fraknes*); *fewe* has 2 syllables here.",
      "ref": "KnT.2169",
      "source": "scansion"
     },
@@ -37248,7 +37516,7 @@
      {
       "ref": "KnT.2197",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in minstralcye"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in minstralcye"
      },
      {
       "ref": "KnT.2199",
@@ -37273,7 +37541,7 @@
      {
       "ref": "KnT.2225",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have, bittre"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have, bittre"
      }
     ]
    },
@@ -37364,7 +37632,11 @@
        "two",
        "also"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "o",
+       "ɔ"
+      ]
      }
     ],
     "new_features": []
@@ -37378,13 +37650,13 @@
     },
     {
      "question": "In KnT.2197, is the final -e of *service* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *at*); *service* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *at*); *service* has 2 syllables here.",
      "ref": "KnT.2197",
      "source": "scansion"
     },
     {
      "question": "In KnT.2197, is the final -e of *minstralcye* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *the*); *minstralcye* has 4 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *the*); *minstralcye* has 4 syllables here.",
      "ref": "KnT.2197",
      "source": "scansion"
     },
@@ -37936,17 +38208,17 @@
      {
       "ref": "KnT.2227",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in have, langage"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have, langage"
      },
      {
       "ref": "KnT.2229",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in herte, myne"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in herte, myne"
      },
      {
       "ref": "KnT.2239",
       "kind": "final_e_vs_metre",
-      "detail": "15 syllables, 10 needed: sounded -e in axe, morwe, have"
+      "detail": "15 syllables, 10 needed (or 11 with its feminine ending): sounded -e in axe, morwe, have"
      },
      {
       "ref": "KnT.2242",
@@ -37961,12 +38233,12 @@
      {
       "ref": "KnT.2247",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.2250",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.2251",
@@ -38116,7 +38388,11 @@
        "servyse",
        "wyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪzə",
+       "izə"
+      ]
      },
      {
       "a": "KnT.2251",
@@ -38125,7 +38401,11 @@
        "evermo",
        "go"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      }
     ],
     "new_features": []
@@ -38139,13 +38419,13 @@
     },
     {
      "question": "In KnT.2233, is the final -e of *Considere* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *al*); *Considere* has 3 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *al*); *Considere* has 3 syllables here.",
      "ref": "KnT.2233",
      "source": "scansion"
     },
     {
      "question": "In KnT.2227, is the final -e of *have* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *no*); *have* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *no*); *have* has 2 syllables here.",
      "ref": "KnT.2227",
      "source": "scansion"
     },
@@ -38169,7 +38449,7 @@
     },
     {
      "question": "KnT.2227 does not scan as printed (13 syllables). What is the diagnosed cause?",
-     "answer": "`elision`: an elision or syncope not applied by the validator; elide the vowel of 'ne' before the next word's vowel or weak h.",
+     "answer": "`elision`: an elision or syncope not applied by the validator; elide the vowel of 'ne' before the next word's vowel or weak h; leave the final -e of 'have' unsounded.",
      "ref": "KnT.2227",
      "source": "scansion report (failure causes)"
     }
@@ -38602,7 +38882,7 @@
      {
       "ref": "KnT.2260",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      },
      {
       "ref": "KnT.2265",
@@ -38697,7 +38977,11 @@
        "palamon",
        "goon"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔn",
+       "on"
+      ]
      },
      {
       "a": "KnT.2279",
@@ -38706,7 +38990,11 @@
        "gyse",
        "sacrifyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "izə",
+       "ɪzə"
+      ]
      }
     ],
     "new_features": []
@@ -38720,13 +39008,13 @@
     },
     {
      "question": "In KnT.2257, is the final -e of *rekke* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *I*); *rekke* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *I*); *rekke* has 1 syllable here.",
      "ref": "KnT.2257",
      "source": "scansion"
     },
     {
      "question": "In KnT.2257, is the final -e of *Thanne* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *rekke*); *Thanne* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *rekke*); *Thanne* has 2 syllables here.",
      "ref": "KnT.2257",
      "source": "scansion"
     },
@@ -38750,7 +39038,7 @@
     },
     {
      "question": "KnT.2257 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'Thanne' unsounded.",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'Thanne' unsounded; leave the final -e of 'have' unsounded.",
      "ref": "KnT.2257",
      "source": "scansion report (failure causes)"
     }
@@ -39199,7 +39487,7 @@
      {
       "ref": "KnT.2282",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in emelye, herte"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in emelye, herte"
      },
      {
       "ref": "KnT.2286",
@@ -39209,12 +39497,12 @@
      {
       "ref": "KnT.2296",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in diane"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in diane"
      },
      {
       "ref": "KnT.2298",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in bothe"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bothe"
      },
      {
       "ref": "KnT.2305",
@@ -39340,7 +39628,11 @@
        "cruelly",
        "i"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪ",
+       "i"
+      ]
      }
     ],
     "new_features": []
@@ -39354,13 +39646,13 @@
     },
     {
      "question": "In KnT.2284, is the final -e of *dide* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *hir*); *dide* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *hir*); *dide* has 1 syllable here.",
      "ref": "KnT.2284",
      "source": "scansion"
     },
     {
      "question": "In KnT.2281, is the final -e of *temple* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *ful*); *temple* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *ful*); *temple* has 2 syllables here.",
      "ref": "KnT.2281",
      "source": "scansion"
     },
@@ -39733,7 +40025,7 @@
      {
       "ref": "KnT.2308",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      },
      {
       "ref": "KnT.2314",
@@ -39743,7 +40035,7 @@
      {
       "ref": "KnT.2315",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in arcite"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in arcite"
      },
      {
       "ref": "KnT.2325",
@@ -39753,17 +40045,17 @@
      {
       "ref": "KnT.2327",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bittre"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bittre"
      },
      {
       "ref": "KnT.2328",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in are"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in are"
      },
      {
       "ref": "KnT.2329",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in maydenhede"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in maydenhede"
      }
     ]
    },
@@ -39882,13 +40174,13 @@
     },
     {
      "question": "In KnT.2308, is the final -e of *mayde* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *mayde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *mayde* has 1 syllable here.",
      "ref": "KnT.2308",
      "source": "scansion"
     },
     {
      "question": "In KnT.2308, is the final -e of *love* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *hunting*); *love* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *hunting*); *love* has 2 syllables here.",
      "ref": "KnT.2308",
      "source": "scansion"
     },
@@ -40328,17 +40620,17 @@
      {
       "ref": "KnT.2332",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in emelye"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in emelye"
      },
      {
       "ref": "KnT.2338",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in wete"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in wete"
      },
      {
       "ref": "KnT.2344",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in fere"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in fere"
      }
     ]
    },
@@ -40417,7 +40709,11 @@
        "signifyed",
        "cryed"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪəd",
+       "iəd"
+      ]
      }
     ],
     "new_features": []
@@ -40431,13 +40727,13 @@
     },
     {
      "question": "In KnT.2331, is the final -e of *brenne* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *up*); *brenne* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *up*); *brenne* has 1 syllable here.",
      "ref": "KnT.2331",
      "source": "scansion"
     },
     {
      "question": "In KnT.2332, is the final -e of *Emelye* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *was*); *Emelye* has 4 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *was*); *Emelye* has 4 syllables here.",
      "ref": "KnT.2332",
      "source": "scansion"
     },
@@ -40899,12 +41195,12 @@
      {
       "ref": "KnT.2359",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in goddesse"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in goddesse"
      },
      {
       "ref": "KnT.2366",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in namore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in namore"
      },
      {
       "ref": "KnT.2367",
@@ -40914,12 +41210,12 @@
      {
       "ref": "KnT.2370",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in alle"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in alle"
      },
      {
       "ref": "KnT.2374",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in trace"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in trace"
      }
     ]
    },
@@ -41010,7 +41306,11 @@
        "sacrifyse",
        "wyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪzə",
+       "izə"
+      ]
      },
      {
       "a": "KnT.2377",
@@ -41019,7 +41319,11 @@
        "devyse",
        "sacrifyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "izə",
+       "ɪzə"
+      ]
      }
     ],
     "new_features": []
@@ -41033,13 +41337,13 @@
     },
     {
      "question": "In KnT.2357, is the final -e of *aventure* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *aventure* has 3 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *aventure* has 3 syllables here.",
      "ref": "KnT.2357",
      "source": "scansion"
     },
     {
      "question": "In KnT.2359, is the final -e of *goddesse* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *clateren*); *goddesse* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *clateren*); *goddesse* has 3 syllables here.",
      "ref": "KnT.2359",
      "source": "scansion"
     },
@@ -41504,7 +41808,7 @@
      {
       "ref": "KnT.2381",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in godhede"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in godhede"
      },
      {
       "ref": "KnT.2385",
@@ -41514,12 +41818,12 @@
      {
       "ref": "KnT.2388",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in tyme"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in tyme"
      },
      {
       "ref": "KnT.2392",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.2394",
@@ -41619,13 +41923,13 @@
     },
     {
      "question": "In KnT.2382, is the final -e of *preye* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *I*); *preye* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *I*); *preye* has 1 syllable here.",
      "ref": "KnT.2382",
      "source": "scansion"
     },
     {
      "question": "In KnT.2379, is the final -e of *youthe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *may*); *youthe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *may*); *youthe* has 2 syllables here.",
      "ref": "KnT.2379",
      "source": "scansion"
     },
@@ -42149,27 +42453,27 @@
      {
       "ref": "KnT.2411",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in alle"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in alle"
      },
      {
       "ref": "KnT.2412",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in evere"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in evere"
      },
      {
       "ref": "KnT.2419",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.2421",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in preyere"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in preyere"
      },
      {
       "ref": "KnT.2422",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in temple, dore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in temple, dore"
      }
     ]
    },
@@ -42276,13 +42580,13 @@
     },
     {
      "question": "In KnT.2408, is the final -e of *place* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *place* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *place* has 1 syllable here.",
      "ref": "KnT.2408",
      "source": "scansion"
     },
     {
      "question": "In KnT.2407, is the final -e of *temple* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *wol*); *temple* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *wol*); *temple* has 2 syllables here.",
      "ref": "KnT.2407",
      "source": "scansion"
     },
@@ -42823,17 +43127,17 @@
      {
       "ref": "KnT.2437",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in brighte"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in brighte"
      },
      {
       "ref": "KnT.2439",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in thilke"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in thilke"
      },
      {
       "ref": "KnT.2452",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in remedie"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in remedie"
      }
     ]
    },
@@ -42940,13 +43244,13 @@
     },
     {
      "question": "In KnT.2435, is the final -e of *Ioye* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *Ioye* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *Ioye* has 2 syllables here.",
      "ref": "KnT.2435",
      "source": "scansion"
     },
     {
      "question": "In KnT.2437, is the final -e of *brighte* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *sonne*); *brighte* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *sonne*); *brighte* has 2 syllables here.",
      "ref": "KnT.2437",
      "source": "scansion"
     },
@@ -43438,7 +43742,11 @@
        "carpenter",
        "piler"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛntər",
+       "ilər"
+      ]
      }
     ],
     "new_features": []
@@ -43452,13 +43760,13 @@
     },
     {
      "question": "In KnT.2463, is the final -e of *ruine* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *ruine* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *ruine* has 2 syllables here.",
      "ref": "KnT.2463",
      "source": "scansion"
     },
     {
      "question": "In KnT.2463, is the final -e of *hye* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *halles*); *hye* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *halles*); *hye* has 2 syllables here.",
      "ref": "KnT.2463",
      "source": "scansion"
     },
@@ -43669,7 +43977,11 @@
        "servyse",
        "ryse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪzə",
+       "izə"
+      ]
      }
     ],
     "new_features": []
@@ -43683,13 +43995,13 @@
     },
     {
      "question": "In KnT.2483, is the final -e of *feste* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *feste* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *feste* has 1 syllable here.",
      "ref": "KnT.2483",
      "source": "scansion"
     },
     {
      "question": "In KnT.2488, is the final -e of *cause* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *that*); *cause* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *that*); *cause* has 2 syllables here.",
      "ref": "KnT.2488",
      "source": "scansion"
     },
@@ -44510,7 +44822,7 @@
      {
       "ref": "KnT.2503",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in nailinge"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in nailinge"
      },
      {
       "ref": "KnT.2505",
@@ -44545,7 +44857,7 @@
      {
       "ref": "KnT.2512",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bataille"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bataille"
      },
      {
       "ref": "KnT.2516",
@@ -44565,7 +44877,7 @@
      {
       "ref": "KnT.2519",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in somme, wolde"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in somme, wolde"
      }
     ]
    },
@@ -44733,7 +45045,11 @@
        "ydel",
        "brydel"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪdəl",
+       "idəl"
+      ]
      },
      {
       "a": "KnT.2507",
@@ -44742,7 +45058,11 @@
        "also",
        "fro"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      }
     ],
     "new_features": []
@@ -44756,13 +45076,13 @@
     },
     {
      "question": "In KnT.2492, is the final -e of *noyse* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *noyse* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *noyse* has 1 syllable here.",
      "ref": "KnT.2492",
      "source": "scansion"
     },
     {
      "question": "In KnT.2491, is the final -e of *morwe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *whan*); *morwe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *whan*); *morwe* has 2 syllables here.",
      "ref": "KnT.2491",
      "source": "scansion"
     },
@@ -45165,7 +45485,7 @@
      {
       "ref": "KnT.2523",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in grete"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in grete"
      },
      {
       "ref": "KnT.2534",
@@ -45175,12 +45495,12 @@
      {
       "ref": "KnT.2540",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bataille"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bataille"
      },
      {
       "ref": "KnT.2541",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in wherfore"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in wherfore"
      }
     ]
    },
@@ -45295,7 +45615,11 @@
        "gyse",
        "empryse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "izə",
+       "ɪzə"
+      ]
      }
     ],
     "new_features": []
@@ -45309,13 +45633,13 @@
     },
     {
      "question": "In KnT.2522, is the final -e of *Longe* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *after*); *Longe* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *after*); *Longe* has 1 syllable here.",
      "ref": "KnT.2522",
      "source": "scansion"
     },
     {
      "question": "In KnT.2521, is the final -e of *halle* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *ful*); *halle* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *ful*); *halle* has 2 syllables here.",
      "ref": "KnT.2521",
      "source": "scansion"
     },
@@ -45802,32 +46126,32 @@
      {
       "ref": "KnT.2546",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in stoke"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in stoke"
      },
      {
       "ref": "KnT.2547",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in drawe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in drawe"
      },
      {
       "ref": "KnT.2548",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in felawe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in felawe"
      },
      {
       "ref": "KnT.2561",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in peple, touchede"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in peple, touchede"
      },
      {
       "ref": "KnT.2562",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in loude"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in loude"
      },
      {
       "ref": "KnT.2567",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in ordinaunce"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in ordinaunce"
      }
     ]
    },
@@ -45954,7 +46278,11 @@
        "spere",
        "were"
       ],
-      "kind": "e_dependent"
+      "kind": "e_dependent",
+      "keys": [
+       "ɛrə",
+       "ɛr"
+      ]
      }
     ],
     "new_features": []
@@ -45968,13 +46296,13 @@
     },
     {
      "question": "In KnT.2543, is the final -e of *peyne* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *peyne* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *peyne* has 1 syllable here.",
      "ref": "KnT.2543",
      "source": "scansion"
     },
     {
      "question": "In KnT.2546, is the final -e of *stoke* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *with*); *stoke* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *with*); *stoke* has 2 syllables here.",
      "ref": "KnT.2546",
      "source": "scansion"
     },
@@ -46371,7 +46699,7 @@
      {
       "ref": "KnT.2592",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in worthinesse"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in worthinesse"
      }
     ]
    },
@@ -46418,13 +46746,13 @@
     },
     {
      "question": "In KnT.2571, is the final -e of *quene* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *quene* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *quene* has 1 syllable here.",
      "ref": "KnT.2571",
      "source": "scansion"
     },
     {
      "question": "In KnT.2569, is the final -e of *noble* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *duk*); *noble* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *duk*); *noble* has 2 syllables here.",
      "ref": "KnT.2569",
      "source": "scansion"
     },
@@ -47061,7 +47389,11 @@
        "est",
        "arest"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛst",
+       "arəst"
+      ]
      }
     ],
     "new_features": []
@@ -47075,13 +47407,13 @@
     },
     {
      "question": "In KnT.2599, is the final -e of *lefte* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *hir*); *lefte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *hir*); *lefte* has 1 syllable here.",
      "ref": "KnT.2599",
      "source": "scansion"
     },
     {
      "question": "In KnT.2596, is the final -e of *nombre* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *gyle*); *nombre* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *gyle*); *nombre* has 2 syllables here.",
      "ref": "KnT.2596",
      "source": "scansion"
     },
@@ -47488,7 +47820,7 @@
      {
       "ref": "KnT.2627",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in stole"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in stole"
      },
      {
       "ref": "KnT.2630",
@@ -47503,7 +47835,7 @@
      {
       "ref": "KnT.2636",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in ende"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in ende"
      }
     ]
    },
@@ -47608,7 +47940,11 @@
        "lyte",
        "arcite"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "itə",
+       "ɪtə"
+      ]
      },
      {
       "a": "KnT.2633",
@@ -47617,7 +47953,11 @@
        "arcite",
        "byte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      },
      {
       "a": "KnT.2639",
@@ -47626,7 +47966,11 @@
        "arcite",
        "byte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      }
     ],
     "new_features": []
@@ -47640,13 +47984,13 @@
     },
     {
      "question": "In KnT.2619, is the final -e of *moste* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *abyde*); *moste* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *abyde*); *moste* has 1 syllable here.",
      "ref": "KnT.2619",
      "source": "scansion"
     },
     {
      "question": "In KnT.2621, is the final -e of *tyme* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *dooth*); *tyme* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *dooth*); *tyme* has 2 syllables here.",
      "ref": "KnT.2621",
      "source": "scansion"
     },
@@ -47664,7 +48008,7 @@
     },
     {
      "question": "KnT.2617 does not scan as printed (13 syllables). What is the diagnosed cause?",
-     "answer": "`elision`: an elision or syncope not applied by the validator; elide the vowel of 'body' before the next word's vowel or weak h.",
+     "answer": "`elision`: an elision or syncope not applied by the validator; elide the vowel of 'body' before the next word's vowel or weak h; syncopate an unstressed syllable of 'sithen'.",
      "ref": "KnT.2617",
      "source": "scansion report (failure causes)"
     }
@@ -48023,7 +48367,7 @@
      {
       "ref": "KnT.2660",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in peple"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in peple"
      }
     ]
    },
@@ -48106,13 +48450,13 @@
     },
     {
      "question": "In KnT.2644, is the final -e of *Ligurge* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *is*); *Ligurge* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *is*); *Ligurge* has 2 syllables here.",
      "ref": "KnT.2644",
      "source": "scansion"
     },
     {
      "question": "In KnT.2644, is the final -e of *stronge* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *king*); *stronge* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *king*); *stronge* has 2 syllables here.",
      "ref": "KnT.2644",
      "source": "scansion"
     },
@@ -48590,12 +48934,12 @@
      {
       "ref": "KnT.2672",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in loude"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in loude"
      },
      {
       "ref": "KnT.2673",
       "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed: sounded -e in wele"
+      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in wele"
      },
      {
       "ref": "KnT.2679",
@@ -48673,7 +49017,11 @@
        "arcite",
        "lyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      },
      {
       "a": "KnT.2679",
@@ -48682,7 +49030,11 @@
        "emelye",
        "ye"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "iə",
+       "e"
+      ]
      }
     ],
     "new_features": []
@@ -48696,13 +49048,13 @@
     },
     {
      "question": "In KnT.2669, is the final -e of *wille* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *his*); *wille* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *his*); *wille* has 1 syllable here.",
      "ref": "KnT.2669",
      "source": "scansion"
     },
     {
      "question": "In KnT.2671, is the final -e of *loude* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *minstralcye*); *loude* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *minstralcye*); *loude* has 2 syllables here.",
      "ref": "KnT.2671",
      "source": "scansion"
     },
@@ -49140,7 +49492,7 @@
      {
       "ref": "KnT.2703",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in aventure"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in aventure"
      },
      {
       "ref": "KnT.2710",
@@ -49240,13 +49592,13 @@
     },
     {
      "question": "In KnT.2697, is the final -e of *faire* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *faire* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *faire* has 1 syllable here.",
      "ref": "KnT.2697",
      "source": "scansion"
     },
     {
      "question": "In KnT.2695, is the final -e of *herte* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *soor*); *herte* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *soor*); *herte* has 2 syllables here.",
      "ref": "KnT.2695",
      "source": "scansion"
     },
@@ -49790,7 +50142,11 @@
        "endyte",
        "arcite"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "itə",
+       "ɪtə"
+      ]
      }
     ],
     "new_features": []
@@ -49804,13 +50160,13 @@
     },
     {
      "question": "In KnT.2725, is the final -e of *persone* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *allone*); *persone* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *allone*); *persone* has 2 syllables here.",
      "ref": "KnT.2725",
      "source": "scansion"
     },
     {
      "question": "In KnT.2725, is the final -e of *allone* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *with*); *allone* has 3 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *with*); *allone* has 3 syllables here.",
      "ref": "KnT.2725",
      "source": "scansion"
     },
@@ -50416,12 +50772,12 @@
      {
       "ref": "KnT.2759",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in nature"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in nature"
      },
      {
       "ref": "KnT.2766",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in alle"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in alle"
      },
      {
       "ref": "KnT.2768",
@@ -50431,7 +50787,7 @@
      {
       "ref": "KnT.2772",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      }
     ]
    },
@@ -50526,13 +50882,13 @@
     },
     {
      "question": "In KnT.2748, is the final -e of *drinke* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *drinke* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *drinke* has 1 syllable here.",
      "ref": "KnT.2748",
      "source": "scansion"
     },
     {
      "question": "In KnT.2747, is the final -e of *veyne* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *blood*); *veyne* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *blood*); *veyne* has 2 syllables here.",
      "ref": "KnT.2747",
      "source": "scansion"
     },
@@ -50938,12 +51294,12 @@
      {
       "ref": "KnT.2778",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love, colde"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love, colde"
      },
      {
       "ref": "KnT.2779",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in allone"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in allone"
      },
      {
       "ref": "KnT.2783",
@@ -51043,13 +51399,13 @@
     },
     {
      "question": "In KnT.2775, is the final -e of *quene* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *allas*); *quene* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *allas*); *quene* has 1 syllable here.",
      "ref": "KnT.2775",
      "source": "scansion"
     },
     {
      "question": "In KnT.2778, is the final -e of *love* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *now*); *love* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *now*); *love* has 2 syllables here.",
      "ref": "KnT.2778",
      "source": "scansion"
     },
@@ -51631,7 +51987,11 @@
        "two",
        "ago"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "o",
+       "ɔ"
+      ]
      },
      {
       "a": "KnT.2807",
@@ -51640,7 +52000,11 @@
        "ye",
        "emelye"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "e",
+       "iə"
+      ]
      },
      {
       "a": "KnT.2811",
@@ -51649,7 +52013,11 @@
        "divinistre",
        "registre"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪstrə",
+       "istrə"
+      ]
      },
      {
       "a": "KnT.2823",
@@ -51658,7 +52026,11 @@
        "ago",
        "so"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      }
     ],
     "new_features": []
@@ -51672,13 +52044,13 @@
     },
     {
      "question": "In KnT.2801, is the final -e of *more* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *over*); *more* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *over*); *more* has 1 syllable here.",
      "ref": "KnT.2801",
      "source": "scansion"
     },
     {
      "question": "In KnT.2804, is the final -e of *herte* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *syk*); *herte* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *syk*); *herte* has 2 syllables here.",
      "ref": "KnT.2804",
      "source": "scansion"
     },
@@ -51696,7 +52068,7 @@
     },
     {
      "question": "Which word rhymes with *two* (KnT.2801)? What kind of rhyme is it?",
-     "answer": "*ago* (KnT.2802): the transcription does not make the two words rhyme.",
+     "answer": "*ago* (KnT.2802): the transcription does not make the two words rhyme (the rhyme index compared the keys [o] and [ɔ]).",
      "ref": "KnT.2801",
      "source": "rhyme index"
     },
@@ -52199,7 +52571,7 @@
      {
       "ref": "KnT.2827",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in infinite"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in infinite"
      },
      {
       "ref": "KnT.2833",
@@ -52214,7 +52586,7 @@
      {
       "ref": "KnT.2845",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in livede"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in livede"
      },
      {
       "ref": "KnT.2847",
@@ -52352,7 +52724,11 @@
        "ther",
        "heer"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛr",
+       "er"
+      ]
      }
     ],
     "new_features": []
@@ -52366,13 +52742,13 @@
     },
     {
      "question": "In KnT.2833, is the final -e of *Troye* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *allas*); *Troye* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *allas*); *Troye* has 1 syllable here.",
      "ref": "KnT.2833",
      "source": "scansion"
     },
     {
      "question": "In KnT.2827, is the final -e of *Infinite* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *been*); *Infinite* has 4 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *been*); *Infinite* has 4 syllables here.",
      "ref": "KnT.2827",
      "source": "scansion"
     },
@@ -52893,12 +53269,12 @@
      {
       "ref": "KnT.2859",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in love"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in love"
      },
      {
       "ref": "KnT.2877",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in bare"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in bare"
      }
     ]
    },
@@ -52977,7 +53353,11 @@
        "comaundement",
        "sent"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛmənt",
+       "ɛnt"
+      ]
      },
      {
       "a": "KnT.2873",
@@ -52986,7 +53366,11 @@
        "arcite",
        "whyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      }
     ],
     "new_features": []
@@ -53000,13 +53384,13 @@
     },
     {
      "question": "In KnT.2856, is the final -e of *honurable* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *in*); *honurable* has 3 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *in*); *honurable* has 3 syllables here.",
      "ref": "KnT.2856",
      "source": "scansion"
     },
     {
      "question": "In KnT.2854, is the final -e of *Caste* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *now*); *Caste* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *now*); *Caste* has 2 syllables here.",
      "ref": "KnT.2854",
      "source": "scansion"
     },
@@ -53622,7 +54006,11 @@
        "arcite",
        "whyte"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɪtə",
+       "itə"
+      ]
      },
      {
       "a": "KnT.2899",
@@ -53631,7 +54019,11 @@
        "were",
        "bere"
       ],
-      "kind": "e_dependent"
+      "kind": "e_dependent",
+      "keys": [
+       "ɛr",
+       "ɛrə"
+      ]
      }
     ],
     "new_features": []
@@ -53645,13 +54037,13 @@
     },
     {
      "question": "In KnT.2880, is the final -e of *broghte* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *him*); *broghte* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *him*); *broghte* has 1 syllable here.",
      "ref": "KnT.2880",
      "source": "scansion"
     },
     {
      "question": "In KnT.2879, is the final -e of *peple* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *sholde*); *peple* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *sholde*); *peple* has 2 syllables here.",
      "ref": "KnT.2879",
      "source": "scansion"
     },
@@ -54317,12 +54709,12 @@
      {
       "ref": "KnT.2911",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in tyme"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in tyme"
      },
      {
       "ref": "KnT.2916",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in brede"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in brede"
      },
      {
       "ref": "KnT.2921",
@@ -54347,7 +54739,7 @@
      {
       "ref": "KnT.2930",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in fere, wode"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in fere, wode"
      }
     ]
    },
@@ -54462,7 +54854,11 @@
        "gyse",
        "servyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "izə",
+       "ɪzə"
+      ]
      },
      {
       "a": "KnT.2921",
@@ -54471,7 +54867,11 @@
        "popler",
        "laurer"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔplər",
+       "aurər"
+      ]
      },
      {
       "a": "KnT.2927",
@@ -54480,7 +54880,11 @@
        "pees",
        "amadrides"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "es",
+       "ɪdəs"
+      ]
      }
     ],
     "new_features": []
@@ -54494,13 +54898,13 @@
     },
     {
      "question": "In KnT.2905, is the final -e of *wente* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *old*); *wente* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *old*); *wente* has 1 syllable here.",
      "ref": "KnT.2905",
      "source": "scansion"
     },
     {
      "question": "In KnT.2906, is the final -e of *syde* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *duk*); *syde* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *duk*); *syde* has 2 syllables here.",
      "ref": "KnT.2906",
      "source": "scansion"
     },
@@ -55026,7 +55430,7 @@
      {
       "ref": "KnT.2960",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in wake"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in wake"
      }
     ]
    },
@@ -55142,7 +55546,11 @@
        "gyse",
        "servyse"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "izə",
+       "ɪzə"
+      ]
      },
      {
       "a": "KnT.2947",
@@ -55151,7 +55559,11 @@
        "spere",
        "were"
       ],
-      "kind": "e_dependent"
+      "kind": "e_dependent",
+      "keys": [
+       "ɛrə",
+       "ɛr"
+      ]
      }
     ],
     "new_features": []
@@ -55165,13 +55577,13 @@
     },
     {
      "question": "In KnT.2935, is the final -e of *wode* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *wode* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *wode* has 1 syllable here.",
      "ref": "KnT.2935",
      "source": "scansion"
     },
     {
      "question": "In KnT.2934, is the final -e of *drye* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *stokkes*); *drye* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *stokkes*); *drye* has 2 syllables here.",
      "ref": "KnT.2934",
      "source": "scansion"
     },
@@ -55585,12 +55997,12 @@
      {
       "ref": "KnT.2973",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.2974",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.2978",
@@ -55686,7 +56098,11 @@
        "assent",
        "parlement"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "assənt",
+       "ɛmənt"
+      ]
      },
      {
       "a": "KnT.2977",
@@ -55695,7 +56111,11 @@
        "why",
        "sorwefully"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "i",
+       "ɪ"
+      ]
      }
     ],
     "new_features": []
@@ -55709,13 +56129,13 @@
     },
     {
      "question": "In KnT.2966, is the final -e of *tale* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *an*); *tale* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *an*); *tale* has 1 syllable here.",
      "ref": "KnT.2966",
      "source": "scansion"
     },
     {
      "question": "In KnT.2966, is the final -e of *longe* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *tale*); *longe* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *tale*); *longe* has 2 syllables here.",
      "ref": "KnT.2966",
      "source": "scansion"
     },
@@ -56210,7 +56630,7 @@
      {
       "ref": "KnT.2988",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in made, faire"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in made, faire"
      },
      {
       "ref": "KnT.2994",
@@ -56220,12 +56640,12 @@
      {
       "ref": "KnT.2999",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in mowe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in mowe"
      },
      {
       "ref": "KnT.3004",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in thilke, moevere"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in thilke, moevere"
      },
      {
       "ref": "KnT.3008",
@@ -56337,13 +56757,13 @@
     },
     {
      "question": "In KnT.2987, is the final -e of *moevere* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *moevere* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *moevere* has 2 syllables here. The IPA above splits *moevere* into 3 syllables: the rules and the validator count it differently.",
      "ref": "KnT.2987",
      "source": "scansion"
     },
     {
      "question": "In KnT.2987, is the final -e of *firste* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *moevere*); *firste* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *moevere*); *firste* has 2 syllables here.",
      "ref": "KnT.2987",
      "source": "scansion"
     },
@@ -56810,7 +57230,7 @@
      {
       "ref": "KnT.3024",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in brode, somtyme"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in brode, somtyme"
      },
      {
       "ref": "KnT.3027",
@@ -56825,7 +57245,7 @@
      {
       "ref": "KnT.3034",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in thanne"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in thanne"
      }
     ]
    },
@@ -56904,7 +57324,11 @@
        "lye",
        "eye"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "iə",
+       "ɛiə"
+      ]
      },
      {
       "a": "KnT.3027",
@@ -56913,7 +57337,11 @@
        "also",
        "two"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɔ",
+       "o"
+      ]
      }
     ],
     "new_features": []
@@ -56927,13 +57355,13 @@
     },
     {
      "question": "In KnT.3011, is the final -e of *therfore* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *therfore* has 2 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *therfore* has 2 syllables here.",
      "ref": "KnT.3011",
      "source": "scansion"
     },
     {
      "question": "In KnT.3011, is the final -e of *wyse* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *purveyaunce*); *wyse* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *purveyaunce*); *wyse* has 2 syllables here.",
      "ref": "KnT.3011",
      "source": "scansion"
     },
@@ -57386,7 +57814,11 @@
        "eschue",
        "due"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ʊə",
+       "yə"
+      ]
      }
     ],
     "new_features": []
@@ -57400,13 +57832,13 @@
     },
     {
      "question": "In KnT.3036, is the final -e of *prince* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *and*); *prince* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *prince* has 1 syllable here.",
      "ref": "KnT.3036",
      "source": "scansion"
     },
     {
      "question": "In KnT.3036, is the final -e of *alle* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *thing*); *alle* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *thing*); *alle* has 2 syllables here.",
      "ref": "KnT.3036",
      "source": "scansion"
     },
@@ -57863,12 +58295,12 @@
      {
       "ref": "KnT.3058",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in have"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
      },
      {
       "ref": "KnT.3067",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in longe"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in longe"
      }
     ]
    },
@@ -57971,7 +58403,11 @@
        "assent",
        "parlement"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "assənt",
+       "ɛmənt"
+      ]
      }
     ],
     "new_features": []
@@ -57985,13 +58421,13 @@
     },
     {
      "question": "In KnT.3057, is the final -e of *contrarie* sounded or not?",
-     "answer": "Elided before the vowel of the next word: it does not count (before *of*); *contrarie* has 3 syllables here.",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *of*); *contrarie* has 3 syllables here.",
      "ref": "KnT.3057",
      "source": "scansion"
     },
     {
      "question": "In KnT.3058, is the final -e of *have* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *we*); *have* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *we*); *have* has 2 syllables here.",
      "ref": "KnT.3058",
      "source": "scansion"
     },
@@ -58437,7 +58873,7 @@
      {
       "ref": "KnT.3108",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in faire"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in faire"
      },
      {
       "ref": "KnT.3108",
@@ -58569,7 +59005,11 @@
        "bacheler",
        "yeer"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛlər",
+       "er"
+      ]
      },
      {
       "a": "KnT.3107",
@@ -58578,7 +59018,11 @@
        "emelye",
        "amen"
       ],
-      "kind": "no_ipa_rhyme"
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "iə",
+       "amən"
+      ]
      }
     ],
     "new_features": []
@@ -58592,13 +59036,13 @@
     },
     {
      "question": "In KnT.3090, is the final -e of *seyde* sounded or not?",
-     "answer": "Elided before the weak or silent h of the next word: it does not count (before *he*); *seyde* has 1 syllable here.",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *he*); *seyde* has 1 syllable here.",
      "ref": "KnT.3090",
      "source": "scansion"
     },
     {
      "question": "In KnT.3084, is the final -e of *sone* sounded or not?",
-     "answer": "Sounded: it counts as a syllable (before *pardee*); *sone* has 2 syllables here.",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *pardee*); *sone* has 2 syllables here.",
      "ref": "KnT.3084",
      "source": "scansion"
     },
