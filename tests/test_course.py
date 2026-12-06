@@ -3,8 +3,10 @@ new words across both courses, answers from the data."""
 
 from __future__ import annotations
 
+import html
 import itertools
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -621,12 +623,15 @@ def test_a_feminine_line_names_the_count_its_ending_accepts(mil: dict) -> None:
 def test_a_failing_line_lists_all_its_evidence_and_the_spelling_variant(mil: dict) -> None:
     by_ref = {f["ref"]: f for x in mil["lessons"] for f in x["metre"]["failing"]}
     assert len(by_ref["MilP.3173"]["evidence"]) == 2
-    html_ = course_mod.render_lesson(mil, 3)
-    assert (
-        "unsounded; syncopate an unstressed syllable of &#x27;evel&#x27;"
-        in html_.replace("'", "&#x27;")
-        or "evel" in html_
-    )
+    f = by_ref["MilP.3173"]
+    li = re.search(r"<li>MilP\.3173, .*?</li>", course_mod.render_lesson(mil, 3))
+    assert li is not None
+    assert f": {html.escape('; '.join(f['evidence']), quote=True)}" in li.group(0)
+    assert all(html.escape(item, quote=True) in li.group(0) for item in f["evidence"])
+    assert "; " in li.group(0)
+    taught = re.search(r"<li>MilT\.3369, .*?</li>", course_mod.render_lesson(mil, 10))
+    assert taught is not None
+    assert "with them the line counts 10 syllables and scans" in taught.group(0)
     assert by_ref["MilT.3369"]["with_spelling_variants"]["syllables"] == 10
 
 

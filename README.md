@@ -2283,6 +2283,8 @@ On 2026-12-06 the follow-up for #186 (unknown template `teller` refused in `comp
 
 On 2026-12-06 the follow-up for #193 (a test-only change to `tests/test_compose.py`) passed `ruff check .`, `ruff format --check .` and the full suite.
 
+On 2026-12-06 the follow-up for #190 (a test-only change to `tests/test_course.py`) passed `ruff check .`, `ruff format --check .` and the full suite: the Miller course test now matches the rendered `<li>` of MilP.3173 and checks that it joins both evidence items, and checks the spelling-variant note on MilT.3369; replacing the renderer's join with the first evidence item makes it fail. The same change covers the first point of #191.
+
 On 2026-12-06 the reconstruction text and test follow-ups from the #184 review (#187) passed the
 repository gate and `PYTHONPATH=src python3 -m chaucer regenerate --check`. The Plowman draft's
 turn now says that the workers have no time to drink and closes before the reward; its moral has
