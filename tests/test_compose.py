@@ -355,12 +355,18 @@ def test_a_validated_template_for_an_unknown_analogue_is_refused(tmp_path):
 
 
 def test_the_plowman_templates_carry_the_planned_events_and_teller():
-    templates = {t.id: t for t in _inputs()[2].templates}
+    comp = _inputs()[2]
+    templates = {t.id: t for t in comp.templates}
     assert "The Plowman, and he spak" in templates["prologue-any-validated"].lines[1]
     assert "Half of my feeld" in templates["hero-validated"].lines[0]
     assert "pilgrim" in templates["hero-validated"].lines[1]
+    assert "knight" in templates["helper-validated"].lines[0]
+    assert "helpe to werke" in templates["helper-validated"].lines[1]
+    assert "Hunger on the lond" in templates["trouble-validated"].lines[0]
     assert "Hunger droof the folk anon to swinke" in templates["turn-validated"].lines[0]
     assert templates["close-validated"].teller == "Plowman"
+    assert compose._serves(templates["close-validated"], comp.profile(25), "piers-plowman-b")
+    assert not compose._serves(templates["close-validated"], comp.profile(24), "piers-plowman-b")
 
 
 def test_a_preferred_template_that_fails_scansion_falls_back_to_the_ordinary_ones():

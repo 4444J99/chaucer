@@ -2278,10 +2278,12 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ## Verification status
 
 On 2026-12-05 the review fixes for the short Plowman reconstruction (#184) passed the repository
-gate (`ruff check .`, `ruff format --check .`, and the full test suite with `PYTHONPATH=src
-python3 -m pytest -q`) and `PYTHONPATH=src python3 -m chaucer regenerate --check` reported 0 files
-differing. The sample now makes the Plowman speak before his tale, keeps the half-acre condition,
-shows Hunger driving the wasters to work, and restricts the Plowman-specific close to that teller.
+gate (`ruff check .`, `ruff format --check .`, and all 1746 tests with `PYTHONPATH=src python3 -m
+pytest -q`) and `PYTHONPATH=src python3 -m chaucer regenerate --check` reported 0 files differing.
+The sample now makes the Plowman speak before his tale, keeps the half-acre condition, gives the
+knight's offer and Hunger's arrival their planned beats, shows Hunger driving the wasters to work,
+and restricts the Plowman-specific close to that teller; the regression test checks each event and
+that the close serves the Plowman but not the Persoun.
 
 On 2026-12-05 the short reconstruction composer fix (#170, after review) passed `ruff check .`, `ruff format --check .`, the full suite with `PYTHONPATH=src python3 -m pytest -q`, and `PYTHONPATH=src python3 -m chaucer regenerate --check` after regeneration. The validated couplets are now scoped to the analogue or teller they were written for: the committed 2026-12-01 Yeoman draft (analogue `gest-robyn-hode`) passes 22/22 lines with its own couplets and the Plowman sample (`piers-plowman-b`) passes 20/20 across all six passage criteria. Slots of any other analogue (for example the Second Priest's `handlyng-synne`) have no validated couplets yet and compose from the ordinary templates, so the daily drafts of other dates still score below the full tales. `check-reconstruction` still rejects corpus copies and every line remains labelled a machine reconstruction.
 
