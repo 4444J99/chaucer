@@ -2363,12 +2363,12 @@ and the listed pages were rebuilt with `scripts/check_printed_sources.py --write
 citations check clean against the full file. Ran `chaucer regenerate`, `ruff check .`,
 `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
-On 2026-12-07 the Reeve's and Shipman's Tales lexicon pass (#205) entered nine count-only entries with IPA
-readings (iay, outrageously, salutaciouns, continuelly, specially, disioint, lumbardes,
-surely, manciple); the Reeve's report went from 356 to 359 of 470 passing lines and the Shipman's from 335
-to 342 of 434 (other texts mend lines where the same forms stand). Each candidate was tried with every
+On 2026-12-07 the Reeve's and Shipman's Tales lexicon pass (#205) entered eight count-only entries with IPA
+readings (iay, outrageously, salutaciouns, continuelly, disioint, lumbardes,
+surely, manciple); the Reeve's report went from 356 to 358 of 470 passing lines and the Shipman's from 335
+to 340 of 434 (other texts mend lines where the same forms stand). Each candidate was tried with every
 count against every verse line of all 27 committed texts and entered only if it breaks no passing line
-(`tests/test_lexicon_rv_shp_pass.py`). Iohn (it breaks passing Reeve's lines), baar (it breaks a line of the committed 2026-12-01 reconstruction), frankes and grief (verse-line-end forms whose rhymes then conflict with the vowel rules), forms whose count the
+(`tests/test_lexicon_rv_shp_pass.py`). Iohn (it breaks passing Reeve's lines), baar (it breaks a line of the committed 2026-12-01 reconstruction), frankes, grief and specially (verse-line-end forms whose rhymes then conflict with the vowel rules or lose their rhyme-stress reading), forms whose count the
 printed line cannot settle (famulier, delivere, Cantebregge, graciously, naturelly, malvesye, tokenes) and
 common words whose reading varies (sire, there, mery, hevene, neither) were not entered and stay listed.
 The entries rest on Skeat's printed verse lines; his notes were not checked, so none is cited to a printed

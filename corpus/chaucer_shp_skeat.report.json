@@ -101,7 +101,7 @@
       ]
     },
     "lexicon": {
-      "count": 25,
+      "count": 27,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -110,6 +110,7 @@
         "ShipT.1258",
         "ShipT.1279",
         "ShipT.1288",
+        "ShipT.1343",
         "ShipT.1346",
         "ShipT.1348",
         "ShipT.1377",
@@ -125,6 +126,7 @@
         "ShipT.1512",
         "ShipT.1527",
         "ShipT.1532",
+        "ShipT.1533",
         "ShipT.1534",
         "ShipT.1538",
         "ShipT.1539",
@@ -1897,11 +1899,33 @@
       "text": "To have the more cause of aqueintaunce"
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ShipT.1343",
-      "syllables": 10,
+      "syllables": 11,
       "text": "Of yow, which I have loved specially"
     },
     {
@@ -4352,11 +4376,31 @@
       "text": "Daun Iohn him maketh feste and mery chere;"
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ShipT.1533",
-      "syllables": 10,
+      "syllables": 11,
       "text": "And he him tolde agayn ful specially,"
     },
     {
@@ -5654,13 +5698,13 @@
   ],
   "parts": [
     {
-      "failed": 92,
+      "failed": 94,
       "first": "ShipT.1191",
       "form": "heroic_couplet",
       "last": "ShipT.1624",
       "part": "ShipT",
-      "pass_rate": 0.788,
-      "passed": 342,
+      "pass_rate": 0.7834,
+      "passed": 340,
       "total": 434
     }
   ],
@@ -5670,13 +5714,13 @@
     "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
   },
   "summary": {
-    "failed": 92,
-    "failed_excluding_recognised": 92,
-    "pass_rate": 0.788,
-    "passed": 342,
+    "failed": 94,
+    "failed_excluding_recognised": 94,
+    "pass_rate": 0.7834,
+    "passed": 340,
     "recognised": 0,
     "total": 434,
-    "valid": 342,
-    "valid_rate": 0.788
+    "valid": 340,
+    "valid_rate": 0.7834
   }
 }

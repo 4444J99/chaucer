@@ -7,7 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
-- The Reeve's and Shipman's Tales lexicon pass enters nine count-only entries (Iay, outrageously, salutaciouns, continuelly, specially, disioint, lumbardes, surely, manciple), each checked against every verse line of all 27 texts: the Reeve's report goes from 356 to 359 of 470 passing lines and the Shipman's from 335 to 342 of 434.
+- The Reeve's and Shipman's Tales lexicon pass enters eight count-only entries (Iay, outrageously, salutaciouns, continuelly, disioint, lumbardes, surely, manciple), each checked against every verse line of all 27 texts: the Reeve's report goes from 356 to 358 of 470 passing lines and the Shipman's from 335 to 340 of 434.
 - The Franklin's Tale second lexicon pass enters ten cited-by-printed-line entries (considering, contrarien, illusion, illusiouns, mansions, Iolyer, Aries, superstitious, Porcia, chief): the Franklin's report goes from 644 to 653 of 952 passing lines and its lexicon failures from 70 to 60.
 - The Miller's Tale course names the spelling variant that actually changes a failing line's syllable count, instead of always naming Iohn.
 
