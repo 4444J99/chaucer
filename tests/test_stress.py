@@ -99,8 +99,8 @@ def test_a_stressed_eleventh_syllable_is_not_a_feminine_ending():
 
 
 def test_lines_outside_nine_to_eleven_syllables_are_unaligned_not_failed():
-    # GP.15: twelve syllables as the validator counts them (the -e of shires sounded)
-    check = _check("chaucer_gp_skeat", "GP.15")
+    # GP.16: twelve syllables as the validator counts them (the -e of Engelond sounded)
+    check = _check("chaucer_gp_skeat", "GP.16")
     assert check.syllables == 12 and not check.aligned and not check.ok
     assert stress.describe(check).startswith("12 syllables: no nine- to eleven-position")
     short = stress.check_line("And smale fowles")
@@ -108,7 +108,7 @@ def test_lines_outside_nine_to_eleven_syllables_are_unaligned_not_failed():
 
 
 def test_tally_counts_aligned_fit_and_allowances():
-    checks = [_check("chaucer_gp_skeat", r) for r in ("GP.1", "GP.105", "GP.15", "GP.44")]
+    checks = [_check("chaucer_gp_skeat", r) for r in ("GP.1", "GP.105", "GP.16", "GP.44")]
     counts = stress.tally(checks)
     assert counts == {
         "lines": 4,
@@ -143,21 +143,21 @@ def test_corpus_baseline_over_the_25_canterbury_texts():
     counts = stress.tally(checks)
     # the figures README and docs/STATUS.md quote
     assert len(reader.STEMS) == 25
-    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14847, 9602)
-    assert counts["fit_rate"] == 0.6467
+    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14856, 9606)
+    assert counts["fit_rate"] == 0.6466
     assert counts["allowances"] == {
-        stress.IAMBIC: 8832,
+        stress.IAMBIC: 8837,
         stress.INITIAL_INVERSION: 669,
         stress.HEADLESS: 71,
-        stress.BROKEN_BACKED: 30,
+        stress.BROKEN_BACKED: 29,
     }
 
 
 def test_the_criterion_in_validate_passage_against_the_general_prologue():
     path = CORPUS / "chaucer_gp_skeat.txt"
     profile = validation.profile_corpus(parse_corpus(path.read_bytes(), path.stem))
-    assert profile.stress["aligned"] == 752 and profile.stress["fit"] == 516
-    assert profile.stress["fit_rate"] == 0.6862
+    assert profile.stress["aligned"] == 753 and profile.stress["fit"] == 517
+    assert profile.stress["fit_rate"] == 0.6866
     passage = [
         CorpusLine("p:1", _lines("chaucer_gp_skeat")["GP.105"]),
         CorpusLine("p:2", _lines("chaucer_gp_skeat")["GP.44"]),
@@ -166,7 +166,7 @@ def test_the_criterion_in_validate_passage_against_the_general_prologue():
     report = validation.validate_passage(passage, profile)
     crit = next(c for c in report["criteria"] if c["id"] == "stress")
     assert crit["score"] == 0.5
-    assert crit["corpus_baseline"]["fit_rate"] == 0.6862
+    assert crit["corpus_baseline"]["fit_rate"] == 0.6866
     m = crit["measured"]
     assert (m["aligned"], m["fit"], m["unaligned"]) == (2, 1, 1)
     rows = {r["ref"]: r for r in m["per_line"]}
@@ -176,7 +176,7 @@ def test_the_criterion_in_validate_passage_against_the_general_prologue():
     assert report["combined_score"] is None
     text = validation.format_text(report)
     assert "== Stress (alternating pattern against word stress): 0.5000" in text
-    assert "1/2 aligned lines fit (1 unaligned); corpus 516/752 (0.6862)" in text
+    assert "1/2 aligned lines fit (1 unaligned); corpus 517/753 (0.6866)" in text
 
 
 def test_tail_rhyme_lines_are_not_stress_checked():

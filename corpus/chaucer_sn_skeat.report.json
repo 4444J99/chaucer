@@ -7,13 +7,12 @@
       "refs": []
     },
     "elision": {
-      "count": 51,
+      "count": 50,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "SNP.4",
         "SNP.5",
-        "SNP.9",
         "SNP.27",
         "SNP.28",
         "SNP.32",
@@ -330,36 +329,14 @@
       "text": "For he, that with his thousand cordes slye"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'Continuelly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'Continuelly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "Continuelly",
-            "word_index": 0
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNP.9",
       "stanza": 2,
       "stanza_line": 2,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Continuelly us waiteth to biclappe,"
     },
     {
@@ -9409,15 +9386,15 @@
   ],
   "parts": [
     {
-      "failed": 36,
+      "failed": 35,
       "first": "SNP.1",
       "form": "rhyme_royal",
       "last": "SNP.119",
       "part": "SNP",
-      "pass_rate": 0.6975,
-      "passed": 83,
+      "pass_rate": 0.7059,
+      "passed": 84,
       "stanzas": 17,
-      "stanzas_all_pass": 3,
+      "stanzas_all_pass": 4,
       "total": 119
     },
     {
@@ -9439,13 +9416,13 @@
     "sha256": "524197ea794af7da989d06eae7882ab134b5702d17907b6bfd58d90f1a6c99b5"
   },
   "summary": {
-    "failed": 144,
-    "failed_excluding_recognised": 144,
-    "pass_rate": 0.7396,
-    "passed": 409,
+    "failed": 143,
+    "failed_excluding_recognised": 143,
+    "pass_rate": 0.7414,
+    "passed": 410,
     "recognised": 0,
     "total": 553,
-    "valid": 409,
-    "valid_rate": 0.7396
+    "valid": 410,
+    "valid_rate": 0.7414
   }
 }

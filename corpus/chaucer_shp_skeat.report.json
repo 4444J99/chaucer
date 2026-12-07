@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 25,
+      "count": 23,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -22,9 +22,7 @@
         "ShipT.1355",
         "ShipT.1363",
         "ShipT.1371",
-        "ShipT.1419",
         "ShipT.1452",
-        "ShipT.1465",
         "ShipT.1484",
         "ShipT.1488",
         "ShipT.1500",
@@ -103,17 +101,15 @@
       ]
     },
     "lexicon": {
-      "count": 30,
+      "count": 25,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "ShipT.1198",
         "ShipT.1221",
         "ShipT.1248",
         "ShipT.1258",
         "ShipT.1279",
         "ShipT.1288",
-        "ShipT.1343",
         "ShipT.1346",
         "ShipT.1348",
         "ShipT.1377",
@@ -129,14 +125,11 @@
         "ShipT.1512",
         "ShipT.1527",
         "ShipT.1532",
-        "ShipT.1533",
         "ShipT.1534",
         "ShipT.1538",
         "ShipT.1539",
         "ShipT.1545",
-        "ShipT.1557",
-        "ShipT.1577",
-        "ShipT.1601"
+        "ShipT.1577"
       ]
     },
     "variant": {
@@ -246,34 +239,11 @@
       "text": "That men hem doon at festes and at daunces;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'salutaciouns': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'salutaciouns': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "salutaciouns",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1198",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Swiche salutaciouns and contenaunces"
     },
     {
@@ -1927,33 +1897,11 @@
       "text": "To have the more cause of aqueintaunce"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'specially': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'specially': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "specially",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1343",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Of yow, which I have loved specially"
     },
     {
@@ -2962,33 +2910,11 @@
       "text": "Scarsly amonges twelve ten shul thryve,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1419",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Continuelly, lastinge un-to our age."
     },
     {
@@ -3434,33 +3360,11 @@
       "text": "God help me so, I wolde it were youres!"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'surely' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'surely' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "surely",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1465",
-      "syllables": 11,
+      "syllables": 10,
       "text": "I shal nat faille surely of my day,"
     },
     {
@@ -4448,31 +4352,11 @@
       "text": "Daun Iohn him maketh feste and mery chere;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'specially': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'specially': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "specially",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1533",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And he him tolde agayn ful specially,"
     },
     {
@@ -4849,33 +4733,11 @@
       "text": "Creaunced hath, and payd eek in Parys,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Lumbardes': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Lumbardes': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Lumbardes",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1557",
-      "syllables": 11,
+      "syllables": 10,
       "text": "To certeyn Lumbardes, redy in hir hond,"
     },
     {
@@ -5430,31 +5292,11 @@
       "text": "That he hath had ful ofte tymes here."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'disioint': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'disioint': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "disioint",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1601",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But sith I see I stonde in this disioint,"
     },
     {
@@ -5812,13 +5654,13 @@
   ],
   "parts": [
     {
-      "failed": 99,
+      "failed": 92,
       "first": "ShipT.1191",
       "form": "heroic_couplet",
       "last": "ShipT.1624",
       "part": "ShipT",
-      "pass_rate": 0.7719,
-      "passed": 335,
+      "pass_rate": 0.788,
+      "passed": 342,
       "total": 434
     }
   ],
@@ -5828,13 +5670,13 @@
     "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
   },
   "summary": {
-    "failed": 99,
-    "failed_excluding_recognised": 99,
-    "pass_rate": 0.7719,
-    "passed": 335,
+    "failed": 92,
+    "failed_excluding_recognised": 92,
+    "pass_rate": 0.788,
+    "passed": 342,
     "recognised": 0,
     "total": 434,
-    "valid": 335,
-    "valid_rate": 0.7719
+    "valid": 342,
+    "valid_rate": 0.788
   }
 }
