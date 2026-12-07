@@ -3726,7 +3726,7 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.7594
+          "pass_rate": 0.7606
         },
         "id": "metre",
         "measured": {
@@ -5181,7 +5181,7 @@
         "cannot_show": "An unattested pair is not a bad rhyme: one prologue of 860 lines holds a small fraction of Chaucer's rhymes. The IPA comparison inherits the transcriber's limits (vowel quality from spelling, so open and close long e and o and the y / i spellings can disagree; no stress shift in Romance words such as bacheler), so it can reject good rhymes; corpus_baseline gives its agreement rate on the corpus couplets. The passage is assumed to be in couplets; other rhyme schemes are not detected.",
         "corpus_baseline": {
           "couplet_pairs": 5104,
-          "ipa_rhyme_agreement": 0.9129
+          "ipa_rhyme_agreement": 0.9116
         },
         "id": "rhyme",
         "measured": {
@@ -7340,9 +7340,9 @@
         "cannot_show": "It is a coarse shape statistic: short passages give noisy distributions, it shares every limit of the validator's syllable count, and a passage can match the distribution with no other resemblance to the corpus.",
         "corpus_baseline": {
           "syllables": {
-            "10": 0.3393,
-            "11": 0.5061,
-            "12": 0.1204,
+            "10": 0.3402,
+            "11": 0.5058,
+            "12": 0.1199,
             "13": 0.0129,
             "14": 0.001,
             "15": 0.0002,
@@ -7351,7 +7351,7 @@
             "6": 0.0005,
             "7": 0.0031,
             "8": 0.006,
-            "9": 0.0102
+            "9": 0.0101
           },
           "words_per_line_mean": 7.8473,
           "words_per_line_stdev": 1.2497
@@ -7362,10 +7362,10 @@
             "10": 0.2673,
             "11": 0.7327
           },
-          "total_variation_distance": 0.2266,
+          "total_variation_distance": 0.2269,
           "words_per_line_mean": 8.5941
         },
-        "score": 0.7734,
+        "score": 0.7731,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -7373,15 +7373,15 @@
         "can_show": "Whether each line's lexical stresses (the transcriber's: lexicon, then unstressed prefix, then Romance ending, else initial; monosyllables free) can sit on the beats of an allowed template with no stressed syllable on an off-beat and no schwa or stress-adjacent syllable on a beat, and which allowance (iambic, initial inversion, headless, broken-backed; Davis in the Riverside Chaucer, ten Brink) it needs.",
         "cannot_show": "The transcriber's stress is a heuristic: it misses unmarked prefixes (bigan) and stresses Romance words one way where Chaucer uses both (honour, vertu). Free monosyllables make the check permissive, and lines the validator counts outside 9 to 11 syllables are unaligned and not scored. About a third of Chaucer's own aligned lines do not fit (see corpus_baseline), so a misfit is not evidence of a bad line and a fit is not evidence of a good one.",
         "corpus_baseline": {
-          "aligned": 14847,
+          "aligned": 14856,
           "allowances": {
-            "broken_backed": 30,
+            "broken_backed": 29,
             "headless": 71,
-            "iambic": 8832,
+            "iambic": 8838,
             "initial_inversion": 669
           },
-          "feminine": 5455,
-          "fit": 9602,
+          "feminine": 5448,
+          "fit": 9607,
           "fit_rate": 0.6467,
           "lines": 17190
         },

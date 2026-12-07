@@ -1,22 +1,22 @@
 {
   "baseline": {
-    "failed": 322,
-    "passed": 868,
+    "failed": 319,
+    "passed": 871,
     "total": 1190
   },
   "candidates": [
     {
-      "broken": 8,
-      "fixed": 25,
+      "broken": 9,
+      "fixed": 24,
       "fixed_refs": [
         "MLT.1009",
         "MLT.1033",
-        "MLT.1125",
         "MLT.1147",
-        "MLT.151"
+        "MLT.151",
+        "MLT.184"
       ],
-      "gain": 17,
-      "in_failing_lines": 30,
+      "gain": 15,
+      "in_failing_lines": 29,
       "variant": "syncope",
       "word": "custance"
     },
@@ -91,7 +91,7 @@
         "MLT.446"
       ],
       "gain": 7,
-      "in_failing_lines": 30,
+      "in_failing_lines": 29,
       "variant": "no_final_e",
       "word": "custance"
     },
@@ -198,21 +198,6 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "come"
-    },
-    {
-      "broken": 1,
-      "fixed": 5,
-      "fixed_refs": [
-        "MLE.1178",
-        "MLT.1020",
-        "MLT.1081",
-        "MLT.1109",
-        "MLT.274"
-      ],
-      "gain": 4,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "fader"
     },
     {
       "broken": 0,
@@ -323,19 +308,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "MLT.1081",
-        "MLT.1125",
-        "MLT.183"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "specially"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "MLT.1120",
         "MLT.1155",
         "MLT.502"
@@ -386,20 +358,6 @@
       "word": "sone"
     },
     {
-      "broken": 2,
-      "fixed": 4,
-      "fixed_refs": [
-        "MLI.84",
-        "MLI.90",
-        "MLT.1125",
-        "MLT.374"
-      ],
-      "gain": 2,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "tale"
-    },
-    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -434,6 +392,20 @@
       "in_failing_lines": 4,
       "variant": "syncope",
       "word": "entente"
+    },
+    {
+      "broken": 2,
+      "fixed": 4,
+      "fixed_refs": [
+        "MLE.1178",
+        "MLT.1020",
+        "MLT.1109",
+        "MLT.274"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
+      "variant": "syncope",
+      "word": "fader"
     },
     {
       "broken": 0,
@@ -543,9 +515,33 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "shulde"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MLT.556",
+        "MLT.741"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "take"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MLT.1142",
+        "MLT.824"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "taketh"
     }
   ],
-  "candidates_considered": 706,
+  "candidates_considered": 701,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ml_skeat.txt"

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 201,
-    "passed": 1011,
+    "failed": 199,
+    "passed": 1013,
     "total": 1212
   },
   "candidates": [
@@ -405,18 +405,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "ClT.312",
-        "ClT.765"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "specially"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "ClP.45",
         "ClT.175"
       ],
@@ -509,9 +497,20 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "face"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ClT.561"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "trowe"
     }
   ],
-  "candidates_considered": 516,
+  "candidates_considered": 510,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cl_skeat.txt"

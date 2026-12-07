@@ -602,16 +602,16 @@ apart, never forced into a group).
 
 | Text | Pairs | Feminine | Masculine | -e dependent | No IPA rhyme |
 |------|-------|----------|-----------|--------------|--------------|
-| All 25 texts | 9031 | 4252 | 3992 | 38 | 749 |
+| All 25 texts | 9031 | 4252 | 3981 | 38 | 760 |
 
 Pairs follow each part's form: couplets, the rhyme-royal, sixain and Monk's stanza schemes, and
 for Sir Thopas the scheme declared for each tail-rhyme stanza. Prose (Melibee, the Parson's Tale
 and the Retraction) has no rhyme pairs.
 
 Chaucer's rhymes are the standard evidence for his final -e: words that had one rhyme with each
-other, not with words that never did. The index bears that out. Of the 8282 pairs that rhyme (as
-transcribed or with an -e read the other way), 4290 join two words with a final -e, 3992 join two
-words without one, and **none** joins a word with a final -e to a word without. The 749 unmatched
+other, not with words that never did. The index bears that out. Of the 8271 pairs that rhyme (as
+transcribed or with an -e read the other way), 4290 join two words with a final -e, 3981 join two
+words without one, and **none** joins a word with a final -e to a word without. The 760 unmatched
 pairs are mostly vowel length or quality the transcriber guesses differently on the two sides
 (*aryse / servyse*), and a few words whose spelling hides an -e (GP.9-10 *melodye / ye*, "eye").
 
@@ -2362,6 +2362,19 @@ unsourced rather than guessed; no gloss was found wrong. The excerpt `corpus/pri
 and the listed pages were rebuilt with `scripts/check_printed_sources.py --write`; the glossary
 citations check clean against the full file. Ran `chaucer regenerate`, `ruff check .`,
 `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
+
+On 2026-12-07 the Reeve's and Shipman's Tales lexicon pass (#205) entered nine count-only entries with IPA
+readings (iay, outrageously, salutaciouns, continuelly, specially, disioint, lumbardes,
+surely, manciple); the Reeve's report went from 356 to 359 of 470 passing lines and the Shipman's from 335
+to 342 of 434 (other texts mend lines where the same forms stand). Each candidate was tried with every
+count against every verse line of all 27 committed texts and entered only if it breaks no passing line
+(`tests/test_lexicon_rv_shp_pass.py`). Iohn (it breaks passing Reeve's lines), baar (it breaks a line of the committed 2026-12-01 reconstruction), frankes and grief (verse-line-end forms whose rhymes then conflict with the vowel rules), forms whose count the
+printed line cannot settle (famulier, delivere, Cantebregge, graciously, naturelly, malvesye, tokenes) and
+common words whose reading varies (sire, there, mery, hevene, neither) were not entered and stay listed.
+The entries rest on Skeat's printed verse lines; his notes were not checked, so none is cited to a printed
+volume beyond the line itself, and each IPA is the rules' transcription merged to the counted syllables, not
+checked against a pronouncing source. The remaining failures are uncertain. Ran `chaucer regenerate`,
+`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-07 the Franklin's Tale second lexicon pass (#204) entered ten count-only entries with IPA
 readings (considering, contrarien, illusion, illusiouns, mansions, Iolyer, Aries, superstitious, Porcia,

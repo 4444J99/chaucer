@@ -416,6 +416,29 @@ DEFAULT_LEXICON: Lexicon = {
     "superstitious": LexEntry(ipa="sy.pər.ˈstɪ.tʃjʊs", core=4, final_e=False),
     "porcia": LexEntry(ipa="ˈpɔr.sjə", core=2, final_e=False),
     "chief": LexEntry(ipa="ˈtʃiːf", core=1, final_e=False),
+    # Reeve's and Shipman's Tales lexicon pass (#205). Each entry below sets the syllable count
+    # (``core`` and ``final_e``) of a form Skeat prints in the Reeve's Prologue and Tale or the
+    # Shipman's Tale whose vowel pair the rules split. The count is the one that makes the printed
+    # verse lines in which the form stands scan (Skeat vol. 5, Reeve's Tale, A. 3919-4324; Shipman's
+    # Tale, B. 1190-1624); each entry was checked against every verse line of all 27 committed texts
+    # and breaks no line that passed without it. Skeat's notes were not checked for these forms.
+    # Each IPA is the rules' transcription merged to the counted number of syllables and was not
+    # checked against a pronouncing source.
+    #
+    # Not entered: Iohn (it breaks passing lines in the Reeve's Tale); frankes and grief (verse-line
+    # end forms whose rhyme pairs then conflict with the vowel rules); baar (it breaks a committed
+    # reconstruction line); forms whose count the printed line cannot settle (famulier, delivere,
+    # cantebregge, graciously, naturelly, malvesye, tokenes); and common words whose reading varies
+    # (sire, there, mery, hevene, neither). They stay listed.
+    "iay": LexEntry(ipa="dʒaɪ", core=1, final_e=False),
+    "outrageously": LexEntry(ipa="uː.ˈtraː.dʒjʊs.liː", core=4, final_e=False),
+    "salutaciouns": LexEntry(ipa="sa.lyː.ˈtaː.sjuːns", core=4, final_e=False),
+    "continuelly": LexEntry(ipa="kɔn.ˈtɪ.nwɛl.liː", core=4, final_e=False),
+    "specially": LexEntry(ipa="ˈspɛ.sjal.liː", core=3, final_e=False),
+    "disioint": LexEntry(ipa="dɪs.ˈdʒɔɪnt", core=2, final_e=False),
+    "lumbardes": LexEntry(ipa="ˈlum.bards", core=2, final_e=False),
+    "surely": LexEntry(ipa="ˈsyː.rliː", core=2, final_e=False),
+    "manciple": LexEntry(ipa="ˈman.sɪ.plə", core=3, final_e=False),
 }
 
 

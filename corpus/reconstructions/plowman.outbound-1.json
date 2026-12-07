@@ -920,7 +920,7 @@
             ]
           },
           "corpus_baseline": {
-            "pass_rate": 0.7953
+            "pass_rate": 0.7977
           },
           "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
           "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one."
@@ -1200,7 +1200,7 @@
           },
           "corpus_baseline": {
             "couplet_pairs": 394,
-            "ipa_rhyme_agreement": 0.9047
+            "ipa_rhyme_agreement": 0.9023
           },
           "can_show": "Whether a rhyme pair is one the corpus itself uses, whether each rhyme word is used in rhyme position there, and whether the two words share the transcriber's rhyme (last full vowel and everything after it, IPA without length marks).",
           "cannot_show": "An unattested pair is not a bad rhyme: one prologue of 860 lines holds a small fraction of Chaucer's rhymes. The IPA comparison inherits the transcriber's limits (vowel quality from spelling, so open and close long e and o and the y / i spellings can disagree; no stress shift in Romance words such as bacheler), so it can reject good rhymes; corpus_baseline gives its agreement rate on the corpus couplets. The passage is assumed to be in couplets; other rhyme schemes are not detected."
@@ -1291,22 +1291,22 @@
         {
           "id": "line_length",
           "title": "Line-length distribution",
-          "score": 0.8674,
+          "score": 0.8686,
           "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
           "measured": {
             "syllables": {
               "10": 0.4,
               "11": 0.6
             },
-            "total_variation_distance": 0.1326,
+            "total_variation_distance": 0.1314,
             "words_per_line_mean": 8.7
           },
           "corpus_baseline": {
             "syllables": {
               "9": 0.007,
-              "10": 0.3674,
+              "10": 0.3686,
               "11": 0.5,
-              "12": 0.1151,
+              "12": 0.114,
               "13": 0.0105
             },
             "words_per_line_mean": 7.8698,
@@ -1558,12 +1558,12 @@
           },
           "corpus_baseline": {
             "lines": 860,
-            "aligned": 752,
-            "fit": 516,
-            "fit_rate": 0.6862,
+            "aligned": 753,
+            "fit": 517,
+            "fit_rate": 0.6866,
             "feminine": 304,
             "allowances": {
-              "iambic": 489,
+              "iambic": 490,
               "initial_inversion": 23,
               "headless": 3,
               "broken_backed": 1
