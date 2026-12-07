@@ -32,11 +32,12 @@
       ]
     },
     "final_e": {
-      "count": 18,
+      "count": 19,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "PhyT.20",
+        "PhyT.32",
         "PhyT.36",
         "PhyT.45",
         "PhyT.71",
@@ -443,11 +444,31 @@
       "text": "In which that Nature hadde swich delyt."
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'lilie' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'lilie' unsounded",
+            "kind": "unsound_final_e",
+            "word": "lilie",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PhyT.32",
-      "syllables": 10,
+      "syllables": 11,
       "text": "For right as she can peynte a lilie whyt"
     },
     {
@@ -3477,13 +3498,13 @@
   ],
   "parts": [
     {
-      "failed": 50,
+      "failed": 51,
       "first": "PhyT.1",
       "form": "heroic_couplet",
       "last": "PhyT.286",
       "part": "PhyT",
-      "pass_rate": 0.8252,
-      "passed": 236,
+      "pass_rate": 0.8217,
+      "passed": 235,
       "total": 286
     }
   ],
@@ -3493,13 +3514,13 @@
     "sha256": "9062a793b9ff9079b341ec86bcaa1e2c76ca3c4e3db941d65759842fc41f7257"
   },
   "summary": {
-    "failed": 50,
-    "failed_excluding_recognised": 50,
-    "pass_rate": 0.8252,
-    "passed": 236,
+    "failed": 51,
+    "failed_excluding_recognised": 51,
+    "pass_rate": 0.8217,
+    "passed": 235,
     "recognised": 0,
     "total": 286,
-    "valid": 236,
-    "valid_rate": 0.8252
+    "valid": 235,
+    "valid_rate": 0.8217
   }
 }

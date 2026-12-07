@@ -5148,10 +5148,10 @@
     {
      "ref": "KnT.1036",
      "text": "Than is the lilie upon his stalke grene,",
-     "ipa": "ðan ɪs ðə ˈlɪlj‿ˈyː.pɔn hɪs ˈstal.kə ˈgrɛː.nə",
-     "syllables": 11,
-     "ok": true,
-     "kind": "feminine"
+     "ipa": "ðan ɪs ðə lɪ.ˈliː‿ˈyː.pɔn hɪs ˈstal.k(ə) ˈgrɛː.nə",
+     "syllables": 12,
+     "ok": false,
+     "kind": null
     },
     {
      "ref": "KnT.1037",
@@ -5599,6 +5599,11 @@
       "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in emelye"
      },
      {
+      "ref": "KnT.1036",
+      "kind": "final_e_vs_metre",
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in stalke"
+     },
+     {
       "ref": "KnT.1040",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in wone"
@@ -5617,9 +5622,9 @@
    },
    "metre": {
     "lines": 26,
-    "passed": 20,
+    "passed": 19,
     "masculine": 9,
-    "feminine": 11,
+    "feminine": 10,
     "final_e": {
      "sounded": 8,
      "elided_vowel": 5,
@@ -5662,6 +5667,18 @@
       "recognised": false,
       "evidence": [
        "'Emelye': proper name with no lexicon entry; its count varies"
+      ]
+     },
+     {
+      "ref": "KnT.1036",
+      "syllables": 12,
+      "reasons": [
+       "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "cause": "elision",
+      "recognised": false,
+      "evidence": [
+       "'lilie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      },
      {
@@ -36174,10 +36191,10 @@
     {
      "ref": "KnT.2178",
      "text": "An egle tame, as eny lilie whyt.",
-     "ipa": "an ˈɛː.glə ˈtaːm‿as ˈɛː.nɪ ˈlɪl.jə hwɪt",
-     "syllables": 10,
-     "ok": true,
-     "kind": "masculine"
+     "ipa": "an ˈɛː.gl(ə) ˈtaːm‿as ˈɛː.nɪ lɪ.ˈliː.(ə) hwɪt",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
     },
     {
      "ref": "KnT.2179",
@@ -36649,6 +36666,11 @@
     ],
     "conflicts": [
      {
+      "ref": "KnT.2178",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in egle, lilie"
+     },
+     {
       "ref": "KnT.2183",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in noble"
@@ -36672,8 +36694,8 @@
    },
    "metre": {
     "lines": 30,
-    "passed": 21,
-    "masculine": 11,
+    "passed": 20,
+    "masculine": 10,
     "feminine": 10,
     "final_e": {
      "sounded": 11,
@@ -36704,6 +36726,18 @@
       "recognised": false,
       "evidence": [
        "syncopate an unstressed syllable of 'wered'"
+      ]
+     },
+     {
+      "ref": "KnT.2178",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'egle' unsounded"
       ]
      },
      {

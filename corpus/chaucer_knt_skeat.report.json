@@ -10,7 +10,7 @@
       ]
     },
     "elision": {
-      "count": 174,
+      "count": 175,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -27,6 +27,7 @@
         "KnT.992",
         "KnT.1010",
         "KnT.1016",
+        "KnT.1036",
         "KnT.1042",
         "KnT.1046",
         "KnT.1053",
@@ -191,7 +192,7 @@
       ]
     },
     "final_e": {
-      "count": 208,
+      "count": 209,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -311,6 +312,7 @@
         "KnT.2125",
         "KnT.2132",
         "KnT.2163",
+        "KnT.2178",
         "KnT.2185",
         "KnT.2187",
         "KnT.2197",
@@ -2821,11 +2823,33 @@
       "text": "That Emelye, that fairer was to sene"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "'lilie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'lilie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "lilie",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "KnT.1036",
-      "syllables": 11,
+      "syllables": 12,
       "text": "Than is the lilie upon his stalke grene,"
     },
     {
@@ -17448,11 +17472,31 @@
       "text": "Up-on his hand he bar, for his deduyt,"
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'egle' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'egle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "egle",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "KnT.2178",
-      "syllables": 10,
+      "syllables": 11,
       "text": "An egle tame, as eny lilie whyt."
     },
     {
@@ -29062,13 +29106,13 @@
   ],
   "parts": [
     {
-      "failed": 497,
+      "failed": 499,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7791,
-      "passed": 1753,
+      "pass_rate": 0.7782,
+      "passed": 1751,
       "total": 2250
     }
   ],
@@ -29078,13 +29122,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 497,
-    "failed_excluding_recognised": 492,
-    "pass_rate": 0.7791,
-    "passed": 1753,
+    "failed": 499,
+    "failed_excluding_recognised": 494,
+    "pass_rate": 0.7782,
+    "passed": 1751,
     "recognised": 5,
     "total": 2250,
-    "valid": 1758,
-    "valid_rate": 0.7813
+    "valid": 1756,
+    "valid_rate": 0.7804
   }
 }

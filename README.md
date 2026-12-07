@@ -1288,7 +1288,7 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 | Criterion | Score | Corpus baseline |
 |-----------|-------|-----------------|
 | `metre` | share of lines the existing scansion validator accepts | 0.786 |
-| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8419 sounded or line-final -e per line |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8407 sounded or line-final -e per line |
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
@@ -1327,9 +1327,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,866 aligned, 9,611 fit (0.6465: 8,841
-iambic, 670 initial inversion, 71 headless, 29 broken-backed); in the General Prologue 516 of 752
-(0.6862). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,881 aligned, 9,628 fit (0.647: 8,857
+iambic, 671 initial inversion, 71 headless, 29 broken-backed); in the General Prologue 515 of 752
+(0.6848). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
@@ -2283,12 +2283,12 @@ On 2026-12-07 the pronunciation coverage pass (#208) classified the 3,253 Tales 
 by cause (2,646 `final_e_vs_metre`, 710 `rhyme_vs_vowel_rules`, 6 `no_rule`, with overlaps; the
 report's "Why lines are not covered" tables) and took the largest cause that is certain: lexicon
 entries whose count the printed verse lines settle. Of 512 candidate forms, a search tried every
-alternative syllable count against all 27 texts; five entries (sorweful, loveres, someres,
-somtyme, lilie) fix at least four failing lines each and break
-no passing one, and coverage rises from 16,084 to 16,094 of 19,337 lines (83.18% to 83.23%), uncovered
-3,253 to 3,243. Nine other candidates (adversitee, undertake, maydenhede, worthinesse, sevene, overal,
-floures, remedie, evene), office, renoun, audience, cecilie and bretheren were tried and left out because, as verse-line-end forms, they
-created 115 new rhyme conflicts; forms that fix only some of their lines (namely, pertelote, therby,
+alternative syllable count against all 27 texts; four entries (sorweful, loveres, someres,
+somtyme) fix at least four failing lines each and break
+no passing one, and coverage rises from 16,084 to 16,095 of 19,337 lines (83.18% to 83.23%), uncovered
+3,253 to 3,242. Nine other candidates (adversitee, undertake, maydenhede, worthinesse, sevene, overal,
+floures, remedie, evene), office, lilie, renoun, audience, cecilie and bretheren were tried and left out because, as verse-line-end forms, they
+created new rhyme conflicts; forms that fix only some of their lines (namely, pertelote, therby,
 citee, angel, corage, solas), forms that leave the syllable total unchanged (apayd, magestee), ialous
 and common words whose reading varies (hevene, sire, mery, madame, degree) stay listed as uncertain.
 The `final_e_vs_metre` class that remains (have, more, wolde, seye, alle, love and the like) is the

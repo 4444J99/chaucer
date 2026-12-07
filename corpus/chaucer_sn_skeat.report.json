@@ -7,12 +7,13 @@
       "refs": []
     },
     "elision": {
-      "count": 48,
+      "count": 50,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "SNP.4",
         "SNP.5",
+        "SNP.27",
         "SNP.28",
         "SNP.32",
         "SNP.34",
@@ -35,6 +36,7 @@
         "SNT.212",
         "SNT.216",
         "SNT.218",
+        "SNT.220",
         "SNT.231",
         "SNT.239",
         "SNT.267",
@@ -62,7 +64,7 @@
       ]
     },
     "final_e": {
-      "count": 48,
+      "count": 49,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -70,6 +72,7 @@
         "SNP.43",
         "SNP.45",
         "SNP.79",
+        "SNP.91",
         "SNP.92",
         "SNP.99",
         "SNP.100",
@@ -557,14 +560,34 @@
       "text": "Right of thy glorious lyf and passioun,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'lilie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'lilie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "lilie",
+            "word_index": 8
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "SNP.27",
       "stanza": 4,
       "stanza_line": 6,
-      "syllables": 11,
+      "syllables": 12,
       "text": "Thou with thy gerland wroght of rose and lilie;"
     },
     {
@@ -1520,10 +1543,19 @@
         "alternatives": [],
         "cause": "elision",
         "evidence": [
+          "'lilie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
           "syncopate an unstressed syllable of 'hevenes'"
         ],
         "recognised": false,
         "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'lilie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "lilie",
+            "word_index": 7
+          },
           {
             "cause": "elision",
             "delta": -1,
@@ -1538,12 +1570,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "13 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "SNP.87",
       "stanza": 13,
       "stanza_line": 3,
-      "syllables": 12,
+      "syllables": 13,
       "text": "It is to seye in English 'hevenes lilie,'"
     },
     {
@@ -1580,14 +1612,34 @@
       "text": "And grene of conscience, and of good fame"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sole' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sole' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sole",
+            "word_index": 1
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "SNP.91",
       "stanza": 13,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 12,
       "text": "The sole savour, 'lilie' was hir name."
     },
     {
@@ -3745,14 +3797,34 @@
       "text": "With-inne his chambre with an angel stonde;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "'lilie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "'lilie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
+            "kind": "glide",
+            "word": "lilie",
+            "word_index": 7
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "SNT.220",
       "stanza": 15,
       "stanza_line": 3,
-      "syllables": 11,
+      "syllables": 12,
       "text": "This angel hadde of roses and of lilie"
     },
     {
@@ -9140,25 +9212,25 @@
   ],
   "parts": [
     {
-      "failed": 32,
+      "failed": 34,
       "first": "SNP.1",
       "form": "rhyme_royal",
       "last": "SNP.119",
       "part": "SNP",
-      "pass_rate": 0.7311,
-      "passed": 87,
+      "pass_rate": 0.7143,
+      "passed": 85,
       "stanzas": 17,
       "stanzas_all_pass": 4,
       "total": 119
     },
     {
-      "failed": 101,
+      "failed": 102,
       "first": "SNT.120",
       "form": "rhyme_royal",
       "last": "SNT.553",
       "part": "SNT",
-      "pass_rate": 0.7673,
-      "passed": 333,
+      "pass_rate": 0.765,
+      "passed": 332,
       "stanzas": 62,
       "stanzas_all_pass": 11,
       "total": 434
@@ -9170,13 +9242,13 @@
     "sha256": "524197ea794af7da989d06eae7882ab134b5702d17907b6bfd58d90f1a6c99b5"
   },
   "summary": {
-    "failed": 133,
-    "failed_excluding_recognised": 133,
-    "pass_rate": 0.7595,
-    "passed": 420,
+    "failed": 136,
+    "failed_excluding_recognised": 136,
+    "pass_rate": 0.7541,
+    "passed": 417,
     "recognised": 0,
     "total": 553,
-    "valid": 420,
-    "valid_rate": 0.7595
+    "valid": 417,
+    "valid_rate": 0.7541
   }
 }

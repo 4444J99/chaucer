@@ -416,31 +416,6 @@
    {
     "decision": "sounded",
     "result": "no rhyme evidence",
-    "unusable": [
-     {
-      "partner": "cecilie",
-      "partner_ref": "SNP.28",
-      "ref": "SNP.27"
-     },
-     {
-      "partner": "cecilie",
-      "partner_ref": "SNP.85",
-      "ref": "SNP.87"
-     },
-     {
-      "partner": "cecilie",
-      "partner_ref": "SNT.218",
-      "ref": "SNT.220"
-     }
-    ],
-    "verdict": "no rhyme evidence",
-    "with_e": [],
-    "without_e": [],
-    "word": "lilie"
-   },
-   {
-    "decision": "sounded",
-    "result": "no rhyme evidence",
     "unusable": [],
     "verdict": "no rhyme evidence",
     "with_e": [],
@@ -1321,7 +1296,7 @@
   "counts": {
    "agrees": 18,
    "conflicts": 3,
-   "no rhyme evidence": 33
+   "no rhyme evidence": 32
   },
   "not_applicable": [
    "aries",
@@ -6902,7 +6877,7 @@
    ]
   },
   {
-   "pairs": 312,
+   "pairs": 315,
    "refs": [
     "GP.23",
     "GP.45",
@@ -7182,9 +7157,12 @@
     "NPT.4627",
     "SNP.8",
     "SNP.15",
+    "SNP.27",
+    "SNP.85",
     "SNT.134",
     "SNT.156",
     "SNT.158",
+    "SNT.218",
     "SNT.289",
     "SNT.291",
     "SNT.314",
@@ -7241,6 +7219,7 @@
     "boterflye",
     "bye",
     "carie",
+    "cecilie",
     "champartye",
     "chivachye",
     "chivalrye",
@@ -7294,6 +7273,7 @@
     "iupartye",
     "lecherye",
     "letuarie",
+    "lilie",
     "lucye",
     "lumbardye",
     "lunarie",
@@ -17312,14 +17292,14 @@
  "summary": {
   "all": {
    "e_dependent": 38,
-   "feminine": 4249,
+   "feminine": 4252,
    "masculine": 3992,
-   "no_ipa_rhyme": 752,
+   "no_ipa_rhyme": 749,
    "pairs": 9031,
    "rhymes_if_e_silent": 38,
    "rhymes_if_e_sounded": 38,
    "rhyming_pairs_by_final_e": {
-    "e_with_e": 4287,
+    "e_with_e": 4290,
     "e_with_none": 0,
     "none_with_none": 3992
    },
@@ -17627,14 +17607,14 @@
   },
   "sn": {
    "e_dependent": 2,
-   "feminine": 177,
+   "feminine": 180,
    "masculine": 109,
-   "no_ipa_rhyme": 28,
+   "no_ipa_rhyme": 25,
    "pairs": 316,
    "rhymes_if_e_silent": 2,
    "rhymes_if_e_sounded": 2,
    "rhyming_pairs_by_final_e": {
-    "e_with_e": 179,
+    "e_with_e": 182,
     "e_with_none": 0,
     "none_with_none": 109
    },
@@ -26666,9 +26646,11 @@
    "word": "cecile"
   },
   {
-   "partners": 0,
+   "partners": 1,
    "transcribed": "sounded",
-   "unusable": [
+   "unusable": [],
+   "verdict": "rhymes with -e words",
+   "with_e": [
     {
      "partner": "lilie",
      "partner_ref": "SNP.27",
@@ -26685,8 +26667,6 @@
      "ref": "SNT.218"
     }
    ],
-   "verdict": "no rhyme evidence",
-   "with_e": [],
    "without_e": [],
    "word": "cecilie"
   },
@@ -49949,9 +49929,11 @@
    "word": "likerousnesse"
   },
   {
-   "partners": 0,
+   "partners": 1,
    "transcribed": "sounded",
-   "unusable": [
+   "unusable": [],
+   "verdict": "rhymes with -e words",
+   "with_e": [
     {
      "partner": "cecilie",
      "partner_ref": "SNP.28",
@@ -49968,8 +49950,6 @@
      "ref": "SNT.220"
     }
    ],
-   "verdict": "no rhyme evidence",
-   "with_e": [],
    "without_e": [],
    "word": "lilie"
   },
@@ -90734,7 +90714,7 @@
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.22","line":"And for to putte us fro swich ydelnesse,","word":"ydelnesse","final_e":"sounded"},"b":{"ref":"SNP.24","line":"I have heer doon my feithful bisinesse,","word":"bisinesse","final_e":"sounded"},"endings":["ɛssə","ɛssə"],"kind":"feminine","sound":"ɛssə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.23","line":"That cause is of so greet confusioun,","word":"confusioun","final_e":"none"},"b":{"ref":"SNP.25","line":"After the legende, in translacioun","word":"translacioun","final_e":"none"},"endings":["un","un"],"kind":"masculine","sound":"un","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.25","line":"After the legende, in translacioun","word":"translacioun","final_e":"none"},"b":{"ref":"SNP.26","line":"Right of thy glorious lyf and passioun,","word":"passioun","final_e":"none"},"endings":["un","un"],"kind":"masculine","sound":"un","flags":[],"repairs":[]},
-{"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.27","line":"Thou with thy gerland wroght of rose and lilie;","word":"lilie","final_e":"sounded"},"b":{"ref":"SNP.28","line":"Thee mene I, mayde and martir, seint Cecilie!","word":"cecilie","final_e":"sounded"},"endings":["ɪljə","iə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.27","line":"Thou with thy gerland wroght of rose and lilie;","word":"lilie","final_e":"sounded"},"b":{"ref":"SNP.28","line":"Thee mene I, mayde and martir, seint Cecilie!","word":"cecilie","final_e":"sounded"},"endings":["iə","iə"],"kind":"feminine","sound":"iə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.29","line":"And thou that flour of virgines art alle,","word":"alle","final_e":"sounded"},"b":{"ref":"SNP.31","line":"To thee at my biginning first I calle;","word":"calle","final_e":"sounded"},"endings":["allə","allə"],"kind":"feminine","sound":"allə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.30","line":"Of whom that Bernard list so wel to wryte,","word":"wryte","final_e":"sounded"},"b":{"ref":"SNP.32","line":"Thou comfort of us wrecches, do me endyte","word":"endyte","final_e":"sounded"},"endings":["itə","itə"],"kind":"feminine","sound":"itə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.32","line":"Thou comfort of us wrecches, do me endyte","word":"endyte","final_e":"sounded"},"b":{"ref":"SNP.33","line":"Thy maydens deeth, that wan thurgh hir meryte","word":"meryte","final_e":"sounded"},"endings":["itə","ɪtə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
@@ -90767,7 +90747,7 @@
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.79","line":"Foryeve me, that I do no diligence","word":"diligence","final_e":"sounded"},"b":{"ref":"SNP.81","line":"For both have I the wordes and sentence","word":"sentence","final_e":"sounded"},"endings":["ɛnsə","ɛnsə"],"kind":"feminine","sound":"ɛnsə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.81","line":"For both have I the wordes and sentence","word":"sentence","final_e":"sounded"},"b":{"ref":"SNP.82","line":"Of him that at the seintes reverence","word":"reverence","final_e":"sounded"},"endings":["ɛnsə","ɛnsə"],"kind":"feminine","sound":"ɛnsə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.83","line":"The storie wroot, and folwe hir legende,","word":"legende","final_e":"sounded"},"b":{"ref":"SNP.84","line":"And prey yow, that ye wol my werk amende.","word":"amende","final_e":"sounded"},"endings":["ɛndə","ɛndə"],"kind":"feminine","sound":"ɛndə","flags":[],"repairs":[]},
-{"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.85","line":"First wolde I yow the name of seint Cecilie","word":"cecilie","final_e":"sounded"},"b":{"ref":"SNP.87","line":"It is to seye in English 'hevenes lilie,'","word":"lilie","final_e":"sounded"},"endings":["iə","ɪljə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.85","line":"First wolde I yow the name of seint Cecilie","word":"cecilie","final_e":"sounded"},"b":{"ref":"SNP.87","line":"It is to seye in English 'hevenes lilie,'","word":"lilie","final_e":"sounded"},"endings":["iə","iə"],"kind":"feminine","sound":"iə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.86","line":"Expoune, as men may in hir storie see,","word":"see","final_e":"none"},"b":{"ref":"SNP.88","line":"For pure chastnesse of virginitee;","word":"virginitee","final_e":"none"},"endings":["e","e"],"kind":"masculine","sound":"e","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.88","line":"For pure chastnesse of virginitee;","word":"virginitee","final_e":"none"},"b":{"ref":"SNP.89","line":"Or, for she whytnesse hadde of honestee,","word":"honestee","final_e":"none"},"endings":["e","e"],"kind":"masculine","sound":"e","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNP.90","line":"And grene of conscience, and of good fame","word":"fame","final_e":"sounded"},"b":{"ref":"SNP.91","line":"The sole savour, 'lilie' was hir name.","word":"name","final_e":"sounded"},"endings":["amə","amə"],"kind":"feminine","sound":"amə","flags":[],"repairs":[]},
@@ -90843,7 +90823,7 @@
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNT.212","line":"'Levestow this thing or no? sey ye or nay.'","word":"nay","final_e":"none"},"b":{"ref":"SNT.214","line":"'For sother thing than this, I dar wel say,","word":"say","final_e":"none"},"endings":["ai","ai"],"kind":"masculine","sound":"ai","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNT.214","line":"'For sother thing than this, I dar wel say,","word":"say","final_e":"none"},"b":{"ref":"SNT.215","line":"Under the hevene no wight thinke may.'","word":"may","final_e":"none"},"endings":["ai","ai"],"kind":"masculine","sound":"ai","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNT.216","line":"Tho vanisshed the olde man, he niste where,","word":"where","final_e":"sounded"},"b":{"ref":"SNT.217","line":"And pope Urban him cristened right there.","word":"there","final_e":"sounded"},"endings":["ɛrə","ɛrə"],"kind":"feminine","sound":"ɛrə","flags":[],"repairs":[]},
-{"text":"sn","form":"rhyme_royal","a":{"ref":"SNT.218","line":"Valerian goth hoom, and fint Cecilie","word":"cecilie","final_e":"sounded"},"b":{"ref":"SNT.220","line":"This angel hadde of roses and of lilie","word":"lilie","final_e":"sounded"},"endings":["iə","ɪljə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"sn","form":"rhyme_royal","a":{"ref":"SNT.218","line":"Valerian goth hoom, and fint Cecilie","word":"cecilie","final_e":"sounded"},"b":{"ref":"SNT.220","line":"This angel hadde of roses and of lilie","word":"lilie","final_e":"sounded"},"endings":["iə","iə"],"kind":"feminine","sound":"iə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNT.219","line":"With-inne his chambre with an angel stonde;","word":"stonde","final_e":"sounded"},"b":{"ref":"SNT.221","line":"Corones two, the which he bar in honde;","word":"honde","final_e":"sounded"},"endings":["ɔndə","ɔndə"],"kind":"feminine","sound":"ɔndə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNT.221","line":"Corones two, the which he bar in honde;","word":"honde","final_e":"sounded"},"b":{"ref":"SNT.222","line":"And first to Cecile, as I understonde,","word":"understonde","final_e":"sounded"},"endings":["ɔndə","ɔndə"],"kind":"feminine","sound":"ɔndə","flags":[],"repairs":[]},
 {"text":"sn","form":"rhyme_royal","a":{"ref":"SNT.223","line":"He yaf that oon, and after gan he take","word":"take","final_e":"sounded"},"b":{"ref":"SNT.224","line":"That other to Valerian, hir make.","word":"make","final_e":"sounded"},"endings":["akə","akə"],"kind":"feminine","sound":"akə","flags":[],"repairs":[]},

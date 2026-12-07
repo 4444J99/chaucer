@@ -494,7 +494,6 @@ DEFAULT_LEXICON: Lexicon = {
     "loveres": LexEntry(ipa="ˈlʊv.rəs", core=2, final_e=False),
     "someres": LexEntry(ipa="ˈsɔːm.rəs", core=1, final_e=True),
     "somtyme": LexEntry(ipa="ˈsɔm.tɪm", core=2, final_e=False),
-    "lilie": LexEntry(ipa="ˈlɪl.jə", core=1, final_e=True),
 }
 
 

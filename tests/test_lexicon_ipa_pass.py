@@ -24,7 +24,6 @@ ENTRIES = {
     "loveres": (2, False),
     "someres": (1, True),
     "somtyme": (2, False),
-    "lilie": (1, True),
 }
 
 LEFT_OUT = (
@@ -39,6 +38,7 @@ LEFT_OUT = (
     "remedie",
     "evene",
     "office",
+    "lilie",
     "renoun",
     "audience",
     "cecilie",

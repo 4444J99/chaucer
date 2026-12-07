@@ -74,7 +74,7 @@
       ]
     },
     "final_e": {
-      "count": 75,
+      "count": 76,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -90,6 +90,7 @@
         "NPT.4020",
         "NPT.4042",
         "NPT.4048",
+        "NPT.4053",
         "NPT.4056",
         "NPT.4057",
         "NPT.4059",
@@ -1704,11 +1705,33 @@
       "text": "Lyk asur were his legges, and his toon;"
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'lilie' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'lilie' unsounded",
+            "kind": "unsound_final_e",
+            "word": "lilie",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4053",
-      "syllables": 10,
+      "syllables": 11,
       "text": "His nayles whytter than the lilie flour,"
     },
     {
@@ -9711,13 +9734,13 @@
       "total": 54
     },
     {
-      "failed": 161,
+      "failed": 162,
       "first": "NPT.4011",
       "form": "heroic_couplet",
       "last": "NPT.4636",
       "part": "NPT",
-      "pass_rate": 0.7428,
-      "passed": 465,
+      "pass_rate": 0.7412,
+      "passed": 464,
       "total": 626
     },
     {
@@ -9737,13 +9760,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 183,
-    "failed_excluding_recognised": 183,
-    "pass_rate": 0.7371,
-    "passed": 513,
+    "failed": 184,
+    "failed_excluding_recognised": 184,
+    "pass_rate": 0.7356,
+    "passed": 512,
     "recognised": 0,
     "total": 696,
-    "valid": 513,
-    "valid_rate": 0.7371
+    "valid": 512,
+    "valid_rate": 0.7356
   }
 }
