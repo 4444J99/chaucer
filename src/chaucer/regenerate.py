@@ -256,8 +256,10 @@ def steps(root: Path | str = ".") -> list[Step]:
             ("tests/test_troilus_short.py::test_committed_forms_files_match_a_fresh_build",),
         ),
         Step(
-            "Reading courses (General Prologue; Knight's Tale; Miller's and Reeve's Prologues and Tales)",
-            "chaucer course; chaucer course --text knt; chaucer course --text mil; chaucer course --text rv",
+            "Reading courses (General Prologue; Knight's Tale; Miller's and Reeve's Prologues "
+            "and Tales)",
+            "chaucer course; chaucer course --text knt; chaucer course --text mil; "
+            "chaucer course --text rv",
             (
                 ("course",),
                 ("course", "--text", "knt"),

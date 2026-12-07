@@ -32,8 +32,8 @@ Everything is computed from the corpus file, the seed glossary, the lexicon, the
 rules, the rhyme pairing and the committed scansion report; the output has no timestamps, so the
 same input gives the same bytes. :func:`write` writes ``index.html``, one printable page per
 lesson and ``course.json``: the General Prologue course in ``corpus/course/``, the Knight's Tale
-course in ``corpus/course/knt/``, and the Miller's course in ``corpus/course/mil/`` and the Reeve's, which answers the Miller's and
-continues all three, in ``corpus/course/rv/``.
+course in ``corpus/course/knt/``, the Miller's course in ``corpus/course/mil/`` and the Reeve's,
+which answers the Miller's and continues all three, in ``corpus/course/rv/``.
 """
 
 from __future__ import annotations
