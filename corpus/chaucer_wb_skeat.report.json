@@ -360,7 +360,7 @@
       ]
     },
     "lexicon": {
-      "count": 60,
+      "count": 61,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -411,6 +411,7 @@
         "WBP.830",
         "WBP.847",
         "WBT.943",
+        "WBT.983",
         "WBT.1018",
         "WBT.1028",
         "WBT.1032",
@@ -14738,11 +14739,31 @@
       "text": "Redeth Ovyde, and ther ye may it lere."
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "WBT.983",
-      "syllables": 10,
+      "syllables": 11,
       "text": "This knight, of which my tale is specially,"
     },
     {
@@ -18911,13 +18932,13 @@
       "total": 856
     },
     {
-      "failed": 116,
+      "failed": 117,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.7157,
-      "passed": 292,
+      "pass_rate": 0.7132,
+      "passed": 291,
       "total": 408
     }
   ],
@@ -18927,13 +18948,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 384,
-    "failed_excluding_recognised": 382,
-    "pass_rate": 0.6962,
-    "passed": 880,
+    "failed": 385,
+    "failed_excluding_recognised": 383,
+    "pass_rate": 0.6954,
+    "passed": 879,
     "recognised": 2,
     "total": 1264,
-    "valid": 882,
-    "valid_rate": 0.6978
+    "valid": 881,
+    "valid_rate": 0.697
   }
 }

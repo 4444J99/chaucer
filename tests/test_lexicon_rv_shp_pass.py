@@ -24,7 +24,6 @@ ENTRIES = {
     "outrageously": (4, False),
     "salutaciouns": (4, False),
     "continuelly": (4, False),
-    "specially": (3, False),
     "disioint": (2, False),
     "lumbardes": (2, False),
     "surely": (2, False),
@@ -34,6 +33,7 @@ ENTRIES = {
 LEFT_OUT = (
     "iohn",
     "baar",
+    "specially",
     "frankes",
     "grief",
     "famulier",
@@ -110,13 +110,13 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 
 def test_reports_count_the_pass():
-    for stem, total, passed in (("rv", 470, 359), ("shp", 434, 342)):
+    for stem, total, passed in (("rv", 470, 358), ("shp", 434, 340)):
         path = CORPUS / f"chaucer_{stem}_skeat.report.json"
         summary = json.loads(path.read_text("utf-8"))["summary"]
         assert (summary["total"], summary["passed"]) == (total, passed), stem
 
 
-@pytest.mark.parametrize("word", ["iay", "outrageously", "specially", "disioint"])
+@pytest.mark.parametrize("word", ["iay", "outrageously", "disioint"])
 def test_line_end_entries_keep_the_rules_ending_so_their_rhymes_still_match(word, monkeypatch):
     entry = lex.DEFAULT_LEXICON[word]
     monkeypatch.delitem(lex.DEFAULT_LEXICON, word)

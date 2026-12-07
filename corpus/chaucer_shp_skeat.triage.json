@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 92,
-    "passed": 342,
+    "failed": 94,
+    "passed": 340,
     "total": 434
   },
   "candidates": [
@@ -22,6 +22,21 @@
     },
     {
       "broken": 0,
+      "fixed": 6,
+      "fixed_refs": [
+        "ShipT.1336",
+        "ShipT.1342",
+        "ShipT.1343",
+        "ShipT.1387",
+        "ShipT.1610"
+      ],
+      "gain": 6,
+      "in_failing_lines": 12,
+      "variant": "no_final_e",
+      "word": "have"
+    },
+    {
+      "broken": 0,
       "fixed": 5,
       "fixed_refs": [
         "ShipT.1371",
@@ -34,21 +49,6 @@
       "in_failing_lines": 7,
       "variant": "syncope",
       "word": "frankes"
-    },
-    {
-      "broken": 1,
-      "fixed": 5,
-      "fixed_refs": [
-        "ShipT.1336",
-        "ShipT.1342",
-        "ShipT.1387",
-        "ShipT.1610",
-        "ShipT.1613"
-      ],
-      "gain": 4,
-      "in_failing_lines": 11,
-      "variant": "no_final_e",
-      "word": "have"
     },
     {
       "broken": 0,
@@ -210,6 +210,18 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "sire"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "ShipT.1343",
+        "ShipT.1533"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "specially"
     },
     {
       "broken": 0,
@@ -471,20 +483,9 @@
       "in_failing_lines": 1,
       "variant": "no_final_e",
       "word": "answere"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "ShipT.1602"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "answere"
     }
   ],
-  "candidates_considered": 215,
+  "candidates_considered": 217,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_shp_skeat.txt"

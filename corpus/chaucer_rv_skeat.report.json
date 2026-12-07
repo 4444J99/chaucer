@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 28,
+      "count": 29,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -27,6 +27,7 @@
         "RvT.4108",
         "RvT.4120",
         "RvT.4129",
+        "RvT.4131",
         "RvT.4133",
         "RvT.4160",
         "RvT.4189",
@@ -3914,11 +3915,34 @@
       "text": "Slyk as he fyndes, or taa slyk as he bringes."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'specially' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'specially' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "specially",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "RvT.4131",
-      "syllables": 11,
+      "syllables": 12,
       "text": "But specially, I pray thee, hoste dere,"
     },
     {
@@ -6336,13 +6360,13 @@
       "total": 66
     },
     {
-      "failed": 95,
+      "failed": 96,
       "first": "RvT.3921",
       "form": "heroic_couplet",
       "last": "RvT.4324",
       "part": "RvT",
-      "pass_rate": 0.7649,
-      "passed": 309,
+      "pass_rate": 0.7624,
+      "passed": 308,
       "total": 404
     }
   ],
@@ -6352,13 +6376,13 @@
     "sha256": "61c06ff89870c9dd10bbd98e222f4529c3a0365c30e0fa0f7b5f0dcb7833a09c"
   },
   "summary": {
-    "failed": 111,
-    "failed_excluding_recognised": 111,
-    "pass_rate": 0.7638,
-    "passed": 359,
+    "failed": 112,
+    "failed_excluding_recognised": 112,
+    "pass_rate": 0.7617,
+    "passed": 358,
     "recognised": 0,
     "total": 470,
-    "valid": 359,
-    "valid_rate": 0.7638
+    "valid": 358,
+    "valid_rate": 0.7617
   }
 }
