@@ -390,6 +390,32 @@ DEFAULT_LEXICON: Lexicon = {
     "signified": LexEntry(ipa="ˈsɪg.nɪ.faɪd", core=3, final_e=False),
     "scariot": LexEntry(ipa="ˈskar.jɔt", core=2, final_e=False),
     "iangleth": LexEntry(ipa="ˈdʒaŋg.lɛθ", core=2, final_e=False),
+    # Franklin's Prologue and Tale second lexicon pass (#204). Each entry below sets the syllable
+    # count (``core`` and ``final_e``) of a form Skeat prints in the Franklin's Words, Prologue or
+    # Tale whose vowel pair the rules split. The count is the one that makes the printed verse
+    # lines in which the form stands scan; the evidence is Skeat's printed lines in the committed
+    # corpus (Skeat vol. 5, Franklin's Tale, F. 673-1624). Each entry was checked against every
+    # verse line of all 27 committed texts and breaks no line that passed without it. Skeat's notes
+    # were not checked for these forms; the entries rest on the printed lines alone (README,
+    # "Verification status"). Each IPA is the rules' transcription merged to the counted number of
+    # syllables and was not checked against a pronouncing source.
+    #
+    # Not entered: a form at the end of a verse line (curiously, convenients, continuaunce,
+    # penalopee, galathee, cithero), because a count-only entry gives the rhyme pronunciation
+    # correction no reading; forms whose count the printed line cannot settle (the Breton and
+    # classical names Britaigne, Armorik, Pamphilus, Neptunus, Protheselaus, Demociones, Lacedomie);
+    # and common words (sire, madame, wole, toke, lete) whose reading varies from line to line.
+    # They stay listed as lexicon failures.
+    "considering": LexEntry(ipa="kɔn.ˈsɪ.drɪŋg", core=3, final_e=False),
+    "contrarien": LexEntry(ipa="kɔn.ˈtra.rjɛn", core=3, final_e=False),
+    "illusion": LexEntry(ipa="ɪ.ˈlyː.zjuːn", core=3, final_e=False),
+    "illusiouns": LexEntry(ipa="ɪ.ˈlyː.zjuːns", core=3, final_e=False),
+    "mansions": LexEntry(ipa="ˈman.sjʊns", core=2, final_e=False),
+    "iolyer": LexEntry(ipa="ˈjɔl.jər", core=2, final_e=False),
+    "aries": LexEntry(ipa="ˈa.rjɛs", core=2, final_e=False),
+    "superstitious": LexEntry(ipa="sy.pər.ˈstɪ.tʃjʊs", core=4, final_e=False),
+    "porcia": LexEntry(ipa="ˈpɔr.sjə", core=2, final_e=False),
+    "chief": LexEntry(ipa="ˈtʃiːf", core=1, final_e=False),
 }
 
 

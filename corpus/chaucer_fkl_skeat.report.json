@@ -96,7 +96,7 @@
       ]
     },
     "final_e": {
-      "count": 147,
+      "count": 148,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -195,6 +195,7 @@
         "FranT.1234",
         "FranT.1260",
         "FranT.1267",
+        "FranT.1282",
         "FranT.1283",
         "FranT.1296",
         "FranT.1314",
@@ -272,13 +273,11 @@
       ]
     },
     "lexicon": {
-      "count": 70,
+      "count": 60,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "FranW.675",
         "FranW.680",
-        "FranW.705",
         "FranP.721",
         "FranP.722",
         "FranT.771",
@@ -290,7 +289,6 @@
         "FranT.889",
         "FranT.909",
         "FranT.919",
-        "FranT.927",
         "FranT.952",
         "FranT.969",
         "FranT.970",
@@ -298,7 +296,6 @@
         "FranT.1002",
         "FranT.1019",
         "FranT.1033",
-        "FranT.1046",
         "FranT.1047",
         "FranT.1058",
         "FranT.1061",
@@ -307,9 +304,7 @@
         "FranT.1100",
         "FranT.1102",
         "FranT.1110",
-        "FranT.1134",
         "FranT.1136",
-        "FranT.1154",
         "FranT.1159",
         "FranT.1183",
         "FranT.1184",
@@ -322,11 +317,8 @@
         "FranT.1241",
         "FranT.1264",
         "FranT.1268",
-        "FranT.1272",
         "FranT.1278",
-        "FranT.1282",
         "FranT.1286",
-        "FranT.1292",
         "FranT.1297",
         "FranT.1315",
         "FranT.1339",
@@ -339,7 +331,6 @@
         "FranT.1440",
         "FranT.1443",
         "FranT.1446",
-        "FranT.1448",
         "FranT.1479",
         "FranT.1487",
         "FranT.1526",
@@ -373,33 +364,11 @@
       "text": "And gentilly I preise wel thy wit,'"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Frankeleyn': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Frankeleyn': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Frankeleyn",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranW.675",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Quod the Frankeleyn, 'considering thy youthe,"
     },
     {
@@ -774,33 +743,11 @@
       "text": "Un-to your wil; now herkneth what I seye."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'contrarien': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'contrarien': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "contrarien",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranW.705",
-      "syllables": 12,
+      "syllables": 11,
       "text": "I wol yow nat contrarien in no wyse"
     },
     {
@@ -4034,42 +3981,11 @@
       "text": "Daunced a squyer biforen Dorigen,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iolyer': Skeat's initial I for J is read by the rules as a vowel syllable",
-          "syncopate an unstressed syllable of 'fressher'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iolyer': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iolyer",
-            "word_index": 4
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'fressher'",
-            "kind": "syncope",
-            "word": "fressher",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.927",
-      "syllables": 12,
+      "syllables": 10,
       "text": "That fressher was and Iolyer of array,"
     },
     {
@@ -5878,31 +5794,11 @@
       "text": "Your blisful suster, Lucina the shene,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'chief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'chief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "chief",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1046",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That of the see is chief goddesse and quene,"
     },
     {
@@ -7251,33 +7147,11 @@
       "text": "For holy chirches feith in our bileve"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'illusion': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'illusion': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "illusion",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1134",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ne suffreth noon illusion us to greve."
     },
     {
@@ -7541,34 +7415,11 @@
       "text": "At Orliens som old felawe y-finde,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'mansions': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'mansions': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "mansions",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1154",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That hadde this mones mansions in minde,"
     },
     {
@@ -9534,31 +9385,11 @@
       "text": "To maken his Iapes and his wrecchednesse"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'superstitious': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'superstitious': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "superstitious",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1272",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of swich a superstitious cursednesse."
     },
     {
@@ -9657,25 +9488,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'Aries': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'thilke' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Aries': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Aries",
-            "word_index": 6
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -9689,10 +9508,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "FranT.1282",
-      "syllables": 13,
+      "syllables": 12,
       "text": "Fro the heed of thilke fixe Aries above"
     },
     {
@@ -9843,33 +9662,11 @@
       "text": "And knew also his othere observaunces"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'illusiouns': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'illusiouns': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "illusiouns",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1292",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For swiche illusiouns and swiche meschaunces"
     },
     {
@@ -12287,33 +12084,11 @@
       "text": "No lenger wolde she live after his day."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Porcia': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Porcia': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Porcia",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1448",
-      "syllables": 11,
+      "syllables": 10,
       "text": "The same of noble Porcia telle I may;"
     },
     {
@@ -14805,13 +14580,13 @@
   ],
   "parts": [
     {
-      "failed": 9,
+      "failed": 7,
       "first": "FranW.673",
       "form": "heroic_couplet",
       "last": "FranW.708",
       "part": "FranW",
-      "pass_rate": 0.75,
-      "passed": 27,
+      "pass_rate": 0.8056,
+      "passed": 29,
       "total": 36
     },
     {
@@ -14825,13 +14600,13 @@
       "total": 20
     },
     {
-      "failed": 293,
+      "failed": 286,
       "first": "FranT.729",
       "form": "heroic_couplet",
       "last": "FranT.1624",
       "part": "FranT",
-      "pass_rate": 0.673,
-      "passed": 603,
+      "pass_rate": 0.6808,
+      "passed": 610,
       "total": 896
     }
   ],
@@ -14841,13 +14616,13 @@
     "sha256": "e24a84ac87f01077faacb88660f1a99ca1fddf83274b95f2ba462946d8b3834c"
   },
   "summary": {
-    "failed": 308,
-    "failed_excluding_recognised": 308,
-    "pass_rate": 0.6765,
-    "passed": 644,
+    "failed": 299,
+    "failed_excluding_recognised": 299,
+    "pass_rate": 0.6859,
+    "passed": 653,
     "recognised": 0,
     "total": 952,
-    "valid": 644,
-    "valid_rate": 0.6765
+    "valid": 653,
+    "valid_rate": 0.6859
   }
 }

@@ -65,7 +65,7 @@
       ]
     },
     "lexicon": {
-      "count": 12,
+      "count": 11,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -76,7 +76,6 @@
         "PrT.1808",
         "PrT.1814",
         "PrT.1819",
-        "PrT.1826",
         "PrT.1828",
         "PrT.1834",
         "PrT.1868",
@@ -2986,37 +2985,14 @@
       "text": "Up-on his here ay lyth this innocent"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'chief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'chief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "chief",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1826",
       "stanza": 22,
       "stanza_line": 2,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Biforn the chief auter, whyl masse laste,"
     },
     {
@@ -3797,13 +3773,13 @@
       "total": 35
     },
     {
-      "failed": 34,
+      "failed": 33,
       "first": "PrT.1678",
       "form": "rhyme_royal",
       "last": "PrT.1880",
       "part": "PrT",
-      "pass_rate": 0.8325,
-      "passed": 169,
+      "pass_rate": 0.8374,
+      "passed": 170,
       "stanzas": 29,
       "stanzas_all_pass": 6,
       "total": 203
@@ -3815,13 +3791,13 @@
     "sha256": "bb81082d4deedbe92e19706f8962b45d56034085a44ce8a4498673396567f4ee"
   },
   "summary": {
-    "failed": 43,
-    "failed_excluding_recognised": 43,
-    "pass_rate": 0.832,
-    "passed": 213,
+    "failed": 42,
+    "failed_excluding_recognised": 42,
+    "pass_rate": 0.8359,
+    "passed": 214,
     "recognised": 0,
     "total": 256,
-    "valid": 213,
-    "valid_rate": 0.832
+    "valid": 214,
+    "valid_rate": 0.8359
   }
 }
