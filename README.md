@@ -2297,6 +2297,14 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-07 the glossary citation pass (#209) checked the 385 unsourced seed glosses again against
+the full pinned Skeat vol. 6 (SHA-256 5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773)
+and cited 61 more (996 cited, 324 unsourced), only where the printed entry names the same part of speech
+and covers every sense of the gloss. Entries that print only a reference, a cross-reference ("see Deep"),
+part of the gloss or another part of speech stay in `glossary_unsettled.tsv`. The excerpt, the listed
+pages (two running heads added), the glossary artefacts and `docs/STATUS.md` were regenerated
+with `chaucer regenerate`; `scripts/check_printed_sources.py --write` rebuilt the excerpt from the pinned file.
+
 On 2026-12-07 the pronunciation coverage pass (#208) classified the 3,253 Tales lines without IPA
 by cause (2,646 `final_e_vs_metre`, 710 `rhyme_vs_vowel_rules`, 6 `no_rule`, with overlaps; the
 report's "Why lines are not covered" tables) and took the largest cause that is certain: lexicon

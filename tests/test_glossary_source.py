@@ -93,21 +93,22 @@ def test_every_new_gloss_is_cited_and_coverage_reaches_85_percent(seed, built):
     later = [r for r in rows[first_cited:] if r and not r.startswith("#")]
     assert all(r.count("\t") == 4 and r.split("\t")[4] for r in later)
     s = gs.summary(seed, gs.load_unsettled())
-    assert s["cited"] == len(later) == 935
-    assert s["citations"] == len(gs.seed_citations(seed)) == 1088
+    assert s["cited"] == len(later) == 996
+    assert s["citations"] == len(gs.seed_citations(seed)) == 1149
     cov = built["coverage"]["all"]
     assert cov["glossed_tokens"] / cov["tokens"] >= 0.85
     assert built["cited"] == {
-        "forms": 935,
+        "forms": 996,
         "tokens": sum(e["count"] for e in built["entries"] if e["source"]),
     }
 
 
 def test_second_batch_of_citations_raises_the_cited_count(seed, cites):
-    # #168: 240 more seed glosses cite Skeat vol. 6 (695 before, 935 now), 385 stay unsourced
+    # #168: 240 more seed glosses cite Skeat vol. 6 (695 before, 935 then, 385 unsourced);
+    # #209 cites 61 more (996), 324 stay unsourced
     cited = {form for form, _ in cites}
-    assert len(cited) == 935
-    assert len([g for g in seed.values() if not g.source]) == 385
+    assert len(cited) == 996
+    assert len([g for g in seed.values() if not g.source]) == 324
     for form, headword in (
         ("berd", "Berd"),
         ("wyn", "Wyn"),
@@ -155,7 +156,7 @@ def test_lere_lists_both_attested_senses(built):
 def test_entries_pages_and_command_line_carry_the_source(built):
     fader = glossary.lookup(built, "fader")
     assert fader["source"] == "Skeat 1894 vol. 6, Glossarial Index, p. 92, s.v. Fader (line 19816)"
-    assert glossary.lookup(built, "whan")["source"] is None  # compiled before the pin
+    assert glossary.lookup(built, "whan")["source"].endswith("s.v. Whan (line 52369)")  # #209
     assert glossary.lookup(built, "droghte")["source"] is None
     assert "s.v. Fader (line 19816)" in glossary.format_entry(fader)
     page = (ROOT / "corpus" / "glossary" / "gp.html").read_text("utf-8")
