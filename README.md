@@ -2297,6 +2297,17 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-07 the glossary citation pass (#209) checked the 385 unsourced seed glosses again against
+the full pinned Skeat vol. 6 (SHA-256 5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773)
+and cited 59 more (994 cited, 326 unsourced), only where the printed entry's senses agree with and cover
+every sense of the gloss. The seed's part-of-speech label is the compiler's: where Skeat's entry prints no
+part of speech (nor, bothe, two, tweye, thogh, often, whan, everich and others) the citation supports the
+gloss, not the label. Entries that print only a reference, a cross-reference ("see Deep"), part of the
+gloss or another part of speech stay in `glossary_unsettled.tsv`; armes (no armour sense) and couthe (the
+participle at GP.14 is not settled by the entry) were returned there after review. The excerpt, the listed
+pages, the glossary artefacts and `docs/STATUS.md` were regenerated
+with `chaucer regenerate`; `scripts/check_printed_sources.py --write` rebuilt the excerpt from the pinned file.
+
 On 2026-12-07 the pronunciation coverage pass (#208) classified the 3,253 Tales lines without IPA
 by cause (2,646 `final_e_vs_metre`, 710 `rhyme_vs_vowel_rules`, 6 `no_rule`, with overlaps; the
 report's "Why lines are not covered" tables) and took the largest cause that is certain: lexicon

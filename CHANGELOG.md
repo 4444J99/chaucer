@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- Fifty-nine more seed glosses are cited to Skeat's Glossarial Index (vol. 6; #209): 994 glosses now carry a printed source, 326 stay unsourced.
 - The pronunciation coverage pass (#208) enters four count-only lexicon entries (sorweful, loveres, someres, somtyme; none ends a verse line in a rhyme the vowel rules then split): the Tales' IPA coverage rises from 16,084 to 16,095 of 19,337 lines (83.18% to 83.23%), uncovered lines from 3,253 to 3,242.
 - A fourth reading course, `chaucer course --text rv` (`corpus/course/rv/`): 20 lessons through the Reeve's Prologue and Tale, which answers the Miller's; the General Prologue, Knight's and Miller's courses count as met, so each lesson introduces only what is new, and the course index and site page list it.
 - The Reeve's and Shipman's Tales lexicon pass enters eight count-only entries (Iay, outrageously, salutaciouns, continuelly, disioint, lumbardes, surely, manciple), each checked against every verse line of all 27 texts: the Reeve's report goes from 356 to 358 of 470 passing lines and the Shipman's from 335 to 340 of 434.
