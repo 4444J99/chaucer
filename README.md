@@ -602,16 +602,16 @@ apart, never forced into a group).
 
 | Text | Pairs | Feminine | Masculine | -e dependent | No IPA rhyme |
 |------|-------|----------|-----------|--------------|--------------|
-| All 25 texts | 9031 | 4252 | 3981 | 38 | 760 |
+| All 25 texts | 9031 | 4252 | 3992 | 38 | 749 |
 
 Pairs follow each part's form: couplets, the rhyme-royal, sixain and Monk's stanza schemes, and
 for Sir Thopas the scheme declared for each tail-rhyme stanza. Prose (Melibee, the Parson's Tale
 and the Retraction) has no rhyme pairs.
 
 Chaucer's rhymes are the standard evidence for his final -e: words that had one rhyme with each
-other, not with words that never did. The index bears that out. Of the 8271 pairs that rhyme (as
-transcribed or with an -e read the other way), 4290 join two words with a final -e, 3981 join two
-words without one, and **none** joins a word with a final -e to a word without. The 760 unmatched
+other, not with words that never did. The index bears that out. Of the 8282 pairs that rhyme (as
+transcribed or with an -e read the other way), 4290 join two words with a final -e, 3992 join two
+words without one, and **none** joins a word with a final -e to a word without. The 749 unmatched
 pairs are mostly vowel length or quality the transcriber guesses differently on the two sides
 (*aryse / servyse*), and a few words whose spelling hides an -e (GP.9-10 *melodye / ye*, "eye").
 

@@ -73,13 +73,13 @@ def test_every_rhyme_pair_of_every_text_is_indexed_with_its_lines(built):
 def test_summary_numbers(built):
     s = built["summary"]["all"]
     assert (s["pairs"], s["sounds"]) == (9031, 477)
-    assert [s[k] for k in rhyme.KINDS] == [4252, 3981, 38, 760]
+    assert [s[k] for k in rhyme.KINDS] == [4252, 3992, 38, 749]
     assert s[rhyme.E_SOUNDED] == s[rhyme.E_SILENT] == 38
     # Chaucer's two classes do not meet in rhyme: no -e word rhymes with a word without one
     assert s["rhyming_pairs_by_final_e"] == {
         "e_with_e": 4290,
         "e_with_none": 0,
-        "none_with_none": 3981,
+        "none_with_none": 3992,
     }
     assert sum(built["summary"][t]["pairs"] for t in built["texts"]) == s["pairs"]
     assert built["summary"]["ml"]["pairs"] == 49 + 4 * 152 + 14  # MLI, 152 stanzas, MLE

@@ -114,3 +114,11 @@ def test_reports_count_the_pass():
         path = CORPUS / f"chaucer_{stem}_skeat.report.json"
         summary = json.loads(path.read_text("utf-8"))["summary"]
         assert (summary["total"], summary["passed"]) == (total, passed), stem
+
+
+@pytest.mark.parametrize("word", ["iay", "outrageously", "specially", "disioint"])
+def test_line_end_entries_keep_the_rules_ending_so_their_rhymes_still_match(word, monkeypatch):
+    entry = lex.DEFAULT_LEXICON[word]
+    monkeypatch.delitem(lex.DEFAULT_LEXICON, word)
+    by_rules = analyze(word).ipa
+    assert entry.ipa.replace("ˈ", "")[-2:] == by_rules.replace("ˈ", "")[-2:]
