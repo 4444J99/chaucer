@@ -20,9 +20,9 @@ from chaucer.middle_english.scansion import validate_line
 CORPUS = Path(__file__).resolve().parents[1] / "corpus"
 
 ENTRIES = {
-    "sorweful": (1, True),
+    "sorweful": (2, False),
     "loveres": (2, False),
-    "someres": (1, True),
+    "someres": (2, False),
     "somtyme": (2, False),
 }
 
@@ -97,3 +97,13 @@ def test_entry_breaks_no_passing_line_and_fixes_at_least_four(word, monkeypatch)
 def test_the_pass_is_explained_in_the_source():
     source = Path(lex.__file__).read_text("utf-8")
     assert "Pronunciation coverage pass (#208)" in source
+
+
+@pytest.mark.parametrize("word", ["sorweful", "someres"])
+def test_two_syllable_forms_are_not_elided_before_a_vowel(word):
+    # Codex review on #222: a two-syllable form with no final -e must stay two syllables before
+    # a vowel, so scansion, IPA and the elision marks agree
+    entry = lex.DEFAULT_LEXICON[word]
+    assert (entry.core, entry.final_e) == (2, False)
+    assert analyze(word).core + int(analyze(word).final_e) == 2
+    assert not analyze(word).final_e

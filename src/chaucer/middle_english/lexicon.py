@@ -490,9 +490,9 @@ DEFAULT_LEXICON: Lexicon = {
     # (adversitee, undertake, maydenhede, worthinesse, sevene, overal, floures, remedie, evene,
     # office), and common words whose reading varies (hevene, sire, mery, madame, degree).
     # They stay listed.
-    "sorweful": LexEntry(ipa="ˈsɔrw.fʊl", core=1, final_e=True),
+    "sorweful": LexEntry(ipa="ˈsɔrw.fʊl", core=2, final_e=False),
     "loveres": LexEntry(ipa="ˈlʊv.rəs", core=2, final_e=False),
-    "someres": LexEntry(ipa="ˈsɔːm.rəs", core=1, final_e=True),
+    "someres": LexEntry(ipa="ˈsɔːm.rəs", core=2, final_e=False),
     "somtyme": LexEntry(ipa="ˈsɔm.tɪm", core=2, final_e=False),
 }
 

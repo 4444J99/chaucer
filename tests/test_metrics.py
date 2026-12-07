@@ -101,8 +101,8 @@ def test_corpus_figures(built):
         "broken_backed": 0.0003,
         "feminine": 0.5581,
         "enjambment": 0.1549,
-        "elision": 0.5327,
-        "final_e": 0.084,
+        "elision": 0.5333,
+        "final_e": 0.0839,
         "rhyme_repetition": 0.3661,
         "rhyme_repetition_window": 0.0457,
         "identical_rhyme": 0.006,
@@ -118,7 +118,7 @@ def test_corpus_figures(built):
     assert by["rv"]["metrics"]["enjambment"]["value"] == 0.0855
     assert by["cl"]["metrics"]["enjambment"]["value"] == 0.2473
     assert by["mel"]["metrics"]["regular"]["value"] == 0.875
-    assert by["cl"]["largest_deviations"] == ["enjambment", "broken_backed", "final_e"]
+    assert by["cl"]["largest_deviations"] == ["enjambment", "final_e", "broken_backed"]
 
 
 def test_differences_are_against_the_corpus_and_the_texts(built):
