@@ -4241,10 +4241,10 @@
     {
      "ref": "GP.65",
      "text": "Somtyme with the lord of Palatye,",
-     "ipa": "ˈsɔm.tɪ.mə wɪθ ðə lɔrd ɔv pa.la.ˈtiː.ə",
-     "syllables": 11,
+     "ipa": "ˈsɔm.tɪm wɪθ ðə lɔrd ɔv pa.la.ˈtiː.ə",
+     "syllables": 10,
      "ok": true,
-     "kind": "feminine"
+     "kind": "masculine"
     },
     {
      "ref": "GP.66",
@@ -4981,10 +4981,10 @@
    "metre": {
     "lines": 18,
     "passed": 15,
-    "masculine": 10,
-    "feminine": 5,
+    "masculine": 11,
+    "feminine": 4,
     "final_e": {
-     "sounded": 6,
+     "sounded": 5,
      "elided_vowel": 3,
      "elided_h": 2,
      "line_end": 8
@@ -5146,7 +5146,7 @@
     {
      "ref": "GP.85",
      "text": "And he had been somtyme in chivachye,",
-     "ipa": "and heː had beːn ˈsɔm.tɪm‿ɪn tʃɪ.va.ˈtʃiː.ə",
+     "ipa": "and heː had beːn ˈsɔm.tɪm ɪn tʃɪ.va.ˈtʃiː.ə",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -6115,7 +6115,7 @@
     "feminine": 15,
     "final_e": {
      "sounded": 7,
-     "elided_vowel": 12,
+     "elided_vowel": 11,
      "elided_h": 5,
      "line_end": 18
     },
@@ -12938,10 +12938,10 @@
     {
      "ref": "GP.252c",
      "text": "Noon of his bretheren cam ther in his haunt;]",
-     "ipa": "noːn ɔv hɪs ˈbrɛː.ðɛ.rən kam θɛr ɪn hɪs haunt",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "noːn ɔv hɪs ˈbrɛːð.rən kam θɛr ɪn hɪs haunt",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.253",
@@ -13631,28 +13631,16 @@
    },
    "metre": {
     "lines": 21,
-    "passed": 17,
-    "masculine": 7,
+    "passed": 18,
+    "masculine": 8,
     "feminine": 10,
     "final_e": {
-     "sounded": 7,
+     "sounded": 8,
      "elided_vowel": 6,
      "elided_h": 6,
      "line_end": 10
     },
     "failing": [
-     {
-      "ref": "GP.252c",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "variant",
-      "recognised": false,
-      "evidence": [
-       "Skeat prints part of the line in square brackets (editorial)"
-      ]
-     },
      {
       "ref": "GP.253",
       "syllables": 9,
@@ -13771,9 +13759,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.252c does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`variant`: a likely scribal or editorial variant; Skeat prints part of the line in square brackets (editorial).",
-     "ref": "GP.252c",
+     "question": "GP.253 does not scan as printed (9 syllables). What is the diagnosed cause?",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); sound the final -e of 'widwe' (elided before h by the rules).",
+     "ref": "GP.253",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -16043,7 +16031,7 @@
      "sounded": 5,
      "elided_vowel": 9,
      "elided_h": 4,
-     "line_end": 10
+     "line_end": 11
     },
     "failing": [
      {
@@ -16109,8 +16097,8 @@
     ],
     "rhymes": {
      "feminine": 4,
-     "masculine": 5,
-     "e_dependent": 0,
+     "masculine": 4,
+     "e_dependent": 1,
      "no_ipa_rhyme": 2
     },
     "rhymes_to_note": [
@@ -16125,6 +16113,19 @@
       "keys": [
        "izə",
        "ɪzə"
+      ]
+     },
+     {
+      "a": "GP.315",
+      "b": "GP.316",
+      "words": [
+       "commissioun",
+       "renoun"
+      ],
+      "kind": "e_dependent",
+      "keys": [
+       "un",
+       "unə"
       ]
      },
      {

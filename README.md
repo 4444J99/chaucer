@@ -55,7 +55,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV; Troilus Book I and the short poems read after the Tales) | `chaucer.vocabulary`, `corpus/vocabulary/`, `corpus/other/vocabulary/` | implemented (Ellesmere order committed; 27 texts) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 | Consistency suite (corpus, glossary, rhyme index and scansion reports agree; numbering continuous and as the headers cite it; no duplicate lines except Chaucer's listed refrains and repetitions) | `chaucer.consistency`, `src/chaucer/data/repeated_lines.json`, `corpus/glossary/unglossed.json` | implemented (no problems found in the committed data) |
-| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 79.39% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
+| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 83.32% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
 | Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one; a reader with each stanza's form and rhyme scheme marked from the rhyme index) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
@@ -2278,6 +2278,24 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-07 the pronunciation coverage pass (#208) classified the 3,253 Tales lines without IPA
+by cause (2,646 `final_e_vs_metre`, 710 `rhyme_vs_vowel_rules`, 6 `no_rule`, with overlaps; the
+report's "Why lines are not covered" tables) and took the largest cause that is certain: lexicon
+entries whose count the printed verse lines settle. Of 512 candidate forms, a search tried every
+alternative syllable count against all 27 texts; nine entries (sorweful, loveres, cecilie,
+audience, bretheren, someres, somtyme, lilie, renoun) fix at least four failing lines each and break
+no passing one, and coverage rises from 16,084 to 16,112 of 19,337 lines (83.18% to 83.32%), uncovered
+3,253 to 3,225. Nine other candidates (adversitee, undertake, maydenhede, worthinesse, sevene, overal,
+floures, remedie, evene) and office were tried and left out because, as verse-line-end forms, they
+created 115 new rhyme conflicts; forms that fix only some of their lines (namely, pertelote, therby,
+citee, angel, corage, solas), forms that leave the syllable total unchanged (apayd, magestee), ialous
+and common words whose reading varies (hevene, sire, mery, madame, degree) stay listed as uncertain.
+The `final_e_vs_metre` class that remains (have, more, wolde, seye, alle, love and the like) is the
+-e the metre alone would decide and is not guessed. The entries rest on Skeat's printed verse lines;
+his notes were not checked and each IPA is the rules' transcription merged to the counted syllables.
+Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-07 the Second Nun's and Squire's lexicon pass (#206) entered fourteen entries
 (herien, lilies, question, moebles, Iangle, Iangling, Iewels, furial, novelryes, veluettes,

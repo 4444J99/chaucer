@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 506,
-    "passed": 1744,
+    "failed": 497,
+    "passed": 1753,
     "total": 2250
   },
   "candidates": [
@@ -410,19 +410,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "KnT.1347",
-        "KnT.1373",
-        "KnT.1531"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "loveres"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "KnT.1268",
         "KnT.1675",
         "KnT.2709"
@@ -470,19 +457,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "service"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "KnT.1070",
-        "KnT.1106",
-        "KnT.2897"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "sorweful"
     },
     {
       "broken": 0,
@@ -564,9 +538,34 @@
       "in_failing_lines": 4,
       "variant": "syncope",
       "word": "teres"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "KnT.1516",
+        "KnT.2703"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "aventure"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "KnT.1145",
+        "KnT.1237",
+        "KnT.927"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "certes"
     }
   ],
-  "candidates_considered": 1011,
+  "candidates_considered": 988,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_knt_skeat.txt"

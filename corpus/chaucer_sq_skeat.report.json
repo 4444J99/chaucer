@@ -7,14 +7,13 @@
       "refs": []
     },
     "elision": {
-      "count": 59,
+      "count": 56,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "SqT.11",
         "SqT.29",
         "SqT.30",
-        "SqT.64",
         "SqT.68",
         "SqT.106",
         "SqT.110",
@@ -24,7 +23,6 @@
         "SqT.131",
         "SqT.134",
         "SqT.137",
-        "SqT.142",
         "SqT.149",
         "SqT.155",
         "SqT.161",
@@ -68,19 +66,17 @@
         "SqT.659",
         "SqT.662",
         "SqT.664",
-        "SqT.666",
-        "SqT.668"
+        "SqT.666"
       ]
     },
     "final_e": {
-      "count": 75,
+      "count": 73,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "SqP.2",
         "SqP.5",
         "SqP.7",
-        "SqT.13",
         "SqT.32",
         "SqT.35",
         "SqT.36",
@@ -131,7 +127,6 @@
         "SqT.520",
         "SqT.522",
         "SqT.525",
-        "SqT.530",
         "SqT.535",
         "SqT.540",
         "SqT.554",
@@ -407,29 +402,9 @@
       "text": "This noble king was cleped Cambinskan,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'tyme' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'tyme' unsounded",
-            "kind": "unsound_final_e",
-            "word": "tyme",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.13",
       "syllables": 11,
       "text": "Which in his tyme was of so greet renoun"
@@ -1105,31 +1080,11 @@
       "text": "Of which if I shal tellen al tharray,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'occupye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'occupye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "occupye",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.64",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Than wolde it occupye a someres day;"
     },
     {
@@ -2125,31 +2080,11 @@
       "text": "So openly, that ther shal no-thing hyde."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'someres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'someres'",
-            "kind": "syncope",
-            "word": "someres",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.142",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Wherfor, ageyn this lusty someres tyde,"
     },
     {
@@ -7259,29 +7194,9 @@
       "text": "Graunted him love, on this condicioun,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'evermore' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'evermore' unsounded",
-            "kind": "unsound_final_e",
-            "word": "evermore",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.530",
       "syllables": 11,
       "text": "That evermore myn honour and renoun"
@@ -9105,31 +9020,11 @@
       "text": "And after wol I speke of Cambalo,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'listes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'listes'",
-            "kind": "syncope",
-            "word": "listes",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.668",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That faught in listes with the bretheren two"
     },
     {
@@ -9177,13 +9072,13 @@
       "total": 8
     },
     {
-      "failed": 161,
+      "failed": 156,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.7575,
-      "passed": 503,
+      "pass_rate": 0.7651,
+      "passed": 508,
       "total": 664
     }
   ],
@@ -9193,13 +9088,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 165,
-    "failed_excluding_recognised": 165,
-    "pass_rate": 0.7545,
-    "passed": 507,
+    "failed": 160,
+    "failed_excluding_recognised": 160,
+    "pass_rate": 0.7619,
+    "passed": 512,
     "recognised": 0,
     "total": 672,
-    "valid": 507,
-    "valid_rate": 0.7545
+    "valid": 512,
+    "valid_rate": 0.7619
   }
 }

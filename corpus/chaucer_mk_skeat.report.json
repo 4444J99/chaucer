@@ -80,7 +80,7 @@
       ]
     },
     "final_e": {
-      "count": 66,
+      "count": 64,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -135,11 +135,9 @@
         "MkT.3685",
         "MkT.3709",
         "MkT.3739",
-        "MkT.3744",
         "MkT.3770",
         "MkT.3777",
         "MkT.3793",
-        "MkT.3825",
         "MkT.3834",
         "MkT.3842",
         "MkT.3843",
@@ -9983,32 +9981,10 @@
       "text": "Ne strenger was in feeld of alle thing,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'tyme' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'tyme' unsounded",
-            "kind": "unsound_final_e",
-            "word": "tyme",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3744",
       "stanza": 71,
       "stanza_line": 4,
@@ -11194,30 +11170,10 @@
       "text": "This wyde world, as in conclusioun,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'hye' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'hye' unsounded",
-            "kind": "unsound_final_e",
-            "word": "hye",
-            "word_index": 7
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3825",
       "stanza": 81,
       "stanza_line": 5,
@@ -13210,15 +13166,15 @@
       "total": 102
     },
     {
-      "failed": 150,
+      "failed": 148,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.8067,
-      "passed": 626,
+      "pass_rate": 0.8093,
+      "passed": 628,
       "stanzas": 97,
-      "stanzas_all_pass": 20,
+      "stanzas_all_pass": 21,
       "total": 776
     }
   ],
@@ -13228,13 +13184,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 171,
-    "failed_excluding_recognised": 171,
-    "pass_rate": 0.8052,
-    "passed": 707,
+    "failed": 169,
+    "failed_excluding_recognised": 169,
+    "pass_rate": 0.8075,
+    "passed": 709,
     "recognised": 0,
     "total": 878,
-    "valid": 707,
-    "valid_rate": 0.8052
+    "valid": 709,
+    "valid_rate": 0.8075
   }
 }

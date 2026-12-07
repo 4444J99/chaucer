@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 19,
+      "count": 18,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -25,7 +25,6 @@
         "PhyT.206",
         "PhyT.220",
         "PhyT.228",
-        "PhyT.254",
         "PhyT.256",
         "PhyT.258",
         "PhyT.265",
@@ -33,12 +32,11 @@
       ]
     },
     "final_e": {
-      "count": 19,
+      "count": 18,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "PhyT.20",
-        "PhyT.32",
         "PhyT.36",
         "PhyT.45",
         "PhyT.71",
@@ -445,31 +443,11 @@
       "text": "In which that Nature hadde swich delyt."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'lilie' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'lilie' unsounded",
-            "kind": "unsound_final_e",
-            "word": "lilie",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.32",
-      "syllables": 11,
+      "syllables": 10,
       "text": "For right as she can peynte a lilie whyt"
     },
     {
@@ -3105,31 +3083,11 @@
       "text": "And with that word aswowne doun she fil."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'fader'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'fader'",
-            "kind": "syncope",
-            "word": "fader",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.254",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Hir fader, with ful sorweful herte and wil,"
     },
     {
@@ -3519,13 +3477,13 @@
   ],
   "parts": [
     {
-      "failed": 52,
+      "failed": 50,
       "first": "PhyT.1",
       "form": "heroic_couplet",
       "last": "PhyT.286",
       "part": "PhyT",
-      "pass_rate": 0.8182,
-      "passed": 234,
+      "pass_rate": 0.8252,
+      "passed": 236,
       "total": 286
     }
   ],
@@ -3535,13 +3493,13 @@
     "sha256": "9062a793b9ff9079b341ec86bcaa1e2c76ca3c4e3db941d65759842fc41f7257"
   },
   "summary": {
-    "failed": 52,
-    "failed_excluding_recognised": 52,
-    "pass_rate": 0.8182,
-    "passed": 234,
+    "failed": 50,
+    "failed_excluding_recognised": 50,
+    "pass_rate": 0.8252,
+    "passed": 236,
     "recognised": 0,
     "total": 286,
-    "valid": 234,
-    "valid_rate": 0.8182
+    "valid": 236,
+    "valid_rate": 0.8252
   }
 }

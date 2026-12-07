@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 165,
-    "passed": 507,
+    "failed": 160,
+    "passed": 512,
     "total": 672
   },
   "candidates": [
@@ -77,20 +77,6 @@
       "word": "love"
     },
     {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
-        "SqT.13",
-        "SqT.370",
-        "SqT.476",
-        "SqT.662"
-      ],
-      "gain": 3,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "tyme"
-    },
-    {
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
@@ -145,14 +131,14 @@
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
-        "SqT.212",
-        "SqT.429",
-        "SqT.530"
+        "SqT.370",
+        "SqT.476",
+        "SqT.662"
       ],
       "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "evermore"
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "tyme"
     },
     {
       "broken": 0,
@@ -182,18 +168,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "SqT.142",
-        "SqT.389"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "lusty"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "SqT.342",
         "SqT.445"
       ],
@@ -206,18 +180,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "SqT.13",
-        "SqT.530"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "renoun"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "SqT.250",
         "SqT.522"
       ],
@@ -225,18 +187,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "save"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "SqT.142",
-        "SqT.64"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "someres"
     },
     {
       "broken": 0,
@@ -311,14 +261,15 @@
       "word": "sonne"
     },
     {
-      "broken": 0,
-      "fixed": 1,
+      "broken": 1,
+      "fixed": 2,
       "fixed_refs": [
-        "SqT.530"
+        "SqT.212",
+        "SqT.429"
       ],
       "gain": 1,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
+      "in_failing_lines": 2,
+      "variant": "syncope",
       "word": "evermore"
     },
     {
@@ -488,9 +439,53 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "wommen"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SqT.514"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "ypocryte"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SqT.304"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "aboute"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SqT.540"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "above"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SqT.320"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "abyde"
     }
   ],
-  "candidates_considered": 395,
+  "candidates_considered": 386,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sq_skeat.txt"

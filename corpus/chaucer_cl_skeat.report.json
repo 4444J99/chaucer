@@ -204,13 +204,12 @@
       ]
     },
     "lexicon": {
-      "count": 32,
+      "count": 31,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "ClP.8",
         "ClP.45",
-        "ClT.104",
         "ClT.208",
         "ClT.312",
         "ClT.390",
@@ -1644,37 +1643,14 @@
       "text": "I dar the better aske of yow a space"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'audience': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'audience': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "audience",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.104",
       "stanza": 7,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of audience, to shewen our requeste,"
     },
     {
@@ -4988,13 +4964,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ClT.329",
       "stanza": 39,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 10,
       "text": "I wol noght speke out of thyn audience.'"
     },
     {
@@ -9770,13 +9746,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ClT.637",
       "stanza": 83,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Though they nat pleyn speke in myn audience."
     },
     {
@@ -11877,13 +11853,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ClT.790",
       "stanza": 105,
       "stanza_line": 6,
-      "syllables": 11,
+      "syllables": 10,
       "text": "He on a day in open audience"
     },
     {
@@ -17261,13 +17237,13 @@
     },
     {
       "form": "sixain",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ClEnv.1179",
       "stanza": 1,
       "stanza_line": 3,
-      "syllables": 11,
+      "syllables": 10,
       "text": "For which I crye in open audience,"
     },
     {
@@ -17751,13 +17727,13 @@
       "total": 56
     },
     {
-      "failed": 190,
+      "failed": 189,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8304,
-      "passed": 930,
+      "pass_rate": 0.8313,
+      "passed": 931,
       "stanzas": 160,
       "stanzas_all_pass": 41,
       "total": 1120
@@ -17781,13 +17757,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 201,
-    "failed_excluding_recognised": 200,
-    "pass_rate": 0.8342,
-    "passed": 1011,
+    "failed": 200,
+    "failed_excluding_recognised": 199,
+    "pass_rate": 0.835,
+    "passed": 1012,
     "recognised": 1,
     "total": 1212,
-    "valid": 1012,
-    "valid_rate": 0.835
+    "valid": 1013,
+    "valid_rate": 0.8358
   }
 }

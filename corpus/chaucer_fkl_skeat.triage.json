@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 298,
-    "passed": 654,
+    "failed": 293,
+    "passed": 659,
     "total": 952
   },
   "candidates": [
@@ -165,7 +165,7 @@
         "FranT.968"
       ],
       "gain": 4,
-      "in_failing_lines": 10,
+      "in_failing_lines": 8,
       "variant": "no_final_e",
       "word": "herte"
     },
@@ -197,20 +197,6 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "atte"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "FranT.1008",
-        "FranT.1021",
-        "FranT.1353",
-        "FranT.864"
-      ],
-      "gain": 4,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "sorweful"
     },
     {
       "broken": 0,
@@ -536,9 +522,21 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "briteyne"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranP.723",
+        "FranP.724"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "colours"
     }
   ],
-  "candidates_considered": 626,
+  "candidates_considered": 615,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fkl_skeat.txt"

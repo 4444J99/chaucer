@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 52,
-    "passed": 234,
+    "failed": 50,
+    "passed": 236,
     "total": 286
   },
   "candidates": [
@@ -78,18 +78,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "wolde"
-    },
-    {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "PhyT.238",
-        "PhyT.254"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "fader"
     },
     {
       "broken": 0,
@@ -453,9 +441,20 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "iuged"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.198"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "iugement"
     }
   ],
-  "candidates_considered": 142,
+  "candidates_considered": 137,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_phy_skeat.txt"

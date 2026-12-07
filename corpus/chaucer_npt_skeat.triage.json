@@ -1,25 +1,10 @@
 {
   "baseline": {
-    "failed": 185,
-    "passed": 511,
+    "failed": 182,
+    "passed": 514,
     "total": 696
   },
   "candidates": [
-    {
-      "broken": 0,
-      "fixed": 9,
-      "fixed_refs": [
-        "NPE.4642",
-        "NPP.3991",
-        "NPP.3996",
-        "NPP.3997",
-        "NPT.4110"
-      ],
-      "gain": 9,
-      "in_failing_lines": 13,
-      "variant": "no_final_e",
-      "word": "have"
-    },
     {
       "broken": 0,
       "fixed": 9,
@@ -34,6 +19,21 @@
       "in_failing_lines": 10,
       "variant": "syncope",
       "word": "many"
+    },
+    {
+      "broken": 0,
+      "fixed": 8,
+      "fixed_refs": [
+        "NPE.4642",
+        "NPP.3996",
+        "NPP.3997",
+        "NPT.4110",
+        "NPT.4151"
+      ],
+      "gain": 8,
+      "in_failing_lines": 12,
+      "variant": "no_final_e",
+      "word": "have"
     },
     {
       "broken": 0,
@@ -531,7 +531,7 @@
       "word": "allas"
     }
   ],
-  "candidates_considered": 439,
+  "candidates_considered": 431,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_npt_skeat.txt"

@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 95,
+      "count": 93,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -66,7 +66,6 @@
         "WBP.603",
         "WBP.607",
         "WBP.611",
-        "WBP.648",
         "WBP.661",
         "WBP.671",
         "WBP.691",
@@ -87,7 +86,6 @@
         "WBT.947",
         "WBT.953",
         "WBT.981",
-        "WBT.986",
         "WBT.1026",
         "WBT.1027",
         "WBT.1038",
@@ -360,7 +358,7 @@
       ]
     },
     "lexicon": {
-      "count": 61,
+      "count": 60,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -414,7 +412,6 @@
         "WBT.983",
         "WBT.1018",
         "WBT.1028",
-        "WBT.1032",
         "WBT.1044",
         "WBT.1067",
         "WBT.1113",
@@ -10236,31 +10233,11 @@
       "text": "Another Romayn tolde he me by name,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'someres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'someres'",
-            "kind": "syncope",
-            "word": "someres",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.648",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That, for his wyf was at a someres game"
     },
     {
@@ -14834,31 +14811,11 @@
       "text": "This is to seye, what wommen loven moost,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'sorweful'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'sorweful'",
-            "kind": "syncope",
-            "word": "sorweful",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.986",
-      "syllables": 11,
+      "syllables": 10,
       "text": "With-inne his brest ful sorweful was the goost;"
     },
     {
@@ -15566,33 +15523,11 @@
       "text": "To every wight comanded was silence,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'audience': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'audience': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "audience",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.1032",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And that the knight sholde telle in audience,"
     },
     {
@@ -18922,23 +18857,23 @@
   ],
   "parts": [
     {
-      "failed": 268,
+      "failed": 267,
       "first": "WBP.1",
       "form": "heroic_couplet",
       "last": "WBP.856",
       "part": "WBP",
-      "pass_rate": 0.6869,
-      "passed": 588,
+      "pass_rate": 0.6881,
+      "passed": 589,
       "total": 856
     },
     {
-      "failed": 117,
+      "failed": 115,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.7132,
-      "passed": 291,
+      "pass_rate": 0.7181,
+      "passed": 293,
       "total": 408
     }
   ],
@@ -18948,13 +18883,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 385,
-    "failed_excluding_recognised": 383,
-    "pass_rate": 0.6954,
-    "passed": 879,
+    "failed": 382,
+    "failed_excluding_recognised": 380,
+    "pass_rate": 0.6978,
+    "passed": 882,
     "recognised": 2,
     "total": 1264,
-    "valid": 881,
-    "valid_rate": 0.697
+    "valid": 884,
+    "valid_rate": 0.6994
   }
 }

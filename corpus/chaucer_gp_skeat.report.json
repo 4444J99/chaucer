@@ -214,12 +214,11 @@
       ]
     },
     "variant": {
-      "count": 3,
+      "count": 2,
       "description": "a likely scribal or editorial variant",
       "recognised": false,
       "refs": [
         "GP.84",
-        "GP.252c",
         "GP.340"
       ]
     }
@@ -908,11 +907,11 @@
       "text": "This ilke worthy knight had been also"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "GP.65",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Somtyme with the lord of Palatye,"
     },
     {
@@ -3231,24 +3230,11 @@
       "text": "[And yaf a certeyn ferme for the graunt;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "variant",
-        "evidence": [
-          "Skeat prints part of the line in square brackets (editorial)"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.252c",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Noon of his bretheren cam ther in his haunt;]"
     },
     {
@@ -10880,13 +10866,13 @@
   ],
   "parts": [
     {
-      "failed": 175,
+      "failed": 174,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.7965,
-      "passed": 685,
+      "pass_rate": 0.7977,
+      "passed": 686,
       "total": 860
     }
   ],
@@ -10896,13 +10882,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 175,
-    "failed_excluding_recognised": 173,
-    "pass_rate": 0.7965,
-    "passed": 685,
+    "failed": 174,
+    "failed_excluding_recognised": 172,
+    "pass_rate": 0.7977,
+    "passed": 686,
     "recognised": 2,
     "total": 860,
-    "valid": 687,
-    "valid_rate": 0.7988
+    "valid": 688,
+    "valid_rate": 0.8
   }
 }

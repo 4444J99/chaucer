@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 385,
-    "passed": 879,
+    "failed": 382,
+    "passed": 882,
     "total": 1264
   },
   "candidates": [
@@ -243,20 +243,6 @@
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
-        "WBP.129",
-        "WBP.138",
-        "WBP.424",
-        "WBT.1032"
-      ],
-      "gain": 3,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "sholde"
-    },
-    {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
         "WBP.326",
         "WBP.681",
         "WBP.8",
@@ -412,6 +398,19 @@
       "word": "love"
     },
     {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "WBP.129",
+        "WBP.138",
+        "WBP.424"
+      ],
+      "gain": 2,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "sholde"
+    },
+    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -547,7 +546,7 @@
       "word": "soule"
     }
   ],
-  "candidates_considered": 766,
+  "candidates_considered": 761,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_wb_skeat.txt"

@@ -42,11 +42,10 @@
       "refs": []
     },
     "lexicon": {
-      "count": 3,
+      "count": 2,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "ParsP.39",
         "ParsP.50",
         "ParsP.51"
       ]
@@ -506,33 +505,11 @@
       "text": "Moralitee and vertuous matere,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'audience': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'audience': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "audience",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ParsP.39",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And thanne that ye wol yeve me audience,"
     },
     {
@@ -812,11 +789,11 @@
       "text": "To enden in som vertuous sentence,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ParsP.64",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And for to yeve him space and audience;"
     },
     {
@@ -902,13 +879,13 @@
   ],
   "parts": [
     {
-      "failed": 12,
+      "failed": 11,
       "first": "ParsP.1",
       "form": "heroic_couplet",
       "last": "ParsP.74",
       "part": "ParsP",
-      "pass_rate": 0.8378,
-      "passed": 62,
+      "pass_rate": 0.8514,
+      "passed": 63,
       "total": 74
     }
   ],
@@ -936,13 +913,13 @@
     "sha256": "1192011e51948075a185f9bca6805550d220f1b4deeea425ae830d2a63a3feb3"
   },
   "summary": {
-    "failed": 12,
-    "failed_excluding_recognised": 12,
-    "pass_rate": 0.8378,
-    "passed": 62,
+    "failed": 11,
+    "failed_excluding_recognised": 11,
+    "pass_rate": 0.8514,
+    "passed": 63,
     "recognised": 0,
     "total": 74,
-    "valid": 62,
-    "valid_rate": 0.8378
+    "valid": 63,
+    "valid_rate": 0.8514
   }
 }

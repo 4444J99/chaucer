@@ -3,8 +3,8 @@
     "final_e": 0,
     "line_length": 0,
     "metre": 0,
-    "rhyme": 0,
-    "stress": 0,
+    "rhyme": 2,
+    "stress": 1,
     "vocabulary": 0
   },
   "definitions": {
@@ -17,7 +17,32 @@
   },
   "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments)",
   "label": "machine reconstruction",
-  "lines": [],
+  "lines": [
+    {
+      "fails": [
+        {
+          "criterion": "rhyme",
+          "reason": "the transcriber's rhymes differ (-un / -unə)"
+        }
+      ],
+      "ref": "MR.143",
+      "text": "I wol do crye a game in al the toun,"
+    },
+    {
+      "fails": [
+        {
+          "criterion": "rhyme",
+          "reason": "the transcriber's rhymes differ (-un / -unə)"
+        },
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'renoun' at off-beat position 9; unstressed syllable of 'renoun' at beat position 10"
+        }
+      ],
+      "ref": "MR.144",
+      "text": "And who shet best shal bere the renoun.\""
+    }
+  ],
   "made_on": "2026-12-01",
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
   "schema": "chaucer.full-reconstruction/1",
