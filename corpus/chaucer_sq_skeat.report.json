@@ -175,7 +175,7 @@
       ]
     },
     "lexicon": {
-      "count": 23,
+      "count": 24,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -191,6 +191,7 @@
         "SqT.219",
         "SqT.230",
         "SqT.232",
+        "SqT.233",
         "SqT.247",
         "SqT.250",
         "SqT.289",
@@ -3382,11 +3383,34 @@
       "text": "They speken of Alocen and Vitulon,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Aristotle': proper name with no lexicon entry; its count varies"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Aristotle': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Aristotle",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "SqT.233",
-      "syllables": 11,
+      "syllables": 12,
       "text": "And Aristotle, that writen in hir lyves"
     },
     {
@@ -9153,13 +9177,13 @@
       "total": 8
     },
     {
-      "failed": 160,
+      "failed": 161,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.759,
-      "passed": 504,
+      "pass_rate": 0.7575,
+      "passed": 503,
       "total": 664
     }
   ],
@@ -9169,13 +9193,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 164,
-    "failed_excluding_recognised": 164,
-    "pass_rate": 0.756,
-    "passed": 508,
+    "failed": 165,
+    "failed_excluding_recognised": 165,
+    "pass_rate": 0.7545,
+    "passed": 507,
     "recognised": 0,
     "total": 672,
-    "valid": 508,
-    "valid_rate": 0.756
+    "valid": 507,
+    "valid_rate": 0.7545
   }
 }

@@ -281,7 +281,7 @@ def test_pass_rates_per_text():
         "chaucer-sum-skeat": (469, 630),
         "chaucer-cl-skeat": (1011, 1212),
         "chaucer-mer-skeat": (904, 1228),
-        "chaucer-sq-skeat": (508, 672),
+        "chaucer-sq-skeat": (507, 672),
         "chaucer-fkl-skeat": (654, 952),
         "chaucer-phy-skeat": (234, 286),
         "chaucer-pard-skeat": (503, 682),
@@ -344,7 +344,7 @@ PARTS = {
     },
     "chaucer_sq_skeat": {
         "SqP": ("heroic_couplet", 4, 8),
-        "SqT": ("heroic_couplet", 504, 664),
+        "SqT": ("heroic_couplet", 503, 664),
     },
     "chaucer_fkl_skeat": {
         "FranW": ("heroic_couplet", 29, 36),

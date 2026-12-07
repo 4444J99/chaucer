@@ -433,7 +433,8 @@ DEFAULT_LEXICON: Lexicon = {
     # pronunciation correction no reading; a form whose best count breaks a passing line
     # (glorious, fruit, Iuge, Iason, Iohn, Ioye, cruel, ladyes, Valerian, Almachius, Salomon,
     # Canacee); and forms whose count the printed line cannot settle (leos, Cecile, Cristendom,
-    # Iory, Iogelours, Alocen, Tyburces, Cambalo). They stay listed as lexicon failures.
+    # Iory, Iogelours, Alocen, Tyburces, Cambalo, Aristotle, whose -e would have to be elidable
+    # in a reading the printed lines do not give). They stay listed as lexicon failures.
     "herien": LexEntry(ipa="ˈhɛr.jən", core=2, final_e=False),
     "lilies": LexEntry(ipa="ˈlɪl.jəs", core=2, final_e=False),
     "question": LexEntry(ipa="ˈkwɛs.tjʊn", core=2, final_e=False),
@@ -446,7 +447,6 @@ DEFAULT_LEXICON: Lexicon = {
     "veluettes": LexEntry(ipa="ˈvɛl.vɛ.təs", core=3, final_e=False),
     "mercurius": LexEntry(ipa="ˈmɛr.kyː.rjʊs", core=3, final_e=False),
     "burying": LexEntry(ipa="ˈbyr.jɪŋg", core=2, final_e=False),
-    "aristotle": LexEntry(ipa="ˈar.ɪs.tɔtl", core=2, final_e=True),
     "tiburce": LexEntry(ipa="ˈtɪ.bʊrs", core=2, final_e=False),
     "almache": LexEntry(ipa="ˈal.matʃ", core=2, final_e=False),
 }

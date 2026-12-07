@@ -381,7 +381,7 @@ EXPECTED_COUNTS = {
     "sq": {
         "final_e": 75,
         "elision": 59,
-        "lexicon": 23,
+        "lexicon": 24,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
