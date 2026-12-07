@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 45,
+      "count": 46,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -16,6 +16,7 @@
         "SumP.1697",
         "SumP.1703",
         "SumP.1705",
+        "SumT.1715",
         "SumT.1724",
         "SumT.1729",
         "SumT.1749",
@@ -175,11 +176,12 @@
       ]
     },
     "lexicon": {
-      "count": 19,
+      "count": 20,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "SumT.1722",
+        "SumT.1785",
         "SumT.1800",
         "SumT.1862",
         "SumT.1890",
@@ -870,11 +872,33 @@
       "text": "Had preched at a chirche in his manere,"
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'specially' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'specially' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "specially",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "SumT.1715",
-      "syllables": 10,
+      "syllables": 11,
       "text": "And specially, aboven every thing,"
     },
     {
@@ -1720,11 +1744,31 @@
       "text": "'God woot,' quod he, 'laboured have I ful sore;"
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "SumT.1785",
-      "syllables": 10,
+      "syllables": 11,
       "text": "And specially, for thy savacioun"
     },
     {
@@ -3648,7 +3692,8 @@
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'specially' before the next word's vowel or weak h"
+          "elide the vowel of 'specially' before the next word's vowel or weak h",
+          "'Iesus': Skeat's initial I for J is read by the rules as a vowel syllable"
         ],
         "recognised": false,
         "repairs": [
@@ -3659,16 +3704,24 @@
             "kind": "hiatus",
             "word": "specially",
             "word_index": 1
+          },
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Iesus': Skeat's initial I for J is read by the rules as a vowel syllable",
+            "kind": "split_vowels",
+            "word": "Iesus",
+            "word_index": 5
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "SumT.1921",
-      "syllables": 11,
+      "syllables": 12,
       "text": "That specially our swete lord Iesus"
     },
     {
@@ -8794,13 +8847,13 @@
       "total": 44
     },
     {
-      "failed": 147,
+      "failed": 149,
       "first": "SumT.1709",
       "form": "heroic_couplet",
       "last": "SumT.2294",
       "part": "SumT",
-      "pass_rate": 0.7491,
-      "passed": 439,
+      "pass_rate": 0.7457,
+      "passed": 437,
       "total": 586
     }
   ],
@@ -8810,13 +8863,13 @@
     "sha256": "28954211580035867d2530e0ce5c5c57360f22de7faeed21fe9aab0d9e838d64"
   },
   "summary": {
-    "failed": 159,
-    "failed_excluding_recognised": 158,
-    "pass_rate": 0.7476,
-    "passed": 471,
+    "failed": 161,
+    "failed_excluding_recognised": 160,
+    "pass_rate": 0.7444,
+    "passed": 469,
     "recognised": 1,
     "total": 630,
-    "valid": 472,
-    "valid_rate": 0.7492
+    "valid": 470,
+    "valid_rate": 0.746
   }
 }

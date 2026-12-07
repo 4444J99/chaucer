@@ -164,10 +164,10 @@
     {
      "ref": "GP.15",
      "text": "And specially, from every shires ende",
-     "ipa": "and ˈspɛː.sjal.lɪ frɔm ˈɛv.rɪ ˈʃiː.rəs ɛn.ˈdə",
-     "syllables": 11,
-     "ok": true,
-     "kind": "feminine"
+     "ipa": "and ˈspɛː.sɪ.al.lɪ frɔm ˈɛv.rɪ ˈʃiː.rəs ɛn.ˈdə",
+     "syllables": 12,
+     "ok": false,
+     "kind": null
     },
     {
      "ref": "GP.16",
@@ -1963,9 +1963,9 @@
    },
    "metre": {
     "lines": 18,
-    "passed": 17,
+    "passed": 16,
     "masculine": 5,
-    "feminine": 12,
+    "feminine": 11,
     "final_e": {
      "sounded": 8,
      "elided_vowel": 4,
@@ -1973,6 +1973,18 @@
      "line_end": 9
     },
     "failing": [
+     {
+      "ref": "GP.15",
+      "syllables": 12,
+      "reasons": [
+       "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "cause": "lexicon",
+      "recognised": false,
+      "evidence": [
+       "'specially': the rules split a vowel sequence into two syllables"
+      ]
+     },
      {
       "ref": "GP.16",
       "syllables": 12,
@@ -2036,7 +2048,7 @@
      {
       "feature": "fail_lexicon",
       "means": "a line that does not scan as printed: a word missing from the lexicon (rule-split vowel sequence or proper name)",
-      "first": "GP.16"
+      "first": "GP.15"
      }
     ]
    },
@@ -2078,9 +2090,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.16 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Engelond': proper name with no lexicon entry; its count varies.",
-     "ref": "GP.16",
+     "question": "GP.15 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'specially': the rules split a vowel sequence into two syllables.",
+     "ref": "GP.15",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -27251,7 +27263,7 @@
     {
      "ref": "GP.642",
      "text": "And eek ye knowen wel, how that a Iay",
-     "ipa": "and eːk jeː ˈknou.ən wɛl hou ðat aː ˈjai",
+     "ipa": "and eːk jeː ˈknou.ən wɛl hou ðat aː ˈdʒai",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"

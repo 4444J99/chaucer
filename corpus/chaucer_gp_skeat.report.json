@@ -177,10 +177,11 @@
       ]
     },
     "lexicon": {
-      "count": 29,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
+        "GP.15",
         "GP.16",
         "GP.22",
         "GP.77",
@@ -337,11 +338,33 @@
       "text": "To ferne halwes, couthe in sondry londes;"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "GP.15",
-      "syllables": 11,
+      "syllables": 12,
       "text": "And specially, from every shires ende"
     },
     {
@@ -10857,13 +10880,13 @@
   ],
   "parts": [
     {
-      "failed": 174,
+      "failed": 175,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.7977,
-      "passed": 686,
+      "pass_rate": 0.7965,
+      "passed": 685,
       "total": 860
     }
   ],
@@ -10873,13 +10896,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 174,
-    "failed_excluding_recognised": 172,
-    "pass_rate": 0.7977,
-    "passed": 686,
+    "failed": 175,
+    "failed_excluding_recognised": 173,
+    "pass_rate": 0.7965,
+    "passed": 685,
     "recognised": 2,
     "total": 860,
-    "valid": 688,
-    "valid_rate": 0.8
+    "valid": 687,
+    "valid_rate": 0.7988
   }
 }

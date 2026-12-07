@@ -204,7 +204,7 @@
       ]
     },
     "lexicon": {
-      "count": 30,
+      "count": 32,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -212,6 +212,7 @@
         "ClP.45",
         "ClT.104",
         "ClT.208",
+        "ClT.312",
         "ClT.390",
         "ClT.405",
         "ClT.439",
@@ -224,6 +225,7 @@
         "ClT.669",
         "ClT.700",
         "ClT.752",
+        "ClT.765",
         "ClT.783",
         "ClT.831",
         "ClT.917",
@@ -4714,14 +4716,36 @@
       "text": "And al that lyketh me, I dar wel seyn"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 4
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "ClT.312",
       "stanza": 37,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 12,
       "text": "It lyketh thee, and specially therfore"
     },
     {
@@ -11447,14 +11471,36 @@
       "text": "To the erl of Panik, which that hadde tho"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'specially': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'specially': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "specially",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.765",
       "stanza": 102,
       "stanza_line": 2,
-      "syllables": 10,
+      "syllables": 11,
       "text": "Wedded his suster, preyde he specially"
     },
     {
@@ -17705,13 +17751,13 @@
       "total": 56
     },
     {
-      "failed": 188,
+      "failed": 190,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8321,
-      "passed": 932,
+      "pass_rate": 0.8304,
+      "passed": 930,
       "stanzas": 160,
       "stanzas_all_pass": 41,
       "total": 1120
@@ -17735,13 +17781,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 199,
-    "failed_excluding_recognised": 198,
-    "pass_rate": 0.8358,
-    "passed": 1013,
+    "failed": 201,
+    "failed_excluding_recognised": 200,
+    "pass_rate": 0.8342,
+    "passed": 1011,
     "recognised": 1,
     "total": 1212,
-    "valid": 1014,
-    "valid_rate": 0.8366
+    "valid": 1012,
+    "valid_rate": 0.835
   }
 }
