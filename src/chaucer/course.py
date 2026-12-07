@@ -32,7 +32,8 @@ Everything is computed from the corpus file, the seed glossary, the lexicon, the
 rules, the rhyme pairing and the committed scansion report; the output has no timestamps, so the
 same input gives the same bytes. :func:`write` writes ``index.html``, one printable page per
 lesson and ``course.json``: the General Prologue course in ``corpus/course/``, the Knight's Tale
-course in ``corpus/course/knt/``, and the Miller's course in ``corpus/course/mil/``.
+course in ``corpus/course/knt/``, and the Miller's course in ``corpus/course/mil/`` and the Reeve's, which answers the Miller's and
+continues all three, in ``corpus/course/rv/``.
 """
 
 from __future__ import annotations
@@ -189,6 +190,22 @@ TEXTS: dict[str, CourseText] = {
             "Milleres Tale, A 3187-3854 (Project Gutenberg #22120, 22120-8.txt)"
         ),
         after=("gp", "knt"),
+    ),
+    "rv": CourseText(
+        id="rv",
+        name="the Reeve's Prologue and Tale",
+        short="Rv",
+        corpus="corpus/chaucer_rv_skeat.txt",
+        report="corpus/chaucer_rv_skeat.report.json",
+        output="corpus/course/rv",
+        reader="../../reader/rv.html",
+        parts=(("RvP.3855", "The Reeve's Prologue"), ("RvT.3921", "The Reeve's Tale")),
+        parts_source=(
+            "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, 2nd ed., "
+            "1900: The Prologe of the Reves Tale, A 3855-3920, and The Reves Tale, "
+            "A 3921-4324 (Project Gutenberg #22120, 22120-8.txt)"
+        ),
+        after=("gp", "knt", "mil"),
     ),
 }
 

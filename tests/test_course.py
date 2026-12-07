@@ -678,3 +678,81 @@ def test_the_miller_index_names_both_earlier_courses(mil: dict) -> None:
     assert "the earlier courses" in page
     assert "1 pronunciation rule and 1 metrical feature first met" in page
     assert " 1 pronunciation rules" not in page and " 1 metrical features" not in page
+
+
+# ---------------------------------------------------------------------------
+# The Reeve's Prologue and Tale, continuing the General Prologue, Knight's and Miller's courses
+# ---------------------------------------------------------------------------
+
+RV = course_mod.TEXTS["rv"]
+RV_CORPUS = ROOT / RV.corpus
+RV_COMMITTED = ROOT / RV.output
+
+
+@pytest.fixture(scope="module")
+def rv() -> dict:
+    return course_mod.build(text="rv", root=ROOT)
+
+
+def test_rv_covers_every_line_and_follows_skeats_divisions(rv: dict) -> None:
+    lines = parse_corpus(RV_CORPUS.read_bytes(), RV_CORPUS.stem)
+    refs = [row["ref"] for lesson in rv["lessons"] for row in lesson["lines"]]
+    assert refs == [line.ref for line in lines]
+    assert len(refs) == len(set(refs)) == 470
+    assert rv["parts"] == [
+        {"title": "The Reeve's Prologue", "start": "RvP.3855", "end": "RvP.3920"},
+        {"title": "The Reeve's Tale", "start": "RvT.3921", "end": "RvT.4324"},
+    ]
+    assert "Skeat" in rv["parts_source"] and "vol. 4" in rv["parts_source"]
+    starts = {lesson["start"] for lesson in rv["lessons"]}
+    assert {"RvP.3855", "RvT.3921"} <= starts
+
+
+def test_rv_continues_gp_knt_and_mil_without_reintroducing_material(
+    course: dict, knt: dict, mil: dict, rv: dict
+) -> None:
+    prior_forms, prior_rules, prior_features = (
+        a | b | c
+        for a, b, c in zip(
+            course_mod.met_in(course),
+            course_mod.met_in(knt),
+            course_mod.met_in(mil),
+            strict=True,
+        )
+    )
+    rv_forms, rv_rules, rv_features = course_mod.met_in(rv)
+    assert not rv_forms & prior_forms
+    assert not rv_rules & prior_rules
+    assert not rv_features & prior_features
+    assert [row["text"] for row in rv["continues"]] == ["gp", "knt", "mil"]
+    assert "the Miller&#x27;s Prologue and Tale" in course_mod.render_index(rv)
+
+
+def test_rv_course_is_deterministic_and_matches_committed_files(rv: dict) -> None:
+    assert course_mod.render(rv) == course_mod.render(course_mod.build(text="rv", root=ROOT))
+    files = course_mod.render(rv)
+    assert sorted(path.name for path in RV_COMMITTED.iterdir()) == sorted(files)
+    for name, content in files.items():
+        assert (RV_COMMITTED / name).read_text("utf-8") == content, name
+
+
+def test_rv_committed_course_matches_a_fresh_build(rv: dict) -> None:
+    files = course_mod.render(rv)
+    assert {path.name for path in RV_COMMITTED.iterdir()} == set(files)
+    assert all((RV_COMMITTED / name).read_text("utf-8") == data for name, data in files.items())
+
+
+def test_cli_writes_rv_course(tmp_path: Path) -> None:
+    out = tmp_path / "rv"
+    assert main(["course", "--text", "rv", "-o", str(out)]) == 0
+    assert (out / "course.json").read_bytes() == (RV_COMMITTED / "course.json").read_bytes()
+
+
+def test_rv_glosses_need_a_printed_citation(rv: dict) -> None:
+    seed = glossary_mod.load_seed()
+    for lesson in rv["lessons"]:
+        for w in lesson["words"]["new"]:
+            g = seed.get(w["form"])
+            if g is None or not g.source:
+                assert w["gloss"] is None and w["status"] == glossary_mod.UNVERIFIED, w["form"]
+    assert rv["totals"]["glossed_forms"] <= sum(1 for g in seed.values() if g.source)
