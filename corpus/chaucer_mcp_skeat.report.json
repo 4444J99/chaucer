@@ -122,7 +122,7 @@
       ]
     },
     "lexicon": {
-      "count": 7,
+      "count": 6,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -131,8 +131,7 @@
         "McT.185",
         "McT.282",
         "McT.343",
-        "McT.348",
-        "McT.350"
+        "McT.348"
       ]
     },
     "variant": {
@@ -4765,33 +4764,11 @@
       "text": "The Fleming seith, and lerne it, if thee leste,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iangling': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iangling': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iangling",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.350",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That litel Iangling causeth muchel reste."
     },
     {
@@ -4983,13 +4960,13 @@
       "total": 104
     },
     {
-      "failed": 68,
+      "failed": 67,
       "first": "McT.105",
       "form": "heroic_couplet",
       "last": "McT.362",
       "part": "McT",
-      "pass_rate": 0.7364,
-      "passed": 190,
+      "pass_rate": 0.7403,
+      "passed": 191,
       "total": 258
     }
   ],
@@ -4999,13 +4976,13 @@
     "sha256": "5d6683b092fcf1b75818d67692cbece05f519e94bb41d5bf7fa71bbfacbd5441"
   },
   "summary": {
-    "failed": 95,
-    "failed_excluding_recognised": 95,
-    "pass_rate": 0.7376,
-    "passed": 267,
+    "failed": 94,
+    "failed_excluding_recognised": 94,
+    "pass_rate": 0.7403,
+    "passed": 268,
     "recognised": 0,
     "total": 362,
-    "valid": 267,
-    "valid_rate": 0.7376
+    "valid": 268,
+    "valid_rate": 0.7403
   }
 }

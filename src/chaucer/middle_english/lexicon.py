@@ -416,6 +416,39 @@ DEFAULT_LEXICON: Lexicon = {
     "superstitious": LexEntry(ipa="sy.pər.ˈstɪ.tʃjʊs", core=4, final_e=False),
     "porcia": LexEntry(ipa="ˈpɔr.sjə", core=2, final_e=False),
     "chief": LexEntry(ipa="ˈtʃiːf", core=1, final_e=False),
+    # Second Nun's and Squire's lexicon pass (#206). Each entry below sets the syllable count
+    # (``core`` and ``final_e``) of a form Skeat prints in the Second Nun's Prologue or Tale or in
+    # the Squire's Prologue or Tale whose vowel pair the rules split, or whose I-for-J spelling
+    # they read as a vowel. The count is the one that makes the printed verse lines in which the
+    # form stands scan; the evidence is Skeat's printed lines in the committed corpus (Skeat vol.
+    # 5, Group G and Group F). Each entry was checked against every verse line of all 27
+    # committed texts and breaks no line that passed without it. Skeat's notes were not checked
+    # for these forms; the entries rest on the printed lines alone (README, "Verification
+    # status"). Each IPA reading has the declared number of syllables; it is the rules'
+    # transcription merged to the counted number and was not checked against a pronouncing source.
+    #
+    # Not entered: a form that stands at the end of a verse line (Cecilie, salvacioun, religioun,
+    # audience, diademe, impressioun, deliciously, protecciouns, reflexiouns, Cambinskan,
+    # conioininge, Iustyse, Iolynesse, taried), because a count-only entry gives the rhyme
+    # pronunciation correction no reading; a form whose best count breaks a passing line
+    # (glorious, fruit, Iuge, Iason, Iohn, Ioye, cruel, ladyes, Valerian, Almachius, Salomon,
+    # Canacee); and forms whose count the printed line cannot settle (leos, Cecile, Cristendom,
+    # Iory, Iogelours, Alocen, Tyburces, Cambalo). They stay listed as lexicon failures.
+    "herien": LexEntry(ipa="ˈhɛr.jən", core=2, final_e=False),
+    "lilies": LexEntry(ipa="ˈlɪl.jəs", core=2, final_e=False),
+    "question": LexEntry(ipa="ˈkwɛs.tjʊn", core=2, final_e=False),
+    "moebles": LexEntry(ipa="ˈmoː.blɛs", core=2, final_e=False),
+    "iangle": LexEntry(ipa="ˈdʒaŋ.glə", core=1, final_e=True),
+    "iangling": LexEntry(ipa="ˈdʒaŋ.glɪŋg", core=2, final_e=False),
+    "iewels": LexEntry(ipa="ˈdʒuː.ɛls", core=2, final_e=False),
+    "furial": LexEntry(ipa="ˈfyr.jal", core=2, final_e=False),
+    "novelryes": LexEntry(ipa="ˈnɔ.vəl.rjəs", core=3, final_e=False),
+    "veluettes": LexEntry(ipa="ˈvɛl.vɛ.təs", core=3, final_e=False),
+    "mercurius": LexEntry(ipa="ˈmɛr.kyː.rjʊs", core=3, final_e=False),
+    "burying": LexEntry(ipa="ˈbyr.jɪŋg", core=2, final_e=False),
+    "aristotle": LexEntry(ipa="ˈar.ɪs.tɔtl", core=2, final_e=True),
+    "tiburce": LexEntry(ipa="ˈtɪ.bʊrs", core=2, final_e=False),
+    "almache": LexEntry(ipa="ˈal.matʃ", core=2, final_e=False),
 }
 
 

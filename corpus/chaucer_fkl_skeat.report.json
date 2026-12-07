@@ -273,7 +273,7 @@
       ]
     },
     "lexicon": {
-      "count": 60,
+      "count": 59,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -335,8 +335,7 @@
         "FranT.1487",
         "FranT.1526",
         "FranT.1542",
-        "FranT.1557",
-        "FranT.1621"
+        "FranT.1557"
       ]
     },
     "variant": {
@@ -14504,33 +14503,11 @@
       "text": "And took his hors, and forth he gooth his way."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'question': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'question': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "question",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1621",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Lordinges, this question wolde I aske now,"
     },
     {
@@ -14600,13 +14577,13 @@
       "total": 20
     },
     {
-      "failed": 286,
+      "failed": 285,
       "first": "FranT.729",
       "form": "heroic_couplet",
       "last": "FranT.1624",
       "part": "FranT",
-      "pass_rate": 0.6808,
-      "passed": 610,
+      "pass_rate": 0.6819,
+      "passed": 611,
       "total": 896
     }
   ],
@@ -14616,13 +14593,13 @@
     "sha256": "e24a84ac87f01077faacb88660f1a99ca1fddf83274b95f2ba462946d8b3834c"
   },
   "summary": {
-    "failed": 299,
-    "failed_excluding_recognised": 299,
-    "pass_rate": 0.6859,
-    "passed": 653,
+    "failed": 298,
+    "failed_excluding_recognised": 298,
+    "pass_rate": 0.687,
+    "passed": 654,
     "recognised": 0,
     "total": 952,
-    "valid": 653,
-    "valid_rate": 0.6859
+    "valid": 654,
+    "valid_rate": 0.687
   }
 }

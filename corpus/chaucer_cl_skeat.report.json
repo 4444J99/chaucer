@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 55,
+      "count": 56,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -52,6 +52,7 @@
         "ClT.780",
         "ClT.787",
         "ClT.818",
+        "ClT.869",
         "ClT.914",
         "ClT.934",
         "ClT.952",
@@ -203,7 +204,7 @@
       ]
     },
     "lexicon": {
-      "count": 33,
+      "count": 32,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -227,7 +228,6 @@
         "ClT.765",
         "ClT.783",
         "ClT.831",
-        "ClT.869",
         "ClT.917",
         "ClT.927",
         "ClT.932",
@@ -12881,24 +12881,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Iewels': Skeat's initial I for J is read by the rules as a vowel syllable",
           "syncopate an unstressed syllable of 'remenant'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iewels': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iewels",
-            "word_index": 4
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -12913,12 +12902,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "ClT.869",
       "stanza": 117,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "The remenant of your Iewels redy be"
     },
     {

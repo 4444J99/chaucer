@@ -73,7 +73,7 @@
       ]
     },
     "final_e": {
-      "count": 74,
+      "count": 75,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -102,6 +102,7 @@
         "SqT.248",
         "SqT.249",
         "SqT.253",
+        "SqT.257",
         "SqT.297",
         "SqT.313",
         "SqT.314",
@@ -174,7 +175,7 @@
       ]
     },
     "lexicon": {
-      "count": 32,
+      "count": 23,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -188,28 +189,19 @@
         "SqT.192",
         "SqT.205",
         "SqT.219",
-        "SqT.220",
         "SqT.230",
         "SqT.232",
-        "SqT.233",
         "SqT.247",
         "SqT.250",
-        "SqT.257",
-        "SqT.261",
         "SqT.289",
         "SqT.304",
-        "SqT.341",
         "SqT.368",
         "SqT.371",
         "SqT.402",
         "SqT.419",
-        "SqT.448",
         "SqT.548",
         "SqT.596",
-        "SqT.619",
-        "SqT.635",
-        "SqT.644",
-        "SqT.672"
+        "SqT.635"
       ]
     },
     "variant": {
@@ -3168,33 +3160,11 @@
       "text": "As Iogelours pleyen at thise festes grete.'"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iangle': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iangle': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iangle",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.220",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of sondry doutes thus they Iangle and trete,"
     },
     {
@@ -3412,34 +3382,11 @@
       "text": "They speken of Alocen and Vitulon,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Aristotle': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Aristotle': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Aristotle",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.233",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And Aristotle, that writen in hir lyves"
     },
     {
@@ -3789,24 +3736,14 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'Iangling': Skeat's initial I for J is read by the rules as a vowel syllable",
           "leave the final -e of 'Therfore' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iangling': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iangling",
-            "word_index": 3
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -3820,10 +3757,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "SqT.257",
-      "syllables": 13,
+      "syllables": 12,
       "text": "Therfore cesseth her Iangling and her wonder."
     },
     {
@@ -3871,34 +3808,11 @@
       "text": "And alle thing, til that the cause is wist."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iangle': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iangle': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iangle",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.261",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Thus Iangle they and demen and devyse,"
     },
     {
@@ -4912,31 +4826,11 @@
       "text": "The brydel is un-to the tour y-born,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iewels': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iewels': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iewels",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.341",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And kept among his Iewels leve and dere."
     },
     {
@@ -6346,31 +6240,11 @@
       "text": "'What is the cause, if it be for to telle,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'furial': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'furial': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "furial",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.448",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That ye be in this furial pyne of helle?'"
     },
     {
@@ -8539,34 +8413,11 @@
       "text": "So newefangel been they of hir mete,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'novelryes': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'novelryes': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "novelryes",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.619",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And loven novelryes of propre kinde;"
     },
     {
@@ -8866,33 +8717,11 @@
       "text": "And by hir beddes heed she made a mewe,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'veluëttes': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'veluëttes': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "veluëttes",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.644",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And covered it with veluëttes blewe,"
     },
     {
@@ -9304,31 +9133,11 @@
       "text": "Appollo whirleth up his char so hye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Mercurius': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Mercurius': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Mercurius",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.672",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Til that the god Mercurius hous the slye--"
     }
   ],
@@ -9344,13 +9153,13 @@
       "total": 8
     },
     {
-      "failed": 168,
+      "failed": 160,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.747,
-      "passed": 496,
+      "pass_rate": 0.759,
+      "passed": 504,
       "total": 664
     }
   ],
@@ -9360,13 +9169,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 172,
-    "failed_excluding_recognised": 172,
-    "pass_rate": 0.744,
-    "passed": 500,
+    "failed": 164,
+    "failed_excluding_recognised": 164,
+    "pass_rate": 0.756,
+    "passed": 508,
     "recognised": 0,
     "total": 672,
-    "valid": 500,
-    "valid_rate": 0.744
+    "valid": 508,
+    "valid_rate": 0.756
   }
 }
