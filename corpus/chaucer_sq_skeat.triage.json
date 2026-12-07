@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 160,
-    "passed": 512,
+    "failed": 163,
+    "passed": 509,
     "total": 672
   },
   "candidates": [
@@ -77,6 +77,20 @@
       "word": "love"
     },
     {
+      "broken": 1,
+      "fixed": 4,
+      "fixed_refs": [
+        "SqT.13",
+        "SqT.370",
+        "SqT.476",
+        "SqT.662"
+      ],
+      "gain": 3,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "tyme"
+    },
+    {
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
@@ -131,14 +145,14 @@
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
-        "SqT.370",
-        "SqT.476",
-        "SqT.662"
+        "SqT.212",
+        "SqT.429",
+        "SqT.530"
       ],
       "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "tyme"
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "evermore"
     },
     {
       "broken": 0,
@@ -175,6 +189,18 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "manere"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "SqT.13",
+        "SqT.530"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "renoun"
     },
     {
       "broken": 0,
@@ -261,15 +287,14 @@
       "word": "sonne"
     },
     {
-      "broken": 1,
-      "fixed": 2,
+      "broken": 0,
+      "fixed": 1,
       "fixed_refs": [
-        "SqT.212",
-        "SqT.429"
+        "SqT.530"
       ],
       "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
       "word": "evermore"
     },
     {
@@ -461,31 +486,9 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "aboute"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "SqT.540"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "above"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "SqT.320"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "abyde"
     }
   ],
-  "candidates_considered": 386,
+  "candidates_considered": 390,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sq_skeat.txt"

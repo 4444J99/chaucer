@@ -358,7 +358,7 @@
       ]
     },
     "lexicon": {
-      "count": 60,
+      "count": 61,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -412,6 +412,7 @@
         "WBT.983",
         "WBT.1018",
         "WBT.1028",
+        "WBT.1032",
         "WBT.1044",
         "WBT.1067",
         "WBT.1113",
@@ -15523,11 +15524,33 @@
       "text": "To every wight comanded was silence,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'audience': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'audience': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "audience",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "WBT.1032",
-      "syllables": 11,
+      "syllables": 12,
       "text": "And that the knight sholde telle in audience,"
     },
     {
@@ -18867,13 +18890,13 @@
       "total": 856
     },
     {
-      "failed": 115,
+      "failed": 116,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.7181,
-      "passed": 293,
+      "pass_rate": 0.7157,
+      "passed": 292,
       "total": 408
     }
   ],
@@ -18883,13 +18906,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 382,
-    "failed_excluding_recognised": 380,
-    "pass_rate": 0.6978,
-    "passed": 882,
+    "failed": 383,
+    "failed_excluding_recognised": 381,
+    "pass_rate": 0.697,
+    "passed": 881,
     "recognised": 2,
     "total": 1264,
-    "valid": 884,
-    "valid_rate": 0.6994
+    "valid": 883,
+    "valid_rate": 0.6986
   }
 }

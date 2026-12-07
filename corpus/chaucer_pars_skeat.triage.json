@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 11,
-    "passed": 63,
+    "failed": 12,
+    "passed": 62,
     "total": 74
   },
   "candidates": [
@@ -16,6 +16,17 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "tale"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ParsP.39"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "audience"
     },
     {
       "broken": 0,
@@ -219,6 +230,17 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "ParsP.39"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "thanne"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "ParsP.50"
       ],
       "gain": 1,
@@ -258,6 +280,15 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "upon"
+    },
+    {
+      "broken": 0,
+      "fixed": 0,
+      "fixed_refs": [],
+      "gain": 0,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "audience"
     },
     {
       "broken": 0,
@@ -372,7 +403,7 @@
       "word": "highte"
     }
   ],
-  "candidates_considered": 35,
+  "candidates_considered": 38,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_pars_skeat.txt"

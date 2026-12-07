@@ -181,11 +181,12 @@
       ]
     },
     "lexicon": {
-      "count": 35,
+      "count": 36,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "NPP.3982",
+        "NPP.3991",
         "NPP.4000",
         "NPP.4002",
         "NPP.4010",
@@ -744,11 +745,33 @@
       "text": "For certeinly, as that thise clerkes seyn,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'audience': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'audience': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "audience",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "NPP.3991",
-      "syllables": 11,
+      "syllables": 12,
       "text": "\"Wher-as a man may have noon audience,"
     },
     {
@@ -9678,13 +9701,13 @@
   ],
   "parts": [
     {
-      "failed": 18,
+      "failed": 19,
       "first": "NPP.3957",
       "form": "heroic_couplet",
       "last": "NPP.4010",
       "part": "NPP",
-      "pass_rate": 0.6667,
-      "passed": 36,
+      "pass_rate": 0.6481,
+      "passed": 35,
       "total": 54
     },
     {
@@ -9714,13 +9737,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 182,
-    "failed_excluding_recognised": 182,
-    "pass_rate": 0.7385,
-    "passed": 514,
+    "failed": 183,
+    "failed_excluding_recognised": 183,
+    "pass_rate": 0.7371,
+    "passed": 513,
     "recognised": 0,
     "total": 696,
-    "valid": 514,
-    "valid_rate": 0.7385
+    "valid": 513,
+    "valid_rate": 0.7371
   }
 }

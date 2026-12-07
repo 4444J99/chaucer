@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 125,
-    "passed": 428,
+    "failed": 133,
+    "passed": 420,
     "total": 553
   },
   "candidates": [
@@ -19,6 +19,21 @@
       "in_failing_lines": 9,
       "variant": "syncope",
       "word": "cecile"
+    },
+    {
+      "broken": 0,
+      "fixed": 7,
+      "fixed_refs": [
+        "SNP.115",
+        "SNP.28",
+        "SNP.85",
+        "SNT.120",
+        "SNT.218"
+      ],
+      "gain": 7,
+      "in_failing_lines": 7,
+      "variant": "syncope",
+      "word": "cecilie"
     },
     {
       "broken": 0,
@@ -79,6 +94,19 @@
       "word": "heven"
     },
     {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "SNP.115",
+        "SNT.379",
+        "SNT.550"
+      ],
+      "gain": 3,
+      "in_failing_lines": 7,
+      "variant": "no_final_e",
+      "word": "cecilie"
+    },
+    {
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
@@ -130,6 +158,21 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "ydoles"
+    },
+    {
+      "broken": 4,
+      "fixed": 6,
+      "fixed_refs": [
+        "SNT.218",
+        "SNT.235",
+        "SNT.262",
+        "SNT.266",
+        "SNT.350"
+      ],
+      "gain": 2,
+      "in_failing_lines": 7,
+      "variant": "syncope",
+      "word": "valerian"
     },
     {
       "broken": 3,
@@ -305,21 +348,6 @@
       "word": "seyde"
     },
     {
-      "broken": 4,
-      "fixed": 5,
-      "fixed_refs": [
-        "SNT.235",
-        "SNT.262",
-        "SNT.266",
-        "SNT.350",
-        "SNT.408"
-      ],
-      "gain": 1,
-      "in_failing_lines": 6,
-      "variant": "syncope",
-      "word": "valerian"
-    },
-    {
       "broken": 1,
       "fixed": 2,
       "fixed_refs": [
@@ -437,6 +465,17 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "SNT.278"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "wolde"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "SNT.467"
       ],
       "gain": 1,
@@ -465,42 +504,9 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "allye"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "SNT.311"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "alwey"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "SNT.271"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "ambrose"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "SNT.429"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "answeres"
     }
   ],
-  "candidates_considered": 328,
+  "candidates_considered": 342,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sn_skeat.txt"

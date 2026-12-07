@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 99,
+      "count": 101,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -28,6 +28,7 @@
         "MerT.1435",
         "MerT.1443",
         "MerT.1470",
+        "MerT.1475",
         "MerT.1507",
         "MerT.1520",
         "MerT.1544",
@@ -45,6 +46,7 @@
         "MerT.1640",
         "MerT.1645",
         "MerT.1648",
+        "MerT.1653",
         "MerT.1655",
         "MerT.1656",
         "MerT.1680",
@@ -3835,11 +3837,31 @@
       "text": "Bitwixen freendes in disputisoun,"
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'bretheren'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'bretheren'",
+            "kind": "syncope",
+            "word": "bretheren",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MerT.1475",
-      "syllables": 10,
+      "syllables": 11,
       "text": "Ther fil a stryf bitwixe his bretheren two,"
     },
     {
@@ -6320,11 +6342,31 @@
       "text": "Come to the blisse ther Crist eterne on lyve is?"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'bretheren'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'bretheren'",
+            "kind": "syncope",
+            "word": "bretheren",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "MerT.1653",
-      "syllables": 11,
+      "syllables": 12,
       "text": "This is my drede, and ye, my bretheren tweye,"
     },
     {
@@ -17150,13 +17192,13 @@
       "total": 32
     },
     {
-      "failed": 309,
+      "failed": 311,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.7368,
-      "passed": 865,
+      "pass_rate": 0.7351,
+      "passed": 863,
       "total": 1174
     },
     {
@@ -17176,13 +17218,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 321,
-    "failed_excluding_recognised": 318,
-    "pass_rate": 0.7386,
-    "passed": 907,
+    "failed": 323,
+    "failed_excluding_recognised": 320,
+    "pass_rate": 0.737,
+    "passed": 905,
     "recognised": 3,
     "total": 1228,
-    "valid": 910,
-    "valid_rate": 0.741
+    "valid": 908,
+    "valid_rate": 0.7394
   }
 }

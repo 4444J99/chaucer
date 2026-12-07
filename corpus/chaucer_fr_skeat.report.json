@@ -40,7 +40,7 @@
       ]
     },
     "final_e": {
-      "count": 58,
+      "count": 59,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -61,6 +61,7 @@
         "FrT.1398",
         "FrT.1401",
         "FrT.1404",
+        "FrT.1405",
         "FrT.1411",
         "FrT.1418",
         "FrT.1424",
@@ -1954,11 +1955,33 @@
       "text": "Everich in otheres hand his trouthe leith,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sworne' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sworne' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sworne",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "FrT.1405",
-      "syllables": 11,
+      "syllables": 12,
       "text": "For to be sworne bretheren til they deye."
     },
     {
@@ -5744,13 +5767,13 @@
       "total": 34
     },
     {
-      "failed": 102,
+      "failed": 103,
       "first": "FrT.1299",
       "form": "heroic_couplet",
       "last": "FrT.1664",
       "part": "FrT",
-      "pass_rate": 0.7213,
-      "passed": 264,
+      "pass_rate": 0.7186,
+      "passed": 263,
       "total": 366
     }
   ],
@@ -5760,13 +5783,13 @@
     "sha256": "a96a111b3da7cc38f872929bbcd936953841dbb2e5f71067f32cdcca2a5b42a5"
   },
   "summary": {
-    "failed": 109,
-    "failed_excluding_recognised": 109,
-    "pass_rate": 0.7275,
-    "passed": 291,
+    "failed": 110,
+    "failed_excluding_recognised": 110,
+    "pass_rate": 0.725,
+    "passed": 290,
     "recognised": 0,
     "total": 400,
-    "valid": 291,
-    "valid_rate": 0.7275
+    "valid": 290,
+    "valid_rate": 0.725
   }
 }

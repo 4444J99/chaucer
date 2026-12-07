@@ -265,7 +265,7 @@
       ]
     },
     "lexicon": {
-      "count": 86,
+      "count": 87,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -315,6 +315,7 @@
         "MLT.642",
         "MLT.661",
         "MLT.665",
+        "MLT.673",
         "MLT.688",
         "MLT.690",
         "MLT.695",
@@ -11548,14 +11549,36 @@
       "text": "In sight of every body in that place."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'audience': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'audience': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "audience",
+            "word_index": 6
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "MLT.673",
       "stanza": 78,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 12,
       "text": "A vois was herd in general audience,"
     },
     {
@@ -20092,13 +20115,13 @@
       "total": 35
     },
     {
-      "failed": 271,
+      "failed": 272,
       "first": "MLT.134",
       "form": "rhyme_royal",
       "last": "MLT.1162",
       "part": "MLT",
-      "pass_rate": 0.7366,
-      "passed": 758,
+      "pass_rate": 0.7357,
+      "passed": 757,
       "stanzas": 147,
       "stanzas_all_pass": 16,
       "total": 1029
@@ -20120,13 +20143,13 @@
     "sha256": "1f0b3c2594355e09ba96a84851268682bf2f0c6a1c366ea67eb6d9e24831491e"
   },
   "summary": {
-    "failed": 318,
-    "failed_excluding_recognised": 318,
-    "pass_rate": 0.7328,
-    "passed": 872,
+    "failed": 319,
+    "failed_excluding_recognised": 319,
+    "pass_rate": 0.7319,
+    "passed": 871,
     "recognised": 0,
     "total": 1190,
-    "valid": 872,
-    "valid_rate": 0.7328
+    "valid": 871,
+    "valid_rate": 0.7319
   }
 }

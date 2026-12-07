@@ -22,13 +22,9 @@ CORPUS = Path(__file__).resolve().parents[1] / "corpus"
 ENTRIES = {
     "sorweful": (1, True),
     "loveres": (2, False),
-    "cecilie": (2, True),
-    "audience": (2, True),
-    "bretheren": (1, True),
     "someres": (1, True),
     "somtyme": (2, False),
     "lilie": (1, True),
-    "renoun": (1, True),
 }
 
 LEFT_OUT = (
@@ -43,6 +39,10 @@ LEFT_OUT = (
     "remedie",
     "evene",
     "office",
+    "renoun",
+    "audience",
+    "cecilie",
+    "bretheren",
     "pertelote",
     "therby",
     "citee",

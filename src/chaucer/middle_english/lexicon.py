@@ -492,13 +492,9 @@ DEFAULT_LEXICON: Lexicon = {
     # They stay listed.
     "sorweful": LexEntry(ipa="ˈsɔrw.fʊl", core=1, final_e=True),
     "loveres": LexEntry(ipa="ˈlʊv.rəs", core=2, final_e=False),
-    "cecilie": LexEntry(ipa="sɛ.ˈsɪl.jə", core=2, final_e=True),
-    "audience": LexEntry(ipa="ˈau.djɛn.sə", core=2, final_e=True),
-    "bretheren": LexEntry(ipa="ˈbrɛːð.rən", core=1, final_e=True),
     "someres": LexEntry(ipa="ˈsɔːm.rəs", core=1, final_e=True),
     "somtyme": LexEntry(ipa="ˈsɔm.tɪm", core=2, final_e=False),
     "lilie": LexEntry(ipa="ˈlɪl.jə", core=1, final_e=True),
-    "renoun": LexEntry(ipa="rɛ.ˈnuː.nə", core=1, final_e=True),
 }
 
 
