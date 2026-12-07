@@ -381,16 +381,16 @@ EXPECTED_COUNTS = {
     "sq": {
         "final_e": 74,
         "elision": 59,
-        "lexicon": 33,
+        "lexicon": 32,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
         "irregular": 7,
     },
     "fkl": {
-        "final_e": 147,
+        "final_e": 148,
         "elision": 82,
-        "lexicon": 70,
+        "lexicon": 60,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
@@ -429,7 +429,7 @@ EXPECTED_COUNTS = {
         "final_e": 14,
         "headless": 0,
         "irregular": 3,
-        "lexicon": 12,
+        "lexicon": 11,
         "variant": 0,
     },
     "th": {

@@ -3111,19 +3111,10 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'chief': the rules split a vowel sequence into two syllables",
           "'dongeoun': the rules split a vowel sequence into two syllables"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'chief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "chief",
-            "word_index": 6
-          },
           {
             "cause": "lexicon",
             "delta": -1,
@@ -3137,10 +3128,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "KnT.1057",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Which of the castel was the chief dongeoun,"
     },
     {
@@ -11874,11 +11865,11 @@
       "text": "Thus hath he Iaped thee ful many a yeer,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "KnT.1730",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And thou has maked him thy chief squyer;"
     },
     {

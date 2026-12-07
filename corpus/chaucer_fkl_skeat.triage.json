@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 308,
-    "passed": 644,
+    "failed": 299,
+    "passed": 653,
     "total": 952
   },
   "candidates": [
@@ -170,20 +170,6 @@
       "word": "herte"
     },
     {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "FranT.1154",
-        "FranT.840",
-        "FranT.910",
-        "FranW.683"
-      ],
-      "gain": 4,
-      "in_failing_lines": 7,
-      "variant": "no_final_e",
-      "word": "hadde"
-    },
-    {
       "broken": 1,
       "fixed": 5,
       "fixed_refs": [
@@ -197,20 +183,6 @@
       "in_failing_lines": 6,
       "variant": "syncope",
       "word": "many"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "FranP.724",
-        "FranT.1071",
-        "FranT.1292",
-        "FranT.883"
-      ],
-      "gain": 4,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "swiche"
     },
     {
       "broken": 0,
@@ -257,6 +229,19 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
+        "FranT.840",
+        "FranT.910",
+        "FranW.683"
+      ],
+      "gain": 3,
+      "in_failing_lines": 6,
+      "variant": "no_final_e",
+      "word": "hadde"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
         "FranT.1344",
         "FranT.968",
         "FranW.694"
@@ -278,6 +263,19 @@
       "in_failing_lines": 6,
       "variant": "no_final_e",
       "word": "save"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "FranP.724",
+        "FranT.1071",
+        "FranT.883"
+      ],
+      "gain": 3,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "swiche"
     },
     {
       "broken": 0,
@@ -335,18 +333,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "FranT.1316",
-        "FranT.803"
-      ],
-      "gain": 2,
-      "in_failing_lines": 7,
-      "variant": "no_final_e",
-      "word": "telle"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "FranT.1140",
         "FranT.1485"
       ],
@@ -354,6 +340,18 @@
       "in_failing_lines": 6,
       "variant": "no_final_e",
       "word": "make"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "FranT.1316",
+        "FranT.803"
+      ],
+      "gain": 2,
+      "in_failing_lines": 6,
+      "variant": "no_final_e",
+      "word": "telle"
     },
     {
       "broken": 0,
@@ -495,6 +493,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "FranT.1282",
+        "FranT.989"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "above"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "FranT.1265",
         "FranT.1602"
       ],
@@ -526,21 +536,9 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "briteyne"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "FranP.723",
-        "FranP.724"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "colours"
     }
   ],
-  "candidates_considered": 652,
+  "candidates_considered": 629,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fkl_skeat.txt"

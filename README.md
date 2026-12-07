@@ -2363,6 +2363,20 @@ and the listed pages were rebuilt with `scripts/check_printed_sources.py --write
 citations check clean against the full file. Ran `chaucer regenerate`, `ruff check .`,
 `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
+On 2026-12-07 the Franklin's Tale second lexicon pass (#204) entered ten count-only entries with IPA
+readings (considering, contrarien, illusion, illusiouns, mansions, Iolyer, Aries, superstitious, Porcia,
+chief); the Franklin's report went from 644 to 653 of 952 passing lines and its lexicon failures from
+70 to 60 (the Squire's and Prioress's Tales each mend one line). Each candidate was tried with every
+count against every verse line of all 27 committed texts and entered only if it breaks no passing
+line (`tests/test_lexicon_fkl_pass2.py`). Forms at the end of a verse line (curiously, convenients,
+continuaunce, Penalopee, Galathee, Cithero), names and forms whose count the printed line cannot settle
+(Britaigne, Armorik, Pamphilus, Neptunus, Protheselaus, Demociones, Lacedomie) and common words whose reading
+varies (sire, madame, wole, toke, lete) were not entered and stay listed. The entries rest on Skeat's
+printed verse lines; his notes were not checked, so none is cited, and each IPA is the rules'
+transcription merged to the counted syllables, not checked against a pronouncing source. The
+remaining Franklin's failures are uncertain. Ran `chaucer regenerate`, `ruff check .`,
+`ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
+
 On 2026-12-04 the Nun's Priest's Prologue, Tale and Epilogue lexicon pass (#167) entered seven
 entries with IPA readings (dyete, merier, Iust, casuelly, signified, Scariot, Iangleth); the
 Nun's Priest's report went from 502 to 511 of 696 passing lines and its lexicon failures from 44

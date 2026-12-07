@@ -174,13 +174,12 @@
       ]
     },
     "lexicon": {
-      "count": 33,
+      "count": 32,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "SqT.31",
         "SqT.48",
-        "SqT.51",
         "SqT.56",
         "SqT.58",
         "SqT.60",
@@ -901,34 +900,11 @@
       "text": "In Martes face, and in his mansioun"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Aries': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Aries': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Aries",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.51",
-      "syllables": 12,
+      "syllables": 11,
       "text": "In Aries, the colerik hote signe."
     },
     {
@@ -9368,13 +9344,13 @@
       "total": 8
     },
     {
-      "failed": 169,
+      "failed": 168,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.7455,
-      "passed": 495,
+      "pass_rate": 0.747,
+      "passed": 496,
       "total": 664
     }
   ],
@@ -9384,13 +9360,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 173,
-    "failed_excluding_recognised": 173,
-    "pass_rate": 0.7426,
-    "passed": 499,
+    "failed": 172,
+    "failed_excluding_recognised": 172,
+    "pass_rate": 0.744,
+    "passed": 500,
     "recognised": 0,
     "total": 672,
-    "valid": 499,
-    "valid_rate": 0.7426
+    "valid": 500,
+    "valid_rate": 0.744
   }
 }
