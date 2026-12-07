@@ -19,7 +19,7 @@ Passage validation against the whole committed corpus (17397 lines; each criteri
 | `final_e` | 1.0000 | 0 |
 | `rhyme` | 1.0000 | 0 |
 | `vocabulary` | 1.0000 | 0 |
-| `line_length` | 0.8457 | 0 |
+| `line_length` | 0.8465 | 0 |
 | `stress` | 1.0000 | 0 |
 
 0 of 200 lines fail at least one criterion; `failures.json` lists each with its reasons. The validator checks syllable count and final -e; the stress criterion checks word stress against the allowed templates, by the transcriber's heuristic stress; rhyme and vocabulary scores measure attestation in the corpus, not quality; no criterion measures authorship.

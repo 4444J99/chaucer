@@ -117,7 +117,7 @@
       ]
     },
     "final_e": {
-      "count": 155,
+      "count": 156,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -135,6 +135,7 @@
         "MerT.1298",
         "MerT.1303",
         "MerT.1309",
+        "MerT.1314",
         "MerT.1327",
         "MerT.1342",
         "MerT.1344",
@@ -304,7 +305,7 @@
       ]
     },
     "lexicon": {
-      "count": 56,
+      "count": 55,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -315,7 +316,6 @@
         "MerT.1284",
         "MerT.1286",
         "MerT.1295",
-        "MerT.1314",
         "MerT.1337",
         "MerT.1410",
         "MerT.1420",
@@ -1763,24 +1763,14 @@
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'moebles': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'alle' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'moebles': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "moebles",
-            "word_index": 1
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -1794,10 +1784,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MerT.1314",
-      "syllables": 13,
+      "syllables": 12,
       "text": "Or moebles, alle ben yiftes of fortune,"
     },
     {

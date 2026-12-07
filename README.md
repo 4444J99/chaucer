@@ -1327,8 +1327,8 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,836 aligned, 9,600 fit (0.6471: 8,830
-iambic, 669 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 516 of 752
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,866 aligned, 9,611 fit (0.6465: 8,841
+iambic, 670 initial inversion, 71 headless, 29 broken-backed); in the General Prologue 516 of 752
 (0.6862). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
@@ -2278,6 +2278,24 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-07 the Second Nun's and Squire's lexicon pass (#206) entered fourteen entries
+(herien, lilies, question, moebles, Iangle, Iangling, Iewels, furial, novelryes, veluettes,
+Mercurius, burying, Tiburce, Almache) giving the syllable count of forms whose vowel
+pairs the rules split or whose I-for-J spelling they read as a vowel. The Second Nun's report
+went from 409 to 417 of 553 (with the Reeve's and Shipman's pass merged first) passing lines (lexicon failures 40 to 32) and the Squire's from 500
+to 507 of 672 (32 to 23); one more line mends in each of the Franklin's, Prioress's and Manciple's
+Prologues and Tales, and in the Clerk's and Merchant's Tales' failure causes. Every entry was tried
+against every verse line of all 27 committed texts and breaks no passing line. Forms that stand
+at the end of a verse line (Cecilie, salvacioun, religioun, audience, diademe and others), forms
+whose best count breaks a passing line (glorious, fruit, Iuge, Iason, Iohn, cruel, ladyes,
+Valerian, Almachius, Salomon, Canacee) and forms whose count the printed line cannot settle
+(leos, Cecile, Cristendom, Iory, Iogelours, Alocen, Tyburces, Cambalo) and Aristotle, whose IPA would need an elidable -e it does not have (the #215 review) were not entered and stay
+listed. The entries rest on Skeat's printed verse lines; his notes to these forms were not
+checked, so none is cited and the lexicon comment says so; each entry's IPA is the rules'
+transcription merged to the counted syllables, not checked against a pronouncing source. Ran
+`chaucer regenerate`, `ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q`
+and `chaucer regenerate --check`.
 
 On 2026-12-06 the pronunciation coverage audit (#172) was completed with explicit `prose`,
 `unglossed_forms`, `missing_rule`, and `no_rule` buckets in both generated reports. The committed

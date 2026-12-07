@@ -65,7 +65,7 @@
       ]
     },
     "lexicon": {
-      "count": 11,
+      "count": 10,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -78,7 +78,6 @@
         "PrT.1819",
         "PrT.1828",
         "PrT.1834",
-        "PrT.1868",
         "PrT.1875"
       ]
     },
@@ -3542,36 +3541,14 @@
       "text": "The covent eek lay on the pavement"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'herien': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'herien': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "herien",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1868",
       "stanza": 28,
       "stanza_line": 2,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Weping, and herien Cristes moder dere,"
     },
     {
@@ -3773,15 +3750,15 @@
       "total": 35
     },
     {
-      "failed": 33,
+      "failed": 32,
       "first": "PrT.1678",
       "form": "rhyme_royal",
       "last": "PrT.1880",
       "part": "PrT",
-      "pass_rate": 0.8374,
-      "passed": 170,
+      "pass_rate": 0.8424,
+      "passed": 171,
       "stanzas": 29,
-      "stanzas_all_pass": 6,
+      "stanzas_all_pass": 7,
       "total": 203
     }
   ],
@@ -3791,13 +3768,13 @@
     "sha256": "bb81082d4deedbe92e19706f8962b45d56034085a44ce8a4498673396567f4ee"
   },
   "summary": {
-    "failed": 42,
-    "failed_excluding_recognised": 42,
-    "pass_rate": 0.8359,
-    "passed": 214,
+    "failed": 41,
+    "failed_excluding_recognised": 41,
+    "pass_rate": 0.8398,
+    "passed": 215,
     "recognised": 0,
     "total": 256,
-    "valid": 214,
-    "valid_rate": 0.8359
+    "valid": 215,
+    "valid_rate": 0.8398
   }
 }

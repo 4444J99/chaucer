@@ -18,6 +18,7 @@ reconstruction.
 
 ### Added
 
+- A Second Nun's and Squire's lexicon pass (#206): fourteen entries (*herien*, *lilies*, *question*, *Iangle*, *Iewels*, *Mercurius*, *Tiburce* and others) giving the syllable count of forms the rules misread, each breaking no passing line in any of the 27 texts; the Second Nun's report passes 416 of 553 lines (it was 409) and the Squire's 507 of 672 (it was 500). Forms at the end of a verse line and forms whose count varies stay listed. Every other artefact regenerates.
 - Pronunciation (#172): the generated uncovered-line audit now reports the requested `prose`,
   `unglossed_forms`, `missing_rule`, and `no_rule` review buckets explicitly, including zero
   counts, while retaining the detailed conflict breakdown and its cited-or-uncertain policy.

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 42,
-    "passed": 214,
+    "failed": 41,
+    "passed": 215,
     "total": 256
   },
   "candidates": [
@@ -284,17 +284,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "PrT.1868"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "cristes"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "PrP.1672"
       ],
       "gain": 1,
@@ -416,17 +405,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "PrT.1868"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "herien"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "PrT.1808"
       ],
       "gain": 1,
@@ -455,9 +433,31 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "honoure"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PrP.1660"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "humblesse"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PrP.1660"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "humblesse"
     }
   ],
-  "candidates_considered": 125,
+  "candidates_considered": 122,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_pri_skeat.txt"
