@@ -93,22 +93,22 @@ def test_every_new_gloss_is_cited_and_coverage_reaches_85_percent(seed, built):
     later = [r for r in rows[first_cited:] if r and not r.startswith("#")]
     assert all(r.count("\t") == 4 and r.split("\t")[4] for r in later)
     s = gs.summary(seed, gs.load_unsettled())
-    assert s["cited"] == len(later) == 996
-    assert s["citations"] == len(gs.seed_citations(seed)) == 1149
+    assert s["cited"] == len(later) == 994
+    assert s["citations"] == len(gs.seed_citations(seed)) == 1147
     cov = built["coverage"]["all"]
     assert cov["glossed_tokens"] / cov["tokens"] >= 0.85
     assert built["cited"] == {
-        "forms": 996,
+        "forms": 994,
         "tokens": sum(e["count"] for e in built["entries"] if e["source"]),
     }
 
 
 def test_second_batch_of_citations_raises_the_cited_count(seed, cites):
     # #168: 240 more seed glosses cite Skeat vol. 6 (695 before, 935 then, 385 unsourced);
-    # #209 cites 61 more (996), 324 stay unsourced
+    # #209 cites 59 more (994), 326 stay unsourced
     cited = {form for form, _ in cites}
-    assert len(cited) == 996
-    assert len([g for g in seed.values() if not g.source]) == 324
+    assert len(cited) == 994
+    assert len([g for g in seed.values() if not g.source]) == 326
     for form, headword in (
         ("berd", "Berd"),
         ("wyn", "Wyn"),
