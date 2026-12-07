@@ -1327,8 +1327,8 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,861 aligned, 9,611 fit (0.6467: 8,840
-iambic, 670 initial inversion, 71 headless, 30 broken-backed); in the General Prologue 516 of 752
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,870 aligned, 9,615 fit (0.6466: 8,845
+iambic, 670 initial inversion, 71 headless, 29 broken-backed); in the General Prologue 516 of 752
 (0.6862). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
@@ -2283,7 +2283,7 @@ On 2026-12-07 the Second Nun's and Squire's lexicon pass (#206) entered fourteen
 (herien, lilies, question, moebles, Iangle, Iangling, Iewels, furial, novelryes, veluettes,
 Mercurius, burying, Tiburce, Almache) giving the syllable count of forms whose vowel
 pairs the rules split or whose I-for-J spelling they read as a vowel. The Second Nun's report
-went from 409 to 416 of 553 passing lines (lexicon failures 40 to 32) and the Squire's from 500
+went from 409 to 417 of 553 (with the Reeve's and Shipman's pass merged first) passing lines (lexicon failures 40 to 32) and the Squire's from 500
 to 507 of 672 (32 to 23); one more line mends in each of the Franklin's, Prioress's and Monk's
 Prologues and Tales, and in the Clerk's and Merchant's Tales' failure causes. Every entry was tried
 against every verse line of all 27 committed texts and breaks no passing line. Forms that stand
@@ -2380,6 +2380,19 @@ unsourced rather than guessed; no gloss was found wrong. The excerpt `corpus/pri
 and the listed pages were rebuilt with `scripts/check_printed_sources.py --write`; the glossary
 citations check clean against the full file. Ran `chaucer regenerate`, `ruff check .`,
 `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
+
+On 2026-12-07 the Reeve's and Shipman's Tales lexicon pass (#205) entered nine count-only entries with IPA
+readings (iay, outrageously, salutaciouns, continuelly, specially, disioint, lumbardes,
+surely, manciple); the Reeve's report went from 356 to 359 of 470 passing lines and the Shipman's from 335
+to 342 of 434 (other texts mend lines where the same forms stand). Each candidate was tried with every
+count against every verse line of all 27 committed texts and entered only if it breaks no passing line
+(`tests/test_lexicon_rv_shp_pass.py`). Iohn (it breaks passing Reeve's lines), baar (it breaks a line of the committed 2026-12-01 reconstruction), frankes and grief (verse-line-end forms whose rhymes then conflict with the vowel rules), forms whose count the
+printed line cannot settle (famulier, delivere, Cantebregge, graciously, naturelly, malvesye, tokenes) and
+common words whose reading varies (sire, there, mery, hevene, neither) were not entered and stay listed.
+The entries rest on Skeat's printed verse lines; his notes were not checked, so none is cited to a printed
+volume beyond the line itself, and each IPA is the rules' transcription merged to the counted syllables, not
+checked against a pronouncing source. The remaining failures are uncertain. Ran `chaucer regenerate`,
+`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-07 the Franklin's Tale second lexicon pass (#204) entered ten count-only entries with IPA
 readings (considering, contrarien, illusion, illusiouns, mansions, Iolyer, Aries, superstitious, Porcia,

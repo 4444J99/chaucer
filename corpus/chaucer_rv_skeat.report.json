@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 29,
+      "count": 28,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -27,7 +27,6 @@
         "RvT.4108",
         "RvT.4120",
         "RvT.4129",
-        "RvT.4131",
         "RvT.4133",
         "RvT.4160",
         "RvT.4189",
@@ -101,12 +100,11 @@
       "refs": []
     },
     "irregular": {
-      "count": 6,
+      "count": 5,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "RvT.3961",
-        "RvT.4029",
         "RvT.4119",
         "RvT.4170",
         "RvT.4173",
@@ -114,7 +112,7 @@
       ]
     },
     "lexicon": {
-      "count": 34,
+      "count": 33,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -122,7 +120,6 @@
         "RvT.3931",
         "RvT.3933",
         "RvT.3990",
-        "RvT.3998",
         "RvT.4013",
         "RvT.4020",
         "RvT.4025",
@@ -2008,33 +2005,11 @@
       "text": "For ther-biforn he stal but curteisly,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'outrageously': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'outrageously': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "outrageously",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "RvT.3998",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But now he was a theef outrageously,"
     },
     {
@@ -2520,22 +2495,11 @@
       "text": "Or elles he is a fool, as clerkes sayn."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "9 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "9 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "RvT.4029",
-      "syllables": 9,
+      "syllables": 10,
       "text": "Our manciple, I hope he wil be deed,"
     },
     {
@@ -3950,34 +3914,11 @@
       "text": "Slyk as he fyndes, or taa slyk as he bringes."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'specially' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'specially' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "specially",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "RvT.4131",
-      "syllables": 12,
+      "syllables": 11,
       "text": "But specially, I pray thee, hoste dere,"
     },
     {
@@ -4183,19 +4124,10 @@
         "alternatives": [],
         "cause": "lexicon",
         "evidence": [
-          "'Iay': Skeat's initial I for J is read by the rules as a vowel syllable",
           "'Iolyf': Skeat's initial I for J is read by the rules as a vowel syllable"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iay': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iay",
-            "word_index": 2
-          },
           {
             "cause": "lexicon",
             "delta": -1,
@@ -4209,10 +4141,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "RvT.4154",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As any Iay she light was and Iolyf,"
     },
     {
@@ -6404,13 +6336,13 @@
       "total": 66
     },
     {
-      "failed": 98,
+      "failed": 95,
       "first": "RvT.3921",
       "form": "heroic_couplet",
       "last": "RvT.4324",
       "part": "RvT",
-      "pass_rate": 0.7574,
-      "passed": 306,
+      "pass_rate": 0.7649,
+      "passed": 309,
       "total": 404
     }
   ],
@@ -6420,13 +6352,13 @@
     "sha256": "61c06ff89870c9dd10bbd98e222f4529c3a0365c30e0fa0f7b5f0dcb7833a09c"
   },
   "summary": {
-    "failed": 114,
-    "failed_excluding_recognised": 114,
-    "pass_rate": 0.7574,
-    "passed": 356,
+    "failed": 111,
+    "failed_excluding_recognised": 111,
+    "pass_rate": 0.7638,
+    "passed": 359,
     "recognised": 0,
     "total": 470,
-    "valid": 356,
-    "valid_rate": 0.7574
+    "valid": 359,
+    "valid_rate": 0.7638
   }
 }

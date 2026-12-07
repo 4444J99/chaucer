@@ -164,10 +164,10 @@
     {
      "ref": "GP.15",
      "text": "And specially, from every shires ende",
-     "ipa": "and ˈspɛː.sɪ.al.lɪ frɔm ˈɛv.rɪ ˈʃiː.rəs ɛn.ˈdə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and ˈspɛː.sjal.lɪ frɔm ˈɛv.rɪ ˈʃiː.rəs ɛn.ˈdə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.16",
@@ -1963,9 +1963,9 @@
    },
    "metre": {
     "lines": 18,
-    "passed": 16,
+    "passed": 17,
     "masculine": 5,
-    "feminine": 11,
+    "feminine": 12,
     "final_e": {
      "sounded": 8,
      "elided_vowel": 4,
@@ -1973,18 +1973,6 @@
      "line_end": 9
     },
     "failing": [
-     {
-      "ref": "GP.15",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'specially': the rules split a vowel sequence into two syllables"
-      ]
-     },
      {
       "ref": "GP.16",
       "syllables": 12,
@@ -2048,7 +2036,7 @@
      {
       "feature": "fail_lexicon",
       "means": "a line that does not scan as printed: a word missing from the lexicon (rule-split vowel sequence or proper name)",
-      "first": "GP.15"
+      "first": "GP.16"
      }
     ]
    },
@@ -2090,9 +2078,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.15 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'specially': the rules split a vowel sequence into two syllables.",
-     "ref": "GP.15",
+     "question": "GP.16 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Engelond': proper name with no lexicon entry; its count varies.",
+     "ref": "GP.16",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -27263,10 +27251,10 @@
     {
      "ref": "GP.642",
      "text": "And eek ye knowen wel, how that a Iay",
-     "ipa": "and eːk jeː ˈknou.ən wɛl hou ðat aː ˈiː.ai",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "and eːk jeː ˈknou.ən wɛl hou ðat aː ˈjai",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.643",
@@ -27822,8 +27810,8 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 16,
-    "masculine": 7,
+    "passed": 17,
+    "masculine": 8,
     "feminine": 9,
     "final_e": {
      "sounded": 10,
@@ -27902,18 +27890,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'hadde' unsounded"
-      ]
-     },
-     {
-      "ref": "GP.642",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Iay': Skeat's initial I for J is read by the rules as a vowel syllable"
       ]
      },
      {

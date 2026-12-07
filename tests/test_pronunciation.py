@@ -225,7 +225,7 @@ def test_spelling_variant_uncovers_no_line(monkeypatch):
 
     before, after = covered(baseline), covered(with_variant)
     assert before <= after
-    assert len(before) == 16036 and len(after) == 16081
+    assert len(before) == 16040 and len(after) == 16085
 
 
 def test_caller_entry_overrides_the_spelling_variant():
@@ -328,8 +328,8 @@ def test_committed_files_match_a_fresh_build():
     assert all(li.ipa for lines in built["lines"].values() for li in lines)
     # the spelling-variant and rhyme_stress rules raise coverage and lower the rhyme conflicts
     # (1,425 rhyme lines and 15,407 covered before rhyme_stress)
-    assert report["corpus"]["covered"] == 16081
-    assert report["corpus"]["conflicts"][pron.RHYME_VS_VOWEL_RULES] == 710
+    assert report["corpus"]["covered"] == 16085
+    assert report["corpus"]["conflicts"][pron.RHYME_VS_VOWEL_RULES] == 712
     # each text's checksum is its committed file's
     assert set(report["by_text"]) == set(reader.STEMS.values())
 

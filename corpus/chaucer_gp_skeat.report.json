@@ -177,11 +177,10 @@
       ]
     },
     "lexicon": {
-      "count": 31,
+      "count": 29,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "GP.15",
         "GP.16",
         "GP.22",
         "GP.77",
@@ -205,7 +204,6 @@
         "GP.475",
         "GP.493",
         "GP.560",
-        "GP.642",
         "GP.646",
         "GP.792",
         "GP.801",
@@ -339,33 +337,11 @@
       "text": "To ferne halwes, couthe in sondry londes;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'specially': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'specially': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "specially",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.15",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And specially, from every shires ende"
     },
     {
@@ -8246,33 +8222,11 @@
       "text": "No wonder is, he herde it al the day;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iay': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iay': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iay",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.642",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And eek ye knowen wel, how that a Iay"
     },
     {
@@ -10903,13 +10857,13 @@
   ],
   "parts": [
     {
-      "failed": 176,
+      "failed": 174,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.7953,
-      "passed": 684,
+      "pass_rate": 0.7977,
+      "passed": 686,
       "total": 860
     }
   ],
@@ -10919,13 +10873,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 176,
-    "failed_excluding_recognised": 174,
-    "pass_rate": 0.7953,
-    "passed": 684,
+    "failed": 174,
+    "failed_excluding_recognised": 172,
+    "pass_rate": 0.7977,
+    "passed": 686,
     "recognised": 2,
     "total": 860,
-    "valid": 686,
-    "valid_rate": 0.7977
+    "valid": 688,
+    "valid_rate": 0.8
   }
 }

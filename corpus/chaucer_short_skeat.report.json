@@ -188,7 +188,7 @@
       ]
     },
     "lexicon": {
-      "count": 36,
+      "count": 35,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -210,7 +210,6 @@
         "Pity.78",
         "Pity.90",
         "FormAge.3",
-        "Fort.7",
         "Fort.33",
         "Fort.65",
         "MercB.1",
@@ -6239,35 +6238,15 @@
       "text": "Ne may nat don me singen, though I dye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iay': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iay': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iay",
-            "word_index": 0
-          }
-        ]
-      },
       "feet": 5,
       "form": "lyric",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "Fort.7",
       "stanza": 1,
       "stanza_line": 7,
-      "syllables": 11,
+      "syllables": 10,
       "text": "_Iay tout perdu mon temps et mon labour_:'"
     },
     {
@@ -13270,15 +13249,15 @@
       "total": 64
     },
     {
-      "failed": 13,
+      "failed": 12,
       "first": "Fort.1",
       "form": "lyric",
       "last": "Fort.79",
       "part": "Fort",
-      "pass_rate": 0.8354,
-      "passed": 66,
+      "pass_rate": 0.8481,
+      "passed": 67,
       "stanzas": 10,
-      "stanzas_all_pass": 2,
+      "stanzas_all_pass": 3,
       "total": 79
     },
     {
@@ -13408,13 +13387,13 @@
     "sha256": "d344fdbad378c7976422dc690f0c61ea9b213ac46df7b24da511a4c415d75f24"
   },
   "summary": {
-    "failed": 191,
-    "failed_excluding_recognised": 191,
-    "pass_rate": 0.7582,
-    "passed": 599,
+    "failed": 190,
+    "failed_excluding_recognised": 190,
+    "pass_rate": 0.7595,
+    "passed": 600,
     "recognised": 0,
     "total": 790,
-    "valid": 599,
-    "valid_rate": 0.7582
+    "valid": 600,
+    "valid_rate": 0.7595
   }
 }

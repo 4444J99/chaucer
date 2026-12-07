@@ -282,7 +282,7 @@ EXPECTED_COUNTS = {
     "gp": {
         "final_e": 69,
         "elision": 67,
-        "lexicon": 31,
+        "lexicon": 29,
         "headless": 2,
         "broken_backed": 0,
         "variant": 3,
@@ -308,12 +308,12 @@ EXPECTED_COUNTS = {
     },
     "rv": {
         "final_e": 45,
-        "elision": 29,
-        "lexicon": 34,
+        "elision": 28,
+        "lexicon": 33,
         "headless": 0,
         "broken_backed": 0,
         "variant": 0,
-        "irregular": 6,
+        "irregular": 5,
     },
     "ck": {
         "final_e": 11,
@@ -327,7 +327,7 @@ EXPECTED_COUNTS = {
     "ml": {
         "final_e": 139,
         "elision": 90,
-        "lexicon": 87,
+        "lexicon": 84,
         "headless": 0,
         "broken_backed": 0,
         "variant": 1,
@@ -336,7 +336,7 @@ EXPECTED_COUNTS = {
     "wb": {
         "final_e": 210,
         "elision": 95,
-        "lexicon": 61,
+        "lexicon": 60,
         "headless": 1,
         "broken_backed": 1,
         "variant": 0,
@@ -353,8 +353,8 @@ EXPECTED_COUNTS = {
     },
     "sum": {
         "final_e": 88,
-        "elision": 46,
-        "lexicon": 20,
+        "elision": 45,
+        "lexicon": 19,
         "headless": 1,
         "broken_backed": 0,
         "variant": 0,
@@ -363,7 +363,7 @@ EXPECTED_COUNTS = {
     "cl": {
         "final_e": 109,
         "elision": 56,
-        "lexicon": 32,
+        "lexicon": 30,
         "headless": 0,
         "broken_backed": 1,
         "variant": 0,
@@ -416,11 +416,11 @@ EXPECTED_COUNTS = {
     },
     "shp": {
         "broken_backed": 0,
-        "elision": 25,
+        "elision": 23,
         "final_e": 40,
         "headless": 0,
         "irregular": 4,
-        "lexicon": 30,
+        "lexicon": 25,
         "variant": 0,
     },
     "pri": {
@@ -470,7 +470,7 @@ EXPECTED_COUNTS = {
     },
     "sn": {
         "broken_backed": 0,
-        "elision": 51,
+        "elision": 50,
         "final_e": 49,
         "headless": 0,
         "irregular": 5,
@@ -492,7 +492,7 @@ EXPECTED_COUNTS = {
         "final_e": 52,
         "headless": 0,
         "irregular": 9,
-        "lexicon": 6,
+        "lexicon": 5,
         "variant": 0,
     },
     "pars": {
@@ -515,7 +515,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 176 failing lines fail" in page
+    assert "Why the 174 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -525,7 +525,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 684/860 pass; 176 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 686/860 pass; 174 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 
