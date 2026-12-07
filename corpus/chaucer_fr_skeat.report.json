@@ -40,7 +40,7 @@
       ]
     },
     "final_e": {
-      "count": 60,
+      "count": 59,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -76,7 +76,6 @@
         "FrT.1478",
         "FrT.1483",
         "FrT.1487",
-        "FrT.1494",
         "FrT.1500",
         "FrT.1501",
         "FrT.1505",
@@ -3293,33 +3292,11 @@
       "text": "This is to seyn, of soule and body eke."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'somtyme' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'somtyme' unsounded",
-            "kind": "unsound_final_e",
-            "word": "somtyme",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1494",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And somtyme be we suffred for to seke"
     },
     {
@@ -5790,13 +5767,13 @@
       "total": 34
     },
     {
-      "failed": 104,
+      "failed": 103,
       "first": "FrT.1299",
       "form": "heroic_couplet",
       "last": "FrT.1664",
       "part": "FrT",
-      "pass_rate": 0.7158,
-      "passed": 262,
+      "pass_rate": 0.7186,
+      "passed": 263,
       "total": 366
     }
   ],
@@ -5806,13 +5783,13 @@
     "sha256": "a96a111b3da7cc38f872929bbcd936953841dbb2e5f71067f32cdcca2a5b42a5"
   },
   "summary": {
-    "failed": 111,
-    "failed_excluding_recognised": 111,
-    "pass_rate": 0.7225,
-    "passed": 289,
+    "failed": 110,
+    "failed_excluding_recognised": 110,
+    "pass_rate": 0.725,
+    "passed": 290,
     "recognised": 0,
     "total": 400,
-    "valid": 289,
-    "valid_rate": 0.7225
+    "valid": 290,
+    "valid_rate": 0.725
   }
 }

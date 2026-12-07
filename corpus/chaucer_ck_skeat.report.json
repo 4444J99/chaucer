@@ -53,14 +53,13 @@
       ]
     },
     "lexicon": {
-      "count": 5,
+      "count": 4,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "CkP.4326",
         "CkP.4357",
         "CkT.4370",
-        "CkT.4402",
         "CkT.4408"
       ]
     },
@@ -1124,34 +1123,11 @@
       "text": "Al were he snibbed bothe erly and late,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Newgate': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Newgate': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Newgate",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CkT.4402",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And somtyme lad with revel to Newgate;"
     },
     {
@@ -1389,13 +1365,13 @@
       "total": 40
     },
     {
-      "failed": 11,
+      "failed": 10,
       "first": "CkT.4365",
       "form": "heroic_couplet",
       "last": "CkT.4422",
       "part": "CkT",
-      "pass_rate": 0.8103,
-      "passed": 47,
+      "pass_rate": 0.8276,
+      "passed": 48,
       "total": 58
     }
   ],
@@ -1405,13 +1381,13 @@
     "sha256": "a39164459459723cd77cffdab903e05a7dc3bb4db2e7d9970df5af145fa19062"
   },
   "summary": {
-    "failed": 24,
-    "failed_excluding_recognised": 24,
-    "pass_rate": 0.7551,
-    "passed": 74,
+    "failed": 23,
+    "failed_excluding_recognised": 23,
+    "pass_rate": 0.7653,
+    "passed": 75,
     "recognised": 0,
     "total": 98,
-    "valid": 74,
-    "valid_rate": 0.7551
+    "valid": 75,
+    "valid_rate": 0.7653
   }
 }

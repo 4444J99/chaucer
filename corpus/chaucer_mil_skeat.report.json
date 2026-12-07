@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 34,
+      "count": 33,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -26,7 +26,6 @@
         "MilT.3342",
         "MilT.3343",
         "MilT.3382",
-        "MilT.3383",
         "MilT.3388",
         "MilT.3404",
         "MilT.3409",
@@ -3552,33 +3551,11 @@
       "text": "And som for strokes, and som for gentillesse."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'maistrye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'maistrye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "maistrye",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3383",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Somtyme, to shewe his lightnesse and maistrye,"
     },
     {
@@ -9366,13 +9343,13 @@
       "total": 78
     },
     {
-      "failed": 135,
+      "failed": 134,
       "first": "MilT.3187",
       "form": "heroic_couplet",
       "last": "MilT.3854",
       "part": "MilT",
-      "pass_rate": 0.7979,
-      "passed": 533,
+      "pass_rate": 0.7994,
+      "passed": 534,
       "total": 668
     }
   ],
@@ -9382,13 +9359,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 150,
-    "failed_excluding_recognised": 150,
-    "pass_rate": 0.7989,
-    "passed": 596,
+    "failed": 149,
+    "failed_excluding_recognised": 149,
+    "pass_rate": 0.8003,
+    "passed": 597,
     "recognised": 0,
     "total": 746,
-    "valid": 596,
-    "valid_rate": 0.7989
+    "valid": 597,
+    "valid_rate": 0.8003
   }
 }

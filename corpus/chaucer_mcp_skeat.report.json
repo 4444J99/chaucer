@@ -41,7 +41,7 @@
       ]
     },
     "final_e": {
-      "count": 52,
+      "count": 51,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -79,7 +79,6 @@
         "McT.247",
         "McT.257",
         "McT.258",
-        "McT.263",
         "McT.264",
         "McT.266",
         "McT.284",
@@ -3516,33 +3515,11 @@
       "text": "This Phebus gan aweyward for to wryen,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'herte' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'herte' unsounded",
-            "kind": "unsound_final_e",
-            "word": "herte",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.263",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Him thoughte his sorweful herte brast a-two;"
     },
     {
@@ -4937,13 +4914,13 @@
       "total": 104
     },
     {
-      "failed": 66,
+      "failed": 65,
       "first": "McT.105",
       "form": "heroic_couplet",
       "last": "McT.362",
       "part": "McT",
-      "pass_rate": 0.7442,
-      "passed": 192,
+      "pass_rate": 0.7481,
+      "passed": 193,
       "total": 258
     }
   ],
@@ -4953,13 +4930,13 @@
     "sha256": "5d6683b092fcf1b75818d67692cbece05f519e94bb41d5bf7fa71bbfacbd5441"
   },
   "summary": {
-    "failed": 93,
-    "failed_excluding_recognised": 93,
-    "pass_rate": 0.7431,
-    "passed": 269,
+    "failed": 92,
+    "failed_excluding_recognised": 92,
+    "pass_rate": 0.7459,
+    "passed": 270,
     "recognised": 0,
     "total": 362,
-    "valid": 269,
-    "valid_rate": 0.7431
+    "valid": 270,
+    "valid_rate": 0.7459
   }
 }

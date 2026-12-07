@@ -124,7 +124,7 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 def test_nun_priests_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_npt_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (511, 696)
+    assert (summary["passed"], summary["total"]) == (512, 696)
 
 
 @pytest.mark.parametrize("word", sorted(ENTRIES))

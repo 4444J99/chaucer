@@ -7,14 +7,13 @@
       "refs": []
     },
     "elision": {
-      "count": 59,
+      "count": 57,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "SqT.11",
         "SqT.29",
         "SqT.30",
-        "SqT.64",
         "SqT.68",
         "SqT.106",
         "SqT.110",
@@ -24,7 +23,6 @@
         "SqT.131",
         "SqT.134",
         "SqT.137",
-        "SqT.142",
         "SqT.149",
         "SqT.155",
         "SqT.161",
@@ -1105,31 +1103,11 @@
       "text": "Of which if I shal tellen al tharray,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'occupye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'occupye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "occupye",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.64",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Than wolde it occupye a someres day;"
     },
     {
@@ -2125,31 +2103,11 @@
       "text": "So openly, that ther shal no-thing hyde."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'someres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'someres'",
-            "kind": "syncope",
-            "word": "someres",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.142",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Wherfor, ageyn this lusty someres tyde,"
     },
     {
@@ -9177,13 +9135,13 @@
       "total": 8
     },
     {
-      "failed": 161,
+      "failed": 159,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.7575,
-      "passed": 503,
+      "pass_rate": 0.7605,
+      "passed": 505,
       "total": 664
     }
   ],
@@ -9193,13 +9151,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 165,
-    "failed_excluding_recognised": 165,
-    "pass_rate": 0.7545,
-    "passed": 507,
+    "failed": 163,
+    "failed_excluding_recognised": 163,
+    "pass_rate": 0.7574,
+    "passed": 509,
     "recognised": 0,
     "total": 672,
-    "valid": 507,
-    "valid_rate": 0.7545
+    "valid": 509,
+    "valid_rate": 0.7574
   }
 }

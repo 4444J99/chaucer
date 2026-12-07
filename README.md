@@ -55,7 +55,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV; Troilus Book I and the short poems read after the Tales) | `chaucer.vocabulary`, `corpus/vocabulary/`, `corpus/other/vocabulary/` | implemented (Ellesmere order committed; 27 texts) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 | Consistency suite (corpus, glossary, rhyme index and scansion reports agree; numbering continuous and as the headers cite it; no duplicate lines except Chaucer's listed refrains and repetitions) | `chaucer.consistency`, `src/chaucer/data/repeated_lines.json`, `corpus/glossary/unglossed.json` | implemented (no problems found in the committed data) |
-| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 79.39% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
+| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 83.23% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
 | Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one; a reader with each stanza's form and rhyme scheme marked from the rhyme index) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
@@ -1306,7 +1306,7 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 | Criterion | Score | Corpus baseline |
 |-----------|-------|-----------------|
 | `metre` | share of lines the existing scansion validator accepts | 0.786 |
-| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8419 sounded or line-final -e per line |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8407 sounded or line-final -e per line |
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
@@ -1345,9 +1345,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,866 aligned, 9,611 fit (0.6465: 8,841
-iambic, 670 initial inversion, 71 headless, 29 broken-backed); in the General Prologue 516 of 752
-(0.6862). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,881 aligned, 9,628 fit (0.647: 8,857
+iambic, 671 initial inversion, 71 headless, 29 broken-backed); in the General Prologue 515 of 752
+(0.6848). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
 the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
@@ -2296,6 +2296,24 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-07 the pronunciation coverage pass (#208) classified the 3,253 Tales lines without IPA
+by cause (2,646 `final_e_vs_metre`, 710 `rhyme_vs_vowel_rules`, 6 `no_rule`, with overlaps; the
+report's "Why lines are not covered" tables) and took the largest cause that is certain: lexicon
+entries whose count the printed verse lines settle. Of 512 candidate forms, a search tried every
+alternative syllable count against all 27 texts; four entries (sorweful, loveres, someres,
+somtyme) fix at least four failing lines each and break
+no passing one, and coverage rises from 16,084 to 16,095 of 19,337 lines (83.18% to 83.23%), uncovered
+3,253 to 3,242. Nine other candidates (adversitee, undertake, maydenhede, worthinesse, sevene, overal,
+floures, remedie, evene), office, lilie, renoun, audience, cecilie and bretheren were tried and left out because, as verse-line-end forms, they
+created new rhyme conflicts; forms that fix only some of their lines (namely, pertelote, therby,
+citee, angel, corage, solas), forms that leave the syllable total unchanged (apayd, magestee), ialous
+and common words whose reading varies (hevene, sire, mery, madame, degree) stay listed as uncertain.
+The `final_e_vs_metre` class that remains (have, more, wolde, seye, alle, love and the like) is the
+-e the metre alone would decide and is not guessed. The entries rest on Skeat's printed verse lines;
+his notes were not checked and each IPA is the rules' transcription merged to the counted syllables.
+Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-07 the Reeve's course (#207) was added: `chaucer course --text rv` writes
 `corpus/course/rv/`, 20 lessons over the Reeve's Prologue and Tale's 470 lines, continuing the

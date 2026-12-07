@@ -474,6 +474,26 @@ DEFAULT_LEXICON: Lexicon = {
     "lumbardes": LexEntry(ipa="ˈlum.bards", core=2, final_e=False),
     "surely": LexEntry(ipa="ˈsyː.rliː", core=2, final_e=False),
     "manciple": LexEntry(ipa="ˈman.sɪ.plə", core=3, final_e=False),
+    # Pronunciation coverage pass (#208). Each entry below sets the syllable count (``core`` and
+    # ``final_e``) of a form Skeat prints whose vowel pair or medial vowel the rules count one
+    # syllable too many (or whose final -e they miss). The count is the one that makes the printed
+    # verse lines in which the form stands scan (Skeat vols. 4-5, the lines of the tale named in
+    # each pass test); each entry was checked against every verse line of all 27 committed texts and
+    # breaks no line that passed without it, and fixes at least four lines. Skeat's notes were not
+    # checked for these forms. Each IPA is the rules' transcription merged to the counted number of
+    # syllables and was not checked against a pronouncing source.
+    #
+    # Not entered: forms that fix only some of their failing lines (namely, pertelote, therby,
+    # citee, angel, corage, solas), forms that leave the syllable total unchanged (apayd, magestee),
+    # ialous (a count of one cannot be right for a two-syllable spelling and is not understood),
+    # forms that end verse lines and whose rhyme pairs then conflict with the vowel rules
+    # (adversitee, undertake, maydenhede, worthinesse, sevene, overal, floures, remedie, evene,
+    # office), and common words whose reading varies (hevene, sire, mery, madame, degree).
+    # They stay listed.
+    "sorweful": LexEntry(ipa="ˈsɔrw.fʊl", core=2, final_e=False),
+    "loveres": LexEntry(ipa="ˈlʊv.rəs", core=2, final_e=False),
+    "someres": LexEntry(ipa="ˈsɔːm.rəs", core=2, final_e=False),
+    "somtyme": LexEntry(ipa="ˈsɔm.tɪm", core=2, final_e=False),
 }
 
 

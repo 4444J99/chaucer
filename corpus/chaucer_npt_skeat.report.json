@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 61,
+      "count": 60,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -47,7 +47,6 @@
         "NPT.4344",
         "NPT.4346",
         "NPT.4388",
-        "NPT.4394",
         "NPT.4396",
         "NPT.4425",
         "NPT.4434",
@@ -6286,31 +6285,11 @@
       "text": "Ful is myn herte of revel and solas.'"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'sodeinly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'sodeinly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "sodeinly",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4394",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But sodeinly him fil a sorweful cas;"
     },
     {
@@ -9755,13 +9734,13 @@
       "total": 54
     },
     {
-      "failed": 163,
+      "failed": 162,
       "first": "NPT.4011",
       "form": "heroic_couplet",
       "last": "NPT.4636",
       "part": "NPT",
-      "pass_rate": 0.7396,
-      "passed": 463,
+      "pass_rate": 0.7412,
+      "passed": 464,
       "total": 626
     },
     {
@@ -9781,13 +9760,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 185,
-    "failed_excluding_recognised": 185,
-    "pass_rate": 0.7342,
-    "passed": 511,
+    "failed": 184,
+    "failed_excluding_recognised": 184,
+    "pass_rate": 0.7356,
+    "passed": 512,
     "recognised": 0,
     "total": 696,
-    "valid": 511,
-    "valid_rate": 0.7342
+    "valid": 512,
+    "valid_rate": 0.7356
   }
 }

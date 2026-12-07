@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 90,
+      "count": 88,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -19,7 +19,6 @@
         "MLI.27",
         "MLI.43",
         "MLI.50",
-        "MLI.53",
         "MLI.81",
         "MLP.124",
         "MLP.132",
@@ -58,7 +57,6 @@
         "MLT.532",
         "MLT.537",
         "MLT.542",
-        "MLT.554",
         "MLT.591",
         "MLT.626",
         "MLT.675",
@@ -104,7 +102,7 @@
       ]
     },
     "final_e": {
-      "count": 139,
+      "count": 138,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -114,7 +112,6 @@
         "MLI.33",
         "MLI.38",
         "MLI.51",
-        "MLI.59",
         "MLI.60",
         "MLI.84",
         "MLI.87",
@@ -1134,31 +1131,11 @@
       "text": "In o book, he hath seyd hem in another."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'loveres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'loveres'",
-            "kind": "syncope",
-            "word": "loveres",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLI.53",
-      "syllables": 11,
+      "syllables": 10,
       "text": "For he hath told of loveres up and doun"
     },
     {
@@ -1202,33 +1179,11 @@
       "text": "And sithen hath he spoke of everichon,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'noble' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'noble' unsounded",
-            "kind": "unsound_final_e",
-            "word": "noble",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLI.59",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Thise noble wyves and thise loveres eek."
     },
     {
@@ -9655,34 +9610,14 @@
       "text": "With whiche men seen, after that they ben blinde."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'someres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'someres'",
-            "kind": "syncope",
-            "word": "someres",
-            "word_index": 7
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.554",
       "stanza": 61,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Bright was the sonne as in that someres day,"
     },
     {
@@ -20158,13 +20093,13 @@
   ],
   "parts": [
     {
-      "failed": 29,
+      "failed": 27,
       "first": "MLI.1",
       "form": "heroic_couplet",
       "last": "MLI.98",
       "part": "MLI",
-      "pass_rate": 0.7041,
-      "passed": 69,
+      "pass_rate": 0.7245,
+      "passed": 71,
       "total": 98
     },
     {
@@ -20180,13 +20115,13 @@
       "total": 35
     },
     {
-      "failed": 273,
+      "failed": 272,
       "first": "MLT.134",
       "form": "rhyme_royal",
       "last": "MLT.1162",
       "part": "MLT",
-      "pass_rate": 0.7347,
-      "passed": 756,
+      "pass_rate": 0.7357,
+      "passed": 757,
       "stanzas": 147,
       "stanzas_all_pass": 16,
       "total": 1029
@@ -20208,13 +20143,13 @@
     "sha256": "1f0b3c2594355e09ba96a84851268682bf2f0c6a1c366ea67eb6d9e24831491e"
   },
   "summary": {
-    "failed": 322,
-    "failed_excluding_recognised": 322,
-    "pass_rate": 0.7294,
-    "passed": 868,
+    "failed": 319,
+    "failed_excluding_recognised": 319,
+    "pass_rate": 0.7319,
+    "passed": 871,
     "recognised": 0,
     "total": 1190,
-    "valid": 868,
-    "valid_rate": 0.7294
+    "valid": 871,
+    "valid_rate": 0.7319
   }
 }

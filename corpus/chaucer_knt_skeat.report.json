@@ -10,7 +10,7 @@
       ]
     },
     "elision": {
-      "count": 177,
+      "count": 175,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -50,7 +50,6 @@
         "KnT.1329",
         "KnT.1344",
         "KnT.1365",
-        "KnT.1373",
         "KnT.1385",
         "KnT.1386",
         "KnT.1388",
@@ -174,7 +173,6 @@
         "KnT.2891",
         "KnT.2892",
         "KnT.2894",
-        "KnT.2897",
         "KnT.2916",
         "KnT.2918",
         "KnT.2924",
@@ -194,7 +192,7 @@
       ]
     },
     "final_e": {
-      "count": 212,
+      "count": 209,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -213,7 +211,6 @@
         "KnT.1032",
         "KnT.1040",
         "KnT.1097",
-        "KnT.1106",
         "KnT.1122",
         "KnT.1127",
         "KnT.1135",
@@ -246,7 +243,6 @@
         "KnT.1499",
         "KnT.1500",
         "KnT.1520",
-        "KnT.1531",
         "KnT.1556",
         "KnT.1565",
         "KnT.1571",
@@ -403,7 +399,6 @@
         "KnT.3004",
         "KnT.3008",
         "KnT.3021",
-        "KnT.3024",
         "KnT.3034",
         "KnT.3058",
         "KnT.3084",
@@ -456,7 +451,7 @@
       ]
     },
     "lexicon": {
-      "count": 86,
+      "count": 84,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -473,7 +468,6 @@
         "KnT.1028",
         "KnT.1035",
         "KnT.1057",
-        "KnT.1070",
         "KnT.1084",
         "KnT.1088",
         "KnT.1103",
@@ -487,7 +481,6 @@
         "KnT.1227",
         "KnT.1271",
         "KnT.1303",
-        "KnT.1347",
         "KnT.1355",
         "KnT.1378",
         "KnT.1379",
@@ -3271,33 +3264,11 @@
       "text": "Was in hir walk, and romed up and doun."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Palamoun': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Palamoun': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Palamoun",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1070",
-      "syllables": 11,
+      "syllables": 10,
       "text": "This sorweful prisoner, this Palamoun,"
     },
     {
@@ -3748,33 +3719,11 @@
       "text": "Yow in this gardin thus to transfigure"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'Bifore' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Bifore' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Bifore",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1106",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Bifore me, sorweful wrecche creature,"
     },
     {
@@ -6785,33 +6734,11 @@
       "text": "Ne never-mo he shal his lady see."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'questioun': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'questioun': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "questioun",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1347",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Yow loveres axe I now this questioun,"
     },
     {
@@ -7089,31 +7016,11 @@
       "text": "And in his gere, for al the world he ferde"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'maladye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'maladye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "maladye",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1373",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Nat oonly lyk the loveres maladye"
     },
     {
@@ -9150,33 +9057,11 @@
       "text": "In-to a studie he fil sodeynly,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'queynte' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'queynte' unsounded",
-            "kind": "unsound_final_e",
-            "word": "queynte",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1531",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As doon thise loveres in hir queynte geres,"
     },
     {
@@ -26647,31 +26532,11 @@
       "text": "Of brend gold was the cas, and eek the harneys;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'riden'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'riden'",
-            "kind": "syncope",
-            "word": "riden",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2897",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And riden forth a pas with sorweful chere"
     },
     {
@@ -28241,33 +28106,11 @@
       "text": "Yit wasteth it, as it lyth by the weye."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'brode' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'brode' unsounded",
-            "kind": "unsound_final_e",
-            "word": "brode",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.3024",
-      "syllables": 12,
+      "syllables": 11,
       "text": "The brode river somtyme wexeth dreye."
     },
     {
@@ -29263,13 +29106,13 @@
   ],
   "parts": [
     {
-      "failed": 506,
+      "failed": 499,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7751,
-      "passed": 1744,
+      "pass_rate": 0.7782,
+      "passed": 1751,
       "total": 2250
     }
   ],
@@ -29279,13 +29122,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 506,
-    "failed_excluding_recognised": 501,
-    "pass_rate": 0.7751,
-    "passed": 1744,
+    "failed": 499,
+    "failed_excluding_recognised": 494,
+    "pass_rate": 0.7782,
+    "passed": 1751,
     "recognised": 5,
     "total": 2250,
-    "valid": 1749,
-    "valid_rate": 0.7773
+    "valid": 1756,
+    "valid_rate": 0.7804
   }
 }

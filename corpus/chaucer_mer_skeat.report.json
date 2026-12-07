@@ -117,7 +117,7 @@
       ]
     },
     "final_e": {
-      "count": 156,
+      "count": 155,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -206,7 +206,6 @@
         "MerT.1872",
         "MerT.1873",
         "MerT.1891",
-        "MerT.1896",
         "MerT.1920",
         "MerT.1921",
         "MerT.1927",
@@ -9647,33 +9646,11 @@
       "text": "In halle sit this Ianuarie, and May"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'brighte' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'brighte' unsounded",
-            "kind": "unsound_final_e",
-            "word": "brighte",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1896",
-      "syllables": 11,
+      "syllables": 10,
       "text": "As fresh as is the brighte someres day."
     },
     {
@@ -17215,13 +17192,13 @@
       "total": 32
     },
     {
-      "failed": 312,
+      "failed": 311,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.7342,
-      "passed": 862,
+      "pass_rate": 0.7351,
+      "passed": 863,
       "total": 1174
     },
     {
@@ -17241,13 +17218,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 324,
-    "failed_excluding_recognised": 321,
-    "pass_rate": 0.7362,
-    "passed": 904,
+    "failed": 323,
+    "failed_excluding_recognised": 320,
+    "pass_rate": 0.737,
+    "passed": 905,
     "recognised": 3,
     "total": 1228,
-    "valid": 907,
-    "valid_rate": 0.7386
+    "valid": 908,
+    "valid_rate": 0.7394
   }
 }

@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 19,
+      "count": 18,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -25,7 +25,6 @@
         "PhyT.206",
         "PhyT.220",
         "PhyT.228",
-        "PhyT.254",
         "PhyT.256",
         "PhyT.258",
         "PhyT.265",
@@ -3105,31 +3104,11 @@
       "text": "And with that word aswowne doun she fil."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'fader'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'fader'",
-            "kind": "syncope",
-            "word": "fader",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.254",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Hir fader, with ful sorweful herte and wil,"
     },
     {
@@ -3519,13 +3498,13 @@
   ],
   "parts": [
     {
-      "failed": 52,
+      "failed": 51,
       "first": "PhyT.1",
       "form": "heroic_couplet",
       "last": "PhyT.286",
       "part": "PhyT",
-      "pass_rate": 0.8182,
-      "passed": 234,
+      "pass_rate": 0.8217,
+      "passed": 235,
       "total": 286
     }
   ],
@@ -3535,13 +3514,13 @@
     "sha256": "9062a793b9ff9079b341ec86bcaa1e2c76ca3c4e3db941d65759842fc41f7257"
   },
   "summary": {
-    "failed": 52,
-    "failed_excluding_recognised": 52,
-    "pass_rate": 0.8182,
-    "passed": 234,
+    "failed": 51,
+    "failed_excluding_recognised": 51,
+    "pass_rate": 0.8217,
+    "passed": 235,
     "recognised": 0,
     "total": 286,
-    "valid": 234,
-    "valid_rate": 0.8182
+    "valid": 235,
+    "valid_rate": 0.8217
   }
 }

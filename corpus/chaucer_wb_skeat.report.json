@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 95,
+      "count": 93,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -66,7 +66,6 @@
         "WBP.603",
         "WBP.607",
         "WBP.611",
-        "WBP.648",
         "WBP.661",
         "WBP.671",
         "WBP.691",
@@ -87,7 +86,6 @@
         "WBT.947",
         "WBT.953",
         "WBT.981",
-        "WBT.986",
         "WBT.1026",
         "WBT.1027",
         "WBT.1038",
@@ -10236,31 +10234,11 @@
       "text": "Another Romayn tolde he me by name,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'someres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'someres'",
-            "kind": "syncope",
-            "word": "someres",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.648",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That, for his wyf was at a someres game"
     },
     {
@@ -14834,31 +14812,11 @@
       "text": "This is to seye, what wommen loven moost,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'sorweful'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'sorweful'",
-            "kind": "syncope",
-            "word": "sorweful",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.986",
-      "syllables": 11,
+      "syllables": 10,
       "text": "With-inne his brest ful sorweful was the goost;"
     },
     {
@@ -18922,23 +18880,23 @@
   ],
   "parts": [
     {
-      "failed": 268,
+      "failed": 267,
       "first": "WBP.1",
       "form": "heroic_couplet",
       "last": "WBP.856",
       "part": "WBP",
-      "pass_rate": 0.6869,
-      "passed": 588,
+      "pass_rate": 0.6881,
+      "passed": 589,
       "total": 856
     },
     {
-      "failed": 117,
+      "failed": 116,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.7132,
-      "passed": 291,
+      "pass_rate": 0.7157,
+      "passed": 292,
       "total": 408
     }
   ],
@@ -18948,13 +18906,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 385,
-    "failed_excluding_recognised": 383,
-    "pass_rate": 0.6954,
-    "passed": 879,
+    "failed": 383,
+    "failed_excluding_recognised": 381,
+    "pass_rate": 0.697,
+    "passed": 881,
     "recognised": 2,
     "total": 1264,
-    "valid": 881,
-    "valid_rate": 0.697
+    "valid": 883,
+    "valid_rate": 0.6986
   }
 }

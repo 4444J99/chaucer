@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 24,
-    "passed": 74,
+    "failed": 23,
+    "passed": 75,
     "total": 98
   },
   "candidates": [
@@ -322,17 +322,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "CkT.4402"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "newgate"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "CkP.4346"
       ],
       "gain": 1,
@@ -449,9 +438,20 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "servaunt"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CkP.4355"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "seye"
     }
   ],
-  "candidates_considered": 72,
+  "candidates_considered": 67,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ck_skeat.txt"
