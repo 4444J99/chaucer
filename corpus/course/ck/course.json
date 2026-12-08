@@ -1,0 +1,2559 @@
+{
+ "schema": "chaucer.course/1",
+ "text": "ck",
+ "source": {
+  "file": "chaucer_ck_skeat.txt",
+  "sha256": "a39164459459723cd77cffdab903e05a7dc3bb4db2e7d9970df5af145fa19062",
+  "report": "chaucer_ck_skeat.report.json"
+ },
+ "max_lines": 30,
+ "parts": [
+  {
+   "title": "The Cook's Prologue",
+   "start": "CkP.4325",
+   "end": "CkP.4364"
+  },
+  {
+   "title": "The Cook's Tale",
+   "start": "CkT.4365",
+   "end": "CkT.4422"
+  }
+ ],
+ "parts_source": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, 2nd ed., 1900: The Prologe of the Cokes Tale, A 4325-4364, and The Cokes Tale, A 4365-4422, which Skeat leaves unfinished (Project Gutenberg #22120, 22120-8.txt)",
+ "mid_sentence_cuts": [],
+ "continues": [
+  {
+   "text": "gp",
+   "forms": 1798,
+   "rules": 46,
+   "features": 11
+  },
+  {
+   "text": "knt",
+   "forms": 1994,
+   "rules": 1,
+   "features": 1
+  },
+  {
+   "text": "mil",
+   "forms": 526,
+   "rules": 1,
+   "features": 0
+  },
+  {
+   "text": "rv",
+   "forms": 364,
+   "rules": 0,
+   "features": 0
+  }
+ ],
+ "totals": {
+  "lessons": 5,
+  "lines": 98,
+  "forms": 350,
+  "glossed_forms": 130,
+  "rules_used": 42,
+  "rules": 50,
+  "questions": 30
+ },
+ "features": {
+  "masculine": "a masculine ending: ten syllables, the line ending on a stressed syllable",
+  "feminine": "a feminine ending: eleven syllables, the last an unstressed weak syllable (the validator's test: a final -e kept at the line end, or an ending such as -er, -es, -en, as in brother)",
+  "e_sounded": "a final -e sounded inside the line, as its own syllable",
+  "e_elided_vowel": "a final -e elided before a word that begins with a vowel",
+  "e_elided_h": "a final -e elided before h in a weak word (he, his, hath, have...) or a French word with a silent h",
+  "fail_final_e": "a line that does not scan as printed: a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
+  "fail_elision": "a line that does not scan as printed: an elision or syncope not applied by the validator",
+  "fail_lexicon": "a line that does not scan as printed: a word missing from the lexicon (rule-split vowel sequence or proper name)",
+  "fail_headless": "Valid: a headless line (nine syllables, the first foot lacking its unstressed syllable), a recognised Chaucerian variant; the validator counts only 10 or feminine 11.",
+  "fail_broken_backed": "Valid: a broken-backed line (nine syllables, two stresses meeting at the caesura), a recognised Chaucerian variant; the validator counts only 10 or feminine 11.",
+  "fail_variant": "a line that does not scan as printed: a likely scribal or editorial variant",
+  "fail_irregular": "a line that does not scan as printed: genuinely irregular: no small set of changes makes it scan"
+ },
+ "sources": {
+  "kokeritz": "Helge Kökeritz, A Guide to Chaucer's Pronunciation, Stockholm: Almqvist & Wiksell, 1954; repr. Toronto: University of Toronto Press for the Medieval Academy of America (Medieval Academy Reprints for Teaching 3), 1978.",
+  "davis": "Norman Davis, 'Language and Versification', in Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, pp. xxv-xli.",
+  "skeat": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900.",
+  "skeat_text": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900.",
+  "tenbrink": "Bernhard ten Brink, The Language and Metre of Chaucer, 2nd ed. rev. Friedrich Kluge, trans. M. Bentinck Smith, London: Macmillan, 1901.",
+  "jordan": "Richard Jordan, Handbook of Middle English Grammar: Phonology, trans. and rev. Eugene Joseph Crook, The Hague: Mouton, 1974.",
+  "dobson": "E. J. Dobson, English Pronunciation 1500-1700, 2nd ed., 2 vols, Oxford: Clarendon Press, 1968.",
+  "minkova2014": "Donka Minkova, A Historical Phonology of English, Edinburgh: Edinburgh University Press, 2014.",
+  "minkova1991": "Donka Minkova, The History of Final Vowels in English: The Sound of Muting, Berlin: Mouton de Gruyter, 1991.",
+  "burnley": "J. D. Burnley, A Guide to Chaucer's Language, London: Macmillan, 1983."
+ },
+ "lessons": [
+  {
+   "number": 1,
+   "title": "The Cook's Prologue (1 of 2)",
+   "start": "CkP.4325",
+   "end": "CkP.4348",
+   "lines": [
+    {
+     "ref": "CkP.4325",
+     "text": "The Cook of London, whyl the Reve spak,",
+     "ipa": "ðə koːk ɔv ˈlɔn.dɔn hwɪl ðə rɛ.ˈvə spak",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4326",
+     "text": "For Ioye, him thoughte, he clawed him on the bak,",
+     "ipa": "fɔr ɪ.ˈɔi‿hɪm ˈθuːxt‿heː ˈklau.əd hɪm ɔn ðə bak",
+     "syllables": 12,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4327",
+     "text": "'Ha! ha!' quod he, 'for Cristes passioun,",
+     "ipa": "haː haː kwɔd heː fɔr ˈkriː.stəs pas.sɪ.ˈuːn",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4328",
+     "text": "This miller hadde a sharp conclusioun",
+     "ipa": "ðɪs ˈmɪl.lər ˈhadd‿aː ʃarp kɔn.klʊ.zɪ.ˈuːn",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4329",
+     "text": "Upon his argument of herbergage!",
+     "ipa": "ˈyː.pɔn hɪs ˈar.gʊ.mənt ɔv hɛr.bɛr.ˈgaː.dʒə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkP.4330",
+     "text": "Wel seyde Salomon in his langage,",
+     "ipa": "wɛl ˈsɛi.də ˈsaː.lɔ.mɔn ɪn hɪs laŋ.ˈgaː.dʒə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkP.4331",
+     "text": "\"Ne bringe nat every man in-to thyn hous;\"",
+     "ipa": "neː ˈbrɪŋ.g(ə) nat ˈɛv.rɪ man ɪn toː θɪn huːs",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4332",
+     "text": "For herberwing by nighte is perilous.",
+     "ipa": "fɔr ˈhɛr.bɛr.wɪŋg biː ˈnɪçt‿ɪs pɛ.rɪ.ˈluːs",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4333",
+     "text": "Wel oghte a man avysed for to be",
+     "ipa": "wɛl ˈɔxt‿aː man a.ˈviː.zəd fɔr toː beː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4334",
+     "text": "Whom that he broghte in-to his privetee.",
+     "ipa": "hwɔm ðat heː ˈbrɔxt‿ɪn toː hɪs prɪ.vɛ.ˈteː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4335",
+     "text": "I pray to god, so yeve me sorwe and care,",
+     "ipa": "iː prai toː gɔd soː jɛːv meː ˈsɔrw‿and ˈkaː.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkP.4336",
+     "text": "If ever, sith I highte Hogge of Ware,",
+     "ipa": "ɪf ˈɛvr sɪθ iː ˈhɪç.tə ˈhɔgg‿ɔv ˈwaː.rə",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4337",
+     "text": "Herde I a miller bettre y-set a-werk.",
+     "ipa": "ˈhɛrd‿iː aː ˈmɪl.lər ˈbɛtr‿iː sɛt aː wɛrk",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4338",
+     "text": "He hadde a Iape of malice in the derk.",
+     "ipa": "heː ˈhadd‿aː ˈdʒaːp‿ɔv ma.ˈliːs‿ɪn ðə dɛrk",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4339",
+     "text": "But god forbede that we stinten here;",
+     "ipa": "bʊt gɔd ˈfɔr.bɛ.də ðat weː ˈstɪn.tən ˈhɛː.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkP.4340",
+     "text": "And therfore, if ye vouche-sauf to here",
+     "ipa": "and ˈθɛr.fɔr‿ɪf jeː ˈvuː.tʃə sauf toː ˈhɛː.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkP.4341",
+     "text": "A tale of me, that am a povre man,",
+     "ipa": "aː ˈtaːl‿ɔv meː ðat am aː ˈpʊv.rə man",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4342",
+     "text": "I wol yow telle as wel as ever I can",
+     "ipa": "iː wɔl jou ˈtɛll‿as wɛl as ˈɛvr iː kan",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4343",
+     "text": "A litel Iape that fil in our citee.'",
+     "ipa": "aː ˈliː.təl ˈdʒaː.p(ə) ðat fɪl ɪn uːr sɪ.ˈteː",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4344",
+     "text": "Our host answerde, and seide, 'I graunte it thee;",
+     "ipa": "uːr hɔst ˈan.swɛrd‿and ˈsɛid‿iː ˈgraunt‿ɪt ðeː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4345",
+     "text": "Now telle on, Roger, loke that it be good;",
+     "ipa": "nou ˈtɛll‿ɔn ˈrɔː.dʒər ˈlɔː.k(ə) ðat ɪt beː goːd",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4346",
+     "text": "For many a pastee hastow laten blood,",
+     "ipa": "fɔr ˈmaː.nɪ aː pa.ˈsteː ˈhaː.stou ˈlaː.tən bloːd",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4347",
+     "text": "And many a Iakke of Dover hastow sold",
+     "ipa": "and ˈmaː.nɪ aː ˈiː.akk‿ɔv ˈdʊ.vər ˈhaː.stou sɔld",
+     "syllables": 12,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4348",
+     "text": "That hath been twyes hoot and twyes cold.",
+     "ipa": "ðat haθ beːn ˈtwiː.əs hoːt and ˈtwiː.əs kɔld",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    }
+   ],
+   "words": {
+    "tokens": 192,
+    "forms": 121,
+    "known_tokens": 177,
+    "known_share": 0.9219,
+    "new": [
+     {
+      "form": "roger",
+      "count": 1,
+      "count_in_text": 3,
+      "first_ref": "CkP.4345",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "ha",
+      "count": 2,
+      "count_in_text": 2,
+      "first_ref": "CkP.4327",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "twyes",
+      "count": 2,
+      "count_in_text": 2,
+      "first_ref": "CkP.4348",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "argument",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4329",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "clawed",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4326",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "dover",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4347",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "herbergage",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4329",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "herberwing",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4332",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "hogge",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4336",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "malice",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4338",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "nighte",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4332",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "pastee",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4346",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "sold",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4347",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     }
+    ]
+   },
+   "pronunciation": {
+    "new_rules": [],
+    "rules_again": [
+     "gh_palatal",
+     "gh_velar",
+     "ng",
+     "wh",
+     "ch",
+     "sh",
+     "th_voiced",
+     "th_voiceless",
+     "s_voiced",
+     "s_voiceless",
+     "c_soft",
+     "c_hard",
+     "g_soft",
+     "g_hard",
+     "geminate",
+     "r",
+     "h",
+     "other_digraph",
+     "y_glide",
+     "plain_consonant",
+     "short_vowel",
+     "minim_o",
+     "open_syllable_lengthening",
+     "french_u",
+     "open_monosyllable",
+     "ee",
+     "oo",
+     "ou",
+     "diphthong",
+     "unstressed_inflection",
+     "stress_initial",
+     "stress_prefix",
+     "stress_romance",
+     "monosyllable",
+     "e_sounded",
+     "e_elided_vowel",
+     "e_elided_h",
+     "e_line_end",
+     "lexicon"
+    ],
+    "conflicts": [
+     {
+      "ref": "CkP.4331",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in bringe"
+     },
+     {
+      "ref": "CkP.4343",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in iape"
+     },
+     {
+      "ref": "CkP.4345",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in loke"
+     }
+    ]
+   },
+   "metre": {
+    "lines": 24,
+    "passed": 18,
+    "masculine": 13,
+    "feminine": 5,
+    "final_e": {
+     "sounded": 9,
+     "elided_vowel": 19,
+     "elided_h": 2,
+     "line_end": 6
+    },
+    "failing": [
+     {
+      "ref": "CkP.4326",
+      "syllables": 12,
+      "reasons": [
+       "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "cause": "lexicon",
+      "recognised": false,
+      "evidence": [
+       "'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable",
+       "syncopate an unstressed syllable of 'clawed'"
+      ]
+     },
+     {
+      "ref": "CkP.4331",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'bringe' unsounded"
+      ]
+     },
+     {
+      "ref": "CkP.4343",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'Iape' unsounded"
+      ]
+     },
+     {
+      "ref": "CkP.4345",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'loke' unsounded"
+      ]
+     },
+     {
+      "ref": "CkP.4346",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "elision",
+      "recognised": false,
+      "evidence": [
+       "elide the vowel of 'many' before the next word's vowel or weak h"
+      ]
+     },
+     {
+      "ref": "CkP.4347",
+      "syllables": 12,
+      "reasons": [
+       "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "cause": "elision",
+      "recognised": false,
+      "evidence": [
+       "elide the vowel of 'many' before the next word's vowel or weak h",
+       "'Iakke': Skeat's initial I for J is read by the rules as a vowel syllable"
+      ]
+     }
+    ],
+    "rhymes": {
+     "feminine": 3,
+     "masculine": 9,
+     "e_dependent": 0,
+     "no_ipa_rhyme": 0
+    },
+    "rhymes_to_note": [],
+    "new_features": []
+   },
+   "questions": [
+    {
+     "question": "Count the syllables of CkP.4325 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "answer": "10 syllables; a masculine ending.",
+     "ref": "CkP.4325",
+     "source": "scansion report"
+    },
+    {
+     "question": "In CkP.4326, is the final -e of *Ioye* sounded or not?",
+     "answer": "As the validator reads it, elided before the weak or silent h of the next word: it does not count (before *him*); *Ioye* has 2 syllables here.",
+     "ref": "CkP.4326",
+     "source": "scansion"
+    },
+    {
+     "question": "In CkP.4325, is the final -e of *Reve* sounded or not?",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *spak*); *Reve* has 2 syllables here.",
+     "ref": "CkP.4325",
+     "source": "scansion"
+    },
+    {
+     "question": "How is *clawed*, new in CkP.4326, pronounced? Which rules give it?",
+     "answer": "[ˈklau.əd]. Rules: `c_hard`, `plain_consonant`, `diphthong`, `unstressed_inflection`, `stress_initial`.",
+     "ref": "CkP.4326",
+     "source": "pronunciation rules"
+    },
+    {
+     "question": "Which word rhymes with *spak* (CkP.4325)? What kind of rhyme is it?",
+     "answer": "*bak* (CkP.4326), on [ak]: a masculine rhyme: neither word has a final -e.",
+     "ref": "CkP.4325",
+     "source": "rhyme index"
+    },
+    {
+     "question": "CkP.4326 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable; syncopate an unstressed syllable of 'clawed'.",
+     "ref": "CkP.4326",
+     "source": "scansion report (failure causes)"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "The Cook's Prologue (2 of 2)",
+   "start": "CkP.4349",
+   "end": "CkP.4364",
+   "lines": [
+    {
+     "ref": "CkP.4349",
+     "text": "Of many a pilgrim hastow Cristes curs,",
+     "ipa": "ɔv ˈmaː.nɪ aː ˈpɪl.grɪm ˈhaː.stou ˈkriː.stəs kʊrs",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4350",
+     "text": "For of thy persly yet they fare the wors,",
+     "ipa": "fɔr ɔv ðiː ˈpɛr.slɪ jɛt ðɛi ˈfaː.r(ə) ðə wɔrs",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4351",
+     "text": "That they han eten with thy stubbel-goos;",
+     "ipa": "ðat ðɛi han ˈɛː.tən wɪθ ðiː ˈstʊb.bəl goːs",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4352",
+     "text": "For in thy shoppe is many a flye loos.",
+     "ipa": "fɔr ɪn ðiː ˈʃɔpp‿ɪs ˈmaː.nɪ aː ˈfliː.(ə) loːs",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4353",
+     "text": "Now telle on, gentil Roger, by thy name.",
+     "ipa": "nou ˈtɛll‿ɔn ˈdʒɛn.tɪl ˈrɔː.dʒər biː ðiː ˈnaː.mə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkP.4354",
+     "text": "But yet I pray thee, be nat wrooth for game,",
+     "ipa": "bʊt jɛt iː prai ðeː beː nat wroːθ fɔr ˈgaː.mə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkP.4355",
+     "text": "A man may seye ful sooth in game and pley.'",
+     "ipa": "aː man mai ˈsɛi.(ə) fʊl soːθ ɪn ˈgaːm‿and plɛi",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4356",
+     "text": "'Thou seist ful sooth,' quod Roger, 'by my fey,",
+     "ipa": "ðuː sɛist fʊl soːθ kwɔd ˈrɔː.dʒər biː miː fɛi",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4357",
+     "text": "But \"sooth pley, quaad pley,\" as the Fleming seith;",
+     "ipa": "bʊt soːθ plɛi ˈkwaː.ad plɛi as ðə ˈflɛː.mɪŋg sɛiθ",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4358",
+     "text": "And ther-fore, Herry Bailly, by thy feith,",
+     "ipa": "and θɛr ˈfɔː.r(ə) ˈhɛr.rɪ ˈbail.lɪ biː ðiː fɛiθ",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4359",
+     "text": "Be thou nat wrooth, er we departen heer,",
+     "ipa": "beː ðuː nat wroːθ ɛr weː dɛ.ˈpar.tən heːr",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4360",
+     "text": "Though that my tale be of an hostileer.",
+     "ipa": "ðuːx ðat miː ˈtaː.l(ə) beː ɔv an ˈhɔː.stɪ.leːr",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkP.4361",
+     "text": "But nathelees I wol nat telle it yit,",
+     "ipa": "bʊt na.ðɛ.ˈleːs iː wɔl nat ˈtɛll‿ɪt jɪt",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4362",
+     "text": "But er we parte, y-wis, thou shalt be quit.'",
+     "ipa": "bʊt ɛr weː ˈpart‿iː wɪs ðuː ʃalt beː kwɪt",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkP.4363",
+     "text": "And ther-with-al he lough and made chere,",
+     "ipa": "and θɛr wɪθ al heː luːx and ˈmaː.də ˈtʃɛː.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkP.4364",
+     "text": "And seyde his tale, as ye shul after here.",
+     "ipa": "and ˈsɛid‿hɪs ˈtaːl‿as jeː ʃʊl ˈaf.tər ˈhɛː.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    }
+   ],
+   "words": {
+    "tokens": 139,
+    "forms": 90,
+    "known_tokens": 127,
+    "known_share": 0.9137,
+    "new": [
+     {
+      "form": "shoppe",
+      "count": 1,
+      "count_in_text": 5,
+      "first_ref": "CkP.4352",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "bailly",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4358",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "eten",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4351",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "fleming",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4357",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "herry",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4358",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "hostileer",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4360",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "persly",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4350",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "pilgrim",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4349",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "quaad",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4357",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "seist",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4356",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "stubbel",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4351",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "wors",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkP.4350",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     }
+    ]
+   },
+   "pronunciation": {
+    "new_rules": [],
+    "rules_again": [
+     "wr",
+     "gh_velar",
+     "ng",
+     "ch",
+     "sh",
+     "th_voiced",
+     "th_voiceless",
+     "s_voiceless",
+     "c_hard",
+     "g_soft",
+     "g_hard",
+     "geminate",
+     "r",
+     "h",
+     "other_digraph",
+     "y_glide",
+     "plain_consonant",
+     "short_vowel",
+     "open_syllable_lengthening",
+     "open_monosyllable",
+     "ee",
+     "oo",
+     "ou",
+     "diphthong",
+     "unstressed_inflection",
+     "stress_initial",
+     "stress_prefix",
+     "stress_romance",
+     "monosyllable",
+     "e_sounded",
+     "e_elided_vowel",
+     "e_elided_h",
+     "e_line_end",
+     "lexicon"
+    ],
+    "conflicts": [
+     {
+      "ref": "CkP.4349",
+      "kind": "rhyme_vs_vowel_rules",
+      "detail": "CkP.4349 curs /ʊrs/ against CkP.4350 wors /ɔrs/"
+     },
+     {
+      "ref": "CkP.4350",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in fare"
+     },
+     {
+      "ref": "CkP.4350",
+      "kind": "rhyme_vs_vowel_rules",
+      "detail": "CkP.4349 curs /ʊrs/ against CkP.4350 wors /ɔrs/"
+     },
+     {
+      "ref": "CkP.4352",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in flye"
+     },
+     {
+      "ref": "CkP.4355",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in seye"
+     },
+     {
+      "ref": "CkP.4358",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in fore"
+     },
+     {
+      "ref": "CkP.4360",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in tale"
+     }
+    ]
+   },
+   "metre": {
+    "lines": 16,
+    "passed": 9,
+    "masculine": 5,
+    "feminine": 4,
+    "final_e": {
+     "sounded": 6,
+     "elided_vowel": 6,
+     "elided_h": 1,
+     "line_end": 4
+    },
+    "failing": [
+     {
+      "ref": "CkP.4349",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "elision",
+      "recognised": false,
+      "evidence": [
+       "elide the vowel of 'many' before the next word's vowel or weak h"
+      ]
+     },
+     {
+      "ref": "CkP.4350",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'fare' unsounded"
+      ]
+     },
+     {
+      "ref": "CkP.4352",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "elision",
+      "recognised": false,
+      "evidence": [
+       "elide the vowel of 'many' before the next word's vowel or weak h"
+      ]
+     },
+     {
+      "ref": "CkP.4355",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'seye' unsounded"
+      ]
+     },
+     {
+      "ref": "CkP.4357",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "lexicon",
+      "recognised": false,
+      "evidence": [
+       "'quaad': the rules split a vowel sequence into two syllables"
+      ]
+     },
+     {
+      "ref": "CkP.4358",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'fore' unsounded"
+      ]
+     },
+     {
+      "ref": "CkP.4360",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'tale' unsounded"
+      ]
+     }
+    ],
+    "rhymes": {
+     "feminine": 2,
+     "masculine": 5,
+     "e_dependent": 0,
+     "no_ipa_rhyme": 1
+    },
+    "rhymes_to_note": [
+     {
+      "a": "CkP.4349",
+      "b": "CkP.4350",
+      "words": [
+       "curs",
+       "wors"
+      ],
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ʊrs",
+       "ɔrs"
+      ]
+     }
+    ],
+    "new_features": []
+   },
+   "questions": [
+    {
+     "question": "Count the syllables of CkP.4351 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "answer": "10 syllables; a masculine ending.",
+     "ref": "CkP.4351",
+     "source": "scansion report"
+    },
+    {
+     "question": "In CkP.4352, is the final -e of *shoppe* sounded or not?",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *is*); *shoppe* has 1 syllable here.",
+     "ref": "CkP.4352",
+     "source": "scansion"
+    },
+    {
+     "question": "In CkP.4350, is the final -e of *fare* sounded or not?",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *the*); *fare* has 2 syllables here.",
+     "ref": "CkP.4350",
+     "source": "scansion"
+    },
+    {
+     "question": "How is *pilgrim*, new in CkP.4349, pronounced? Which rules give it?",
+     "answer": "[ˈpɪl.grɪm]. Rules: `plain_consonant`, `short_vowel`, `g_hard`, `r`, `stress_initial`.",
+     "ref": "CkP.4349",
+     "source": "pronunciation rules"
+    },
+    {
+     "question": "Which word rhymes with *curs* (CkP.4349)? What kind of rhyme is it?",
+     "answer": "*wors* (CkP.4350): the transcription does not make the two words rhyme (the rhyme index compared the keys [ʊrs] and [ɔrs]).",
+     "ref": "CkP.4349",
+     "source": "rhyme index"
+    },
+    {
+     "question": "CkP.4349 does not scan as printed (11 syllables). What is the diagnosed cause?",
+     "answer": "`elision`: an elision or syncope not applied by the validator; elide the vowel of 'many' before the next word's vowel or weak h.",
+     "ref": "CkP.4349",
+     "source": "scansion report (failure causes)"
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "The Cook's Tale (1 of 3)",
+   "start": "CkT.4365",
+   "end": "CkT.4380",
+   "lines": [
+    {
+     "ref": "CkT.4365",
+     "text": "A prentis whylom dwelled in our citee,",
+     "ipa": "aː ˈprɛn.tɪs ˈhwiː.lɔm ˈdwɛl.ləd ɪn uːr sɪ.ˈteː",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkT.4366",
+     "text": "And of a craft of vitaillers was he;",
+     "ipa": "and ɔv aː kraft ɔv ˈviː.tail.lərs was heː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4367",
+     "text": "Gaillard he was as goldfinch in the shawe,",
+     "ipa": "ˈgail.lard heː was as ˈgɔld.fɪntʃ ɪn ðə ˈʃau.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4368",
+     "text": "Broun as a berie, a propre short felawe,",
+     "ipa": "bruːn as aː bɛ.ˈriː‿aː ˈprɔː.pr(ə) ʃɔrt ˈfɛː.lau.ə",
+     "syllables": 12,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkT.4369",
+     "text": "With lokkes blake, y-kempt ful fetisly.",
+     "ipa": "wɪθ ˈlɔk.kəs ˈblaːk‿iː kɛmpt fʊl ˈfɛː.tɪ.slɪ",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4370",
+     "text": "Dauncen he coude so wel and Iolily,",
+     "ipa": "ˈdaun.sən heː ˈkuː.d(ə) soː wɛl and ˈiː.ɔ.lɪ.lɪ",
+     "syllables": 12,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkT.4371",
+     "text": "That he was cleped Perkin Revelour.",
+     "ipa": "ðat heː was ˈklɛː.pəd ˈpɛr.kɪn rɛ.vɛ.ˈluːr",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4372",
+     "text": "He was as ful of love and paramour",
+     "ipa": "heː was as fʊl ɔv ˈlʊv‿and pa.ra.ˈmuːr",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4373",
+     "text": "As is the hyve ful of hony swete;",
+     "ipa": "as ɪs ðə ˈhiː.və fʊl ɔv ˈhɔː.nɪ ˈswɛː.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4374",
+     "text": "Wel was the wenche with him mighte mete.",
+     "ipa": "wɛl was ðə ˈwɛn.tʃə wɪθ hɪm ˈmɪç.tə ˈmɛː.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4375",
+     "text": "At every brydale wolde he singe and hoppe,",
+     "ipa": "at ˈɛv.rɪ ˈbriː.da.l(ə) ˈwɔld‿heː ˈsɪŋg‿and ˈhɔp.pə",
+     "syllables": 12,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkT.4376",
+     "text": "He loved bet the taverne than the shoppe.",
+     "ipa": "heː ˈlʊvd bɛt ðə ˈtaː.vɛr.nə ðan ðə ˈʃɔp.pə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4377",
+     "text": "For whan ther any ryding was in Chepe,",
+     "ipa": "fɔr hwan θɛr a.ˈniː ˈriː.dɪŋg was ɪn ˈtʃɛː.pə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4378",
+     "text": "Out of the shoppe thider wolde he lepe.",
+     "ipa": "uːt ɔv ðə ˈʃɔp.pə ˈðiː.dər ˈwɔld‿heː ˈlɛː.pə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4379",
+     "text": "Til that he hadde al the sighte y-seyn,",
+     "ipa": "tɪl ðat heː ˈhad.d(ə) al ðə ˈsɪç.t(ə) iː sɛin",
+     "syllables": 9,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkT.4380",
+     "text": "And daunced wel, he wolde nat come ageyn.",
+     "ipa": "and ˈdaun.səd wɛl heː ˈwɔl.d(ə) nat ˈkɔːm‿a.ˈdʒɛin",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    }
+   ],
+   "words": {
+    "tokens": 124,
+    "forms": 78,
+    "known_tokens": 109,
+    "known_share": 0.879,
+    "new": [
+     {
+      "form": "prentis",
+      "count": 1,
+      "count_in_text": 4,
+      "first_ref": "CkT.4365",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "hoppe",
+      "count": 1,
+      "count_in_text": 2,
+      "first_ref": "CkT.4375",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "paramour",
+      "count": 1,
+      "count_in_text": 2,
+      "first_ref": "CkT.4372",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "perkin",
+      "count": 1,
+      "count_in_text": 2,
+      "first_ref": "CkT.4371",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "revelour",
+      "count": 1,
+      "count_in_text": 2,
+      "first_ref": "CkT.4371",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "berie",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4368",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "brydale",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4375",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "daunced",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4380",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "gaillard",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4367",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "goldfinch",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4367",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "hyve",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4373",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "iolily",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4370",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "lepe",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4378",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "shawe",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4367",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "vitaillers",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4366",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     }
+    ]
+   },
+   "pronunciation": {
+    "new_rules": [],
+    "rules_again": [
+     "gh_palatal",
+     "ng",
+     "wh",
+     "ch",
+     "sh",
+     "th_voiced",
+     "th_voiceless",
+     "s_voiceless",
+     "c_soft",
+     "c_hard",
+     "g_soft",
+     "g_hard",
+     "geminate",
+     "r",
+     "h",
+     "plain_consonant",
+     "short_vowel",
+     "minim_o",
+     "open_syllable_lengthening",
+     "open_monosyllable",
+     "ee",
+     "ou",
+     "diphthong",
+     "unstressed_inflection",
+     "stress_initial",
+     "stress_prefix",
+     "stress_romance",
+     "monosyllable",
+     "e_sounded",
+     "e_elided_vowel",
+     "e_elided_h",
+     "e_line_end",
+     "lexicon",
+     "syncope"
+    ],
+    "conflicts": [
+     {
+      "ref": "CkT.4368",
+      "kind": "final_e_vs_metre",
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in propre"
+     },
+     {
+      "ref": "CkT.4370",
+      "kind": "final_e_vs_metre",
+      "detail": "12 syllables, 10 needed: sounded -e in coude"
+     },
+     {
+      "ref": "CkT.4375",
+      "kind": "final_e_vs_metre",
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in brydale"
+     },
+     {
+      "ref": "CkT.4379",
+      "kind": "final_e_vs_metre",
+      "detail": "9 syllables, 10 needed: elided -e in hadde, sighte"
+     },
+     {
+      "ref": "CkT.4380",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in wolde"
+     }
+    ]
+   },
+   "metre": {
+    "lines": 16,
+    "passed": 10,
+    "masculine": 4,
+    "feminine": 6,
+    "final_e": {
+     "sounded": 9,
+     "elided_vowel": 7,
+     "elided_h": 2,
+     "line_end": 8
+    },
+    "failing": [
+     {
+      "ref": "CkT.4365",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "elision",
+      "recognised": false,
+      "evidence": [
+       "syncopate an unstressed syllable of 'dwelled'"
+      ]
+     },
+     {
+      "ref": "CkT.4368",
+      "syllables": 12,
+      "reasons": [
+       "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "cause": "elision",
+      "recognised": false,
+      "evidence": [
+       "'berie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+      ]
+     },
+     {
+      "ref": "CkT.4370",
+      "syllables": 12,
+      "reasons": [
+       "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "cause": "lexicon",
+      "recognised": false,
+      "evidence": [
+       "'Iolily': Skeat's initial I for J is read by the rules as a vowel syllable",
+       "leave the final -e of 'coude' unsounded"
+      ]
+     },
+     {
+      "ref": "CkT.4375",
+      "syllables": 12,
+      "reasons": [
+       "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'brydale' unsounded"
+      ]
+     },
+     {
+      "ref": "CkT.4379",
+      "syllables": 9,
+      "reasons": [
+       "9 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "cause": "irregular",
+      "recognised": false,
+      "evidence": [
+       "9 syllables; no set of up to 3 single-syllable repairs scans"
+      ]
+     },
+     {
+      "ref": "CkT.4380",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'wolde' unsounded"
+      ]
+     }
+    ],
+    "rhymes": {
+     "feminine": 4,
+     "masculine": 4,
+     "e_dependent": 0,
+     "no_ipa_rhyme": 0
+    },
+    "rhymes_to_note": [],
+    "new_features": []
+   },
+   "questions": [
+    {
+     "question": "Count the syllables of CkT.4366 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "answer": "10 syllables; a masculine ending.",
+     "ref": "CkT.4366",
+     "source": "scansion report"
+    },
+    {
+     "question": "In CkT.4368, is the final -e of *berie* sounded or not?",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *a*); *berie* has 2 syllables here.",
+     "ref": "CkT.4368",
+     "source": "scansion"
+    },
+    {
+     "question": "In CkT.4368, is the final -e of *propre* sounded or not?",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *short*); *propre* has 2 syllables here.",
+     "ref": "CkT.4368",
+     "source": "scansion"
+    },
+    {
+     "question": "How is *prentis*, new in CkT.4365, pronounced? Which rules give it?",
+     "answer": "[ˈprɛn.tɪs]. Rules: `plain_consonant`, `r`, `short_vowel`, `s_voiceless`, `stress_initial`.",
+     "ref": "CkT.4365",
+     "source": "pronunciation rules"
+    },
+    {
+     "question": "Which word rhymes with *citee* (CkT.4365)? What kind of rhyme is it?",
+     "answer": "*he* (CkT.4366), on [e]: a masculine rhyme: neither word has a final -e.",
+     "ref": "CkT.4365",
+     "source": "rhyme index"
+    },
+    {
+     "question": "CkT.4365 does not scan as printed (11 syllables). What is the diagnosed cause?",
+     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'dwelled'.",
+     "ref": "CkT.4365",
+     "source": "scansion report (failure causes)"
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "The Cook's Tale (2 of 3)",
+   "start": "CkT.4381",
+   "end": "CkT.4398",
+   "lines": [
+    {
+     "ref": "CkT.4381",
+     "text": "And gadered him a meinee of his sort",
+     "ipa": "and ˈgaː.dɛ.rəd hɪm aː mɛi.ˈneː ɔv hɪs sɔrt",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkT.4382",
+     "text": "To hoppe and singe, and maken swich disport.",
+     "ipa": "toː ˈhɔpp‿and ˈsɪŋg‿and ˈmaː.kən swɪtʃ ˈdiː.spɔrt",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4383",
+     "text": "And ther they setten Steven for to mete",
+     "ipa": "and θɛr ðɛi ˈsɛt.tən ˈstɛː.vən fɔr toː ˈmɛː.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4384",
+     "text": "To pleyen at the dys in swich a strete.",
+     "ipa": "toː ˈplɛi.ən at ðə dɪs ɪn swɪtʃ aː ˈstrɛː.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4385",
+     "text": "For in the toune nas ther no prentys,",
+     "ipa": "fɔr ɪn ðə ˈtuː.nə nas θɛr noː ˈprɛn.tɪs",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4386",
+     "text": "That fairer coude caste a paire of dys",
+     "ipa": "ðat ˈfai.rər ˈkuː.də ˈkaːst‿aː ˈpair‿ɔv dɪs",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4387",
+     "text": "Than Perkin coude, and ther-to he was free",
+     "ipa": "ðan ˈpɛr.kɪn ˈkuːd‿and θɛr toː heː was freː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4388",
+     "text": "Of his dispense, in place of privetee.",
+     "ipa": "ɔv hɪs ˈdiː.spɛns‿ɪn ˈplaːs‿ɔv prɪ.vɛ.ˈteː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4389",
+     "text": "That fond his maister wel in his chaffare;",
+     "ipa": "ðat fɔnd hɪs ˈmai.stər wɛl ɪn hɪs ˈtʃaf.fa.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4390",
+     "text": "For often tyme he fond his box ful bare.",
+     "ipa": "fɔr ˈɔf.tən ˈtiːm‿heː fɔnd hɪs bɔks fʊl ˈbaː.rə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4391",
+     "text": "For sikerly a prentis revelour,",
+     "ipa": "fɔr ˈsiː.kɛr.lɪ aː ˈprɛn.tɪs rɛ.vɛ.ˈluːr",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4392",
+     "text": "That haunteth dys, riot, or paramour,",
+     "ipa": "ðat ˈhaun.təθ dɪs ˈriː.ɔt ɔr pa.ra.ˈmuːr",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4393",
+     "text": "His maister shal it in his shoppe abye,",
+     "ipa": "hɪs ˈmai.stər ʃal ɪt ɪn hɪs ˈʃɔpp‿a.ˈbiː.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4394",
+     "text": "Al have he no part of the minstralcye;",
+     "ipa": "al ˈhaːv‿heː noː part ɔv ðə mɪn.stral.ˈsiː.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4395",
+     "text": "For thefte and riot, they ben convertible,",
+     "ipa": "fɔr ˈθɛft‿and ˈriː.ɔt ðɛi bɛn kɔn.ˈvɛr.tɪ.blə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4396",
+     "text": "Al conne he pleye on giterne or ribible.",
+     "ipa": "al kʊnn‿heː ˈplɛi‿ɔn ˈdʒiː.tɛrn‿ɔr ˈriː.bɪ.blə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4397",
+     "text": "Revel and trouthe, as in a low degree,",
+     "ipa": "rɛ.ˈvəl and ˈtruːð‿as ɪn aː lou dɛ.ˈgreː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4398",
+     "text": "They been ful wrothe al day, as men may see.",
+     "ipa": "ðɛi beːn fʊl ˈwrɔːð‿al dai as mɛn mai seː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    }
+   ],
+   "words": {
+    "tokens": 142,
+    "forms": 86,
+    "known_tokens": 129,
+    "known_share": 0.9085,
+    "new": [
+     {
+      "form": "riot",
+      "count": 2,
+      "count_in_text": 2,
+      "first_ref": "CkT.4392",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "abye",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4393",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "chaffare",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4389",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "convertible",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4395",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "haunteth",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4392",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "low",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4397",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "meinee",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4381",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "prentys",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4385",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "ribible",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4396",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "setten",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4383",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "steven",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4383",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "thefte",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4395",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     }
+    ]
+   },
+   "pronunciation": {
+    "new_rules": [],
+    "rules_again": [
+     "wr",
+     "ng",
+     "ch",
+     "sh",
+     "th_voiced",
+     "th_voiceless",
+     "s_voiceless",
+     "c_soft",
+     "c_hard",
+     "g_soft",
+     "g_hard",
+     "geminate",
+     "r",
+     "h",
+     "x",
+     "plain_consonant",
+     "short_vowel",
+     "minim_o",
+     "open_syllable_lengthening",
+     "open_monosyllable",
+     "ee",
+     "ou",
+     "diphthong",
+     "unstressed_inflection",
+     "stress_initial",
+     "stress_prefix",
+     "stress_romance",
+     "monosyllable",
+     "e_sounded",
+     "e_elided_vowel",
+     "e_elided_h",
+     "e_line_end",
+     "lexicon"
+    ],
+    "conflicts": []
+   },
+   "metre": {
+    "lines": 18,
+    "passed": 17,
+    "masculine": 9,
+    "feminine": 8,
+    "final_e": {
+     "sounded": 2,
+     "elided_vowel": 13,
+     "elided_h": 3,
+     "line_end": 8
+    },
+    "failing": [
+     {
+      "ref": "CkT.4381",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "elision",
+      "recognised": false,
+      "evidence": [
+       "syncopate an unstressed syllable of 'gadered'"
+      ]
+     }
+    ],
+    "rhymes": {
+     "feminine": 4,
+     "masculine": 5,
+     "e_dependent": 0,
+     "no_ipa_rhyme": 0
+    },
+    "rhymes_to_note": [],
+    "new_features": []
+   },
+   "questions": [
+    {
+     "question": "Count the syllables of CkT.4382 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "answer": "10 syllables; a masculine ending.",
+     "ref": "CkT.4382",
+     "source": "scansion report"
+    },
+    {
+     "question": "In CkT.4382, is the final -e of *hoppe* sounded or not?",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *and*); *hoppe* has 1 syllable here.",
+     "ref": "CkT.4382",
+     "source": "scansion"
+    },
+    {
+     "question": "In CkT.4385, is the final -e of *toune* sounded or not?",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *nas*); *toune* has 2 syllables here.",
+     "ref": "CkT.4385",
+     "source": "scansion"
+    },
+    {
+     "question": "How is *meinee*, new in CkT.4381, pronounced? Which rules give it?",
+     "answer": "[mɛi.ˈneː]. Rules: `plain_consonant`, `diphthong`, `ee`, `stress_romance`.",
+     "ref": "CkT.4381",
+     "source": "pronunciation rules"
+    },
+    {
+     "question": "Which word rhymes with *sort* (CkT.4381)? What kind of rhyme is it?",
+     "answer": "*disport* (CkT.4382), on [ɔrt]: a masculine rhyme: neither word has a final -e.",
+     "ref": "CkT.4381",
+     "source": "rhyme index"
+    },
+    {
+     "question": "CkT.4381 does not scan as printed (11 syllables). What is the diagnosed cause?",
+     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'gadered'.",
+     "ref": "CkT.4381",
+     "source": "scansion report (failure causes)"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "The Cook's Tale (3 of 3)",
+   "start": "CkT.4399",
+   "end": "CkT.4422",
+   "lines": [
+    {
+     "ref": "CkT.4399",
+     "text": "This Ioly prentis with his maister bood,",
+     "ipa": "ðɪs ˈdʒɔː.lɪ ˈprɛn.tɪs wɪθ hɪs ˈmai.stər boːd",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4400",
+     "text": "Til he were ny out of his prentishood,",
+     "ipa": "tɪl heː ˈwɛːr niː uːt ɔv hɪs ˈprɛn.tɪ.ʃoːd",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4401",
+     "text": "Al were he snibbed bothe erly and late,",
+     "ipa": "al ˈwɛːr heː ˈsnɪb.bəd ˈbɔːð‿ˈɛr.lɪ and ˈlaː.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4402",
+     "text": "And somtyme lad with revel to Newgate;",
+     "ipa": "and ˈsɔm.tɪm lad wɪθ rɛ.ˈvəl toː ˈnɛu.ga.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4403",
+     "text": "But atte laste his maister him bithoghte,",
+     "ipa": "bʊt ˈat.tə ˈlaːst‿hɪs ˈmai.stər hɪm ˈbiː.ðɔx.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4404",
+     "text": "Up-on a day, whan he his paper soghte,",
+     "ipa": "ʊp ɔn aː dai hwan heː hɪs ˈpaː.pər ˈsɔx.tə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4405",
+     "text": "Of a proverbe that seith this same word,",
+     "ipa": "ɔv aː ˈprʊ.vɛr.b(ə) ðat sɛiθ ðɪs ˈsaː.m(ə) wɔrd",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkT.4406",
+     "text": "'Wel bet is roten appel out of hord",
+     "ipa": "wɛl bɛt ɪs ˈrɔː.tən ˈap.pəl uːt ɔv hɔrd",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4407",
+     "text": "Than that it rotie al the remenaunt.'",
+     "ipa": "ðan ðat ɪt rɔ.ˈtiː‿al ðə rɛ.ˈmɛː.naunt",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4408",
+     "text": "So fareth it by a riotous servaunt;",
+     "ipa": "soː ˈfaː.rəθ ɪt biː aː rɪ.ɔ.ˈtuːs ˈsɛr.vaunt",
+     "syllables": 11,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkT.4409",
+     "text": "It is wel lasse harm to lete him pace,",
+     "ipa": "ɪt ɪs wɛl ˈlas.sə harm toː ˈlɛːt‿hɪm ˈpaː.sə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4410",
+     "text": "Than he shende alle the servants in the place.",
+     "ipa": "ðan heː ˈʃɛnd‿ˈal.l(ə) ðə ˈsɛr.vants ɪn ðə ˈplaː.sə",
+     "syllables": 12,
+     "ok": false,
+     "kind": null
+    },
+    {
+     "ref": "CkT.4411",
+     "text": "Therfore his maister yaf him acquitance,",
+     "ipa": "ˈθɛr.fɔr‿hɪs ˈmai.stər jaf hɪm ˈak.kwɪ.tan.sə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4412",
+     "text": "And bad him go with sorwe and with meschance;",
+     "ipa": "and bad hɪm goː wɪθ ˈsɔrw‿and wɪθ ˈmɛs.tʃan.sə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4413",
+     "text": "And thus this Ioly prentis hadde his leve.",
+     "ipa": "and ðʊs ðɪs ˈdʒɔː.lɪ ˈprɛn.tɪs ˈhadd‿hɪs ˈlɛː.və",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4414",
+     "text": "Now lat him riote al the night or leve.",
+     "ipa": "nou lat hɪm ˈriː.ɔt‿al ðə nɪçt ɔr ˈlɛː.və",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4415",
+     "text": "And for ther is no theef with-oute a louke,",
+     "ipa": "and fɔr θɛr ɪs noː θeːf wɪθ ˈuːt‿aː ˈluː.kə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4416",
+     "text": "That helpeth him to wasten and to souke",
+     "ipa": "ðat ˈhɛl.pəθ hɪm toː ˈwaː.stən and toː ˈsuː.kə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4417",
+     "text": "Of that he brybe can or borwe may,",
+     "ipa": "ɔv ðat heː ˈbriː.bə kan ɔr ˈbɔr.wə mai",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4418",
+     "text": "Anon he sente his bed and his array",
+     "ipa": "a.ˈnɔn heː ˈsɛnt‿hɪs bɛd and hɪs ˈar.rai",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4419",
+     "text": "Un-to a compeer of his owne sort,",
+     "ipa": "ʊn toː aː kɔm.ˈpeːr ɔv hɪs ˈou.nə sɔrt",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4420",
+     "text": "That lovede dys and revel and disport,",
+     "ipa": "ðat ˈlʊv.də dɪs and rɛ.ˈvəl and ˈdiː.spɔrt",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
+    },
+    {
+     "ref": "CkT.4421",
+     "text": "And hadde a wyf that heeld for countenance",
+     "ipa": "and ˈhadd‿aː wɪf ðat heːld fɔr ˈkuːn.tɛ.nan.sə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    },
+    {
+     "ref": "CkT.4422",
+     "text": "A shoppe, and swyved for hir sustenance.",
+     "ipa": "aː ˈʃɔpp‿and ˈswiː.vəd fɔr hɪr ˈsyː.stɛ.nan.sə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
+    }
+   ],
+   "words": {
+    "tokens": 190,
+    "forms": 113,
+    "known_tokens": 170,
+    "known_share": 0.8947,
+    "new": [
+     {
+      "form": "acquitance",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4411",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "appel",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4406",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "bithoghte",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4403",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "bood",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4399",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "brybe",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4417",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "countenance",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4421",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "fareth",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4408",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "louke",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4415",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "meschance",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4412",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "newgate",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4402",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "paper",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4404",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "prentishood",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4400",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "riote",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4414",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "riotous",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4408",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "rotie",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4407",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "servants",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4410",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "shende",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4410",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "snibbed",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4401",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "sustenance",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4422",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     },
+     {
+      "form": "wasten",
+      "count": 1,
+      "count_in_text": 1,
+      "first_ref": "CkT.4416",
+      "status": "needs verification",
+      "lemma": null,
+      "pos": null,
+      "gloss": null
+     }
+    ]
+   },
+   "pronunciation": {
+    "new_rules": [],
+    "rules_again": [
+     "gh_palatal",
+     "gh_velar",
+     "wh",
+     "ch",
+     "sh",
+     "th_voiced",
+     "th_voiceless",
+     "s_voiceless",
+     "c_soft",
+     "c_hard",
+     "g_hard",
+     "geminate",
+     "r",
+     "h",
+     "other_digraph",
+     "y_glide",
+     "plain_consonant",
+     "short_vowel",
+     "minim_o",
+     "open_syllable_lengthening",
+     "french_u",
+     "open_monosyllable",
+     "ee",
+     "oo",
+     "ou",
+     "diphthong",
+     "unstressed_inflection",
+     "stress_initial",
+     "stress_prefix",
+     "stress_romance",
+     "monosyllable",
+     "e_sounded",
+     "e_elided_vowel",
+     "e_elided_h",
+     "e_line_end",
+     "lexicon"
+    ],
+    "conflicts": [
+     {
+      "ref": "CkT.4405",
+      "kind": "final_e_vs_metre",
+      "detail": "11 syllables, 10 needed: sounded -e in proverbe, same"
+     },
+     {
+      "ref": "CkT.4410",
+      "kind": "final_e_vs_metre",
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in alle"
+     }
+    ]
+   },
+   "metre": {
+    "lines": 24,
+    "passed": 21,
+    "masculine": 8,
+    "feminine": 13,
+    "final_e": {
+     "sounded": 9,
+     "elided_vowel": 8,
+     "elided_h": 5,
+     "line_end": 14
+    },
+    "failing": [
+     {
+      "ref": "CkT.4405",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'proverbe' unsounded"
+      ]
+     },
+     {
+      "ref": "CkT.4408",
+      "syllables": 11,
+      "reasons": [
+       "11 syllables but the last word has no unstressed schwa ending"
+      ],
+      "cause": "lexicon",
+      "recognised": false,
+      "evidence": [
+       "'riotous': the rules split a vowel sequence into two syllables"
+      ]
+     },
+     {
+      "ref": "CkT.4410",
+      "syllables": 12,
+      "reasons": [
+       "12 syllables; pentameter needs 10 or feminine 11"
+      ],
+      "cause": "final_e",
+      "recognised": false,
+      "evidence": [
+       "leave the final -e of 'alle' unsounded"
+      ]
+     }
+    ],
+    "rhymes": {
+     "feminine": 7,
+     "masculine": 5,
+     "e_dependent": 0,
+     "no_ipa_rhyme": 0
+    },
+    "rhymes_to_note": [],
+    "new_features": []
+   },
+   "questions": [
+    {
+     "question": "Count the syllables of CkT.4399 as the validator reads it, final -e's included. Is its ending masculine or feminine?",
+     "answer": "10 syllables; a masculine ending.",
+     "ref": "CkT.4399",
+     "source": "scansion report"
+    },
+    {
+     "question": "In CkT.4401, is the final -e of *bothe* sounded or not?",
+     "answer": "As the validator reads it, elided before the vowel of the next word: it does not count (before *erly*); *bothe* has 1 syllable here.",
+     "ref": "CkT.4401",
+     "source": "scansion"
+    },
+    {
+     "question": "In CkT.4403, is the final -e of *atte* sounded or not?",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *laste*); *atte* has 2 syllables here.",
+     "ref": "CkT.4403",
+     "source": "scansion"
+    },
+    {
+     "question": "How is *bood*, new in CkT.4399, pronounced? Which rules give it?",
+     "answer": "[boːd]. Rules: `plain_consonant`, `oo`, `monosyllable`.",
+     "ref": "CkT.4399",
+     "source": "pronunciation rules"
+    },
+    {
+     "question": "Which word rhymes with *bood* (CkT.4399)? What kind of rhyme is it?",
+     "answer": "*prentishood* (CkT.4400), on [od]: a masculine rhyme: neither word has a final -e.",
+     "ref": "CkT.4399",
+     "source": "rhyme index"
+    },
+    {
+     "question": "CkT.4405 does not scan as printed (11 syllables). What is the diagnosed cause?",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'proverbe' unsounded.",
+     "ref": "CkT.4405",
+     "source": "scansion report (failure causes)"
+    }
+   ]
+  }
+ ]
+}

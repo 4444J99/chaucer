@@ -708,8 +708,9 @@ def render_home(
             "Reading course",
             "graded, printable lessons through the General Prologue, continued through "
             '<a href="course/knt/index.html">the Knight\'s Tale</a>, '
-            '<a href="course/mil/index.html">the Miller\'s Prologue and Tale</a> and '
-            '<a href="course/rv/index.html">the Reeve\'s Prologue and Tale</a>: each passage '
+            '<a href="course/mil/index.html">the Miller\'s Prologue and Tale</a>, '
+            '<a href="course/rv/index.html">the Reeve\'s Prologue and Tale</a> and '
+            '<a href="course/ck/index.html">the Cook\'s Prologue and Tale</a>: each passage '
             "with its new words, pronunciation and metrical points, and questions answered "
             "from the data.",
         ),
