@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 23,
-    "passed": 75,
+    "failed": 22,
+    "passed": 76,
     "total": 98
   },
   "candidates": [
@@ -53,28 +53,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "every"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "CkT.4380"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "wolde"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "CkT.4380"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "ageyn"
     },
     {
       "broken": 0,
@@ -141,17 +119,6 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "brydale"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "CkT.4380"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "daunced"
     },
     {
       "broken": 0,
@@ -449,9 +416,40 @@
       "in_failing_lines": 1,
       "variant": "no_final_e",
       "word": "seye"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CkP.4360"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "tale"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "CkT.4365"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "whylom"
+    },
+    {
+      "broken": 0,
+      "fixed": 0,
+      "fixed_refs": [],
+      "gain": 0,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "berie"
     }
   ],
-  "candidates_considered": 67,
+  "candidates_considered": 64,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ck_skeat.txt"

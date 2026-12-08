@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 171,
-    "passed": 707,
+    "failed": 170,
+    "passed": 708,
     "total": 878
   },
   "candidates": [
@@ -312,18 +312,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "MkP.3167",
-        "MkT.3196"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "miserie"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "MkP.3082",
         "MkT.3333"
       ],
@@ -507,9 +495,20 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "iewes"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "MkT.3588"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "ioye"
     }
   ],
-  "candidates_considered": 418,
+  "candidates_considered": 415,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mk_skeat.txt"

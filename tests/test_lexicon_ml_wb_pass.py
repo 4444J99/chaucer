@@ -1,0 +1,139 @@
+"""The Man of Law's and Wife of Bath's lexicon pass (#219): no entry breaks a passing line.
+
+Every check runs over every verse line of every committed text (the 25 Canterbury texts, Troilus
+Book I and the short poems), with the entry removed from the default lexicon and with it in
+place. The entries rest on Skeat's printed verse lines; the forms that end a verse line or whose
+count varies were left out and are asserted absent.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from chaucer.corpus import parse_corpus
+from chaucer.middle_english import lexicon as lex
+from chaucer.middle_english.phonology import WORD_RE, analyze, normalize
+from chaucer.middle_english.scansion import validate_line
+
+ROOT = Path(__file__).resolve().parents[1]
+CORPUS = ROOT / "corpus"
+
+ENTRIES = {
+    "shulde": (1, False),
+    "fifthe": (1, False),
+    "hise": (1, False),
+    "none": (1, False),
+    "are": (1, False),
+    "yeveth": (1, False),
+    "endeth": (1, False),
+    "spareth": (1, False),
+    "filled": (1, False),
+    "daunced": (1, False),
+    "eldres": (1, False),
+    "feeldes": (1, False),
+    "chambres": (1, False),
+}
+
+LEFT_OUT = (
+    "have",
+    "seye",
+    "alle",
+    "dame",
+    "ioye",
+    "never",
+    "many",
+    "hadde",
+    "wolde",
+    "housbonde",
+    "custance",
+    "constable",
+    "peter",
+    "bacon",
+    "romain",
+)
+
+
+def _verse_lines():
+    lines = []
+    for path in sorted(CORPUS.glob("chaucer_*_skeat.txt")):
+        lines += [ln for ln in parse_corpus(path.read_bytes(), path.stem) if ln.form != "prose"]
+    return lines
+
+
+FIXED_TOTAL, FIXED_ML, FIXED_WB = 29, 6, 9
+LINES = _verse_lines()
+BY_WORD: dict[str, list] = {}
+for _ln in LINES:
+    for _w in {normalize(raw) for raw in WORD_RE.findall(_ln.text)} - {""}:
+        BY_WORD.setdefault(_w, []).append(_ln)
+
+
+def _passing(lines) -> set[str]:
+    return {ln.ref for ln in lines if validate_line(ln.text, None, ln.feet).ok}
+
+
+def test_every_entry_is_in_the_default_lexicon_with_its_reading():
+    for word, (core, final_e) in ENTRIES.items():
+        entry = lex.DEFAULT_LEXICON[word]
+        assert (entry.core, entry.final_e) == (core, final_e), word
+        assert analyze(word).from_lexicon and analyze(word).core == core
+
+
+def test_forms_that_break_a_line_were_not_entered_with_a_changed_count():
+    # "ioye" and the names whose count varies are not in the default lexicon at all
+    for word in LEFT_OUT:
+        assert word not in lex.DEFAULT_LEXICON, word
+
+
+def test_the_pass_is_explained_in_the_source():
+    source = Path(lex.__file__).read_text("utf-8")
+    assert "Man of Law's and Wife of Bath's lexicon pass (#219)" in source
+    assert "Skeat's notes were not checked for these forms" in source
+
+
+@pytest.mark.parametrize("word", sorted(ENTRIES))
+def test_entry_breaks_no_passing_line_in_any_text_and_mends_some(word, monkeypatch):
+    lines = BY_WORD[word]
+    with_entry = _passing(lines)
+    monkeypatch.delitem(lex.DEFAULT_LEXICON, word)
+    without = _passing(lines)
+    assert without <= with_entry, sorted(without - with_entry)
+    assert with_entry - without
+
+
+def test_all_entries_together_break_nothing(monkeypatch):
+    seen: dict[str, object] = {}
+    for w in ENTRIES:
+        for ln in BY_WORD.get(w, []):
+            seen[ln.ref] = ln
+    lines = list(seen.values())
+    with_entries = _passing(lines)
+    for word in ENTRIES:
+        monkeypatch.delitem(lex.DEFAULT_LEXICON, word)
+    without = _passing(lines)
+    assert without <= with_entries
+    fixed = with_entries - without
+    assert len(fixed) == FIXED_TOTAL
+    assert len({r for r in fixed if r.startswith("ML")}) == FIXED_ML
+    assert len({r for r in fixed if r.startswith("WB")}) == FIXED_WB
+
+
+@pytest.mark.parametrize(
+    ("stem", "passed", "total"),
+    [("ml", 877, 1190), ("wb", 890, 1264)],
+)
+def test_reports_count_the_pass(stem, passed, total):
+    path = CORPUS / f"chaucer_{stem}_skeat.report.json"
+    summary = json.loads(path.read_text("utf-8"))["summary"]
+    assert (summary["passed"], summary["total"]) == (passed, total)
+
+
+@pytest.mark.parametrize("word", sorted(ENTRIES))
+def test_entry_ipa_has_the_declared_number_of_syllables(word):
+    core, final_e = ENTRIES[word]
+    entry = lex.DEFAULT_LEXICON[word]
+    assert entry.ipa is not None
+    assert entry.ipa.count(".") + 1 == core + int(final_e)

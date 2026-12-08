@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 201,
-    "passed": 1011,
+    "failed": 199,
+    "passed": 1013,
     "total": 1212
   },
   "candidates": [
@@ -106,19 +106,6 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "sone"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "ClT.313",
-        "ClT.404",
-        "ClT.486"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "bifore"
     },
     {
       "broken": 0,
@@ -490,15 +477,17 @@
       "word": "tyme"
     },
     {
-      "broken": 0,
-      "fixed": 1,
+      "broken": 2,
+      "fixed": 3,
       "fixed_refs": [
-        "ClT.263"
+        "ClT.313",
+        "ClT.404",
+        "ClT.486"
       ],
       "gain": 1,
       "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "bothe"
+      "variant": "syncope",
+      "word": "bifore"
     },
     {
       "broken": 0,
@@ -510,9 +499,20 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "drede"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ClT.541"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "face"
     }
   ],
-  "candidates_considered": 516,
+  "candidates_considered": 511,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cl_skeat.txt"

@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 79,
+      "count": 80,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -19,6 +19,7 @@
         "FranT.755",
         "FranT.762",
         "FranT.764",
+        "FranT.766",
         "FranT.777",
         "FranT.802",
         "FranT.804",
@@ -93,7 +94,7 @@
       ]
     },
     "final_e": {
-      "count": 146,
+      "count": 144,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -103,7 +104,6 @@
         "FranW.694",
         "FranW.702",
         "FranP.718",
-        "FranP.723",
         "FranP.724",
         "FranT.736",
         "FranT.738",
@@ -113,7 +113,6 @@
         "FranT.754",
         "FranT.759",
         "FranT.765",
-        "FranT.766",
         "FranT.768",
         "FranT.775",
         "FranT.778",
@@ -967,33 +966,11 @@
       "text": "Ne lerned Marcus Tullius Cithero."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'none' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'none' unsounded",
-            "kind": "unsound_final_e",
-            "word": "none",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranP.723",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Colours ne knowe I none, with-outen drede,"
     },
     {
@@ -1684,25 +1661,14 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "leave the final -e of 'hise' unsounded",
           "syncopate an unstressed syllable of 'Beteth'",
           "syncopate an unstressed syllable of 'winges'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'hise' unsounded",
-            "kind": "unsound_final_e",
-            "word": "hise",
-            "word_index": 1
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -1724,10 +1690,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "FranT.766",
-      "syllables": 13,
+      "syllables": 12,
       "text": "Beteth hise winges, and farewel! he is gon!"
     },
     {
@@ -3947,11 +3913,11 @@
       "text": "Up-on this daunce, amonges othere men,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "FranT.926",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Daunced a squyer biforen Dorigen,"
     },
     {
@@ -8095,11 +8061,11 @@
       "text": "That he him shewed his lady on a daunce"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "FranT.1201",
-      "syllables": 11,
+      "syllables": 10,
       "text": "On which him-self he daunced, as him thoughte."
     },
     {
@@ -14458,13 +14424,13 @@
       "total": 36
     },
     {
-      "failed": 6,
+      "failed": 5,
       "first": "FranP.709",
       "form": "heroic_couplet",
       "last": "FranP.728",
       "part": "FranP",
-      "pass_rate": 0.7,
-      "passed": 14,
+      "pass_rate": 0.75,
+      "passed": 15,
       "total": 20
     },
     {
@@ -14484,13 +14450,13 @@
     "sha256": "e24a84ac87f01077faacb88660f1a99ca1fddf83274b95f2ba462946d8b3834c"
   },
   "summary": {
-    "failed": 293,
-    "failed_excluding_recognised": 293,
-    "pass_rate": 0.6922,
-    "passed": 659,
+    "failed": 292,
+    "failed_excluding_recognised": 292,
+    "pass_rate": 0.6933,
+    "passed": 660,
     "recognised": 0,
     "total": 952,
-    "valid": 659,
-    "valid_rate": 0.6922
+    "valid": 660,
+    "valid_rate": 0.6933
   }
 }

@@ -416,6 +416,41 @@ DEFAULT_LEXICON: Lexicon = {
     "superstitious": LexEntry(ipa="sy.pər.ˈstɪ.tʃjʊs", core=4, final_e=False),
     "porcia": LexEntry(ipa="ˈpɔr.sjə", core=2, final_e=False),
     "chief": LexEntry(ipa="ˈtʃiːf", core=1, final_e=False),
+    # Man of Law's and Wife of Bath's lexicon pass (#219). Each entry below sets the syllable count
+    # (``core`` and ``final_e``) of a form that Skeat prints in the Man of Law's Introduction,
+    # Prologue, Tale or Epilogue or in the Wife of Bath's Prologue or Tale (Skeat vol. 4, Group B;
+    # vol. 5, Group D), and whose spelling the rules count one syllable too long: a final -e
+    # clipped before a consonant, as Skeat's Notes, Introduction § 19, rule 1 allows of "have",
+    # "hadde", "wolde" and a few others "easily picked up by observation", or a medial vowel of
+    # an -eth, -ed or -es ending not sounded. The count is the one that makes the printed verse
+    # lines in which the form stands scan. Each entry was checked against every verse line of
+    # all 27 committed texts (``chaucer triage`` counterfactual, run over the whole corpus rather
+    # than the one text) and breaks no line that passed without it; none of these forms stands at
+    # the end of a verse line. Skeat's notes were not checked for these forms; the entries rest on
+    # the printed lines alone (README, "Verification status"). Each IPA reading has the declared
+    # number of syllables; it is the rules' transcription with the clipped vowel dropped and was
+    # not checked against a pronouncing source.
+    #
+    # Not entered: "have", "seye", "alle", "dame", "ioye", "never", "many", "hadde", "wolde",
+    # "housbonde" and the other forms the per-text triage ranks highest, because each either
+    # breaks a passing line in another text or stands at the end of a verse line, where a
+    # count-only entry gives the rhyme pronunciation no reading (Reeve's and Shipman's pass
+    # follow-up, #205); "custance" and "constable", whose count varies; and the one-line
+    # syncopes ("peter", "bacon", "romain" and the like), which fix a single printed line
+    # and rest on nothing else. They stay listed as lexicon failures.
+    "shulde": LexEntry(ipa="ˈʃʊld", core=1, final_e=False),
+    "fifthe": LexEntry(ipa="ˈfɪfθ", core=1, final_e=False),
+    "hise": LexEntry(ipa="ˈhiːz", core=1, final_e=False),
+    "none": LexEntry(ipa="ˈnɔːn", core=1, final_e=False),
+    "are": LexEntry(ipa="ˈar", core=1, final_e=False),
+    "yeveth": LexEntry(ipa="ˈjɛːvθ", core=1, final_e=False),
+    "endeth": LexEntry(ipa="ˈɛndθ", core=1, final_e=False),
+    "spareth": LexEntry(ipa="ˈspaːrθ", core=1, final_e=False),
+    "filled": LexEntry(ipa="ˈfɪld", core=1, final_e=False),
+    "daunced": LexEntry(ipa="ˈdaunst", core=1, final_e=False),
+    "eldres": LexEntry(ipa="ˈɛldrs", core=1, final_e=False),
+    "feeldes": LexEntry(ipa="ˈfeːlds", core=1, final_e=False),
+    "chambres": LexEntry(ipa="ˈtʃambrs", core=1, final_e=False),
     # Second Nun's and Squire's lexicon pass (#206). Each entry below sets the syllable count
     # (``core`` and ``final_e``) of a form Skeat prints in the Second Nun's Prologue or Tale or in
     # the Squire's Prologue or Tale whose vowel pair the rules split, or whose I-for-J spelling

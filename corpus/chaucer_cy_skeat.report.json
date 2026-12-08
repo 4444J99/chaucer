@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 72,
+      "count": 73,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -46,6 +46,7 @@
         "CYT.865",
         "CYT.907",
         "CYT.913",
+        "CYT.914",
         "CYT.919",
         "CYT.921",
         "CYT.924",
@@ -88,7 +89,7 @@
       ]
     },
     "final_e": {
-      "count": 102,
+      "count": 101,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -128,7 +129,6 @@
         "CYT.891",
         "CYT.906",
         "CYT.909",
-        "CYT.914",
         "CYT.915",
         "CYT.920",
         "CYT.925",
@@ -5048,24 +5048,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "leave the final -e of 'are' unsounded",
           "syncopate an unstressed syllable of 'scatered'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'are' unsounded",
-            "kind": "unsound_final_e",
-            "word": "are",
-            "word_index": 2
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -5079,10 +5068,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "CYT.914",
-      "syllables": 13,
+      "syllables": 12,
       "text": "And somme are scatered al the floor aboute,"
     },
     {
