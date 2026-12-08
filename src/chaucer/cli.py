@@ -1886,9 +1886,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     co = sub.add_parser(
         "course",
-        help="a graded reading course through the General Prologue, Knight's, Miller's or Reeve's: "
-        "printable lessons with new words, pronunciation and metrical points, and self-check "
-        "questions",
+        help="a graded reading course through the General Prologue, Knight's, Miller's, Reeve's "
+        "or Cook's: printable lessons with new words, pronunciation and metrical points, and "
+        "self-check questions",
     )
     co.add_argument(
         "--text",
@@ -1896,7 +1896,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=course_mod.TEXT_ID,
         help="gp: the General Prologue; knt: the Knight's Tale; mil: the Miller's Prologue and "
         "Tale, continuing both earlier courses; rv: the Reeve's Prologue and Tale, continuing all "
-        "three (default: gp)",
+        "three; ck: the Cook's Prologue and Tale, continuing all four (default: gp)",
     )
     co.add_argument("--corpus", help="the text's corpus (default: its committed file)")
     co.add_argument("--report", help="its scansion report (default: the committed report)")

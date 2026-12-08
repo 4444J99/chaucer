@@ -756,3 +756,96 @@ def test_rv_glosses_need_a_printed_citation(rv: dict) -> None:
             if g is None or not g.source:
                 assert w["gloss"] is None and w["status"] == glossary_mod.UNVERIFIED, w["form"]
     assert rv["totals"]["glossed_forms"] <= sum(1 for g in seed.values() if g.source)
+
+
+# ---------------------------------------------------------------------------
+# The Cook's Prologue and Tale, completing Fragment I (A 4325-4422)
+# ---------------------------------------------------------------------------
+
+CK = course_mod.TEXTS["ck"]
+CK_CORPUS = ROOT / CK.corpus
+CK_COMMITTED = ROOT / CK.output
+
+
+@pytest.fixture(scope="module")
+def ck() -> dict:
+    return course_mod.build(text="ck", root=ROOT)
+
+
+def test_ck_covers_every_line_and_follows_skeats_divisions(ck: dict) -> None:
+    lines = parse_corpus(CK_CORPUS.read_bytes(), CK_CORPUS.stem)
+    refs = [row["ref"] for lesson in ck["lessons"] for row in lesson["lines"]]
+    assert refs == [line.ref for line in lines]
+    assert len(refs) == len(set(refs)) == 98
+    assert ck["parts"] == [
+        {"title": "The Cook's Prologue", "start": "CkP.4325", "end": "CkP.4364"},
+        {"title": "The Cook's Tale", "start": "CkT.4365", "end": "CkT.4422"},
+    ]
+    assert "Skeat" in ck["parts_source"] and "vol. 4" in ck["parts_source"]
+    starts = {lesson["start"] for lesson in ck["lessons"]}
+    assert {"CkP.4325", "CkT.4365"} <= starts
+
+
+def test_ck_continues_all_four_earlier_courses_without_reintroducing_material(
+    course: dict, knt: dict, mil: dict, rv: dict, ck: dict
+) -> None:
+    prior_forms, prior_rules, prior_features = (
+        a | b | c | d
+        for a, b, c, d in zip(
+            course_mod.met_in(course),
+            course_mod.met_in(knt),
+            course_mod.met_in(mil),
+            course_mod.met_in(rv),
+            strict=True,
+        )
+    )
+    ck_forms, ck_rules, ck_features = course_mod.met_in(ck)
+    assert not ck_forms & prior_forms
+    assert not ck_rules & prior_rules
+    assert not ck_features & prior_features
+    assert [row["text"] for row in ck["continues"]] == ["gp", "knt", "mil", "rv"]
+    assert "the Reeve&#x27;s Prologue and Tale" in course_mod.render_index(ck)
+
+
+def test_ck_course_is_deterministic_and_matches_committed_files(ck: dict) -> None:
+    assert course_mod.render(ck) == course_mod.render(course_mod.build(text="ck", root=ROOT))
+    files = course_mod.render(ck)
+    assert sorted(path.name for path in CK_COMMITTED.iterdir()) == sorted(files)
+    for name, content in files.items():
+        assert (CK_COMMITTED / name).read_text("utf-8") == content, name
+
+
+def test_ck_committed_course_matches_a_fresh_build(ck: dict) -> None:
+    files = course_mod.render(ck)
+    assert {path.name for path in CK_COMMITTED.iterdir()} == set(files)
+    assert all((CK_COMMITTED / name).read_text("utf-8") == data for name, data in files.items())
+
+
+def test_cli_writes_ck_course(tmp_path: Path) -> None:
+    out = tmp_path / "ck"
+    assert main(["course", "--text", "ck", "-o", str(out)]) == 0
+    assert (out / "course.json").read_bytes() == (CK_COMMITTED / "course.json").read_bytes()
+
+
+def test_ck_glosses_need_a_printed_citation(ck: dict) -> None:
+    seed = glossary_mod.load_seed()
+    for lesson in ck["lessons"]:
+        for w in lesson["words"]["new"]:
+            g = seed.get(w["form"])
+            if g is None or not g.source:
+                assert w["gloss"] is None and w["status"] == glossary_mod.UNVERIFIED, w["form"]
+    assert ck["totals"]["glossed_forms"] <= sum(1 for g in seed.values() if g.source)
+
+
+def test_ck_failing_lines_match_the_committed_report_and_name_their_evidence(ck: dict) -> None:
+    report = json.loads((ROOT / CK.report).read_text("utf-8"))
+    failing = {f["ref"]: f for x in ck["lessons"] for f in x["metre"]["failing"]}
+    reported = {r["ref"] for r in report["lines"] if not r["ok"]}
+    assert set(failing) == reported
+    assert failing["CkT.4379"]["syllables"] == 9
+    assert failing["CkT.4379"]["cause"] == "irregular"
+    assert all(f["evidence"] for f in failing.values())
+    page = course_mod.render_lesson(ck, 3)
+    li = re.search(r"<li>CkT\.4379, .*?</li>", page)
+    assert li is not None
+    assert "9 syllables" in li.group(0)
