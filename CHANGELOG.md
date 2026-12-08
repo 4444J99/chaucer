@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- A third edition-linked apparatus entry (#221): GP.49, Skeat's *as hethenesse* (Hengwrt, Harleian 7334) against the Riverside *as in hethenesse*, with its page `corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html`, linked from the variants page on the site; Skeat's vol. 5 note is recorded as not consulted.
 - Fifty-nine more seed glosses are cited to Skeat's Glossarial Index (vol. 6; #209): 994 glosses now carry a printed source, 326 stay unsourced.
 - The pronunciation coverage pass (#208) enters four count-only lexicon entries (sorweful, loveres, someres, somtyme; none ends a verse line in a rhyme the vowel rules then split): the Tales' IPA coverage rises from 16,084 to 16,095 of 19,337 lines (83.18% to 83.23%), uncovered lines from 3,253 to 3,242.
 - A fifth reading course, `chaucer course --text ck` (`corpus/course/ck/`): 5 lessons through the Cook's Prologue and Tale (98 lines), completing Fragment I; the General Prologue, Knight's, Miller's and Reeve's courses count as met, so each lesson introduces only what is new, and the course index and site page list it.
