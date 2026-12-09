@@ -1310,7 +1310,7 @@ Methods, references, and what is and is not implemented: [`docs/validation-metho
 `chaucer variants` prints the variant readings recorded in `src/chaucer/data/variants.json`
 (schema `chaucer.variants/1`): for 39 variation units in 36 General Prologue lines, the reading of
 each manuscript as Skeat's textual footnote reports it (sigla `E`, `Hn` (alias `Hg`), `Cm`, `Cp`,
-`Pt`, `Ln`, `Hl`, and Skeat's group `rest`), what Skeat and the Riverside print, whether Skeat
+`Pt`, `Ln`, `Hl`, and Skeat's group `rest`), what Skeat prints (and, for the first 32 units, what the Riverside prints), whether Skeat
 emends, a verbatim quote and locator for every claim, and a confidence level (35 `high`, 4
 `medium`; each level is defined in the file). Filters: `--ref`, `--witness` (siglum or alias),
 `--min-confidence`, `--editions-differ`. `--corpus FILE` fails (exit 2) if any entry's Skeat line

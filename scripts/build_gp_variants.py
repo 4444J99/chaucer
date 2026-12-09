@@ -476,6 +476,7 @@ UNITS = [
 # A second, independently checked set.  Unlike UNITS (Skeat's apparatus), these readings are
 # quoted from Furnivall's diplomatic prints of the two witnesses.  The packaged transcriptions
 # retain those lines verbatim and name the pinned scans in their headers.
+# Fields: line, lemma, E reading, Hn reading (None: Hn lacks the lemma), E line, Hn line.
 FURNIVALL_UNITS = [
     (
         822,
@@ -497,7 +498,7 @@ FURNIVALL_UNITS = [
         824,
         "alle",
         "alle",
-        "alle",
+        None,
         "And gadrede vs togidre / alle in a flok",
         "And gadred vs / togydres in a flok",
     ),
@@ -513,7 +514,7 @@ FURNIVALL_UNITS = [
         850,
         "so",
         "so",
-        "so",
+        None,
         "An whan this goode man / saugh þat it was so",
         "And whan this goode man / sawgh þat it was",
     ),
@@ -539,6 +540,12 @@ FURNIVALL = {
     "E": Path(__file__).parents[1] / "src/chaucer/data/witnesses/gp_ellesmere.tsv",
     "Hn": Path(__file__).parents[1] / "src/chaucer/data/witnesses/gp_hengwrt.tsv",
 }
+
+
+def has_phrase(line, phrase):
+    """Whether ``phrase`` stands in ``line`` as whole words (virgules ignored)."""
+    words = " ".join(line.replace("/", " ").split())
+    return re.search(rf"(?<![\w-]){re.escape(phrase)}(?![\w-])", words, re.I) is not None
 
 
 def main(argv):
@@ -635,11 +642,12 @@ def main(argv):
         assert f"{ref}\t{hn_line}" in witness_text["Hn"], (ref, "Hn", hn_line)
         slug = re.sub(r"[^a-z]+", "-", lemma.lower()).strip("-")
         readings = [R(e_reading, "E")]
-        if n == 824 and lemma == "alle":
-            readings.append(R("alle", "Hn", kind="omission"))
-        elif n == 850:
-            readings.append(R("so", "Hn", kind="omission"))
+        assert has_phrase(e_line, e_reading), (ref, "E", e_reading, e_line)
+        if hn_reading is None:
+            assert not has_phrase(hn_line, lemma), (ref, "Hn is said to omit", lemma, hn_line)
+            readings.append(R(lemma, "Hn", kind="omission"))
         else:
+            assert has_phrase(hn_line, hn_reading), (ref, "Hn", hn_reading, hn_line)
             readings.append(R(hn_reading, "Hn"))
         entries.append(
             {

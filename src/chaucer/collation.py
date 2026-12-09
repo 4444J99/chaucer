@@ -948,12 +948,24 @@ def render_html(report: dict[str, Any], css: str, reader_href: str = "gp.html") 
     # mechanical collation around them.
     from .variants import load_variants
 
+    # Only the lines this report actually renders (it may be filtered), and only entries whose
+    # evidence is the two Furnivall prints, so the notice below is true of what the page shows.
+    shown_refs = {row["ref"] for row in report["lines"] if row["units"]}
+    prints = {"furnivall-ellesmere-1868", "furnivall-hengwrt-1868"}
     cited_late = [
         entry
         for entry in load_variants().entries
-        if (match := re.match(r"GP\.(\d+)", entry.ref)) and int(match.group(1)) > 803
+        if entry.ref in shown_refs
+        and (match := re.match(r"GP\.(\d+)", entry.ref))
+        and int(match.group(1)) > 803
+        and {evidence.source_id for evidence in entry.evidence} == prints
     ]
     cited_late_refs = {entry.ref for entry in cited_late}
+    cited_notice = (
+        f'<p class="notice">The cited variants catalogue includes a second set after GP.803; '
+        f"this page shows {len(cited_late)} of its units on {len(cited_late_refs)} of its lines, "
+        "marked <b>cited set</b> below; each quotes both pinned Furnivall witness prints.</p>"
+    )
     parts = [
         "<!doctype html>",
         '<html lang="en"><head><meta charset="utf-8">',
@@ -980,10 +992,9 @@ def render_html(report: dict[str, Any], css: str, reader_href: str = "gp.html") 
         '<p class="muted">Sources: '
         + "; ".join(esc(src["print"]) for src in report["sources"])
         + ". Transcribed from the scans and proofed page by page.</p>",
-        f'<p class="notice">The cited variants catalogue now includes a second set of '
-        f"{len(cited_late)} units on {len(cited_late_refs)} lines after GP.803. They are marked "
-        "<b>cited set</b> below; each quotes both pinned Furnivall witness prints.</p>",
     ]
+    if cited_late:
+        parts.append(cited_notice)
     for row in report["lines"]:
         if not row["units"]:
             continue
