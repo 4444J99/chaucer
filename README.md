@@ -60,7 +60,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
 | Manuscript collation (Hengwrt against Ellesmere, General Prologue: both transcribed from Furnivall's 1868 prints and proofed against the scans; every substantive variant, the reading the corpus prints, and each variant's effect on scansion and rhyme; a variants view in the reader) | `chaucer.collation`, `src/chaucer/data/witnesses/`, `corpus/collation/` | implemented (General Prologue: 115 units on 108 lines) |
-| Graded reading course through the General Prologue (40 printable lessons: passage with final -e and IPA, new words with glosses, pronunciation and metrical points, self-check questions answered from the data), continued through the Knight's Tale (90 lessons) the Miller's Prologue and Tale (29 lessons; earlier material counts as met) and the Reeve's Prologue and Tale (20 lessons, answering the Miller's; all three earlier courses count as met) | `chaucer.course`, `corpus/course/`, `corpus/course/knt/`, `corpus/course/mil/`, `corpus/course/rv/` | implemented |
+| Graded reading course through the General Prologue (40 printable lessons: passage with final -e and IPA, new words with glosses, pronunciation and metrical points, self-check questions answered from the data), continued through the Knight's Tale (90 lessons) the Miller's Prologue and Tale (29 lessons; earlier material counts as met) and the Reeve's Prologue and Tale (20 lessons, answering the Miller's; all three earlier courses count as met) and the Cook's Prologue and Tale (5 lessons, completing Fragment I; all four earlier courses count as met) | `chaucer.course`, `corpus/course/`, `corpus/course/knt/`, `corpus/course/mil/`, `corpus/course/rv/`, `corpus/course/ck/` | implemented |
 | One static site (reader, reading courses, glossary, vocabulary, rhyme index, metrical profiles, pronunciation, sources and analogues, variants, tale orders, reconstructions, status page; cross-linked, offline) and its link checker | `chaucer.site` | implemented (built to `site/`, not committed) |
 | Regenerate every committed artefact in dependency order (reports, triage, report pages, practice sheets, collation, rhyme index, glossary, reader, IPA, vocabulary, metre, forms, course, orders, apparatus, ledger, reconstructions, scoreboard, status), with `--check`; worker instructions | `chaucer.regenerate`, `CLAUDE.md` | implemented (22 steps, 421 files) |
 | Release readiness (`chaucer --version`, changelog, release checklist; a read-only workflow that builds the wheel, sdist and site with its link check and uploads them as workflow artifacts, publishing nothing) | `CHANGELOG.md`, `docs/RELEASING.md`, `.github/workflows/release-bundle.yml` | implemented (0.1.0 not tagged; publishing is an owner decision) |
@@ -181,6 +181,7 @@ chaucer course                               # writes corpus/course/: graded Gen
 chaucer course --text knt                    # writes corpus/course/knt/: the Knight's Tale, continuing it
 chaucer course --text mil                    # writes corpus/course/mil/: the Miller's, continuing both
 chaucer course --text rv                     # writes corpus/course/rv/: the Reeve's, continuing all three
+chaucer course --text ck                     # writes corpus/course/ck/: the Cook's, continuing all four
 chaucer regenerate                           # every committed artefact rebuilt in order (--check: list what differs)
 chaucer build-site                           # writes site/: every page in one offline site, links checked
 chaucer check-site site                      # the link check alone, over a built site
@@ -268,6 +269,22 @@ verification*. The earlier courses' contents pages now list the Reeve's course; 
 unchanged. `tests/test_course.py` checks the Reeve's course as it checks the Miller's: every
 line in exactly one lesson, in order; nothing re-introduced from the three earlier courses;
 citation-only glosses; and the committed pages equal to a fresh build.
+
+### The course continued: the Cook's Prologue and Tale
+
+`chaucer course --text ck` writes `corpus/course/ck/` in the same form (`index.html`,
+`lesson-01.html` ... `lesson-05.html`, `course.json`). The Cook's Tale follows the Reeve's in every
+recorded tale order and ends Fragment I, so the course continues all four earlier ones: whatever
+the General Prologue, Knight's, Miller's and Reeve's courses introduce counts as met, and a Cook's
+lesson introduces only what is new after them. The 98 lines (CkP.4325-CkT.4422) follow Skeat's two
+divisions, the Prologue (CkP.4325-4364) and the Tale (CkT.4365-4422; Skeat leaves it unfinished
+and the Tale of Gamelyn is not included), cut at closes of rhyme pairs into passages of at most 30
+lines. Glosses are the seed glossary's, shown only where it cites a printed source; other forms
+are marked *needs verification*. The earlier courses' contents pages now list the Cook's course;
+their lessons are unchanged. `tests/test_course.py` checks it as it checks the Reeve's: every line
+in exactly one lesson, in order; nothing re-introduced from the four earlier courses;
+citation-only glosses; each failing line's verdict and evidence equal to the committed report; and
+the committed pages equal to a fresh build.
 
 ### One static site
 
@@ -2296,6 +2313,25 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-08 the Cook's course (#220) was added: `chaucer course --text ck` writes
+`corpus/course/ck/`, 5 lessons over the Cook's Prologue and Tale's 98 lines, continuing the General
+Prologue, Knight's, Miller's and Reeve's courses and completing Fragment I; the artefact step in
+`chaucer.regenerate` and the CLAUDE.md table row cover it. Nothing in it is new scholarship: the
+glosses are the seed glossary's cited ones and the IPA, verdicts and causes come from the existing
+rules and committed report. Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
+
+On 2026-12-09 the glossary citation pass (#225) went through the 326 unsourced seed glosses again against
+the full pinned Skeat vol. 6 (SHA-256 5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773)
+and cited 61 more (1,055 cited, 265 unsourced), each only where the printed entry (read on its line) states
+every sense of the gloss; where the form itself is not the headword the citation names the entry that lists it
+(`ageyn` under Again, `brighte` and `bright` under Bright). Entries that print only a part of speech and a
+reference, a cross-reference or a different sense (manner "kind", gentil "noble", song "sang", hende "hand")
+stay in `glossary_unsettled.tsv`; the 61 forms left it. The seed's part-of-speech label is still the compiler's.
+`chaucer regenerate` rebuilt the glossary artefacts and `docs/STATUS.md`; `scripts/check_printed_sources.py --write`
+rebuilt the excerpt (the other pinned volumes were not downloaded in this run, so the full script's check of
+them was not run). Ran `ruff check .`, `ruff format --check .` and `PYTHONPATH=src python3 -m pytest -q`.
 
 On 2026-12-07 the glossary citation pass (#209) checked the 385 unsourced seed glosses again against
 the full pinned Skeat vol. 6 (SHA-256 5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773)

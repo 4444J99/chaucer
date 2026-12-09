@@ -32,8 +32,9 @@ Everything is computed from the corpus file, the seed glossary, the lexicon, the
 rules, the rhyme pairing and the committed scansion report; the output has no timestamps, so the
 same input gives the same bytes. :func:`write` writes ``index.html``, one printable page per
 lesson and ``course.json``: the General Prologue course in ``corpus/course/``, the Knight's Tale
-course in ``corpus/course/knt/``, the Miller's course in ``corpus/course/mil/`` and the Reeve's,
-which answers the Miller's and continues all three, in ``corpus/course/rv/``.
+course in ``corpus/course/knt/``, the Miller's course in ``corpus/course/mil/``, the Reeve's,
+which answers the Miller's and continues all three, in ``corpus/course/rv/``, and the Cook's,
+which completes Fragment I and continues all four, in ``corpus/course/ck/``.
 """
 
 from __future__ import annotations
@@ -206,6 +207,23 @@ TEXTS: dict[str, CourseText] = {
             "A 3921-4324 (Project Gutenberg #22120, 22120-8.txt)"
         ),
         after=("gp", "knt", "mil"),
+    ),
+    "ck": CourseText(
+        id="ck",
+        name="the Cook's Prologue and Tale",
+        short="Ck",
+        corpus="corpus/chaucer_ck_skeat.txt",
+        report="corpus/chaucer_ck_skeat.report.json",
+        output="corpus/course/ck",
+        reader="../../reader/ck.html",
+        parts=(("CkP.4325", "The Cook's Prologue"), ("CkT.4365", "The Cook's Tale")),
+        parts_source=(
+            "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, 2nd ed., "
+            "1900: The Prologe of the Cokes Tale, A 4325-4364, and The Cokes Tale, "
+            "A 4365-4422, which Skeat leaves unfinished (Project Gutenberg #22120, "
+            "22120-8.txt)"
+        ),
+        after=("gp", "knt", "mil", "rv"),
     ),
 }
 

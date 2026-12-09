@@ -256,15 +256,16 @@ def steps(root: Path | str = ".") -> list[Step]:
             ("tests/test_troilus_short.py::test_committed_forms_files_match_a_fresh_build",),
         ),
         Step(
-            "Reading courses (General Prologue; Knight's Tale; Miller's and Reeve's Prologues "
-            "and Tales)",
+            "Reading courses (General Prologue; Knight's Tale; Miller's, Reeve's and Cook's "
+            "Prologues and Tales)",
             "chaucer course; chaucer course --text knt; chaucer course --text mil; "
-            "chaucer course --text rv",
+            "chaucer course --text rv; chaucer course --text ck",
             (
                 ("course",),
                 ("course", "--text", "knt"),
                 ("course", "--text", "mil"),
                 ("course", "--text", "rv"),
+                ("course", "--text", "ck"),
             ),
             ("corpus/course/",),
             (
@@ -272,6 +273,7 @@ def steps(root: Path | str = ".") -> list[Step]:
                 "tests/test_course.py::test_knt_committed_course_matches_a_fresh_build",
                 "tests/test_course.py::test_mil_committed_course_matches_a_fresh_build",
                 "tests/test_course.py::test_rv_committed_course_matches_a_fresh_build",
+                "tests/test_course.py::test_ck_committed_course_matches_a_fresh_build",
             ),
         ),
         Step(
