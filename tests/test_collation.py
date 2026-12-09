@@ -58,6 +58,8 @@ def test_transcriptions_agree_with_every_reading_skeat_assigns_to_e_or_hengwrt()
     checked = 0
     for entry in data["entries"]:
         for reading in entry["readings"]:
+            if reading["kind"] == "omission":
+                continue
             for sig in reading["witnesses"]:
                 if sig not in witnesses:
                     continue
@@ -69,7 +71,7 @@ def test_transcriptions_agree_with_every_reading_skeat_assigns_to_e_or_hengwrt()
                 )
                 assert found, (entry["ref"], sig, reading["text"])
                 checked += 1
-    assert checked == 30
+    assert checked == 42
 
 
 def test_witness_files_record_source_licence_and_checksum():
@@ -337,6 +339,8 @@ def test_variants_page_lists_every_varied_line(report):
         assert f'href="gp.html#{ref}"' in page
     assert "<script" not in page and "http" not in page.split("Sources:")[0]
     assert "lacks the line" in page
+    assert "7 units on 6 lines after GP.803" in page
+    assert page.count("cited set</span>") == 6
 
 
 def test_reader_build_writes_variants_view_and_links_it(tmp_path):

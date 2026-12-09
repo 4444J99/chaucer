@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- Seven directly witnessed Hengwrt/Ellesmere variation units after GP.803 (#210), each quoting Furnivall's pinned 1868 diplomatic prints by Six-Text line; the reader's variants view marks the six affected lines as a cited second set.
 - A third edition-linked apparatus entry (#221): GP.49, Skeat's *as hethenesse* (Hengwrt, Harleian 7334) against the Riverside *as in hethenesse*, with its page `corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html`, linked from the variants page on the site; Skeat's vol. 5 note is recorded as not consulted.
 - Sixty-one more seed glosses are cited to Skeat's Glossarial Index (vol. 6; #225): 1,055 glosses now carry a printed source, 265 stay unsourced.
 - Fifty-nine more seed glosses are cited to Skeat's Glossarial Index (vol. 6; #209): 994 glosses now carry a printed source, 326 stay unsourced.

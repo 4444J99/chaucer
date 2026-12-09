@@ -41,7 +41,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
 | Cited language and narrative filters over a tale order (genre, verse form, teller's estate, link evidence, completeness) | `chaucer.order_filters`, `src/chaucer/data/tale_filters.json` | implemented |
 | Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (two entries: GP.60 and GP.252b/c) |
-| Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (32 General Prologue units) |
+| Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (39 General Prologue units) |
 | Passage validation (six separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
 | Stress check (word stress against the iambic line and its cited variations; corpus baseline) | `chaucer.stress` | implemented (transcriber's heuristic stress) |
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
@@ -1283,7 +1283,7 @@ Counts per cause per text (a test pins every number):
 | Squire | 176 | 74 | 60 | 35 | 0 | 0 | 0 | 7 | 496 of 672 |
 | Franklin | 328 | 150 | 90 | 79 | 0 | 0 | 0 | 9 | 624 of 952 |
 
-`variant` evidence exists only where it has been recorded: `variants.json` covers 32 General
+`variant` evidence exists only where it has been recorded: `variants.json` covers 39 General
 Prologue units, so the tales' variants show up only through Skeat's brackets.
 
 ### Edition-linked apparatus
@@ -1308,15 +1308,17 @@ Add witnesses only with a source and locator.
 Methods, references, and what is and is not implemented: [`docs/validation-methods.md`](docs/validation-methods.md).
 
 `chaucer variants` prints the variant readings recorded in `src/chaucer/data/variants.json`
-(schema `chaucer.variants/1`): for 32 variation units in 30 General Prologue lines, the reading of
+(schema `chaucer.variants/1`): for 39 variation units in 36 General Prologue lines, the reading of
 each manuscript as Skeat's textual footnote reports it (sigla `E`, `Hn` (alias `Hg`), `Cm`, `Cp`,
 `Pt`, `Ln`, `Hl`, and Skeat's group `rest`), what Skeat and the Riverside print, whether Skeat
-emends, a verbatim quote and locator for every claim, and a confidence level (28 `high`, 4
+emends, a verbatim quote and locator for every claim, and a confidence level (35 `high`, 4
 `medium`; each level is defined in the file). Filters: `--ref`, `--witness` (siglum or alias),
 `--min-confidence`, `--editions-differ`. `--corpus FILE` fails (exit 2) if any entry's Skeat line
-no longer equals the corpus line. `scripts/build_gp_variants.py` rebuilds the file from the pinned,
-checksummed sources and aborts if any quote is not found verbatim. Manuscript readings are
-Skeat's reports; no manuscript was consulted directly.
+no longer equals the corpus line. Seven units after GP.803 quote both of Furnivall's pinned 1868
+diplomatic witness prints directly by Six-Text line; the first 32 report Skeat's apparatus. No
+unverified candidate was admitted, so the data's `uncertain` list is empty.
+`scripts/build_gp_variants.py` rebuilds the file from the pinned, checksummed sources and aborts
+if any quote is not found verbatim.
 
 `chaucer validate-passage FILE` scores a Middle English verse passage (plain lines, or
 `ref<TAB>text` rows; `-` reads stdin) against a reference corpus (default
@@ -2317,6 +2319,13 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-09 the second Hengwrt/Ellesmere variants set (#210) added seven substantive units on
+six lines after GP.803. Every reading was checked in the two pinned Furnivall 1868 diplomatic
+prints recorded under `src/chaucer/data/witnesses/` and cites its Six-Text line; no unverified
+candidate was admitted (`uncertain` is empty). The reader variants page marks these cited units.
+Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-08 a third apparatus entry (#221) was added: GP.49, *as hethenesse* (Skeat, after Hengwrt and
 Harleian 7334) against *as in hethenesse* (Riverside and the remaining manuscripts), sourced to Skeat's
