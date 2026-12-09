@@ -117,7 +117,7 @@
       ]
     },
     "final_e": {
-      "count": 154,
+      "count": 155,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -219,6 +219,7 @@
         "MerT.2008",
         "MerT.2021",
         "MerT.2023",
+        "MerT.2041",
         "MerT.2044",
         "MerT.2051",
         "MerT.2067",
@@ -11356,11 +11357,33 @@
       "text": "Disporten hem and maken melodye"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Aboute' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Aboute' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Aboute",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "MerT.2041",
-      "syllables": 11,
+      "syllables": 12,
       "text": "Aboute that welle, and daunced, as men tolde."
     },
     {
@@ -17160,13 +17183,13 @@
       "total": 32
     },
     {
-      "failed": 310,
+      "failed": 311,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.7359,
-      "passed": 864,
+      "pass_rate": 0.7351,
+      "passed": 863,
       "total": 1174
     },
     {
@@ -17186,13 +17209,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 322,
-    "failed_excluding_recognised": 319,
-    "pass_rate": 0.7378,
-    "passed": 906,
+    "failed": 323,
+    "failed_excluding_recognised": 320,
+    "pass_rate": 0.737,
+    "passed": 905,
     "recognised": 3,
     "total": 1228,
-    "valid": 909,
-    "valid_rate": 0.7402
+    "valid": 908,
+    "valid_rate": 0.7394
   }
 }

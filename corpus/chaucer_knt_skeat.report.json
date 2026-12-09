@@ -10,7 +10,7 @@
       ]
     },
     "elision": {
-      "count": 173,
+      "count": 174,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -64,6 +64,7 @@
         "KnT.1472",
         "KnT.1485",
         "KnT.1494",
+        "KnT.1503",
         "KnT.1508",
         "KnT.1514",
         "KnT.1524",
@@ -1932,7 +1933,8 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'alle' unsounded"
+          "leave the final -e of 'alle' unsounded",
+          "syncopate an unstressed syllable of 'feeldes'"
         ],
         "recognised": false,
         "repairs": [
@@ -1943,16 +1945,24 @@
             "kind": "unsound_final_e",
             "word": "alle",
             "word_index": 1
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'feeldes'",
+            "kind": "syncope",
+            "word": "feeldes",
+            "word_index": 3
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "KnT.977",
-      "syllables": 11,
+      "syllables": 12,
       "text": "That alle the feeldes gliteren up and doun;"
     },
     {
@@ -8664,11 +8674,31 @@
       "text": "He on a courser, sterting as the fyr,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'riden'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'riden'",
+            "kind": "syncope",
+            "word": "riden",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "12 syllables; pentameter needs 10 or feminine 11"
+      ],
       "ref": "KnT.1503",
-      "syllables": 11,
+      "syllables": 12,
       "text": "Is riden in-to the feeldes, him to pleye,"
     },
     {
@@ -29021,13 +29051,13 @@
   ],
   "parts": [
     {
-      "failed": 496,
+      "failed": 497,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7796,
-      "passed": 1754,
+      "pass_rate": 0.7791,
+      "passed": 1753,
       "total": 2250
     }
   ],
@@ -29037,13 +29067,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 496,
-    "failed_excluding_recognised": 491,
-    "pass_rate": 0.7796,
-    "passed": 1754,
+    "failed": 497,
+    "failed_excluding_recognised": 492,
+    "pass_rate": 0.7791,
+    "passed": 1753,
     "recognised": 5,
     "total": 2250,
-    "valid": 1759,
-    "valid_rate": 0.7818
+    "valid": 1758,
+    "valid_rate": 0.7813
   }
 }

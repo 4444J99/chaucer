@@ -686,7 +686,7 @@ Introduction § 21); reversing `nose` breaks GP.123, GP.152 (Skeat's § 21 examp
 PardT.553; reversing `hope` breaks 11, among them GP.88 (Skeat's § 21 example), and mends only
 Thop.2010. The rhymes speak for the line end, where Chaucer sounds these -e's; the entries record
 the clipping Skeat describes in medial position, before a consonant. A single global entry cannot
-carry both, as with the context-dependent readings listed under triage. The other thirteen
+carry both, as with the context-dependent readings listed under triage. The other ten
 entries (`aprille`, `aurelie`, `gonne`, `iuste`, `lovede`, `nere`, `othere`, `statue`, `thise`,
 `touchinge`, `welcome`, `yeve`, `yonge`) never stand in rhyme in these texts, and twenty-eight
 entries (`every`, `loved`, `lordinges`, `beautee`, `iupiter`, `stories`, `sovereyn`, `warisshed`,
@@ -2313,6 +2313,17 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-09 the Man of Law's and Wife of Bath's lexicon pass (#219) entered ten count-only
+lexicon entries (shulde, fifthe, hise, none, are, yeveth, endeth, spareth, filled, eldres). Each was chosen from the per-text triage after a counterfactual run over every
+verse line of all 27 committed texts: it mends at least one line and breaks none, and the form does not
+end a verse line, so the rhyme pronunciation is untouched. Together they mend 29 lines (Man of Law's
+871 to 877 of 1,190, Wife of Bath's 881 to 890 of 1,264). Skeat's notes were not checked for these forms;
+the entries rest on the printed lines alone, and the IPA readings are the rules' transcription with the
+clipped vowel dropped, not checked against a pronouncing source. The high-ranked forms (have, seye, alle,
+dame, ioye, never, many, hadde, wolde, housbonde, custance, constable) were not entered: each breaks a line
+elsewhere, ends a verse line or has a varying count. Ran `chaucer regenerate`, `ruff check .`,
+`ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-08 the Cook's course (#220) was added: `chaucer course --text ck` writes
 `corpus/course/ck/`, 5 lessons over the Cook's Prologue and Tale's 98 lines, continuing the General

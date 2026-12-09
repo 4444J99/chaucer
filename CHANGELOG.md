@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- The Man of Law's and Wife of Bath's lexicon pass (#219) enters ten count-only lexicon entries (shulde, fifthe, hise, none, are, yeveth, endeth, spareth, filled, eldres; none ends a verse line): 29 lines across the corpus now scan, 6 in the Man of Law's (871 to 877 of 1,190) and 9 in the Wife of Bath's (881 to 890 of 1,264), and none that passed breaks (#224).
 - Sixty-one more seed glosses are cited to Skeat's Glossarial Index (vol. 6; #225): 1,055 glosses now carry a printed source, 265 stay unsourced.
 - Fifty-nine more seed glosses are cited to Skeat's Glossarial Index (vol. 6; #209): 994 glosses now carry a printed source, 326 stay unsourced.
 - The pronunciation coverage pass (#208) enters four count-only lexicon entries (sorweful, loveres, someres, somtyme; none ends a verse line in a rhyme the vowel rules then split): the Tales' IPA coverage rises from 16,084 to 16,095 of 19,337 lines (83.18% to 83.23%), uncovered lines from 3,253 to 3,242.

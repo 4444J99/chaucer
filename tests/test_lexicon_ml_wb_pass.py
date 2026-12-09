@@ -31,10 +31,7 @@ ENTRIES = {
     "endeth": (1, False),
     "spareth": (1, False),
     "filled": (1, False),
-    "daunced": (1, False),
     "eldres": (1, False),
-    "feeldes": (1, False),
-    "chambres": (1, False),
 }
 
 LEFT_OUT = (
@@ -63,7 +60,7 @@ def _verse_lines():
     return lines
 
 
-FIXED_TOTAL, FIXED_ML, FIXED_WB = 29, 6, 9
+FIXED_TOTAL, FIXED_ML, FIXED_WB = 22, 6, 6
 LINES = _verse_lines()
 BY_WORD: dict[str, list] = {}
 for _ln in LINES:
@@ -123,7 +120,7 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 @pytest.mark.parametrize(
     ("stem", "passed", "total"),
-    [("ml", 877, 1190), ("wb", 890, 1264)],
+    [("ml", 877, 1190), ("wb", 887, 1264)],
 )
 def test_reports_count_the_pass(stem, passed, total):
     path = CORPUS / f"chaucer_{stem}_skeat.report.json"

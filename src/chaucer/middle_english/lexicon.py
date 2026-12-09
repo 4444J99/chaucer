@@ -447,10 +447,7 @@ DEFAULT_LEXICON: Lexicon = {
     "endeth": LexEntry(ipa="ˈɛndθ", core=1, final_e=False),
     "spareth": LexEntry(ipa="ˈspaːrθ", core=1, final_e=False),
     "filled": LexEntry(ipa="ˈfɪld", core=1, final_e=False),
-    "daunced": LexEntry(ipa="ˈdaunst", core=1, final_e=False),
     "eldres": LexEntry(ipa="ˈɛldrs", core=1, final_e=False),
-    "feeldes": LexEntry(ipa="ˈfeːlds", core=1, final_e=False),
-    "chambres": LexEntry(ipa="ˈtʃambrs", core=1, final_e=False),
     # Second Nun's and Squire's lexicon pass (#206). Each entry below sets the syllable count
     # (``core`` and ``final_e``) of a form Skeat prints in the Second Nun's Prologue or Tale or in
     # the Squire's Prologue or Tale whose vowel pair the rules split, or whose I-for-J spelling

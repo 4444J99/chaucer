@@ -71,7 +71,7 @@
       ]
     },
     "final_e": {
-      "count": 108,
+      "count": 109,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -102,6 +102,7 @@
         "ClT.215",
         "ClT.227",
         "ClT.233",
+        "ClT.263",
         "ClT.264",
         "ClT.278",
         "ClT.290",
@@ -3941,14 +3942,36 @@
       "text": "And al the paleys put was in array,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Bothe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Bothe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Bothe",
+            "word_index": 0
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.263",
       "stanza": 30,
       "stanza_line": 4,
-      "syllables": 10,
+      "syllables": 11,
       "text": "Bothe halle and chambres, ech in his degree;"
     },
     {
@@ -14125,13 +14148,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "masculine",
+      "kind": "feminine",
       "ok": true,
       "reasons": [],
       "ref": "ClT.961",
       "stanza": 130,
       "stanza_line": 2,
-      "syllables": 10,
+      "syllables": 11,
       "text": "The chambres for tarraye in ordinaunce"
     },
     {
@@ -17707,13 +17730,13 @@
       "total": 56
     },
     {
-      "failed": 188,
+      "failed": 189,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8321,
-      "passed": 932,
+      "pass_rate": 0.8313,
+      "passed": 931,
       "stanzas": 160,
       "stanzas_all_pass": 41,
       "total": 1120
@@ -17737,13 +17760,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 199,
-    "failed_excluding_recognised": 198,
-    "pass_rate": 0.8358,
-    "passed": 1013,
+    "failed": 200,
+    "failed_excluding_recognised": 199,
+    "pass_rate": 0.835,
+    "passed": 1012,
     "recognised": 1,
     "total": 1212,
-    "valid": 1014,
-    "valid_rate": 0.8366
+    "valid": 1013,
+    "valid_rate": 0.8358
   }
 }

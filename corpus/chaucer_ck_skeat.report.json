@@ -21,7 +21,7 @@
       ]
     },
     "final_e": {
-      "count": 10,
+      "count": 11,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -33,6 +33,7 @@
         "CkP.4358",
         "CkP.4360",
         "CkT.4375",
+        "CkT.4380",
         "CkT.4405",
         "CkT.4410"
       ]
@@ -904,11 +905,33 @@
       "text": "Til that he hadde al the sighte y-seyn,"
     },
     {
-      "kind": "masculine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'wolde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'wolde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "wolde",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "CkT.4380",
-      "syllables": 10,
+      "syllables": 11,
       "text": "And daunced wel, he wolde nat come ageyn."
     },
     {
@@ -1342,13 +1365,13 @@
       "total": 40
     },
     {
-      "failed": 9,
+      "failed": 10,
       "first": "CkT.4365",
       "form": "heroic_couplet",
       "last": "CkT.4422",
       "part": "CkT",
-      "pass_rate": 0.8448,
-      "passed": 49,
+      "pass_rate": 0.8276,
+      "passed": 48,
       "total": 58
     }
   ],
@@ -1358,13 +1381,13 @@
     "sha256": "a39164459459723cd77cffdab903e05a7dc3bb4db2e7d9970df5af145fa19062"
   },
   "summary": {
-    "failed": 22,
-    "failed_excluding_recognised": 22,
-    "pass_rate": 0.7755,
-    "passed": 76,
+    "failed": 23,
+    "failed_excluding_recognised": 23,
+    "pass_rate": 0.7653,
+    "passed": 75,
     "recognised": 0,
     "total": 98,
-    "valid": 76,
-    "valid_rate": 0.7755
+    "valid": 75,
+    "valid_rate": 0.7653
   }
 }

@@ -2274,23 +2274,21 @@
         "text": "To lete in man and beest on every syde;"
       },
       {
-        "kind": null,
-        "ok": false,
-        "reasons": [
-          "9 syllables; pentameter needs 10 or feminine 11"
-        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
         "ref": "MR.127",
         "stress": {
           "aligned": true,
-          "allowance": "headless",
+          "allowance": "iambic",
           "conflicts": [],
-          "detail": "headless",
+          "detail": "iambic",
           "feminine": false,
           "ok": true,
-          "pattern": "....../x.",
-          "syllables": 9
+          "pattern": "./x..../x.",
+          "syllables": 10
         },
-        "syllables": 9,
+        "syllables": 10,
         "text": "And chambres in it made he, many oon,"
       },
       {
@@ -3705,8 +3703,8 @@
       "aligned": 204,
       "allowances": {
         "broken_backed": 0,
-        "headless": 1,
-        "iambic": 191,
+        "headless": 0,
+        "iambic": 192,
         "initial_inversion": 12
       },
       "feminine": 112,
@@ -3716,9 +3714,9 @@
       "unaligned": 0
     },
     "summary": {
-      "failed": 1,
-      "pass_rate": 0.9951,
-      "passed": 203,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 204,
       "total": 204
     },
     "teller": "Carpenter"
@@ -3767,12 +3765,12 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.7641
+          "pass_rate": 0.7637
         },
         "id": "metre",
         "measured": {
           "lines": 204,
-          "passed": 203,
+          "passed": 204,
           "per_line": [
             {
               "kind": "feminine",
@@ -4657,13 +4655,11 @@
               "syllables": 11
             },
             {
-              "kind": null,
-              "ok": false,
-              "reasons": [
-                "9 syllables; pentameter needs 10 or feminine 11"
-              ],
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
               "ref": "MR.127",
-              "syllables": 9
+              "syllables": 10
             },
             {
               "kind": "masculine",
@@ -5206,7 +5202,7 @@
             }
           ]
         },
-        "score": 0.9951,
+        "score": 1.0,
         "score_definition": "share of lines the validator accepts (10 syllables, or 11 with a feminine end)",
         "title": "Metre (final -e scansion validator)"
       },
@@ -7418,9 +7414,9 @@
         "cannot_show": "It is a coarse shape statistic: short passages give noisy distributions, it shares every limit of the validator's syllable count, and a passage can match the distribution with no other resemblance to the corpus.",
         "corpus_baseline": {
           "syllables": {
-            "10": 0.3425,
-            "11": 0.5062,
-            "12": 0.1174,
+            "10": 0.3421,
+            "11": 0.5064,
+            "12": 0.1177,
             "13": 0.0128,
             "14": 0.0009,
             "15": 0.0002,
@@ -7437,14 +7433,13 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.4461,
-            "11": 0.549,
-            "9": 0.0049
+            "10": 0.451,
+            "11": 0.549
           },
-          "total_variation_distance": 0.1464,
+          "total_variation_distance": 0.1516,
           "words_per_line_mean": 8.7451
         },
-        "score": 0.8536,
+        "score": 0.8484,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -7452,16 +7447,16 @@
         "can_show": "Whether each line's lexical stresses (the transcriber's: lexicon, then unstressed prefix, then Romance ending, else initial; monosyllables free) can sit on the beats of an allowed template with no stressed syllable on an off-beat and no schwa or stress-adjacent syllable on a beat, and which allowance (iambic, initial inversion, headless, broken-backed; Davis in the Riverside Chaucer, ten Brink) it needs.",
         "cannot_show": "The transcriber's stress is a heuristic: it misses unmarked prefixes (bigan) and stresses Romance words one way where Chaucer uses both (honour, vertu). Free monosyllables make the check permissive, and lines the validator counts outside 9 to 11 syllables are unaligned and not scored. About a third of Chaucer's own aligned lines do not fit (see corpus_baseline), so a misfit is not evidence of a bad line and a fit is not evidence of a good one.",
         "corpus_baseline": {
-          "aligned": 14904,
+          "aligned": 14899,
           "allowances": {
             "broken_backed": 29,
             "headless": 71,
-            "iambic": 8862,
-            "initial_inversion": 673
+            "iambic": 8863,
+            "initial_inversion": 672
           },
-          "feminine": 5463,
+          "feminine": 5465,
           "fit": 9635,
-          "fit_rate": 0.6465,
+          "fit_rate": 0.6467,
           "lines": 17190
         },
         "id": "stress",
@@ -7469,8 +7464,8 @@
           "aligned": 204,
           "allowances": {
             "broken_backed": 0,
-            "headless": 1,
-            "iambic": 191,
+            "headless": 0,
+            "iambic": 192,
             "initial_inversion": 12
           },
           "feminine": 112,
@@ -8866,14 +8861,14 @@
             },
             {
               "aligned": true,
-              "allowance": "headless",
+              "allowance": "iambic",
               "conflicts": [],
-              "detail": "headless",
+              "detail": "iambic",
               "feminine": false,
               "ok": true,
-              "pattern": "....../x.",
+              "pattern": "./x..../x.",
               "ref": "MR.127",
-              "syllables": 9
+              "syllables": 10
             },
             {
               "aligned": true,

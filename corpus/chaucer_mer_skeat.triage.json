@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 322,
-    "passed": 906,
+    "failed": 323,
+    "passed": 905,
     "total": 1228
   },
   "candidates": [
@@ -242,6 +242,20 @@
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
+        "MerT.1549",
+        "MerT.1560",
+        "MerT.1770",
+        "MerT.2041"
+      ],
+      "gain": 3,
+      "in_failing_lines": 6,
+      "variant": "syncope",
+      "word": "aboute"
+    },
+    {
+      "broken": 1,
+      "fixed": 4,
+      "fixed_refs": [
         "MerT.1276",
         "MerT.1384",
         "MerT.2138",
@@ -469,6 +483,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "MerT.1770",
+        "MerT.2041"
+      ],
+      "gain": 2,
+      "in_failing_lines": 6,
+      "variant": "no_final_e",
+      "word": "aboute"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "MerT.1970",
         "MerT.2407"
       ],
@@ -520,19 +546,6 @@
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
-        "MerT.1549",
-        "MerT.1560",
-        "MerT.1770"
-      ],
-      "gain": 2,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "aboute"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
         "MerP.1239",
         "MerT.1511",
         "MerT.1539"
@@ -541,22 +554,9 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "coude"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
-        "MerT.1298",
-        "MerT.2281",
-        "MerT.2285"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "trewe"
     }
   ],
-  "candidates_considered": 655,
+  "candidates_considered": 658,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mer_skeat.txt"
