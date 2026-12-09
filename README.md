@@ -1295,9 +1295,12 @@ black-letter editions and Tyrwhitt carry them; the Six-Text edition prints them 
 report is Skeat's wording from the *Notes* volume, with a locator (the one inference is marked); no manuscript image or later
 edition has been collated, and the entry says so. `--corpus corpus/chaucer_gp_skeat.txt` fails if a
 disputed line is missing or reads differently. A second entry records Skeat's *aryve* and the
-Riverside *armee* at GP.60, with Skeat's manuscript reports and each edition's line. The committed
-pages are `corpus/chaucer_apparatus_gp252.html` and
-`corpus/chaucer_apparatus_gp-60-aryve-armee.html`; a test verifies both against fresh renders.
+Riverside *armee* at GP.60, with Skeat's manuscript reports and each edition's line. A third records
+Skeat's *as hethenesse* (Hengwrt and Harleian 7334) against the Riverside *as in hethenesse* (the
+rest) at GP.49, from Skeat's footnote; his vol. 5 note to A. 49 is not consulted and the entry says
+so. The committed pages are `corpus/chaucer_apparatus_gp252.html`,
+`corpus/chaucer_apparatus_gp-60-aryve-armee.html` and
+`corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html`; a test verifies all three against fresh renders.
 Add witnesses only with a source and locator.
 
 ### Variant readings and passage validation
@@ -2162,6 +2165,7 @@ entry per text, with the pass totals of its report.
 | `chaucer_pars_skeat.practice.html` | `practice-sheet` for ParsP.1–ParsP.12 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `chaucer_apparatus_gp-60-aryve-armee.html` | Apparatus page for the disputed *aryve* / *armee* reading at GP.60 |
+| `chaucer_apparatus_gp-49-as-in-hethenesse.html` | Apparatus page for the disputed *as* / *as in* hethenesse reading at GP.49 |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
 | `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt`, `kaluza-1890.txt`, `paris-1875.txt`, `skeat-1900-vol1.txt`, `furnivall-1887-oa.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
 | `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
@@ -2313,6 +2317,14 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-08 a third apparatus entry (#221) was added: GP.49, *as hethenesse* (Skeat, after Hengwrt and
+Harleian 7334) against *as in hethenesse* (Riverside and the remaining manuscripts), sourced to Skeat's
+textual footnote to A 49 (already quoted in `variants.json`) and the Riverside line as read on
+Harvard's site; Skeat's vol. 5 note to A. 49, manuscript images and the printed Riverside were not
+consulted and the entry's `verification` says so. A test cross-checks it against the variants unit.
+Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-08 the Cook's course (#220) was added: `chaucer course --text ck` writes
 `corpus/course/ck/`, 5 lessons over the Cook's Prologue and Tale's 98 lines, continuing the General

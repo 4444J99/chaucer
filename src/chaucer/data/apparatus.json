@@ -16,6 +16,14 @@
     {
       "id": "riverside-1987-via-harvard",
       "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue, line 60. Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which identifies its Middle English text as from The Riverside Chaucer; Internet Archive capture 20241231204147, retrieved 2026-12-01. Not collated against the printed volume."
+    },
+    {
+      "id": "skeat-1900-text-a49",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900, text and textual footnote to A 49 (Project Gutenberg #22120, GITenberg commit 1e7f4c2ef672531d0676159202f2f9e2520e174c, file 22120-8.txt; the footnote reads '49. Hn. Hl. as; _rest_ as in.')."
+    },
+    {
+      "id": "riverside-1987-via-harvard-a49",
+      "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue, line 49. Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which identifies its Middle English text as from The Riverside Chaucer; Internet Archive capture 20241231204147. Not collated against the printed volume."
     }
   ],
   "entries": [
@@ -219,6 +227,90 @@
       },
       "gloss": "Skeat's note glosses 'aryve' as 'arrival or disembarkation of troops'. No gloss for Riverside's 'armee' is inferred here.",
       "verification": "The two edition lines agree with the edition evidence recorded in variants.json and Skeat's line agrees verbatim with the committed corpus. Skeat's manuscript readings and explanation were checked in the cited Text and Notes volumes. Riverside was checked through the cited archived Harvard transcription, not against the printed volume; no manuscript image or facsimile was consulted."
+    },
+    {
+      "id": "gp-49-as-in-hethenesse",
+      "title": "'as hethenesse' or 'as in hethenesse' (GP.49)",
+      "corpus_id": "chaucer-gp-skeat",
+      "context_refs": [
+        "GP.48",
+        "GP.50"
+      ],
+      "disputed_lines": [
+        {
+          "ref": "GP.49",
+          "text": "As wel in Cristendom as hethenesse,"
+        }
+      ],
+      "question": "At GP.49, should the Knight's service be described 'as wel in Cristendom as hethenesse' (Hengwrt and Harleian) or 'as wel in Cristendom as in hethenesse' (the other manuscripts)?",
+      "witnesses": [
+        {
+          "id": "skeat-text",
+          "label": "Skeat's text (1900)",
+          "kind": "critical-edition",
+          "attests": true,
+          "reading": "as",
+          "counted_in_numbering": true,
+          "source_id": "skeat-1900-text-a49",
+          "locator": "A 49",
+          "report": "Skeat prints: 'As wel in Cristendom as hethenesse,'."
+        },
+        {
+          "id": "riverside",
+          "label": "The Riverside Chaucer (Benson, 1987)",
+          "kind": "critical-edition",
+          "attests": true,
+          "reading": "as in",
+          "counted_in_numbering": true,
+          "source_id": "riverside-1987-via-harvard-a49",
+          "locator": "Fragment I, General Prologue, l. 49",
+          "report": "Riverside prints: 'As wel in cristendom as in hethenesse,'."
+        },
+        {
+          "id": "hengwrt-harley",
+          "label": "Hengwrt MS. and Harleian MS. 7334",
+          "kind": "manuscript-group",
+          "attests": true,
+          "reading": "as",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text-a49",
+          "locator": "textual footnote to A 49",
+          "report": "Skeat's footnote reports 'Hn. Hl. as'."
+        },
+        {
+          "id": "rest-mss",
+          "label": "The remaining manuscripts collated by Skeat (not named individually)",
+          "kind": "manuscript-group",
+          "attests": true,
+          "reading": "as in",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text-a49",
+          "locator": "textual footnote to A 49",
+          "report": "Skeat's footnote reports '_rest_ as in'; it does not name each manuscript."
+        }
+      ],
+      "editorial_decisions": [
+        {
+          "editor": "Skeat (1900)",
+          "treatment": "prints 'as hethenesse', following Hengwrt and Harleian 7334",
+          "judgement": "The footnote records the readings only; Skeat gives no stated reason for the choice here, and the volume 5 note to A. 49 has not been consulted.",
+          "source_id": "skeat-1900-text-a49"
+        },
+        {
+          "editor": "Benson (1987), Riverside Chaucer",
+          "treatment": "prints 'as in hethenesse', with the remaining manuscripts",
+          "judgement": "The edition's line supplies this reading; no editorial rationale is claimed here.",
+          "source_id": "riverside-1987-via-harvard-a49"
+        }
+      ],
+      "meter": {
+        "note": "The line is copied verbatim from the Skeat-based corpus and scanned like any other row; the extra 'in' is a syllable, so its ingest result is a property of the lexicon and scansion rules, not evidence for either reading.",
+        "ingest_refs": [
+          "GP.49"
+        ]
+      },
+      "gloss": "No gloss is needed: both readings mean 'as well in Christendom as in heathen lands'; they differ only by the preposition 'in' before 'hethenesse'.",
+      "verification": "Witness reports are Skeat's footnote to A 49 (via the collated variants data) and the Riverside line as read on Harvard's site. Skeat's vol. 5 note to A. 49, individual manuscript images, and the printed Riverside volume have not been consulted; 'rest' is not resolved into named manuscripts."
     }
   ]
 }

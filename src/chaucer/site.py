@@ -93,6 +93,10 @@ COPIED_PAGES: tuple[tuple[str, str], ...] = (
         "chaucer_apparatus_gp-60-aryve-armee.html",
         "variants/apparatus_gp-60-aryve-armee.html",
     ),
+    (
+        "chaucer_apparatus_gp-49-as-in-hethenesse.html",
+        "variants/apparatus_gp-49-as-in-hethenesse.html",
+    ),
     ("missing_tales_ledger.html", "reconstructions/ledger.html"),
 )
 
@@ -533,7 +537,8 @@ def render_variants(
         "lemma, quoted from the cited sources, with a confidence level. Line references link to "
         "the line in the reader. Data: <code>src/chaucer/data/variants.json</code>; the same "
         "listing is <code>chaucer variants</code>. The disputed readings have apparatus pages "
-        'for <a href="apparatus_gp-60-aryve-armee.html">GP.60</a> and '
+        'for <a href="apparatus_gp-49-as-in-hethenesse.html">GP.49</a>, '
+        '<a href="apparatus_gp-60-aryve-armee.html">GP.60</a> and '
         '<a href="apparatus_gp252.html">GP.252b/c</a>.</p>',
         '<h2>Confidence levels</h2><dl class="entry">',
     ]
@@ -551,6 +556,11 @@ def render_variants(
             f"<dt>{_ref_link(e.ref, lines, site_path)} <em>{esc(e.lemma)}</em>]"
             f'<span class="tag">{esc(e.confidence)}</span></dt><dd>{readings}</dd>'
         )
+        if e.id == "GP.49-as-hethenesse":
+            body.append(
+                '<dd><a href="apparatus_gp-49-as-in-hethenesse.html">Editorial apparatus for '
+                "GP.49</a></dd>"
+            )
         if e.id == "GP.60-aryve":
             body.append(
                 '<dd><a href="apparatus_gp-60-aryve-armee.html">Editorial apparatus for '
