@@ -109,7 +109,7 @@
       ]
     },
     "final_e": {
-      "count": 210,
+      "count": 206,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -119,7 +119,6 @@
         "WBP.10",
         "WBP.17",
         "WBP.20",
-        "WBP.21",
         "WBP.31",
         "WBP.37",
         "WBP.44",
@@ -157,7 +156,6 @@
         "WBP.171",
         "WBP.172",
         "WBP.184",
-        "WBP.186",
         "WBP.193",
         "WBP.195",
         "WBP.208",
@@ -193,7 +191,6 @@
         "WBP.404",
         "WBP.409",
         "WBP.414",
-        "WBP.415",
         "WBP.421",
         "WBP.424",
         "WBP.427",
@@ -216,7 +213,6 @@
         "WBP.493",
         "WBP.501",
         "WBP.511",
-        "WBP.525",
         "WBP.534",
         "WBP.539",
         "WBP.540",
@@ -358,7 +354,7 @@
       ]
     },
     "lexicon": {
-      "count": 61,
+      "count": 59,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -400,7 +396,6 @@
         "WBP.699",
         "WBP.701",
         "WBP.702",
-        "WBP.728",
         "WBP.729",
         "WBP.740",
         "WBP.752",
@@ -416,7 +411,6 @@
         "WBT.1044",
         "WBT.1067",
         "WBT.1113",
-        "WBT.1154",
         "WBT.1174",
         "WBT.1181",
         "WBT.1182",
@@ -763,31 +757,11 @@
       "text": "What that he mente ther-by, I can nat seyn;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'axe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'axe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "axe",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.21",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But that I axe, why that the fifthe man"
     },
     {
@@ -3449,33 +3423,11 @@
       "text": "Seyde this Pardoner, 'as ye bigan,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'Telle' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Telle' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Telle",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.186",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Telle forth your tale, spareth for no man,"
     },
     {
@@ -6752,33 +6704,11 @@
       "text": "Winne who-so may, for al is for to selle."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'none' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'none' unsounded",
-            "kind": "unsound_final_e",
-            "word": "none",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.415",
-      "syllables": 12,
+      "syllables": 11,
       "text": "With empty hand men may none haukes lure;"
     },
     {
@@ -8123,11 +8053,11 @@
       "text": "He is now in the grave and in his cheste."
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "WBP.503",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Now of my fifthe housbond wol I telle."
     },
     {
@@ -8330,31 +8260,11 @@
       "text": "This knoweth every womman that is wys."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'fifthe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'fifthe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "fifthe",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.525",
-      "syllables": 12,
+      "syllables": 11,
       "text": "My fifthe housbonde, god his soule blesse!"
     },
     {
@@ -11304,34 +11214,11 @@
       "text": "No-thing forgat he the penaunce and wo"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Socrates': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Socrates': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Socrates",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.728",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That Socrates had with hise wyves two;"
     },
     {
@@ -16801,11 +16688,11 @@
       "text": "Crist wol, we clayme of him our gentillesse,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "WBT.1118",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Nat of our eldres for hir old richesse."
     },
     {
@@ -16925,11 +16812,11 @@
       "text": "Wol that of him we clayme our gentillesse;\""
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "WBT.1131",
-      "syllables": 11,
+      "syllables": 10,
       "text": "For of our eldres may we no-thing clayme"
     },
     {
@@ -17319,34 +17206,11 @@
       "text": "For he was boren of a gentil hous,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'vertuous': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'vertuous': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "vertuous",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.1154",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And hadde hise eldres noble and vertuous,"
     },
     {
@@ -18880,23 +18744,23 @@
   ],
   "parts": [
     {
-      "failed": 267,
+      "failed": 262,
       "first": "WBP.1",
       "form": "heroic_couplet",
       "last": "WBP.856",
       "part": "WBP",
-      "pass_rate": 0.6881,
-      "passed": 589,
+      "pass_rate": 0.6939,
+      "passed": 594,
       "total": 856
     },
     {
-      "failed": 116,
+      "failed": 115,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.7157,
-      "passed": 292,
+      "pass_rate": 0.7181,
+      "passed": 293,
       "total": 408
     }
   ],
@@ -18906,13 +18770,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 383,
-    "failed_excluding_recognised": 381,
-    "pass_rate": 0.697,
-    "passed": 881,
+    "failed": 377,
+    "failed_excluding_recognised": 375,
+    "pass_rate": 0.7017,
+    "passed": 887,
     "recognised": 2,
     "total": 1264,
-    "valid": 883,
-    "valid_rate": 0.6986
+    "valid": 889,
+    "valid_rate": 0.7033
   }
 }

@@ -121,5 +121,5 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 def test_man_of_laws_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_ml_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (871, 1190)
+    assert (summary["passed"], summary["total"]) == (877, 1190)
     assert summary["passed"] > 850

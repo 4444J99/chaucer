@@ -90,12 +90,12 @@
         "MilT.3482",
         "MilT.3485",
         "MilT.3502",
-        "MilT.3505",
         "MilT.3515",
         "MilT.3519",
         "MilT.3528",
         "MilT.3532",
         "MilT.3536",
+        "MilT.3542",
         "MilT.3544",
         "MilT.3549",
         "MilT.3550",
@@ -143,13 +143,12 @@
       "refs": []
     },
     "irregular": {
-      "count": 5,
+      "count": 4,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "MilT.3234",
         "MilT.3483",
-        "MilT.3542",
         "MilT.3709",
         "MilT.3720"
       ]
@@ -3434,8 +3433,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'kempte' unsounded",
-          "leave the final -e of 'hise' unsounded"
+          "leave the final -e of 'kempte' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -3446,24 +3444,16 @@
             "kind": "unsound_final_e",
             "word": "kempte",
             "word_index": 1
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'hise' unsounded",
-            "kind": "unsound_final_e",
-            "word": "hise",
-            "word_index": 2
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "MilT.3374",
-      "syllables": 12,
+      "syllables": 11,
       "text": "He kempte hise lokkes brode, and made him gay;"
     },
     {
@@ -5040,31 +5030,11 @@
       "text": "For it is Cristes conseil that I seye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'are' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'are' unsounded",
-            "kind": "unsound_final_e",
-            "word": "are",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3505",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And if thou telle it man, thou are forlore;"
     },
     {
@@ -5527,21 +5497,50 @@
     },
     {
       "cause": {
-        "alternatives": [],
-        "cause": "irregular",
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
         "evidence": [
-          "15 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'thilke' unsounded",
+          "leave the final -e of 'tyme' unsounded",
+          "leave the final -e of 'alle' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'thilke' unsounded",
+            "kind": "unsound_final_e",
+            "word": "thilke",
+            "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'tyme' unsounded",
+            "kind": "unsound_final_e",
+            "word": "tyme",
+            "word_index": 2
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'alle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "alle",
+            "word_index": 4
+          }
+        ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "15 syllables; pentameter needs 10 or feminine 11"
+        "14 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MilT.3542",
-      "syllables": 15,
+      "syllables": 14,
       "text": "At thilke tyme, than alle hise wetheres blake,"
     },
     {
@@ -9343,13 +9342,13 @@
       "total": 78
     },
     {
-      "failed": 134,
+      "failed": 133,
       "first": "MilT.3187",
       "form": "heroic_couplet",
       "last": "MilT.3854",
       "part": "MilT",
-      "pass_rate": 0.7994,
-      "passed": 534,
+      "pass_rate": 0.8009,
+      "passed": 535,
       "total": 668
     }
   ],
@@ -9359,13 +9358,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 149,
-    "failed_excluding_recognised": 149,
-    "pass_rate": 0.8003,
-    "passed": 597,
+    "failed": 148,
+    "failed_excluding_recognised": 148,
+    "pass_rate": 0.8016,
+    "passed": 598,
     "recognised": 0,
     "total": 746,
-    "valid": 597,
-    "valid_rate": 0.8003
+    "valid": 598,
+    "valid_rate": 0.8016
   }
 }

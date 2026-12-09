@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 383,
-    "passed": 881,
+    "failed": 377,
+    "passed": 887,
     "total": 1264
   },
   "candidates": [
@@ -36,8 +36,8 @@
       "word": "seye"
     },
     {
-      "broken": 2,
-      "fixed": 13,
+      "broken": 3,
+      "fixed": 12,
       "fixed_refs": [
         "WBP.212",
         "WBP.404",
@@ -45,8 +45,8 @@
         "WBP.451",
         "WBP.462"
       ],
-      "gain": 11,
-      "in_failing_lines": 23,
+      "gain": 9,
+      "in_failing_lines": 22,
       "variant": "no_final_e",
       "word": "hadde"
     },
@@ -111,21 +111,6 @@
       "word": "housbondes"
     },
     {
-      "broken": 0,
-      "fixed": 6,
-      "fixed_refs": [
-        "WBP.452",
-        "WBP.453",
-        "WBP.480",
-        "WBP.525",
-        "WBP.534"
-      ],
-      "gain": 6,
-      "in_failing_lines": 6,
-      "variant": "syncope",
-      "word": "housbonde"
-    },
-    {
       "broken": 2,
       "fixed": 7,
       "fixed_refs": [
@@ -139,6 +124,21 @@
       "in_failing_lines": 10,
       "variant": "no_final_e",
       "word": "seyde"
+    },
+    {
+      "broken": 0,
+      "fixed": 5,
+      "fixed_refs": [
+        "WBP.452",
+        "WBP.453",
+        "WBP.480",
+        "WBP.534",
+        "WBP.745"
+      ],
+      "gain": 5,
+      "in_failing_lines": 5,
+      "variant": "syncope",
+      "word": "housbonde"
     },
     {
       "broken": 0,
@@ -182,20 +182,6 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "somme"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "WBP.453",
-        "WBP.525",
-        "WBP.534",
-        "WBP.745"
-      ],
-      "gain": 4,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "housbonde"
     },
     {
       "broken": 0,
@@ -266,6 +252,19 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "alle"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "WBP.453",
+        "WBP.534",
+        "WBP.745"
+      ],
+      "gain": 3,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "housbonde"
     },
     {
       "broken": 0,
@@ -384,18 +383,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "parfit"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "WBP.186",
-        "WBP.734"
-      ],
-      "gain": 2,
-      "in_failing_lines": 12,
-      "variant": "no_final_e",
-      "word": "tale"
     },
     {
       "broken": 2,
@@ -535,19 +522,32 @@
       "word": "sire"
     },
     {
-      "broken": 0,
-      "fixed": 2,
+      "broken": 1,
+      "fixed": 3,
       "fixed_refs": [
-        "WBP.501",
-        "WBP.525"
+        "WBP.204",
+        "WBP.212",
+        "WBP.400"
       ],
       "gain": 2,
       "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "soule"
+      "variant": "syncope",
+      "word": "yeven"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "WBP.169",
+        "WBP.409"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "abyde"
     }
   ],
-  "candidates_considered": 763,
+  "candidates_considered": 752,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_wb_skeat.txt"

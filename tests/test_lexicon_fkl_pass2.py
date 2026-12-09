@@ -115,4 +115,4 @@ def test_all_entries_together_break_nothing(monkeypatch):
 def test_franklin_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_fkl_skeat.report.json").read_text("utf-8"))["summary"]
     assert summary["total"] == 952
-    assert summary["passed"] == 659
+    assert summary["passed"] == 660

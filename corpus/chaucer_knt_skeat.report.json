@@ -10,7 +10,7 @@
       ]
     },
     "elision": {
-      "count": 175,
+      "count": 174,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -42,7 +42,6 @@
         "KnT.1207",
         "KnT.1217",
         "KnT.1237",
-        "KnT.1253",
         "KnT.1261",
         "KnT.1268",
         "KnT.1323",
@@ -192,7 +191,7 @@
       ]
     },
     "final_e": {
-      "count": 209,
+      "count": 208,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -328,7 +327,6 @@
         "KnT.2306",
         "KnT.2325",
         "KnT.2327",
-        "KnT.2328",
         "KnT.2329",
         "KnT.2338",
         "KnT.2359",
@@ -5521,31 +5519,11 @@
       "text": "Of purveyaunce of God, or of fortune,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'many' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "many",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1253",
-      "syllables": 12,
+      "syllables": 11,
       "text": "That yeveth hem ful ofte in many a gyse"
     },
     {
@@ -13436,13 +13414,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
+        "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'fortune' unsounded",
-          "syncopate an unstressed syllable of 'yeveth'"
+          "leave the final -e of 'fortune' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -13453,24 +13428,16 @@
             "kind": "unsound_final_e",
             "word": "fortune",
             "word_index": 3
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'yeveth'",
-            "kind": "syncope",
-            "word": "yeveth",
-            "word_index": 4
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "KnT.1861",
-      "syllables": 13,
+      "syllables": 12,
       "text": "To whom that fortune yeveth so fair a grace."
     },
     {
@@ -19497,33 +19464,11 @@
       "text": "The bittre teres that on my chekes falle."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'are' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'are' unsounded",
-            "kind": "unsound_final_e",
-            "word": "are",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2328",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Sin thou are mayde, and keper of us alle,"
     },
     {
@@ -29066,11 +29011,11 @@
       "text": "Of Ielousye, or any other tene."
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "KnT.3107",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Thus endeth Palamon and Emelye;"
     },
     {
@@ -29106,13 +29051,13 @@
   ],
   "parts": [
     {
-      "failed": 499,
+      "failed": 497,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7782,
-      "passed": 1751,
+      "pass_rate": 0.7791,
+      "passed": 1753,
       "total": 2250
     }
   ],
@@ -29122,13 +29067,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 499,
-    "failed_excluding_recognised": 494,
-    "pass_rate": 0.7782,
-    "passed": 1751,
+    "failed": 497,
+    "failed_excluding_recognised": 492,
+    "pass_rate": 0.7791,
+    "passed": 1753,
     "recognised": 5,
     "total": 2250,
-    "valid": 1756,
-    "valid_rate": 0.7804
+    "valid": 1758,
+    "valid_rate": 0.7813
   }
 }

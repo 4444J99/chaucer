@@ -54,3 +54,27 @@ def test_every_tail_rhyme_template_cites_skeat_and_attested_rhyme_pairs():
     assert {t.function for t in templates} == set(compose.FUNCTIONS)
     assert all(t.source == "chaucer_th_skeat:Thop.2017-Thop.2022" for t in templates)
     assert all(len(t.rhymes) == 3 for t in templates)
+
+
+def test_tail_rhyme_templates_are_distinct_and_carry_the_beat_fillers():
+    catalogue = orders.load_catalogue()
+    composition = compose.load_composition(catalogue, reconstruct.load_data(catalogue))
+    templates = [t for t in composition.templates if t.form == "tail_rhyme"]
+    assert len({t.lines for t in templates}) == len(templates)
+    assert all(compose.template_fields(t) for t in templates)
+
+
+def test_a_tail_rhyme_draft_does_not_repeat_one_stanza_for_every_beat():
+    catalogue = orders.load_catalogue()
+    data = reconstruct.load_data(catalogue)
+    composition = compose.load_composition(catalogue, data)
+    ledger = reconstruct.build_ledger(catalogue, data)
+    gp = parse_corpus((ROOT / "corpus/chaucer_gp_skeat.txt").read_bytes(), "chaucer_gp_skeat")
+    texts = compose.load_texts(ROOT / "corpus", ["chaucer_th_skeat", "chaucer_mel_skeat"])
+    result = compose.reconstruct_tale(
+        catalogue, data, composition, ledger, gp, "chaucer-pilgrim", texts=texts
+    )
+    lines = [line["text"] for line in result["lines"]]
+    stanzas = {tuple(lines[i : i + 6]) for i in range(0, len(lines), 6)}
+    assert len(stanzas) == len(lines) // 6
+    assert len(set(lines)) > len(lines) // 2

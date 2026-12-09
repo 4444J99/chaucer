@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 319,
-    "passed": 871,
+    "failed": 313,
+    "passed": 877,
     "total": 1190
   },
   "candidates": [
@@ -245,19 +245,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "MLI.50",
-        "MLT.367",
-        "MLT.896"
-      ],
-      "gain": 3,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "olde"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "MLT.358",
         "MLT.405",
         "MLT.958"
@@ -415,18 +402,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "MLT.695",
-        "MLT.896"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "donegild"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "MLT.824",
         "MLT.942"
       ],
@@ -434,6 +409,18 @@
       "in_failing_lines": 4,
       "variant": "syncope",
       "word": "entente"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MLI.50",
+        "MLT.367"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "olde"
     },
     {
       "broken": 0,
@@ -536,16 +523,28 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "MLT.247",
-        "MLT.258"
+        "MLT.556",
+        "MLT.741"
       ],
       "gain": 2,
       "in_failing_lines": 3,
       "variant": "no_final_e",
-      "word": "shulde"
+      "word": "take"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MLT.1142",
+        "MLT.824"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "taketh"
     }
   ],
-  "candidates_considered": 701,
+  "candidates_considered": 689,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_ml_skeat.txt"

@@ -192,7 +192,7 @@ def test_summary_counts(report):
         "line": 4,
     }
     assert s["corpus_agrees"] == {"E": 70, "Hg": 40, "neither": 5}
-    assert len(s["metre_differs"]) == 26
+    assert len(s["metre_differs"]) == 25
     assert s["rhyme_differs"] == ["GP.850", "GP.858"]
     assert sum(s["by_kind"].values()) == s["units"] == len(report["units"])
 
