@@ -2317,8 +2317,8 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 On 2026-12-09 the Man of Law's and Wife of Bath's lexicon pass (#219) entered ten count-only
 lexicon entries (shulde, fifthe, hise, none, are, yeveth, endeth, spareth, filled, eldres). Each was chosen from the per-text triage after a counterfactual run over every
 verse line of all 27 committed texts: it mends at least one line and breaks none, and the form does not
-end a verse line, so the rhyme pronunciation is untouched. Together they mend 29 lines (Man of Law's
-871 to 877 of 1,190, Wife of Bath's 881 to 890 of 1,264). Skeat's notes were not checked for these forms;
+end a verse line, so the rhyme pronunciation is untouched. Together they mend 22 lines (Man of Law's
+871 to 877 of 1,190, Wife of Bath's 881 to 887 of 1,264). Skeat's notes were not checked for these forms;
 the entries rest on the printed lines alone, and the IPA readings are the rules' transcription with the
 clipped vowel dropped, not checked against a pronouncing source. The high-ranked forms (have, seye, alle,
 dame, ioye, never, many, hadde, wolde, housbonde, custance, constable) were not entered: each breaks a line
