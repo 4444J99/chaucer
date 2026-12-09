@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- Sourced six-line tail-rhyme (`aabccb`) composition templates (#226), modelled on Skeat’s *Sir Thopas* with four-stress main lines and three-stress tails, now serve Chaucer-pilgrim teller slots; generated stanzas remain explicitly labelled machine reconstructions.
 - A third edition-linked apparatus entry (#221): GP.49, Skeat's *as hethenesse* (Hengwrt, Harleian 7334) against the Riverside *as in hethenesse*, with its page `corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html`, linked from the variants page on the site; Skeat's vol. 5 note is recorded as not consulted.
 - Sixty-one more seed glosses are cited to Skeat's Glossarial Index (vol. 6; #225): 1,055 glosses now carry a printed source, 265 stay unsourced.
 - Fifty-nine more seed glosses are cited to Skeat's Glossarial Index (vol. 6; #209): 994 glosses now carry a printed source, 326 stay unsourced.

@@ -73,14 +73,15 @@ def test_composer_forms_and_templates_are_counted_from_the_composition_data(stat
     cat = orders.load_catalogue()
     comp = compose.load_composition(cat, reconstruct.load_data(cat))
     rec = status["reconstruction"]
-    assert rec["forms_not_followed"] == ["prose", "tail_rhyme"]  # the Monk's stanza is written
+    assert rec["forms_not_followed"] == ["prose"]
     assert sum(rec["templates_by_form"].values()) == rec["templates"] == len(comp.templates)
     assert rec["templates_by_form"]["monk_stanza"] == sum(
         1 for t in comp.templates if t.form == "monk_stanza"
     )
     page = PAGE.read_text("utf-8")
-    assert "and uses another for their tellers: prose, tail_rhyme." in page
-    assert "Monk's-stanza templates" in page
+    assert "and uses another for their tellers: prose." in page
+    assert "12 Monk's-stanza" in page
+    assert "tail-rhyme stanza templates" in page
 
 
 def test_runs_include_the_sample_and_every_daily_folder(status):

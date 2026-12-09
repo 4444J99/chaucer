@@ -1,6 +1,6 @@
 {
   "schema": "chaucer.composition/1",
-  "description": "Inputs for the reconstruction composer: public-domain analogues (cited, with what was not checked), per-pilgrim evidence for the pilgrims with no surviving tale and for the tellers who have one (portrait traits, models, and each surviving tale's range in the committed corpus), the verse form written for each form a surviving tale is in, how each analogue is adapted, and the couplet, rhyme-royal stanza and Monk's-stanza templates the composer fills (each Monk's-stanza template cites, for every rhyme pair, an attested pair of the committed rhyme index). The analogue records are claims about sources; the adaptations and templates are machine composition choices and make no claim about Chaucer.",
+  "description": "Inputs for the reconstruction composer: public-domain analogues (cited, with what was not checked), per-pilgrim evidence for the pilgrims with no surviving tale and for the tellers who have one (portrait traits, models, and each surviving tale's range in the committed corpus), the verse form written for each form a surviving tale is in, how each analogue is adapted, and the couplet, rhyme-royal, Monk's-stanza and sourced Sir Thopas tail-rhyme templates the composer fills (each Monk's-stanza template cites, for every rhyme pair, an attested pair of the committed rhyme index). The analogue records are claims about sources; the adaptations and templates are machine composition choices and make no claim about Chaucer.",
   "generator_name": "template composer chaucer.compose/1",
   "frame": {
     "first": "prologue",
@@ -1501,8 +1501,8 @@
       "reason": "the composer writes verse only, so it writes heroic couplets, the form of most surviving tales; the prose of the surviving tale is not followed"
     },
     "tail_rhyme": {
-      "compose": "heroic_couplet",
-      "reason": "the composer has no tail-rhyme templates, and the Host stops Sir Thopas before it ends (Thop.2108; his words open the Prologue to Melibee at MelP.2109), so it writes heroic couplets, the form of most surviving tales; the tail-rhyme is not followed"
+      "compose": "tail_rhyme",
+      "reason": "The composer writes six-line tail-rhyme stanzas (aabccb), with four-stress main lines and three-stress tails, modelled explicitly on Skeat's Sir Thopas at Thop.2017-Thop.2022 in corpus/chaucer_th_skeat.txt."
     }
   },
   "adaptations": [
@@ -4824,6 +4824,714 @@
       "lines": [
         "Now is my tale doon; God yeve us grace",
         "That we may come to his blisful place."
+      ]
+    },
+    {
+      "id": "prologue-tail-rhyme-skeat-2017",
+      "function": "prologue",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opening-tail-rhyme-skeat-2017",
+      "function": "opening",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hero-tail-rhyme-skeat-2017",
+      "function": "hero",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trouble-tail-rhyme-skeat-2017",
+      "function": "trouble",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foe-tail-rhyme-skeat-2017",
+      "function": "foe",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helper-tail-rhyme-skeat-2017",
+      "function": "helper",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speech-tail-rhyme-skeat-2017",
+      "function": "speech",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-tail-rhyme-skeat-2017",
+      "function": "test",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn-tail-rhyme-skeat-2017",
+      "function": "turn",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reward-tail-rhyme-skeat-2017",
+      "function": "reward",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moral-tail-rhyme-skeat-2017",
+      "function": "moral",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close-tail-rhyme-skeat-2017",
+      "function": "close",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2022",
+      "lines": [
+        "Herk now, this tale goth faste",
+        "The pilgrim wol his matter caste",
+        "He telleth with his slinge",
+        "This worthy knight is sir Thopas",
+        "He seketh high honour and gras",
+        "With word and fair beringe"
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "thopas",
+            "gras"
+          ],
+          "refs": [
+            "Thop.2020",
+            "Thop.2021"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
       ]
     }
   ]
