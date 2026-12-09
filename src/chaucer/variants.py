@@ -9,10 +9,11 @@ line (the *lemma*, as Skeat prints it) to:
 * the evidence for every statement: a source id, a locator and a verbatim quote;
 * a confidence level whose meaning is defined in the data file itself.
 
-The data is a record of what editors report, not a collation of manuscripts: "Skeat reports
-that E. reads *hise*", never "E. reads *hise*". :func:`verify_against_corpus` checks that an
-entry still matches the verse it annotates (the corpus edition's line is the corpus line, and
-every edition's reading occurs in that edition's line).
+The first set records what Skeat reports rather than silently claiming a fresh manuscript
+collation. The second set quotes Furnivall's pinned diplomatic prints of Ellesmere and Hengwrt
+directly. :func:`verify_against_corpus` checks that an entry still matches the verse it annotates
+(the corpus edition's line is the corpus line, and every edition's reading occurs in that
+edition's line).
 """
 
 from __future__ import annotations

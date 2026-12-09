@@ -943,6 +943,29 @@ def render_html(report: dict[str, Any], css: str, reader_href: str = "gp.html") 
     esc = html.escape
     s = report["summary"]
     units = {u["id"]: u for u in report["units"]}
+    # The variants catalogue now has a second, directly witnessed set after GP.803.  Mark it in
+    # the reading view so readers can distinguish these fully cited units from the exhaustive
+    # mechanical collation around them.
+    from .variants import load_variants
+
+    # Only the lines this report actually renders (it may be filtered), and only entries whose
+    # evidence is the two Furnivall prints, so the notice below is true of what the page shows.
+    shown_refs = {row["ref"] for row in report["lines"] if row["units"]}
+    prints = {"furnivall-ellesmere-1868", "furnivall-hengwrt-1868"}
+    cited_late = [
+        entry
+        for entry in load_variants().entries
+        if entry.ref in shown_refs
+        and (match := re.match(r"GP\.(\d+)", entry.ref))
+        and int(match.group(1)) > 803
+        and {evidence.source_id for evidence in entry.evidence} == prints
+    ]
+    cited_late_refs = {entry.ref for entry in cited_late}
+    cited_notice = (
+        f'<p class="notice">The cited variants catalogue includes a second set after GP.803; '
+        f"this page shows {len(cited_late)} of its units on {len(cited_late_refs)} of its lines, "
+        "marked <b>cited set</b> below; each quotes both pinned Furnivall witness prints.</p>"
+    )
     parts = [
         "<!doctype html>",
         '<html lang="en"><head><meta charset="utf-8">',
@@ -970,6 +993,8 @@ def render_html(report: dict[str, Any], css: str, reader_href: str = "gp.html") 
         + "; ".join(esc(src["print"]) for src in report["sources"])
         + ". Transcribed from the scans and proofed page by page.</p>",
     ]
+    if cited_late:
+        parts.append(cited_notice)
     for row in report["lines"]:
         if not row["units"]:
             continue
@@ -977,7 +1002,9 @@ def render_html(report: dict[str, Any], css: str, reader_href: str = "gp.html") 
         parts.append(f'<section class="var" id="{esc(ref, quote=True)}">')
         parts.append(
             f'<h2><a href="{esc(reader_href, quote=True)}#{esc(ref, quote=True)}">'
-            f"{esc(ref)}</a></h2>"
+            f"{esc(ref)}</a>"
+            + (' <span class="muted">cited set</span>' if ref in cited_late_refs else "")
+            + "</h2>"
         )
         parts.append('<div class="wits">')
         for sig in SIGLA:

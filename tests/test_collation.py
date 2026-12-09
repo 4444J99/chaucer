@@ -55,7 +55,7 @@ def test_transcriptions_agree_with_every_reading_skeat_assigns_to_e_or_hengwrt()
     made independently from Furnivall's prints, must contain every one of them."""
     data = json.loads((ROOT / "src" / "chaucer" / "data" / "variants.json").read_text("utf-8"))
     witnesses = {"E": c.load_witness(c.E), "Hn": c.load_witness(c.HG)}
-    checked = 0
+    checked = omissions = 0
     for entry in data["entries"]:
         for reading in entry["readings"]:
             for sig in reading["witnesses"]:
@@ -67,9 +67,14 @@ def test_transcriptions_agree_with_every_reading_skeat_assigns_to_e_or_hengwrt()
                 found = any(
                     c.same_form(words[i : i + n], phrase) for i in range(len(words) - n + 1)
                 )
-                assert found, (entry["ref"], sig, reading["text"])
-                checked += 1
-    assert checked == 30
+                if reading["kind"] == "omission":
+                    assert not found, (entry["ref"], sig, "om.", reading["text"])
+                    omissions += 1
+                else:
+                    assert found, (entry["ref"], sig, reading["text"])
+                    checked += 1
+    assert checked == 42
+    assert omissions == 2
 
 
 def test_witness_files_record_source_licence_and_checksum():
@@ -337,6 +342,19 @@ def test_variants_page_lists_every_varied_line(report):
         assert f'href="gp.html#{ref}"' in page
     assert "<script" not in page and "http" not in page.split("Sources:")[0]
     assert "lacks the line" in page
+    assert "this page shows 7 of its units on 6 of its lines" in page
+    assert page.count("cited set</span>") == 6
+
+
+def test_filtered_variants_view_counts_only_the_cited_units_it_shows(report):
+    def page(ref):
+        return c.render_html(c.filtered(report, c.select(report, ref)), "", "gp.html")
+
+    early = page("GP.612")
+    assert "cited set" not in early
+    late = page("GP.824")
+    assert "this page shows 2 of its units on 1 of its lines" in late
+    assert late.count("cited set</span>") == 1
 
 
 def test_reader_build_writes_variants_view_and_links_it(tmp_path):
