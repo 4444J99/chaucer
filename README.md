@@ -2334,6 +2334,17 @@ glosses are the seed glossary's cited ones and the IPA, verdicts and causes come
 rules and committed report. Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
 `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
+On 2026-12-09 the glossary citation pass (#225) went through the 326 unsourced seed glosses again against
+the full pinned Skeat vol. 6 (SHA-256 5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773)
+and cited 61 more (1,055 cited, 265 unsourced), each only where the printed entry (read on its line) states
+every sense of the gloss; where the form itself is not the headword the citation names the entry that lists it
+(`ageyn` under Again, `brighte` and `bright` under Bright). Entries that print only a part of speech and a
+reference, a cross-reference or a different sense (manner "kind", gentil "noble", song "sang", hende "hand")
+stay in `glossary_unsettled.tsv`; the 61 forms left it. The seed's part-of-speech label is still the compiler's.
+`chaucer regenerate` rebuilt the glossary artefacts and `docs/STATUS.md`; `scripts/check_printed_sources.py --write`
+rebuilt the excerpt (the other pinned volumes were not downloaded in this run, so the full script's check of
+them was not run). Ran `ruff check .`, `ruff format --check .` and `PYTHONPATH=src python3 -m pytest -q`.
+
 On 2026-12-07 the glossary citation pass (#209) checked the 385 unsourced seed glosses again against
 the full pinned Skeat vol. 6 (SHA-256 5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773)
 and cited 59 more (994 cited, 326 unsourced), only where the printed entry's senses agree with and cover
