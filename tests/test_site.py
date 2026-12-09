@@ -108,12 +108,19 @@ def test_both_reading_courses_are_in_the_site(built: Path) -> None:
 
 def test_both_apparatus_pages_are_linked_from_variants(built: Path) -> None:
     variants = (built / "variants/index.html").read_text("utf-8")
-    for page in ("apparatus_gp252.html", "apparatus_gp-60-aryve-armee.html"):
+    for page in (
+        "apparatus_gp252.html",
+        "apparatus_gp-60-aryve-armee.html",
+        "apparatus_gp-49-as-in-hethenesse.html",
+    ):
         assert (built / "variants" / page).is_file()
         assert f'href="{page}"' in variants
     gp60_unit = variants[variants.index('id="var-GP.60-aryve"') :]
     gp60_unit = gp60_unit[: gp60_unit.index("</dl>")]
     assert 'href="apparatus_gp-60-aryve-armee.html"' in gp60_unit
+    gp49_unit = variants[variants.index('id="var-GP.49-as-hethenesse"') :]
+    gp49_unit = gp49_unit[: gp49_unit.index("</dl>")]
+    assert 'href="apparatus_gp-49-as-in-hethenesse.html"' in gp49_unit
 
 
 def test_committed_pages_are_copied_unchanged_apart_from_the_navigation(built: Path) -> None:

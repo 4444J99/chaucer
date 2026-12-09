@@ -15,6 +15,7 @@ from chaucer.corpus import parse_corpus
 ROOT = Path(__file__).parent.parent
 CORPUS = ROOT / "corpus" / "chaucer_gp_skeat.txt"
 PAGE = ROOT / "corpus" / "chaucer_apparatus_gp252.html"
+GP49_PAGE = ROOT / "corpus" / "chaucer_apparatus_gp-49-as-in-hethenesse.html"
 GP60_PAGE = ROOT / "corpus" / "chaucer_apparatus_gp-60-aryve-armee.html"
 
 
@@ -136,6 +137,10 @@ def test_committed_page_matches_fresh_render():
     assert GP60_PAGE.read_text("utf-8") == gp60_fresh
     assert "aryve" in gp60_fresh and "armee" in gp60_fresh
 
+    gp49_fresh = apparatus.render_html(app, apparatus.select(app, "gp-49-as-in-hethenesse"))
+    assert GP49_PAGE.read_text("utf-8") == gp49_fresh
+    assert "hethenesse" in gp49_fresh and "as in" in gp49_fresh
+
 
 def test_cli_formats_and_errors(capsys, tmp_path):
     assert main(["apparatus", "--corpus", str(CORPUS)]) == 0
@@ -149,3 +154,32 @@ def test_cli_formats_and_errors(capsys, tmp_path):
     bad.write_text("GP.252b\tsomething else\nGP.252\tx\nGP.253\ty\n", "utf-8")
     assert main(["apparatus", "--corpus", str(bad)]) == 2
     assert "reads" in capsys.readouterr().err
+
+
+def test_gp49_entry_is_sourced_matches_the_corpus_and_agrees_with_the_variants_unit():
+    app = apparatus.load_apparatus()
+    entry = app.entries["gp-49-as-in-hethenesse"]
+    assert [(d.ref, d.text) for d in entry.disputed_lines] == [
+        ("GP.49", "As wel in Cristendom as hethenesse,")
+    ]
+    assert all(w.source_id in app.sources and w.locator and w.report for w in entry.witnesses)
+    assert all(d.source_id in app.sources for d in entry.decisions)
+    apparatus.verify_against_corpus(entry, _lines())
+    data = apparatus.entry_to_dict(entry, app.sources)
+    assert data["tally"]["by_reading"] == {
+        "as": ["skeat-text", "hengwrt-harley"],
+        "as in": ["riverside", "rest-mss"],
+    }
+    assert "not been consulted" in entry.verification
+    assert [e.id for e in apparatus.select(app, None, "GP.49")] == ["gp-49-as-in-hethenesse"]
+    # the apparatus must agree with the collated variants unit it elaborates
+    variants = json.loads((Path(apparatus.__file__).parent / "data" / "variants.json").read_text())
+    unit = next(u for u in variants["entries"] if u["id"] == "GP.49-as-hethenesse")
+    assert {r["text"]: set(r["witnesses"]) for r in unit["readings"]} == {
+        "as": {"Hn", "Hl"},
+        "as in": {"rest"},
+    }
+    assert {e["witness"]: e["reading"] for e in unit["editions"]} == {
+        "Skeat": "as hethenesse",
+        "Riverside": "as in hethenesse",
+    }
