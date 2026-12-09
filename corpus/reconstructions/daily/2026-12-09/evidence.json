@@ -1,0 +1,760 @@
+{
+  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "corpus": {
+    "file": "chaucer_gp_skeat.txt",
+    "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
+  },
+  "counting": "portraits",
+  "date": "2026-12-09",
+  "evidence": {
+    "analogue_for_slot": "piers-plowman-b",
+    "analogues": [
+      {
+        "author": "attributed to William Langland",
+        "date": "c. 1377-1379",
+        "edition": "W. W. Skeat (ed.), The Vision of William concerning Piers the Plowman, in Three Parallel Texts, Oxford: Clarendon Press, 1886.",
+        "id": "piers-plowman-b",
+        "locator": "B-text, Passus VI-VII",
+        "public_domain": "Fourteenth-century text in an edition published in 1886.",
+        "source_id": "analogue:piers-plowman-b",
+        "summary": "Piers, a ploughman, offers to guide the folk of the field to Truth once he has ploughed his half-acre; some help and some waste their time; a knight offers to help; Hunger is called in to make the wasters work; Truth then sends Piers a pardon.",
+        "title": "The Vision of William concerning Piers the Plowman (B-text)",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+          "The passus numbers follow the B-text as commonly divided; they were not checked against Skeat's page."
+        ]
+      },
+      {
+        "author": "anonymous",
+        "date": "c. 1394",
+        "edition": "W. W. Skeat (ed.), Pierce the Ploughmans Crede, Early English Text Society, Original Series 30, London, 1867.",
+        "id": "crede",
+        "locator": "whole poem",
+        "public_domain": "Fourteenth-century text in an edition published in 1867.",
+        "source_id": "analogue:crede",
+        "summary": "A man who knows his Paternoster and Ave but not his Creed asks friars of each of the four orders to teach it; each slanders the others and wants money; at last a poor ploughman labouring in the mire rebukes the friars and teaches him the Creed.",
+        "title": "Pierce the Ploughmans Crede",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+          "The EETS series number was not checked."
+        ]
+      }
+    ],
+    "links": "No link between tales in the Ellesmere order gives the Plowman a speaking part; he appears only in the General Prologue, as the Parson's brother.",
+    "links_scope": "Only the General Prologue is in the local corpus; the statement about links is recorded in the data, not computed from the text of the links.",
+    "mentions_outside_portrait": [],
+    "portrait": {
+      "lines": [
+        {
+          "ref": "GP.529",
+          "text": "With him ther was a PLOWMAN, was his brother,"
+        },
+        {
+          "ref": "GP.530",
+          "text": "That hadde y-lad of dong ful many a fother,"
+        },
+        {
+          "ref": "GP.531",
+          "text": "A trewe swinker and a good was he,"
+        },
+        {
+          "ref": "GP.532",
+          "text": "Livinge in pees and parfit charitee."
+        },
+        {
+          "ref": "GP.533",
+          "text": "God loved he best with al his hole herte"
+        },
+        {
+          "ref": "GP.534",
+          "text": "At alle tymes, thogh him gamed or smerte,"
+        },
+        {
+          "ref": "GP.535",
+          "text": "And thanne his neighebour right as him-selve."
+        },
+        {
+          "ref": "GP.536",
+          "text": "He wolde thresshe, and ther-to dyke and delve,"
+        },
+        {
+          "ref": "GP.537",
+          "text": "For Cristes sake, for every povre wight,"
+        },
+        {
+          "ref": "GP.538",
+          "text": "Withouten hyre, if it lay in his might."
+        },
+        {
+          "ref": "GP.539",
+          "text": "His tythes payed he ful faire and wel,"
+        },
+        {
+          "ref": "GP.540",
+          "text": "Bothe of his propre swink and his catel."
+        },
+        {
+          "ref": "GP.541",
+          "text": "In a tabard he rood upon a mere."
+        }
+      ],
+      "source": "chaucer-gp-skeat:GP.529-GP.541"
+    },
+    "teller": {
+      "gp_order": 25,
+      "key": "plowman",
+      "name": "Plowman"
+    },
+    "traits": [
+      {
+        "line": "A trewe swinker and a good was he,",
+        "quote": "swinker",
+        "ref": "GP.531",
+        "renderings": [
+          "a trewe swinker",
+          "the trewe swinker"
+        ]
+      },
+      {
+        "line": "With him ther was a PLOWMAN, was his brother,",
+        "quote": "brother",
+        "ref": "GP.529",
+        "renderings": [
+          "the Persones brother",
+          "brother to the Persoun"
+        ]
+      },
+      {
+        "line": "Livinge in pees and parfit charitee.",
+        "quote": "charitee",
+        "ref": "GP.532",
+        "renderings": [
+          "a man of charitee",
+          "that lyved in charitee"
+        ]
+      }
+    ],
+    "verse_form": "heroic_couplet",
+    "verse_form_reason": "the most common verse form among the surviving tales"
+  },
+  "generator": "template composer chaucer.compose/1",
+  "label": "machine reconstruction",
+  "lines": [
+    {
+      "beat": 1,
+      "fillers": {},
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.1",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Hoste"
+          },
+          {
+            "status": "line_end",
+            "word": "ryde"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.529"
+      ],
+      "template": "prologue-any-validated",
+      "text": "Our Hoste saugh, fer fro the Miller, ryde"
+    },
+    {
+      "beat": 1,
+      "fillers": {},
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.2",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "tyde"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.529"
+      ],
+      "template": "prologue-any-validated",
+      "text": "The Plowman, and he spak to him that tyde:"
+    },
+    {
+      "beat": 2,
+      "fillers": {},
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.3",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "wyde"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "opening-validated",
+      "text": "Whilom ther was a feeld of folk ful wyde,"
+    },
+    {
+      "beat": 2,
+      "fillers": {},
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.4",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "wroghte"
+          },
+          {
+            "status": "pronounced",
+            "word": "stode"
+          },
+          {
+            "status": "line_end",
+            "word": "syde"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "opening-validated",
+      "text": "Wher som wroghte, and som stode by the syde;"
+    },
+    {
+      "beat": 3,
+      "fillers": {},
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.5",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "ere"
+          },
+          {
+            "status": "line_end",
+            "word": "place"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "hero-validated",
+      "text": "Half of my feeld to ere, and al this place,"
+    },
+    {
+      "beat": 3,
+      "fillers": {},
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.6",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "grace"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "hero-validated",
+      "text": "Er pilgrim forth I goon to seken grace."
+    },
+    {
+      "beat": 4,
+      "fillers": {},
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.7",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "pryme"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "foe-validated",
+      "text": "At pryme Piers to the feeld gan go,"
+    },
+    {
+      "beat": 4,
+      "fillers": {},
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.8",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "foe-validated",
+      "text": "And saugh ther folk ydel, and many mo,"
+    },
+    {
+      "beat": 5,
+      "fillers": {},
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.9",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "helper-validated",
+      "text": "A knight cam to the feeld with al his might,"
+    },
+    {
+      "beat": 5,
+      "fillers": {},
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.10",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "helpe"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "werke"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "helper-validated",
+      "text": "\"I wol thee helpe to werke, as is right.\""
+    },
+    {
+      "beat": 6,
+      "fillers": {},
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.11",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "sore"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "trouble-validated",
+      "text": "Than cam greet Hunger on the lond ful sore,"
+    },
+    {
+      "beat": 6,
+      "fillers": {},
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.12",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "whete"
+          },
+          {
+            "status": "line_end",
+            "word": "more"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "trouble-validated",
+      "text": "And breed was noon, ne whete, ne no more."
+    },
+    {
+      "beat": 7,
+      "fillers": {},
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.13",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "swinke"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "turn-validated",
+      "text": "And Hunger droof the folk anon to swinke,"
+    },
+    {
+      "beat": 7,
+      "fillers": {},
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.14",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "thresshe"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "tyme"
+          },
+          {
+            "status": "line_end",
+            "word": "drinke"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "turn-validated",
+      "text": "They thresshe, and han no tyme at al to drinke."
+    },
+    {
+      "beat": 8,
+      "fillers": {},
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.15",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Trouthe"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "herde"
+          },
+          {
+            "status": "line_end",
+            "word": "sente"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "reward-validated",
+      "text": "Than Trouthe herde of al this thing, and sente"
+    },
+    {
+      "beat": 8,
+      "fillers": {},
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.16",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "entente"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "reward-validated",
+      "text": "To Piers a pardoun, of good entente,"
+    },
+    {
+      "beat": 9,
+      "fillers": {},
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.17",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "Trouthe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "moral-validated",
+      "text": "The wey to Trouthe in werk and charitee."
+    },
+    {
+      "beat": 9,
+      "fillers": {},
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.18",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:piers-plowman-b"
+      ],
+      "template": "moral-validated",
+      "text": "Now, lordinges, this is al, as thinketh me:"
+    },
+    {
+      "beat": 10,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.19",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "tale"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.529-GP.541"
+      ],
+      "template": "close-validated",
+      "text": "My tale is doon; I am a lewed man,"
+    },
+    {
+      "beat": 10,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.20",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "telle"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.529-GP.541"
+      ],
+      "template": "close-validated",
+      "text": "And telle as wel as I, a plowman, can."
+    }
+  ],
+  "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
+  "order": "ellesmere",
+  "plan_id": "four-tales",
+  "schema": "chaucer.daily-reconstruction/1",
+  "selection": {
+    "cycle": 1,
+    "cycle_length": 101,
+    "date": "2026-12-09",
+    "day": 9,
+    "full_schedule": {
+      "cycle": 1,
+      "served_by_composer": true,
+      "slot_id": "plowman.outbound-1",
+      "slot_number": 9,
+      "slots": 101,
+      "teller": "plowman"
+    },
+    "pilgrim": "plowman",
+    "position_in_cycle": 9,
+    "rule": "Day n of the schedule (counted from start_date) takes the missing slot (n - 1) mod count among the missing slots the composer serves, in schedule order.",
+    "slot_id": "plowman.outbound-1",
+    "start_date": "2026-12-01"
+  },
+  "tale_plan": {
+    "analogue": "piers-plowman-b",
+    "beats": [
+      {
+        "function": "prologue",
+        "gloss": "The Plowman is introduced from the portrait (GP.529).",
+        "n": 1,
+        "sources": [
+          "chaucer-gp-skeat:GP.529"
+        ],
+        "trait": "GP.529"
+      },
+      {
+        "function": "opening",
+        "gloss": "A ploughman in a field full of folk.",
+        "n": 2,
+        "sources": [
+          "analogue:piers-plowman-b"
+        ]
+      },
+      {
+        "function": "hero",
+        "gloss": "He will plough his half-acre before he goes on pilgrimage.",
+        "n": 3,
+        "sources": [
+          "analogue:piers-plowman-b"
+        ]
+      },
+      {
+        "function": "foe",
+        "gloss": "Wasters sit idle while others work.",
+        "n": 4,
+        "sources": [
+          "analogue:piers-plowman-b"
+        ]
+      },
+      {
+        "function": "helper",
+        "gloss": "A knight offers to help with the work.",
+        "n": 5,
+        "sources": [
+          "analogue:piers-plowman-b"
+        ]
+      },
+      {
+        "function": "trouble",
+        "gloss": "Hunger comes upon the land.",
+        "n": 6,
+        "sources": [
+          "analogue:piers-plowman-b"
+        ]
+      },
+      {
+        "function": "turn",
+        "gloss": "Hunger drives the wasters to work.",
+        "n": 7,
+        "sources": [
+          "analogue:piers-plowman-b"
+        ]
+      },
+      {
+        "function": "reward",
+        "gloss": "Truth sends the ploughman a pardon.",
+        "n": 8,
+        "sources": [
+          "analogue:piers-plowman-b"
+        ]
+      },
+      {
+        "function": "moral",
+        "gloss": "Honest labour is a way to Truth.",
+        "n": 9,
+        "sources": [
+          "analogue:piers-plowman-b"
+        ]
+      },
+      {
+        "function": "close",
+        "gloss": "The teller ends and hands on to the next tale.",
+        "n": 10,
+        "sources": [
+          "chaucer-gp-skeat:GP.529-GP.541"
+        ]
+      }
+    ],
+    "genre": "allegorical exemplum",
+    "verse_form": "heroic_couplet"
+  }
+}
