@@ -2328,6 +2328,7 @@ clipped vowel dropped, not checked against a pronouncing source. The high-ranked
 dame, ioye, never, many, hadde, wolde, housbonde, custance, constable) were not entered: each breaks a line
 elsewhere, ends a verse line or has a varying count. Ran `chaucer regenerate`, `ruff check .`,
 `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
+
 On 2026-12-08 a third apparatus entry (#221) was added: GP.49, *as hethenesse* (Skeat, after Hengwrt and
 Harleian 7334) against *as in hethenesse* (Riverside and the remaining manuscripts), sourced to Skeat's
 textual footnote to A 49 (already quoted in `variants.json`) and the Riverside line as read on
