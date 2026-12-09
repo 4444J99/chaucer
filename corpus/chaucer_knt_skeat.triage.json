@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 499,
-    "passed": 1751,
+    "failed": 497,
+    "passed": 1753,
     "total": 2250
   },
   "candidates": [
@@ -37,16 +37,16 @@
     },
     {
       "broken": 3,
-      "fixed": 16,
+      "fixed": 15,
       "fixed_refs": [
         "KnT.1010",
         "KnT.1075",
-        "KnT.1253",
         "KnT.1326",
-        "KnT.1729"
+        "KnT.1729",
+        "KnT.2073"
       ],
-      "gain": 13,
-      "in_failing_lines": 17,
+      "gain": 12,
+      "in_failing_lines": 16,
       "variant": "syncope",
       "word": "many"
     },
@@ -64,21 +64,6 @@
       "in_failing_lines": 9,
       "variant": "syncope",
       "word": "everich"
-    },
-    {
-      "broken": 4,
-      "fixed": 10,
-      "fixed_refs": [
-        "KnT.1035",
-        "KnT.1046",
-        "KnT.1427",
-        "KnT.1588",
-        "KnT.1737"
-      ],
-      "gain": 6,
-      "in_failing_lines": 10,
-      "variant": "syncope",
-      "word": "emelye"
     },
     {
       "broken": 0,
@@ -111,18 +96,18 @@
       "word": "bataille"
     },
     {
-      "broken": 1,
-      "fixed": 6,
+      "broken": 5,
+      "fixed": 10,
       "fixed_refs": [
         "KnT.1035",
+        "KnT.1046",
         "KnT.1427",
-        "KnT.1737",
-        "KnT.1820",
-        "KnT.2282"
+        "KnT.1588",
+        "KnT.1737"
       ],
       "gain": 5,
       "in_failing_lines": 10,
-      "variant": "no_final_e",
+      "variant": "syncope",
       "word": "emelye"
     },
     {
@@ -169,6 +154,21 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "namore"
+    },
+    {
+      "broken": 2,
+      "fixed": 6,
+      "fixed_refs": [
+        "KnT.1035",
+        "KnT.1427",
+        "KnT.1737",
+        "KnT.1820",
+        "KnT.2282"
+      ],
+      "gain": 4,
+      "in_failing_lines": 10,
+      "variant": "no_final_e",
+      "word": "emelye"
     },
     {
       "broken": 1,
@@ -565,7 +565,7 @@
       "word": "certes"
     }
   ],
-  "candidates_considered": 993,
+  "candidates_considered": 990,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_knt_skeat.txt"

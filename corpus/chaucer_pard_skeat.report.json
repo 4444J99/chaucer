@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 67,
+      "count": 66,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -16,7 +16,6 @@
         "PardW.312",
         "PardW.315",
         "PardP.351",
-        "PardP.364",
         "PardP.387",
         "PardP.402",
         "PardP.407",
@@ -81,7 +80,7 @@
       ]
     },
     "final_e": {
-      "count": 68,
+      "count": 67,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -134,7 +133,6 @@
         "PardT.824",
         "PardT.844",
         "PardT.846",
-        "PardT.877",
         "PardT.886",
         "PardT.887",
         "PardT.892",
@@ -1208,34 +1206,11 @@
       "text": "Fastinge, drinken of this welle a draughte,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'holy' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'holy' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "holy",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardP.364",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As thilke holy Iewe our eldres taughte,"
     },
     {
@@ -4451,13 +4426,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
+        "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h",
-          "'allye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
+          "elide the vowel of 'to' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -4468,24 +4440,16 @@
             "kind": "hiatus",
             "word": "to",
             "word_index": 2
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'allye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "allye",
-            "word_index": 3
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "PardT.613",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Yow for to allye un-to none hasardours."
     },
     {
@@ -7904,33 +7868,11 @@
       "text": "And whan this ryotour, with sory grace,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'grete' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'grete' unsounded",
-            "kind": "unsound_final_e",
-            "word": "grete",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.877",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Had filled with wyn his grete botels three,"
     },
     {
@@ -9452,23 +9394,23 @@
       "total": 42
     },
     {
-      "failed": 26,
+      "failed": 25,
       "first": "PardP.329",
       "form": "heroic_couplet",
       "last": "PardP.462",
       "part": "PardP",
-      "pass_rate": 0.806,
-      "passed": 108,
+      "pass_rate": 0.8134,
+      "passed": 109,
       "total": 134
     },
     {
-      "failed": 141,
+      "failed": 140,
       "first": "PardT.463",
       "form": "heroic_couplet",
       "last": "PardT.968",
       "part": "PardT",
-      "pass_rate": 0.7213,
-      "passed": 365,
+      "pass_rate": 0.7233,
+      "passed": 366,
       "total": 506
     }
   ],
@@ -9478,13 +9420,13 @@
     "sha256": "32464378c7c901f8bcfc8a0ea03dca102f25d7d2ca6da79783be0a1567d9ceeb"
   },
   "summary": {
-    "failed": 179,
-    "failed_excluding_recognised": 178,
-    "pass_rate": 0.7375,
-    "passed": 503,
+    "failed": 177,
+    "failed_excluding_recognised": 176,
+    "pass_rate": 0.7405,
+    "passed": 505,
     "recognised": 1,
     "total": 682,
-    "valid": 504,
-    "valid_rate": 0.739
+    "valid": 506,
+    "valid_rate": 0.7419
   }
 }
