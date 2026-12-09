@@ -94,7 +94,7 @@ def test_every_new_gloss_is_cited_and_coverage_reaches_85_percent(seed, built):
     assert all(r.count("\t") == 4 and r.split("\t")[4] for r in later)
     s = gs.summary(seed, gs.load_unsettled())
     assert s["cited"] == len(later) == 1055
-    assert s["citations"] == len(gs.seed_citations(seed)) == 1215
+    assert s["citations"] == len(gs.seed_citations(seed)) == 1216
     cov = built["coverage"]["all"]
     assert cov["glossed_tokens"] / cov["tokens"] >= 0.85
     assert built["cited"] == {
