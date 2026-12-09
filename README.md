@@ -45,7 +45,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Passage validation (six separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
 | Stress check (word stress against the iambic line and its cited variations; corpus baseline) | `chaucer.stress` | implemented (transcriber's heuristic stress) |
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
-| Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for any of the 101 missing slots: the nine pilgrims with no tale and the second and homeward slots of the 22 tellers who have one, in couplets or rhyme royal after the surviving tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
+| Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for any of the 101 missing slots: the nine pilgrims with no tale and the second and homeward slots of the 22 tellers who have one, in couplets, rhyme royal, the Monk’s stanza or tail rhyme after the surviving tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
 | Reconstruction scoreboard (every reconstructed line in the repository re-scored by the validation instrument; per pilgrim: lines, passing, failing by named reason; the ten weakest lines with their reasons; every line labelled a modern machine reconstruction) | `chaucer.scoreboard`, `docs/RECONSTRUCTION_SCOREBOARD.md` | implemented (page generated; a test keeps it current) |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key; a word panel with gloss, part of speech, senses, other lines, rhyme and scansion in the line, by mouse, touch or keyboard; report of unglossed words) | `chaucer.reader`, `chaucer.speech`, `corpus/reader/unglossed.tsv` | implemented (mechanical approximation) |
@@ -1738,7 +1738,7 @@ them.
 | `rhyme_royal` | the Prioress, the Second Nun, the Clerk, the Man of Law | rhyme royal (ababbcc), one stanza per beat, under a `# form: rhyme_royal MR` row | followed; validation reads the stanza's rhyme pairs |
 | `monk_stanza` | the Monk | the Monk's stanza (ababbcbc), one stanza per beat, under a `# form: monk_stanza MR` row | followed; each template cites every rhyme pair from the committed rhyme index |
 | `prose` | the Parson | heroic couplets | the composer writes verse only |
-| `tail_rhyme` | Chaucer (Sir Thopas, then Melibee) | heroic couplets | no tail-rhyme templates, and the Host stops Sir Thopas (Thop.2108, MelP.2109) |
+| `tail_rhyme` | Chaucer (Sir Thopas, then Melibee) | six-line tail-rhyme stanzas (aabccb), one sourced stanza per beat | followed; four-stress main lines and three-stress tails model Skeat’s Thop.2017–2022 |
 
    The choice for each form is data (`forms` in `composition.json`), with its reason.
    `check-reconstruction` keys its meter gate to the slot's recorded form, so it scans the Monk's
@@ -1757,8 +1757,10 @@ them.
    `compose.verify_template_rhymes` checks every citation against the committed index (a test
    runs it). The b-rhyme runs through four words, so its three pairs chain (`richesse` /
    `worthinesse` / `gentilesse` / `bisinesse`). The rhyme words are attested; the lines are not
-   Chaucer's and copy no corpus line. Sir Thopas's tail-rhyme and the Parson's prose are still
-   written as couplets.
+   Chaucer's and copy no corpus line. Twelve `tail_rhyme` templates likewise cite Skeat's
+   *Sir Thopas* stanza Thop.2017–2022 in `corpus/chaucer_th_skeat.txt`, use its aabccb scheme
+   and 443443 feet, and label every resulting stanza as machine reconstruction. Only the Parson's
+   prose is still written as couplets.
 4. **Score.** As above: `check-reconstruction` (the tale ranges resolve as sources, through the
    same table as the analogue ids) and `validate-passage` against the General Prologue.
 
@@ -2317,6 +2319,8 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-09 the sourced tail-rhyme composer (#226) added six-line aabccb templates modelled on Skeat's *Sir Thopas* (Thop.2017–2022), with four-stress main lines, three-stress tails, explicit corpus citations and machine-reconstruction labels. Chaucer-pilgrim teller slots now follow tail rhyme; only prose remains unserved. Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
 
 On 2026-12-09 the Man of Law's and Wife of Bath's lexicon pass (#219) entered ten count-only
 lexicon entries (shulde, fifthe, hise, none, are, yeveth, endeth, spareth, filled, eldres). Each was chosen from the per-text triage after a counterfactual run over every
