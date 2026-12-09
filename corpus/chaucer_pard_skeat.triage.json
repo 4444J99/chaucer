@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 179,
-    "passed": 503,
+    "failed": 177,
+    "passed": 505,
     "total": 682
   },
   "candidates": [
@@ -129,20 +129,6 @@
       "word": "firste"
     },
     {
-      "broken": 2,
-      "fixed": 4,
-      "fixed_refs": [
-        "PardP.351",
-        "PardP.364",
-        "PardT.635",
-        "PardT.906"
-      ],
-      "gain": 2,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "holy"
-    },
-    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -201,6 +187,18 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "rede"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "PardT.613",
+        "PardT.616"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "allye"
     },
     {
       "broken": 0,
@@ -458,6 +456,19 @@
       "broken": 2,
       "fixed": 3,
       "fixed_refs": [
+        "PardP.351",
+        "PardT.635",
+        "PardT.906"
+      ],
+      "gain": 1,
+      "in_failing_lines": 4,
+      "variant": "syncope",
+      "word": "holy"
+    },
+    {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
         "PardP.407",
         "PardT.644",
         "PardT.708"
@@ -491,20 +502,9 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "herte"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PardP.445"
-      ],
-      "gain": 1,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "live"
     }
   ],
-  "candidates_considered": 430,
+  "candidates_considered": 421,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_pard_skeat.txt"

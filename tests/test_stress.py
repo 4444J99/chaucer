@@ -143,11 +143,11 @@ def test_corpus_baseline_over_the_25_canterbury_texts():
     counts = stress.tally(checks)
     # the figures README and docs/STATUS.md quote
     assert len(reader.STEMS) == 25
-    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14881, 9628)
-    assert counts["fit_rate"] == 0.647
+    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14899, 9635)
+    assert counts["fit_rate"] == 0.6467
     assert counts["allowances"] == {
-        stress.IAMBIC: 8857,
-        stress.INITIAL_INVERSION: 671,
+        stress.IAMBIC: 8863,
+        stress.INITIAL_INVERSION: 672,
         stress.HEADLESS: 71,
         stress.BROKEN_BACKED: 29,
     }

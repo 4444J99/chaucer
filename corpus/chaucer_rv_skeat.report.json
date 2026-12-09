@@ -43,7 +43,7 @@
       ]
     },
     "final_e": {
-      "count": 45,
+      "count": 44,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -70,7 +70,6 @@
         "RvT.4012",
         "RvT.4021",
         "RvT.4023",
-        "RvT.4045",
         "RvT.4054",
         "RvT.4072",
         "RvT.4076",
@@ -2684,33 +2683,11 @@
       "text": "For Iohn, in faith, I may been of your sort;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'are' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'are' unsounded",
-            "kind": "unsound_final_e",
-            "word": "are",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "RvT.4045",
-      "syllables": 11,
+      "syllables": 10,
       "text": "I is as ille a miller as are ye.'"
     },
     {
@@ -3478,19 +3455,10 @@
         "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'are' unsounded",
           "leave the final -e of 'drive' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'are' unsounded",
-            "kind": "unsound_final_e",
-            "word": "are",
-            "word_index": 1
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -3504,10 +3472,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "RvT.4110",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Now are we drive til hething and til scorn."
     },
     {
@@ -6360,13 +6328,13 @@
       "total": 66
     },
     {
-      "failed": 96,
+      "failed": 95,
       "first": "RvT.3921",
       "form": "heroic_couplet",
       "last": "RvT.4324",
       "part": "RvT",
-      "pass_rate": 0.7624,
-      "passed": 308,
+      "pass_rate": 0.7649,
+      "passed": 309,
       "total": 404
     }
   ],
@@ -6376,13 +6344,13 @@
     "sha256": "61c06ff89870c9dd10bbd98e222f4529c3a0365c30e0fa0f7b5f0dcb7833a09c"
   },
   "summary": {
-    "failed": 112,
-    "failed_excluding_recognised": 112,
-    "pass_rate": 0.7617,
-    "passed": 358,
+    "failed": 111,
+    "failed_excluding_recognised": 111,
+    "pass_rate": 0.7638,
+    "passed": 359,
     "recognised": 0,
     "total": 470,
-    "valid": 358,
-    "valid_rate": 0.7617
+    "valid": 359,
+    "valid_rate": 0.7638
   }
 }

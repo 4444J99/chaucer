@@ -37,7 +37,7 @@
       ]
     },
     "final_e": {
-      "count": 40,
+      "count": 41,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -74,6 +74,7 @@
         "ShipT.1554",
         "ShipT.1570",
         "ShipT.1583",
+        "ShipT.1593",
         "ShipT.1596",
         "ShipT.1602",
         "ShipT.1604",
@@ -90,14 +91,13 @@
       "refs": []
     },
     "irregular": {
-      "count": 4,
+      "count": 3,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "ShipT.1352",
         "ShipT.1404",
-        "ShipT.1408",
-        "ShipT.1593"
+        "ShipT.1408"
       ]
     },
     "lexicon": {
@@ -5240,21 +5240,50 @@
     },
     {
       "cause": {
-        "alternatives": [],
-        "cause": "irregular",
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
         "evidence": [
-          "14 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'kepe' unsounded",
+          "syncopate an unstressed syllable of 'tokenes'",
+          "syncopate an unstressed syllable of 'never'"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'kepe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "kepe",
+            "word_index": 1
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'tokenes'",
+            "kind": "syncope",
+            "word": "tokenes",
+            "word_index": 5
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'never'",
+            "kind": "syncope",
+            "word": "never",
+            "word_index": 6
+          }
+        ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "14 syllables; pentameter needs 10 or feminine 11"
+        "13 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "ShipT.1593",
-      "syllables": 14,
+      "syllables": 13,
       "text": "I kepe nat of hise tokenes never a deel;"
     },
     {
@@ -5660,11 +5689,11 @@
       "text": "Keep bet our good, this yeve I thee in charge.'"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ShipT.1623",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Thus endeth now my tale, and god us sende"
     },
     {

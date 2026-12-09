@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 110,
-    "passed": 290,
+    "failed": 109,
+    "passed": 291,
     "total": 400
   },
   "candidates": [
@@ -72,6 +72,19 @@
       "word": "wolde"
     },
     {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "FrT.1361",
+        "FrT.1530",
+        "FrT.1554"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "bothe"
+    },
+    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -136,30 +149,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "FrT.1422",
-        "FrT.1441"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "conscience"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "FrT.1395",
-        "FrT.1424"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "dere"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "FrT.1319",
         "FrT.1330"
       ],
@@ -203,18 +192,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "swiche"
-    },
-    {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "FrT.1361",
-        "FrT.1530"
-      ],
-      "gain": 1,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "bothe"
     },
     {
       "broken": 1,
@@ -301,13 +278,13 @@
       "broken": 1,
       "fixed": 2,
       "fixed_refs": [
-        "FrT.1422",
-        "FrT.1441"
+        "FrT.1395",
+        "FrT.1424"
       ],
       "gain": 1,
       "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "conscience"
+      "variant": "no_final_e",
+      "word": "dere"
     },
     {
       "broken": 0,
@@ -474,9 +451,31 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "algates"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "FrT.1596"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "answere"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "FrT.1596"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "answere"
     }
   ],
-  "candidates_considered": 252,
+  "candidates_considered": 249,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fr_skeat.txt"
