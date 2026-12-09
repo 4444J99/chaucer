@@ -225,6 +225,14 @@ NEW_TALES = {
         "portrait": "chaucer-gp-skeat:GP.164",
         "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
     },
+    "third-priest-with-prioress.outbound-1.full": {
+        "pilgrim": "third-priest-with-prioress",
+        "folder": "2026-12-03-third-priest",
+        "lines": 200,
+        "analogues": {"analogue:gesta-romanorum"},
+        "portrait": "chaucer-gp-skeat:GP.164",
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+    },
     "haberdasher.outbound-1.full": {
         "pilgrim": "haberdasher",
         "folder": "2026-12-02-haberdasher",
@@ -243,6 +251,7 @@ CLEAN_TALES = (
     "plowman.outbound-1.full",
     "carpenter.outbound-1.full",
     "second-priest-with-prioress.outbound-1.full",
+    "third-priest-with-prioress.outbound-1.full",
     "haberdasher.outbound-1.full",
 )
 
@@ -394,6 +403,19 @@ def test_the_second_priests_tale_cites_its_portrait_and_its_unchecked_details():
     )
     assert {s for e in tale["episodes"] for s in e["sources"]} >= {
         "analogue:handlyng-synne",
+        "analogue:gesta-romanorum",
+        "GP.164",
+    }
+
+
+def test_the_third_priests_tale_cites_its_portrait_and_its_unchecked_details():
+    tale = next(
+        t
+        for t in json.loads(DATA.read_text("utf-8"))["tales"]
+        if t["pilgrim"] == "third-priest-with-prioress"
+    )
+    assert "GP.164" in tale["choice"] and "not checked against a printed edition" in tale["choice"]
+    assert {s for e in tale["episodes"] for s in e["sources"]} >= {
         "analogue:gesta-romanorum",
         "GP.164",
     }

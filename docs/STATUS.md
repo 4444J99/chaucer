@@ -106,7 +106,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 
 - Plan `four-tales`: 124 slots, 101 missing; 31 tellers, 9 with no surviving tale.
 - Composer: 17 analogues, 103 templates, evidence for 9 pilgrims with no tale and 22 tellers with one; serves 101 of 101 missing slots.
-- Runs so far: 7.
+- Runs so far: 8.
 
 | Run | Kind | Slot | Lines | Metre pass rate | Stress fit | Accepted |
 |-----|------|------|------:|----------------:|-----------:|:--------:|
@@ -117,6 +117,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 | `corpus/reconstructions/full/2026-12-01-plowman` | full | `plowman.outbound-1` | 202 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-02-haberdasher` | full | `haberdasher.outbound-1` | 204 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-02-second-priest` | full | `second-priest-with-prioress.outbound-1` | 200 | 100.00% | 100.00% | yes |
+| `corpus/reconstructions/full/2026-12-03-third-priest` | full | `third-priest-with-prioress.outbound-1` | 200 | 100.00% | 100.00% | yes |
 
 ## Validation
 
@@ -160,12 +161,12 @@ Has:
 
 - A ledger of 101 missing slots of 124 under the Host's plan (31 tellers, 9 with no tale).
 - A template composer with 17 cited analogues and 66 couplet, 25 rhyme-royal stanza and 12 Monk's-stanza templates, with evidence for 9 pilgrims who have no tale and 22 tellers who have one; it serves 101 of the 101 missing slots.
-- 7 labelled machine reconstruction runs so far, 7 accepted by the reconstruction check.
-- 5 full-length reconstruction(s) of at least 200 lines, with evidence, plan, scansion, validation and every failing line: yeoman-knights-servant.outbound-1 (220 lines), carpenter.outbound-1 (204 lines), plowman.outbound-1 (202 lines), haberdasher.outbound-1 (204 lines), second-priest-with-prioress.outbound-1 (200 lines).
+- 8 labelled machine reconstruction runs so far, 8 accepted by the reconstruction check.
+- 6 full-length reconstruction(s) of at least 200 lines, with evidence, plan, scansion, validation and every failing line: yeoman-knights-servant.outbound-1 (220 lines), carpenter.outbound-1 (204 lines), plowman.outbound-1 (202 lines), haberdasher.outbound-1 (204 lines), second-priest-with-prioress.outbound-1 (200 lines), third-priest-with-prioress.outbound-1 (200 lines).
 
 Lacks:
 
-- 96 of 101 missing slots have no run yet.
+- 95 of 101 missing slots have no run yet.
 - The composer (template composer chaucer.compose/1) fills its 103 fixed templates; it does not write free verse.
 - The composer does not write these forms of the surviving tales, and uses another for their tellers: prose, tail_rhyme.
 

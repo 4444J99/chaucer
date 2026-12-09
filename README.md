@@ -2314,6 +2314,14 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-08 the Third Priest's full-length machine reconstruction (#211) was added:
+`corpus/reconstructions/full/2026-12-03-third-priest/`, 200 lines in heroic couplets after Gesta
+Romanorum, framed by the three priests' shared General Prologue portrait (GP.163-164); every line
+passes check-reconstruction and the stress criterion. Tests for the new tale were added to
+`tests/test_fulltale.py`; `tests/test_regenerate.py` confirms the new artefact folder is tracked and
+regenerated. Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
+
 On 2026-12-08 the Cook's course (#220) was added: `chaucer course --text ck` writes
 `corpus/course/ck/`, 5 lessons over the Cook's Prologue and Tale's 98 lines, continuing the General
 Prologue, Knight's, Miller's and Reeve's courses and completing Fragment I; the artefact step in
