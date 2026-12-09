@@ -44,6 +44,7 @@ TEMPLATE_FORM_NAMES = {
     "heroic_couplet": "couplet",
     "rhyme_royal": "rhyme-royal stanza",
     "monk_stanza": "Monk's-stanza",
+    "tail_rhyme": "tail-rhyme stanza",
 }
 # The catalogue works each committed corpus text contains (prologues and links go with the tale
 # they introduce, as in the tale-order catalogue).

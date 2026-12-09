@@ -110,7 +110,7 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 
 def test_reports_count_the_pass():
-    for stem, total, passed in (("rv", 470, 358), ("shp", 434, 340)):
+    for stem, total, passed in (("rv", 470, 359), ("shp", 434, 340)):
         path = CORPUS / f"chaucer_{stem}_skeat.report.json"
         summary = json.loads(path.read_text("utf-8"))["summary"]
         assert (summary["total"], summary["passed"]) == (total, passed), stem

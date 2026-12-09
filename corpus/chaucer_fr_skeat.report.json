@@ -125,7 +125,7 @@
       ]
     },
     "lexicon": {
-      "count": 18,
+      "count": 17,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -139,7 +139,6 @@
         "FrT.1395",
         "FrT.1406",
         "FrT.1407",
-        "FrT.1422",
         "FrT.1429",
         "FrT.1439",
         "FrT.1441",
@@ -1093,11 +1092,11 @@
       "text": "Now telleth forth, thogh that the Somnour gale,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "FrT.1337",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Ne spareth nat, myn owene maister dere.'"
     },
     {
@@ -2200,34 +2199,11 @@
       "text": "In myn offyce how I may most winne;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'conscience': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'conscience': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "conscience",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1422",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And spareth nat for conscience ne sinne,"
     },
     {
@@ -4137,8 +4113,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'Bothe' unsounded",
-          "leave the final -e of 'hise' unsounded"
+          "leave the final -e of 'Bothe' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -4149,24 +4124,16 @@
             "kind": "unsound_final_e",
             "word": "Bothe",
             "word_index": 0
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'hise' unsounded",
-            "kind": "unsound_final_e",
-            "word": "hise",
-            "word_index": 6
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "FrT.1554",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Bothe hey and cart, and eek hise caples three.'"
     },
     {
@@ -5767,13 +5734,13 @@
       "total": 34
     },
     {
-      "failed": 103,
+      "failed": 102,
       "first": "FrT.1299",
       "form": "heroic_couplet",
       "last": "FrT.1664",
       "part": "FrT",
-      "pass_rate": 0.7186,
-      "passed": 263,
+      "pass_rate": 0.7213,
+      "passed": 264,
       "total": 366
     }
   ],
@@ -5783,13 +5750,13 @@
     "sha256": "a96a111b3da7cc38f872929bbcd936953841dbb2e5f71067f32cdcca2a5b42a5"
   },
   "summary": {
-    "failed": 110,
-    "failed_excluding_recognised": 110,
-    "pass_rate": 0.725,
-    "passed": 290,
+    "failed": 109,
+    "failed_excluding_recognised": 109,
+    "pass_rate": 0.7275,
+    "passed": 291,
     "recognised": 0,
     "total": 400,
-    "valid": 290,
-    "valid_rate": 0.725
+    "valid": 291,
+    "valid_rate": 0.7275
   }
 }

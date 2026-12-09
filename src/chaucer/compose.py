@@ -82,10 +82,10 @@ FUNCTIONS = (
 FILLER_SLOTS = ("hero", "place", "trouble", "foe", "helper", "deed", "reward", "virtue")
 COUPLET_FORM = "heroic_couplet"
 # The verse forms the composer writes, and the lines in one template (a couplet or a stanza).
-COMPOSED_FORMS = {COUPLET_FORM: 2, "rhyme_royal": 7, "monk_stanza": 8}
+COMPOSED_FORMS = {COUPLET_FORM: 2, "rhyme_royal": 7, "monk_stanza": 8, "tail_rhyme": 6}
 # Forms whose templates must cite, for each rhyme pair of the scheme, a pair of the committed
 # rhyme index (``corpus/rhyme/rhyme_index.json``) with the same two rhyme words.
-CITED_RHYME_FORMS = frozenset({"monk_stanza"})
+CITED_RHYME_FORMS = frozenset({"monk_stanza", "tail_rhyme"})
 # Who a template serves: every teller, or only tellers who have already told a tale (a
 # ``told`` prologue says so). A teller with a surviving tale opens with a ``told`` prologue.
 SCOPES = ("any", "told")
@@ -207,6 +207,7 @@ class Template:
     rhymes: tuple[RhymeCitation, ...] = ()
     analogue: str | None = None  # a fixed passage written for one analogue only
     teller: str | None = None  # a fixed passage written for one teller only
+    source: str | None = None  # literary model for a sourced stanza template
 
 
 @dataclass(frozen=True)
@@ -277,7 +278,8 @@ def scheme_pairs(form: str) -> list[tuple[int, int]]:
     next line on the same rhyme, as :func:`chaucer.corpus.rhyme_pairs` pairs corpus lines."""
     last: dict[str, int] = {}
     out = []
-    for n, letter in enumerate(SCHEMES[form], start=1):
+    scheme = "aabccb" if form == "tail_rhyme" else SCHEMES[form]
+    for n, letter in enumerate(scheme, start=1):
         if letter in last:
             out.append((last[letter], n))
         last[letter] = n
@@ -440,7 +442,14 @@ def validate_composition(
             rhymes,
             only_analogue,
             only_teller,
+            t.get("source"),
         )
+        if template.source is not None and not isinstance(template.source, str):
+            raise CompositionError(f"{where}.source must be a string")
+        if form == "tail_rhyme" and not template.source:
+            raise CompositionError(f"{where}.source must cite the tail-rhyme literary model")
+        if form == "tail_rhyme":
+            _check_source_covers_rhymes(template, where)
         allowed = {"teller", "trait"} if function == "prologue" else set(FILLER_SLOTS)
         if unknown := sorted(template_fields(template) - allowed):
             raise CompositionError(f"{where}: unknown fields {unknown}")
@@ -525,6 +534,29 @@ def validate_composition(
     )
 
 
+_REF = re.compile(r"^([A-Za-z]+)\.(\d+)$")
+
+
+def _check_source_covers_rhymes(template: Template, where: str) -> None:
+    """Raise unless ``template.source`` is ``<text>:<ref>-<ref>`` and every rhyme pair the
+    template cites lies inside that range, so the header never cites lines it did not use."""
+    _text, sep, span = (template.source or "").partition(":")
+    ends = span.split("-")
+    parsed = [_REF.match(e) for e in ends]
+    if not sep or len(ends) != 2 or not all(parsed):
+        raise CompositionError(f"{where}.source must be '<text>:<first ref>-<last ref>'")
+    (pa, na), (pb, nb) = (m.groups() for m in parsed if m)
+    if pa != pb or int(na) > int(nb):
+        raise CompositionError(f"{where}.source {template.source!r} is not an ascending range")
+    for cite in template.rhymes:
+        for ref in cite.refs:
+            m = _REF.match(ref)
+            if m is None or m.group(1) != pa or not int(na) <= int(m.group(2)) <= int(nb):
+                raise CompositionError(
+                    f"{where}: cited line {ref} is outside the source range {template.source!r}"
+                )
+
+
 def load_composition(
     catalogue: TaleOrderCatalogue, data: ReconstructionData, path: Path | None = None
 ) -> CompositionData:
@@ -545,6 +577,14 @@ def analogue_sources(comp: CompositionData) -> dict[str, str]:
         for tale in profile.tales:
             out[tale.source_id] = (
                 f"{tale.work}: lines {tale.start}-{tale.end} of corpus/{tale.text}.txt"
+            )
+    for template in comp.templates:
+        if template.source:
+            text, _, span = template.source.partition(":")
+            first, _, last = span.partition("-")
+            out[template.source] = (
+                f"machine stanza template modelled on W. W. Skeat's text of Sir Thopas, "
+                f"corpus/{text}.txt, lines {first}-{last}"
             )
     return out
 
@@ -902,9 +942,9 @@ def _fill(line: str, values: dict[str, str]) -> str:
     return _FIELD.sub(lambda m: values[m.group(1)], line)
 
 
-def _scan(line: str, lexicon: Lexicon | None) -> dict[str, Any]:
+def _scan(line: str, lexicon: Lexicon | None, feet: int = 5) -> dict[str, Any]:
     scan = scan_line(line, lexicon)
-    verdict = validate(scan)
+    verdict = validate(scan, feet)
     return {
         "syllables": scan.syllables,
         "ok": verdict.ok,
@@ -914,10 +954,12 @@ def _scan(line: str, lexicon: Lexicon | None) -> dict[str, Any]:
     }
 
 
-def _first_scanning(line: str, lexicon: Lexicon | None, known: set[str]) -> str | None:
+def _first_scanning(
+    line: str, lexicon: Lexicon | None, known: set[str], feet: int = 5
+) -> str | None:
     for candidate in _choices(line):
         text = _tidy(candidate)
-        if _normalise(text) not in known and validate(scan_line(text, lexicon)).ok:
+        if _normalise(text) not in known and validate(scan_line(text, lexicon), feet).ok:
             return text
     return None
 
@@ -944,8 +986,9 @@ def _couplet(
             break
         values = dict(zip(names, combo, strict=True))
         made: list[str] = []
-        for line in template.lines:
-            text = _first_scanning(_fill(line, values), lexicon, known)
+        feet = (4, 4, 3, 4, 4, 3) if template.form == "tail_rhyme" else (5,) * len(template.lines)
+        for line, line_feet in zip(template.lines, feet, strict=True):
+            text = _first_scanning(_fill(line, values), lexicon, known, line_feet)
             if text is None:
                 break
             made.append(text)
@@ -1020,7 +1063,8 @@ def compose(
             )
         template, couplet, values = chosen
         used.add(template.id)
-        for text in couplet:
+        feet = (4, 4, 3, 4, 4, 3) if form == "tail_rhyme" else (5,) * len(couplet)
+        for text, line_feet in zip(couplet, feet, strict=True):
             out.append(
                 {
                     "ref": f"MR.{len(out) + 1}",
@@ -1030,8 +1074,12 @@ def compose(
                     "function": beat["function"],
                     "template": template.id,
                     "fillers": values,
-                    "sources": list(beat["sources"]),
-                    "scansion": _scan(text, lexicon),
+                    "sources": list(
+                        dict.fromkeys(
+                            [*beat["sources"], *([template.source] if template.source else [])]
+                        )
+                    ),
+                    "scansion": _scan(text, lexicon, line_feet),
                 }
             )
     return out
@@ -1075,7 +1123,10 @@ def render_file(
 ) -> str:
     """The reconstruction file: the required header, then each beat's couplet with its sources."""
     sources = list(
-        dict.fromkeys(src for beat in plan["beats"] for src in beat["sources"])
+        dict.fromkeys(
+            [src for beat in plan["beats"] for src in beat["sources"]]
+            + [src for line in lines for src in line["sources"]]
+        )
         | dict.fromkeys(data.evidence[e].source_id for e in ledger.plan.evidence[:1])
     )
     out = [
@@ -1099,11 +1150,16 @@ def render_file(
         out.append(f"# form: {plan['verse_form']} {' '.join(parts)}")
     for beat in plan["beats"]:
         out.append("")
+        beat_lines = [x for x in lines if x["beat"] == beat["n"]]
+        if plan["verse_form"] == "tail_rhyme":
+            out.append(f"# stanza: {beat_lines[0]['ref']} aabccb 443443")
+        beat_sources = dict.fromkeys(src for line in beat_lines for src in line["sources"])
         out.append(
             f"# beat {beat['n']} {beat['function']} [machine reconstruction] "
-            f"after {', '.join(beat['sources'])} = {beat['gloss']}"
+            f"after {', '.join(beat_sources)} "
+            f"= {beat['gloss']}"
         )
-        out += [f"{x['ref']}\t{x['text']}" for x in lines if x["beat"] == beat["n"]]
+        out += [f"{x['ref']}\t{x['text']}" for x in beat_lines]
     return "\n".join(out) + "\n"
 
 

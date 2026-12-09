@@ -148,7 +148,7 @@ def test_the_prologue_cites_the_portrait_and_the_surviving_tale(inputs):
         ("monk.outbound-2", "monk_stanza", "monk_stanza", "which the composer follows"),
         ("monk.homeward-2", "monk_stanza", "monk_stanza", "which the composer follows"),
         ("parson.outbound-2", "heroic_couplet", "prose", "the prose of the surviving tale"),
-        ("chaucer-pilgrim.homeward-2", "heroic_couplet", "tail_rhyme", "Host stops Sir Thopas"),
+        ("chaucer-pilgrim.homeward-2", "tail_rhyme", "tail_rhyme", "which the composer follows"),
     ],
 )
 def test_the_verse_form_follows_the_surviving_tale_and_the_plan_says_which(
@@ -391,7 +391,9 @@ def test_monk_stanza_rhyme_pairs_are_cited_from_the_committed_rhyme_index(inputs
     stanzas = [t for t in comp.templates if t.form == "monk_stanza"]
     assert {t.function for t in stanzas} == set(compose.FUNCTIONS)
     assert all(t.scope == "told" for t in stanzas)
-    assert compose.verify_template_rhymes(comp, _rhyme_index()) == 5 * len(stanzas)
+    assert compose.verify_template_rhymes(comp, _rhyme_index()) == sum(
+        len(template.rhymes) for template in comp.templates
+    )
     for template in stanzas:
         assert [(c.a, c.b) for c in template.rhymes] == [(1, 3), (2, 4), (4, 5), (5, 7), (6, 8)]
         for cite in template.rhymes:
@@ -415,17 +417,15 @@ def test_a_rhyme_citation_the_index_does_not_attest_is_refused(inputs, refs, mes
         compose.verify_template_rhymes(dataclasses.replace(comp, templates=other), _rhyme_index())
 
 
-def test_prose_and_tail_rhyme_tellers_still_get_the_substitute_form(inputs):
+def test_only_prose_tellers_still_get_the_substitute_form(inputs):
     _, _, comp, _, _, _ = inputs
     assert {f.recorded: f.composed for f in comp.forms.values() if f.composed != f.recorded} == {
-        "prose": "heroic_couplet",
-        "tail_rhyme": "heroic_couplet",
+        "prose": "heroic_couplet"
     }
     assert comp.forms["monk_stanza"].composed == "monk_stanza"
-    for slot_id, recorded in (
-        ("parson.homeward-1", "prose"),
-        ("chaucer-pilgrim.homeward-1", "tail_rhyme"),
-    ):
-        plan = _tale(inputs, slot_id)["tale_plan"]
-        assert plan["verse_form"] == "heroic_couplet"
-        assert plan["model_verse_form"] == recorded
+    prose = _tale(inputs, "parson.homeward-1")["tale_plan"]
+    assert prose["verse_form"] == "heroic_couplet"
+    assert prose["model_verse_form"] == "prose"
+    tail = _tale(inputs, "chaucer-pilgrim.homeward-1")["tale_plan"]
+    assert tail["verse_form"] == "tail_rhyme"
+    assert tail["model_verse_form"] == "tail_rhyme"
