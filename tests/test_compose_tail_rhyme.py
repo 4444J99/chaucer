@@ -1,6 +1,10 @@
 """Sourced six-line tail-rhyme composition for Chaucer's teller slot."""
 
+import copy
+import json
 from pathlib import Path
+
+import pytest
 
 from chaucer import compose, orders, reconstruct
 from chaucer.corpus import parse_corpus, rhyme_pairs
@@ -35,7 +39,8 @@ def test_chaucer_slot_composes_sourced_aabccb_stanzas_with_443443_feet():
     assert all(line["label"] == "machine reconstruction" for line in result["lines"])
     assert all(line["scansion"]["ok"] for line in result["lines"])
     assert all(
-        "chaucer_th_skeat:Thop.2017-Thop.2022" in line["sources"] for line in result["lines"]
+        any(src.startswith("chaucer_th_skeat:Thop.") for src in line["sources"])
+        for line in result["lines"]
     )
     rhyme = next(
         criterion
@@ -52,7 +57,9 @@ def test_every_tail_rhyme_template_cites_skeat_and_attested_rhyme_pairs():
     composition = compose.load_composition(catalogue, reconstruct.load_data(catalogue))
     templates = [t for t in composition.templates if t.form == "tail_rhyme"]
     assert {t.function for t in templates} == set(compose.FUNCTIONS)
-    assert all(t.source == "chaucer_th_skeat:Thop.2017-Thop.2022" for t in templates)
+    for t in templates:  # each source is exactly the span of the lines the template cites
+        numbers = [int(ref.split(".")[1]) for cite in t.rhymes for ref in cite.refs]
+        assert t.source == f"chaucer_th_skeat:Thop.{min(numbers)}-Thop.{max(numbers)}"
     assert all(len(t.rhymes) == 3 for t in templates)
 
 
@@ -78,3 +85,67 @@ def test_a_tail_rhyme_draft_does_not_repeat_one_stanza_for_every_beat():
     stanzas = {tuple(lines[i : i + 6]) for i in range(0, len(lines), 6)}
     assert len(stanzas) == len(lines) // 6
     assert len(set(lines)) > len(lines) // 2
+
+
+def _draft_inputs():
+    catalogue = orders.load_catalogue()
+    data = reconstruct.load_data(catalogue)
+    composition = compose.load_composition(catalogue, data)
+    ledger = reconstruct.build_ledger(catalogue, data)
+    gp = parse_corpus((ROOT / "corpus/chaucer_gp_skeat.txt").read_bytes(), "chaucer_gp_skeat")
+    texts = compose.load_texts(ROOT / "corpus", ["chaucer_th_skeat", "chaucer_mel_skeat"])
+    result = compose.reconstruct_tale(
+        catalogue, data, composition, ledger, gp, "chaucer-pilgrim", texts=texts
+    )
+    return catalogue, data, composition, gp, result
+
+
+def test_the_header_cites_each_stanzas_own_thopas_lines_not_one_fixed_range():
+    _, _, composition, _, _ = _draft_inputs()
+    sources = compose.analogue_sources(composition)
+    spans = {t.source for t in composition.templates if t.form == "tail_rhyme"}
+    assert len(spans) > 1
+    for span in spans:
+        first, last = span.split(":")[1].split("-")
+        assert sources[span].endswith(f"lines {first}-{last}")
+        assert "Thop.2017-Thop.2022" not in sources[span] or span.endswith("2017-Thop.2022")
+
+
+def test_a_template_source_that_does_not_cover_its_cited_lines_is_refused():
+    catalogue = orders.load_catalogue()
+    data = reconstruct.load_data(catalogue)
+    raw = json.loads((ROOT / "src/chaucer/data/composition.json").read_text("utf-8"))
+    bad = copy.deepcopy(raw)
+    template = next(t for t in bad["templates"] if t.get("form") == "tail_rhyme")
+    template["source"] = "chaucer_th_skeat:Thop.2017-Thop.2022"
+    template["rhymes"][1]["refs"] = ["Thop.2084", "Thop.2085"]
+    with pytest.raises(compose.CompositionError, match="outside the source range"):
+        compose.validate_composition(bad, catalogue, data, json.dumps(bad))
+    worse = copy.deepcopy(raw)
+    next(t for t in worse["templates"] if t.get("form") == "tail_rhyme")["source"] = "Thop.1-2"
+    with pytest.raises(compose.CompositionError, match="source must be"):
+        compose.validate_composition(worse, catalogue, data, json.dumps(worse))
+
+
+def test_check_reconstruction_scans_a_tail_rhyme_draft_at_4_4_3_4_4_3():
+    catalogue, data, composition, gp, result = _draft_inputs()
+    extra = compose.analogue_sources(composition)
+    report = reconstruct.check_reconstruction(
+        result["file"], catalogue, data, gp, extra_sources=extra
+    )
+    assert report["form"] == "tail_rhyme"
+    assert report["summary"]["total"] == report["lines_checked"] == 60
+    assert report["summary"]["failed"] == 0
+
+
+def test_check_reconstruction_fails_a_tail_rhyme_line_of_the_wrong_length():
+    catalogue, data, composition, gp, result = _draft_inputs()
+    extra = compose.analogue_sources(composition)
+    rows = result["file"].split("\n")
+    index = next(i for i, row in enumerate(rows) if row.startswith("MR.3\t"))
+    rows[index] = "MR.3\tAnd bad hem herkne to his wonderful long tale of armes and ladyes"
+    report = reconstruct.check_reconstruction(
+        "\n".join(rows), catalogue, data, gp, extra_sources=extra
+    )
+    assert report["summary"]["failed"] >= 1
+    assert next(r for r in report["lines"] if r["ref"] == "MR.3")["ok"] is False

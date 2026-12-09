@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- Tail-rhyme templates now cite their own *Sir Thopas* lines (each template's `source` is the span of the rhyme pairs it cites, checked at load), and `chaucer check-reconstruction` scans tail-rhyme drafts at 4-4-3-4-4-3 stresses instead of accepting them unscanned (follow-up to #226).
 - Sourced six-line tail-rhyme (`aabccb`) composition templates (#226), modelled on Skeat’s *Sir Thopas* with four-stress main lines and three-stress tails, now serve Chaucer-pilgrim teller slots; each of the twelve narrative functions has its own stanza with the beat's fillers (hero, place, trouble, foe, deed, reward, virtue), so a draft no longer repeats one stanza for every beat; generated stanzas remain explicitly labelled machine reconstructions.
 - The Man of Law's and Wife of Bath's lexicon pass (#219) enters ten count-only lexicon entries (shulde, fifthe, hise, none, are, yeveth, endeth, spareth, filled, eldres; none ends a verse line): 22 lines across the corpus now scan, 6 in the Man of Law's (871 to 877 of 1,190) and 6 in the Wife of Bath's (881 to 887 of 1,264), and none that passed breaks (#224).
 - A third edition-linked apparatus entry (#221): GP.49, Skeat's *as hethenesse* (Hengwrt, Harleian 7334) against the Riverside *as in hethenesse*, with its page `corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html`, linked from the variants page on the site; Skeat's vol. 5 note is recorded as not consulted.

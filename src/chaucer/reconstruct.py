@@ -42,6 +42,8 @@ CHECK_SCHEMA = "chaucer.reconstruction-check/1"
 
 LEGS = ("outbound", "homeward")
 PENTAMETER_FORMS = frozenset({"heroic_couplet", "rhyme_royal", "monk_stanza"})
+# Sir Thopas's stanza: aabccb with 4, 4, 3, 4, 4, 3 stresses; scanned line by line in that cycle.
+TAIL_RHYME_FEET = (4, 4, 3, 4, 4, 3)
 _PLACEHOLDERS = frozenset({"tbd", "todo", "unknown", "none", "n/a", "?", "-"})
 _ISO_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 HEADER_KEYS = frozenset({"label", "slot", "plan", "counting", "generator", "sources"})
@@ -571,7 +573,11 @@ def brief(
             "meter_gate": (
                 "chaucer check-reconstruction runs the final -e scansion validator"
                 if form in PENTAMETER_FORMS
-                else f"none: the validator scans pentameter and {form} is not"
+                else (
+                    "chaucer check-reconstruction scans the 4-4-3-4-4-3 stanza lines"
+                    if form == "tail_rhyme"
+                    else f"none: the validator scans pentameter and {form} is not"
+                )
             ),
             "no_verbatim_corpus_lines": True,
         },
@@ -679,15 +685,35 @@ def check_reconstruction(
     if not verse:
         raise ReconstructionError("no verse lines after the header")
     form, _ = slot_form(catalogue, slot.teller)
-    scanned = form in PENTAMETER_FORMS
+    tail = form == "tail_rhyme"
+    scanned = form in PENTAMETER_FORMS or tail
     results = []
     stress_checks: list[stress_mod.StressCheck] = []
-    for line in verse:
+    for index, line in enumerate(verse):
         if (ref := known.get(_normalise(line.text))) is not None:
             raise ReconstructionError(f"{line.ref} copies {ref} verbatim")
         if not scanned:
             continue
         scan = scan_line(line.text, lexicon)
+        if tail:  # the stanza's own line length; the stress check below is pentameter-only
+            result = validate(scan, TAIL_RHYME_FEET[index % len(TAIL_RHYME_FEET)])
+            results.append(
+                {
+                    "ref": line.ref,
+                    "text": line.text,
+                    "syllables": scan.syllables,
+                    "ok": result.ok,
+                    "kind": result.kind,
+                    "reasons": list(result.reasons),
+                    "stress": {
+                        "ok": True,
+                        "aligned": False,
+                        "pattern": "",
+                        "detail": "not checked for tail-rhyme lines",
+                    },
+                }
+            )
+            continue
         result = validate(scan)
         check = stress_mod.check_scan(scan)
         stress_checks.append(check)
@@ -725,7 +751,7 @@ def check_reconstruction(
         "form": form,
         "lines_checked": len(verse),
         "summary": meter,
-        "stress": stress_mod.tally(stress_checks) if scanned else None,
+        "stress": stress_mod.tally(stress_checks) if stress_checks else None,
         "lines": results,
     }
 

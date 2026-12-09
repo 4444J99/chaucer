@@ -448,6 +448,8 @@ def validate_composition(
             raise CompositionError(f"{where}.source must be a string")
         if form == "tail_rhyme" and not template.source:
             raise CompositionError(f"{where}.source must cite the tail-rhyme literary model")
+        if form == "tail_rhyme":
+            _check_source_covers_rhymes(template, where)
         allowed = {"teller", "trait"} if function == "prologue" else set(FILLER_SLOTS)
         if unknown := sorted(template_fields(template) - allowed):
             raise CompositionError(f"{where}: unknown fields {unknown}")
@@ -532,6 +534,29 @@ def validate_composition(
     )
 
 
+_REF = re.compile(r"^([A-Za-z]+)\.(\d+)$")
+
+
+def _check_source_covers_rhymes(template: Template, where: str) -> None:
+    """Raise unless ``template.source`` is ``<text>:<ref>-<ref>`` and every rhyme pair the
+    template cites lies inside that range, so the header never cites lines it did not use."""
+    _text, sep, span = (template.source or "").partition(":")
+    ends = span.split("-")
+    parsed = [_REF.match(e) for e in ends]
+    if not sep or len(ends) != 2 or not all(parsed):
+        raise CompositionError(f"{where}.source must be '<text>:<first ref>-<last ref>'")
+    (pa, na), (pb, nb) = (m.groups() for m in parsed if m)
+    if pa != pb or int(na) > int(nb):
+        raise CompositionError(f"{where}.source {template.source!r} is not an ascending range")
+    for cite in template.rhymes:
+        for ref in cite.refs:
+            m = _REF.match(ref)
+            if m is None or m.group(1) != pa or not int(na) <= int(m.group(2)) <= int(nb):
+                raise CompositionError(
+                    f"{where}: cited line {ref} is outside the source range {template.source!r}"
+                )
+
+
 def load_composition(
     catalogue: TaleOrderCatalogue, data: ReconstructionData, path: Path | None = None
 ) -> CompositionData:
@@ -555,9 +580,11 @@ def analogue_sources(comp: CompositionData) -> dict[str, str]:
             )
     for template in comp.templates:
         if template.source:
+            text, _, span = template.source.partition(":")
+            first, _, last = span.partition("-")
             out[template.source] = (
-                "machine stanza template modelled on W. W. Skeat's text of Sir Thopas, "
-                "corpus/chaucer_th_skeat.txt, lines Thop.2017-Thop.2022"
+                f"machine stanza template modelled on W. W. Skeat's text of Sir Thopas, "
+                f"corpus/{text}.txt, lines {first}-{last}"
             )
     return out
 
