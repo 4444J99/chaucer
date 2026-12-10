@@ -1362,11 +1362,12 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,881 aligned, 9,628 fit (0.647: 8,857
-iambic, 671 initial inversion, 71 headless, 29 broken-backed); in the General Prologue 515 of 752
-(0.6848). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
-is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
-the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,881 aligned, 9,876 fit (0.6637: 9,148
+iambic, 630 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 529 of 752
+(0.7035). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
+the first syllable until #238 fixed those three (the fit rose from 9,628 of 14,881, 0.647, and
+from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
 baseline. `validate-passage` reports the criterion with each line's pattern (`/` stressed, `x`
 unstressed, `.` free), its allowance or its conflicts; `check-reconstruction` reports the same per
@@ -2313,6 +2314,12 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-10 the stress fix (#238) made *bi-* an unstressed prefix (`phonology.UNSTRESSED_PREFIXES`)
+and entered *upon* and *namore* in the lexicon with stress on the last syllable, citing ten Brink on
+word accent (page not checked). Stress fit over the 25 Tales: 9,628 of 14,881 (0.647) before, 9,876
+(0.6637) after; General Prologue 515 of 752 (0.6848) before, 529 (0.7035) after. Ran `chaucer
+regenerate`, `ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q`.
 
 On 2026-12-08 the Cook's course (#220) was added: `chaucer course --text ck` writes
 `corpus/course/ck/`, 5 lessons over the Cook's Prologue and Tale's 98 lines, continuing the General

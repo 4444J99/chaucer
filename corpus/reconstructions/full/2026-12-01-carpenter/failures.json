@@ -4,7 +4,7 @@
     "line_length": 0,
     "metre": 0,
     "rhyme": 0,
-    "stress": 0,
+    "stress": 1,
     "vocabulary": 0
   },
   "definitions": {
@@ -17,7 +17,18 @@
   },
   "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments)",
   "label": "machine reconstruction",
-  "lines": [],
+  "lines": [
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "unstressed syllable of 'upon' at beat position 6; stressed syllable of 'upon' at off-beat position 7"
+        }
+      ],
+      "ref": "MR.133",
+      "text": "He maketh a ship upon drye lond,"
+    }
+  ],
   "made_on": "2026-12-01",
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
   "schema": "chaucer.full-reconstruction/1",

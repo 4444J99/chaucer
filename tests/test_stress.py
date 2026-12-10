@@ -143,21 +143,21 @@ def test_corpus_baseline_over_the_25_canterbury_texts():
     counts = stress.tally(checks)
     # the figures README and docs/STATUS.md quote
     assert len(reader.STEMS) == 25
-    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14881, 9628)
-    assert counts["fit_rate"] == 0.647
+    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14881, 9876)
+    assert counts["fit_rate"] == 0.6637
     assert counts["allowances"] == {
-        stress.IAMBIC: 8857,
-        stress.INITIAL_INVERSION: 671,
+        stress.IAMBIC: 9148,
+        stress.INITIAL_INVERSION: 630,
         stress.HEADLESS: 71,
-        stress.BROKEN_BACKED: 29,
+        stress.BROKEN_BACKED: 27,
     }
 
 
 def test_the_criterion_in_validate_passage_against_the_general_prologue():
     path = CORPUS / "chaucer_gp_skeat.txt"
     profile = validation.profile_corpus(parse_corpus(path.read_bytes(), path.stem))
-    assert profile.stress["aligned"] == 752 and profile.stress["fit"] == 515
-    assert profile.stress["fit_rate"] == 0.6848
+    assert profile.stress["aligned"] == 752 and profile.stress["fit"] == 529
+    assert profile.stress["fit_rate"] == 0.7035
     passage = [
         CorpusLine("p:1", _lines("chaucer_gp_skeat")["GP.105"]),
         CorpusLine("p:2", _lines("chaucer_gp_skeat")["GP.44"]),
@@ -166,7 +166,7 @@ def test_the_criterion_in_validate_passage_against_the_general_prologue():
     report = validation.validate_passage(passage, profile)
     crit = next(c for c in report["criteria"] if c["id"] == "stress")
     assert crit["score"] == 0.5
-    assert crit["corpus_baseline"]["fit_rate"] == 0.6848
+    assert crit["corpus_baseline"]["fit_rate"] == 0.7035
     m = crit["measured"]
     assert (m["aligned"], m["fit"], m["unaligned"]) == (2, 1, 1)
     rows = {r["ref"]: r for r in m["per_line"]}
@@ -176,7 +176,7 @@ def test_the_criterion_in_validate_passage_against_the_general_prologue():
     assert report["combined_score"] is None
     text = validation.format_text(report)
     assert "== Stress (alternating pattern against word stress): 0.5000" in text
-    assert "1/2 aligned lines fit (1 unaligned); corpus 515/752 (0.6848)" in text
+    assert "1/2 aligned lines fit (1 unaligned); corpus 529/752 (0.7035)" in text
 
 
 def test_tail_rhyme_lines_are_not_stress_checked():

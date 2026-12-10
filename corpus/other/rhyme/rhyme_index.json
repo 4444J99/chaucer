@@ -269,6 +269,15 @@
     "word": "moevere"
    },
    {
+    "decision": "sounded",
+    "result": "no rhyme evidence",
+    "unusable": [],
+    "verdict": "no rhyme evidence",
+    "with_e": [],
+    "without_e": [],
+    "word": "namore"
+   },
+   {
     "decision": "silent",
     "result": "no rhyme evidence",
     "unusable": [],
@@ -543,7 +552,7 @@
   "counts": {
    "agrees": 2,
    "conflicts": 2,
-   "no rhyme evidence": 49
+   "no rhyme evidence": 50
   },
   "not_applicable": [
    "aries",
@@ -660,6 +669,7 @@
    "thorient",
    "tragedies",
    "unyolden",
+   "upon",
    "variacioun",
    "veluettes",
    "vertu",
@@ -1605,13 +1615,15 @@
    ]
   },
   {
-   "pairs": 2,
+   "pairs": 3,
    "refs": [
     "TC1.328",
+    "TC1.716",
     "TC1.718"
    ],
    "sound": "ilə",
    "words": [
+    "bigyle",
     "smyle",
     "whyle",
     "wyle"
@@ -4090,14 +4102,14 @@
  "summary": {
   "all": {
    "e_dependent": 5,
-   "feminine": 694,
+   "feminine": 695,
    "masculine": 339,
-   "no_ipa_rhyme": 75,
+   "no_ipa_rhyme": 74,
    "pairs": 1113,
    "rhymes_if_e_silent": 5,
    "rhymes_if_e_sounded": 4,
    "rhyming_pairs_by_final_e": {
-    "e_with_e": 698,
+    "e_with_e": 699,
     "e_with_none": 1,
     "none_with_none": 339
    },
@@ -4120,14 +4132,14 @@
   },
   "tc1": {
    "e_dependent": 4,
-   "feminine": 383,
+   "feminine": 384,
    "masculine": 201,
-   "no_ipa_rhyme": 36,
+   "no_ipa_rhyme": 35,
    "pairs": 624,
    "rhymes_if_e_silent": 4,
    "rhymes_if_e_sounded": 4,
    "rhyming_pairs_by_final_e": {
-    "e_with_e": 387,
+    "e_with_e": 388,
     "e_with_none": 0,
     "none_with_none": 201
    },
@@ -5246,17 +5258,17 @@
    "word": "biginne"
   },
   {
-   "partners": 0,
+   "partners": 1,
    "transcribed": "sounded",
-   "unusable": [
+   "unusable": [],
+   "verdict": "rhymes with -e words",
+   "with_e": [
     {
      "partner": "whyle",
      "partner_ref": "TC1.718",
      "ref": "TC1.716"
     }
    ],
-   "verdict": "no rhyme evidence",
-   "with_e": [],
    "without_e": [],
    "word": "bigyle"
   },
@@ -17382,14 +17394,9 @@
    "word": "whippe"
   },
   {
-   "partners": 2,
+   "partners": 3,
    "transcribed": "sounded",
    "unusable": [
-    {
-     "partner": "bigyle",
-     "partner_ref": "TC1.716",
-     "ref": "TC1.718"
-    },
     {
      "partner": "exyle",
      "partner_ref": "ABC.56",
@@ -17402,6 +17409,11 @@
      "partner": "smyle",
      "partner_ref": "TC1.329",
      "ref": "TC1.328"
+    },
+    {
+     "partner": "bigyle",
+     "partner_ref": "TC1.716",
+     "ref": "TC1.718"
     },
     {
      "partner": "wyle",
@@ -18580,7 +18592,7 @@
 {"text":"tc1","form":"rhyme_royal","a":{"ref":"TC1.711","line":"For, bothe thou and I, of love we pleyne;","word":"pleyne","final_e":"sounded"},"b":{"ref":"TC1.712","line":"So ful of sorwe am I, soth for to seyne,","word":"seyne","final_e":"sounded"},"endings":["ɛinə","ɛinə"],"kind":"feminine","sound":"ɛinə","flags":[],"repairs":[]},
 {"text":"tc1","form":"rhyme_royal","a":{"ref":"TC1.713","line":"That certeynly no more harde grace","word":"grace","final_e":"sounded"},"b":{"ref":"TC1.714","line":"May sitte on me, for-why ther is no space.","word":"space","final_e":"sounded"},"endings":["asə","asə"],"kind":"feminine","sound":"asə","flags":[],"repairs":[]},
 {"text":"tc1","form":"rhyme_royal","a":{"ref":"TC1.715","line":"If god wole thou art not agast of me,","word":"me","final_e":"none"},"b":{"ref":"TC1.717","line":"Thow wost thy-self whom that I love, pardee,","word":"pardee","final_e":"none"},"endings":["e","e"],"kind":"masculine","sound":"e","flags":[],"repairs":[]},
-{"text":"tc1","form":"rhyme_royal","a":{"ref":"TC1.716","line":"Lest I wolde of thy lady thee bigyle,","word":"bigyle","final_e":"sounded"},"b":{"ref":"TC1.718","line":"As I best can, gon sithen longe whyle.","word":"whyle","final_e":"sounded"},"endings":["ɪlə","ilə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"tc1","form":"rhyme_royal","a":{"ref":"TC1.716","line":"Lest I wolde of thy lady thee bigyle,","word":"bigyle","final_e":"sounded"},"b":{"ref":"TC1.718","line":"As I best can, gon sithen longe whyle.","word":"whyle","final_e":"sounded"},"endings":["ilə","ilə"],"kind":"feminine","sound":"ilə","flags":[],"repairs":[]},
 {"text":"tc1","form":"rhyme_royal","a":{"ref":"TC1.718","line":"As I best can, gon sithen longe whyle.","word":"whyle","final_e":"sounded"},"b":{"ref":"TC1.719","line":"And sith thou wost I do it for no wyle,","word":"wyle","final_e":"sounded"},"endings":["ilə","ilə"],"kind":"feminine","sound":"ilə","flags":[],"repairs":[]},
 {"text":"tc1","form":"rhyme_royal","a":{"ref":"TC1.720","line":"And sith I am he that thou tristest most,","word":"most","final_e":"none"},"b":{"ref":"TC1.721","line":"Tel me sumwhat, sin al my wo thou wost.'","word":"wost","final_e":"none"},"endings":["ɔst","ɔst"],"kind":"masculine","sound":"ɔst","flags":[],"repairs":[]},
 {"text":"tc1","form":"rhyme_royal","a":{"ref":"TC1.722","line":"Yet Troilus, for al this, no word seyde,","word":"seyde","final_e":"sounded"},"b":{"ref":"TC1.724","line":"And after this with sykinge he abreyde,","word":"abreyde","final_e":"sounded"},"endings":["ɛidə","ɛidə"],"kind":"feminine","sound":"ɛidə","flags":[],"repairs":[]},

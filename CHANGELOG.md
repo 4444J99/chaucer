@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- The stress pass (#238) reads *bi-* as an unstressed prefix (*bigan*, *biforn*) and stresses *upon* and *namore* on the last syllable: the stress fit over the 25 Tales rises from 9,628 to 9,876 of 14,881 aligned lines (0.647 to 0.6637), the General Prologue's from 515 to 529 of 752 (0.6848 to 0.7035).
 - Fifty-nine more seed glosses are cited to Skeat's Glossarial Index (vol. 6; #209): 994 glosses now carry a printed source, 326 stay unsourced.
 - The pronunciation coverage pass (#208) enters four count-only lexicon entries (sorweful, loveres, someres, somtyme; none ends a verse line in a rhyme the vowel rules then split): the Tales' IPA coverage rises from 16,084 to 16,095 of 19,337 lines (83.18% to 83.23%), uncovered lines from 3,253 to 3,242.
 - A fifth reading course, `chaucer course --text ck` (`corpus/course/ck/`): 5 lessons through the Cook's Prologue and Tale (98 lines), completing Fragment I; the General Prologue, Knight's, Miller's and Reeve's courses count as met, so each lesson introduces only what is new, and the course index and site page list it.

@@ -104,7 +104,10 @@ ONSETS2 = frozenset(
 )
 ONSETS3 = frozenset({("s", "t", "r"), ("s", "p", "r"), ("s", "k", "r"), ("s", "p", "l")})
 
-UNSTRESSED_PREFIXES = frozenset({"be", "y", "en", "in", "de", "re", "con", "com", "ex", "a"})
+# "bi" is the Middle English spelling of the prefix be- (bigan GP.44, biforn, bifore): Skeat prints
+# bi- throughout, and ten Brink (Language and Metre of Chaucer, on word accent) treats be-/bi- as
+# an unaccented prefix in native verbs and adverbs (page not checked against the printed volume).
+UNSTRESSED_PREFIXES = frozenset({"be", "bi", "y", "en", "in", "de", "re", "con", "com", "ex", "a"})
 # Romance endings that attract stress onto the last non-schwa syllable.
 ROMANCE_ENDING = re.compile(r"(ure|age|ye|ie|ee|ou|our|oun|ioun|tu|ice|ise)(s)?$")
 FRONT_VOWELS = frozenset({"e", "i", "y", "ei", "ey", "ee", "ea"})
