@@ -1,5 +1,7 @@
 name: daily-reconstruction
 # Runs `chaucer reconstruct --daily` once a day and opens a pull request with the day's folder.
+# Where the repository does not let Actions open pull requests, it pushes the branch and files
+# (or adds to) one `workforce` issue so a worker opens it; the day's draft is never stranded.
 # Every file in that folder is labelled machine reconstruction. The pull request is never
 # merged by this workflow: a person reviews and merges it (or closes it).
 on:
@@ -13,6 +15,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 concurrency:
   group: daily-reconstruction
   cancel-in-progress: false
@@ -86,5 +89,20 @@ jobs:
             echo
             echo "Not merged automatically: review the draft, then merge or close."
           } > "$RUNNER_TEMP/body.md"
-          gh pr create --base "${GITHUB_REF_NAME}" --head "$branch" \
-            --title "Daily machine reconstruction, $DAY" --body-file "$RUNNER_TEMP/body.md"
+          if gh pr create --base "${GITHUB_REF_NAME}" --head "$branch" \
+              --title "Daily machine reconstruction, $DAY" --body-file "$RUNNER_TEMP/body.md" \
+              2> "$RUNNER_TEMP/pr.err"; then
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/pr.err" >&2
+          # Only the repository policy refusal is expected; any other failure stays a failure.
+          grep -q "not permitted to create or approve pull requests" "$RUNNER_TEMP/pr.err" || exit 1
+          title="[workforce] Open and land the daily reconstruction branches"
+          note="Branch \`$branch\` is pushed and passed the gate, but Actions may not open pull requests here. Open the pull request from it (rebase on ${GITHUB_REF_NAME} and run \`chaucer regenerate\` if the status pages conflict), then land it once its review gate passes."
+          number="$(gh issue list --state open --label workforce --limit 100 \
+            --json number,title --jq "map(select(.title == \"$title\")) | .[0].number // empty")"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$note"
+          else
+            gh issue create --title "$title" --label workforce --body "$note"
+          fi
