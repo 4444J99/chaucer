@@ -2323,6 +2323,13 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-10 the check of *studie* as a syncope candidate (#239) ran the one-syllable reading over
+every verse line of all 27 committed texts: it fixes GP.184, GP.303, GP.438, FranT.1124 and
+SumT.1819 and breaks KnT.1530 (*In-to a studie he fil sodeynly*), which passes without it. The
+entry was therefore not added; `tests/test_studie_syncope.py` pins that finding, and a note in
+`lexicon.py` records it. No corpus line changed. Skeat's printing of the five lines was not checked
+beyond the committed extracts.
+
 On 2026-12-10 the stress fix (#238) made *bi-* an unstressed prefix (`phonology.UNSTRESSED_PREFIXES`)
 and entered *upon* and *namore* in the lexicon with stress on the last syllable, citing ten Brink on
 word accent (page not checked). Stress fit over the 25 Tales: 9,635 of 14,899 (0.6467) before, 9,909

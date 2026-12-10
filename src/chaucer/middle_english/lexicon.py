@@ -423,6 +423,10 @@ DEFAULT_LEXICON: Lexicon = {
     "superstitious": LexEntry(ipa="sy.pər.ˈstɪ.tʃjʊs", core=4, final_e=False),
     "porcia": LexEntry(ipa="ˈpɔr.sjə", core=2, final_e=False),
     "chief": LexEntry(ipa="ˈtʃiːf", core=1, final_e=False),
+    # Not entered: "studie" as a syncope (core=1). The General Prologue triage lists it for
+    # GP.184, 303 and 438, and across all 27 texts it also fixes FranT.1124 and SumT.1819, but
+    # it breaks KnT.1530 ("In-to a studie he fil sodeynly"), which scans with the full two
+    # syllables (#239).
     # Man of Law's and Wife of Bath's lexicon pass (#219). Each entry below sets the syllable count
     # (``core`` and ``final_e``) of a form that Skeat prints in the Man of Law's Introduction,
     # Prologue, Tale or Epilogue or in the Wife of Bath's Prologue or Tale (Skeat vol. 4, Group B;
