@@ -2,7 +2,7 @@
   "check_reconstruction": {
     "counting": "portraits",
     "form": "heroic_couplet",
-    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 d40703cc14e5), 2026-12-01",
+    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 638c146c7f2c), 2026-12-01",
     "label": "machine reconstruction",
     "lines": [
       {
@@ -2382,25 +2382,24 @@
         "text": "And seyden, \"Swich a fool was never born!"
       },
       {
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
+        "kind": null,
+        "ok": false,
+        "reasons": [
+          "9 syllables; pentameter needs 10 or feminine 11"
+        ],
         "ref": "MR.133",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'upon' at beat position 6",
-            "stressed syllable of 'upon' at off-beat position 7"
-          ],
-          "detail": "unstressed syllable of 'upon' at beat position 6; stressed syllable of 'upon' at off-beat position 7",
+          "allowance": "broken_backed",
+          "conflicts": [],
+          "detail": "broken backed",
           "feminine": false,
-          "ok": false,
-          "pattern": "./x..x//x.",
-          "syllables": 10
+          "ok": true,
+          "pattern": "./x.../x.",
+          "syllables": 9
         },
-        "syllables": 10,
-        "text": "He maketh a ship upon drye lond,"
+        "syllables": 9,
+        "text": "He maketh a ship on drye lond,"
       },
       {
         "kind": "masculine",
@@ -3705,21 +3704,21 @@
     "stress": {
       "aligned": 204,
       "allowances": {
-        "broken_backed": 0,
+        "broken_backed": 1,
         "headless": 0,
         "iambic": 192,
         "initial_inversion": 11
       },
       "feminine": 112,
-      "fit": 203,
-      "fit_rate": 0.9951,
+      "fit": 204,
+      "fit_rate": 1.0,
       "lines": 204,
       "unaligned": 0
     },
     "summary": {
-      "failed": 0,
-      "pass_rate": 1.0,
-      "passed": 204,
+      "failed": 1,
+      "pass_rate": 0.9951,
+      "passed": 203,
       "total": 204
     },
     "teller": "Carpenter"
@@ -3773,7 +3772,7 @@
         "id": "metre",
         "measured": {
           "lines": 204,
-          "passed": 204,
+          "passed": 203,
           "per_line": [
             {
               "kind": "feminine",
@@ -4700,11 +4699,13 @@
               "syllables": 10
             },
             {
-              "kind": "masculine",
-              "ok": true,
-              "reasons": [],
+              "kind": null,
+              "ok": false,
+              "reasons": [
+                "9 syllables; pentameter needs 10 or feminine 11"
+              ],
               "ref": "MR.133",
-              "syllables": 10
+              "syllables": 9
             },
             {
               "kind": "masculine",
@@ -5205,7 +5206,7 @@
             }
           ]
         },
-        "score": 1.0,
+        "score": 0.9951,
         "score_definition": "share of lines the validator accepts (10 syllables, or 11 with a feminine end)",
         "title": "Metre (final -e scansion validator)"
       },
@@ -7436,13 +7437,14 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.451,
-            "11": 0.549
+            "10": 0.4461,
+            "11": 0.549,
+            "9": 0.0049
           },
-          "total_variation_distance": 0.1516,
+          "total_variation_distance": 0.1467,
           "words_per_line_mean": 8.7451
         },
-        "score": 0.8484,
+        "score": 0.8533,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -7466,14 +7468,14 @@
         "measured": {
           "aligned": 204,
           "allowances": {
-            "broken_backed": 0,
+            "broken_backed": 1,
             "headless": 0,
             "iambic": 192,
             "initial_inversion": 11
           },
           "feminine": 112,
-          "fit": 203,
-          "fit_rate": 0.9951,
+          "fit": 204,
+          "fit_rate": 1.0,
           "lines": 204,
           "per_line": [
             {
@@ -8930,17 +8932,14 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'upon' at beat position 6",
-                "stressed syllable of 'upon' at off-beat position 7"
-              ],
-              "detail": "unstressed syllable of 'upon' at beat position 6; stressed syllable of 'upon' at off-beat position 7",
+              "allowance": "broken_backed",
+              "conflicts": [],
+              "detail": "broken backed",
               "feminine": false,
-              "ok": false,
-              "pattern": "./x..x//x.",
+              "ok": true,
+              "pattern": "./x.../x.",
               "ref": "MR.133",
-              "syllables": 10
+              "syllables": 9
             },
             {
               "aligned": true,
@@ -9726,14 +9725,14 @@
           ],
           "unaligned": 0
         },
-        "score": 0.9951,
+        "score": 1.0,
         "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
         "title": "Stress (alternating pattern against word stress)"
       }
     ],
     "passage": {
       "lines": 204,
-      "sha256": "f196f9bd93df6b5c400c247e44f46634c8b937a076a84e5322d544c46c36e54f"
+      "sha256": "fd5bf8332c941a834a9377c64f289aabcc6227792abc879798ec92e882dbbb27"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []
