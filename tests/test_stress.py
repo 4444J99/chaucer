@@ -155,21 +155,21 @@ def test_corpus_baseline_over_the_25_canterbury_texts():
     counts = stress.tally(checks)
     # the figures README and docs/STATUS.md quote
     assert len(reader.STEMS) == 25
-    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14899, 9882)
-    assert counts["fit_rate"] == 0.6633
+    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14899, 9915)
+    assert counts["fit_rate"] == 0.6655
     assert counts["allowances"] == {
-        stress.IAMBIC: 9154,
-        stress.INITIAL_INVERSION: 630,
+        stress.IAMBIC: 9184,
+        stress.INITIAL_INVERSION: 632,
         stress.HEADLESS: 71,
-        stress.BROKEN_BACKED: 27,
+        stress.BROKEN_BACKED: 28,
     }
 
 
 def test_the_criterion_in_validate_passage_against_the_general_prologue():
     path = CORPUS / "chaucer_gp_skeat.txt"
     profile = validation.profile_corpus(parse_corpus(path.read_bytes(), path.stem))
-    assert profile.stress["aligned"] == 752 and profile.stress["fit"] == 529
-    assert profile.stress["fit_rate"] == 0.7035
+    assert profile.stress["aligned"] == 752 and profile.stress["fit"] == 532
+    assert profile.stress["fit_rate"] == 0.7074
     passage = [
         CorpusLine("p:1", _lines("chaucer_gp_skeat")["GP.105"]),
         CorpusLine("p:2", _lines("chaucer_gp_skeat")["GP.582"]),
@@ -178,7 +178,7 @@ def test_the_criterion_in_validate_passage_against_the_general_prologue():
     report = validation.validate_passage(passage, profile)
     crit = next(c for c in report["criteria"] if c["id"] == "stress")
     assert crit["score"] == 0.5
-    assert crit["corpus_baseline"]["fit_rate"] == 0.7035
+    assert crit["corpus_baseline"]["fit_rate"] == 0.7074
     m = crit["measured"]
     assert (m["aligned"], m["fit"], m["unaligned"]) == (2, 1, 1)
     rows = {r["ref"]: r for r in m["per_line"]}
@@ -188,7 +188,7 @@ def test_the_criterion_in_validate_passage_against_the_general_prologue():
     assert report["combined_score"] is None
     text = validation.format_text(report)
     assert "== Stress (alternating pattern against word stress): 0.5000" in text
-    assert "1/2 aligned lines fit (1 unaligned); corpus 529/752 (0.7035)" in text
+    assert "1/2 aligned lines fit (1 unaligned); corpus 532/752 (0.7074)" in text
 
 
 def test_tail_rhyme_lines_are_not_stress_checked():
@@ -223,3 +223,14 @@ def test_check_reconstruction_reports_stress_per_line_and_in_all(capsys):
     assert main(["check-reconstruction", str(sample)]) == 0
     out = capsys.readouterr().out
     assert f"stress: {counts['fit']}/{counts['aligned']} aligned lines fit" in out
+
+
+def test_bi_words_that_are_not_prefixed_keep_initial_stress():
+    # Codex review of #243: bisy, bisinesse and Bible are not be-/bi- plus a stem
+    for word in ("bisy", "bisily", "bisinesse", "bisynesse", "Bible"):
+        marks = stress.word_marks(stress.scan_line(word))[0]
+        assert marks[0] == stress.STRESSED, word
+    # while prefixed forms still stress the stem, including bisyde (by-side)
+    for word in ("bigan", "biforn", "bisyde", "biseke"):
+        marks = stress.word_marks(stress.scan_line(word))[0]
+        assert marks[0] == stress.UNSTRESSED and marks[1] == stress.STRESSED, word

@@ -1367,9 +1367,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,899 aligned, 9,882 fit (0.6633: 9,154
-iambic, 630 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 529 of 752
-(0.7035). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,899 aligned, 9,915 fit (0.6655: 9,184
+iambic, 632 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 532 of 752
+(0.7074). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
@@ -2325,8 +2325,8 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 On 2026-12-10 the stress fix (#238) made *bi-* an unstressed prefix (`phonology.UNSTRESSED_PREFIXES`)
 and entered *upon* and *namore* in the lexicon with stress on the last syllable, citing ten Brink on
-word accent (page not checked). Stress fit over the 25 Tales: 9,635 of 14,899 (0.6467) before, 9,882
-(0.6633) after; General Prologue 515 of 752 (0.6848) before, 529 (0.7035) after.
+word accent (page not checked). Stress fit over the 25 Tales: 9,635 of 14,899 (0.6467) before, 9,915
+(0.6655) after; General Prologue 515 of 752 (0.6848) before, 532 (0.7074) after. Codex's review of #243 found that a bare `bi` prefix also moved the stress of *bisy*, *bisinesse* and *Bible*; `phonology.NON_PREFIXED_BI` now exempts them.
 
 On 2026-12-09 the full-tale loader gained a duplicate-couplet check: the committed tales load
 unchanged, and a copy of one tale under a new id is refused. No verse changed. Ran

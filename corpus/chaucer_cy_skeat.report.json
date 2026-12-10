@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 72,
+      "count": 73,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -78,6 +78,7 @@
         "CYT.1399",
         "CYT.1410",
         "CYT.1431",
+        "CYT.1442",
         "CYT.1465",
         "CYT.1468",
         "CYT.1473",
@@ -200,7 +201,7 @@
       "refs": []
     },
     "irregular": {
-      "count": 15,
+      "count": 14,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -214,7 +215,6 @@
         "CYT.1228",
         "CYT.1317",
         "CYT.1354",
-        "CYT.1442",
         "CYT.1452",
         "CYT.1455",
         "CYT.1469",
@@ -11699,12 +11699,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "elision",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "elide the vowel of 'bisy' before the next word's vowel or weak h"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'bisy' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "bisy",
+            "word_index": 3
+          }
+        ]
       },
       "kind": null,
       "ok": false,
