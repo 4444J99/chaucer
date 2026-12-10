@@ -81,14 +81,26 @@ def test_a_syllable_two_away_from_the_stress_is_free():
 
 
 def test_the_transcribers_stress_can_misplace_a_beat():
-    # GP.44 scans that FRO the TYME that HE first bi-GAN; the transcriber stresses bigan on its
-    # first syllable (bi- is not one of its unstressed prefixes), so the line is a misfit
-    check = _check("chaucer_gp_skeat", "GP.44")
+    # GP.582 scans In HON-our DET-te-LEES; the transcriber stresses honour on its first syllable
+    # only (Chaucer also uses the French final stress, honOUR), so the line is a misfit.
+    # (GP.44 bigan misfit until #238 made bi- an unstressed prefix.)
+    check = _check("chaucer_gp_skeat", "GP.582")
     assert check.aligned and not check.ok
     assert check.conflicts == (
-        "stressed syllable of 'bigan' at off-beat position 9",
-        "unstressed syllable of 'bigan' at beat position 10",
+        "unstressed syllable of 'honour' at beat position 2",
+        "stressed syllable of 'honour' at off-beat position 3",
     )
+
+
+def test_bigan_upon_and_namore_take_their_stress_on_the_right_syllable():
+    # #238: bi- is an unstressed prefix (GP.44 bigan), upon and namore are stressed on the last
+    # syllable; the lines that the first-syllable stress rejected now fit
+    assert _check("chaucer_gp_skeat", "GP.44").ok
+    marks = {w: stress.word_marks(stress.scan_line(w))[0] for w in ("bigan", "upon", "namore")}
+    assert marks["bigan"] == [stress.UNSTRESSED, stress.STRESSED]
+    assert marks["upon"] == [stress.UNSTRESSED, stress.STRESSED]
+    assert marks["namore"][0] == stress.UNSTRESSED and stress.STRESSED in marks["namore"]
+    assert stress.check_line("He maketh a ship upon drye lond,").ok is False
 
 
 def test_a_stressed_eleventh_syllable_is_not_a_feminine_ending():
@@ -108,7 +120,7 @@ def test_lines_outside_nine_to_eleven_syllables_are_unaligned_not_failed():
 
 
 def test_tally_counts_aligned_fit_and_allowances():
-    checks = [_check("chaucer_gp_skeat", r) for r in ("GP.1", "GP.105", "GP.16", "GP.44")]
+    checks = [_check("chaucer_gp_skeat", r) for r in ("GP.1", "GP.105", "GP.16", "GP.582")]
     counts = stress.tally(checks)
     assert counts == {
         "lines": 4,
@@ -143,40 +155,40 @@ def test_corpus_baseline_over_the_25_canterbury_texts():
     counts = stress.tally(checks)
     # the figures README and docs/STATUS.md quote
     assert len(reader.STEMS) == 25
-    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14899, 9635)
-    assert counts["fit_rate"] == 0.6467
+    assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14899, 9909)
+    assert counts["fit_rate"] == 0.6651
     assert counts["allowances"] == {
-        stress.IAMBIC: 8863,
-        stress.INITIAL_INVERSION: 672,
+        stress.IAMBIC: 9174,
+        stress.INITIAL_INVERSION: 636,
         stress.HEADLESS: 71,
-        stress.BROKEN_BACKED: 29,
+        stress.BROKEN_BACKED: 28,
     }
 
 
 def test_the_criterion_in_validate_passage_against_the_general_prologue():
     path = CORPUS / "chaucer_gp_skeat.txt"
     profile = validation.profile_corpus(parse_corpus(path.read_bytes(), path.stem))
-    assert profile.stress["aligned"] == 752 and profile.stress["fit"] == 515
-    assert profile.stress["fit_rate"] == 0.6848
+    assert profile.stress["aligned"] == 752 and profile.stress["fit"] == 533
+    assert profile.stress["fit_rate"] == 0.7088
     passage = [
         CorpusLine("p:1", _lines("chaucer_gp_skeat")["GP.105"]),
-        CorpusLine("p:2", _lines("chaucer_gp_skeat")["GP.44"]),
+        CorpusLine("p:2", _lines("chaucer_gp_skeat")["GP.582"]),
         CorpusLine("p:3", "And smale fowles"),
     ]
     report = validation.validate_passage(passage, profile)
     crit = next(c for c in report["criteria"] if c["id"] == "stress")
     assert crit["score"] == 0.5
-    assert crit["corpus_baseline"]["fit_rate"] == 0.6848
+    assert crit["corpus_baseline"]["fit_rate"] == 0.7088
     m = crit["measured"]
     assert (m["aligned"], m["fit"], m["unaligned"]) == (2, 1, 1)
     rows = {r["ref"]: r for r in m["per_line"]}
     assert rows["p:1"]["allowance"] == stress.INITIAL_INVERSION
-    assert rows["p:2"]["ok"] is False and "bigan" in rows["p:2"]["detail"]
+    assert rows["p:2"]["ok"] is False and "honour" in rows["p:2"]["detail"]
     assert rows["p:3"]["aligned"] is False
     assert report["combined_score"] is None
     text = validation.format_text(report)
     assert "== Stress (alternating pattern against word stress): 0.5000" in text
-    assert "1/2 aligned lines fit (1 unaligned); corpus 515/752 (0.6848)" in text
+    assert "1/2 aligned lines fit (1 unaligned); corpus 533/752 (0.7088)" in text
 
 
 def test_tail_rhyme_lines_are_not_stress_checked():
@@ -211,3 +223,40 @@ def test_check_reconstruction_reports_stress_per_line_and_in_all(capsys):
     assert main(["check-reconstruction", str(sample)]) == 0
     out = capsys.readouterr().out
     assert f"stress: {counts['fit']}/{counts['aligned']} aligned lines fit" in out
+
+
+def test_bi_words_that_are_not_prefixed_keep_initial_stress():
+    # Codex review of #243: bisy, bisinesse and Bible are not be-/bi- plus a stem
+    for word in ("bisy", "bisily", "bisinesse", "bisynesse", "Bible", "bishop", "biden", "biten"):
+        marks = stress.word_marks(stress.scan_line(word))[0]
+        assert marks[0] == stress.STRESSED, word
+    # while prefixed forms still stress the stem, including bisyde (by-side)
+    for word in ("bigan", "biforn", "bisyde", "biseke"):
+        marks = stress.word_marks(stress.scan_line(word))[0]
+        assert marks[0] == stress.UNSTRESSED and marks[1] == stress.STRESSED, word
+
+
+def test_a_prefixed_stem_keeps_its_full_vowel():
+    # Codex review of #243: the stressed stem of bi-fel and bi-hest is not the schwa the
+    # word-final test had marked
+    from chaucer.middle_english.phonology import transcribe
+
+    assert transcribe("bifel") == "bɪ.ˈfɛl"
+    assert transcribe("bihest") == "bɪ.ˈhɛst"
+    assert transcribe("bishop") == "ˈbiː.ʃɔp"
+
+
+def test_a_sounded_final_e_stays_a_schwa_ending():
+    # Codex review of #243: stressing a final -e syllable by the prefix rule (beste) must not
+    # clear its schwa, or feminine endings such as GP.29's are refused
+    from chaucer.middle_english.phonology import analyze
+
+    word = analyze("beste")
+    assert word.final_e and word.ends_in_schwa
+
+
+def test_inflectional_endings_after_a_be_prefix_stay_reduced():
+    # Codex review of #243: beres (KnT.2018) keeps its reduced -es and its schwa ending
+    from chaucer.middle_english.phonology import analyze
+
+    assert analyze("beres").ends_in_schwa

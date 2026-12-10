@@ -104,7 +104,34 @@ ONSETS2 = frozenset(
 )
 ONSETS3 = frozenset({("s", "t", "r"), ("s", "p", "r"), ("s", "k", "r"), ("s", "p", "l")})
 
-UNSTRESSED_PREFIXES = frozenset({"be", "y", "en", "in", "de", "re", "con", "com", "ex", "a"})
+# "bi" is the Middle English spelling of the prefix be- (bigan GP.44, biforn, bifore): Skeat prints
+# bi- throughout, and ten Brink (Language and Metre of Chaucer, on word accent) treats be-/bi- as
+# an unaccented prefix in native verbs and adverbs (page not checked against the printed volume).
+UNSTRESSED_PREFIXES = frozenset({"be", "bi", "y", "en", "in", "de", "re", "con", "com", "ex", "a"})
+# "bi" is a prefix only before a verbal or adverbial stem (bigan, biforn, bifel, biholde); in
+# bishop, bisy, biden, Bible and the rest it is the first syllable of the root. So the prefix
+# reading is a whitelist of the stems that follow it in the corpus (every bi- word whose stem is
+# a verb, adverb or preposition of be-/by-), not a rule on the spelling "bi" alone; a bi- word
+# not matched here keeps initial stress.
+PREFIXED_BI = re.compile(
+    r"^bi(gan|gin|gon|goon|gat|get|gyle?|for|fore|forn|foren|fel|fil|fal|hold|held|hinde|hote|"
+    r"hete|hight|hest|hov|leve|lov|reve|raft|wreye?|waille?|wayle?|wepe|seke|seche|seg|set|"
+    r"side|syde|tyde|tid|take|thinke|thenke|thoght|thoghte|cam|com|knowe|knew|quethe|stowe|"
+    r"stowed|stood|strood|stad|tray|twix|twixe|twene|tok|toke|tokne|lenge|longe|mot|ye|yonde|"
+    r"wared|clappe|daffed|rafte|bere)"
+)
+
+
+def has_unstressed_prefix(syllables: list[Syllable]) -> bool:
+    """Whether the word begins with an unstressed prefix (be-, y-, ... and bi- before a stem)."""
+    first = syllables[0].spelling
+    if first not in UNSTRESSED_PREFIXES:
+        return False
+    if first != "bi":
+        return True
+    return bool(PREFIXED_BI.match("".join(s.spelling for s in syllables)))
+
+
 # Romance endings that attract stress onto the last non-schwa syllable.
 ROMANCE_ENDING = re.compile(r"(ure|age|ye|ie|ee|ou|our|oun|ioun|tu|ice|ise)(s)?$")
 FRONT_VOWELS = frozenset({"e", "i", "y", "ei", "ey", "ee", "ea"})
@@ -261,11 +288,21 @@ def assign_stress(syllables: list[Syllable]) -> int | None:
         index = 0
     elif ROMANCE_ENDING.search(spelling):
         index = max((i for i, s in enumerate(syllables) if not s.schwa), default=0)
-    elif syllables[0].spelling in UNSTRESSED_PREFIXES:
+    elif has_unstressed_prefix(syllables):
         index = 1
     else:
         index = 0
     syllables[index].stressed = True
+    # the stem a bi- prefix leaves stressed (bi-fel, bi-hest) keeps its full vowel, not the schwa
+    # that the word-final -er/-es/-ed test had marked; only bi- words (the whitelist) are
+    # changed, so inflectional endings elsewhere (beres, -es, -en) and final -e stay schwas
+    stressed = syllables[index]
+    if (
+        index == 1
+        and syllables[0].spelling == "bi"
+        and not (stressed.nucleus and stressed.nucleus.final_e)
+    ):
+        stressed.schwa = False
     return index
 
 

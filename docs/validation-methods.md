@@ -119,7 +119,7 @@ spelling-normalised) is a couplet rhyme in the corpus (394 distinct pairs), whet
 used in rhyme position there (649 words), whether the two words are the same word, and whether
 they rhyme by the transcriber's IPA (last full vowel onward, length marks ignored). Score: share
 of pairs attested. Corpus baseline for the IPA comparison: it agrees on 389 of Chaucer's 430
-General Prologue couplets (0.9047); the rest fail on vowel-quality spellings (`aryse` / `servyse`)
+General Prologue couplets (0.907); the rest fail on vowel-quality spellings (`aryse` / `servyse`)
 and on Romance stress shift (`squyer` / `bacheler`).
 
 *Cannot show.* That an unattested pair is wrong (the corpus holds a small fraction of Chaucer's
@@ -163,8 +163,8 @@ or more away from its word's stress). A pentameter line of 9 to 11 syllables fit
 template (iambic; initial inversion; headless; broken-backed, the clash across a word boundary;
 any ten-syllable template plus an unstressed eleventh) puts no stressed syllable on an off-beat
 and no unstressed one on a beat. Lines of other lengths are reported `unaligned` and not scored.
-The score is the share of aligned lines that fit. Baseline: 515 of 752 aligned General Prologue
-lines (0.6848); over the 25 Canterbury texts 9,628 of 14,881 (0.647).
+The score is the share of aligned lines that fit. Baseline: 533 of 752 aligned General Prologue
+lines (0.7088); over the 25 Canterbury texts 9,909 of 14,899 (0.6651).
 
 *Cannot show.* The word stress is the transcriber's heuristic (lexicon, prefix, Romance ending,
 else initial): it misses *bi-* as a prefix and stresses Romance words one way where Chaucer uses

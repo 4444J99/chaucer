@@ -478,11 +478,11 @@ EXPECTED_COUNTS = {
         "variant": 0,
     },
     "cy": {
-        "broken_backed": 1,
+        "broken_backed": 0,
         "elision": 73,
         "final_e": 101,
         "headless": 0,
-        "irregular": 13,
+        "irregular": 14,
         "lexicon": 31,
         "variant": 0,
     },

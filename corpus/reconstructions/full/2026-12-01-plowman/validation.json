@@ -2,7 +2,7 @@
   "check_reconstruction": {
     "counting": "portraits",
     "form": "heroic_couplet",
-    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 d40703cc14e5), 2026-12-01",
+    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 44e2b02b57da), 2026-12-01",
     "label": "machine reconstruction",
     "lines": [
       {
@@ -5181,7 +5181,7 @@
         "cannot_show": "An unattested pair is not a bad rhyme: one prologue of 860 lines holds a small fraction of Chaucer's rhymes. The IPA comparison inherits the transcriber's limits (vowel quality from spelling, so open and close long e and o and the y / i spellings can disagree; no stress shift in Romance words such as bacheler), so it can reject good rhymes; corpus_baseline gives its agreement rate on the corpus couplets. The passage is assumed to be in couplets; other rhyme schemes are not detected.",
         "corpus_baseline": {
           "couplet_pairs": 5104,
-          "ipa_rhyme_agreement": 0.9129
+          "ipa_rhyme_agreement": 0.9166
         },
         "id": "rhyme",
         "measured": {
@@ -7375,14 +7375,14 @@
         "corpus_baseline": {
           "aligned": 14899,
           "allowances": {
-            "broken_backed": 29,
+            "broken_backed": 28,
             "headless": 71,
-            "iambic": 8863,
-            "initial_inversion": 672
+            "iambic": 9174,
+            "initial_inversion": 636
           },
-          "feminine": 5465,
-          "fit": 9635,
-          "fit_rate": 0.6467,
+          "feminine": 5625,
+          "fit": 9909,
+          "fit_rate": 0.6651,
           "lines": 17190
         },
         "id": "stress",

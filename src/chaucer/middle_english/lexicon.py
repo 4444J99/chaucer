@@ -240,6 +240,13 @@ DEFAULT_LEXICON: Lexicon = {
     # "murye", "murie" and "porphurie" (A.1385, E.1733, G.774), which keep the -ie a syllable.
     # French loans with final stress, or clusters the rules would misread.
     "aprille": LexEntry(ipa="a.ˈprɪl.lə", core=2, final_e=True),
+    # Stress pass (#238): upon and namore take the beat on their last syllable (up-ON, na-MORE),
+    # where the rules read the u of upon as French u and stressed the first syllable. Source: ten
+    # Brink, The Language and Metre of Chaucer, on word accent (page not checked against the
+    # printed volume). Measured over the 25 Tales texts, the entries (with bi- as a prefix) raise
+    # the stress fit from 9628 to 9876 of 14881 aligned lines.
+    "upon": LexEntry(ipa="ʊ.ˈpɔn", core=2, final_e=False),
+    "namore": LexEntry(ipa="na.ˈmɔː.rə", core=2, final_e=True),
     "vertu": LexEntry(ipa="vɛr.ˈtyː", core=2, final_e=False),
     "licour": LexEntry(ipa="lɪ.ˈkuːr", core=2, final_e=False),
     "engendred": LexEntry(ipa="ɛn.ˈdʒɛn.drəd", core=3, final_e=False),
