@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- `chaucer check-couplets` (#241) checks a file of candidate couplets, several variants per slot, against the full-tale gates (metre, final -e, attested rhyme pair, vocabulary, line length, stress, and not a corpus line copied whole) with the corpus profile built once, reports every failing criterion per variant, picks the first passing variant of each slot, and with `--partners WORD` lists the corpus's attested rhyme partners of a word. It checks verse and writes none; exit 1 when a slot has no passing variant.
 - The composer's couplet templates end on rhyme pairs the General Prologue attests (#240), so the daily drafts' `rhyme` score rises from 0.09-0.30 to 1.0 per slot; the daily folders, the Plowman sample, the scoreboard and the status page are regenerated.
 - *studie* is not entered as a syncope (#239): the one-syllable reading fixes five lines (GP.184, 303, 438, FranT.1124, SumT.1819) but breaks KnT.1530; the finding is recorded in the lexicon and pinned by a test.
 - The stress pass (#238) reads *bi-* as an unstressed prefix (*bigan*, *biforn*) and stresses *upon* and *namore* on the last syllable: the stress fit over the 25 Tales rises from 9,635 to 9,909 of 14,899 aligned lines (0.6467 to 0.6651), the General Prologue's from 515 to 533 of 752 (0.6848 to 0.7088); *bi-* is a prefix only before a listed verbal stem, so *bisy*, *bishop* and *Bible* keep initial stress.
