@@ -1578,12 +1578,12 @@
         "ref": "MR.88",
         "stress": {
           "aligned": true,
-          "allowance": "initial_inversion",
+          "allowance": "iambic",
           "conflicts": [],
-          "detail": "initial inversion with a feminine ending",
+          "detail": "iambic with a feminine ending",
           "feminine": true,
           "ok": true,
-          "pattern": "/x......./x",
+          "pattern": "x/......./x",
           "syllables": 11
         },
         "syllables": 11,
@@ -2388,12 +2388,15 @@
         "ref": "MR.133",
         "stress": {
           "aligned": true,
-          "allowance": "iambic",
-          "conflicts": [],
-          "detail": "iambic",
+          "allowance": null,
+          "conflicts": [
+            "unstressed syllable of 'upon' at beat position 6",
+            "stressed syllable of 'upon' at off-beat position 7"
+          ],
+          "detail": "unstressed syllable of 'upon' at beat position 6; stressed syllable of 'upon' at off-beat position 7",
           "feminine": false,
-          "ok": true,
-          "pattern": "./x../x/x.",
+          "ok": false,
+          "pattern": "./x..x//x.",
           "syllables": 10
         },
         "syllables": 10,
@@ -3705,11 +3708,11 @@
         "broken_backed": 0,
         "headless": 0,
         "iambic": 192,
-        "initial_inversion": 12
+        "initial_inversion": 11
       },
       "feminine": 112,
-      "fit": 204,
-      "fit_rate": 1.0,
+      "fit": 203,
+      "fit_rate": 0.9951,
       "lines": 204,
       "unaligned": 0
     },
@@ -5234,7 +5237,7 @@
         "cannot_show": "An unattested pair is not a bad rhyme: one prologue of 860 lines holds a small fraction of Chaucer's rhymes. The IPA comparison inherits the transcriber's limits (vowel quality from spelling, so open and close long e and o and the y / i spellings can disagree; no stress shift in Romance words such as bacheler), so it can reject good rhymes; corpus_baseline gives its agreement rate on the corpus couplets. The passage is assumed to be in couplets; other rhyme schemes are not detected.",
         "corpus_baseline": {
           "couplet_pairs": 5104,
-          "ipa_rhyme_agreement": 0.9129
+          "ipa_rhyme_agreement": 0.9167
         },
         "id": "rhyme",
         "measured": {
@@ -7449,14 +7452,14 @@
         "corpus_baseline": {
           "aligned": 14899,
           "allowances": {
-            "broken_backed": 29,
+            "broken_backed": 27,
             "headless": 71,
-            "iambic": 8863,
-            "initial_inversion": 672
+            "iambic": 9154,
+            "initial_inversion": 630
           },
-          "feminine": 5465,
-          "fit": 9635,
-          "fit_rate": 0.6467,
+          "feminine": 5607,
+          "fit": 9882,
+          "fit_rate": 0.6633,
           "lines": 17190
         },
         "id": "stress",
@@ -7466,11 +7469,11 @@
             "broken_backed": 0,
             "headless": 0,
             "iambic": 192,
-            "initial_inversion": 12
+            "initial_inversion": 11
           },
           "feminine": 112,
-          "fit": 204,
-          "fit_rate": 1.0,
+          "fit": 203,
+          "fit_rate": 0.9951,
           "lines": 204,
           "per_line": [
             {
@@ -8432,12 +8435,12 @@
             },
             {
               "aligned": true,
-              "allowance": "initial_inversion",
+              "allowance": "iambic",
               "conflicts": [],
-              "detail": "initial inversion with a feminine ending",
+              "detail": "iambic with a feminine ending",
               "feminine": true,
               "ok": true,
-              "pattern": "/x......./x",
+              "pattern": "x/......./x",
               "ref": "MR.88",
               "syllables": 11
             },
@@ -8927,12 +8930,15 @@
             },
             {
               "aligned": true,
-              "allowance": "iambic",
-              "conflicts": [],
-              "detail": "iambic",
+              "allowance": null,
+              "conflicts": [
+                "unstressed syllable of 'upon' at beat position 6",
+                "stressed syllable of 'upon' at off-beat position 7"
+              ],
+              "detail": "unstressed syllable of 'upon' at beat position 6; stressed syllable of 'upon' at off-beat position 7",
               "feminine": false,
-              "ok": true,
-              "pattern": "./x../x/x.",
+              "ok": false,
+              "pattern": "./x..x//x.",
               "ref": "MR.133",
               "syllables": 10
             },
@@ -9720,7 +9726,7 @@
           ],
           "unaligned": 0
         },
-        "score": 1.0,
+        "score": 0.9951,
         "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
         "title": "Stress (alternating pattern against word stress)"
       }

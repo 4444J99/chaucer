@@ -714,12 +714,12 @@
         "ref": "MR.40",
         "stress": {
           "aligned": true,
-          "allowance": "initial_inversion",
+          "allowance": "iambic",
           "conflicts": [],
-          "detail": "initial inversion with a feminine ending",
+          "detail": "iambic with a feminine ending",
           "feminine": true,
           "ok": true,
-          "pattern": "/xx....../x",
+          "pattern": "x/x....../x",
           "syllables": 11
         },
         "syllables": 11,
@@ -3700,8 +3700,8 @@
       "allowances": {
         "broken_backed": 0,
         "headless": 0,
-        "iambic": 200,
-        "initial_inversion": 4
+        "iambic": 201,
+        "initial_inversion": 3
       },
       "feminine": 116,
       "fit": 204,
@@ -5230,7 +5230,7 @@
         "cannot_show": "An unattested pair is not a bad rhyme: one prologue of 860 lines holds a small fraction of Chaucer's rhymes. The IPA comparison inherits the transcriber's limits (vowel quality from spelling, so open and close long e and o and the y / i spellings can disagree; no stress shift in Romance words such as bacheler), so it can reject good rhymes; corpus_baseline gives its agreement rate on the corpus couplets. The passage is assumed to be in couplets; other rhyme schemes are not detected.",
         "corpus_baseline": {
           "couplet_pairs": 5104,
-          "ipa_rhyme_agreement": 0.9129
+          "ipa_rhyme_agreement": 0.9167
         },
         "id": "rhyme",
         "measured": {
@@ -7445,14 +7445,14 @@
         "corpus_baseline": {
           "aligned": 14899,
           "allowances": {
-            "broken_backed": 29,
+            "broken_backed": 27,
             "headless": 71,
-            "iambic": 8863,
-            "initial_inversion": 672
+            "iambic": 9154,
+            "initial_inversion": 630
           },
-          "feminine": 5465,
-          "fit": 9635,
-          "fit_rate": 0.6467,
+          "feminine": 5607,
+          "fit": 9882,
+          "fit_rate": 0.6633,
           "lines": 17190
         },
         "id": "stress",
@@ -7461,8 +7461,8 @@
           "allowances": {
             "broken_backed": 0,
             "headless": 0,
-            "iambic": 200,
-            "initial_inversion": 4
+            "iambic": 201,
+            "initial_inversion": 3
           },
           "feminine": 116,
           "fit": 204,
@@ -7900,12 +7900,12 @@
             },
             {
               "aligned": true,
-              "allowance": "initial_inversion",
+              "allowance": "iambic",
               "conflicts": [],
-              "detail": "initial inversion with a feminine ending",
+              "detail": "iambic with a feminine ending",
               "feminine": true,
               "ok": true,
-              "pattern": "/xx....../x",
+              "pattern": "x/x....../x",
               "ref": "MR.40",
               "syllables": 11
             },

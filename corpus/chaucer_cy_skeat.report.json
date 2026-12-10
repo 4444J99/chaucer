@@ -1,15 +1,13 @@
 {
   "causes": {
     "broken_backed": {
-      "count": 1,
+      "count": 0,
       "description": "broken-backed line: unstressed syllable missing at the caesura (valid)",
       "recognised": true,
-      "refs": [
-        "CYT.1317"
-      ]
+      "refs": []
     },
     "elision": {
-      "count": 73,
+      "count": 72,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -80,7 +78,6 @@
         "CYT.1399",
         "CYT.1410",
         "CYT.1431",
-        "CYT.1442",
         "CYT.1465",
         "CYT.1468",
         "CYT.1473",
@@ -203,7 +200,7 @@
       "refs": []
     },
     "irregular": {
-      "count": 13,
+      "count": 15,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -215,7 +212,9 @@
         "CYT.1122",
         "CYT.1190",
         "CYT.1228",
+        "CYT.1317",
         "CYT.1354",
+        "CYT.1442",
         "CYT.1452",
         "CYT.1455",
         "CYT.1469",
@@ -10095,12 +10094,11 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "broken_backed",
+        "cause": "irregular",
         "evidence": [
-          "nine syllables; the stresses of 'sleve' and 'as' meet at punctuation after syllable 4"
+          "9 syllables; no set of up to 3 single-syllable repairs scans"
         ],
-        "note": "Valid: a broken-backed line (nine syllables, two stresses meeting at the caesura), a recognised Chaucerian variant; the validator counts only 10 or feminine 11.",
-        "recognised": true,
+        "recognised": false,
         "repairs": []
       },
       "kind": null,
@@ -11701,21 +11699,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "elision",
+        "cause": "irregular",
         "evidence": [
-          "elide the vowel of 'bisy' before the next word's vowel or weak h"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'bisy' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "bisy",
-            "word_index": 3
-          }
-        ]
+        "repairs": []
       },
       "kind": null,
       "ok": false,
@@ -12305,12 +12294,12 @@
   },
   "summary": {
     "failed": 219,
-    "failed_excluding_recognised": 218,
+    "failed_excluding_recognised": 219,
     "pass_rate": 0.764,
     "passed": 709,
-    "recognised": 1,
+    "recognised": 0,
     "total": 928,
-    "valid": 710,
-    "valid_rate": 0.7651
+    "valid": 709,
+    "valid_rate": 0.764
   }
 }

@@ -384,15 +384,12 @@
         "ref": "MR.19",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'namore' at off-beat position 7",
-            "unstressed syllable of 'namore' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'namore' at off-beat position 7; unstressed syllable of 'namore' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "....../xx/x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "......x/x/x",
           "syllables": 11
         },
         "syllables": 11,
@@ -405,15 +402,12 @@
         "ref": "MR.20",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'upon' at off-beat position 7",
-            "unstressed syllable of 'upon' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'upon' at off-beat position 7; unstressed syllable of 'upon' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "..x/x./x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "..x/x.x/./x",
           "syllables": 11
         },
         "syllables": 11,
@@ -435,12 +429,12 @@
       "allowances": {
         "broken_backed": 0,
         "headless": 0,
-        "iambic": 5,
+        "iambic": 7,
         "initial_inversion": 0
       },
-      "feminine": 3,
-      "fit": 5,
-      "fit_rate": 0.25,
+      "feminine": 5,
+      "fit": 7,
+      "fit_rate": 0.35,
       "lines": 20,
       "unaligned": 0
     },
@@ -669,7 +663,7 @@
         "cannot_show": "An unattested pair is not a bad rhyme: one prologue of 860 lines holds a small fraction of Chaucer's rhymes. The IPA comparison inherits the transcriber's limits (vowel quality from spelling, so open and close long e and o and the y / i spellings can disagree; no stress shift in Romance words such as bacheler), so it can reject good rhymes; corpus_baseline gives its agreement rate on the corpus couplets. The passage is assumed to be in couplets; other rhyme schemes are not detected.",
         "corpus_baseline": {
           "couplet_pairs": 394,
-          "ipa_rhyme_agreement": 0.9047
+          "ipa_rhyme_agreement": 0.9093
         },
         "id": "rhyme",
         "measured": {
@@ -1036,12 +1030,12 @@
           "allowances": {
             "broken_backed": 1,
             "headless": 3,
-            "iambic": 489,
-            "initial_inversion": 22
+            "iambic": 506,
+            "initial_inversion": 19
           },
-          "feminine": 302,
-          "fit": 515,
-          "fit_rate": 0.6848,
+          "feminine": 310,
+          "fit": 529,
+          "fit_rate": 0.7035,
           "lines": 860
         },
         "id": "stress",
@@ -1050,12 +1044,12 @@
           "allowances": {
             "broken_backed": 0,
             "headless": 0,
-            "iambic": 5,
+            "iambic": 7,
             "initial_inversion": 0
           },
-          "feminine": 3,
-          "fit": 5,
-          "fit_rate": 0.25,
+          "feminine": 5,
+          "fit": 7,
+          "fit_rate": 0.35,
           "lines": 20,
           "per_line": [
             {
@@ -1306,36 +1300,30 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'namore' at off-beat position 7",
-                "unstressed syllable of 'namore' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'namore' at off-beat position 7; unstressed syllable of 'namore' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "....../xx/x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "......x/x/x",
               "ref": "MR.19",
               "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'upon' at off-beat position 7",
-                "unstressed syllable of 'upon' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'upon' at off-beat position 7; unstressed syllable of 'upon' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "..x/x./x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "..x/x.x/./x",
               "ref": "MR.20",
               "syllables": 11
             }
           ],
           "unaligned": 0
         },
-        "score": 0.25,
+        "score": 0.35,
         "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
         "title": "Stress (alternating pattern against word stress)"
       }
