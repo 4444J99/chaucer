@@ -96,13 +96,7 @@ def test_bigan_upon_and_namore_take_their_stress_on_the_right_syllable():
     # #238: bi- is an unstressed prefix (GP.44 bigan), upon and namore are stressed on the last
     # syllable; the lines that the first-syllable stress rejected now fit
     assert _check("chaucer_gp_skeat", "GP.44").ok
-    marks = {
-        w.lower(): m
-        for w, m in zip(
-            ("bigan", "upon", "namore"),
-            (stress.word_marks(stress.scan_line(x))[0] for x in ("bigan", "upon", "namore")),
-        )
-    }
+    marks = {w: stress.word_marks(stress.scan_line(w))[0] for w in ("bigan", "upon", "namore")}
     assert marks["bigan"] == [stress.UNSTRESSED, stress.STRESSED]
     assert marks["upon"] == [stress.UNSTRESSED, stress.STRESSED]
     assert marks["namore"][0] == stress.UNSTRESSED and stress.STRESSED in marks["namore"]
