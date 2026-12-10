@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 98,
-    "passed": 264,
+    "failed": 92,
+    "passed": 270,
     "total": 362
   },
   "candidates": [
@@ -36,6 +36,20 @@
       "word": "never"
     },
     {
+      "broken": 0,
+      "fixed": 4,
+      "fixed_refs": [
+        "McP.98",
+        "McT.111",
+        "McT.131",
+        "McT.326"
+      ],
+      "gain": 4,
+      "in_failing_lines": 4,
+      "variant": "syncope",
+      "word": "many"
+    },
+    {
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
@@ -48,19 +62,6 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "more"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "McP.98",
-        "McT.131",
-        "McT.326"
-      ],
-      "gain": 3,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "many"
     },
     {
       "broken": 1,
@@ -86,18 +87,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "seyde"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "McP.44",
-        "McT.284"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "trowe"
     },
     {
       "broken": 0,
@@ -170,18 +159,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "ofte"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "McT.112",
-        "McT.207"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "rede"
     },
     {
       "broken": 0,
@@ -262,28 +239,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "awake"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "McT.112"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "bowe"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "McT.208"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "dede"
     },
     {
       "broken": 0,
@@ -377,6 +332,17 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "McT.284"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "trowe"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "McP.1"
       ],
       "gain": 1,
@@ -399,45 +365,12 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "McT.208"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "no_final_e",
-      "word": "accorde"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "McT.208"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "accorde"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "McT.105"
       ],
       "gain": 1,
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "adoun"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "McP.60"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "no_final_e",
-      "word": "ale"
     },
     {
       "broken": 0,
@@ -465,15 +398,81 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "McP.44"
+        "McP.98"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "apese"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "McP.42"
       ],
       "gain": 1,
       "in_failing_lines": 1,
       "variant": "no_final_e",
-      "word": "ape"
+      "word": "atte"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "McT.359"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "auctour"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "McT.147"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "availleth"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "McT.149"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "await"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "McT.241"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "biheld"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "McP.7"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "bihinde"
     }
   ],
-  "candidates_considered": 232,
+  "candidates_considered": 218,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mcp_skeat.txt"

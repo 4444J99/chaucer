@@ -244,3 +244,12 @@ def test_a_prefixed_stem_keeps_its_full_vowel():
     assert transcribe("bifel") == "bɪ.ˈfɛl"
     assert transcribe("bihest") == "bɪ.ˈhɛst"
     assert transcribe("bishop") == "ˈbiː.ʃɔp"
+
+
+def test_a_sounded_final_e_stays_a_schwa_ending():
+    # Codex review of #243: stressing a final -e syllable by the prefix rule (beste) must not
+    # clear its schwa, or feminine endings such as GP.29's are refused
+    from chaucer.middle_english.phonology import analyze
+
+    word = analyze("beste")
+    assert word.final_e and word.ends_in_schwa

@@ -24,7 +24,7 @@
       ]
     },
     "final_e": {
-      "count": 11,
+      "count": 12,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -32,6 +32,7 @@
         "ThP.1897",
         "Thop.1907",
         "Thop.1937",
+        "Thop.1953",
         "Thop.1962",
         "Thop.1963",
         "Thop.2009",
@@ -48,11 +49,10 @@
       "refs": []
     },
     "irregular": {
-      "count": 7,
+      "count": 6,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
-        "Thop.1953",
         "Thop.1975",
         "Thop.1999",
         "Thop.2010",
@@ -1215,13 +1215,24 @@
     },
     {
       "cause": {
-        "alternatives": [],
-        "cause": "irregular",
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
         "evidence": [
-          "10 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'notemuge' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'notemuge' unsounded",
+            "kind": "unsound_final_e",
+            "word": "notemuge",
+            "word_index": 1
+          }
+        ]
       },
       "feet": 4,
       "form": "tail_rhyme",

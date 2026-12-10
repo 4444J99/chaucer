@@ -7,11 +7,10 @@
       "refs": []
     },
     "elision": {
-      "count": 27,
+      "count": 26,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
-        "FrP.1285",
         "FrT.1300",
         "FrT.1306",
         "FrT.1307",
@@ -19,8 +18,8 @@
         "FrT.1467",
         "FrT.1474",
         "FrT.1490",
+        "FrT.1496",
         "FrT.1503",
-        "FrT.1515",
         "FrT.1537",
         "FrT.1544",
         "FrT.1555",
@@ -41,7 +40,7 @@
       ]
     },
     "final_e": {
-      "count": 60,
+      "count": 59,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -72,7 +71,6 @@
         "FrT.1457",
         "FrT.1461",
         "FrT.1463",
-        "FrT.1464",
         "FrT.1468",
         "FrT.1469",
         "FrT.1478",
@@ -114,7 +112,7 @@
       "refs": []
     },
     "irregular": {
-      "count": 7,
+      "count": 6,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -123,12 +121,11 @@
         "FrT.1392",
         "FrT.1428",
         "FrT.1456",
-        "FrT.1496",
         "FrT.1533"
       ]
     },
     "lexicon": {
-      "count": 18,
+      "count": 17,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -148,8 +145,7 @@
         "FrT.1443",
         "FrT.1491",
         "FrT.1510",
-        "FrT.1564",
-        "FrT.1626"
+        "FrT.1564"
       ]
     },
     "variant": {
@@ -398,29 +394,9 @@
       "text": "With mandements for fornicacioun,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'tounes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'tounes'",
-            "kind": "syncope",
-            "word": "tounes",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrP.1285",
       "syllables": 11,
       "text": "And is y-bet at every tounes ende.'"
@@ -2848,29 +2824,9 @@
       "text": "Or elles make yow seme we ben shape"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'tyme' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'tyme' unsounded",
-            "kind": "unsound_final_e",
-            "word": "tyme",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1464",
       "syllables": 11,
       "text": "Som-tyme lyk a man, or lyk an ape;"
@@ -3330,12 +3286,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "elision",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "elide the vowel of 'body' before the next word's vowel or weak h"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'body' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "body",
+            "word_index": 3
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -3644,29 +3609,9 @@
       "text": "Thou wolt algates wite how we ben shape;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'brother'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'brother'",
-            "kind": "syncope",
-            "word": "brother",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1515",
       "syllables": 11,
       "text": "Thou shalt her-afterward, my brother dere,"
@@ -3897,8 +3842,7 @@
         "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h",
-          "syncopate an unstressed syllable of 'tounes'"
+          "elide the vowel of 'the' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -3909,14 +3853,6 @@
             "kind": "hiatus",
             "word": "the",
             "word_index": 3
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'tounes'",
-            "kind": "syncope",
-            "word": "tounes",
-            "word_index": 7
           }
         ]
       },
@@ -5262,32 +5198,9 @@
       "text": "Up-on hir knees, he seyde in this manere,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Mabely': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Mabely': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Mabely",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1626",
       "syllables": 11,
       "text": "'Now Mabely, myn owene moder dere,"
@@ -5811,23 +5724,23 @@
   ],
   "parts": [
     {
-      "failed": 8,
+      "failed": 7,
       "first": "FrP.1265",
       "form": "heroic_couplet",
       "last": "FrP.1298",
       "part": "FrP",
-      "pass_rate": 0.7647,
-      "passed": 26,
+      "pass_rate": 0.7941,
+      "passed": 27,
       "total": 34
     },
     {
-      "failed": 105,
+      "failed": 102,
       "first": "FrT.1299",
       "form": "heroic_couplet",
       "last": "FrT.1664",
       "part": "FrT",
-      "pass_rate": 0.7131,
-      "passed": 261,
+      "pass_rate": 0.7213,
+      "passed": 264,
       "total": 366
     }
   ],
@@ -5837,13 +5750,13 @@
     "sha256": "a96a111b3da7cc38f872929bbcd936953841dbb2e5f71067f32cdcca2a5b42a5"
   },
   "summary": {
-    "failed": 113,
-    "failed_excluding_recognised": 113,
-    "pass_rate": 0.7175,
-    "passed": 287,
+    "failed": 109,
+    "failed_excluding_recognised": 109,
+    "pass_rate": 0.7275,
+    "passed": 291,
     "recognised": 0,
     "total": 400,
-    "valid": 287,
-    "valid_rate": 0.7175
+    "valid": 291,
+    "valid_rate": 0.7275
   }
 }

@@ -9,12 +9,11 @@
       ]
     },
     "elision": {
-      "count": 112,
+      "count": 101,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "MerT.1247",
-        "MerT.1263",
         "MerT.1269",
         "MerT.1275",
         "MerT.1278",
@@ -22,22 +21,15 @@
         "MerT.1304",
         "MerT.1343",
         "MerT.1348",
-        "MerT.1354",
-        "MerT.1361",
-        "MerT.1362",
         "MerT.1372",
         "MerT.1385",
         "MerT.1394",
-        "MerT.1415",
-        "MerT.1426",
         "MerT.1427",
         "MerT.1435",
         "MerT.1443",
         "MerT.1470",
         "MerT.1475",
-        "MerT.1479",
         "MerT.1507",
-        "MerT.1518",
         "MerT.1520",
         "MerT.1544",
         "MerT.1549",
@@ -53,11 +45,11 @@
         "MerT.1600",
         "MerT.1640",
         "MerT.1645",
+        "MerT.1648",
         "MerT.1653",
         "MerT.1655",
         "MerT.1656",
         "MerT.1680",
-        "MerT.1683",
         "MerT.1696",
         "MerT.1708",
         "MerT.1731",
@@ -74,11 +66,8 @@
         "MerT.1809",
         "MerT.1812",
         "MerT.1831",
-        "MerT.1837",
         "MerT.1842",
         "MerT.1843",
-        "MerT.1854",
-        "MerT.1861",
         "MerT.1868",
         "MerT.1905",
         "MerT.1942",
@@ -128,19 +117,19 @@
       ]
     },
     "final_e": {
-      "count": 158,
+      "count": 155,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "MerP.1216",
         "MerP.1222",
         "MerP.1227",
-        "MerP.1230",
         "MerP.1237",
         "MerP.1239",
         "MerT.1254",
         "MerT.1266",
         "MerT.1276",
+        "MerT.1281",
         "MerT.1292",
         "MerT.1293",
         "MerT.1298",
@@ -168,8 +157,6 @@
         "MerT.1465",
         "MerT.1471",
         "MerT.1482",
-        "MerT.1489",
-        "MerT.1490",
         "MerT.1492",
         "MerT.1498",
         "MerT.1500",
@@ -207,7 +194,6 @@
         "MerT.1770",
         "MerT.1780",
         "MerT.1801",
-        "MerT.1804",
         "MerT.1808",
         "MerT.1818",
         "MerT.1830",
@@ -215,6 +201,7 @@
         "MerT.1838",
         "MerT.1841",
         "MerT.1859",
+        "MerT.1862",
         "MerT.1870",
         "MerT.1872",
         "MerT.1873",
@@ -249,7 +236,6 @@
         "MerT.2151",
         "MerT.2169",
         "MerT.2170",
-        "MerT.2174",
         "MerT.2179",
         "MerT.2183",
         "MerT.2188",
@@ -302,19 +288,15 @@
       ]
     },
     "irregular": {
-      "count": 14,
+      "count": 10,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
-        "MerT.1281",
         "MerT.1338",
         "MerT.1639",
-        "MerT.1648",
         "MerT.1652",
         "MerT.1783",
         "MerT.1784",
-        "MerT.1862",
-        "MerT.1912",
         "MerT.1966",
         "MerT.2099",
         "MerT.2294",
@@ -323,7 +305,7 @@
       ]
     },
     "lexicon": {
-      "count": 56,
+      "count": 54,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -357,7 +339,6 @@
         "MerT.1867",
         "MerT.1899",
         "MerT.1902",
-        "MerT.1919",
         "MerT.1955",
         "MerT.1962",
         "MerT.1969",
@@ -375,7 +356,6 @@
         "MerT.2211",
         "MerT.2222",
         "MerT.2224",
-        "MerT.2232",
         "MerT.2238",
         "MerT.2243",
         "MerT.2250",
@@ -603,29 +583,9 @@
       "text": "Assaye who-so wol, and he shal finde"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'seye' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'seye' unsounded",
-            "kind": "unsound_final_e",
-            "word": "seye",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerP.1230",
       "syllables": 11,
       "text": "I seye sooth, by seint Thomas of Inde,"
@@ -969,29 +929,9 @@
       "text": "With which that first god man and womman bond,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'other'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'other'",
-            "kind": "syncope",
-            "word": "other",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1263",
       "syllables": 11,
       "text": "'Non other lyf,' seyde he, 'is worth a bene;"
@@ -1317,12 +1257,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'live' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'live' unsounded",
+            "kind": "unsound_final_e",
+            "word": "live",
+            "word_index": 1
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -2333,29 +2282,9 @@
       "text": "Or elles preye to god him for to sende"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1354",
       "syllables": 11,
       "text": "A wyf, to laste un-to his lyves ende."
@@ -2409,57 +2338,17 @@
       "text": "For which, if thou wolt werken as the wyse,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'wommen'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'wommen'",
-            "kind": "syncope",
-            "word": "wommen",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1361",
       "syllables": 11,
       "text": "Do alwey so as wommen wol thee rede."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'clerkes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'clerkes'",
-            "kind": "syncope",
-            "word": "clerkes",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1362",
       "syllables": 11,
       "text": "Lo, how that Iacob, as thise clerkes rede,"
@@ -3050,29 +2939,9 @@
       "text": "Than I, and wher me best were to allyen."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'freendes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'freendes'",
-            "kind": "syncope",
-            "word": "freendes",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1415",
       "syllables": 11,
       "text": "But o thing warne I yow, my freendes dere,"
@@ -3222,29 +3091,9 @@
       "text": "So muchel broken harm, whan that hem leste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'never'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'never'",
-            "kind": "syncope",
-            "word": "never",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1426",
       "syllables": 11,
       "text": "That with hem sholde I never live in reste."
@@ -4085,29 +3934,9 @@
       "text": "Placebo seyde, 'o Ianuarie, brother,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'litel'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'litel'",
-            "kind": "syncope",
-            "word": "litel",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1479",
       "syllables": 11,
       "text": "Ful litel nede had ye, my lord so dere,"
@@ -4207,57 +4036,17 @@
       "text": "Myn owene dere brother and my lord,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'soule' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'soule' unsounded",
-            "kind": "unsound_final_e",
-            "word": "soule",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1489",
       "syllables": 11,
       "text": "So wisly god my soule bringe at reste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owene",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1490",
       "syllables": 11,
       "text": "I hold your owene conseil is the beste."
@@ -4682,29 +4471,9 @@
       "text": "Doth now in this matere right as yow leste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'finally' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'finally' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "finally",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1518",
       "syllables": 11,
       "text": "For finally I holde it for the beste.'"
@@ -6462,12 +6231,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "elision",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "syncopate an unstressed syllable of 'hevene'"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'hevene'",
+            "kind": "syncope",
+            "word": "hevene",
+            "word_index": 4
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -7044,29 +6822,9 @@
       "text": "My tale is doon:--for my wit is thinne."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'brother'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'brother'",
-            "kind": "syncope",
-            "word": "brother",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1683",
       "syllables": 11,
       "text": "Beth nat agast her-of, my brother dere.'--"
@@ -8632,29 +8390,9 @@
       "text": "Wher-as they doon hir thinges as hem leste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'tyme' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'tyme' unsounded",
-            "kind": "unsound_final_e",
-            "word": "tyme",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1804",
       "syllables": 11,
       "text": "And whan they sye hir tyme, goon to reste."
@@ -9141,29 +8879,9 @@
       "text": "In trewe wedlok wedded be we tweye;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'blessed'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'blessed'",
-            "kind": "syncope",
-            "word": "blessed",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1837",
       "syllables": 11,
       "text": "And blessed be the yok that we been inne,"
@@ -9401,29 +9119,9 @@
       "text": "In his night-cappe, and with his nekke lene;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'preyseth'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'preyseth'",
-            "kind": "syncope",
-            "word": "preyseth",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1854",
       "syllables": 11,
       "text": "She preyseth nat his pleying worth a bene."
@@ -9499,29 +9197,9 @@
       "text": "Holdeth hir chambre un-to the fourthe day,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'wyves'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'wyves'",
-            "kind": "syncope",
-            "word": "wyves",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1861",
       "syllables": 11,
       "text": "As usage is of wyves for the beste."
@@ -9529,12 +9207,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'tyme' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'tyme' unsounded",
+            "kind": "unsound_final_e",
+            "word": "tyme",
+            "word_index": 4
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -10151,20 +9838,9 @@
       "text": "And ther-to manly and eek servisable,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1912",
       "syllables": 11,
       "text": "And for to been a thrifty man right able."
@@ -10218,31 +9894,9 @@
       "text": "He wolde so conforten in siknesse"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'squyer': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'squyer': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "squyer",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1919",
       "syllables": 11,
       "text": "His squyer, for it was a gentil dede."
@@ -13536,29 +13190,9 @@
       "text": "I yeve it yow, maketh chartres as yow leste;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'sonne' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'sonne' unsounded",
-            "kind": "unsound_final_e",
-            "word": "sonne",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.2174",
       "syllables": 11,
       "text": "This shal be doon to-morwe er sonne reste."
@@ -14431,29 +14065,9 @@
       "text": "Whil that she gadered floures in the mede,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Claudian': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Claudian': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Claudian",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.2232",
       "syllables": 11,
       "text": "In Claudian ye may the story rede,"
@@ -17538,23 +17152,23 @@
   ],
   "parts": [
     {
-      "failed": 6,
+      "failed": 5,
       "first": "MerP.1213",
       "form": "heroic_couplet",
       "last": "MerP.1244",
       "part": "MerP",
-      "pass_rate": 0.8125,
-      "passed": 26,
+      "pass_rate": 0.8438,
+      "passed": 27,
       "total": 32
     },
     {
-      "failed": 330,
+      "failed": 311,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.7189,
-      "passed": 844,
+      "pass_rate": 0.7351,
+      "passed": 863,
       "total": 1174
     },
     {
@@ -17574,13 +17188,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 343,
-    "failed_excluding_recognised": 340,
-    "pass_rate": 0.7207,
-    "passed": 885,
+    "failed": 323,
+    "failed_excluding_recognised": 320,
+    "pass_rate": 0.737,
+    "passed": 905,
     "recognised": 3,
     "total": 1228,
-    "valid": 888,
-    "valid_rate": 0.7231
+    "valid": 908,
+    "valid_rate": 0.7394
   }
 }

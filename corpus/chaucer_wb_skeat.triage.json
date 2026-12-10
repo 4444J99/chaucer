@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 388,
-    "passed": 876,
+    "failed": 378,
+    "passed": 886,
     "total": 1264
   },
   "candidates": [
@@ -22,7 +22,7 @@
     },
     {
       "broken": 0,
-      "fixed": 14,
+      "fixed": 15,
       "fixed_refs": [
         "WBP.127",
         "WBP.135",
@@ -30,25 +30,40 @@
         "WBP.53",
         "WBP.564"
       ],
-      "gain": 14,
+      "gain": 15,
       "in_failing_lines": 20,
       "variant": "no_final_e",
       "word": "seye"
     },
     {
       "broken": 3,
-      "fixed": 11,
+      "fixed": 12,
       "fixed_refs": [
         "WBP.212",
         "WBP.404",
+        "WBP.428",
         "WBP.451",
-        "WBP.462",
-        "WBP.511"
+        "WBP.462"
       ],
-      "gain": 8,
-      "in_failing_lines": 23,
+      "gain": 9,
+      "in_failing_lines": 22,
       "variant": "no_final_e",
       "word": "hadde"
+    },
+    {
+      "broken": 2,
+      "fixed": 10,
+      "fixed_refs": [
+        "WBP.327",
+        "WBP.392",
+        "WBP.418",
+        "WBP.428",
+        "WBP.561"
+      ],
+      "gain": 8,
+      "in_failing_lines": 14,
+      "variant": "syncope",
+      "word": "never"
     },
     {
       "broken": 1,
@@ -79,21 +94,6 @@
       "in_failing_lines": 19,
       "variant": "no_final_e",
       "word": "wolde"
-    },
-    {
-      "broken": 2,
-      "fixed": 8,
-      "fixed_refs": [
-        "WBP.327",
-        "WBP.392",
-        "WBP.418",
-        "WBP.561",
-        "WBP.570"
-      ],
-      "gain": 6,
-      "in_failing_lines": 14,
-      "variant": "syncope",
-      "word": "never"
     },
     {
       "broken": 0,
@@ -187,20 +187,6 @@
       "broken": 0,
       "fixed": 4,
       "fixed_refs": [
-        "WBP.452",
-        "WBP.453",
-        "WBP.480",
-        "WBP.587"
-      ],
-      "gain": 4,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "fourthe"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
         "WBP.697",
         "WBP.699",
         "WBP.703",
@@ -229,20 +215,6 @@
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
-        "WBP.129",
-        "WBP.138",
-        "WBP.424",
-        "WBT.1032"
-      ],
-      "gain": 3,
-      "in_failing_lines": 7,
-      "variant": "no_final_e",
-      "word": "sholde"
-    },
-    {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
         "WBP.298",
         "WBP.424",
         "WBP.848",
@@ -252,6 +224,20 @@
       "in_failing_lines": 6,
       "variant": "no_final_e",
       "word": "make"
+    },
+    {
+      "broken": 1,
+      "fixed": 4,
+      "fixed_refs": [
+        "WBP.129",
+        "WBP.138",
+        "WBP.424",
+        "WBT.1032"
+      ],
+      "gain": 3,
+      "in_failing_lines": 6,
+      "variant": "no_final_e",
+      "word": "sholde"
     },
     {
       "broken": 1,
@@ -310,6 +296,19 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
+        "WBP.427",
+        "WBP.440",
+        "WBT.1041"
+      ],
+      "gain": 3,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "moste"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
         "WBT.1219",
         "WBT.1227",
         "WBT.898"
@@ -318,20 +317,6 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "chese"
-    },
-    {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
-        "WBP.167",
-        "WBP.827",
-        "WBT.1087",
-        "WBT.1230"
-      ],
-      "gain": 3,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "dere"
     },
     {
       "broken": 1,
@@ -346,6 +331,32 @@
       "in_failing_lines": 4,
       "variant": "syncope",
       "word": "thinges"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "WBP.476",
+        "WBP.501",
+        "WBT.1094"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "fare"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "WBP.452",
+        "WBP.453",
+        "WBP.480"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "fourthe"
     },
     {
       "broken": 0,
@@ -383,57 +394,9 @@
         "WBT.1067"
       ],
       "gain": 2,
-      "in_failing_lines": 10,
+      "in_failing_lines": 9,
       "variant": "no_final_e",
       "word": "love"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "WBP.440",
-        "WBT.1041"
-      ],
-      "gain": 2,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "moste"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "WBP.847",
-        "WBT.988"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "come"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "WBT.1257",
-        "WBT.916"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "ende"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "WBP.476",
-        "WBT.1094"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "fare"
     },
     {
       "broken": 0,
@@ -513,6 +476,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "WBP.847",
+        "WBT.988"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "come"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "WBT.1113",
         "WBT.1249"
       ],
@@ -545,9 +520,34 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "sire"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "WBP.204",
+        "WBP.212",
+        "WBP.400"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "yeven"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "WBP.169",
+        "WBP.409"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "abyde"
     }
   ],
-  "candidates_considered": 765,
+  "candidates_considered": 754,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_wb_skeat.txt"

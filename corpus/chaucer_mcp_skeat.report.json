@@ -7,13 +7,12 @@
       "refs": []
     },
     "elision": {
-      "count": 29,
+      "count": 27,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "McP.21",
         "McP.55",
-        "McP.60",
         "McP.95",
         "McP.96",
         "McP.98",
@@ -37,13 +36,12 @@
         "McT.297",
         "McT.326",
         "McT.335",
-        "McT.350",
         "McT.358",
         "McT.360"
       ]
     },
     "final_e": {
-      "count": 55,
+      "count": 51,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -55,7 +53,6 @@
         "McP.29",
         "McP.38",
         "McP.42",
-        "McP.44",
         "McP.46",
         "McP.56",
         "McP.59",
@@ -67,7 +64,6 @@
         "McP.86",
         "McP.92",
         "McP.102",
-        "McT.112",
         "McT.118",
         "McT.134",
         "McT.149",
@@ -75,8 +71,6 @@
         "McT.187",
         "McT.192",
         "McT.201",
-        "McT.207",
-        "McT.208",
         "McT.219",
         "McT.225",
         "McT.240",
@@ -692,31 +686,9 @@
       "text": "Ther-to me thinketh ye been wel y-shape!"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'trowe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'trowe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "trowe",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McP.44",
       "syllables": 11,
       "text": "I trowe that ye dronken han wyn ape,"
@@ -922,29 +894,9 @@
       "text": "I trowe he lewedly wolde telle his tale."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'moysty' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'moysty' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "moysty",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McP.60",
       "syllables": 11,
       "text": "For, were it wyn, or old or moysty ale,"
@@ -1642,8 +1594,7 @@
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'many' before the next word's vowel or weak h",
-          "leave the final -e of 'noble' unsounded"
+          "elide the vowel of 'many' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -1654,14 +1605,6 @@
             "kind": "hiatus",
             "word": "many",
             "word_index": 1
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'noble' unsounded",
-            "kind": "unsound_final_e",
-            "word": "noble",
-            "word_index": 3
           }
         ]
       },
@@ -1675,29 +1618,9 @@
       "text": "And many another noble worthy dede"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'bowe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'bowe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "bowe",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.112",
       "syllables": 11,
       "text": "He with his bowe wroghte, as men may rede."
@@ -2874,57 +2797,17 @@
       "text": "Foryeveth it me, and that I yow biseche."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'wyse' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'wyse' unsounded",
-            "kind": "unsound_final_e",
-            "word": "wyse",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.207",
       "syllables": 11,
       "text": "The wyse Plato seith, as ye may rede,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'accorde' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'accorde' unsounded",
-            "kind": "unsound_final_e",
-            "word": "accorde",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.208",
       "syllables": 11,
       "text": "The word mot nede accorde with the dede."
@@ -4835,29 +4718,9 @@
       "text": "The Fleming seith, and lerne it, if thee leste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'litel'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'litel'",
-            "kind": "syncope",
-            "word": "litel",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.350",
       "syllables": 11,
       "text": "That litel Iangling causeth muchel reste."
@@ -5041,23 +4904,23 @@
   ],
   "parts": [
     {
-      "failed": 29,
+      "failed": 27,
       "first": "McP.1",
       "form": "heroic_couplet",
       "last": "McP.104",
       "part": "McP",
-      "pass_rate": 0.7212,
-      "passed": 75,
+      "pass_rate": 0.7404,
+      "passed": 77,
       "total": 104
     },
     {
-      "failed": 69,
+      "failed": 65,
       "first": "McT.105",
       "form": "heroic_couplet",
       "last": "McT.362",
       "part": "McT",
-      "pass_rate": 0.7326,
-      "passed": 189,
+      "pass_rate": 0.7481,
+      "passed": 193,
       "total": 258
     }
   ],
@@ -5067,13 +4930,13 @@
     "sha256": "5d6683b092fcf1b75818d67692cbece05f519e94bb41d5bf7fa71bbfacbd5441"
   },
   "summary": {
-    "failed": 98,
-    "failed_excluding_recognised": 98,
-    "pass_rate": 0.7293,
-    "passed": 264,
+    "failed": 92,
+    "failed_excluding_recognised": 92,
+    "pass_rate": 0.7459,
+    "passed": 270,
     "recognised": 0,
     "total": 362,
-    "valid": 264,
-    "valid_rate": 0.7293
+    "valid": 270,
+    "valid_rate": 0.7459
   }
 }

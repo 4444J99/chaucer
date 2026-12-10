@@ -1982,8 +1982,7 @@
       "cause": "lexicon",
       "recognised": false,
       "evidence": [
-       "'specially': the rules split a vowel sequence into two syllables",
-       "syncopate an unstressed syllable of 'shires'"
+       "'specially': the rules split a vowel sequence into two syllables"
       ]
      },
      {
@@ -2092,7 +2091,7 @@
     },
     {
      "question": "GP.15 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'specially': the rules split a vowel sequence into two syllables; syncopate an unstressed syllable of 'shires'.",
+     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'specially': the rules split a vowel sequence into two syllables.",
      "ref": "GP.15",
      "source": "scansion report (failure causes)"
     }
@@ -2187,18 +2186,18 @@
     {
      "ref": "GP.29",
      "text": "And wel we weren esed atte beste.",
-     "ipa": "and wɛl weː ˈwɛː.rən ˈɛː.zəd ˈat.t(ə) bɛ.ˈstə",
+     "ipa": "and wɛl weː ˈwɛː.rən ˈɛː.zəd ˈat.tə bɛ.ˈstə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.30",
      "text": "And shortly, whan the sonne was to reste,",
-     "ipa": "and ˈʃɔrt.lɪ hwan ðə ˈsʊn.n(ə) was toː rɛ.ˈstə",
+     "ipa": "and ˈʃɔrt.lɪ hwan ðə ˈsʊn.nə was toː rɛ.ˈstə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.31",
@@ -2285,8 +2284,8 @@
      "text": "And eek in what array that they were inne:",
      "ipa": "and eːk ɪn hwat ˈar.rai ðat ðɛi ˈwɛːr ɪn.ˈnə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.42",
@@ -3275,16 +3274,6 @@
     ],
     "conflicts": [
      {
-      "ref": "GP.29",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in atte"
-     },
-     {
-      "ref": "GP.30",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in sonne"
-     },
-     {
       "ref": "GP.35",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
@@ -3298,9 +3287,9 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 18,
+    "passed": 21,
     "masculine": 7,
-    "feminine": 11,
+    "feminine": 14,
     "final_e": {
      "sounded": 7,
      "elided_vowel": 8,
@@ -3318,30 +3307,6 @@
       "recognised": false,
       "evidence": [
        "'Caunterbury': proper name with no lexicon entry; its count varies"
-      ]
-     },
-     {
-      "ref": "GP.29",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'atte' unsounded"
-      ]
-     },
-     {
-      "ref": "GP.30",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'sonne' unsounded"
       ]
      },
      {
@@ -3367,18 +3332,6 @@
       "evidence": [
        "leave the final -e of 'whiche' unsounded"
       ]
-     },
-     {
-      "ref": "GP.41",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "irregular",
-      "recognised": false,
-      "evidence": [
-       "11 syllables; no set of up to 3 single-syllable repairs scans"
-      ]
      }
     ],
     "rhymes": {
@@ -3392,12 +3345,7 @@
      {
       "feature": "fail_final_e",
       "means": "a line that does not scan as printed: a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
-      "first": "GP.29"
-     },
-     {
-      "feature": "fail_irregular",
-      "means": "a line that does not scan as printed: genuinely irregular: no small set of changes makes it scan",
-      "first": "GP.41"
+      "first": "GP.35"
      }
     ]
    },
@@ -5238,10 +5186,10 @@
     {
      "ref": "GP.90",
      "text": "Al ful of fresshe floures, whyte and rede.",
-     "ipa": "al fʊl ɔv ˈfrɛs.ʃ(ə) ˈfluː.rəs ˈhwiːt‿and rɛ.ˈdə",
+     "ipa": "al fʊl ɔv ˈfrɛs.ʃə ˈfluː.rəs ˈhwiːt‿and rɛ.ˈdə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.91",
@@ -6149,11 +6097,6 @@
       "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in evene"
      },
      {
-      "ref": "GP.90",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in fresshe"
-     },
-     {
       "ref": "GP.93",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in goune"
@@ -6167,9 +6110,9 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 17,
+    "passed": 18,
     "masculine": 3,
-    "feminine": 14,
+    "feminine": 15,
     "final_e": {
      "sounded": 7,
      "elided_vowel": 11,
@@ -6201,18 +6144,6 @@
        "GP.84-greet-of-strengthe: E, Hn read 'of greet' for 'greet of strengthe', which scans",
        "GP.84-greet-of-strengthe: Cm read 'of gret' for 'greet of strengthe', which scans",
        "GP.84-greet-of-strengthe: rest read 'gret of' for 'greet of strengthe', which scans"
-      ]
-     },
-     {
-      "ref": "GP.90",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'fresshe' unsounded"
       ]
      },
      {
@@ -7305,10 +7236,10 @@
     {
      "ref": "GP.129",
      "text": "Ne wette hir fingres in hir sauce depe.",
-     "ipa": "neː ˈwɛtt‿hɪr ˈfɪŋg.rəs ɪn hɪr ˈsau.s(ə) dɛ.ˈpə",
+     "ipa": "neː ˈwɛtt‿hɪr ˈfɪŋg.rəs ɪn hɪr ˈsau.sə dɛ.ˈpə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.130",
@@ -8103,11 +8034,6 @@
       "detail": "9 syllables, 10 needed: elided -e in gretteste"
      },
      {
-      "ref": "GP.129",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in sauce"
-     },
-     {
       "ref": "GP.130",
       "kind": "final_e_vs_metre",
       "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in coude"
@@ -8126,9 +8052,9 @@
    },
    "metre": {
     "lines": 23,
-    "passed": 18,
+    "passed": 19,
     "masculine": 6,
-    "feminine": 12,
+    "feminine": 13,
     "final_e": {
      "sounded": 12,
      "elided_vowel": 9,
@@ -8146,18 +8072,6 @@
       "recognised": false,
       "evidence": [
        "'sëynt': Skeat's diaeresis marks a vowel the rules do not sound"
-      ]
-     },
-     {
-      "ref": "GP.129",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'sauce' unsounded"
       ]
      },
      {
@@ -9290,8 +9204,8 @@
      "text": "A manly man, to been an abbot able.",
      "ipa": "aː ˈman.lɪ man toː beːn an ˈab.bɔt a.ˈblə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.168",
@@ -10273,9 +10187,9 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 18,
+    "passed": 19,
     "masculine": 6,
-    "feminine": 12,
+    "feminine": 13,
     "final_e": {
      "sounded": 7,
      "elided_vowel": 5,
@@ -10293,18 +10207,6 @@
       "recognised": false,
       "evidence": [
        "'venerye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "GP.167",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "irregular",
-      "recognised": false,
-      "evidence": [
-       "11 syllables; no set of up to 3 single-syllable repairs scans"
       ]
      },
      {
@@ -14472,7 +14374,13 @@
      "no_ipa_rhyme": 0
     },
     "rhymes_to_note": [],
-    "new_features": []
+    "new_features": [
+     {
+      "feature": "fail_irregular",
+      "means": "a line that does not scan as printed: genuinely irregular: no small set of changes makes it scan",
+      "first": "GP.281"
+     }
+    ]
    },
    "questions": [
     {
@@ -17988,8 +17896,8 @@
      "text": "Wel coude he knowe a draughte of London ale.",
      "ipa": "wɛl ˈkuːd‿heː ˈknou‿aː ˈdrauxt‿ɔv ˈlɔn.dɔn a.ˈlə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.383",
@@ -18028,8 +17936,8 @@
      "text": "For blankmanger, that made he with the beste.",
      "ipa": "fɔr ˈblank.maŋ.gər ðat ˈmaːd‿heː wɪθ ðə bɛ.ˈstə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     }
    ],
    "words": {
@@ -18301,9 +18209,9 @@
    },
    "metre": {
     "lines": 9,
-    "passed": 5,
+    "passed": 7,
     "masculine": 2,
-    "feminine": 3,
+    "feminine": 5,
     "final_e": {
      "sounded": 5,
      "elided_vowel": 7,
@@ -18324,18 +18232,6 @@
       ]
      },
      {
-      "ref": "GP.382",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "irregular",
-      "recognised": false,
-      "evidence": [
-       "11 syllables; no set of up to 3 single-syllable repairs scans"
-      ]
-     },
-     {
       "ref": "GP.386",
       "syllables": 9,
       "reasons": [
@@ -18345,18 +18241,6 @@
       "recognised": false,
       "evidence": [
        "sound the final -e of 'hadde' (elided before h by the rules)"
-      ]
-     },
-     {
-      "ref": "GP.387",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'blankmanger'"
       ]
      }
     ],
@@ -28158,8 +28042,8 @@
      "text": "But wel I woot he lyed right in dede;",
      "ipa": "bʊt wɛl iː woːt heː ˈliː.əd rɪçt ɪn dɛ.ˈdə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.660",
@@ -28704,9 +28588,9 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 14,
+    "passed": 15,
     "masculine": 4,
-    "feminine": 10,
+    "feminine": 11,
     "final_e": {
      "sounded": 14,
      "elided_vowel": 2,
@@ -28784,18 +28668,6 @@
       "recognised": false,
       "evidence": [
        "elide the vowel of 'the' before the next word's vowel or weak h"
-      ]
-     },
-     {
-      "ref": "GP.659",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'lyed': the rules split a vowel sequence into two syllables"
       ]
      },
      {
@@ -30759,8 +30631,8 @@
      "text": "Eek Plato seith, who-so that can him rede,",
      "ipa": "eːk ˈplaː.tɔ sɛiθ hwoː soː ðat kan hɪm rɛ.ˈdə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.742",
@@ -31113,15 +30985,15 @@
      {
       "ref": "GP.742",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in mote"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in mote"
      }
     ]
    },
    "metre": {
     "lines": 28,
-    "passed": 22,
+    "passed": 23,
     "masculine": 8,
-    "feminine": 14,
+    "feminine": 15,
     "final_e": {
      "sounded": 8,
      "elided_vowel": 15,
@@ -31178,18 +31050,6 @@
       ]
      },
      {
-      "ref": "GP.741",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "irregular",
-      "recognised": false,
-      "evidence": [
-       "11 syllables; no set of up to 3 single-syllable repairs scans"
-      ]
-     },
-     {
       "ref": "GP.742",
       "syllables": 12,
       "reasons": [
@@ -31198,8 +31058,7 @@
       "cause": "final_e",
       "recognised": false,
       "evidence": [
-       "leave the final -e of 'mote' unsounded",
-       "syncopate an unstressed syllable of 'wordes'"
+       "leave the final -e of 'mote' unsounded"
       ]
      }
     ],
@@ -31324,8 +31183,8 @@
      "text": "And served us with vitaille at the beste.",
      "ipa": "and ˈsɛr.vəd ʊs wɪθ ˈviː.taill‿at ðə bɛ.ˈstə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.750",
@@ -31844,9 +31703,9 @@
    },
    "metre": {
     "lines": 28,
-    "passed": 25,
+    "passed": 26,
     "masculine": 14,
-    "feminine": 11,
+    "feminine": 12,
     "final_e": {
      "sounded": 10,
      "elided_vowel": 16,
@@ -31854,18 +31713,6 @@
      "line_end": 12
     },
     "failing": [
-     {
-      "ref": "GP.749",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'served'"
-      ]
-     },
      {
       "ref": "GP.751",
       "syllables": 12,
@@ -31933,9 +31780,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.749 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'served'.",
-     "ref": "GP.749",
+     "question": "GP.751 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'hoste' unsounded.",
+     "ref": "GP.751",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -32087,8 +31934,8 @@
      "text": "'Lordinges,' quod he, 'now herkneth for the beste;",
      "ipa": "ˈlɔr.dɪŋgz kwɔd heː nou ˈhɛrk.nəθ fɔr ðə bɛ.ˈstə",
      "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.789",
@@ -32596,9 +32443,9 @@
    },
    "metre": {
     "lines": 30,
-    "passed": 23,
+    "passed": 24,
     "masculine": 13,
-    "feminine": 10,
+    "feminine": 11,
     "final_e": {
      "sounded": 12,
      "elided_vowel": 10,
@@ -32640,18 +32487,6 @@
       "recognised": false,
       "evidence": [
        "'merye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
-     },
-     {
-      "ref": "GP.788",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'herkneth'"
       ]
      },
      {

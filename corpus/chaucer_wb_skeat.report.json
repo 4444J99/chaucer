@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 99,
+      "count": 93,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -18,7 +18,6 @@
         "WBP.53",
         "WBP.58",
         "WBP.64",
-        "WBP.70",
         "WBP.96",
         "WBP.97",
         "WBP.111",
@@ -77,14 +76,11 @@
         "WBP.766",
         "WBP.781",
         "WBP.808",
-        "WBP.824",
-        "WBP.852",
         "WBT.861",
         "WBT.862",
         "WBT.903",
         "WBT.911",
         "WBT.913",
-        "WBT.916",
         "WBT.918",
         "WBT.930",
         "WBT.947",
@@ -108,9 +104,7 @@
         "WBT.1169",
         "WBT.1176",
         "WBT.1218",
-        "WBT.1230",
         "WBT.1247",
-        "WBT.1257",
         "WBT.1263"
       ]
     },
@@ -159,6 +153,7 @@
         "WBP.166",
         "WBP.168",
         "WBP.169",
+        "WBP.171",
         "WBP.172",
         "WBP.184",
         "WBP.193",
@@ -198,6 +193,7 @@
         "WBP.414",
         "WBP.421",
         "WBP.424",
+        "WBP.427",
         "WBP.428",
         "WBP.431",
         "WBP.432",
@@ -227,7 +223,6 @@
         "WBP.572",
         "WBP.573",
         "WBP.586",
-        "WBP.587",
         "WBP.597",
         "WBP.625",
         "WBP.627",
@@ -251,7 +246,6 @@
         "WBP.811",
         "WBP.817",
         "WBP.819",
-        "WBP.827",
         "WBP.828",
         "WBP.829",
         "WBP.832",
@@ -337,7 +331,7 @@
       ]
     },
     "irregular": {
-      "count": 21,
+      "count": 17,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -345,16 +339,12 @@
         "WBP.39",
         "WBP.40",
         "WBP.91",
-        "WBP.167",
-        "WBP.171",
         "WBP.231",
         "WBP.319",
-        "WBP.427",
         "WBP.507",
         "WBP.545",
         "WBP.548",
         "WBP.590",
-        "WBP.613",
         "WBP.623",
         "WBP.831",
         "WBT.878",
@@ -1525,29 +1515,9 @@
       "text": "For hadde god comanded maydenhede,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'dampned'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'dampned'",
-            "kind": "syncope",
-            "word": "dampned",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.70",
       "syllables": 11,
       "text": "Thanne hadde he dampned wedding with the dede;"
@@ -3191,20 +3161,9 @@
       "text": "I was aboute to wedde a wyf; allas!"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.167",
       "syllables": 11,
       "text": "What sholde I bye it on my flesh so dere?"
@@ -3278,12 +3237,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'savoure' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'savoure' unsounded",
+            "kind": "unsound_final_e",
+            "word": "savoure",
+            "word_index": 5
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -6915,12 +6883,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'moste' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'moste' unsounded",
+            "kind": "unsound_final_e",
+            "word": "moste",
+            "word_index": 2
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -6938,8 +6915,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'hadde' unsounded",
-          "syncopate an unstressed syllable of 'elles'"
+          "leave the final -e of 'hadde' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -6950,14 +6926,6 @@
             "kind": "unsound_final_e",
             "word": "hadde",
             "word_index": 2
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'elles'",
-            "kind": "syncope",
-            "word": "elles",
-            "word_index": 1
           }
         ]
       },
@@ -8054,8 +8022,7 @@
         "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'fare' unsounded",
-          "leave the final -e of 'soule' unsounded"
+          "leave the final -e of 'fare' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -8066,14 +8033,6 @@
             "kind": "unsound_final_e",
             "word": "fare",
             "word_index": 2
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'soule' unsounded",
-            "kind": "unsound_final_e",
-            "word": "soule",
-            "word_index": 7
           }
         ]
       },
@@ -9382,29 +9341,9 @@
       "text": "A! ha! by god, I have my tale ageyn."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'fourthe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'fourthe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "fourthe",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.587",
       "syllables": 11,
       "text": "Whan that my fourthe housbond was on bere,"
@@ -9807,20 +9746,9 @@
       "text": "And Mars yaf me my sturdy hardinesse."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.613",
       "syllables": 11,
       "text": "Myn ascendent was Taur, and Mars ther-inne."
@@ -9991,8 +9919,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'seye' unsounded",
-          "syncopate an unstressed syllable of 'monthes'"
+          "leave the final -e of 'seye' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -10003,14 +9930,6 @@
             "kind": "unsound_final_e",
             "word": "seye",
             "word_index": 3
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'monthes'",
-            "kind": "syncope",
-            "word": "monthes",
-            "word_index": 7
           }
         ]
       },
@@ -12535,29 +12454,9 @@
       "text": "God help me so, I was to him as kinde"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.824",
       "syllables": 11,
       "text": "As any wyf from Denmark un-to Inde,"
@@ -12579,29 +12478,9 @@
       "text": "I prey to god that sit in magestee,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'soule' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'soule' unsounded",
-            "kind": "unsound_final_e",
-            "word": "soule",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.827",
       "syllables": 11,
       "text": "So blesse his soule, for his mercy dere!"
@@ -12966,29 +12845,9 @@
       "text": "And seyde, 'lat the womman telle hir tale."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'dronken'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'dronken'",
-            "kind": "syncope",
-            "word": "dronken",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBP.852",
       "syllables": 11,
       "text": "Ye fare as folk that dronken been of ale."
@@ -13154,8 +13013,7 @@
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h",
-          "'opinion': the rules split a vowel sequence into two syllables"
+          "elide the vowel of 'the' before the next word's vowel or weak h"
         ],
         "recognised": false,
         "repairs": [
@@ -13166,14 +13024,6 @@
             "kind": "hiatus",
             "word": "the",
             "word_index": 2
-          },
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'opinion': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "opinion",
-            "word_index": 4
           }
         ]
       },
@@ -13885,29 +13735,9 @@
       "text": "And at the laste, he chees him for to wende,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'yeres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'yeres'",
-            "kind": "syncope",
-            "word": "yeres",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.916",
       "syllables": 11,
       "text": "And come agayn, right at the yeres ende,"
@@ -14291,8 +14121,7 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'vicious': the rules split a vowel sequence into two syllables",
-          "syncopate an unstressed syllable of 'never'"
+          "'vicious': the rules split a vowel sequence into two syllables"
         ],
         "recognised": false,
         "repairs": [
@@ -14303,14 +14132,6 @@
             "kind": "split_vowels",
             "word": "vicious",
             "word_index": 5
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'never'",
-            "kind": "syncope",
-            "word": "never",
-            "word_index": 3
           }
         ]
       },
@@ -18529,29 +18350,9 @@
       "text": "But atte laste he seyde in this manere,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'lady' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'lady' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "lady",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.1230",
       "syllables": 11,
       "text": "'My lady and my love, and wyf so dere,"
@@ -18858,29 +18659,9 @@
       "text": "That mighte doon him plesance or lyking."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.1257",
       "syllables": 11,
       "text": "And thus they live, un-to hir lyves ende,"
@@ -18984,23 +18765,23 @@
   ],
   "parts": [
     {
-      "failed": 269,
+      "failed": 262,
       "first": "WBP.1",
       "form": "heroic_couplet",
       "last": "WBP.856",
       "part": "WBP",
-      "pass_rate": 0.6857,
-      "passed": 587,
+      "pass_rate": 0.6939,
+      "passed": 594,
       "total": 856
     },
     {
-      "failed": 119,
+      "failed": 116,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.7083,
-      "passed": 289,
+      "pass_rate": 0.7157,
+      "passed": 292,
       "total": 408
     }
   ],
@@ -19010,13 +18791,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 388,
-    "failed_excluding_recognised": 386,
-    "pass_rate": 0.693,
-    "passed": 876,
+    "failed": 378,
+    "failed_excluding_recognised": 376,
+    "pass_rate": 0.7009,
+    "passed": 886,
     "recognised": 2,
     "total": 1264,
-    "valid": 878,
-    "valid_rate": 0.6946
+    "valid": 888,
+    "valid_rate": 0.7025
   }
 }

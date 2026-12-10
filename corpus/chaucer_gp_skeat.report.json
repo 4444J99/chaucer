@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 70,
+      "count": 67,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -46,7 +46,6 @@
         "GP.349",
         "GP.350",
         "GP.363",
-        "GP.387",
         "GP.396",
         "GP.400",
         "GP.403",
@@ -74,32 +73,26 @@
         "GP.724",
         "GP.733",
         "GP.734",
-        "GP.749",
         "GP.764",
         "GP.782",
-        "GP.788",
         "GP.795",
         "GP.796",
         "GP.841"
       ]
     },
     "final_e": {
-      "count": 72,
+      "count": 68,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
-        "GP.29",
-        "GP.30",
         "GP.35",
         "GP.40",
         "GP.52",
         "GP.70",
         "GP.83",
-        "GP.90",
         "GP.93",
         "GP.98",
         "GP.102",
-        "GP.129",
         "GP.132",
         "GP.148",
         "GP.174",
@@ -172,23 +165,19 @@
       ]
     },
     "irregular": {
-      "count": 9,
+      "count": 5,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
-        "GP.41",
-        "GP.167",
         "GP.281",
-        "GP.382",
         "GP.430",
         "GP.662",
         "GP.706",
-        "GP.741",
         "GP.829"
       ]
     },
     "lexicon": {
-      "count": 31,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -217,7 +206,6 @@
         "GP.493",
         "GP.560",
         "GP.646",
-        "GP.659",
         "GP.792",
         "GP.801",
         "GP.805",
@@ -356,8 +344,7 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'specially': the rules split a vowel sequence into two syllables",
-          "syncopate an unstressed syllable of 'shires'"
+          "'specially': the rules split a vowel sequence into two syllables"
         ],
         "recognised": false,
         "repairs": [
@@ -368,14 +355,6 @@
             "kind": "split_vowels",
             "word": "specially",
             "word_index": 1
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'shires'",
-            "kind": "syncope",
-            "word": "shires",
-            "word_index": 4
           }
         ]
       },
@@ -535,59 +514,17 @@
       "text": "The chambres and the stables weren wyde,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'atte' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'atte' unsounded",
-            "kind": "unsound_final_e",
-            "word": "atte",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.29",
       "syllables": 11,
       "text": "And wel we weren esed atte beste."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'sonne' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'sonne' unsounded",
-            "kind": "unsound_final_e",
-            "word": "sonne",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.30",
       "syllables": 11,
       "text": "And shortly, whan the sonne was to reste,"
@@ -717,20 +654,9 @@
       "text": "And whiche they weren, and of what degree;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.41",
       "syllables": 11,
       "text": "And eek in what array that they were inne:"
@@ -1263,31 +1189,9 @@
       "text": "Embrouded was he, as it were a mede"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'fresshe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'fresshe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "fresshe",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.90",
       "syllables": 11,
       "text": "Al ful of fresshe floures, whyte and rede."
@@ -1721,31 +1625,9 @@
       "text": "She leet no morsel from hir lippes falle,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'sauce' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'sauce' unsounded",
-            "kind": "unsound_final_e",
-            "word": "sauce",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.129",
       "syllables": 11,
       "text": "Ne wette hir fingres in hir sauce depe."
@@ -2162,20 +2044,9 @@
       "text": "An out-rydere, that lovede venerye;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.167",
       "syllables": 11,
       "text": "A manly man, to been an abbot able."
@@ -4921,20 +4792,9 @@
       "text": "And poudre-marchant tart, and galingale."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.382",
       "syllables": 11,
       "text": "Wel coude he knowe a draughte of London ale."
@@ -4992,29 +4852,9 @@
       "text": "That on his shine a mormal hadde he;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'blankmanger'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'blankmanger'",
-            "kind": "syncope",
-            "word": "blankmanger",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.387",
       "syllables": 11,
       "text": "For blankmanger, that made he with the beste."
@@ -8689,31 +8529,9 @@
       "text": "'Purs is the erchedeknes helle,' seyde he."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'lyed': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'lyed': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "lyed",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.659",
       "syllables": 11,
       "text": "But wel I woot he lyed right in dede;"
@@ -9657,20 +9475,9 @@
       "text": "And wel ye woot, no vileinye is it."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.741",
       "syllables": 11,
       "text": "Eek Plato seith, who-so that can him rede,"
@@ -9682,8 +9489,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'mote' unsounded",
-          "syncopate an unstressed syllable of 'wordes'"
+          "leave the final -e of 'mote' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -9694,14 +9500,6 @@
             "kind": "unsound_final_e",
             "word": "mote",
             "word_index": 2
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'wordes'",
-            "kind": "syncope",
-            "word": "wordes",
-            "word_index": 1
           }
         ]
       },
@@ -9763,29 +9561,9 @@
       "text": "And to the soper sette he us anon;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'served'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'served'",
-            "kind": "syncope",
-            "word": "served",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.749",
       "syllables": 11,
       "text": "And served us with vitaille at the beste."
@@ -10208,29 +9986,9 @@
       "text": "And bad him seye his verdit, as him leste."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'herkneth'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'herkneth'",
-            "kind": "syncope",
-            "word": "herkneth",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.788",
       "syllables": 11,
       "text": "'Lordinges,' quod he, 'now herkneth for the beste;"
@@ -11113,13 +10871,13 @@
   ],
   "parts": [
     {
-      "failed": 187,
+      "failed": 175,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.7826,
-      "passed": 673,
+      "pass_rate": 0.7965,
+      "passed": 685,
       "total": 860
     }
   ],
@@ -11129,13 +10887,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 187,
-    "failed_excluding_recognised": 185,
-    "pass_rate": 0.7826,
-    "passed": 673,
+    "failed": 175,
+    "failed_excluding_recognised": 173,
+    "pass_rate": 0.7965,
+    "passed": 685,
     "recognised": 2,
     "total": 860,
-    "valid": 675,
-    "valid_rate": 0.7849
+    "valid": 687,
+    "valid_rate": 0.7988
   }
 }

@@ -762,11 +762,9 @@
         "text": "And al hir song was of hir lemmans brighte;"
       },
       {
-        "kind": null,
-        "ok": false,
-        "reasons": [
-          "11 syllables but the last word has no unstressed schwa ending"
-        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
         "ref": "MR.43",
         "stress": {
           "aligned": true,
@@ -1232,11 +1230,9 @@
         "text": "And daunced as the curs of God hem sente."
       },
       {
-        "kind": null,
-        "ok": false,
-        "reasons": [
-          "11 syllables but the last word has no unstressed schwa ending"
-        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
         "ref": "MR.69",
         "stress": {
           "aligned": true,
@@ -2692,11 +2688,9 @@
         "text": "For he that curseth in his wratthe grete,"
       },
       {
-        "kind": null,
-        "ok": false,
-        "reasons": [
-          "11 syllables but the last word has no unstressed schwa ending"
-        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
         "ref": "MR.150",
         "stress": {
           "aligned": true,
@@ -3638,9 +3632,9 @@
       "unaligned": 0
     },
     "summary": {
-      "failed": 3,
-      "pass_rate": 0.985,
-      "passed": 197,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 200,
       "total": 200
     },
     "teller": "Second Priest (with Prioress)"
@@ -3689,12 +3683,12 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.7476
+          "pass_rate": 0.7629
         },
         "id": "metre",
         "measured": {
           "lines": 200,
-          "passed": 197,
+          "passed": 200,
           "per_line": [
             {
               "kind": "feminine",
@@ -3991,11 +3985,9 @@
               "syllables": 11
             },
             {
-              "kind": null,
-              "ok": false,
-              "reasons": [
-                "11 syllables but the last word has no unstressed schwa ending"
-              ],
+              "kind": "feminine",
+              "ok": true,
+              "reasons": [],
               "ref": "MR.43",
               "syllables": 11
             },
@@ -4175,11 +4167,9 @@
               "syllables": 11
             },
             {
-              "kind": null,
-              "ok": false,
-              "reasons": [
-                "11 syllables but the last word has no unstressed schwa ending"
-              ],
+              "kind": "feminine",
+              "ok": true,
+              "reasons": [],
               "ref": "MR.69",
               "syllables": 11
             },
@@ -4744,11 +4734,9 @@
               "syllables": 11
             },
             {
-              "kind": null,
-              "ok": false,
-              "reasons": [
-                "11 syllables but the last word has no unstressed schwa ending"
-              ],
+              "kind": "feminine",
+              "ok": true,
+              "reasons": [],
               "ref": "MR.150",
               "syllables": 11
             },
@@ -5104,7 +5092,7 @@
             }
           ]
         },
-        "score": 0.985,
+        "score": 1.0,
         "score_definition": "share of lines the validator accepts (10 syllables, or 11 with a feminine end)",
         "title": "Metre (final -e scansion validator)"
       },

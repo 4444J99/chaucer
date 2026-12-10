@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 101,
-    "passed": 333,
+    "failed": 94,
+    "passed": 340,
     "total": 434
   },
   "candidates": [
@@ -39,21 +39,6 @@
       "broken": 0,
       "fixed": 5,
       "fixed_refs": [
-        "ShipT.1288",
-        "ShipT.1386",
-        "ShipT.1518",
-        "ShipT.1554",
-        "ShipT.1615"
-      ],
-      "gain": 5,
-      "in_failing_lines": 7,
-      "variant": "no_final_e",
-      "word": "dere"
-    },
-    {
-      "broken": 0,
-      "fixed": 5,
-      "fixed_refs": [
         "ShipT.1371",
         "ShipT.1466",
         "ShipT.1483",
@@ -66,18 +51,17 @@
       "word": "frankes"
     },
     {
-      "broken": 1,
-      "fixed": 4,
+      "broken": 0,
+      "fixed": 3,
       "fixed_refs": [
-        "ShipT.1312",
-        "ShipT.1371",
-        "ShipT.1376",
-        "ShipT.1398"
+        "ShipT.1454",
+        "ShipT.1469",
+        "ShipT.1554"
       ],
       "gain": 3,
       "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "elles"
+      "variant": "no_final_e",
+      "word": "fare"
     },
     {
       "broken": 0,
@@ -94,28 +78,54 @@
     },
     {
       "broken": 0,
-      "fixed": 3,
+      "fixed": 2,
       "fixed_refs": [
-        "ShipT.1319",
-        "ShipT.1346",
-        "ShipT.1518"
+        "ShipT.1365",
+        "ShipT.1538"
       ],
-      "gain": 3,
-      "in_failing_lines": 3,
+      "gain": 2,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "sholde"
+    },
+    {
+      "broken": 2,
+      "fixed": 4,
+      "fixed_refs": [
+        "ShipT.1288",
+        "ShipT.1469",
+        "ShipT.1472",
+        "ShipT.1554"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
       "variant": "syncope",
-      "word": "telleth"
+      "word": "cosin"
     },
     {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "ShipT.1454",
+        "ShipT.1288",
         "ShipT.1554"
       ],
       "gain": 2,
       "in_failing_lines": 4,
       "variant": "no_final_e",
-      "word": "fare"
+      "word": "dere"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "ShipT.1371",
+        "ShipT.1376",
+        "ShipT.1398"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "elles"
     },
     {
       "broken": 0,
@@ -215,14 +225,15 @@
     },
     {
       "broken": 0,
-      "fixed": 1,
+      "fixed": 2,
       "fixed_refs": [
-        "ShipT.1365"
+        "ShipT.1319",
+        "ShipT.1346"
       ],
-      "gain": 1,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "sholde"
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "telleth"
     },
     {
       "broken": 0,
@@ -234,19 +245,6 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "come"
-    },
-    {
-      "broken": 2,
-      "fixed": 3,
-      "fixed_refs": [
-        "ShipT.1288",
-        "ShipT.1472",
-        "ShipT.1554"
-      ],
-      "gain": 1,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "cosin"
     },
     {
       "broken": 1,
@@ -303,17 +301,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "dispence"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "ShipT.1312"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "ende"
     },
     {
       "broken": 1,
@@ -457,17 +444,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "ShipT.1507"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "acord"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "ShipT.1346"
       ],
       "gain": 1,
@@ -485,9 +461,31 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "alliance"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ShipT.1279"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "also"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ShipT.1602"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "answere"
     }
   ],
-  "candidates_considered": 233,
+  "candidates_considered": 216,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_shp_skeat.txt"

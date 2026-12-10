@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 76,
+      "count": 73,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -53,17 +53,14 @@
         "CYT.987",
         "CYT.996",
         "CYT.997",
-        "CYT.1008",
         "CYT.1013",
         "CYT.1017",
         "CYT.1047",
         "CYT.1049",
         "CYT.1089",
-        "CYT.1095",
         "CYT.1106",
         "CYT.1115",
         "CYT.1121",
-        "CYT.1140",
         "CYT.1153",
         "CYT.1200",
         "CYT.1205",
@@ -75,6 +72,7 @@
         "CYT.1298",
         "CYT.1302",
         "CYT.1314",
+        "CYT.1347",
         "CYT.1381",
         "CYT.1388",
         "CYT.1399",
@@ -83,14 +81,13 @@
         "CYT.1442",
         "CYT.1465",
         "CYT.1468",
-        "CYT.1471",
         "CYT.1473",
         "CYT.1476",
         "CYT.1477"
       ]
     },
     "final_e": {
-      "count": 100,
+      "count": 101,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -139,6 +136,7 @@
         "CYT.956",
         "CYT.959",
         "CYT.963",
+        "CYT.971",
         "CYT.978",
         "CYT.979",
         "CYT.1004",
@@ -150,7 +148,6 @@
         "CYT.1041",
         "CYT.1048",
         "CYT.1062",
-        "CYT.1065",
         "CYT.1091",
         "CYT.1123",
         "CYT.1133",
@@ -175,6 +172,7 @@
         "CYT.1295",
         "CYT.1306",
         "CYT.1310",
+        "CYT.1313",
         "CYT.1316",
         "CYT.1328",
         "CYT.1331",
@@ -203,29 +201,22 @@
       "refs": []
     },
     "irregular": {
-      "count": 21,
+      "count": 14,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
-        "CYP.595",
         "CYP.602",
         "CYT.739",
         "CYT.821",
-        "CYT.858",
         "CYT.961",
-        "CYT.971",
         "CYT.994",
-        "CYT.1120",
         "CYT.1122",
         "CYT.1190",
         "CYT.1228",
-        "CYT.1313",
         "CYT.1317",
-        "CYT.1347",
         "CYT.1354",
         "CYT.1452",
         "CYT.1455",
-        "CYT.1467",
         "CYT.1469",
         "CYT.1481"
       ]
@@ -829,20 +820,9 @@
       "text": "Than seyde our host, 'for certes, it wolde seme"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYP.595",
       "syllables": 11,
       "text": "Thy lord were wys, and so I may wel deme;"
@@ -4326,20 +4306,9 @@
       "text": "To tellen al wolde passen any bible"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.858",
       "syllables": 11,
       "text": "That o-wher is; wherfor, as for the beste,"
@@ -4351,8 +4320,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'alle' unsounded",
-          "syncopate an unstressed syllable of 'names'"
+          "leave the final -e of 'alle' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -4363,14 +4331,6 @@
             "kind": "unsound_final_e",
             "word": "alle",
             "word_index": 1
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'names'",
-            "kind": "syncope",
-            "word": "names",
-            "word_index": 3
           }
         ]
       },
@@ -5874,12 +5834,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'have' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'have' unsounded",
+            "kind": "unsound_final_e",
+            "word": "have",
+            "word_index": 6
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -6369,29 +6338,9 @@
       "text": "If any Iudas in your covent be,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'Remeveth'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Remeveth'",
-            "kind": "syncope",
-            "word": "Remeveth",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1008",
       "syllables": 11,
       "text": "Remeveth him bitymes, I yow rede,"
@@ -7097,29 +7046,9 @@
       "text": "Quod the chanoun, 'and elles god forbede!'"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'servyse' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'servyse' unsounded",
-            "kind": "unsound_final_e",
-            "word": "servyse",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1065",
       "syllables": 11,
       "text": "Lo, how this theef coude his servyse bede!"
@@ -7421,29 +7350,9 @@
       "text": "Ever whan that I speke of his falshede,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'chekes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'chekes'",
-            "kind": "syncope",
-            "word": "chekes",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1095",
       "syllables": 11,
       "text": "For shame of him my chekes wexen rede;"
@@ -7683,20 +7592,9 @@
       "text": "'This instrument,' quod he, 'which that thou seest,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1120",
       "syllables": 11,
       "text": "Tak in thyn hand, and put thy-self ther-inne"
@@ -7862,8 +7760,7 @@
         "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'poudre' unsounded",
-          "leave the final -e of 'coste' unsounded"
+          "leave the final -e of 'poudre' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -7874,14 +7771,6 @@
             "kind": "unsound_final_e",
             "word": "poudre",
             "word_index": 3
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'coste' unsounded",
-            "kind": "unsound_final_e",
-            "word": "coste",
-            "word_index": 6
           }
         ]
       },
@@ -7943,29 +7832,9 @@
       "text": "Whyls that we werke in this philosophye.'"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'fulfilled'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'fulfilled'",
-            "kind": "syncope",
-            "word": "fulfilled",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1140",
       "syllables": 11,
       "text": "Al as he bad, fulfilled was in dede,"
@@ -10131,12 +10000,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'liste' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'liste' unsounded",
+            "kind": "unsound_final_e",
+            "word": "liste",
+            "word_index": 3
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -10553,12 +10431,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "elision",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "syncopate an unstressed syllable of 'armes'"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'armes'",
+            "kind": "syncope",
+            "word": "armes",
+            "word_index": 3
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -12116,20 +12003,9 @@
       "text": "Ne in no book it wryte in no manere;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1467",
       "syllables": 11,
       "text": "For un-to Crist it is so leef and dere"
@@ -12190,29 +12066,9 @@
       "text": "Man for tenspyre, and eek for to defende"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "the",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1471",
       "syllables": 11,
       "text": "Whom that him lyketh; lo, this is the ende.'"
@@ -12420,23 +12276,23 @@
   ],
   "parts": [
     {
-      "failed": 35,
+      "failed": 34,
       "first": "CYP.554",
       "form": "heroic_couplet",
       "last": "CYP.719",
       "part": "CYP",
-      "pass_rate": 0.7892,
-      "passed": 131,
+      "pass_rate": 0.7952,
+      "passed": 132,
       "total": 166
     },
     {
-      "failed": 193,
+      "failed": 185,
       "first": "CYT.720",
       "form": "heroic_couplet",
       "last": "CYT.1481",
       "part": "CYT",
-      "pass_rate": 0.7467,
-      "passed": 569,
+      "pass_rate": 0.7572,
+      "passed": 577,
       "total": 762
     }
   ],
@@ -12446,13 +12302,13 @@
     "sha256": "3810c0833c548c42e40cb73e71671f342f9d6b427a5cd5a0807352cab0111e41"
   },
   "summary": {
-    "failed": 228,
-    "failed_excluding_recognised": 228,
-    "pass_rate": 0.7543,
-    "passed": 700,
+    "failed": 219,
+    "failed_excluding_recognised": 219,
+    "pass_rate": 0.764,
+    "passed": 709,
     "recognised": 0,
     "total": 928,
-    "valid": 700,
-    "valid_rate": 0.7543
+    "valid": 709,
+    "valid_rate": 0.764
   }
 }

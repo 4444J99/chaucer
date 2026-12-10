@@ -7,37 +7,31 @@
       "refs": []
     },
     "elision": {
-      "count": 19,
+      "count": 14,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "PriW.1629",
-        "PriW.1630",
         "PriW.1633",
         "PrP.1667",
         "PrT.1679",
         "PrT.1684",
         "PrT.1687",
-        "PrT.1690",
         "PrT.1698",
-        "PrT.1700",
         "PrT.1741",
         "PrT.1755",
         "PrT.1763",
         "PrT.1767",
         "PrT.1782",
         "PrT.1810",
-        "PrT.1844",
-        "PrT.1868",
         "PrT.1880"
       ]
     },
     "final_e": {
-      "count": 16,
+      "count": 14,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
-        "PriW.1641",
         "PrP.1643",
         "PrP.1660",
         "PrP.1665",
@@ -49,7 +43,6 @@
         "PrT.1765",
         "PrT.1795",
         "PrT.1803",
-        "PrT.1817",
         "PrT.1822",
         "PrT.1841",
         "PrT.1852"
@@ -62,24 +55,22 @@
       "refs": []
     },
     "irregular": {
-      "count": 4,
+      "count": 3,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "PriW.1625",
         "PrT.1733",
-        "PrT.1744",
-        "PrT.1870"
+        "PrT.1744"
       ]
     },
     "lexicon": {
-      "count": 11,
+      "count": 10,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "PrT.1693",
         "PrT.1749",
-        "PrT.1768",
         "PrT.1772",
         "PrT.1789",
         "PrT.1808",
@@ -170,29 +161,9 @@
       "text": "A ha! felawes! beth ware of swiche a Iape!"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'mannes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'mannes'",
-            "kind": "syncope",
-            "word": "mannes",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PriW.1630",
       "syllables": 11,
       "text": "The monk putte in the mannes hood an ape,"
@@ -298,29 +269,9 @@
       "text": "A tale next, if so were that ye wolde."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'vouche' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'vouche' unsounded",
-            "kind": "unsound_final_e",
-            "word": "vouche",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PriW.1641",
       "syllables": 11,
       "text": "Now wol ye vouche-sauf, my lady dere?'"
@@ -728,8 +679,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'sone' unsounded",
-          "syncopate an unstressed syllable of 'gyden'"
+          "leave the final -e of 'sone' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -740,14 +690,6 @@
             "kind": "unsound_final_e",
             "word": "sone",
             "word_index": 6
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'gyden'",
-            "kind": "syncope",
-            "word": "gyden",
-            "word_index": 1
           }
         ]
       },
@@ -973,8 +915,7 @@
         "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "syncopate an unstressed syllable of 'open'",
-          "syncopate an unstressed syllable of 'either'"
+          "syncopate an unstressed syllable of 'open'"
         ],
         "recognised": false,
         "repairs": [
@@ -985,14 +926,6 @@
             "kind": "syncope",
             "word": "open",
             "word_index": 5
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'either'",
-            "kind": "syncope",
-            "word": "either",
-            "word_index": 7
           }
         ]
       },
@@ -1084,30 +1017,10 @@
       "text": "Swich maner doctrine as men used there,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'singen'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'singen'",
-            "kind": "syncope",
-            "word": "singen",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1690",
       "stanza": 2,
       "stanza_line": 6,
@@ -1258,30 +1171,10 @@
       "text": "Thus hath this widwe hir litel sone y-taught"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'Cristes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Cristes'",
-            "kind": "syncope",
-            "word": "Cristes",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1700",
       "stanza": 4,
       "stanza_line": 2,
@@ -2235,32 +2128,10 @@
       "text": "And namely ther thonour of god shal sprede,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'cryeth': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'cryeth': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "cryeth",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1768",
       "stanza": 13,
       "stanza_line": 7,
@@ -2970,32 +2841,10 @@
       "text": "Unnethe might the peple that was there"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'newe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'newe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "newe",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1817",
       "stanza": 20,
       "stanza_line": 7,
@@ -3408,30 +3257,10 @@
       "text": "Wil that his glorie laste and be in minde,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'moder'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'moder'",
-            "kind": "syncope",
-            "word": "moder",
-            "word_index": 6
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1844",
       "stanza": 24,
       "stanza_line": 6,
@@ -3712,30 +3541,10 @@
       "text": "The covent eek lay on the pavement"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'Cristes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Cristes'",
-            "kind": "syncope",
-            "word": "Cristes",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1868",
       "stanza": 28,
       "stanza_line": 2,
@@ -3754,21 +3563,10 @@
       "text": "And after that they ryse, and forth ben went,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PrT.1870",
       "stanza": 28,
       "stanza_line": 4,
@@ -3939,13 +3737,13 @@
   ],
   "parts": [
     {
-      "failed": 5,
+      "failed": 3,
       "first": "PriW.1625",
       "form": "heroic_couplet",
       "last": "PriW.1642",
       "part": "PriW",
-      "pass_rate": 0.7222,
-      "passed": 13,
+      "pass_rate": 0.8333,
+      "passed": 15,
       "total": 18
     },
     {
@@ -3961,15 +3759,15 @@
       "total": 35
     },
     {
-      "failed": 39,
+      "failed": 32,
       "first": "PrT.1678",
       "form": "rhyme_royal",
       "last": "PrT.1880",
       "part": "PrT",
-      "pass_rate": 0.8079,
-      "passed": 164,
+      "pass_rate": 0.8424,
+      "passed": 171,
       "stanzas": 29,
-      "stanzas_all_pass": 5,
+      "stanzas_all_pass": 7,
       "total": 203
     }
   ],
@@ -3979,13 +3777,13 @@
     "sha256": "bb81082d4deedbe92e19706f8962b45d56034085a44ce8a4498673396567f4ee"
   },
   "summary": {
-    "failed": 50,
-    "failed_excluding_recognised": 50,
-    "pass_rate": 0.8047,
-    "passed": 206,
+    "failed": 41,
+    "failed_excluding_recognised": 41,
+    "pass_rate": 0.8398,
+    "passed": 215,
     "recognised": 0,
     "total": 256,
-    "valid": 206,
-    "valid_rate": 0.8047
+    "valid": 215,
+    "valid_rate": 0.8398
   }
 }

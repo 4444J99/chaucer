@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 187,
-    "passed": 673,
+    "failed": 175,
+    "passed": 685,
     "total": 860
   },
   "candidates": [
@@ -19,20 +19,6 @@
       "in_failing_lines": 9,
       "variant": "syncope",
       "word": "many"
-    },
-    {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
-        "GP.29",
-        "GP.387",
-        "GP.749",
-        "GP.788"
-      ],
-      "gain": 3,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "beste"
     },
     {
       "broken": 0,
@@ -163,19 +149,6 @@
       "word": "studie"
     },
     {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
-        "GP.29",
-        "GP.313",
-        "GP.40"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "weren"
-    },
-    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -263,18 +236,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "GP.741",
-        "GP.90"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "rede"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "GP.354",
         "GP.425"
       ],
@@ -339,7 +300,7 @@
         "GP.602"
       ],
       "gain": 1,
-      "in_failing_lines": 7,
+      "in_failing_lines": 6,
       "variant": "no_final_e",
       "word": "coude"
     },
@@ -366,18 +327,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "more"
-    },
-    {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.341",
-        "GP.382"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "ale"
     },
     {
       "broken": 0,
@@ -411,17 +360,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "cause"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "GP.659"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "dede"
     },
     {
       "broken": 0,
@@ -489,9 +427,66 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "riden"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.465"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "rome"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.507"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "sette"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.792",
+        "GP.814"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "tales"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.792",
+        "GP.831"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "telle"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.792"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "viage"
     }
   ],
-  "candidates_considered": 498,
+  "candidates_considered": 470,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_gp_skeat.txt"

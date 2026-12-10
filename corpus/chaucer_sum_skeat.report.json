@@ -7,11 +7,10 @@
       "refs": []
     },
     "elision": {
-      "count": 52,
+      "count": 46,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
-        "SumP.1667",
         "SumP.1669",
         "SumP.1685",
         "SumP.1697",
@@ -20,10 +19,8 @@
         "SumT.1715",
         "SumT.1724",
         "SumT.1729",
-        "SumT.1736",
         "SumT.1749",
         "SumT.1758",
-        "SumT.1762",
         "SumT.1774",
         "SumT.1784",
         "SumT.1786",
@@ -50,23 +47,20 @@
         "SumT.2086",
         "SumT.2091",
         "SumT.2100",
-        "SumT.2114",
         "SumT.2163",
         "SumT.2188",
         "SumT.2196",
         "SumT.2205",
-        "SumT.2206",
         "SumT.2212",
         "SumT.2220",
         "SumT.2246",
         "SumT.2253",
         "SumT.2263",
-        "SumT.2274",
         "SumT.2287"
       ]
     },
     "final_e": {
-      "count": 87,
+      "count": 88,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -111,6 +105,7 @@
         "SumT.1969",
         "SumT.1981",
         "SumT.1985",
+        "SumT.1986",
         "SumT.1991",
         "SumT.1992",
         "SumT.2009",
@@ -168,18 +163,14 @@
       ]
     },
     "irregular": {
-      "count": 10,
+      "count": 6,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "SumT.1750",
         "SumT.1839",
-        "SumT.1943",
-        "SumT.1980",
-        "SumT.1986",
         "SumT.2005",
         "SumT.2006",
-        "SumT.2081",
         "SumT.2174",
         "SumT.2229"
       ]
@@ -258,29 +249,9 @@
       "text": "Up-on this Frere his herte was so wood,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'aspen'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'aspen'",
-            "kind": "syncope",
-            "word": "aspen",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumP.1667",
       "syllables": 11,
       "text": "That lyk an aspen leef he quook for yre."
@@ -1175,29 +1146,9 @@
       "text": "Whan folk in chirche had yeve him what hem leste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'lenger'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'lenger'",
-            "kind": "syncope",
-            "word": "lenger",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1736",
       "syllables": 11,
       "text": "He wente his wey, no lenger wolde he reste,"
@@ -1496,29 +1447,9 @@
       "text": "'Nay, ther thou lixt, thou Somnour,' quod the Frere."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'Cristes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Cristes'",
-            "kind": "syncope",
-            "word": "Cristes",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1762",
       "syllables": 11,
       "text": "'Pees,' quod our Host, 'for Cristes moder dere;"
@@ -4055,20 +3986,9 @@
       "text": "Thomas! Thomas! so mote I ryde or go,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1943",
       "syllables": 11,
       "text": "And by that lord that clepid is seint Yve,"
@@ -4518,20 +4438,9 @@
       "text": "Of buildinge up of chirches may ye finde"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.1980",
       "syllables": 11,
       "text": "If it be good, in Thomas lyf of Inde."
@@ -4543,8 +4452,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'lye' unsounded",
-          "syncopate an unstressed syllable of 'anger'"
+          "leave the final -e of 'lye' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -4555,14 +4463,6 @@
             "kind": "unsound_final_e",
             "word": "lye",
             "word_index": 1
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'anger'",
-            "kind": "syncope",
-            "word": "anger",
-            "word_index": 5
           }
         ]
       },
@@ -4630,12 +4530,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'stryve' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'stryve' unsounded",
+            "kind": "unsound_final_e",
+            "word": "stryve",
+            "word_index": 1
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -6034,20 +5943,9 @@
       "text": "How he destroyed the river of Gysen,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2081",
       "syllables": 11,
       "text": "For that an hors of his was dreynt ther-inne,"
@@ -6526,29 +6424,9 @@
       "text": "He wolde bireve out of this world the sonne."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'werchen'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'werchen'",
-            "kind": "syncope",
-            "word": "werchen",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2114",
       "syllables": 11,
       "text": "For who can teche and werchen as we conne?"
@@ -7820,29 +7698,9 @@
       "text": "'How that me thinketh?' quod she; 'so god me speede,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'cherles'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'cherles'",
-            "kind": "syncope",
-            "word": "cherles",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2206",
       "syllables": 11,
       "text": "I seye, a cherl hath doon a cherles dede."
@@ -8696,29 +8554,9 @@
       "text": "That equally the soun of it wol wende,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'spokes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'spokes'",
-            "kind": "syncope",
-            "word": "spokes",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2274",
       "syllables": 11,
       "text": "And eek the stink, un-to the spokes ende;"
@@ -8990,23 +8828,23 @@
   ],
   "parts": [
     {
-      "failed": 13,
+      "failed": 12,
       "first": "SumP.1665",
       "form": "heroic_couplet",
       "last": "SumP.1708",
       "part": "SumP",
-      "pass_rate": 0.7045,
-      "passed": 31,
+      "pass_rate": 0.7273,
+      "passed": 32,
       "total": 44
     },
     {
-      "failed": 157,
+      "failed": 149,
       "first": "SumT.1709",
       "form": "heroic_couplet",
       "last": "SumT.2294",
       "part": "SumT",
-      "pass_rate": 0.7321,
-      "passed": 429,
+      "pass_rate": 0.7457,
+      "passed": 437,
       "total": 586
     }
   ],
@@ -9016,13 +8854,13 @@
     "sha256": "28954211580035867d2530e0ce5c5c57360f22de7faeed21fe9aab0d9e838d64"
   },
   "summary": {
-    "failed": 170,
-    "failed_excluding_recognised": 169,
-    "pass_rate": 0.7302,
-    "passed": 460,
+    "failed": 161,
+    "failed_excluding_recognised": 160,
+    "pass_rate": 0.7444,
+    "passed": 469,
     "recognised": 1,
     "total": 630,
-    "valid": 461,
-    "valid_rate": 0.7317
+    "valid": 470,
+    "valid_rate": 0.746
   }
 }

@@ -7,12 +7,11 @@
       "refs": []
     },
     "elision": {
-      "count": 4,
+      "count": 3,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "ParsP.6",
-        "ParsP.12",
         "ParsP.21",
         "ParsP.26"
       ]
@@ -37,12 +36,11 @@
       "refs": []
     },
     "irregular": {
-      "count": 2,
+      "count": 1,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
-        "ParsP.1",
-        "ParsP.47"
+        "ParsP.1"
       ]
     },
     "lexicon": {
@@ -203,29 +201,9 @@
       "text": "I mene Libra, alwey gan ascende,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'thropes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'thropes'",
-            "kind": "syncope",
-            "word": "thropes",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ParsP.12",
       "syllables": 11,
       "text": "As we were entringe at a thropes ende;"
@@ -627,20 +605,9 @@
       "text": "I wol yow telle a mery tale in prose"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ParsP.47",
       "syllables": 11,
       "text": "To knitte up al this feeste, and make an ende."
@@ -948,13 +915,13 @@
   ],
   "parts": [
     {
-      "failed": 15,
+      "failed": 13,
       "first": "ParsP.1",
       "form": "heroic_couplet",
       "last": "ParsP.74",
       "part": "ParsP",
-      "pass_rate": 0.7973,
-      "passed": 59,
+      "pass_rate": 0.8243,
+      "passed": 61,
       "total": 74
     }
   ],
@@ -982,13 +949,13 @@
     "sha256": "1192011e51948075a185f9bca6805550d220f1b4deeea425ae830d2a63a3feb3"
   },
   "summary": {
-    "failed": 15,
-    "failed_excluding_recognised": 15,
-    "pass_rate": 0.7973,
-    "passed": 59,
+    "failed": 13,
+    "failed_excluding_recognised": 13,
+    "pass_rate": 0.8243,
+    "passed": 61,
     "recognised": 0,
     "total": 74,
-    "valid": 59,
-    "valid_rate": 0.7973
+    "valid": 61,
+    "valid_rate": 0.8243
   }
 }

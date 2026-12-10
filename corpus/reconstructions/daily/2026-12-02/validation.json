@@ -263,7 +263,7 @@
         "text": "Now, lordinges, I preye yow, taketh hede:"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.14",
@@ -272,18 +272,16 @@
           "allowance": null,
           "conflicts": [
             "stressed syllable of 'alwey' at off-beat position 3",
-            "unstressed syllable of 'alwey' at beat position 4",
-            "stressed syllable of 'dede' at off-beat position 9",
-            "unstressed syllable of 'dede' at beat position 10"
+            "unstressed syllable of 'alwey' at beat position 4"
           ],
-          "detail": "stressed syllable of 'alwey' at off-beat position 3; unstressed syllable of 'alwey' at beat position 4; stressed syllable of 'dede' at off-beat position 9; unstressed syllable of 'dede' at beat position 10",
+          "detail": "stressed syllable of 'alwey' at off-beat position 3; unstressed syllable of 'alwey' at beat position 4",
           "feminine": false,
           "ok": false,
-          "pattern": "../x..../x",
-          "syllables": 10
+          "pattern": "../x...../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "Beth trewe alwey in word and in dede."
+        "syllables": 11,
+        "text": "Beth trewe alwey in word and eek in dede."
       },
       {
         "kind": "feminine",
@@ -354,7 +352,7 @@
     "teller": "Second Priest (with Prioress)"
   },
   "date": "2026-12-02",
-  "draft_sha256": "02f63619c8af720531e18c6b48b5fbfa39062455133af072f8c62067d10c6be9",
+  "draft_sha256": "2d774338fc54b520ff87970c5b4cc36e284cedd4a51cc95471aa3c6a9edb5d49",
   "label": "machine reconstruction",
   "limits": "The scansion validator checks syllable count and final -e; the stress criterion checks word stress by the transcriber's heuristic, with monosyllables free; rhyme and vocabulary scores measure attestation in the reference corpus, not quality, and no criterion measures authorship.",
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
@@ -371,7 +369,7 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.7826
+          "pass_rate": 0.7965
         },
         "id": "metre",
         "measured": {
@@ -470,11 +468,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.14",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -739,9 +737,9 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 107,
-          "tokens": 123,
-          "types": 93,
+          "attested_tokens": 108,
+          "tokens": 124,
+          "types": 94,
           "unattested_types": [
             {
               "count": 1,
@@ -809,7 +807,7 @@
             }
           ]
         },
-        "score": 0.8699,
+        "score": 0.871,
         "score_definition": "share of word tokens whose spelling occurs in the corpus",
         "title": "Vocabulary attestation against the corpus"
       },
@@ -830,11 +828,11 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.5,
-            "11": 0.5
+            "10": 0.4375,
+            "11": 0.5625
           },
           "total_variation_distance": 0.1326,
-          "words_per_line_mean": 7.6875
+          "words_per_line_mean": 7.75
         },
         "score": 0.8674,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
@@ -1041,16 +1039,14 @@
               "allowance": null,
               "conflicts": [
                 "stressed syllable of 'alwey' at off-beat position 3",
-                "unstressed syllable of 'alwey' at beat position 4",
-                "stressed syllable of 'dede' at off-beat position 9",
-                "unstressed syllable of 'dede' at beat position 10"
+                "unstressed syllable of 'alwey' at beat position 4"
               ],
-              "detail": "stressed syllable of 'alwey' at off-beat position 3; unstressed syllable of 'alwey' at beat position 4; stressed syllable of 'dede' at off-beat position 9; unstressed syllable of 'dede' at beat position 10",
+              "detail": "stressed syllable of 'alwey' at off-beat position 3; unstressed syllable of 'alwey' at beat position 4",
               "feminine": false,
               "ok": false,
-              "pattern": "../x..../x",
+              "pattern": "../x...../x",
               "ref": "MR.14",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -1084,7 +1080,7 @@
     ],
     "passage": {
       "lines": 16,
-      "sha256": "63c342eab9d8b2c6d0c90f6524d6f2a71fceafaee018452028b34928b538dfd5"
+      "sha256": "40410902c504a7fe65294be952041a3b195238a878e7cd469b1ad58bd071f574"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 198,
-    "passed": 498,
+    "failed": 188,
+    "passed": 508,
     "total": 696
   },
   "candidates": [
@@ -69,6 +69,36 @@
       "broken": 0,
       "fixed": 5,
       "fixed_refs": [
+        "NPT.4078",
+        "NPT.4295",
+        "NPT.4348",
+        "NPT.4367",
+        "NPT.4390"
+      ],
+      "gain": 5,
+      "in_failing_lines": 8,
+      "variant": "no_final_e",
+      "word": "pertelote"
+    },
+    {
+      "broken": 1,
+      "fixed": 6,
+      "fixed_refs": [
+        "NPT.4078",
+        "NPT.4295",
+        "NPT.4312",
+        "NPT.4348",
+        "NPT.4367"
+      ],
+      "gain": 5,
+      "in_failing_lines": 8,
+      "variant": "syncope",
+      "word": "pertelote"
+    },
+    {
+      "broken": 0,
+      "fixed": 5,
+      "fixed_refs": [
         "NPT.4193",
         "NPT.4231",
         "NPT.4235",
@@ -94,50 +124,6 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "hadde"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "NPT.4078",
-        "NPT.4348",
-        "NPT.4367",
-        "NPT.4390"
-      ],
-      "gain": 4,
-      "in_failing_lines": 8,
-      "variant": "no_final_e",
-      "word": "pertelote"
-    },
-    {
-      "broken": 1,
-      "fixed": 5,
-      "fixed_refs": [
-        "NPT.4078",
-        "NPT.4312",
-        "NPT.4348",
-        "NPT.4367",
-        "NPT.4390"
-      ],
-      "gain": 4,
-      "in_failing_lines": 8,
-      "variant": "syncope",
-      "word": "pertelote"
-    },
-    {
-      "broken": 2,
-      "fixed": 6,
-      "fixed_refs": [
-        "NPP.3988",
-        "NPT.4024",
-        "NPT.4346",
-        "NPT.4471",
-        "NPT.4491"
-      ],
-      "gain": 4,
-      "in_failing_lines": 7,
-      "variant": "syncope",
-      "word": "never"
     },
     {
       "broken": 0,
@@ -211,6 +197,21 @@
       "word": "mery"
     },
     {
+      "broken": 2,
+      "fixed": 5,
+      "fixed_refs": [
+        "NPT.4024",
+        "NPT.4346",
+        "NPT.4471",
+        "NPT.4491",
+        "NPT.4546"
+      ],
+      "gain": 3,
+      "in_failing_lines": 6,
+      "variant": "syncope",
+      "word": "never"
+    },
+    {
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
@@ -235,20 +236,6 @@
       "in_failing_lines": 6,
       "variant": "no_final_e",
       "word": "wolde"
-    },
-    {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
-        "NPT.4164",
-        "NPT.4174",
-        "NPT.4254",
-        "NPT.4300"
-      ],
-      "gain": 3,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "rede"
     },
     {
       "broken": 0,
@@ -326,18 +313,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "fader"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "NPP.4005",
-        "NPT.4079"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "herte"
     },
     {
       "broken": 0,
@@ -422,18 +397,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "iohn"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "NPT.4300",
-        "NPT.4302"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "kenelm"
     },
     {
       "broken": 0,
@@ -530,9 +493,46 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "streyneth"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "NPT.4113",
+        "NPT.4281"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "swevenes"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "NPT.4137",
+        "NPT.4260"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "tarie"
+    },
+    {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
+        "NPP.3959",
+        "NPT.4483",
+        "NPT.4535"
+      ],
+      "gain": 1,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "more"
     }
   ],
-  "candidates_considered": 458,
+  "candidates_considered": 442,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_npt_skeat.txt"

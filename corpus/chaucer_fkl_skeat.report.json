@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 83,
+      "count": 80,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -46,13 +46,11 @@
         "FranT.1050",
         "FranT.1052",
         "FranT.1054",
-        "FranT.1075",
         "FranT.1077",
         "FranT.1086",
         "FranT.1115",
         "FranT.1124",
         "FranT.1129",
-        "FranT.1148",
         "FranT.1166",
         "FranT.1182",
         "FranT.1200",
@@ -64,7 +62,6 @@
         "FranT.1266",
         "FranT.1271",
         "FranT.1287",
-        "FranT.1310",
         "FranT.1331",
         "FranT.1343",
         "FranT.1360",
@@ -97,7 +94,7 @@
       ]
     },
     "final_e": {
-      "count": 142,
+      "count": 145,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -162,7 +159,6 @@
         "FranT.1067",
         "FranT.1069",
         "FranT.1071",
-        "FranT.1072",
         "FranT.1088",
         "FranT.1093",
         "FranT.1095",
@@ -184,6 +180,8 @@
         "FranT.1194",
         "FranT.1207",
         "FranT.1214",
+        "FranT.1217",
+        "FranT.1218",
         "FranT.1219",
         "FranT.1220",
         "FranT.1224",
@@ -242,7 +240,9 @@
         "FranT.1603",
         "FranT.1606",
         "FranT.1608",
-        "FranT.1619"
+        "FranT.1611",
+        "FranT.1619",
+        "FranT.1624"
       ]
     },
     "headless": {
@@ -252,38 +252,29 @@
       "refs": []
     },
     "irregular": {
-      "count": 17,
+      "count": 9,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "FranW.676",
-        "FranT.846",
         "FranT.870",
-        "FranT.886",
         "FranT.950",
         "FranT.1094",
         "FranT.1205",
-        "FranT.1217",
-        "FranT.1218",
-        "FranT.1236",
-        "FranT.1414",
         "FranT.1463",
         "FranT.1473",
         "FranT.1540",
-        "FranT.1611",
-        "FranT.1612",
-        "FranT.1624"
+        "FranT.1612"
       ]
     },
     "lexicon": {
-      "count": 60,
+      "count": 59,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "FranW.680",
         "FranP.721",
         "FranP.722",
-        "FranT.760",
         "FranT.771",
         "FranT.808",
         "FranT.810",
@@ -330,6 +321,7 @@
         "FranT.1369",
         "FranT.1380",
         "FranT.1400",
+        "FranT.1414",
         "FranT.1426",
         "FranT.1440",
         "FranT.1443",
@@ -338,7 +330,6 @@
         "FranT.1487",
         "FranT.1526",
         "FranT.1542",
-        "FranT.1543",
         "FranT.1557"
       ]
     },
@@ -1560,29 +1551,9 @@
       "text": "Have heer my trouthe, til that myn herte breste.'"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'quiete': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'quiete': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "quiete",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.760",
       "syllables": 11,
       "text": "Thus been they bothe in quiete and in reste."
@@ -2823,20 +2794,9 @@
       "text": "And finally, she graunted that requeste;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.846",
       "syllables": 11,
       "text": "For wel she saugh that it was for the beste."
@@ -3408,20 +3368,9 @@
       "text": "I wool wel clerkes wol seyn, as hem leste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.886",
       "syllables": 11,
       "text": "By arguments, that al is for the beste,"
@@ -6226,29 +6175,9 @@
       "text": "And, but she vouche-sauf in swiche manere"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'graunte' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'graunte' unsounded",
-            "kind": "unsound_final_e",
-            "word": "graunte",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1072",
       "syllables": 11,
       "text": "To graunte me my sovereyn lady dere,"
@@ -6270,29 +6199,9 @@
       "text": "In-to hir owene derke regioun"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'Under'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Under'",
-            "kind": "syncope",
-            "word": "Under",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1075",
       "syllables": 11,
       "text": "Under the ground, ther Pluto dwelleth inne,"
@@ -7337,29 +7246,9 @@
       "text": "And somtyme floures springe as in a mede;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'grapes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'grapes'",
-            "kind": "syncope",
-            "word": "grapes",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1148",
       "syllables": 11,
       "text": "Somtyme a vyne, and grapes whyte and rede;"
@@ -8419,12 +8308,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'soupe' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'soupe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "soupe",
+            "word_index": 3
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -8438,12 +8336,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'tyme' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'tyme' unsounded",
+            "kind": "unsound_final_e",
+            "word": "tyme",
+            "word_index": 4
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -8869,20 +8776,9 @@
       "text": "To bedde is goon Aurelius whan him leste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1236",
       "syllables": 11,
       "text": "And wel ny al that night he hadde his reste;"
@@ -9842,29 +9738,9 @@
       "text": "With dredful herte and with ful humble chere,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'Salewed'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Salewed'",
-            "kind": "syncope",
-            "word": "Salewed",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1310",
       "syllables": 11,
       "text": "Salewed hath his sovereyn lady dere:"
@@ -11459,13 +11335,24 @@
     },
     {
       "cause": {
-        "alternatives": [],
-        "cause": "irregular",
+        "alternatives": [
+          "final_e"
+        ],
+        "cause": "lexicon",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "'Habradate': proper name with no lexicon entry; its count varies"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Habradate': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Habradate",
+            "word_index": 1
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -11636,8 +11523,7 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'Demociones': the rules split a vowel sequence into two syllables",
-          "leave the final -e of 'dide' unsounded"
+          "'Demociones': the rules split a vowel sequence into two syllables"
         ],
         "recognised": false,
         "repairs": [
@@ -11648,14 +11534,6 @@
             "kind": "split_vowels",
             "word": "Demociones",
             "word_index": 2
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'dide' unsounded",
-            "kind": "unsound_final_e",
-            "word": "dide",
-            "word_index": 1
           }
         ]
       },
@@ -13367,31 +13245,9 @@
       "text": "On Dorigene remembreth atte leste."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'squyer': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'squyer': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "squyer",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FranT.1543",
       "syllables": 11,
       "text": "Thus can a squyer doon a gentil dede,"
@@ -14325,12 +14181,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'coude' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'coude' unsounded",
+            "kind": "unsound_final_e",
+            "word": "coude",
+            "word_index": 4
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -14542,12 +14407,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'more' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'more' unsounded",
+            "kind": "unsound_final_e",
+            "word": "more",
+            "word_index": 3
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -14581,13 +14455,13 @@
       "total": 20
     },
     {
-      "failed": 290,
+      "failed": 281,
       "first": "FranT.729",
       "form": "heroic_couplet",
       "last": "FranT.1624",
       "part": "FranT",
-      "pass_rate": 0.6763,
-      "passed": 606,
+      "pass_rate": 0.6864,
+      "passed": 615,
       "total": 896
     }
   ],
@@ -14597,13 +14471,13 @@
     "sha256": "e24a84ac87f01077faacb88660f1a99ca1fddf83274b95f2ba462946d8b3834c"
   },
   "summary": {
-    "failed": 302,
-    "failed_excluding_recognised": 302,
-    "pass_rate": 0.6828,
-    "passed": 650,
+    "failed": 293,
+    "failed_excluding_recognised": 293,
+    "pass_rate": 0.6922,
+    "passed": 659,
     "recognised": 0,
     "total": 952,
-    "valid": 650,
-    "valid_rate": 0.6828
+    "valid": 659,
+    "valid_rate": 0.6922
   }
 }

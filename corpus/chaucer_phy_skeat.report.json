@@ -7,16 +7,14 @@
       "refs": []
     },
     "elision": {
-      "count": 20,
+      "count": 18,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
-        "PhyT.17",
         "PhyT.21",
         "PhyT.74",
         "PhyT.86",
         "PhyT.102",
-        "PhyT.107",
         "PhyT.136",
         "PhyT.171",
         "PhyT.175",
@@ -34,7 +32,7 @@
       ]
     },
     "final_e": {
-      "count": 20,
+      "count": 19,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -48,7 +46,6 @@
         "PhyT.84",
         "PhyT.87",
         "PhyT.99",
-        "PhyT.119",
         "PhyT.133",
         "PhyT.186",
         "PhyT.193",
@@ -67,31 +64,27 @@
       "refs": []
     },
     "irregular": {
-      "count": 5,
+      "count": 2,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
-        "PhyT.14",
         "PhyT.22",
-        "PhyT.24",
-        "PhyT.108",
         "PhyT.227"
       ]
     },
     "lexicon": {
-      "count": 13,
+      "count": 12,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
+        "PhyT.14",
         "PhyT.29",
         "PhyT.40",
         "PhyT.123",
         "PhyT.125",
         "PhyT.142",
         "PhyT.147",
-        "PhyT.148",
         "PhyT.156",
-        "PhyT.178",
         "PhyT.191",
         "PhyT.198",
         "PhyT.213",
@@ -213,12 +206,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "lexicon",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "'Pigmalion': the rules split a vowel sequence into two syllables"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Pigmalion': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "Pigmalion",
+            "word_index": 0
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -246,29 +248,9 @@
       "text": "Apelles, Zanzis, sholde werche in veyn,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'Outher'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Outher'",
-            "kind": "syncope",
-            "word": "Outher",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.17",
       "syllables": 11,
       "text": "Outher to grave or peynte or forge or bete,"
@@ -375,20 +357,9 @@
       "text": "Under the mone, that may wane and waxe,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.24",
       "syllables": 11,
       "text": "And for my werk right no-thing wol I axe;"
@@ -1341,48 +1312,17 @@
       "text": "So kepte hir-self, hir neded no maistresse;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'mighten'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'mighten'",
-            "kind": "syncope",
-            "word": "mighten",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.107",
       "syllables": 11,
       "text": "For in hir living maydens mighten rede,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.108",
       "syllables": 11,
       "text": "As in a book, every good word or dede,"
@@ -1468,31 +1408,9 @@
       "text": "This mayde up-on a day wente in the toun"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'temple' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'temple' unsounded",
-            "kind": "unsound_final_e",
-            "word": "temple",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.119",
       "syllables": 11,
       "text": "Toward a temple, with hir moder dere,"
@@ -1850,31 +1768,9 @@
       "text": "Glad was this Iuge and maked him greet chere,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'preciouse': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'preciouse': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "preciouse",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.148",
       "syllables": 11,
       "text": "And yaf hym yiftes preciouse and dere."
@@ -2197,29 +2093,9 @@
       "text": "The sentence of it was as ye shul here."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Apius': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Apius': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Apius",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.178",
       "syllables": 11,
       "text": "'To yow, my lord, sire Apius so dere,"
@@ -3622,13 +3498,13 @@
   ],
   "parts": [
     {
-      "failed": 58,
+      "failed": 51,
       "first": "PhyT.1",
       "form": "heroic_couplet",
       "last": "PhyT.286",
       "part": "PhyT",
-      "pass_rate": 0.7972,
-      "passed": 228,
+      "pass_rate": 0.8217,
+      "passed": 235,
       "total": 286
     }
   ],
@@ -3638,13 +3514,13 @@
     "sha256": "9062a793b9ff9079b341ec86bcaa1e2c76ca3c4e3db941d65759842fc41f7257"
   },
   "summary": {
-    "failed": 58,
-    "failed_excluding_recognised": 58,
-    "pass_rate": 0.7972,
-    "passed": 228,
+    "failed": 51,
+    "failed_excluding_recognised": 51,
+    "pass_rate": 0.8217,
+    "passed": 235,
     "recognised": 0,
     "total": 286,
-    "valid": 228,
-    "valid_rate": 0.7972
+    "valid": 235,
+    "valid_rate": 0.8217
   }
 }

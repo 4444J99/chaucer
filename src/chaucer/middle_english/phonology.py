@@ -294,8 +294,10 @@ def assign_stress(syllables: list[Syllable]) -> int | None:
         index = 0
     syllables[index].stressed = True
     # a stem the prefix rule stresses (bi-fel, bi-hest) keeps its full vowel, not the schwa that
-    # the word-final -er/-es/-ed test had marked
-    syllables[index].schwa = False
+    # the word-final -er/-es/-ed test had marked; a final -e syllable stays a schwa (beste)
+    stressed = syllables[index]
+    if not (stressed.nucleus and stressed.nucleus.final_e):
+        stressed.schwa = False
     return index
 
 

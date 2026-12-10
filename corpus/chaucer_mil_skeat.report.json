@@ -7,12 +7,11 @@
       "refs": []
     },
     "elision": {
-      "count": 36,
+      "count": 33,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "MilP.3115",
-        "MilP.3118",
         "MilP.3123",
         "MilP.3147",
         "MilP.3156",
@@ -26,14 +25,12 @@
         "MilT.3244",
         "MilT.3342",
         "MilT.3343",
-        "MilT.3378",
         "MilT.3382",
         "MilT.3388",
         "MilT.3404",
         "MilT.3409",
         "MilT.3410",
         "MilT.3412",
-        "MilT.3442",
         "MilT.3525",
         "MilT.3541",
         "MilT.3548",
@@ -50,12 +47,11 @@
       ]
     },
     "final_e": {
-      "count": 88,
+      "count": 83,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "MilP.3127",
-        "MilP.3128",
         "MilP.3134",
         "MilP.3153",
         "MilP.3172",
@@ -87,14 +83,12 @@
         "MilT.3411",
         "MilT.3414",
         "MilT.3418",
-        "MilT.3422",
         "MilT.3433",
         "MilT.3435",
         "MilT.3454",
         "MilT.3459",
         "MilT.3482",
         "MilT.3485",
-        "MilT.3501",
         "MilT.3502",
         "MilT.3515",
         "MilT.3519",
@@ -111,7 +105,6 @@
         "MilT.3569",
         "MilT.3578",
         "MilT.3587",
-        "MilT.3588",
         "MilT.3589",
         "MilT.3596",
         "MilT.3606",
@@ -131,7 +124,6 @@
         "MilT.3754",
         "MilT.3755",
         "MilT.3768",
-        "MilT.3775",
         "MilT.3776",
         "MilT.3777",
         "MilT.3785",
@@ -151,20 +143,18 @@
       "refs": []
     },
     "irregular": {
-      "count": 6,
+      "count": 4,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "MilT.3234",
         "MilT.3483",
-        "MilT.3591",
         "MilT.3709",
-        "MilT.3720",
-        "MilT.3759"
+        "MilT.3720"
       ]
     },
     "lexicon": {
-      "count": 31,
+      "count": 28,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -179,7 +169,6 @@
         "MilT.3369",
         "MilT.3384",
         "MilT.3387",
-        "MilT.3389",
         "MilT.3397",
         "MilT.3464",
         "MilT.3467",
@@ -188,7 +177,6 @@
         "MilT.3526",
         "MilT.3577",
         "MilT.3582",
-        "MilT.3617",
         "MilT.3628",
         "MilT.3638",
         "MilT.3657",
@@ -197,7 +185,6 @@
         "MilT.3750",
         "MilT.3760",
         "MilT.3763",
-        "MilT.3772",
         "MilT.3817"
       ]
     },
@@ -302,29 +289,9 @@
       "text": "For trewely, the game is wel bigonne."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'telleth'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'telleth'",
-            "kind": "syncope",
-            "word": "telleth",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilP.3118",
       "syllables": 11,
       "text": "Now telleth ye, sir Monk, if that ye conne,"
@@ -446,29 +413,9 @@
       "text": "With which I wol now quyte the Knightes tale.'"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'Hoste' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Hoste' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Hoste",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilP.3128",
       "syllables": 11,
       "text": "Our Hoste saugh that he was dronke of ale,"
@@ -3534,29 +3481,9 @@
       "text": "He singeth, brokkinge as a nightingale;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'spyced'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'spyced'",
-            "kind": "syncope",
-            "word": "spyced",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3378",
       "syllables": 11,
       "text": "He sente hir piment, meeth, and spyced ale,"
@@ -3729,31 +3656,9 @@
       "text": "He ne hadde for his labour but a scorn;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Absolon': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Absolon': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Absolon",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3389",
       "syllables": 11,
       "text": "And thus she maketh Absolon hir ape,"
@@ -4197,29 +4102,9 @@
       "text": "And eet and sleep, or dide what him leste,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'sonne' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'sonne' unsounded",
-            "kind": "unsound_final_e",
-            "word": "sonne",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3422",
       "syllables": 11,
       "text": "Til Sonday, that the sonne gooth to reste."
@@ -4419,29 +4304,9 @@
       "text": "Ther as the cat was wont in for to crepe;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'looked'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'looked'",
-            "kind": "syncope",
-            "word": "looked",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3442",
       "syllables": 11,
       "text": "And at that hole he looked in ful depe,"
@@ -5113,29 +4978,9 @@
       "text": "And doun the carpenter by him he sette."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'hoste' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'hoste' unsounded",
-            "kind": "unsound_final_e",
-            "word": "hoste",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3501",
       "syllables": 11,
       "text": "He seyde, 'Iohn, myn hoste lief and dere,"
@@ -6330,31 +6175,9 @@
       "text": "Ne clepe, ne crye, but been in his preyere;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'owne' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'owne' unsounded",
-            "kind": "unsound_final_e",
-            "word": "owne",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3588",
       "syllables": 11,
       "text": "For it is goddes owne heste dere."
@@ -6396,20 +6219,9 @@
       "text": "For that bitwixe yow shal be no sinne"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3591",
       "syllables": 11,
       "text": "No more in looking than ther shal in dede;"
@@ -6659,31 +6471,9 @@
       "text": "Noës flood come walwing as the see"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Alisoun': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Alisoun': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Alisoun",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3617",
       "syllables": 11,
       "text": "To drenchen Alisoun, his hony dere."
@@ -8443,20 +8233,9 @@
       "text": "Ful ofte paramours he gan deffye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3759",
       "syllables": 11,
       "text": "And weep as dooth a child that is y-bete."
@@ -8625,31 +8404,9 @@
       "text": "By sëynt Note, ye woot wel what I mene.'"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Absolon': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Absolon': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Absolon",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3772",
       "syllables": 11,
       "text": "This Absolon ne roghte nat a bene"
@@ -8671,29 +8428,9 @@
       "text": "He hadde more tow on his distaf"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'seyde' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'seyde' unsounded",
-            "kind": "unsound_final_e",
-            "word": "seyde",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3775",
       "syllables": 11,
       "text": "Than Gerveys knew, and seyde, 'freend so dere,"
@@ -9604,23 +9341,23 @@
   ],
   "parts": [
     {
-      "failed": 17,
+      "failed": 15,
       "first": "MilP.3109",
       "form": "heroic_couplet",
       "last": "MilP.3186",
       "part": "MilP",
-      "pass_rate": 0.7821,
-      "passed": 61,
+      "pass_rate": 0.8077,
+      "passed": 63,
       "total": 78
     },
     {
-      "failed": 144,
+      "failed": 133,
       "first": "MilT.3187",
       "form": "heroic_couplet",
       "last": "MilT.3854",
       "part": "MilT",
-      "pass_rate": 0.7844,
-      "passed": 524,
+      "pass_rate": 0.8009,
+      "passed": 535,
       "total": 668
     }
   ],
@@ -9630,13 +9367,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 161,
-    "failed_excluding_recognised": 161,
-    "pass_rate": 0.7842,
-    "passed": 585,
+    "failed": 148,
+    "failed_excluding_recognised": 148,
+    "pass_rate": 0.8016,
+    "passed": 598,
     "recognised": 0,
     "total": 746,
-    "valid": 585,
-    "valid_rate": 0.7842
+    "valid": 598,
+    "valid_rate": 0.8016
   }
 }
