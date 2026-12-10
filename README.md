@@ -148,6 +148,21 @@ chaucer reconstruct --daily --date 2026-12-01   # writes corpus/reconstructions/
 chaucer reconstruct-full                         # writes corpus/reconstructions/full/2026-12-01/
 chaucer reconstruct-full --tale plowman.outbound-1.full     # writes .../full/2026-12-01-plowman/
 chaucer reconstruct-full --tale carpenter.outbound-1.full   # writes .../full/2026-12-01-carpenter/
+```
+
+`chaucer check-couplets` (`chaucer.couplets`) is the drafting aid for the full tales: it reads a
+file of candidate couplets (`@ slot-id` blocks of `line | line` variants), checks each variant
+against the same gates `reconstruct-full` applies (`validation.validate_passage` and
+`fulltale.line_failures`, the profile built once from the committed Tales texts, plus a refusal of
+a copied corpus couplet), reports every failing criterion, and picks the first passing variant per
+slot. `--partners WORD` lists the attested rhyme partners of a word from
+`profile_corpus(...).rhyme_pairs`; `--chosen` prints only the picked couplets; `--format json`
+gives the full result. It checks verse and writes none, reads corpus data only, and exits 1 when a
+slot has no passing variant. Any verse it is given stays a modern machine reconstruction.
+
+```sh
+chaucer check-couplets drafts.txt --chosen
+chaucer check-couplets --partners day --partners knight
 chaucer scoreboard -o docs/RECONSTRUCTION_SCOREBOARD.md   # every reconstructed line re-scored, one page
 chaucer variants --ref GP.60 --corpus corpus/chaucer_gp_skeat.txt
 chaucer variants --witness Hl --editions-differ --format json
@@ -2322,6 +2337,8 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-10 `chaucer check-couplets` was added (#241): the batch couplet checker described under `reconstruct-full`, with tests in `tests/test_couplets.py` and a fixture in `tests/fixtures/couplet_candidates.txt`. Ran the repository gate and `chaucer regenerate --check`.
 
 On 2026-12-10 the daily-reconstruction rhyme score was raised (#240). The composer's drafts are
 scored against the General Prologue only (394 couplet pairs); 55 of the 66 couplet templates ended

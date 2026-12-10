@@ -20,6 +20,7 @@ from . import collation as collation_mod
 from . import compose as compose_mod
 from . import consistency as consistency_mod
 from . import corpus as corpus_mod
+from . import couplets as couplets_mod
 from . import course as course_mod
 from . import daily as daily_mod
 from . import failures as failures_mod
@@ -654,6 +655,46 @@ def _cmd_reconstruct_full(args: argparse.Namespace) -> int:
         file=sys.stderr,
     )
     return 0
+
+
+def _cmd_check_couplets(args: argparse.Namespace) -> int:
+    try:
+        slots = (
+            couplets_mod.parse_candidates(Path(args.file).read_text("utf-8")) if args.file else []
+        )
+        if not slots and not args.partners:
+            print("check-couplets: give a candidate file or --partners WORD", file=sys.stderr)
+            return 2
+        corpus = [
+            line
+            for stem in reader_mod.STEMS
+            for line in corpus_mod.parse_corpus(
+                (Path(args.corpus_dir) / f"{stem}.txt").read_bytes(), stem
+            )
+        ]
+        lexicon = _load_lexicon(args.lexicon)
+        profile = validation_mod.profile_corpus(corpus, lexicon)
+        partners = {w: couplets_mod.rhyme_partners(profile, w) for w in args.partners}
+        result = couplets_mod.check_slots(slots, profile, lexicon) if slots else None
+    except (OSError, ValueError) as exc:
+        print(f"check-couplets: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    if args.format == "json":
+        payload = dict(result or {"schema": couplets_mod.SCHEMA, "slots": []})
+        payload["partners"] = partners
+        _write(couplets_mod.dumps(payload), args.output)
+    else:
+        text = ""
+        if result is not None:
+            text = (
+                couplets_mod.format_chosen(result)
+                if args.chosen
+                else couplets_mod.format_text(result)
+            )
+        for word, found in partners.items():
+            text += f"{word}: " + (", ".join(found) if found else "no attested partner") + "\n"
+        _write(text, args.output)
+    return 1 if result is not None and result["summary"]["unresolved"] else 0
 
 
 def _cmd_reconstruct(args: argparse.Namespace) -> int:
@@ -1679,6 +1720,31 @@ def build_parser() -> argparse.ArgumentParser:
     )
     rf.add_argument("--output", "-o", help="with --format json: write here instead of stdout")
     rf.set_defaults(func=_cmd_reconstruct_full)
+
+    cc = sub.add_parser(
+        "check-couplets",
+        help="check candidate couplets (several variants per slot) against the corpus gates, "
+        "pick the first passing variant per slot, list attested rhyme partners; checks verse, "
+        "writes none",
+    )
+    cc.add_argument("file", nargs="?", help="candidate file: '@ slot' blocks of 'line | line' rows")
+    cc.add_argument(
+        "--partners",
+        action="append",
+        default=[],
+        metavar="WORD",
+        help="list the corpus's attested rhyme partners of WORD (repeatable)",
+    )
+    cc.add_argument(
+        "--chosen",
+        action="store_true",
+        help="text format: print only the first passing variant of each slot",
+    )
+    cc.add_argument("--corpus-dir", default="corpus", help="folder of the committed corpus texts")
+    cc.add_argument("--lexicon", help="JSON file of extra lexicon entries")
+    cc.add_argument("--format", choices=["text", "json"], default="text")
+    cc.add_argument("--output", "-o", help="write here instead of stdout")
+    cc.set_defaults(func=_cmd_check_couplets)
 
     va = sub.add_parser(
         "variants",
