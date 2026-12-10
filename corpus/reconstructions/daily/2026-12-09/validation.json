@@ -2,7 +2,7 @@
   "check": {
     "counting": "portraits",
     "form": "heroic_couplet",
-    "generator": "template composer chaucer.compose/1 (composition data sha256 4dcd02330048), 2026-12-09",
+    "generator": "template composer chaucer.compose/1 (composition data sha256 19930dc9b5cf), 2026-12-09",
     "label": "machine reconstruction",
     "lines": [
       {
@@ -30,19 +30,16 @@
         "ref": "MR.2",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'telle' at off-beat position 7",
-            "unstressed syllable of 'telle' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'telle' at off-beat position 7; unstressed syllable of 'telle' at beat position 8",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x.../x./x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x....../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "The Plowman, and bad him telle ful wyde."
+        "text": "The Plowman, and he spak to him ful wyde."
       },
       {
         "kind": "feminine",
@@ -132,7 +129,7 @@
           "syllables": 10
         },
         "syllables": 10,
-        "text": "At pryme Piers to the feeld gan go,"
+        "text": "At pryme Piers cam to feeld that day,"
       },
       {
         "kind": "masculine",
@@ -141,23 +138,16 @@
         "ref": "MR.8",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'ydel' at beat position 4",
-            "stressed syllable of 'ydel' at off-beat position 5",
-            "stressed syllable of 'Hunger' at off-beat position 7",
-            "unstressed syllable of 'Hunger' at beat position 8",
-            "stressed syllable of 'also' at off-beat position 9",
-            "unstressed syllable of 'also' at beat position 10"
-          ],
-          "detail": "unstressed syllable of 'ydel' at beat position 4; stressed syllable of 'ydel' at off-beat position 5; stressed syllable of 'Hunger' at off-beat position 7; unstressed syllable of 'Hunger' at beat position 8; stressed syllable of 'also' at off-beat position 9; unstressed syllable of 'also' at beat position 10",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "...x/./x/x",
+          "ok": true,
+          "pattern": "....x/....",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "And saugh folk ydel, and Hunger also,"
+        "text": "And saugh ther folk ydel, as wel he may."
       },
       {
         "kind": "masculine",
@@ -268,25 +258,22 @@
         "text": "They thresshe, and han no tyme at al to drinke."
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.15",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'wente' at off-beat position 9",
-            "unstressed syllable of 'wente' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'wente' at off-beat position 9; unstressed syllable of 'wente' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x...../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x....../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "Than Trouthe herde of al this, and wente"
+        "syllables": 11,
+        "text": "Than Trouthe herde of this, and forth he wente"
       },
       {
         "kind": "feminine",
@@ -295,19 +282,16 @@
         "ref": "MR.16",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'pardoun' at beat position 6",
-            "stressed syllable of 'pardoun' at off-beat position 7"
-          ],
-          "detail": "unstressed syllable of 'pardoun' at beat position 6; stressed syllable of 'pardoun' at off-beat position 7",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x..x/../x",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x.x/.../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "To Piers with a pardoun and a rente,"
+        "text": "To Piers a pardoun, and eek a rente,"
       },
       {
         "kind": "masculine",
@@ -397,12 +381,12 @@
       "allowances": {
         "broken_backed": 0,
         "headless": 0,
-        "iambic": 15,
+        "iambic": 19,
         "initial_inversion": 1
       },
-      "feminine": 7,
-      "fit": 16,
-      "fit_rate": 0.8,
+      "feminine": 10,
+      "fit": 20,
+      "fit_rate": 1.0,
       "lines": 20,
       "unaligned": 0
     },
@@ -415,7 +399,7 @@
     "teller": "Plowman"
   },
   "date": "2026-12-09",
-  "draft_sha256": "aa0c6c8ff46d101f9ad657fa61c25b617d9abb208b60710e657df32d6850126f",
+  "draft_sha256": "be7c9518536dadc694a28cbf749970b926737e570c30c6cde4716e3c33cc92a1",
   "label": "machine reconstruction",
   "limits": "The scansion validator checks syllable count and final -e; the stress criterion checks word stress by the transcriber's heuristic, with monosyllables free; rhyme and vocabulary scores measure attestation in the reference corpus, not quality, and no criterion measures authorship.",
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
@@ -538,11 +522,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.15",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -593,7 +577,7 @@
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 33,
+          "consistent_tokens": 32,
           "contrary_tokens": [
             {
               "corpus": "er",
@@ -621,15 +605,15 @@
             "stode",
             "whete"
           ],
-          "sounded_e_per_line": 0.85,
+          "sounded_e_per_line": 0.8,
           "status_counts": {
             "elided_h": 0,
             "elided_vowel": 10,
             "line_end": 10,
-            "pronounced": 7
+            "pronounced": 6
           }
         },
-        "score": 0.8919,
+        "score": 0.8889,
         "score_definition": "share of -e-relevant tokens whose spelling (with or without final -e) is the one the corpus uses, among tokens for which the corpus has either spelling",
         "title": "Final -e (scansion behaviour and spelling against the corpus)"
       },
@@ -643,7 +627,7 @@
         "id": "rhyme",
         "measured": {
           "couplets": 10,
-          "ipa_rhymes": 9,
+          "ipa_rhymes": 10,
           "pairs_attested": 10,
           "per_couplet": [
             {
@@ -712,18 +696,18 @@
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "o",
-                "ɔ"
+                "ai",
+                "ai"
               ],
-              "ipa_rhymes": false,
+              "ipa_rhymes": true,
               "pair_attested": true,
               "refs": [
                 "MR.7",
                 "MR.8"
               ],
               "words": [
-                "go",
-                "also"
+                "day",
+                "may"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -872,9 +856,9 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 151,
-          "tokens": 173,
-          "types": 103,
+          "attested_tokens": 156,
+          "tokens": 177,
+          "types": 104,
           "unattested_types": [
             {
               "count": 1,
@@ -889,7 +873,7 @@
               "form": "feeld"
             },
             {
-              "count": 3,
+              "count": 2,
               "form": "hunger"
             },
             {
@@ -942,7 +926,7 @@
             }
           ]
         },
-        "score": 0.8728,
+        "score": 0.8814,
         "score_definition": "share of word tokens whose spelling occurs in the corpus",
         "title": "Vocabulary attestation against the corpus"
       },
@@ -963,13 +947,13 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.55,
-            "11": 0.45
+            "10": 0.5,
+            "11": 0.5
           },
-          "total_variation_distance": 0.1802,
-          "words_per_line_mean": 8.65
+          "total_variation_distance": 0.1326,
+          "words_per_line_mean": 8.85
         },
-        "score": 0.8198,
+        "score": 0.8674,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -995,12 +979,12 @@
           "allowances": {
             "broken_backed": 0,
             "headless": 0,
-            "iambic": 15,
+            "iambic": 19,
             "initial_inversion": 1
           },
-          "feminine": 7,
-          "fit": 16,
-          "fit_rate": 0.8,
+          "feminine": 10,
+          "fit": 20,
+          "fit_rate": 1.0,
           "lines": 20,
           "per_line": [
             {
@@ -1016,15 +1000,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'telle' at off-beat position 7",
-                "unstressed syllable of 'telle' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'telle' at off-beat position 7; unstressed syllable of 'telle' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x.../x./x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x....../x",
               "ref": "MR.2",
               "syllables": 11
             },
@@ -1085,19 +1066,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'ydel' at beat position 4",
-                "stressed syllable of 'ydel' at off-beat position 5",
-                "stressed syllable of 'Hunger' at off-beat position 7",
-                "unstressed syllable of 'Hunger' at beat position 8",
-                "stressed syllable of 'also' at off-beat position 9",
-                "unstressed syllable of 'also' at beat position 10"
-              ],
-              "detail": "unstressed syllable of 'ydel' at beat position 4; stressed syllable of 'ydel' at off-beat position 5; stressed syllable of 'Hunger' at off-beat position 7; unstressed syllable of 'Hunger' at beat position 8; stressed syllable of 'also' at off-beat position 9; unstressed syllable of 'also' at beat position 10",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "...x/./x/x",
+              "ok": true,
+              "pattern": "....x/....",
               "ref": "MR.8",
               "syllables": 10
             },
@@ -1169,29 +1143,23 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'wente' at off-beat position 9",
-                "unstressed syllable of 'wente' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'wente' at off-beat position 9; unstressed syllable of 'wente' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x...../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x....../x",
               "ref": "MR.15",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'pardoun' at beat position 6",
-                "stressed syllable of 'pardoun' at off-beat position 7"
-              ],
-              "detail": "unstressed syllable of 'pardoun' at beat position 6; stressed syllable of 'pardoun' at off-beat position 7",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x..x/../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "./x.x/.../x",
               "ref": "MR.16",
               "syllables": 11
             },
@@ -1242,14 +1210,14 @@
           ],
           "unaligned": 0
         },
-        "score": 0.8,
+        "score": 1.0,
         "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
         "title": "Stress (alternating pattern against word stress)"
       }
     ],
     "passage": {
       "lines": 20,
-      "sha256": "00bfffb7777427b77c6bf7031deab9f21ab1131d51dbdfa14725f12335e4fcb0"
+      "sha256": "710f978262ed13ce6beadba21611793d505d9f68b015922559a81fdf854897c7"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []

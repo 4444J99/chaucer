@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "4dcd023300484c5337cbf4eb913bd64636ff7ca1462be5a12bfac9ce0b9d0c9c",
+  "composition_sha256": "19930dc9b5cfedd05940ba42bff866c179e60e8c276954218f6ce1c3e5c2e73e",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -269,24 +269,32 @@
       "scansion": {
         "final_e": [
           {
+            "status": "elided_h",
+            "word": "grene"
+          },
+          {
             "status": "elided_vowel",
-            "word": "bowe"
+            "word": "wente"
+          },
+          {
+            "status": "pronounced",
+            "word": "stronge"
           },
           {
             "status": "line_end",
-            "word": "manere"
+            "word": "bowe"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
       "template": "hero-gest-validated",
-      "text": "He bar a bowe, of curteis manere,"
+      "text": "In grene he wente, and bar a stronge bowe,"
     },
     {
       "beat": 3,
@@ -301,28 +309,20 @@
             "word": "alle"
           },
           {
-            "status": "pronounced",
-            "word": "made"
-          },
-          {
-            "status": "pronounced",
-            "word": "faire"
-          },
-          {
             "status": "line_end",
-            "word": "chere"
+            "word": "lowe"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
       "template": "hero-gest-validated",
-      "text": "To hem alle he made faire chere."
+      "text": "And to hem alle he was ful good and lowe."
     },
     {
       "beat": 4,
@@ -439,17 +439,22 @@
       "label": "machine reconstruction",
       "ref": "MR.11",
       "scansion": {
-        "final_e": [],
-        "kind": "masculine",
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "mede"
+          }
+        ],
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
       "template": "speech-gest-validated",
-      "text": "\"Sir knight,\" quod he, \"my silver shal be spent"
+      "text": "\"Sir knight,\" quod he, \"I wol thee yeve good mede,"
     },
     {
       "beat": 6,
@@ -466,18 +471,22 @@
           {
             "status": "elided_vowel",
             "word": "dette"
+          },
+          {
+            "status": "line_end",
+            "word": "spede"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
       "template": "speech-gest-validated",
-      "text": "To paye thy dette, er iugement.\""
+      "text": "To paye thy dette, I wol thee wel spede.\""
     },
     {
       "beat": 7,
@@ -557,10 +566,6 @@
           {
             "status": "elided_vowel",
             "word": "kepte"
-          },
-          {
-            "status": "elided_vowel",
-            "word": "hadde"
           }
         ],
         "kind": "masculine",
@@ -572,7 +577,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "turn-gest-validated",
-      "text": "His lond he kepte, and hadde it ever alway."
+      "text": "His lond he kepte, as wel as ever he may."
     },
     {
       "beat": 9,
@@ -648,7 +653,12 @@
       "label": "machine reconstruction",
       "ref": "MR.20",
       "scansion": {
-        "final_e": [],
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "dwelte"
+          }
+        ],
         "kind": "masculine",
         "ok": true,
         "reasons": [],
@@ -658,7 +668,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "moral-gest-validated",
-      "text": "And so it was with the yeman in wood."
+      "text": "And so it was with him that dwelte in wood."
     },
     {
       "beat": 11,
