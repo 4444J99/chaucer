@@ -64,9 +64,7 @@ from typing import Any
 from .corpus import PROSE, CorpusLine, rhyme_pairs
 from .middle_english.lexicon import LexEntry, Lexicon, merge
 from .middle_english.phonology import (
-    NON_PREFIXED_BI,
     ROMANCE_ENDING,
-    UNSTRESSED_PREFIXES,
     VOWEL_DIGRAPHS,
     WORD_RE,
     Syllable,
@@ -76,6 +74,7 @@ from .middle_english.phonology import (
     _vowel_ipa,
     analyze,
     assign_stress,
+    has_unstressed_prefix,
     normalize,
     syllabify,
     tokenize,
@@ -1050,7 +1049,7 @@ def _stress_rule(syllables: list[Syllable]) -> str:
     spelling = "".join(s.spelling for s in syllables)
     if ROMANCE_ENDING.search(spelling):
         return "stress_romance"
-    if syllables[0].spelling in UNSTRESSED_PREFIXES and not NON_PREFIXED_BI.match(spelling):
+    if has_unstressed_prefix(syllables):
         return "stress_prefix"
     return "stress_initial"
 

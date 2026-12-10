@@ -7,7 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
-- The stress pass (#238) reads *bi-* as an unstressed prefix (*bigan*, *biforn*) and stresses *upon* and *namore* on the last syllable: the stress fit over the 25 Tales rises from 9,635 to 9,915 of 14,899 aligned lines (0.6467 to 0.6655), the General Prologue's from 515 to 532 of 752 (0.6848 to 0.7074); *bisy*, *bisinesse* and *Bible* keep initial stress.
+- The stress pass (#238) reads *bi-* as an unstressed prefix (*bigan*, *biforn*) and stresses *upon* and *namore* on the last syllable: the stress fit over the 25 Tales rises from 9,635 to 9,909 of 14,899 aligned lines (0.6467 to 0.6651), the General Prologue's from 515 to 533 of 752 (0.6848 to 0.7088); *bi-* is a prefix only before a listed verbal stem, so *bisy*, *bishop* and *Bible* keep initial stress.
 - Full-tale data is rejected when a couplet appears twice, within one tale or between two (case and punctuation ignored). Every check passed on a draft that copied the Second Priest's 200 lines under the Third Priest (#229); now loading it fails.
 - Seven directly witnessed Hengwrt/Ellesmere variation units after GP.803 (#210), each quoting Furnivall's pinned 1868 diplomatic prints by Six-Text line; the reader's variants view marks the six affected lines as a cited second set.
 - Tail-rhyme templates now cite their own *Sir Thopas* lines (each template's `source` is the span of the rhyme pairs it cites, checked at load), and `chaucer check-reconstruction` scans tail-rhyme drafts at 4-4-3-4-4-3 stresses instead of accepting them unscanned (follow-up to #226).
