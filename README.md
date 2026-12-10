@@ -2322,6 +2322,11 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-09 the full-tale loader gained a duplicate-couplet check: the committed tales load
+unchanged, and a copy of one tale under a new id is refused. No verse changed. Ran
+`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+`chaucer regenerate --check`.
+
 On 2026-12-09 the second Hengwrt/Ellesmere variants set (#210) added seven substantive units on
 six lines after GP.803. Every reading was checked in the two pinned Furnivall 1868 diplomatic
 prints recorded under `src/chaucer/data/witnesses/` and cites its Six-Text line; no unverified

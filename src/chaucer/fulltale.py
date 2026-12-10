@@ -143,11 +143,18 @@ def _list(obj: Any, key: str, where: str) -> list[Any]:
     return value
 
 
+def _couplet_key(couplet: tuple[str, str]) -> tuple[str, str]:
+    """A couplet's words alone, so that a change of case or punctuation hides no copy."""
+    first, second = (" ".join(re.findall(r"\w+", line.casefold())) for line in couplet)
+    return first, second
+
+
 def validate_full_tales(raw: Any, comp: CompositionData, text: str = "") -> FullTaleData:
     """Validate ``full_tales.json`` against itself and the composition data."""
     if not isinstance(raw, dict) or raw.get("schema") != SCHEMA:
         raise FullTaleError(f"schema must be {SCHEMA!r}")
     tales: dict[str, FullTale] = {}
+    seen_couplets: dict[tuple[str, str], str] = {}
     for n, t in enumerate(_list(raw, "tales", "data")):
         where = f"tales[{n}]"
         episodes = []
@@ -170,6 +177,10 @@ def validate_full_tales(raw: Any, comp: CompositionData, text: str = "") -> Full
                     or not all(isinstance(x, str) and x.strip() for x in c)
                 ):
                     raise FullTaleError(f"{ew}: a couplet is two non-empty lines")
+                key = _couplet_key((c[0], c[1]))
+                if key in seen_couplets:
+                    raise FullTaleError(f"{ew}: a couplet repeats one in {seen_couplets[key]}")
+                seen_couplets[key] = ew
                 couplets.append((c[0], c[1]))
             episodes.append(
                 Episode(
