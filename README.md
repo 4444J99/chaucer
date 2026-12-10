@@ -55,7 +55,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV; Troilus Book I and the short poems read after the Tales) | `chaucer.vocabulary`, `corpus/vocabulary/`, `corpus/other/vocabulary/` | implemented (Ellesmere order committed; 27 texts) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 | Consistency suite (corpus, glossary, rhyme index and scansion reports agree; numbering continuous and as the headers cite it; no duplicate lines except Chaucer's listed refrains and repetitions) | `chaucer.consistency`, `src/chaucer/data/repeated_lines.json`, `corpus/glossary/unglossed.json` | implemented (no problems found in the committed data) |
-| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 83.23% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
+| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 83.32% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
 | Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one; a reader with each stanza's form and rhyme scheme marked from the rhyme index) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
@@ -637,16 +637,16 @@ apart, never forced into a group).
 
 | Text | Pairs | Feminine | Masculine | -e dependent | No IPA rhyme |
 |------|-------|----------|-----------|--------------|--------------|
-| All 25 texts | 9031 | 4252 | 3992 | 38 | 749 |
+| All 25 texts | 9031 | 4285 | 3993 | 38 | 715 |
 
 Pairs follow each part's form: couplets, the rhyme-royal, sixain and Monk's stanza schemes, and
 for Sir Thopas the scheme declared for each tail-rhyme stanza. Prose (Melibee, the Parson's Tale
 and the Retraction) has no rhyme pairs.
 
 Chaucer's rhymes are the standard evidence for his final -e: words that had one rhyme with each
-other, not with words that never did. The index bears that out. Of the 8282 pairs that rhyme (as
-transcribed or with an -e read the other way), 4290 join two words with a final -e, 3992 join two
-words without one, and **none** joins a word with a final -e to a word without. The 749 unmatched
+other, not with words that never did. The index bears that out. Of the 8316 pairs that rhyme (as
+transcribed or with an -e read the other way), 4323 join two words with a final -e, 3993 join two
+words without one, and **none** joins a word with a final -e to a word without. The 715 unmatched
 pairs are mostly vowel length or quality the transcriber guesses differently on the two sides
 (*aryse / servyse*), and a few words whose spelling hides an -e (GP.9-10 *melodye / ye*, "eye").
 
@@ -1329,7 +1329,7 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 |-----------|-------|-----------------|
 | `metre` | share of lines the existing scansion validator accepts | 0.786 |
 | `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8407 sounded or line-final -e per line |
-| `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
+| `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.907 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
 | `stress` | share of pentameter lines of 9-11 syllables whose word stress fits an allowed template | 0.6814 (509 of 747 aligned lines); 0.642 over the 25 Canterbury texts |
@@ -1367,11 +1367,12 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,881 aligned, 9,628 fit (0.647: 8,857
-iambic, 671 initial inversion, 71 headless, 29 broken-backed); in the General Prologue 515 of 752
-(0.6848). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
-is a heuristic: it does not know *bi-* as a prefix (GP.44 *bigan*), stresses *upon* and *namore* on
-the first syllable, and gives Romance words one stress where Chaucer uses both (*honour*,
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,899 aligned, 9,909 fit (0.6651: 9,174
+iambic, 636 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 533 of 752
+(0.7088). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
+the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
+from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
 baseline. `validate-passage` reports the criterion with each line's pattern (`/` stressed, `x`
 unstressed, `.` free), its allowance or its conflicts; `check-reconstruction` reports the same per
@@ -2321,6 +2322,18 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-10 the check of *studie* as a syncope candidate (#239) ran the one-syllable reading over
+every verse line of all 27 committed texts: it fixes GP.184, GP.303, GP.438, FranT.1124 and
+SumT.1819 and breaks KnT.1530 (*In-to a studie he fil sodeynly*), which passes without it. The
+entry was therefore not added; `tests/test_studie_syncope.py` pins that finding, and a note in
+`lexicon.py` records it. No corpus line changed. Skeat's printing of the five lines was not checked
+beyond the committed extracts.
+
+On 2026-12-10 the stress fix (#238) made *bi-* an unstressed prefix (`phonology.UNSTRESSED_PREFIXES`)
+and entered *upon* and *namore* in the lexicon with stress on the last syllable, citing ten Brink on
+word accent (page not checked). Stress fit over the 25 Tales: 9,635 of 14,899 (0.6467) before, 9,909
+(0.6651) after; General Prologue 515 of 752 (0.6848) before, 533 (0.7088) after. Codex's review of #243 found that a bare `bi` prefix also moved the stress of *bisy*, *bisinesse*, *Bible*, *bishop* and *biden*; `bi-` is now a prefix only before the stems in `phonology.PREFIXED_BI`.
 
 On 2026-12-09 the full-tale loader gained a duplicate-couplet check: the committed tales load
 unchanged, and a copy of one tale under a new id is refused. No verse changed. Ran

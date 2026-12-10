@@ -240,6 +240,13 @@ DEFAULT_LEXICON: Lexicon = {
     # "murye", "murie" and "porphurie" (A.1385, E.1733, G.774), which keep the -ie a syllable.
     # French loans with final stress, or clusters the rules would misread.
     "aprille": LexEntry(ipa="a.ˈprɪl.lə", core=2, final_e=True),
+    # Stress pass (#238): upon and namore take the beat on their last syllable (up-ON, na-MORE),
+    # where the rules read the u of upon as French u and stressed the first syllable. Source: ten
+    # Brink, The Language and Metre of Chaucer, on word accent (page not checked against the
+    # printed volume). Measured over the 25 Tales texts, the entries (with bi- as a prefix) raise
+    # the stress fit from 9628 to 9876 of 14881 aligned lines.
+    "upon": LexEntry(ipa="ʊ.ˈpɔn", core=2, final_e=False),
+    "namore": LexEntry(ipa="na.ˈmɔː.rə", core=2, final_e=True),
     "vertu": LexEntry(ipa="vɛr.ˈtyː", core=2, final_e=False),
     "licour": LexEntry(ipa="lɪ.ˈkuːr", core=2, final_e=False),
     "engendred": LexEntry(ipa="ɛn.ˈdʒɛn.drəd", core=3, final_e=False),
@@ -416,6 +423,10 @@ DEFAULT_LEXICON: Lexicon = {
     "superstitious": LexEntry(ipa="sy.pər.ˈstɪ.tʃjʊs", core=4, final_e=False),
     "porcia": LexEntry(ipa="ˈpɔr.sjə", core=2, final_e=False),
     "chief": LexEntry(ipa="ˈtʃiːf", core=1, final_e=False),
+    # Not entered: "studie" as a syncope (core=1). The General Prologue triage lists it for
+    # GP.184, 303 and 438, and across all 27 texts it also fixes FranT.1124 and SumT.1819, but
+    # it breaks KnT.1530 ("In-to a studie he fil sodeynly"), which scans with the full two
+    # syllables (#239).
     # Man of Law's and Wife of Bath's lexicon pass (#219). Each entry below sets the syllable count
     # (``core`` and ``final_e``) of a form that Skeat prints in the Man of Law's Introduction,
     # Prologue, Tale or Epilogue or in the Wife of Bath's Prologue or Tale (Skeat vol. 4, Group B;

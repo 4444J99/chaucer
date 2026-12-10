@@ -37,7 +37,7 @@ def test_corpus_baseline_matches_the_committed_report():
     assert len(profile.lines) == 860
     assert sum(profile.syllables.values()) == 860
     # 430 couplets; the IPA rhyme test agrees on about nine in ten of Chaucer's own
-    assert round(profile.ipa_rhyme_agreement, 4) == 0.9047
+    assert round(profile.ipa_rhyme_agreement, 4) == 0.907
     assert frozenset({"sote", "rote"}) in profile.rhyme_pairs
 
 

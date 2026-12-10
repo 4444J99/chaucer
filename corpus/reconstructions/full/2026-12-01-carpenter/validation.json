@@ -2,7 +2,7 @@
   "check_reconstruction": {
     "counting": "portraits",
     "form": "heroic_couplet",
-    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 d40703cc14e5), 2026-12-01",
+    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 44e2b02b57da), 2026-12-01",
     "label": "machine reconstruction",
     "lines": [
       {
@@ -1578,12 +1578,12 @@
         "ref": "MR.88",
         "stress": {
           "aligned": true,
-          "allowance": "initial_inversion",
+          "allowance": "iambic",
           "conflicts": [],
-          "detail": "initial inversion with a feminine ending",
+          "detail": "iambic with a feminine ending",
           "feminine": true,
           "ok": true,
-          "pattern": "/x......./x",
+          "pattern": "x/......./x",
           "syllables": 11
         },
         "syllables": 11,
@@ -2393,11 +2393,11 @@
           "detail": "iambic",
           "feminine": false,
           "ok": true,
-          "pattern": "./x../x/x.",
+          "pattern": "./x..../x.",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "He maketh a ship upon drye lond,"
+        "text": "He maketh a ship on his drye lond,"
       },
       {
         "kind": "masculine",
@@ -3704,8 +3704,8 @@
       "allowances": {
         "broken_backed": 0,
         "headless": 0,
-        "iambic": 192,
-        "initial_inversion": 12
+        "iambic": 193,
+        "initial_inversion": 11
       },
       "feminine": 112,
       "fit": 204,
@@ -5214,7 +5214,7 @@
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 740,
+          "consistent_tokens": 741,
           "contrary_tokens": [],
           "no_corpus_evidence": [],
           "sounded_e_per_line": 0.8873,
@@ -5234,7 +5234,7 @@
         "cannot_show": "An unattested pair is not a bad rhyme: one prologue of 860 lines holds a small fraction of Chaucer's rhymes. The IPA comparison inherits the transcriber's limits (vowel quality from spelling, so open and close long e and o and the y / i spellings can disagree; no stress shift in Romance words such as bacheler), so it can reject good rhymes; corpus_baseline gives its agreement rate on the corpus couplets. The passage is assumed to be in couplets; other rhyme schemes are not detected.",
         "corpus_baseline": {
           "couplet_pairs": 5104,
-          "ipa_rhyme_agreement": 0.9129
+          "ipa_rhyme_agreement": 0.9166
         },
         "id": "rhyme",
         "measured": {
@@ -7400,8 +7400,8 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 1784,
-          "tokens": 1784,
+          "attested_tokens": 1785,
+          "tokens": 1785,
           "types": 455,
           "unattested_types": []
         },
@@ -7437,7 +7437,7 @@
             "11": 0.549
           },
           "total_variation_distance": 0.1516,
-          "words_per_line_mean": 8.7451
+          "words_per_line_mean": 8.75
         },
         "score": 0.8484,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
@@ -7449,14 +7449,14 @@
         "corpus_baseline": {
           "aligned": 14899,
           "allowances": {
-            "broken_backed": 29,
+            "broken_backed": 28,
             "headless": 71,
-            "iambic": 8863,
-            "initial_inversion": 672
+            "iambic": 9174,
+            "initial_inversion": 636
           },
-          "feminine": 5465,
-          "fit": 9635,
-          "fit_rate": 0.6467,
+          "feminine": 5625,
+          "fit": 9909,
+          "fit_rate": 0.6651,
           "lines": 17190
         },
         "id": "stress",
@@ -7465,8 +7465,8 @@
           "allowances": {
             "broken_backed": 0,
             "headless": 0,
-            "iambic": 192,
-            "initial_inversion": 12
+            "iambic": 193,
+            "initial_inversion": 11
           },
           "feminine": 112,
           "fit": 204,
@@ -8432,12 +8432,12 @@
             },
             {
               "aligned": true,
-              "allowance": "initial_inversion",
+              "allowance": "iambic",
               "conflicts": [],
-              "detail": "initial inversion with a feminine ending",
+              "detail": "iambic with a feminine ending",
               "feminine": true,
               "ok": true,
-              "pattern": "/x......./x",
+              "pattern": "x/......./x",
               "ref": "MR.88",
               "syllables": 11
             },
@@ -8932,7 +8932,7 @@
               "detail": "iambic",
               "feminine": false,
               "ok": true,
-              "pattern": "./x../x/x.",
+              "pattern": "./x..../x.",
               "ref": "MR.133",
               "syllables": 10
             },
@@ -9727,7 +9727,7 @@
     ],
     "passage": {
       "lines": 204,
-      "sha256": "f196f9bd93df6b5c400c247e44f46634c8b937a076a84e5322d544c46c36e54f"
+      "sha256": "7d3a0e039f969e31eb470c8fc6fc385a61637dd926704c1d4c8da28d8a199a79"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []
