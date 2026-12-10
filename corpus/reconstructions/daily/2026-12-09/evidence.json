@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "composition_sha256": "4dcd023300484c5337cbf4eb913bd64636ff7ca1462be5a12bfac9ce0b9d0c9c",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -177,8 +177,12 @@
       "scansion": {
         "final_e": [
           {
+            "status": "pronounced",
+            "word": "telle"
+          },
+          {
             "status": "line_end",
-            "word": "tyde"
+            "word": "wyde"
           }
         ],
         "kind": "feminine",
@@ -190,7 +194,7 @@
         "chaucer-gp-skeat:GP.529"
       ],
       "template": "prologue-any-validated",
-      "text": "The Plowman, and he spak to him that tyde:"
+      "text": "The Plowman, and bad him telle ful wyde."
     },
     {
       "beat": 2,
@@ -262,7 +266,7 @@
           },
           {
             "status": "line_end",
-            "word": "place"
+            "word": "space"
           }
         ],
         "kind": "feminine",
@@ -274,7 +278,7 @@
         "analogue:piers-plowman-b"
       ],
       "template": "hero-validated",
-      "text": "Half of my feeld to ere, and al this place,"
+      "text": "Half of my feeld to ere, and al this space,"
     },
     {
       "beat": 3,
@@ -341,7 +345,7 @@
         "analogue:piers-plowman-b"
       ],
       "template": "foe-validated",
-      "text": "And saugh ther folk ydel, and many mo,"
+      "text": "And saugh folk ydel, and Hunger also,"
     },
     {
       "beat": 5,
@@ -360,7 +364,7 @@
         "analogue:piers-plowman-b"
       ],
       "template": "helper-validated",
-      "text": "A knight cam to the feeld with al his might,"
+      "text": "A knight cam to the feeld, a worthy wight,"
     },
     {
       "beat": 5,
@@ -371,11 +375,11 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
+            "status": "elided_vowel",
             "word": "helpe"
           },
           {
-            "status": "elided_vowel",
+            "status": "pronounced",
             "word": "werke"
           }
         ],
@@ -388,7 +392,7 @@
         "analogue:piers-plowman-b"
       ],
       "template": "helper-validated",
-      "text": "\"I wol thee helpe to werke, as is right.\""
+      "text": "\"I wol thee helpe, and werke, with my might.\""
     },
     {
       "beat": 6,
@@ -397,22 +401,17 @@
       "label": "machine reconstruction",
       "ref": "MR.11",
       "scansion": {
-        "final_e": [
-          {
-            "status": "line_end",
-            "word": "sore"
-          }
-        ],
-        "kind": "feminine",
+        "final_e": [],
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:piers-plowman-b"
       ],
       "template": "trouble-validated",
-      "text": "Than cam greet Hunger on the lond ful sore,"
+      "text": "Than cam greet Hunger, and the breed was noon,"
     },
     {
       "beat": 6,
@@ -425,22 +424,18 @@
           {
             "status": "pronounced",
             "word": "whete"
-          },
-          {
-            "status": "line_end",
-            "word": "more"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:piers-plowman-b"
       ],
       "template": "trouble-validated",
-      "text": "And breed was noon, ne whete, ne no more."
+      "text": "Ne whete ne corn was left, ne nat oon."
     },
     {
       "beat": 7,
@@ -451,8 +446,12 @@
       "scansion": {
         "final_e": [
           {
-            "status": "line_end",
+            "status": "elided_vowel",
             "word": "swinke"
+          },
+          {
+            "status": "line_end",
+            "word": "thinke"
           }
         ],
         "kind": "feminine",
@@ -464,7 +463,7 @@
         "analogue:piers-plowman-b"
       ],
       "template": "turn-validated",
-      "text": "And Hunger droof the folk anon to swinke,"
+      "text": "And Hunger droof the folk to swinke and thinke,"
     },
     {
       "beat": 7,
@@ -516,19 +515,19 @@
           },
           {
             "status": "line_end",
-            "word": "sente"
+            "word": "wente"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:piers-plowman-b"
       ],
       "template": "reward-validated",
-      "text": "Than Trouthe herde of al this thing, and sente"
+      "text": "Than Trouthe herde of al this, and wente"
     },
     {
       "beat": 8,
@@ -540,7 +539,7 @@
         "final_e": [
           {
             "status": "line_end",
-            "word": "entente"
+            "word": "rente"
           }
         ],
         "kind": "feminine",
@@ -552,7 +551,7 @@
         "analogue:piers-plowman-b"
       ],
       "template": "reward-validated",
-      "text": "To Piers a pardoun, of good entente,"
+      "text": "To Piers with a pardoun and a rente,"
     },
     {
       "beat": 9,
@@ -595,7 +594,7 @@
         "analogue:piers-plowman-b"
       ],
       "template": "moral-validated",
-      "text": "Now, lordinges, this is al, as thinketh me:"
+      "text": "Now, lordinges, thus is it al, as seyth he:"
     },
     {
       "beat": 10,

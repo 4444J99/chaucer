@@ -2323,6 +2323,19 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-10 the daily-reconstruction rhyme score was raised (#240). The composer's drafts are
+scored against the General Prologue only (394 couplet pairs); 55 of the 66 couplet templates ended
+on a pair the General Prologue does not rhyme (*yore/store*, *day/say*, *lyf/stryf* and so on),
+so `rhyme` scored 0.09 to 0.30 while metre and stress scored 1.0. Each of those templates now ends
+on a General Prologue pair (*ale/tale*, *be/see*, *knight/wight*, *noon/oon*, ...); the sense of
+some couplets changed with it, and every line remains a labelled machine reconstruction with no
+verbatim corpus line. `rhyme` per slot, before then after: yeoman-knights-servant 0.0909 to 1.0,
+second-priest-with-prioress 0.25 to 1.0, third-priest-with-prioress 0.2222 to 1.0, haberdasher
+0.30 to 1.0, carpenter, weaver, dyer, tapestry-maker and plowman 0.20 to 1.0. An attested pair is
+not a good rhyme (the score measures attestation, not quality). `tests/test_compose.py` now fails
+on a couplet template whose end words are not a General Prologue pair; `chaucer regenerate`
+rebuilt the daily folders, the Plowman sample and the two docs pages.
+
 On 2026-12-10 the check of *studie* as a syncope candidate (#239) ran the one-syllable reading over
 every verse line of all 27 committed texts: it fixes GP.184, GP.303, GP.438, FranT.1124 and
 SumT.1819 and breaks KnT.1530 (*In-to a studie he fil sodeynly*), which passes without it. The

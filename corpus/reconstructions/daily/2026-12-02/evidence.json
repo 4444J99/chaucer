@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "composition_sha256": "4dcd023300484c5337cbf4eb913bd64636ff7ca1462be5a12bfac9ce0b9d0c9c",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -88,7 +88,7 @@
       "beat": 1,
       "fillers": {
         "teller": "preest",
-        "trait": "of the preestes three"
+        "trait": "a preest of three"
       },
       "function": "prologue",
       "label": "machine reconstruction",
@@ -96,30 +96,30 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "Hoste"
+            "status": "elided_h",
+            "word": "telle"
           },
           {
             "status": "line_end",
-            "word": "seye"
+            "word": "tale"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "chaucer-gp-skeat:GP.164"
       ],
-      "template": "prologue-3",
-      "text": "Our Hoste tho bad this preest for to seye;"
+      "template": "prologue-2",
+      "text": "This preest bigan for to telle his tale,"
     },
     {
       "beat": 1,
       "fillers": {
         "teller": "preest",
-        "trait": "of the preestes three"
+        "trait": "a preest of three"
       },
       "function": "prologue",
       "label": "machine reconstruction",
@@ -127,8 +127,12 @@
       "scansion": {
         "final_e": [
           {
+            "status": "elided_vowel",
+            "word": "draughte"
+          },
+          {
             "status": "line_end",
-            "word": "obeye"
+            "word": "ale"
           }
         ],
         "kind": "feminine",
@@ -139,8 +143,8 @@
       "sources": [
         "chaucer-gp-skeat:GP.164"
       ],
-      "template": "prologue-3",
-      "text": "And he, of the preestes three, gan obeye."
+      "template": "prologue-2",
+      "text": "A preest of three, and drank a draughte of ale."
     },
     {
       "beat": 2,
@@ -159,7 +163,11 @@
           },
           {
             "status": "pronounced",
-            "word": "olde"
+            "word": "ofte"
+          },
+          {
+            "status": "line_end",
+            "word": "sene"
           }
         ],
         "kind": "masculine",
@@ -171,7 +179,7 @@
         "analogue:handlyng-synne"
       ],
       "template": "opening-3",
-      "text": "In Saxoyne, as thise olde bokes seyn,"
+      "text": "In Saxoyne, as men han ofte sene,"
     },
     {
       "beat": 2,
@@ -186,7 +194,15 @@
         "final_e": [
           {
             "status": "elided_vowel",
+            "word": "dwelte"
+          },
+          {
+            "status": "elided_vowel",
             "word": "trewe"
+          },
+          {
+            "status": "line_end",
+            "word": "clene"
           }
         ],
         "kind": "masculine",
@@ -198,7 +214,7 @@
         "analogue:handlyng-synne"
       ],
       "template": "opening-3",
-      "text": "Ther lyved a parisshe preest, trewe and pleyn."
+      "text": "Ther dwelte a parisshe preest, trewe and clene."
     },
     {
       "beat": 3,
@@ -289,12 +305,72 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "thoghte"
+            "status": "elided_h",
+            "word": "dide"
           },
           {
             "status": "line_end",
-            "word": "damage"
+            "word": "usage"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "foe-2",
+      "text": "And dide him harm after his usage."
+    },
+    {
+      "beat": 5,
+      "fillers": {},
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.9",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "untrewe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "speech-3",
+      "text": "\"If thou be sad,\" quod he, \"ne untrewe,"
+    },
+    {
+      "beat": 5,
+      "fillers": {},
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.10",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "sorwe"
+          },
+          {
+            "status": "pronounced",
+            "word": "come"
+          },
+          {
+            "status": "pronounced",
+            "word": "blisse"
+          },
+          {
+            "status": "line_end",
+            "word": "newe"
           }
         ],
         "kind": "feminine",
@@ -305,63 +381,14 @@
       "sources": [
         "analogue:handlyng-synne"
       ],
-      "template": "foe-2",
-      "text": "And thoghte to doon him harm and damage."
-    },
-    {
-      "beat": 5,
-      "fillers": {
-        "virtue": "meke"
-      },
-      "function": "speech",
-      "label": "machine reconstruction",
-      "ref": "MR.9",
-      "scansion": {
-        "final_e": [
-          {
-            "status": "pronounced",
-            "word": "meke"
-          },
-          {
-            "status": "pronounced",
-            "word": "drede"
-          }
-        ],
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
-        "syllables": 10
-      },
-      "sources": [
-        "analogue:handlyng-synne"
-      ],
-      "template": "speech-1",
-      "text": "\"Be meke,\" quod he, \"and drede thee noght;"
-    },
-    {
-      "beat": 5,
-      "fillers": {
-        "virtue": "meke"
-      },
-      "function": "speech",
-      "label": "machine reconstruction",
-      "ref": "MR.10",
-      "scansion": {
-        "final_e": [],
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
-        "syllables": 10
-      },
-      "sources": [
-        "analogue:handlyng-synne"
-      ],
-      "template": "speech-1",
-      "text": "God quyteth him that trewely hath wroght.\""
+      "template": "speech-3",
+      "text": "After thy sorwe come blisse newe.\""
     },
     {
       "beat": 6,
-      "fillers": {},
+      "fillers": {
+        "foe": "a careller"
+      },
       "function": "turn",
       "label": "machine reconstruction",
       "ref": "MR.11",
@@ -369,11 +396,15 @@
         "final_e": [
           {
             "status": "pronounced",
-            "word": "Fortune"
+            "word": "atte"
           },
           {
-            "status": "line_end",
-            "word": "whele"
+            "status": "elided_vowel",
+            "word": "laste"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "grace"
           }
         ],
         "kind": "masculine",
@@ -384,20 +415,26 @@
       "sources": [
         "analogue:handlyng-synne"
       ],
-      "template": "turn-2",
-      "text": "But Fortune tho turned hir whele,"
+      "template": "turn-1",
+      "text": "But atte laste, as God of grace it were,"
     },
     {
       "beat": 6,
-      "fillers": {},
+      "fillers": {
+        "foe": "a careller"
+      },
       "function": "turn",
       "label": "machine reconstruction",
       "ref": "MR.12",
       "scansion": {
         "final_e": [
           {
+            "status": "elided_vowel",
+            "word": "fledde"
+          },
+          {
             "status": "line_end",
-            "word": "wele"
+            "word": "gere"
           }
         ],
         "kind": "feminine",
@@ -408,8 +445,8 @@
       "sources": [
         "analogue:handlyng-synne"
       ],
-      "template": "turn-2",
-      "text": "And chaunged for him al his wo to wele."
+      "template": "turn-1",
+      "text": "A careller fledde awey with his gere."
     },
     {
       "beat": 7,
@@ -456,20 +493,24 @@
             "word": "trewe"
           },
           {
+            "status": "elided_vowel",
+            "word": "helpe"
+          },
+          {
             "status": "line_end",
-            "word": "dede"
+            "word": "nede"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:handlyng-synne"
       ],
       "template": "moral-2",
-      "text": "Beth trewe alwey in word and eek in dede."
+      "text": "Beth trewe ay, and God wol helpe at nede."
     },
     {
       "beat": 8,

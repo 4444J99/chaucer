@@ -14,11 +14,11 @@ Passage validation against the reference corpus (each criterion on its own; no c
 | Criterion | Score |
 |-----------|-------|
 | `metre` | 1.0000 |
-| `final_e` | 0.9697 |
-| `rhyme` | 0.2222 |
-| `vocabulary` | 0.8592 |
+| `final_e` | 0.9750 |
+| `rhyme` | 1.0000 |
+| `vocabulary` | 0.8767 |
 | `line_length` | 0.8674 |
-| `stress` | 0.5000 |
+| `stress` | 0.4444 |
 
 Verbatim corpus lines: 0.
 

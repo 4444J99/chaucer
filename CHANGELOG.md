@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- The composer's couplet templates end on rhyme pairs the General Prologue attests (#240), so the daily drafts' `rhyme` score rises from 0.09-0.30 to 1.0 per slot; the daily folders, the Plowman sample, the scoreboard and the status page are regenerated.
 - *studie* is not entered as a syncope (#239): the one-syllable reading fixes five lines (GP.184, 303, 438, FranT.1124, SumT.1819) but breaks KnT.1530; the finding is recorded in the lexicon and pinned by a test.
 - The stress pass (#238) reads *bi-* as an unstressed prefix (*bigan*, *biforn*) and stresses *upon* and *namore* on the last syllable: the stress fit over the 25 Tales rises from 9,635 to 9,909 of 14,899 aligned lines (0.6467 to 0.6651), the General Prologue's from 515 to 533 of 752 (0.6848 to 0.7088); *bi-* is a prefix only before a listed verbal stem, so *bisy*, *bishop* and *Bible* keep initial stress.
 - Full-tale data is rejected when a couplet appears twice, within one tale or between two (case and punctuation ignored). Every check passed on a draft that copied the Second Priest's 200 lines under the Third Priest (#229); now loading it fails.

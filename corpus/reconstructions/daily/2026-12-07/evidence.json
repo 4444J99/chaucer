@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "composition_sha256": "4dcd023300484c5337cbf4eb913bd64636ff7ca1462be5a12bfac9ce0b9d0c9c",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -231,19 +231,23 @@
         "final_e": [
           {
             "status": "pronounced",
-            "word": "olde"
+            "word": "ofte"
+          },
+          {
+            "status": "line_end",
+            "word": "sene"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "opening-3",
-      "text": "In a citee, as olde bokes seyn,"
+      "text": "In a citee, as men han ofte sene,"
     },
     {
       "beat": 2,
@@ -267,23 +271,27 @@
           {
             "status": "elided_vowel",
             "word": "trewe"
+          },
+          {
+            "status": "line_end",
+            "word": "clene"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "opening-3",
-      "text": "Ther dwelte a burgeys sone, trewe and pleyn."
+      "text": "Ther dwelte a burgeys sone, trewe and clene."
     },
     {
       "beat": 3,
       "fillers": {
-        "deed": "spende his good",
+        "deed": "pleye at the dees",
         "virtue": "trewe"
       },
       "function": "hero",
@@ -305,12 +313,12 @@
         "analogue:beryn"
       ],
       "template": "hero-1",
-      "text": "This man was trewe and good in al his lyf;"
+      "text": "This man was ever trewe, and gentil and wys,"
     },
     {
       "beat": 3,
       "fillers": {
-        "deed": "spende his good",
+        "deed": "pleye at the dees",
         "virtue": "trewe"
       },
       "function": "hero",
@@ -319,12 +327,12 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "koude"
+            "status": "elided_vowel",
+            "word": "pleye"
           },
           {
-            "status": "elided_h",
-            "word": "spende"
+            "status": "pronounced",
+            "word": "hadde"
           }
         ],
         "kind": "masculine",
@@ -336,7 +344,7 @@
         "analogue:beryn"
       ],
       "template": "hero-1",
-      "text": "He koude spende his good withouten stryf."
+      "text": "He can pleye at the dees, hadde the prys."
     },
     {
       "beat": 4,
@@ -347,12 +355,7 @@
       "label": "machine reconstruction",
       "ref": "MR.7",
       "scansion": {
-        "final_e": [
-          {
-            "status": "line_end",
-            "word": "sore"
-          }
-        ],
+        "final_e": [],
         "kind": "masculine",
         "ok": true,
         "reasons": [],
@@ -362,7 +365,7 @@
         "analogue:beryn"
       ],
       "template": "trouble-2",
-      "text": "Allas! greet los on him fil so sore,"
+      "text": "Allas! greet los on him fil so also,"
     },
     {
       "beat": 4,
@@ -377,22 +380,18 @@
           {
             "status": "elided_h",
             "word": "lafte"
-          },
-          {
-            "status": "line_end",
-            "word": "namore"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "trouble-2",
-      "text": "That of his good ther lafte him nat namore."
+      "text": "That of his good ther lafte him nat namo."
     },
     {
       "beat": 5,
@@ -403,22 +402,17 @@
       "label": "machine reconstruction",
       "ref": "MR.9",
       "scansion": {
-        "final_e": [
-          {
-            "status": "line_end",
-            "word": "gyle"
-          }
-        ],
-        "kind": "feminine",
+        "final_e": [],
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "foe-3",
-      "text": "But a sotil burgeys, that ful of gyle,"
+      "text": "But a sotil burgeys, a cruel man,"
     },
     {
       "beat": 5,
@@ -433,22 +427,18 @@
           {
             "status": "elided_h",
             "word": "waite"
-          },
-          {
-            "status": "line_end",
-            "word": "wyle"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "foe-3",
-      "text": "Gan for to waite him with many a wyle."
+      "text": "Gan for to waite him harm, whan he bigan."
     },
     {
       "beat": 6,
@@ -516,7 +506,7 @@
           },
           {
             "status": "line_end",
-            "word": "whele"
+            "word": "weye"
           }
         ],
         "kind": "masculine",
@@ -528,7 +518,7 @@
         "analogue:beryn"
       ],
       "template": "turn-2",
-      "text": "But Fortune tho turned hir whele,"
+      "text": "But Fortune tho chaunged his weye,"
     },
     {
       "beat": 7,
@@ -539,8 +529,12 @@
       "scansion": {
         "final_e": [
           {
+            "status": "pronounced",
+            "word": "sorwe"
+          },
+          {
             "status": "line_end",
-            "word": "wele"
+            "word": "pleye"
           }
         ],
         "kind": "feminine",
@@ -552,7 +546,7 @@
         "analogue:beryn"
       ],
       "template": "turn-2",
-      "text": "And chaunged for him al his wo to wele."
+      "text": "And al his sorwe turned in a pleye."
     },
     {
       "beat": 8,
@@ -599,33 +593,25 @@
             "word": "trewe"
           },
           {
-            "status": "pronounced",
-            "word": "have"
-          },
-          {
-            "status": "pronounced",
-            "word": "withoute"
-          },
-          {
             "status": "line_end",
-            "word": "drede"
+            "word": "spede"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "reward-3",
-      "text": "As trewe men have, withoute drede."
+      "text": "As God to trewe men wel dooth spede."
     },
     {
       "beat": 9,
       "fillers": {
-        "virtue": "wys"
+        "virtue": "trewe"
       },
       "function": "moral",
       "label": "machine reconstruction",
@@ -651,7 +637,7 @@
     {
       "beat": 9,
       "fillers": {
-        "virtue": "wys"
+        "virtue": "trewe"
       },
       "function": "moral",
       "label": "machine reconstruction",
@@ -659,7 +645,15 @@
       "scansion": {
         "final_e": [
           {
+            "status": "pronounced",
+            "word": "trewe"
+          },
+          {
             "status": "elided_vowel",
+            "word": "moste"
+          },
+          {
+            "status": "pronounced",
             "word": "evere"
           }
         ],
@@ -672,7 +666,7 @@
         "analogue:beryn"
       ],
       "template": "moral-1",
-      "text": "That wys folk ben evere in Goddes gree."
+      "text": "That trewe folk moste evere wel be."
     },
     {
       "beat": 10,
@@ -682,10 +676,6 @@
       "ref": "MR.19",
       "scansion": {
         "final_e": [
-          {
-            "status": "elided_vowel",
-            "word": "have"
-          },
           {
             "status": "elided_vowel",
             "word": "tale"
@@ -700,7 +690,7 @@
         "chaucer-gp-skeat:GP.361-GP.378"
       ],
       "template": "close-2",
-      "text": "Now have I told my tale, and I am do;"
+      "text": "My tale is doon, and I seyd it also;"
     },
     {
       "beat": 10,

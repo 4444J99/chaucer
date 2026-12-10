@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "composition_sha256": "4dcd023300484c5337cbf4eb913bd64636ff7ca1462be5a12bfac9ce0b9d0c9c",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -232,22 +232,18 @@
           {
             "status": "elided_vowel",
             "word": "dwelte"
-          },
-          {
-            "status": "line_end",
-            "word": "yore"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "opening-1",
-      "text": "In Rome dwelte a yong marchant of yore,"
+      "text": "In Rome dwelte a yong marchant in lond,"
     },
     {
       "beat": 2,
@@ -261,24 +257,20 @@
       "scansion": {
         "final_e": [
           {
-            "status": "elided_vowel",
+            "status": "pronounced",
             "word": "hadde"
-          },
-          {
-            "status": "line_end",
-            "word": "store"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "opening-1",
-      "text": "That hadde of worldly good but litel store."
+      "text": "That hadde but litel good in his hond."
     },
     {
       "beat": 3,
@@ -331,7 +323,7 @@
         "analogue:beryn"
       ],
       "template": "hero-2",
-      "text": "And war was he, sothly as I yow say."
+      "text": "And war he was, ful sothly ay alway."
     },
     {
       "beat": 4,
@@ -346,6 +338,10 @@
           {
             "status": "elided_vowel",
             "word": "folye"
+          },
+          {
+            "status": "pronounced",
+            "word": "sholde"
           }
         ],
         "kind": "masculine",
@@ -357,7 +353,7 @@
         "analogue:beryn"
       ],
       "template": "trouble-3",
-      "text": "Than cam his folye into that contree,"
+      "text": "Than cam his folye, as God sholde be,"
     },
     {
       "beat": 4,
@@ -392,7 +388,7 @@
         "final_e": [
           {
             "status": "line_end",
-            "word": "mette"
+            "word": "wente"
           }
         ],
         "kind": "feminine",
@@ -404,7 +400,7 @@
         "analogue:beryn"
       ],
       "template": "foe-1",
-      "text": "And on a day a fals burgeys him mette,"
+      "text": "On a day a fals burgeys to him wente,"
     },
     {
       "beat": 5,
@@ -417,28 +413,28 @@
       "scansion": {
         "final_e": [
           {
-            "status": "elided_h",
-            "word": "herte"
+            "status": "pronounced",
+            "word": "gyle"
           },
           {
-            "status": "pronounced",
-            "word": "hadde"
+            "status": "elided_h",
+            "word": "sone"
           },
           {
             "status": "line_end",
-            "word": "sette"
+            "word": "hente"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "foe-1",
-      "text": "That on his harm his herte hadde sette."
+      "text": "Whom with his fals gyle ful sone he hente."
     },
     {
       "beat": 6,
@@ -494,7 +490,9 @@
     },
     {
       "beat": 7,
-      "fillers": {},
+      "fillers": {
+        "foe": "a fals burgeys"
+      },
       "function": "turn",
       "label": "machine reconstruction",
       "ref": "MR.13",
@@ -502,11 +500,15 @@
         "final_e": [
           {
             "status": "pronounced",
-            "word": "Fortune"
+            "word": "atte"
           },
           {
-            "status": "line_end",
-            "word": "whele"
+            "status": "elided_vowel",
+            "word": "laste"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "grace"
           }
         ],
         "kind": "masculine",
@@ -517,20 +519,26 @@
       "sources": [
         "analogue:beryn"
       ],
-      "template": "turn-2",
-      "text": "But Fortune tho turned hir whele,"
+      "template": "turn-1",
+      "text": "But atte laste, as God of grace it were,"
     },
     {
       "beat": 7,
-      "fillers": {},
+      "fillers": {
+        "foe": "a fals burgeys"
+      },
       "function": "turn",
       "label": "machine reconstruction",
       "ref": "MR.14",
       "scansion": {
         "final_e": [
           {
+            "status": "elided_vowel",
+            "word": "fledde"
+          },
+          {
             "status": "line_end",
-            "word": "wele"
+            "word": "gere"
           }
         ],
         "kind": "feminine",
@@ -541,8 +549,8 @@
       "sources": [
         "analogue:beryn"
       ],
-      "template": "turn-2",
-      "text": "And chaunged for him al his wo to wele."
+      "template": "turn-1",
+      "text": "A fals burgeys fledde awey with his gere."
     },
     {
       "beat": 8,
@@ -585,12 +593,12 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
+            "status": "elided_vowel",
             "word": "joye"
           },
           {
             "status": "line_end",
-            "word": "evermore"
+            "word": "swore"
           }
         ],
         "kind": "feminine",
@@ -602,7 +610,7 @@
         "analogue:beryn"
       ],
       "template": "reward-1",
-      "text": "Lyved he in joye for evermore."
+      "text": "And lyved he in joye, as God hath swore."
     },
     {
       "beat": 9,
@@ -649,20 +657,24 @@
             "word": "trewe"
           },
           {
+            "status": "elided_vowel",
+            "word": "helpe"
+          },
+          {
             "status": "line_end",
-            "word": "dede"
+            "word": "nede"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:beryn"
       ],
       "template": "moral-2",
-      "text": "Beth trewe alwey in word and eek in dede."
+      "text": "Beth trewe ay, and God wol helpe at nede."
     },
     {
       "beat": 10,
