@@ -288,7 +288,7 @@
       ]
     },
     "irregular": {
-      "count": 10,
+      "count": 9,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -296,7 +296,6 @@
         "MerT.1639",
         "MerT.1652",
         "MerT.1783",
-        "MerT.1784",
         "MerT.1966",
         "MerT.2099",
         "MerT.2294",
@@ -305,7 +304,7 @@
       ]
     },
     "lexicon": {
-      "count": 54,
+      "count": 55,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -334,6 +333,7 @@
         "MerT.1730",
         "MerT.1732",
         "MerT.1771",
+        "MerT.1784",
         "MerT.1789",
         "MerT.1848",
         "MerT.1867",
@@ -8127,13 +8127,34 @@
     },
     {
       "cause": {
-        "alternatives": [],
-        "cause": "irregular",
+        "alternatives": [
+          "final_e",
+          "elision"
+        ],
+        "cause": "lexicon",
         "evidence": [
-          "13 syllables; no set of up to 3 single-syllable repairs scans"
+          "'famulier': the rules split a vowel sequence into two syllables",
+          "leave the final -e of 'servyce' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'famulier': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "famulier",
+            "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'servyce' unsounded",
+            "kind": "unsound_final_e",
+            "word": "servyce",
+            "word_index": 5
+          }
+        ]
       },
       "kind": null,
       "ok": false,

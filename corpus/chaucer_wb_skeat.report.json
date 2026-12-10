@@ -109,7 +109,7 @@
       ]
     },
     "final_e": {
-      "count": 207,
+      "count": 206,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -261,7 +261,6 @@
         "WBT.898",
         "WBT.899",
         "WBT.904",
-        "WBT.906",
         "WBT.910",
         "WBT.925",
         "WBT.926",
@@ -13573,29 +13572,9 @@
       "text": "What thing is it that wommen most desyren?"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'nekke' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'nekke' unsounded",
-            "kind": "unsound_final_e",
-            "word": "nekke",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.906",
       "syllables": 11,
       "text": "Be war, and keep thy nekke-boon from yren."
@@ -18775,13 +18754,13 @@
       "total": 856
     },
     {
-      "failed": 116,
+      "failed": 115,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.7157,
-      "passed": 292,
+      "pass_rate": 0.7181,
+      "passed": 293,
       "total": 408
     }
   ],
@@ -18791,13 +18770,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 378,
-    "failed_excluding_recognised": 376,
-    "pass_rate": 0.7009,
-    "passed": 886,
+    "failed": 377,
+    "failed_excluding_recognised": 375,
+    "pass_rate": 0.7017,
+    "passed": 887,
     "recognised": 2,
     "total": 1264,
-    "valid": 888,
-    "valid_rate": 0.7025
+    "valid": 889,
+    "valid_rate": 0.7033
   }
 }

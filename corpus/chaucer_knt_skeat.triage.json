@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 500,
-    "passed": 1750,
+    "failed": 497,
+    "passed": 1753,
     "total": 2250
   },
   "candidates": [
@@ -229,6 +229,21 @@
       "word": "bataille"
     },
     {
+      "broken": 2,
+      "fixed": 6,
+      "fixed_refs": [
+        "KnT.1750",
+        "KnT.2105",
+        "KnT.2183",
+        "KnT.2411",
+        "KnT.2779"
+      ],
+      "gain": 4,
+      "in_failing_lines": 6,
+      "variant": "syncope",
+      "word": "companye"
+    },
+    {
       "broken": 1,
       "fixed": 5,
       "fixed_refs": [
@@ -272,21 +287,6 @@
       "in_failing_lines": 7,
       "variant": "syncope",
       "word": "felawe"
-    },
-    {
-      "broken": 2,
-      "fixed": 5,
-      "fixed_refs": [
-        "KnT.1750",
-        "KnT.2105",
-        "KnT.2183",
-        "KnT.2411",
-        "KnT.2779"
-      ],
-      "gain": 3,
-      "in_failing_lines": 6,
-      "variant": "syncope",
-      "word": "companye"
     },
     {
       "broken": 1,
@@ -565,7 +565,7 @@
       "word": "certes"
     }
   ],
-  "candidates_considered": 997,
+  "candidates_considered": 990,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_knt_skeat.txt"

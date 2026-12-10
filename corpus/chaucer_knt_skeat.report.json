@@ -10,7 +10,7 @@
       ]
     },
     "elision": {
-      "count": 176,
+      "count": 174,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -143,7 +143,6 @@
         "KnT.2479",
         "KnT.2494",
         "KnT.2504",
-        "KnT.2505",
         "KnT.2507",
         "KnT.2508",
         "KnT.2509",
@@ -152,7 +151,6 @@
         "KnT.2554",
         "KnT.2592",
         "KnT.2599",
-        "KnT.2602",
         "KnT.2605",
         "KnT.2611",
         "KnT.2617",
@@ -193,7 +191,7 @@
       ]
     },
     "final_e": {
-      "count": 209,
+      "count": 208,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -296,7 +294,6 @@
         "KnT.1972",
         "KnT.1980",
         "KnT.2011",
-        "KnT.2018",
         "KnT.2019",
         "KnT.2020",
         "KnT.2027",
@@ -15370,31 +15367,9 @@
       "text": "Yet saugh I brent the shippes hoppesteres;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'hunte' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'hunte' unsounded",
-            "kind": "unsound_final_e",
-            "word": "hunte",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2018",
       "syllables": 11,
       "text": "The hunte strangled with the wilde beres:"
@@ -21628,29 +21603,9 @@
       "text": "Gigginge of sheeldes, with layneres lacinge;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'weren'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'weren'",
-            "kind": "syncope",
-            "word": "weren",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2505",
       "syllables": 11,
       "text": "Ther as need is, they weren no-thing ydel;"
@@ -23026,29 +22981,9 @@
       "text": "Ther is namore to seyn, but west and est"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'sadly' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'sadly' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "sadly",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2602",
       "syllables": 11,
       "text": "In goon the speres ful sadly in arest;"
@@ -29090,8 +29025,7 @@
         ],
         "cause": "elision",
         "evidence": [
-          "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-          "leave the final -e of 'faire' unsounded"
+          "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
         ],
         "recognised": false,
         "repairs": [
@@ -29102,14 +29036,6 @@
             "kind": "glide",
             "word": "companye",
             "word_index": 6
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'faire' unsounded",
-            "kind": "unsound_final_e",
-            "word": "faire",
-            "word_index": 5
           }
         ]
       },
@@ -29125,13 +29051,13 @@
   ],
   "parts": [
     {
-      "failed": 500,
+      "failed": 497,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7778,
-      "passed": 1750,
+      "pass_rate": 0.7791,
+      "passed": 1753,
       "total": 2250
     }
   ],
@@ -29141,13 +29067,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 500,
-    "failed_excluding_recognised": 495,
-    "pass_rate": 0.7778,
-    "passed": 1750,
+    "failed": 497,
+    "failed_excluding_recognised": 492,
+    "pass_rate": 0.7791,
+    "passed": 1753,
     "recognised": 5,
     "total": 2250,
-    "valid": 1755,
-    "valid_rate": 0.78
+    "valid": 1758,
+    "valid_rate": 0.7813
   }
 }

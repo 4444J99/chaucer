@@ -81,7 +81,7 @@
       ]
     },
     "final_e": {
-      "count": 68,
+      "count": 69,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -142,6 +142,7 @@
         "GP.684",
         "GP.687",
         "GP.703",
+        "GP.706",
         "GP.719",
         "GP.742",
         "GP.751",
@@ -165,14 +166,13 @@
       ]
     },
     "irregular": {
-      "count": 5,
+      "count": 4,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "GP.281",
         "GP.430",
         "GP.662",
-        "GP.706",
         "GP.829"
       ]
     },
@@ -9075,12 +9075,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'made' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'made' unsounded",
+            "kind": "unsound_final_e",
+            "word": "made",
+            "word_index": 1
+          }
+        ]
       },
       "kind": null,
       "ok": false,

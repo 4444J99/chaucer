@@ -104,15 +104,15 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <h1>Scansion report: chaucer_pars_skeat.txt</h1>
 <p class="meta">sha256 1192011e51948075a185f9bca6805550d220f1b4deeea425ae830d2a63a3feb3</p>
 <div class="stats">
-<div class="stat"><b>82.43%</b><span>61 of 74 lines pass</span></div>
+<div class="stat"><b>83.78%</b><span>62 of 74 lines pass</span></div>
 <div class="stat"><b>25</b><span>masculine (10)</span></div>
-<div class="stat"><b>36</b><span>feminine (11)</span></div>
-<div class="stat"><b>13</b><span>fail</span></div>
+<div class="stat"><b>37</b><span>feminine (11)</span></div>
+<div class="stat"><b>12</b><span>fail</span></div>
 <div class="stat"><b>0</b><span>of them headless or broken-backed (valid)</span></div>
 </div>
-<div class="meter"><i style="width:82.43%"></i></div>
+<div class="meter"><i style="width:83.78%"></i></div>
 <div class="parts"><h2>Prose, not scanned</h2><div class="scroll"><table><thead><tr><th>Part</th><th>Lines</th><th>Size</th><th>Why it is left out</th></tr></thead><tbody><tr><td>ParsT</td><td>ParsT.75–ParsT.1080</td><td>1006 lines, 29938 words</td><td>prose, not verse: excluded from verse scansion (the validator tests metrical lines, and a prose line has no metre to test)</td></tr><tr><td>Ret</td><td>Ret.1081–Ret.1092</td><td>12 lines, 343 words</td><td>prose, not verse: excluded from verse scansion (the validator tests metrical lines, and a prose line has no metre to test)</td></tr></tbody></table></div></div>
-<div class="causes"><h2>Why the 13 failing lines fail</h2><div class="scroll"><table><thead><tr><th>Cause</th><th>Lines</th><th>Counted as</th><th>What it means</th></tr></thead><tbody><tr><td>final e</td><td>6</td><td>failure</td><td>a final -e decision (a counted -e unsounded, or an -e elided before h sounded)<details><summary>6 lines</summary>ParsP.2, ParsP.18, ParsP.24, ParsP.25, ParsP.53, ParsP.54</details></td></tr><tr><td>elision</td><td>3</td><td>failure</td><td>an elision or syncope not applied by the validator<details><summary>3 lines</summary>ParsP.6, ParsP.21, ParsP.26</details></td></tr><tr><td>lexicon</td><td>3</td><td>failure</td><td>a word missing from the lexicon (rule-split vowel sequence or proper name)<details><summary>3 lines</summary>ParsP.39, ParsP.50, ParsP.51</details></td></tr><tr><td>headless</td><td>0</td><td>valid (not a failure)</td><td>headless line: first unstressed syllable missing (valid)</td></tr><tr><td>broken backed</td><td>0</td><td>valid (not a failure)</td><td>broken-backed line: unstressed syllable missing at the caesura (valid)</td></tr><tr><td>variant</td><td>0</td><td>failure</td><td>a likely scribal or editorial variant</td></tr><tr><td>irregular</td><td>1</td><td>failure</td><td>genuinely irregular: no small set of changes makes it scan<details><summary>1 lines</summary>ParsP.1</details></td></tr></tbody></table></div></div>
+<div class="causes"><h2>Why the 12 failing lines fail</h2><div class="scroll"><table><thead><tr><th>Cause</th><th>Lines</th><th>Counted as</th><th>What it means</th></tr></thead><tbody><tr><td>final e</td><td>6</td><td>failure</td><td>a final -e decision (a counted -e unsounded, or an -e elided before h sounded)<details><summary>6 lines</summary>ParsP.2, ParsP.18, ParsP.24, ParsP.25, ParsP.53, ParsP.54</details></td></tr><tr><td>elision</td><td>3</td><td>failure</td><td>an elision or syncope not applied by the validator<details><summary>3 lines</summary>ParsP.6, ParsP.21, ParsP.26</details></td></tr><tr><td>lexicon</td><td>3</td><td>failure</td><td>a word missing from the lexicon (rule-split vowel sequence or proper name)<details><summary>3 lines</summary>ParsP.39, ParsP.50, ParsP.51</details></td></tr><tr><td>headless</td><td>0</td><td>valid (not a failure)</td><td>headless line: first unstressed syllable missing (valid)</td></tr><tr><td>broken backed</td><td>0</td><td>valid (not a failure)</td><td>broken-backed line: unstressed syllable missing at the caesura (valid)</td></tr><tr><td>variant</td><td>0</td><td>failure</td><td>a likely scribal or editorial variant</td></tr><tr><td>irregular</td><td>0</td><td>failure</td><td>genuinely irregular: no small set of changes makes it scan</td></tr></tbody></table></div></div>
 <div class="hist"><h2>Syllables per line</h2>
 <div class="hrow good"><span class="n">10</span><span class="bar" style="width:61.0%"></span><span class="c">25</span></div>
 <div class="hrow good"><span class="n">11</span><span class="bar" style="width:100.0%"></span><span class="c">41</span></div>
@@ -123,12 +123,10 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--accent); }
 <input class="filters-radio" type="radio" name="f" id="f-fail">
 <div class="filters"><label for="f-all">all</label><label for="f-pass">pass or valid</label><label for="f-fail">fail</label></div>
 <div class="lines">
-<div class="line fail">
+<div class="line pass">
 <span class="ref">ParsP.1</span>
-<span class="badge">FAIL · 11</span>
+<span class="badge">ok feminine · 11</span>
 <span class="text">By that the mauncipl<span class="e-elided" title="final -e elided before weak h">e</span> hadd<span class="e-elided" title="final -e elided before weak h">e</span> his tal<span class="e-elided" title="final -e elided before a vowel">e</span> al ended,</span>
-<span class="reason">11 syllables but the last word has no unstressed schwa ending</span>
-<span class="cause">cause: <b>irregular</b> · 11 syllables; no set of up to 3 single-syllable repairs scans</span>
 </div>
 <div class="line fail">
 <span class="ref">ParsP.2</span>

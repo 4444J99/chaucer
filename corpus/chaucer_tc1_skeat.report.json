@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 47,
+      "count": 44,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -42,7 +42,6 @@
         "TC1.678",
         "TC1.729",
         "TC1.739",
-        "TC1.741",
         "TC1.780",
         "TC1.810",
         "TC1.838",
@@ -51,12 +50,10 @@
         "TC1.884",
         "TC1.885",
         "TC1.893",
-        "TC1.913",
         "TC1.928",
         "TC1.941",
         "TC1.947",
         "TC1.952",
-        "TC1.955",
         "TC1.958",
         "TC1.963",
         "TC1.1005"
@@ -169,7 +166,7 @@
       "refs": []
     },
     "irregular": {
-      "count": 20,
+      "count": 19,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -182,7 +179,6 @@
         "TC1.607",
         "TC1.621",
         "TC1.634",
-        "TC1.644",
         "TC1.657",
         "TC1.689",
         "TC1.773",
@@ -9601,21 +9597,10 @@
       "text": "Ech set by other, more for other semeth;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "TC1.644",
       "stanza": 92,
       "stanza_line": 7,
@@ -10991,30 +10976,10 @@
       "text": "For it is seyd, 'man maketh ofte a yerde"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'maker'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'maker'",
-            "kind": "syncope",
-            "word": "maker",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "TC1.741",
       "stanza": 106,
       "stanza_line": 6,
@@ -13613,30 +13578,10 @@
       "text": "And seyd, that loves servants everichone"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'nycetee'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'nycetee'",
-            "kind": "syncope",
-            "word": "nycetee",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "TC1.913",
       "stanza": 131,
       "stanza_line": 3,
@@ -14329,30 +14274,10 @@
       "text": "And, for the beste, ay suffre to the tyde,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'elles'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'elles'",
-            "kind": "syncope",
-            "word": "elles",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "TC1.955",
       "stanza": 137,
       "stanza_line": 3,
@@ -16182,13 +16107,13 @@
   ],
   "parts": [
     {
-      "failed": 188,
+      "failed": 184,
       "first": "TC1.1",
       "form": "rhyme_royal",
       "last": "TC1.1092",
       "part": "TC1",
-      "pass_rate": 0.8278,
-      "passed": 904,
+      "pass_rate": 0.8315,
+      "passed": 908,
       "stanzas": 156,
       "stanzas_all_pass": 43,
       "total": 1092
@@ -16200,13 +16125,13 @@
     "sha256": "643a0e96abb6a5d6578a2863570edb1e5a5eb3a7c4cfdf5aa7478f5832b15fa4"
   },
   "summary": {
-    "failed": 188,
-    "failed_excluding_recognised": 187,
-    "pass_rate": 0.8278,
-    "passed": 904,
+    "failed": 184,
+    "failed_excluding_recognised": 183,
+    "pass_rate": 0.8315,
+    "passed": 908,
     "recognised": 1,
     "total": 1092,
-    "valid": 905,
-    "valid_rate": 0.8288
+    "valid": 909,
+    "valid_rate": 0.8324
   }
 }

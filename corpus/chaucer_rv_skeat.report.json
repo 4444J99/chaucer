@@ -43,7 +43,7 @@
       ]
     },
     "final_e": {
-      "count": 45,
+      "count": 44,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -74,7 +74,6 @@
         "RvT.4072",
         "RvT.4076",
         "RvT.4081",
-        "RvT.4095",
         "RvT.4110",
         "RvT.4111",
         "RvT.4112",
@@ -101,12 +100,11 @@
       "refs": []
     },
     "irregular": {
-      "count": 6,
+      "count": 5,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "RvT.3961",
-        "RvT.4074",
         "RvT.4119",
         "RvT.4170",
         "RvT.4173",
@@ -2988,20 +2986,9 @@
       "text": "Our hors is lorn! Alayn, for goddes banes,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "RvT.4074",
       "syllables": 11,
       "text": "Step on thy feet, com out, man, al at anes!"
@@ -3280,31 +3267,9 @@
       "text": "And bad his wyf go knede it in a cake."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'trowe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'trowe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "trowe",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "RvT.4095",
       "syllables": 11,
       "text": "He seyde, 'I trowe the clerkes were aferd;"
@@ -6363,13 +6328,13 @@
       "total": 66
     },
     {
-      "failed": 97,
+      "failed": 95,
       "first": "RvT.3921",
       "form": "heroic_couplet",
       "last": "RvT.4324",
       "part": "RvT",
-      "pass_rate": 0.7599,
-      "passed": 307,
+      "pass_rate": 0.7649,
+      "passed": 309,
       "total": 404
     }
   ],
@@ -6379,13 +6344,13 @@
     "sha256": "61c06ff89870c9dd10bbd98e222f4529c3a0365c30e0fa0f7b5f0dcb7833a09c"
   },
   "summary": {
-    "failed": 113,
-    "failed_excluding_recognised": 113,
-    "pass_rate": 0.7596,
-    "passed": 357,
+    "failed": 111,
+    "failed_excluding_recognised": 111,
+    "pass_rate": 0.7638,
+    "passed": 359,
     "recognised": 0,
     "total": 470,
-    "valid": 357,
-    "valid_rate": 0.7596
+    "valid": 359,
+    "valid_rate": 0.7638
   }
 }

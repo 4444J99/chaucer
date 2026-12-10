@@ -71,7 +71,7 @@
       ]
     },
     "final_e": {
-      "count": 76,
+      "count": 75,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -92,7 +92,6 @@
         "SqT.124",
         "SqT.163",
         "SqT.186",
-        "SqT.202",
         "SqT.212",
         "SqT.213",
         "SqT.222",
@@ -2790,31 +2789,9 @@
       "text": "It was of Fairye, as the peple semed."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'Diverse' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'Diverse' unsounded",
-            "kind": "unsound_final_e",
-            "word": "Diverse",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.202",
       "syllables": 11,
       "text": "Diverse folk diversely they demed;"
@@ -9158,13 +9135,13 @@
       "total": 8
     },
     {
-      "failed": 160,
+      "failed": 159,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.759,
-      "passed": 504,
+      "pass_rate": 0.7605,
+      "passed": 505,
       "total": 664
     }
   ],
@@ -9174,13 +9151,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 164,
-    "failed_excluding_recognised": 164,
-    "pass_rate": 0.756,
-    "passed": 508,
+    "failed": 163,
+    "failed_excluding_recognised": 163,
+    "pass_rate": 0.7574,
+    "passed": 509,
     "recognised": 0,
     "total": 672,
-    "valid": 508,
-    "valid_rate": 0.756
+    "valid": 509,
+    "valid_rate": 0.7574
   }
 }

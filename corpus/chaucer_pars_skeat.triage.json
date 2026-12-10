@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 13,
-    "passed": 61,
+    "failed": 12,
+    "passed": 62,
     "total": 74
   },
   "candidates": [
@@ -13,7 +13,7 @@
         "ParsP.53"
       ],
       "gain": 2,
-      "in_failing_lines": 4,
+      "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "tale"
     },
@@ -120,17 +120,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "ParsP.1"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "ended"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "ParsP.25"
       ],
       "gain": 1,
@@ -192,17 +181,6 @@
       "in_failing_lines": 1,
       "variant": "no_final_e",
       "word": "lyne"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "ParsP.1"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "maunciple"
     },
     {
       "broken": 0,
@@ -328,15 +306,6 @@
       "gain": 0,
       "in_failing_lines": 1,
       "variant": "no_final_e",
-      "word": "hadde"
-    },
-    {
-      "broken": 0,
-      "fixed": 0,
-      "fixed_refs": [],
-      "gain": 0,
-      "in_failing_lines": 1,
-      "variant": "no_final_e",
       "word": "lesse"
     },
     {
@@ -347,15 +316,6 @@
       "in_failing_lines": 1,
       "variant": "no_final_e",
       "word": "male"
-    },
-    {
-      "broken": 0,
-      "fixed": 0,
-      "fixed_refs": [],
-      "gain": 0,
-      "in_failing_lines": 1,
-      "variant": "no_final_e",
-      "word": "maunciple"
     },
     {
       "broken": 0,
@@ -423,9 +383,27 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "telleth"
+    },
+    {
+      "broken": 0,
+      "fixed": 0,
+      "fixed_refs": [],
+      "gain": 0,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "whiche"
+    },
+    {
+      "broken": 1,
+      "fixed": 0,
+      "fixed_refs": [],
+      "gain": -1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "highte"
     }
   ],
-  "candidates_considered": 42,
+  "candidates_considered": 38,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_pars_skeat.txt"

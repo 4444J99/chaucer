@@ -59,7 +59,7 @@
         "syncope": 2,
         "th_voiced": 437,
         "th_voiceless": 285,
-        "unstressed_inflection": 397,
+        "unstressed_inflection": 412,
         "wh": 80,
         "wr": 18,
         "x": 18,
@@ -73,16 +73,16 @@
       "verse_lines": 790
     },
     "tc1": {
-      "conflict_lines": 147,
+      "conflict_lines": 144,
       "conflicts": {
         "final_e_vs_metre": 116,
         "no_rule": 0,
-        "rhyme_vs_vowel_rules": 38
+        "rhyme_vs_vowel_rules": 34
       },
-      "covered": 945,
-      "covered_share": 0.8654,
+      "covered": 948,
+      "covered_share": 0.8681,
       "lines": 1092,
-      "metre_fail": 188,
+      "metre_fail": 184,
       "open_final_e": 144,
       "prose_lines": 0,
       "rule_uses": {
@@ -120,7 +120,7 @@
         "ou": 346,
         "plain_consonant": 5977,
         "r": 1689,
-        "rhyme_stress": 19,
+        "rhyme_stress": 18,
         "s_voiced": 132,
         "s_voiceless": 1570,
         "sh": 72,
@@ -131,7 +131,7 @@
         "syncope": 3,
         "th_voiced": 674,
         "th_voiceless": 371,
-        "unstressed_inflection": 609,
+        "unstressed_inflection": 627,
         "wh": 148,
         "wr": 28,
         "x": 24,
@@ -215,6 +215,15 @@
     },
     {
       "causes": [
+        "y_prefix"
+      ],
+      "example": "TC1.953",
+      "lines": 4,
+      "sound_a": "i",
+      "sound_b": "ɪ"
+    },
+    {
+      "causes": [
         "soft_cg",
         "digraph_split"
       ],
@@ -243,13 +252,6 @@
     },
     {
       "causes": [],
-      "example": "ABC.182",
-      "lines": 2,
-      "sound_a": "ablə",
-      "sound_b": "ɛn"
-    },
-    {
-      "causes": [],
       "example": "FormAge.45",
       "lines": 2,
       "sound_a": "alləs",
@@ -257,10 +259,10 @@
     },
     {
       "causes": [],
-      "example": "TC1.911",
+      "example": "ABC.182",
       "lines": 2,
-      "sound_a": "apə",
-      "sound_b": "ɛ"
+      "sound_a": "blə",
+      "sound_b": "mən"
     },
     {
       "causes": [],
@@ -326,15 +328,6 @@
       "sound_b": "∅"
     },
     {
-      "causes": [
-        "y_prefix"
-      ],
-      "example": "ABC.30",
-      "lines": 2,
-      "sound_a": "i",
-      "sound_b": "ɪ"
-    },
-    {
       "causes": [],
       "example": "TC1.687",
       "lines": 2,
@@ -352,13 +345,6 @@
     },
     {
       "causes": [],
-      "example": "TC1.643",
-      "lines": 2,
-      "sound_a": "mə",
-      "sound_b": "∅"
-    },
-    {
-      "causes": [],
       "example": "FormAge.33",
       "lines": 2,
       "sound_a": "nə",
@@ -369,13 +355,6 @@
       "example": "Scog.29",
       "lines": 2,
       "sound_a": "p",
-      "sound_b": "∅"
-    },
-    {
-      "causes": [],
-      "example": "TC1.741",
-      "lines": 2,
-      "sound_a": "tə",
       "sound_b": "∅"
     },
     {
@@ -419,16 +398,16 @@
     }
   ],
   "corpus": {
-    "conflict_lines": 304,
+    "conflict_lines": 301,
     "conflicts": {
       "final_e_vs_metre": 239,
       "no_rule": 0,
-      "rhyme_vs_vowel_rules": 81
+      "rhyme_vs_vowel_rules": 77
     },
-    "covered": 1578,
-    "covered_share": 0.8385,
+    "covered": 1581,
+    "covered_share": 0.8401,
     "lines": 1882,
-    "metre_fail": 378,
+    "metre_fail": 374,
     "open_final_e": 298,
     "prose_lines": 0,
     "rule_uses": {
@@ -466,7 +445,7 @@
       "ou": 755,
       "plain_consonant": 10104,
       "r": 2978,
-      "rhyme_stress": 37,
+      "rhyme_stress": 36,
       "s_voiced": 240,
       "s_voiceless": 2546,
       "sh": 144,
@@ -477,7 +456,7 @@
       "syncope": 5,
       "th_voiced": 1111,
       "th_voiceless": 656,
-      "unstressed_inflection": 1006,
+      "unstressed_inflection": 1039,
       "wh": 228,
       "wr": 46,
       "x": 42,
@@ -1383,7 +1362,7 @@
   ],
   "uncovered": {
     "causes": {
-      "missing_rule": 81,
+      "missing_rule": 77,
       "no_rule": 0,
       "prose": 0,
       "unglossed_forms": 239
@@ -1450,9 +1429,9 @@
       }
     ],
     "lines": {
-      "final_e_vs_metre": 223,
-      "final_e_vs_metre + rhyme_vs_vowel_rules": 16,
-      "rhyme_vs_vowel_rules": 65
+      "final_e_vs_metre": 224,
+      "final_e_vs_metre + rhyme_vs_vowel_rules": 15,
+      "rhyme_vs_vowel_rules": 62
     }
   }
 }

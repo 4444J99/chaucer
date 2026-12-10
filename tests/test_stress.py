@@ -253,3 +253,10 @@ def test_a_sounded_final_e_stays_a_schwa_ending():
 
     word = analyze("beste")
     assert word.final_e and word.ends_in_schwa
+
+
+def test_inflectional_endings_after_a_be_prefix_stay_reduced():
+    # Codex review of #243: beres (KnT.2018) keeps its reduced -es and its schwa ending
+    from chaucer.middle_english.phonology import analyze
+
+    assert analyze("beres").ends_in_schwa

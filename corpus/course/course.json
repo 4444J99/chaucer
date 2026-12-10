@@ -8313,7 +8313,7 @@
     {
      "ref": "GP.159",
      "text": "A peire of bedes, gauded al with grene;",
-     "ipa": "aː ˈpɛir‿ɔv bɛ.ˈdɛs ˈgau.dəd al wɪθ ˈgrɛː.nə",
+     "ipa": "aː ˈpɛir‿ɔv bɛ.ˈdəs ˈgau.dəd al wɪθ ˈgrɛː.nə",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"
@@ -12166,7 +12166,7 @@
     {
      "ref": "GP.247",
      "text": "For to delen with no swich poraille,",
-     "ipa": "fɔr toː dɛ.ˈlɛn wɪθ noː swɪtʃ ˈpɔː.rail.lə",
+     "ipa": "fɔr toː dɛ.ˈlən wɪθ noː swɪtʃ ˈpɔː.rail.lə",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -13801,7 +13801,7 @@
     {
      "ref": "GP.272",
      "text": "Up-on his heed a Flaundrish bever hat;",
-     "ipa": "ʊp ɔn hɪs heːd aː ˈflaun.drɪʃ bɛ.ˈvɛr hat",
+     "ipa": "ʊp ɔn hɪs heːd aː ˈflaun.drɪʃ bɛ.ˈvər hat",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -15462,7 +15462,7 @@
     {
      "ref": "GP.319",
      "text": "Al was fee simple to him in effect,",
-     "ipa": "al was feː ˈsɪm.plə toː hɪm ɪn ɛf.ˈfɛkt",
+     "ipa": "al was feː ˈsɪm.plə toː hɪm ɪn ˈɛf.fəkt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -15470,7 +15470,7 @@
     {
      "ref": "GP.320",
      "text": "His purchasing mighte nat been infect.",
-     "ipa": "hɪs ˈpʊr.tʃa.zɪŋg ˈmɪç.tə nat beːn ɪn.ˈfɛkt",
+     "ipa": "hɪs ˈpʊr.tʃa.zɪŋg ˈmɪç.tə nat beːn ɪn.ˈfəkt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -16019,7 +16019,18 @@
      "e_line_end",
      "lexicon"
     ],
-    "conflicts": []
+    "conflicts": [
+     {
+      "ref": "GP.319",
+      "kind": "rhyme_vs_vowel_rules",
+      "detail": "GP.319 effect /ɛffəkt/ against GP.320 infect /ɪnfəkt/"
+     },
+     {
+      "ref": "GP.320",
+      "kind": "rhyme_vs_vowel_rules",
+      "detail": "GP.319 effect /ɛffəkt/ against GP.320 infect /ɪnfəkt/"
+     }
+    ]
    },
    "metre": {
     "lines": 22,
@@ -16124,7 +16135,7 @@
       "kind": "no_ipa_rhyme",
       "keys": [
        "ɛffəkt",
-       "ɛkt"
+       "ɪnfəkt"
       ]
      }
     ],
@@ -20612,7 +20623,7 @@
     {
      "ref": "GP.448",
      "text": "She passed hem of Ypres and of Gaunt.",
-     "ipa": "ʃeː ˈpas.səd hɛm ɔv ɪ.ˈprɛs and ɔv gaunt",
+     "ipa": "ʃeː ˈpas.səd hɛm ɔv ɪ.ˈprəs and ɔv gaunt",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -25305,7 +25316,7 @@
     {
      "ref": "GP.577",
      "text": "That were of lawe expert and curious;",
-     "ipa": "ðat ˈwɛːr ɔv ˈlau‿ɛks.ˈpɛrt and kʊ.rɪ.ˈuːs",
+     "ipa": "ðat ˈwɛːr ɔv ˈlau‿ɛks.ˈpərt and kʊ.rɪ.ˈuːs",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -25917,7 +25928,7 @@
     {
      "ref": "GP.599",
      "text": "Was hoolly in this reves governing,",
-     "ipa": "was ˈhoːl.lɪ ɪn ðɪs rɛ.ˈvɛs ˈgʊ.vɛr.nɪŋg",
+     "ipa": "was ˈhoːl.lɪ ɪn ðɪs rɛ.ˈvəs ˈgʊ.vɛr.nɪŋg",
      "syllables": 10,
      "ok": true,
      "kind": "masculine"
@@ -27754,6 +27765,7 @@
      "stress_initial",
      "stress_prefix",
      "stress_romance",
+     "rhyme_stress",
      "monosyllable",
      "e_sounded",
      "e_elided_vowel",
@@ -27889,11 +27901,25 @@
     ],
     "rhymes": {
      "feminine": 5,
-     "masculine": 7,
+     "masculine": 6,
      "e_dependent": 0,
-     "no_ipa_rhyme": 0
+     "no_ipa_rhyme": 1
     },
-    "rhymes_to_note": [],
+    "rhymes_to_note": [
+     {
+      "a": "GP.627",
+      "b": "GP.628",
+      "words": [
+       "berd",
+       "aferd"
+      ],
+      "kind": "no_ipa_rhyme",
+      "keys": [
+       "ɛrd",
+       "afərd"
+      ]
+     }
+    ],
     "new_features": []
    },
    "questions": [
@@ -29730,7 +29756,7 @@
     {
      "ref": "GP.706",
      "text": "He made the person and the peple his apes.",
-     "ipa": "heː ˈmaː.d(ə) ðə ˈpɛr.sɔn and ðə ˈpɛːpl‿hɪs a.ˈpɛs",
+     "ipa": "heː ˈmaː.d(ə) ðə ˈpɛr.sɔn and ðə ˈpɛːpl‿hɪs a.ˈpəs",
      "syllables": 12,
      "ok": false,
      "kind": null
@@ -30271,19 +30297,9 @@
       "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in more"
      },
      {
-      "ref": "GP.705",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.705 iapes /apəs/ against GP.706 apes /ɛs/"
-     },
-     {
       "ref": "GP.706",
       "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed: sounded -e in made"
-     },
-     {
-      "ref": "GP.706",
-      "kind": "rhyme_vs_vowel_rules",
-      "detail": "GP.705 iapes /apəs/ against GP.706 apes /ɛs/"
+      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in made"
      }
     ]
    },
@@ -30317,10 +30333,10 @@
       "reasons": [
        "12 syllables; pentameter needs 10 or feminine 11"
       ],
-      "cause": "irregular",
+      "cause": "final_e",
       "recognised": false,
       "evidence": [
-       "12 syllables; no set of up to 3 single-syllable repairs scans"
+       "leave the final -e of 'made' unsounded"
       ]
      },
      {
@@ -30339,9 +30355,9 @@
     ],
     "rhymes": {
      "feminine": 8,
-     "masculine": 3,
+     "masculine": 4,
      "e_dependent": 0,
-     "no_ipa_rhyme": 2
+     "no_ipa_rhyme": 1
     },
     "rhymes_to_note": [
      {
@@ -30355,19 +30371,6 @@
       "keys": [
        "ɔnər",
        "er"
-      ]
-     },
-     {
-      "a": "GP.705",
-      "b": "GP.706",
-      "words": [
-       "iapes",
-       "apes"
-      ],
-      "kind": "no_ipa_rhyme",
-      "keys": [
-       "apəs",
-       "ɛs"
       ]
      }
     ],
@@ -31996,7 +31999,7 @@
     {
      "ref": "GP.796",
      "text": "And which of yow that bereth him best of alle,",
-     "ipa": "and hwɪtʃ ɔv jou ðat bɛ.ˈrɛθ hɪm bɛst ɔv ˈal.lə",
+     "ipa": "and hwɪtʃ ɔv jou ðat bɛ.ˈrəθ hɪm bɛst ɔv ˈal.lə",
      "syllables": 12,
      "ok": false,
      "kind": null
@@ -33429,7 +33432,7 @@
     {
      "ref": "GP.833",
      "text": "Who-so be rebel to my Iugement",
-     "ipa": "hwoː soː beː rɛ.ˈbɛl toː miː ɪ.ʊ.dʒɛ.ˈmɛnt",
+     "ipa": "hwoː soː beː rɛ.ˈbəl toː miː ɪ.ʊ.dʒɛ.ˈmɛnt",
      "syllables": 11,
      "ok": true,
      "kind": "feminine"

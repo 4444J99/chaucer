@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 61,
+      "count": 60,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -38,7 +38,6 @@
         "NPT.4260",
         "NPT.4261",
         "NPT.4281",
-        "NPT.4282",
         "NPT.4283",
         "NPT.4299",
         "NPT.4306",
@@ -101,11 +100,11 @@
         "NPT.4089",
         "NPT.4103",
         "NPT.4108",
-        "NPT.4109",
         "NPT.4110",
         "NPT.4119",
         "NPT.4125",
         "NPT.4126",
+        "NPT.4132",
         "NPT.4135",
         "NPT.4147",
         "NPT.4151",
@@ -164,7 +163,7 @@
       "refs": []
     },
     "irregular": {
-      "count": 14,
+      "count": 12,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -173,19 +172,17 @@
         "NPT.4111",
         "NPT.4112",
         "NPT.4115",
-        "NPT.4132",
         "NPT.4156",
         "NPT.4157",
         "NPT.4166",
         "NPT.4387",
-        "NPT.4421",
         "NPT.4426",
         "NPT.4549",
         "NPT.4630"
       ]
     },
     "lexicon": {
-      "count": 37,
+      "count": 36,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -219,7 +216,6 @@
         "NPT.4395",
         "NPT.4484",
         "NPT.4496",
-        "NPT.4529",
         "NPT.4546",
         "NPT.4548",
         "NPT.4552",
@@ -2517,29 +2513,9 @@
       "text": "How dorste ye seyn for shame unto your love,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'mighte' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'mighte' unsounded",
-            "kind": "unsound_final_e",
-            "word": "mighte",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4109",
       "syllables": 11,
       "text": "That any thing mighte make yow aferd?"
@@ -2929,12 +2905,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'sire' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sire' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sire",
+            "word_index": 1
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -4796,29 +4781,9 @@
       "text": "For swevenes been but vanitees and Iapes."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'owles'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'owles'",
-            "kind": "syncope",
-            "word": "owles",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4282",
       "syllables": 11,
       "text": "Men dreme al-day of owles or of apes,"
@@ -5408,8 +5373,7 @@
         "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "syncopate an unstressed syllable of 'seken'",
-          "syncopate an unstressed syllable of 'actes'"
+          "syncopate an unstressed syllable of 'seken'"
         ],
         "recognised": false,
         "repairs": [
@@ -5420,14 +5384,6 @@
             "kind": "syncope",
             "word": "seken",
             "word_index": 3
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'actes'",
-            "kind": "syncope",
-            "word": "actes",
-            "word_index": 4
           }
         ]
       },
@@ -6631,20 +6587,9 @@
       "text": "O Chauntecleer, acursed be that morwe,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "11 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4421",
       "syllables": 11,
       "text": "That thou into that yerd flough fro the bemes!"
@@ -8183,31 +8128,9 @@
       "text": "O destinee, that mayst nat been eschewed!"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Chauntecleer': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Chauntecleer': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Chauntecleer",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "NPT.4529",
       "syllables": 11,
       "text": "Allas, that Chauntecleer fleigh fro the bemes!"
@@ -9811,13 +9734,13 @@
       "total": 54
     },
     {
-      "failed": 166,
+      "failed": 162,
       "first": "NPT.4011",
       "form": "heroic_couplet",
       "last": "NPT.4636",
       "part": "NPT",
-      "pass_rate": 0.7348,
-      "passed": 460,
+      "pass_rate": 0.7412,
+      "passed": 464,
       "total": 626
     },
     {
@@ -9837,13 +9760,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 188,
-    "failed_excluding_recognised": 188,
-    "pass_rate": 0.7299,
-    "passed": 508,
+    "failed": 184,
+    "failed_excluding_recognised": 184,
+    "pass_rate": 0.7356,
+    "passed": 512,
     "recognised": 0,
     "total": 696,
-    "valid": 508,
-    "valid_rate": 0.7299
+    "valid": 512,
+    "valid_rate": 0.7356
   }
 }

@@ -100,7 +100,7 @@
       ]
     },
     "final_e": {
-      "count": 135,
+      "count": 136,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -236,6 +236,7 @@
         "MLT.1109",
         "MLT.1120",
         "MLT.1139",
+        "MLT.1162",
         "MLE.1164",
         "MLE.1170",
         "MLE.1178"
@@ -248,7 +249,7 @@
       "refs": []
     },
     "irregular": {
-      "count": 6,
+      "count": 5,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -256,8 +257,7 @@
         "MLT.404",
         "MLT.505",
         "MLT.621",
-        "MLT.814",
-        "MLT.1162"
+        "MLT.814"
       ]
     },
     "lexicon": {
@@ -19553,12 +19553,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'alle' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'alle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "alle",
+            "word_index": 3
+          }
+        ]
       },
       "form": "rhyme_royal",
       "kind": null,
