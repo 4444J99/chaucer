@@ -2328,6 +2328,11 @@ and entered *upon* and *namore* in the lexicon with stress on the last syllable,
 word accent (page not checked). Stress fit over the 25 Tales: 9,635 of 14,899 (0.6467) before, 9,882
 (0.6633) after; General Prologue 515 of 752 (0.6848) before, 529 (0.7035) after.
 
+On 2026-12-09 the full-tale loader gained a duplicate-couplet check: the committed tales load
+unchanged, and a copy of one tale under a new id is refused. No verse changed. Ran
+`ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and
+`chaucer regenerate --check`.
+
 On 2026-12-09 the second Hengwrt/Ellesmere variants set (#210) added seven substantive units on
 six lines after GP.803. Every reading was checked in the two pinned Furnivall 1868 diplomatic
 prints recorded under `src/chaucer/data/witnesses/` and cites its Six-Text line; no unverified

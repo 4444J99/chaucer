@@ -409,3 +409,20 @@ def test_the_haberdasher_is_chosen_from_outside_the_shared_portrait():
     assert hab["analogue"] == "beryn" and tales["carpenter"]["analogue"] == "york-ark"
     sources = {s for e in hab["episodes"] for s in e["sources"]}
     assert {"analogue:beryn", "GP.361", "GP.366", "GP.370", "GP.376"} <= sources
+
+
+@pytest.mark.parametrize("recase", [False, True])
+def test_a_tale_copied_under_another_teller_is_rejected(comp, recase):
+    """Every line of a copied tale scans, so only a comparison between tales catches it."""
+    raw = json.loads(DATA.read_text("utf-8"))
+    clone = copy.deepcopy(raw["tales"][0])
+    clone["id"] += ".clone"
+    clone["folder"] = clone["made_on"] + "-clone"
+    if recase:
+        for episode in clone["episodes"]:
+            episode["couplets"] = [
+                [f"{a.upper()}!", f"{b.upper()};"] for a, b in episode["couplets"]
+            ]
+    raw["tales"].append(clone)
+    with pytest.raises(fulltale.FullTaleError, match="a couplet repeats one in tales\\[0\\]"):
+        fulltale.validate_full_tales(raw, comp)
