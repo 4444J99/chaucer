@@ -14,9 +14,9 @@ Passage validation against the reference corpus (each criterion on its own; no c
 | Criterion | Score |
 |-----------|-------|
 | `metre` | 1.0000 |
-| `final_e` | 0.8947 |
-| `rhyme` | 0.2000 |
-| `vocabulary` | 0.8793 |
+| `final_e` | 0.8889 |
+| `rhyme` | 1.0000 |
+| `vocabulary` | 0.8814 |
 | `line_length` | 0.8674 |
 | `stress` | 1.0000 |
 

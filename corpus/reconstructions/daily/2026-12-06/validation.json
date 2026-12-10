@@ -2,7 +2,7 @@
   "check": {
     "counting": "portraits",
     "form": "heroic_couplet",
-    "generator": "template composer chaucer.compose/1 (composition data sha256 4c0907bfda53), 2026-12-06",
+    "generator": "template composer chaucer.compose/1 (composition data sha256 23e5c7358438), 2026-12-06",
     "label": "machine reconstruction",
     "lines": [
       {
@@ -47,7 +47,7 @@
         "text": "A wys man and a ryche, by the weye:"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.3",
@@ -57,17 +57,17 @@
           "conflicts": [
             "stressed syllable of 'marchant' at off-beat position 5",
             "unstressed syllable of 'marchant' at beat position 6",
-            "stressed syllable of 'gesse' at off-beat position 9",
-            "unstressed syllable of 'gesse' at beat position 10"
+            "stressed syllable of 'withouten' at off-beat position 7",
+            "unstressed syllable of 'withouten' at beat position 8"
           ],
-          "detail": "stressed syllable of 'marchant' at off-beat position 5; unstressed syllable of 'marchant' at beat position 6; stressed syllable of 'gesse' at off-beat position 9; unstressed syllable of 'gesse' at beat position 10",
+          "detail": "stressed syllable of 'marchant' at off-beat position 5; unstressed syllable of 'marchant' at beat position 6; stressed syllable of 'withouten' at off-beat position 7; unstressed syllable of 'withouten' at beat position 8",
           "feminine": false,
           "ok": false,
-          "pattern": "..../x../x",
-          "syllables": 10
+          "pattern": "..../x/xx/x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "Ther was a yong marchant, as I gesse;"
+        "syllables": 11,
+        "text": "Ther was a yong marchant, withouten blame,"
       },
       {
         "kind": "feminine",
@@ -76,19 +76,16 @@
         "ref": "MR.4",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'symplesse' at off-beat position 9",
-            "unstressed syllable of 'symplesse' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'symplesse' at off-beat position 9; unstressed syllable of 'symplesse' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "..x/..../xx",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "..x/./x../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "In a citee he dwelte in gret symplesse."
+        "text": "In a citee he dwelte with his dame."
       },
       {
         "kind": "masculine",
@@ -97,16 +94,19 @@
         "ref": "MR.5",
         "stress": {
           "aligned": true,
-          "allowance": "iambic",
-          "conflicts": [],
-          "detail": "iambic",
+          "allowance": null,
+          "conflicts": [
+            "stressed syllable of 'evere' at off-beat position 5",
+            "unstressed syllable of 'evere' at beat position 6"
+          ],
+          "detail": "stressed syllable of 'evere' at off-beat position 5; unstressed syllable of 'evere' at beat position 6",
           "feminine": false,
-          "ok": true,
-          "pattern": "..........",
+          "ok": false,
+          "pattern": "..../xx...",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "This man was wys and good in al his lyf;"
+        "text": "He loved God, and evere war was he,"
       },
       {
         "kind": "masculine",
@@ -115,19 +115,16 @@
         "ref": "MR.6",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'withouten' at off-beat position 7",
-            "unstressed syllable of 'withouten' at beat position 8"
-          ],
-          "detail": "stressed syllable of 'withouten' at off-beat position 7; unstressed syllable of 'withouten' at beat position 8",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "./x.../xx.",
+          "ok": true,
+          "pattern": "./x.....x/",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "He koude spende his good withouten stryf."
+        "text": "And lyved in gret pees and charitee."
       },
       {
         "kind": "masculine",
@@ -189,22 +186,28 @@
         "text": "Cam a sotil burgeys with fals visage,"
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.10",
         "stress": {
           "aligned": true,
-          "allowance": "iambic",
-          "conflicts": [],
-          "detail": "iambic with a feminine ending",
-          "feminine": true,
-          "ok": true,
-          "pattern": "./x.....x/x",
-          "syllables": 11
+          "allowance": null,
+          "conflicts": [
+            "stressed syllable of 'after' at off-beat position 5",
+            "unstressed syllable of 'after' at beat position 6",
+            "unstressed syllable of 'usage' at beat position 8",
+            "stressed syllable of 'usage' at off-beat position 9",
+            "unstressed syllable of 'usage' at beat position 10"
+          ],
+          "detail": "stressed syllable of 'after' at off-beat position 5; unstressed syllable of 'after' at beat position 6; unstressed syllable of 'usage' at beat position 8; stressed syllable of 'usage' at off-beat position 9; unstressed syllable of 'usage' at beat position 10",
+          "feminine": false,
+          "ok": false,
+          "pattern": "..../x.x/x",
+          "syllables": 10
         },
-        "syllables": 11,
-        "text": "And thoghte to doon him harm and damage."
+        "syllables": 10,
+        "text": "And dide him harm after his usage."
       },
       {
         "kind": "feminine",
@@ -213,22 +216,19 @@
         "ref": "MR.11",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'distresse' at off-beat position 9",
-            "unstressed syllable of 'distresse' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'distresse' at off-beat position 9; unstressed syllable of 'distresse' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "./x...../xx",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "./x..../x/x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "A crepil wys, that herde of his distresse,"
+        "text": "A crepil wys, that saugh his sory face,"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.12",
@@ -238,19 +238,16 @@
           "conflicts": [
             "unstressed syllable of 'comforted' at beat position 2",
             "stressed syllable of 'comforted' at off-beat position 3",
-            "unstressed syllable of 'comforted' at beat position 4",
-            "stressed syllable of 'hevinesse' at off-beat position 7",
-            "unstressed syllable of 'hevinesse' at beat position 8",
-            "unstressed syllable of 'hevinesse' at beat position 10"
+            "unstressed syllable of 'comforted' at beat position 4"
           ],
-          "detail": "unstressed syllable of 'comforted' at beat position 2; stressed syllable of 'comforted' at off-beat position 3; unstressed syllable of 'comforted' at beat position 4; stressed syllable of 'hevinesse' at off-beat position 7; unstressed syllable of 'hevinesse' at beat position 8; unstressed syllable of 'hevinesse' at beat position 10",
+          "detail": "unstressed syllable of 'comforted' at beat position 2; stressed syllable of 'comforted' at off-beat position 3; unstressed syllable of 'comforted' at beat position 4",
           "feminine": false,
           "ok": false,
-          "pattern": ".x/x../x.x",
-          "syllables": 10
+          "pattern": ".x/x...../x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "Him comforted in his hevinesse."
+        "syllables": 11,
+        "text": "Him comforted, and sette him in his place."
       },
       {
         "kind": "masculine",
@@ -259,20 +256,16 @@
         "ref": "MR.13",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "unstressed syllable of 'Fortune' at beat position 4",
-            "stressed syllable of 'whele' at off-beat position 9",
-            "unstressed syllable of 'whele' at beat position 10"
-          ],
-          "detail": "unstressed syllable of 'Fortune' at beat position 4; stressed syllable of 'whele' at off-beat position 9; unstressed syllable of 'whele' at beat position 10",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "./xx./x./x",
+          "ok": true,
+          "pattern": "./x.......",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "But Fortune tho turned hir whele,"
+        "text": "But atte laste, as God of grace it were,"
       },
       {
         "kind": "feminine",
@@ -286,11 +279,11 @@
           "detail": "iambic with a feminine ending",
           "feminine": true,
           "ok": true,
-          "pattern": "./x....../x",
+          "pattern": "./x/x/x../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "And chaunged for him al his wo to wele."
+        "text": "A sotil burgeys fledde with his gere."
       },
       {
         "kind": "masculine",
@@ -316,7 +309,7 @@
         "text": "And his good he hadde for his mede,"
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.16",
@@ -324,22 +317,20 @@
           "aligned": true,
           "allowance": null,
           "conflicts": [
-            "stressed syllable of 'have' at off-beat position 5",
-            "unstressed syllable of 'have' at beat position 6",
-            "stressed syllable of 'withoute' at off-beat position 7",
-            "unstressed syllable of 'withoute' at beat position 8"
+            "stressed syllable of 'spede' at off-beat position 9",
+            "unstressed syllable of 'spede' at beat position 10"
           ],
-          "detail": "stressed syllable of 'have' at off-beat position 5; unstressed syllable of 'have' at beat position 6; stressed syllable of 'withoute' at off-beat position 7; unstressed syllable of 'withoute' at beat position 8",
+          "detail": "stressed syllable of 'spede' at off-beat position 9; unstressed syllable of 'spede' at beat position 10",
           "feminine": false,
           "ok": false,
-          "pattern": "./x./x/xx/x",
-          "syllables": 11
+          "pattern": ".../x.../x",
+          "syllables": 10
         },
-        "syllables": 11,
-        "text": "As trewe men have, withoute drede."
+        "syllables": 10,
+        "text": "As God to trewe men wel dooth spede."
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.17",
@@ -348,16 +339,18 @@
           "allowance": null,
           "conflicts": [
             "stressed syllable of 'sentence' at off-beat position 5",
-            "unstressed syllable of 'sentence' at beat position 6"
+            "unstressed syllable of 'sentence' at beat position 6",
+            "stressed syllable of 'sene' at off-beat position 9",
+            "unstressed syllable of 'sene' at beat position 10"
           ],
-          "detail": "stressed syllable of 'sentence' at off-beat position 5; unstressed syllable of 'sentence' at beat position 6",
+          "detail": "stressed syllable of 'sentence' at off-beat position 5; unstressed syllable of 'sentence' at beat position 6; stressed syllable of 'sene' at off-beat position 9; unstressed syllable of 'sene' at beat position 10",
           "feminine": false,
           "ok": false,
-          "pattern": "..../xx../x",
-          "syllables": 11
+          "pattern": "..../x../x",
+          "syllables": 10
         },
-        "syllables": 11,
-        "text": "Lo, this is the sentence that I mene:"
+        "syllables": 10,
+        "text": "Lo, this is the sentence, as is sene:"
       },
       {
         "kind": "masculine",
@@ -389,22 +382,19 @@
         "ref": "MR.19",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'highte' at off-beat position 9",
-            "unstressed syllable of 'highte' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'highte' at off-beat position 9; unstressed syllable of 'highte' at beat position 10",
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic",
           "feminine": false,
-          "ok": false,
-          "pattern": "......../x",
+          "ok": true,
+          "pattern": ".../x...x/",
           "syllables": 10
         },
         "syllables": 10,
-        "text": "And thus endeth my tale, as I yow highte;"
+        "text": "And thus endeth heere now my tale aright;"
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.20",
@@ -412,14 +402,14 @@
           "aligned": true,
           "allowance": "iambic",
           "conflicts": [],
-          "detail": "iambic with a feminine ending",
-          "feminine": true,
+          "detail": "iambic",
+          "feminine": false,
           "ok": true,
-          "pattern": ".../x/x../x",
-          "syllables": 11
+          "pattern": ".../x/x...",
+          "syllables": 10
         },
-        "syllables": 11,
-        "text": "God kepe us alle, bothe day and nyghte."
+        "syllables": 10,
+        "text": "God kepe us alle, bothe day and night."
       }
     ],
     "lines_checked": 20,
@@ -437,12 +427,12 @@
       "allowances": {
         "broken_backed": 0,
         "headless": 0,
-        "iambic": 7,
+        "iambic": 10,
         "initial_inversion": 0
       },
       "feminine": 4,
-      "fit": 7,
-      "fit_rate": 0.35,
+      "fit": 10,
+      "fit_rate": 0.5,
       "lines": 20,
       "unaligned": 0
     },
@@ -455,7 +445,7 @@
     "teller": "Weaver"
   },
   "date": "2026-12-06",
-  "draft_sha256": "8093bec3ceacc6397ab669a82af851da6205b93bbe71271228c43fd92d3917a4",
+  "draft_sha256": "3102260ca569877ec87ba26bda653237d46c6da0596ebc0fd6425370a5ca9586",
   "label": "machine reconstruction",
   "limits": "The scansion validator checks syllable count and final -e; the stress criterion checks word stress by the transcriber's heuristic, with monosyllables free; rhyme and vocabulary scores measure attestation in the reference corpus, not quality, and no criterion measures authorship.",
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
@@ -494,11 +484,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.3",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -543,11 +533,11 @@
               "syllables": 11
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.10",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "kind": "feminine",
@@ -557,11 +547,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.12",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "masculine",
@@ -585,18 +575,18 @@
               "syllables": 10
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.16",
-              "syllables": 11
+              "syllables": 10
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.17",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "kind": "masculine",
@@ -613,11 +603,11 @@
               "syllables": 10
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.20",
-              "syllables": 11
+              "syllables": 10
             }
           ]
         },
@@ -633,46 +623,37 @@
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 37,
+          "consistent_tokens": 45,
           "contrary_tokens": [
+            {
+              "corpus": "ever",
+              "passage": "evere",
+              "ref": "MR.5"
+            },
             {
               "corpus": "grete",
               "passage": "gret",
-              "ref": "MR.4"
+              "ref": "MR.6"
             },
             {
-              "corpus": "thoght",
-              "passage": "thoghte",
-              "ref": "MR.10"
-            },
-            {
-              "corpus": "wel",
-              "passage": "wele",
-              "ref": "MR.14"
+              "corpus": "heer",
+              "passage": "heere",
+              "ref": "MR.19"
             }
           ],
           "no_corpus_evidence": [
-            "damage",
-            "distresse",
-            "fortune",
-            "hevinesse",
-            "koude",
-            "nyghte",
-            "ryche",
-            "spende",
-            "symplesse",
-            "whele",
-            "withoute"
+            "fledde",
+            "ryche"
           ],
-          "sounded_e_per_line": 1.55,
+          "sounded_e_per_line": 1.35,
           "status_counts": {
-            "elided_h": 1,
-            "elided_vowel": 4,
-            "line_end": 16,
-            "pronounced": 15
+            "elided_h": 2,
+            "elided_vowel": 5,
+            "line_end": 13,
+            "pronounced": 14
           }
         },
-        "score": 0.925,
+        "score": 0.9375,
         "score_definition": "share of -e-relevant tokens whose spelling (with or without final -e) is the one the corpus uses, among tokens for which the corpus has either spelling",
         "title": "Final -e (scansion behaviour and spelling against the corpus)"
       },
@@ -686,8 +667,8 @@
         "id": "rhyme",
         "measured": {
           "couplets": 10,
-          "ipa_rhymes": 10,
-          "pairs_attested": 2,
+          "ipa_rhymes": 9,
+          "pairs_attested": 10,
           "per_couplet": [
             {
               "identical_word": false,
@@ -713,43 +694,43 @@
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "ɛssə",
-                "ɛssə"
+                "amə",
+                "amə"
               ],
               "ipa_rhymes": true,
-              "pair_attested": false,
+              "pair_attested": true,
               "refs": [
                 "MR.3",
                 "MR.4"
               ],
               "words": [
-                "gesse",
-                "symplesse"
+                "blame",
+                "dame"
               ],
               "words_in_rhyme_position": [
                 true,
-                false
+                true
               ]
             },
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "ɪf",
-                "ɪf"
+                "e",
+                "e"
               ],
               "ipa_rhymes": true,
-              "pair_attested": false,
+              "pair_attested": true,
               "refs": [
                 "MR.5",
                 "MR.6"
               ],
               "words": [
-                "lyf",
-                "stryf"
+                "he",
+                "charitee"
               ],
               "words_in_rhyme_position": [
-                false,
-                false
+                true,
+                true
               ]
             },
             {
@@ -780,60 +761,60 @@
                 "adʒə"
               ],
               "ipa_rhymes": true,
-              "pair_attested": false,
+              "pair_attested": true,
               "refs": [
                 "MR.9",
                 "MR.10"
               ],
               "words": [
                 "visage",
-                "damage"
+                "usage"
               ],
               "words_in_rhyme_position": [
                 true,
-                false
+                true
               ]
             },
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "ɛssə",
-                "ɛssə"
+                "asə",
+                "asə"
               ],
               "ipa_rhymes": true,
-              "pair_attested": false,
+              "pair_attested": true,
               "refs": [
                 "MR.11",
                 "MR.12"
               ],
               "words": [
-                "distresse",
-                "hevinesse"
+                "face",
+                "place"
               ],
               "words_in_rhyme_position": [
-                false,
-                false
+                true,
+                true
               ]
             },
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "ɛlə",
-                "ɛlə"
+                "ɛr",
+                "ɛrə"
               ],
-              "ipa_rhymes": true,
-              "pair_attested": false,
+              "ipa_rhymes": false,
+              "pair_attested": true,
               "refs": [
                 "MR.13",
                 "MR.14"
               ],
               "words": [
-                "whele",
-                "wele"
+                "were",
+                "gere"
               ],
               "words_in_rhyme_position": [
-                false,
-                false
+                true,
+                true
               ]
             },
             {
@@ -843,14 +824,14 @@
                 "ɛdə"
               ],
               "ipa_rhymes": true,
-              "pair_attested": false,
+              "pair_attested": true,
               "refs": [
                 "MR.15",
                 "MR.16"
               ],
               "words": [
                 "mede",
-                "drede"
+                "spede"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -864,45 +845,45 @@
                 "ɛnə"
               ],
               "ipa_rhymes": true,
-              "pair_attested": false,
+              "pair_attested": true,
               "refs": [
                 "MR.17",
                 "MR.18"
               ],
               "words": [
-                "mene",
+                "sene",
                 "clene"
               ],
               "words_in_rhyme_position": [
-                false,
+                true,
                 true
               ]
             },
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "ɪçtə",
-                "ɪçtə"
+                "ɪçt",
+                "ɪçt"
               ],
               "ipa_rhymes": true,
-              "pair_attested": false,
+              "pair_attested": true,
               "refs": [
                 "MR.19",
                 "MR.20"
               ],
               "words": [
-                "highte",
-                "nyghte"
+                "aright",
+                "night"
               ],
               "words_in_rhyme_position": [
-                false,
-                false
+                true,
+                true
               ]
             }
           ],
           "unpaired_line": null
         },
-        "score": 0.2,
+        "score": 1.0,
         "score_definition": "share of couplets whose rhyme pair occurs as a couplet rhyme in the corpus",
         "title": "Rhyme-pair attestation (couplets)"
       },
@@ -915,9 +896,9 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 132,
-          "tokens": 156,
-          "types": 100,
+          "attested_tokens": 141,
+          "tokens": 157,
+          "types": 101,
           "unattested_types": [
             {
               "count": 1,
@@ -933,15 +914,11 @@
             },
             {
               "count": 1,
-              "form": "damage"
-            },
-            {
-              "count": 1,
-              "form": "distresse"
-            },
-            {
-              "count": 1,
               "form": "endeth"
+            },
+            {
+              "count": 1,
+              "form": "evere"
             },
             {
               "count": 1,
@@ -949,7 +926,7 @@
             },
             {
               "count": 1,
-              "form": "fortune"
+              "form": "fledde"
             },
             {
               "count": 1,
@@ -957,11 +934,7 @@
             },
             {
               "count": 1,
-              "form": "hevinesse"
-            },
-            {
-              "count": 1,
-              "form": "koude"
+              "form": "heere"
             },
             {
               "count": 1,
@@ -969,7 +942,7 @@
             },
             {
               "count": 1,
-              "form": "nyghte"
+              "form": "lyved"
             },
             {
               "count": 1,
@@ -977,47 +950,19 @@
             },
             {
               "count": 1,
+              "form": "sory"
+            },
+            {
+              "count": 2,
               "form": "sotil"
             },
             {
               "count": 1,
-              "form": "spende"
-            },
-            {
-              "count": 1,
-              "form": "stryf"
-            },
-            {
-              "count": 1,
-              "form": "symplesse"
-            },
-            {
-              "count": 1,
-              "form": "thoghte"
-            },
-            {
-              "count": 1,
               "form": "thyn"
-            },
-            {
-              "count": 1,
-              "form": "turned"
-            },
-            {
-              "count": 1,
-              "form": "wele"
-            },
-            {
-              "count": 1,
-              "form": "whele"
-            },
-            {
-              "count": 1,
-              "form": "withoute"
             }
           ]
         },
-        "score": 0.8462,
+        "score": 0.8981,
         "score_definition": "share of word tokens whose spelling occurs in the corpus",
         "title": "Vocabulary attestation against the corpus"
       },
@@ -1038,13 +983,13 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.55,
-            "11": 0.45
+            "10": 0.65,
+            "11": 0.35
           },
-          "total_variation_distance": 0.1802,
-          "words_per_line_mean": 7.8
+          "total_variation_distance": 0.2802,
+          "words_per_line_mean": 7.85
         },
-        "score": 0.8198,
+        "score": 0.7198,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -1070,12 +1015,12 @@
           "allowances": {
             "broken_backed": 0,
             "headless": 0,
-            "iambic": 7,
+            "iambic": 10,
             "initial_inversion": 0
           },
           "feminine": 4,
-          "fit": 7,
-          "fit_rate": 0.35,
+          "fit": 10,
+          "fit_rate": 0.5,
           "lines": 20,
           "per_line": [
             {
@@ -1111,29 +1056,40 @@
               "conflicts": [
                 "stressed syllable of 'marchant' at off-beat position 5",
                 "unstressed syllable of 'marchant' at beat position 6",
-                "stressed syllable of 'gesse' at off-beat position 9",
-                "unstressed syllable of 'gesse' at beat position 10"
+                "stressed syllable of 'withouten' at off-beat position 7",
+                "unstressed syllable of 'withouten' at beat position 8"
               ],
-              "detail": "stressed syllable of 'marchant' at off-beat position 5; unstressed syllable of 'marchant' at beat position 6; stressed syllable of 'gesse' at off-beat position 9; unstressed syllable of 'gesse' at beat position 10",
+              "detail": "stressed syllable of 'marchant' at off-beat position 5; unstressed syllable of 'marchant' at beat position 6; stressed syllable of 'withouten' at off-beat position 7; unstressed syllable of 'withouten' at beat position 8",
               "feminine": false,
               "ok": false,
-              "pattern": "..../x../x",
+              "pattern": "..../x/xx/x",
               "ref": "MR.3",
-              "syllables": 10
+              "syllables": 11
+            },
+            {
+              "aligned": true,
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "..x/./x../x",
+              "ref": "MR.4",
+              "syllables": 11
             },
             {
               "aligned": true,
               "allowance": null,
               "conflicts": [
-                "stressed syllable of 'symplesse' at off-beat position 9",
-                "unstressed syllable of 'symplesse' at beat position 10"
+                "stressed syllable of 'evere' at off-beat position 5",
+                "unstressed syllable of 'evere' at beat position 6"
               ],
-              "detail": "stressed syllable of 'symplesse' at off-beat position 9; unstressed syllable of 'symplesse' at beat position 10",
+              "detail": "stressed syllable of 'evere' at off-beat position 5; unstressed syllable of 'evere' at beat position 6",
               "feminine": false,
               "ok": false,
-              "pattern": "..x/..../xx",
-              "ref": "MR.4",
-              "syllables": 11
+              "pattern": "..../xx...",
+              "ref": "MR.5",
+              "syllables": 10
             },
             {
               "aligned": true,
@@ -1142,21 +1098,7 @@
               "detail": "iambic",
               "feminine": false,
               "ok": true,
-              "pattern": "..........",
-              "ref": "MR.5",
-              "syllables": 10
-            },
-            {
-              "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'withouten' at off-beat position 7",
-                "unstressed syllable of 'withouten' at beat position 8"
-              ],
-              "detail": "stressed syllable of 'withouten' at off-beat position 7; unstressed syllable of 'withouten' at beat position 8",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x.../xx.",
+              "pattern": "./x.....x/",
               "ref": "MR.6",
               "syllables": 10
             },
@@ -1200,26 +1142,29 @@
             },
             {
               "aligned": true,
+              "allowance": null,
+              "conflicts": [
+                "stressed syllable of 'after' at off-beat position 5",
+                "unstressed syllable of 'after' at beat position 6",
+                "unstressed syllable of 'usage' at beat position 8",
+                "stressed syllable of 'usage' at off-beat position 9",
+                "unstressed syllable of 'usage' at beat position 10"
+              ],
+              "detail": "stressed syllable of 'after' at off-beat position 5; unstressed syllable of 'after' at beat position 6; unstressed syllable of 'usage' at beat position 8; stressed syllable of 'usage' at off-beat position 9; unstressed syllable of 'usage' at beat position 10",
+              "feminine": false,
+              "ok": false,
+              "pattern": "..../x.x/x",
+              "ref": "MR.10",
+              "syllables": 10
+            },
+            {
+              "aligned": true,
               "allowance": "iambic",
               "conflicts": [],
               "detail": "iambic with a feminine ending",
               "feminine": true,
               "ok": true,
-              "pattern": "./x.....x/x",
-              "ref": "MR.10",
-              "syllables": 11
-            },
-            {
-              "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'distresse' at off-beat position 9",
-                "unstressed syllable of 'distresse' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'distresse' at off-beat position 9; unstressed syllable of 'distresse' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "./x...../xx",
+              "pattern": "./x..../x/x",
               "ref": "MR.11",
               "syllables": 11
             },
@@ -1229,30 +1174,23 @@
               "conflicts": [
                 "unstressed syllable of 'comforted' at beat position 2",
                 "stressed syllable of 'comforted' at off-beat position 3",
-                "unstressed syllable of 'comforted' at beat position 4",
-                "stressed syllable of 'hevinesse' at off-beat position 7",
-                "unstressed syllable of 'hevinesse' at beat position 8",
-                "unstressed syllable of 'hevinesse' at beat position 10"
+                "unstressed syllable of 'comforted' at beat position 4"
               ],
-              "detail": "unstressed syllable of 'comforted' at beat position 2; stressed syllable of 'comforted' at off-beat position 3; unstressed syllable of 'comforted' at beat position 4; stressed syllable of 'hevinesse' at off-beat position 7; unstressed syllable of 'hevinesse' at beat position 8; unstressed syllable of 'hevinesse' at beat position 10",
+              "detail": "unstressed syllable of 'comforted' at beat position 2; stressed syllable of 'comforted' at off-beat position 3; unstressed syllable of 'comforted' at beat position 4",
               "feminine": false,
               "ok": false,
-              "pattern": ".x/x../x.x",
+              "pattern": ".x/x...../x",
               "ref": "MR.12",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "unstressed syllable of 'Fortune' at beat position 4",
-                "stressed syllable of 'whele' at off-beat position 9",
-                "unstressed syllable of 'whele' at beat position 10"
-              ],
-              "detail": "unstressed syllable of 'Fortune' at beat position 4; stressed syllable of 'whele' at off-beat position 9; unstressed syllable of 'whele' at beat position 10",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "./xx./x./x",
+              "ok": true,
+              "pattern": "./x.......",
               "ref": "MR.13",
               "syllables": 10
             },
@@ -1263,7 +1201,7 @@
               "detail": "iambic with a feminine ending",
               "feminine": true,
               "ok": true,
-              "pattern": "./x....../x",
+              "pattern": "./x/x/x../x",
               "ref": "MR.14",
               "syllables": 11
             },
@@ -1287,31 +1225,31 @@
               "aligned": true,
               "allowance": null,
               "conflicts": [
-                "stressed syllable of 'have' at off-beat position 5",
-                "unstressed syllable of 'have' at beat position 6",
-                "stressed syllable of 'withoute' at off-beat position 7",
-                "unstressed syllable of 'withoute' at beat position 8"
+                "stressed syllable of 'spede' at off-beat position 9",
+                "unstressed syllable of 'spede' at beat position 10"
               ],
-              "detail": "stressed syllable of 'have' at off-beat position 5; unstressed syllable of 'have' at beat position 6; stressed syllable of 'withoute' at off-beat position 7; unstressed syllable of 'withoute' at beat position 8",
+              "detail": "stressed syllable of 'spede' at off-beat position 9; unstressed syllable of 'spede' at beat position 10",
               "feminine": false,
               "ok": false,
-              "pattern": "./x./x/xx/x",
+              "pattern": ".../x.../x",
               "ref": "MR.16",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "aligned": true,
               "allowance": null,
               "conflicts": [
                 "stressed syllable of 'sentence' at off-beat position 5",
-                "unstressed syllable of 'sentence' at beat position 6"
+                "unstressed syllable of 'sentence' at beat position 6",
+                "stressed syllable of 'sene' at off-beat position 9",
+                "unstressed syllable of 'sene' at beat position 10"
               ],
-              "detail": "stressed syllable of 'sentence' at off-beat position 5; unstressed syllable of 'sentence' at beat position 6",
+              "detail": "stressed syllable of 'sentence' at off-beat position 5; unstressed syllable of 'sentence' at beat position 6; stressed syllable of 'sene' at off-beat position 9; unstressed syllable of 'sene' at beat position 10",
               "feminine": false,
               "ok": false,
-              "pattern": "..../xx../x",
+              "pattern": "..../x../x",
               "ref": "MR.17",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "aligned": true,
@@ -1331,15 +1269,12 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'highte' at off-beat position 9",
-                "unstressed syllable of 'highte' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'highte' at off-beat position 9; unstressed syllable of 'highte' at beat position 10",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic",
               "feminine": false,
-              "ok": false,
-              "pattern": "......../x",
+              "ok": true,
+              "pattern": ".../x...x/",
               "ref": "MR.19",
               "syllables": 10
             },
@@ -1347,24 +1282,24 @@
               "aligned": true,
               "allowance": "iambic",
               "conflicts": [],
-              "detail": "iambic with a feminine ending",
-              "feminine": true,
+              "detail": "iambic",
+              "feminine": false,
               "ok": true,
-              "pattern": ".../x/x../x",
+              "pattern": ".../x/x...",
               "ref": "MR.20",
-              "syllables": 11
+              "syllables": 10
             }
           ],
           "unaligned": 0
         },
-        "score": 0.35,
+        "score": 0.5,
         "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
         "title": "Stress (alternating pattern against word stress)"
       }
     ],
     "passage": {
       "lines": 20,
-      "sha256": "4a11d0ba485478fd75a9cfa9266e7505c1bff28bea519e7a1033003dc333a5a7"
+      "sha256": "76869f1226126a61a90b5ad05c215cd20e0f169ef90d740870a5c25d5b08762d"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []

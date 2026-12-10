@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "composition_sha256": "23e5c7358438505f414f2d6f68f2a3162e831158639d631bd437b00cfbdc469c",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -96,24 +96,24 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
-            "word": "Hoste"
+            "status": "elided_h",
+            "word": "telle"
           },
           {
             "status": "line_end",
-            "word": "seye"
+            "word": "tale"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "chaucer-gp-skeat:GP.163"
       ],
-      "template": "prologue-3",
-      "text": "Our Hoste tho bad this preest for to seye;"
+      "template": "prologue-2",
+      "text": "This preest bigan for to telle his tale,"
     },
     {
       "beat": 1,
@@ -127,12 +127,16 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
+            "status": "elided_vowel",
             "word": "Nonne"
           },
           {
+            "status": "elided_vowel",
+            "word": "draughte"
+          },
+          {
             "status": "line_end",
-            "word": "obeye"
+            "word": "ale"
           }
         ],
         "kind": "masculine",
@@ -143,14 +147,14 @@
       "sources": [
         "chaucer-gp-skeat:GP.163"
       ],
-      "template": "prologue-3",
-      "text": "And he, with the Nonne, gan obeye."
+      "template": "prologue-2",
+      "text": "With the Nonne, and drank a draughte of ale."
     },
     {
       "beat": 2,
       "fillers": {
-        "hero": "a riche emperour",
-        "place": "in Rome"
+        "hero": "an emperour",
+        "place": "in olde Rome"
       },
       "function": "opening",
       "label": "machine reconstruction",
@@ -158,12 +162,8 @@
       "scansion": {
         "final_e": [
           {
-            "status": "elided_vowel",
-            "word": "riche"
-          },
-          {
             "status": "line_end",
-            "word": "gesse"
+            "word": "blame"
           }
         ],
         "kind": "feminine",
@@ -175,13 +175,13 @@
         "analogue:gesta-romanorum"
       ],
       "template": "opening-2",
-      "text": "Ther was a riche emperour, as I gesse;"
+      "text": "Ther was an emperour, withouten blame,"
     },
     {
       "beat": 2,
       "fillers": {
-        "hero": "a riche emperour",
-        "place": "in Rome"
+        "hero": "an emperour",
+        "place": "in olde Rome"
       },
       "function": "opening",
       "label": "machine reconstruction",
@@ -190,27 +190,31 @@
         "final_e": [
           {
             "status": "pronounced",
-            "word": "Rome"
+            "word": "olde"
           },
           {
             "status": "elided_h",
+            "word": "Rome"
+          },
+          {
+            "status": "pronounced",
             "word": "dwelte"
           },
           {
             "status": "line_end",
-            "word": "symplesse"
+            "word": "dame"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gesta-romanorum"
       ],
       "template": "opening-2",
-      "text": "In Rome dwelte he in gret symplesse."
+      "text": "In olde Rome he dwelte with his dame."
     },
     {
       "beat": 3,
@@ -231,7 +235,7 @@
         "analogue:gesta-romanorum"
       ],
       "template": "hero-3",
-      "text": "He loved God, and ever rightful ay was he,"
+      "text": "He loved God, and rightful ay ful was he,"
     },
     {
       "beat": 3,
@@ -252,7 +256,7 @@
         "analogue:gesta-romanorum"
       ],
       "template": "hero-3",
-      "text": "And lyved in pees and humylitee."
+      "text": "And lyved in gret pees and charitee."
     },
     {
       "beat": 4,
@@ -266,19 +270,19 @@
         "final_e": [
           {
             "status": "line_end",
-            "word": "mette"
+            "word": "wente"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gesta-romanorum"
       ],
       "template": "foe-1",
-      "text": "And on a day a traytour him mette,"
+      "text": "And on a day a traytour to him wente,"
     },
     {
       "beat": 4,
@@ -291,28 +295,28 @@
       "scansion": {
         "final_e": [
           {
-            "status": "elided_h",
-            "word": "herte"
+            "status": "pronounced",
+            "word": "gyle"
           },
           {
-            "status": "pronounced",
-            "word": "hadde"
+            "status": "elided_h",
+            "word": "sone"
           },
           {
             "status": "line_end",
-            "word": "sette"
+            "word": "hente"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gesta-romanorum"
       ],
       "template": "foe-1",
-      "text": "That on his harm his herte hadde sette."
+      "text": "Whom with his fals gyle ful sone he hente."
     },
     {
       "beat": 5,
@@ -386,7 +390,7 @@
           },
           {
             "status": "line_end",
-            "word": "trouthe"
+            "word": "dede"
           }
         ],
         "kind": "feminine",
@@ -398,7 +402,7 @@
         "analogue:gesta-romanorum"
       ],
       "template": "turn-3",
-      "text": "And so bifel, by grace and by his trouthe,"
+      "text": "And so bifel, by grace and by his dede,"
     },
     {
       "beat": 6,
@@ -412,7 +416,7 @@
         "final_e": [
           {
             "status": "line_end",
-            "word": "routhe"
+            "word": "drede"
           }
         ],
         "kind": "feminine",
@@ -424,7 +428,7 @@
         "analogue:gesta-romanorum"
       ],
       "template": "turn-3",
-      "text": "That a traytour was shent; it was no routhe."
+      "text": "That a traytour was shent, withouten drede."
     },
     {
       "beat": 7,
@@ -467,12 +471,12 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
+            "status": "elided_vowel",
             "word": "joye"
           },
           {
             "status": "line_end",
-            "word": "evermore"
+            "word": "swore"
           }
         ],
         "kind": "feminine",
@@ -484,7 +488,7 @@
         "analogue:gesta-romanorum"
       ],
       "template": "reward-1",
-      "text": "Lyved he in joye for evermore."
+      "text": "And lyved he in joye, as God hath swore."
     },
     {
       "beat": 8,
@@ -531,20 +535,24 @@
             "word": "trewe"
           },
           {
+            "status": "elided_vowel",
+            "word": "helpe"
+          },
+          {
             "status": "line_end",
-            "word": "dede"
+            "word": "nede"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:gesta-romanorum"
       ],
       "template": "moral-2",
-      "text": "Beth trewe alwey in word and eek in dede."
+      "text": "Beth trewe ay, and God wol helpe at nede."
     },
     {
       "beat": 9,

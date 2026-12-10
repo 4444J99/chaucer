@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "composition_sha256": "23e5c7358438505f414f2d6f68f2a3162e831158639d631bd437b00cfbdc469c",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -351,15 +351,19 @@
         "final_e": [
           {
             "status": "pronounced",
-            "word": "oure"
+            "word": "Oure"
           },
           {
             "status": "pronounced",
             "word": "Hoste"
           },
           {
+            "status": "elided_vowel",
+            "word": "speke"
+          },
+          {
             "status": "line_end",
-            "word": "preye"
+            "word": "seye"
           }
         ],
         "kind": "feminine",
@@ -372,7 +376,7 @@
         "chaucer_knt_skeat:KnT.859-KnT.3108"
       ],
       "template": "prologue-told-4",
-      "text": "Than oure Hoste gan this Knyght to preye,"
+      "text": "Oure Hoste bad this Knyght speke and seye,"
     },
     {
       "beat": 1,
@@ -420,22 +424,18 @@
           {
             "status": "elided_vowel",
             "word": "dwelte"
-          },
-          {
-            "status": "line_end",
-            "word": "yore"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:sir-gawain"
       ],
       "template": "opening-1",
-      "text": "At Camelot ther dwelte a knyght of yore,"
+      "text": "At Camelot ther dwelte a knyght in lond,"
     },
     {
       "beat": 2,
@@ -449,35 +449,10 @@
       "scansion": {
         "final_e": [
           {
-            "status": "elided_vowel",
+            "status": "pronounced",
             "word": "hadde"
-          },
-          {
-            "status": "line_end",
-            "word": "store"
           }
         ],
-        "kind": "feminine",
-        "ok": true,
-        "reasons": [],
-        "syllables": 11
-      },
-      "sources": [
-        "analogue:sir-gawain"
-      ],
-      "template": "opening-1",
-      "text": "That hadde of worldly good but litel store."
-    },
-    {
-      "beat": 3,
-      "fillers": {
-        "virtue": "curteys"
-      },
-      "function": "hero",
-      "label": "machine reconstruction",
-      "ref": "MR.5",
-      "scansion": {
-        "final_e": [],
         "kind": "masculine",
         "ok": true,
         "reasons": [],
@@ -486,13 +461,49 @@
       "sources": [
         "analogue:sir-gawain"
       ],
-      "template": "hero-3",
-      "text": "He loved God, and ever curteys ay was he,"
+      "template": "opening-1",
+      "text": "That hadde but litel good in his hond."
     },
     {
       "beat": 3,
       "fillers": {
-        "virtue": "curteys"
+        "deed": "kepe his trouthe",
+        "virtue": "gentil"
+      },
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.5",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "koude"
+          },
+          {
+            "status": "elided_h",
+            "word": "kepe"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "trouthe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:sir-gawain"
+      ],
+      "template": "hero-2",
+      "text": "Wel he koude kepe his trouthe al the day,"
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "deed": "kepe his trouthe",
+        "virtue": "gentil"
       },
       "function": "hero",
       "label": "machine reconstruction",
@@ -507,8 +518,8 @@
       "sources": [
         "analogue:sir-gawain"
       ],
-      "template": "hero-3",
-      "text": "And lyved in pees and humylitee."
+      "template": "hero-2",
+      "text": "And gentil he was, sothly ay alway."
     },
     {
       "beat": 4,
@@ -523,22 +534,18 @@
           {
             "status": "pronounced",
             "word": "Grene"
-          },
-          {
-            "status": "line_end",
-            "word": "gyle"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:sir-gawain"
       ],
       "template": "foe-3",
-      "text": "But the Grene Knyght, that was ful of gyle,"
+      "text": "But the Grene Knyght, that was a fel man,"
     },
     {
       "beat": 4,
@@ -553,22 +560,18 @@
           {
             "status": "elided_h",
             "word": "waite"
-          },
-          {
-            "status": "line_end",
-            "word": "wyle"
           }
         ],
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
-        "syllables": 11
+        "syllables": 10
       },
       "sources": [
         "analogue:sir-gawain"
       ],
       "template": "foe-3",
-      "text": "Gan for to waite him with many a wyle."
+      "text": "Gan for to waite him harm, whan he bigan."
     },
     {
       "beat": 5,
@@ -586,7 +589,7 @@
           },
           {
             "status": "pronounced",
-            "word": "drede"
+            "word": "have"
           }
         ],
         "kind": "masculine",
@@ -598,7 +601,7 @@
         "analogue:sir-gawain"
       ],
       "template": "speech-1",
-      "text": "\"Be trewe,\" quod he, \"and drede thee noght;"
+      "text": "\"Be trewe,\" quod he, \"as I have taught;"
     },
     {
       "beat": 5,
@@ -619,7 +622,7 @@
         "analogue:sir-gawain"
       ],
       "template": "speech-1",
-      "text": "God quyteth him that trewely hath wroght.\""
+      "text": "God quyteth alwey him that dredeth naught.\""
     },
     {
       "beat": 6,
@@ -782,12 +785,12 @@
       "scansion": {
         "final_e": [
           {
-            "status": "pronounced",
+            "status": "elided_vowel",
             "word": "joye"
           },
           {
             "status": "line_end",
-            "word": "evermore"
+            "word": "swore"
           }
         ],
         "kind": "feminine",
@@ -799,7 +802,7 @@
         "analogue:sir-gawain"
       ],
       "template": "reward-1",
-      "text": "Lyved he in joye for evermore."
+      "text": "And lyved he in joye, as God hath swore."
     },
     {
       "beat": 9,
@@ -842,8 +845,12 @@
       "scansion": {
         "final_e": [
           {
+            "status": "elided_vowel",
+            "word": "helpe"
+          },
+          {
             "status": "line_end",
-            "word": "dede"
+            "word": "nede"
           }
         ],
         "kind": "feminine",
@@ -855,7 +862,7 @@
         "analogue:sir-gawain"
       ],
       "template": "moral-2",
-      "text": "Beth curteys alwey in word and in dede."
+      "text": "Beth curteys ay, and God wol helpe at nede."
     },
     {
       "beat": 10,

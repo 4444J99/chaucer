@@ -1,5 +1,5 @@
 {
-  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "composition_sha256": "23e5c7358438505f414f2d6f68f2a3162e831158639d631bd437b00cfbdc469c",
   "corpus": {
     "file": "chaucer_gp_skeat.txt",
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
@@ -206,7 +206,7 @@
         "chaucer-gp-skeat:GP.110"
       ],
       "template": "prologue-gest-validated",
-      "text": "A tale of som good yeman, I thee pray.\""
+      "text": "A tale of som good yeman, if ye may.\""
     },
     {
       "beat": 2,
@@ -216,14 +216,6 @@
       "ref": "MR.3",
       "scansion": {
         "final_e": [
-          {
-            "status": "pronounced",
-            "word": "grene"
-          },
-          {
-            "status": "pronounced",
-            "word": "wode"
-          },
           {
             "status": "elided_vowel",
             "word": "dwelte"
@@ -238,7 +230,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "opening-gest-validated",
-      "text": "In grene wode dwelte, as men han told,"
+      "text": "A yeman dwelte, as men han told, in wood,"
     },
     {
       "beat": 2,
@@ -248,6 +240,10 @@
       "ref": "MR.4",
       "scansion": {
         "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "herte"
+          },
           {
             "status": "elided_vowel",
             "word": "stronge"
@@ -262,7 +258,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "opening-gest-validated",
-      "text": "A yeman that was hardy, stronge and bold."
+      "text": "Hardy of herte, and stronge and bold and good,"
     },
     {
       "beat": 3,
@@ -273,12 +269,20 @@
       "scansion": {
         "final_e": [
           {
+            "status": "elided_h",
+            "word": "grene"
+          },
+          {
             "status": "elided_vowel",
-            "word": "bowe"
+            "word": "wente"
+          },
+          {
+            "status": "pronounced",
+            "word": "stronge"
           },
           {
             "status": "line_end",
-            "word": "dere"
+            "word": "bowe"
           }
         ],
         "kind": "feminine",
@@ -290,7 +294,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "hero-gest-validated",
-      "text": "He bar a bowe, and was to gestes dere,"
+      "text": "In grene he wente, and bar a stronge bowe,"
     },
     {
       "beat": 3,
@@ -305,16 +309,8 @@
             "word": "alle"
           },
           {
-            "status": "pronounced",
-            "word": "made"
-          },
-          {
-            "status": "pronounced",
-            "word": "faire"
-          },
-          {
             "status": "line_end",
-            "word": "chere"
+            "word": "lowe"
           }
         ],
         "kind": "feminine",
@@ -326,7 +322,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "hero-gest-validated",
-      "text": "And to hem alle he made faire chere."
+      "text": "And to hem alle he was ful good and lowe."
     },
     {
       "beat": 4,
@@ -337,8 +333,12 @@
       "scansion": {
         "final_e": [
           {
+            "status": "elided_vowel",
+            "word": "ladde"
+          },
+          {
             "status": "pronounced",
-            "word": "broghte"
+            "word": "strange"
           }
         ],
         "kind": "masculine",
@@ -350,7 +350,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "helper-gest-validated",
-      "text": "His man cam in, and broghte, by the light,"
+      "text": "His man cam in, and ladde a strange wight,"
     },
     {
       "beat": 4,
@@ -417,12 +417,8 @@
       "scansion": {
         "final_e": [
           {
-            "status": "elided_vowel",
-            "word": "hadde"
-          },
-          {
             "status": "line_end",
-            "word": "sette"
+            "word": "bisette"
           }
         ],
         "kind": "feminine",
@@ -434,7 +430,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "trouble-gest-validated",
-      "text": "And for his lond the abbot hadde it sette."
+      "text": "And for his lond the abbot him bisette."
     },
     {
       "beat": 6,
@@ -443,17 +439,22 @@
       "label": "machine reconstruction",
       "ref": "MR.11",
       "scansion": {
-        "final_e": [],
-        "kind": "masculine",
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "mede"
+          }
+        ],
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
       "template": "speech-gest-validated",
-      "text": "\"Sir knight,\" quod he, \"my silver shal be sent,"
+      "text": "\"Sir knight,\" quod he, \"I wol thee yeve good mede,"
     },
     {
       "beat": 6,
@@ -470,18 +471,22 @@
           {
             "status": "elided_vowel",
             "word": "dette"
+          },
+          {
+            "status": "line_end",
+            "word": "spede"
           }
         ],
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
-        "syllables": 10
+        "syllables": 11
       },
       "sources": [
         "analogue:gest-robyn-hode"
       ],
       "template": "speech-gest-validated",
-      "text": "To paye thy dette, er that thou be went.\""
+      "text": "To paye thy dette, I wol thee wel spede.\""
     },
     {
       "beat": 7,
@@ -561,10 +566,6 @@
           {
             "status": "elided_vowel",
             "word": "kepte"
-          },
-          {
-            "status": "elided_h",
-            "word": "wente"
           }
         ],
         "kind": "masculine",
@@ -576,7 +577,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "turn-gest-validated",
-      "text": "His lond he kepte, and so he wente his way."
+      "text": "His lond he kepte, as wel as ever he may."
     },
     {
       "beat": 9,
@@ -600,7 +601,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "reward-gest-validated",
-      "text": "The knight him payde agayn, as it was right,"
+      "text": "The knight him payde agayn with al his might,"
     },
     {
       "beat": 9,
@@ -609,12 +610,7 @@
       "label": "machine reconstruction",
       "ref": "MR.18",
       "scansion": {
-        "final_e": [
-          {
-            "status": "elided_vowel",
-            "word": "herte"
-          }
-        ],
+        "final_e": [],
         "kind": "masculine",
         "ok": true,
         "reasons": [],
@@ -624,7 +620,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "reward-gest-validated",
-      "text": "And thanked him with al his herte and might."
+      "text": "And thanked him, that was a worthy wight."
     },
     {
       "beat": 10,
@@ -660,7 +656,7 @@
         "final_e": [
           {
             "status": "elided_vowel",
-            "word": "dide"
+            "word": "dwelte"
           }
         ],
         "kind": "masculine",
@@ -672,7 +668,7 @@
         "analogue:gest-robyn-hode"
       ],
       "template": "moral-gest-validated",
-      "text": "And so it dide, as ye han understood."
+      "text": "And so it was with him that dwelte in wood."
     },
     {
       "beat": 11,
@@ -716,7 +712,7 @@
           },
           {
             "status": "line_end",
-            "word": "place"
+            "word": "space"
           }
         ],
         "kind": "feminine",
@@ -728,7 +724,7 @@
         "chaucer-gp-skeat:GP.101-GP.117"
       ],
       "template": "close-gest-validated",
-      "text": "That we may come to his blisful place."
+      "text": "That we may come to his blisful space."
     }
   ],
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",

@@ -112,15 +112,15 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 |-----|------|------|------:|----------------:|-----------:|:--------:|
 | `corpus/reconstructions/plowman.outbound-1.json` | sample | `plowman.outbound-1` | 20 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/daily/2026-12-01` | daily | `yeoman-knights-servant.outbound-1` | 22 | 100.00% | 100.00% | yes |
-| `corpus/reconstructions/daily/2026-12-02` | daily | `second-priest-with-prioress.outbound-1` | 16 | 100.00% | 50.00% | yes |
-| `corpus/reconstructions/daily/2026-12-03` | daily | `third-priest-with-prioress.outbound-1` | 18 | 100.00% | 50.00% | yes |
-| `corpus/reconstructions/daily/2026-12-04` | daily | `haberdasher.outbound-1` | 20 | 100.00% | 35.00% | yes |
-| `corpus/reconstructions/daily/2026-12-05` | daily | `carpenter.outbound-1` | 20 | 100.00% | 35.00% | yes |
-| `corpus/reconstructions/daily/2026-12-06` | daily | `weaver.outbound-1` | 20 | 100.00% | 35.00% | yes |
-| `corpus/reconstructions/daily/2026-12-07` | daily | `dyer.outbound-1` | 20 | 100.00% | 50.00% | yes |
-| `corpus/reconstructions/daily/2026-12-08` | daily | `tapestry-maker.outbound-1` | 20 | 100.00% | 35.00% | yes |
+| `corpus/reconstructions/daily/2026-12-02` | daily | `second-priest-with-prioress.outbound-1` | 16 | 100.00% | 37.50% | yes |
+| `corpus/reconstructions/daily/2026-12-03` | daily | `third-priest-with-prioress.outbound-1` | 18 | 100.00% | 44.44% | yes |
+| `corpus/reconstructions/daily/2026-12-04` | daily | `haberdasher.outbound-1` | 20 | 100.00% | 40.00% | yes |
+| `corpus/reconstructions/daily/2026-12-05` | daily | `carpenter.outbound-1` | 20 | 100.00% | 45.00% | yes |
+| `corpus/reconstructions/daily/2026-12-06` | daily | `weaver.outbound-1` | 20 | 100.00% | 50.00% | yes |
+| `corpus/reconstructions/daily/2026-12-07` | daily | `dyer.outbound-1` | 20 | 100.00% | 40.00% | yes |
+| `corpus/reconstructions/daily/2026-12-08` | daily | `tapestry-maker.outbound-1` | 20 | 100.00% | 45.00% | yes |
 | `corpus/reconstructions/daily/2026-12-09` | daily | `plowman.outbound-1` | 20 | 100.00% | 100.00% | yes |
-| `corpus/reconstructions/daily/2026-12-10` | daily | `knight.outbound-2` | 20 | 100.00% | 60.00% | yes |
+| `corpus/reconstructions/daily/2026-12-10` | daily | `knight.outbound-2` | 20 | 100.00% | 55.00% | yes |
 | `corpus/reconstructions/full/2026-12-01` | full | `yeoman-knights-servant.outbound-1` | 220 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-01-carpenter` | full | `carpenter.outbound-1` | 204 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-01-plowman` | full | `plowman.outbound-1` | 202 | 100.00% | 100.00% | yes |
