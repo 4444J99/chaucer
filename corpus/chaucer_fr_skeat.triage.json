@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 109,
-    "passed": 291,
+    "failed": 113,
+    "passed": 287,
     "total": 400
   },
   "candidates": [
@@ -20,18 +20,32 @@
       "word": "have"
     },
     {
+      "broken": 0,
+      "fixed": 4,
+      "fixed_refs": [
+        "FrT.1464",
+        "FrT.1483",
+        "FrT.1501",
+        "FrT.1507"
+      ],
+      "gain": 4,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "tyme"
+    },
+    {
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
-        "FrT.1490",
-        "FrT.1496",
-        "FrT.1544",
-        "FrT.1621"
+        "FrT.1395",
+        "FrT.1424",
+        "FrT.1515",
+        "FrT.1626"
       ],
       "gain": 3,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "body"
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "dere"
     },
     {
       "broken": 0,
@@ -48,19 +62,6 @@
     },
     {
       "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "FrT.1483",
-        "FrT.1501",
-        "FrT.1507"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "tyme"
-    },
-    {
-      "broken": 0,
       "fixed": 2,
       "fixed_refs": [
         "FrT.1398",
@@ -70,6 +71,19 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "wolde"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "FrT.1490",
+        "FrT.1544",
+        "FrT.1621"
+      ],
+      "gain": 2,
+      "in_failing_lines": 5,
+      "variant": "syncope",
+      "word": "body"
     },
     {
       "broken": 1,
@@ -194,6 +208,19 @@
       "word": "swiche"
     },
     {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
+        "FrP.1285",
+        "FrT.1385",
+        "FrT.1633"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "every"
+    },
+    {
       "broken": 1,
       "fixed": 2,
       "fixed_refs": [
@@ -275,16 +302,15 @@
       "word": "companye"
     },
     {
-      "broken": 1,
-      "fixed": 2,
+      "broken": 0,
+      "fixed": 1,
       "fixed_refs": [
-        "FrT.1395",
-        "FrT.1424"
+        "FrP.1285"
       ],
       "gain": 1,
       "in_failing_lines": 2,
       "variant": "no_final_e",
-      "word": "dere"
+      "word": "ende"
     },
     {
       "broken": 0,
@@ -340,6 +366,17 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "swete"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "FrP.1285"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "tounes"
     },
     {
       "broken": 0,
@@ -423,59 +460,26 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "FrT.1515"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "afterward"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "FrT.1649"
       ],
       "gain": 1,
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "agryse"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "FrT.1612"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "alas"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "FrT.1514"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "algates"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "FrT.1596"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "no_final_e",
-      "word": "answere"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "FrT.1596"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "answere"
     }
   ],
-  "candidates_considered": 249,
+  "candidates_considered": 254,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_fr_skeat.txt"

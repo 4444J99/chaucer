@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 51,
-    "passed": 235,
+    "failed": 58,
+    "passed": 228,
     "total": 286
   },
   "candidates": [
@@ -69,6 +69,19 @@
       "word": "many"
     },
     {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
+        "PhyT.119",
+        "PhyT.148",
+        "PhyT.178"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "dere"
+    },
+    {
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
@@ -78,6 +91,17 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "wolde"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.17"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "bete"
     },
     {
       "broken": 0,
@@ -204,6 +228,17 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "PhyT.24"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "axe"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "PhyT.191"
       ],
       "gain": 1,
@@ -287,6 +322,17 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "cristes"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.108"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "dede"
     },
     {
       "broken": 0,
@@ -408,53 +454,9 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "humilitee"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.240"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "no_final_e",
-      "word": "iepte"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.240"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "iepte"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.228"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "iuged"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.198"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "iugement"
     }
   ],
-  "candidates_considered": 140,
+  "candidates_considered": 157,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_phy_skeat.txt"

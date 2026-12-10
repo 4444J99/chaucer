@@ -234,3 +234,13 @@ def test_bi_words_that_are_not_prefixed_keep_initial_stress():
     for word in ("bigan", "biforn", "bisyde", "biseke"):
         marks = stress.word_marks(stress.scan_line(word))[0]
         assert marks[0] == stress.UNSTRESSED and marks[1] == stress.STRESSED, word
+
+
+def test_a_prefixed_stem_keeps_its_full_vowel():
+    # Codex review of #243: the stressed stem of bi-fel and bi-hest is not the schwa the
+    # word-final test had marked
+    from chaucer.middle_english.phonology import transcribe
+
+    assert transcribe("bifel") == "bɪ.ˈfɛl"
+    assert transcribe("bihest") == "bɪ.ˈhɛst"
+    assert transcribe("bishop") == "ˈbiː.ʃɔp"

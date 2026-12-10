@@ -1,22 +1,22 @@
 {
   "baseline": {
-    "failed": 170,
-    "passed": 708,
+    "failed": 186,
+    "passed": 692,
     "total": 878
   },
   "candidates": [
     {
       "broken": 0,
-      "fixed": 8,
+      "fixed": 9,
       "fixed_refs": [
+        "MkP.3083",
         "MkP.3084",
         "MkT.3244",
         "MkT.3309",
-        "MkT.3335",
-        "MkT.3443"
+        "MkT.3335"
       ],
-      "gain": 8,
-      "in_failing_lines": 12,
+      "gain": 9,
+      "in_failing_lines": 14,
       "variant": "no_final_e",
       "word": "hadde"
     },
@@ -36,6 +36,21 @@
       "word": "many"
     },
     {
+      "broken": 2,
+      "fixed": 7,
+      "fixed_refs": [
+        "MkT.3185",
+        "MkT.3191",
+        "MkT.3330",
+        "MkT.3379",
+        "MkT.3566"
+      ],
+      "gain": 5,
+      "in_failing_lines": 8,
+      "variant": "no_final_e",
+      "word": "fortune"
+    },
+    {
       "broken": 0,
       "fixed": 5,
       "fixed_refs": [
@@ -46,24 +61,9 @@
         "MkT.3626"
       ],
       "gain": 5,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "wolde"
-    },
-    {
-      "broken": 2,
-      "fixed": 6,
-      "fixed_refs": [
-        "MkT.3185",
-        "MkT.3330",
-        "MkT.3379",
-        "MkT.3566",
-        "MkT.3709"
-      ],
-      "gain": 4,
       "in_failing_lines": 7,
       "variant": "no_final_e",
-      "word": "fortune"
+      "word": "wolde"
     },
     {
       "broken": 0,
@@ -109,6 +109,20 @@
       "word": "more"
     },
     {
+      "broken": 0,
+      "fixed": 4,
+      "fixed_refs": [
+        "MkT.3191",
+        "MkT.3242",
+        "MkT.3468",
+        "MkT.3708"
+      ],
+      "gain": 4,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "dere"
+    },
+    {
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
@@ -121,6 +135,20 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "alle"
+    },
+    {
+      "broken": 1,
+      "fixed": 4,
+      "fixed_refs": [
+        "MkT.3355",
+        "MkT.3474",
+        "MkT.3511",
+        "MkT.3696"
+      ],
+      "gain": 3,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "dede"
     },
     {
       "broken": 0,
@@ -160,6 +188,21 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "wered"
+    },
+    {
+      "broken": 6,
+      "fixed": 8,
+      "fixed_refs": [
+        "MkT.3185",
+        "MkT.3191",
+        "MkT.3330",
+        "MkT.3379",
+        "MkT.3566"
+      ],
+      "gain": 2,
+      "in_failing_lines": 8,
+      "variant": "syncope",
+      "word": "fortune"
     },
     {
       "broken": 1,
@@ -288,6 +331,30 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "MkT.3828",
+        "MkT.3911"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "ende"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MkT.3193",
+        "MkT.3573"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "inne"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "MkT.3199",
         "MkT.3794"
       ],
@@ -336,6 +403,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "MkT.3900",
+        "MkT.3911"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "storie"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "MkT.3656",
         "MkT.3742"
       ],
@@ -372,6 +451,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "MkT.3307",
+        "MkT.3828"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "worldes"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "MkT.3356",
         "MkT.3621"
       ],
@@ -379,21 +470,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "yonge"
-    },
-    {
-      "broken": 6,
-      "fixed": 7,
-      "fixed_refs": [
-        "MkT.3185",
-        "MkT.3330",
-        "MkT.3379",
-        "MkT.3566",
-        "MkT.3709"
-      ],
-      "gain": 1,
-      "in_failing_lines": 7,
-      "variant": "syncope",
-      "word": "fortune"
     },
     {
       "broken": 0,
@@ -405,6 +481,18 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "ierusalem"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "MkT.3353",
+        "MkT.3770"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "rede"
     },
     {
       "broken": 0,
@@ -428,87 +516,9 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "awey"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "MkT.3404"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "birafte"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "MkT.3404"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "birafte"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "MkT.3669"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "brende"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "MkT.3895"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "capitolie"
-    },
-    {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "MkT.3627",
-        "MkT.3637"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "hunger"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "MkT.3783"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iewes"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "MkT.3588"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "ioye"
     }
   ],
-  "candidates_considered": 415,
+  "candidates_considered": 441,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mk_skeat.txt"

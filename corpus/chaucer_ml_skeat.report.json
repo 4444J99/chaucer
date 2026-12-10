@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 86,
+      "count": 95,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -18,12 +18,14 @@
         "MLI.25",
         "MLI.27",
         "MLI.50",
+        "MLI.76",
         "MLI.81",
         "MLP.132",
         "MLT.134",
         "MLT.145",
         "MLT.163",
         "MLT.175",
+        "MLT.195",
         "MLT.197",
         "MLT.208",
         "MLT.217",
@@ -31,6 +33,7 @@
         "MLT.233",
         "MLT.253",
         "MLT.255",
+        "MLT.266",
         "MLT.273",
         "MLT.276",
         "MLT.279",
@@ -43,13 +46,16 @@
         "MLT.372",
         "MLT.374",
         "MLT.389",
+        "MLT.397",
         "MLT.409",
+        "MLT.413",
         "MLT.423",
+        "MLT.433",
         "MLT.444",
         "MLT.453",
+        "MLT.455",
         "MLT.466",
         "MLT.500",
-        "MLT.518",
         "MLT.520",
         "MLT.531",
         "MLT.532",
@@ -65,11 +71,14 @@
         "MLT.755",
         "MLT.778",
         "MLT.824",
+        "MLT.832",
         "MLT.849",
         "MLT.866",
         "MLT.867",
         "MLT.873",
         "MLT.889",
+        "MLT.891",
+        "MLT.894",
         "MLT.895",
         "MLT.898",
         "MLT.911",
@@ -92,8 +101,8 @@
         "MLT.1138",
         "MLT.1142",
         "MLT.1143",
+        "MLT.1156",
         "MLT.1157",
-        "MLT.1159",
         "MLE.1163",
         "MLE.1171",
         "MLE.1186"
@@ -111,9 +120,9 @@
         "MLI.38",
         "MLI.51",
         "MLI.60",
-        "MLI.84",
         "MLI.87",
         "MLI.90",
+        "MLI.94",
         "MLP.102",
         "MLP.103",
         "MLP.107",
@@ -133,6 +142,7 @@
         "MLT.222",
         "MLT.223",
         "MLT.228",
+        "MLT.237",
         "MLT.245",
         "MLT.250",
         "MLT.264",
@@ -149,14 +159,15 @@
         "MLT.327",
         "MLT.345",
         "MLT.346",
-        "MLT.356",
         "MLT.358",
         "MLT.363",
         "MLT.376",
         "MLT.405",
+        "MLT.412",
         "MLT.418",
         "MLT.420",
         "MLT.431",
+        "MLT.447",
         "MLT.448",
         "MLT.471",
         "MLT.472",
@@ -171,6 +182,7 @@
         "MLT.526",
         "MLT.536",
         "MLT.541",
+        "MLT.545",
         "MLT.548",
         "MLT.550",
         "MLT.551",
@@ -198,7 +210,6 @@
         "MLT.737",
         "MLT.738",
         "MLT.740",
-        "MLT.741",
         "MLT.742",
         "MLT.750",
         "MLT.770",
@@ -214,7 +225,6 @@
         "MLT.879",
         "MLT.902",
         "MLT.910",
-        "MLT.925",
         "MLT.930",
         "MLT.931",
         "MLT.936",
@@ -236,7 +246,6 @@
         "MLT.1109",
         "MLT.1120",
         "MLT.1139",
-        "MLT.1162",
         "MLE.1164",
         "MLE.1170",
         "MLE.1178"
@@ -249,15 +258,23 @@
       "refs": []
     },
     "irregular": {
-      "count": 5,
+      "count": 13,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
+        "MLI.84",
         "MLI.91",
+        "MLT.356",
         "MLT.404",
         "MLT.505",
+        "MLT.518",
         "MLT.621",
-        "MLT.814"
+        "MLT.741",
+        "MLT.814",
+        "MLT.925",
+        "MLT.1091",
+        "MLT.1159",
+        "MLT.1162"
       ]
     },
     "lexicon": {
@@ -1422,9 +1439,29 @@
       "text": "O Ypermistra, Penelopee, Alceste,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'comendeth'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'comendeth'",
+            "kind": "syncope",
+            "word": "comendeth",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLI.76",
       "syllables": 11,
       "text": "Your wyfhod he comendeth with the beste!"
@@ -1510,21 +1547,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "final_e",
+        "cause": "irregular",
         "evidence": [
-          "leave the final -e of 'tale' unsounded"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'tale' unsounded",
-            "kind": "unsound_final_e",
-            "word": "tale",
-            "word_index": 5
-          }
-        ]
+        "repairs": []
       },
       "kind": null,
       "ok": false,
@@ -1661,9 +1689,31 @@
       "text": "_Metamorphoseos_ wot what I mene:--"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'recche' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'recche' unsounded",
+            "kind": "unsound_final_e",
+            "word": "recche",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLI.94",
       "syllables": 11,
       "text": "But nathelees, I recche noght a bene"
@@ -2535,7 +2585,8 @@
         "cause": "elision",
         "evidence": [
           "elide the vowel of 'the' before the next word's vowel or weak h",
-          "leave the final -e of 'Rome' unsounded"
+          "leave the final -e of 'Rome' unsounded",
+          "syncopate an unstressed syllable of 'comen'"
         ],
         "recognised": false,
         "repairs": [
@@ -2554,6 +2605,14 @@
             "kind": "unsound_final_e",
             "word": "Rome",
             "word_index": 5
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'comen'",
+            "kind": "syncope",
+            "word": "comen",
+            "word_index": 1
           }
         ]
       },
@@ -3393,10 +3452,30 @@
       "text": "For in the sterres, clerer than is glas,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'writen'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'writen'",
+            "kind": "syncope",
+            "word": "writen",
+            "word_index": 1
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.195",
       "stanza": 9,
       "stanza_line": 6,
@@ -4118,10 +4197,32 @@
       "text": "That, in destruccioun of Maumetrye,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'lawe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'lawe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "lawe",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.237",
       "stanza": 15,
       "stanza_line": 6,
@@ -4405,7 +4506,8 @@
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h"
+          "elide the vowel of 'the' before the next word's vowel or weak h",
+          "leave the final -e of 'nowe' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -4416,6 +4518,14 @@
             "kind": "hiatus",
             "word": "the",
             "word_index": 7
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'nowe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "nowe",
+            "word_index": 4
           }
         ]
       },
@@ -4562,10 +4672,30 @@
       "text": "Ful pale arist, and dresseth hir to wende;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'other'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'other'",
+            "kind": "syncope",
+            "word": "other",
+            "word_index": 7
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.266",
       "stanza": 19,
       "stanza_line": 7,
@@ -6168,30 +6298,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "final_e",
+        "cause": "irregular",
         "evidence": [
-          "leave the final -e of 'have' unsounded",
-          "leave the final -e of 'nede' unsounded"
+          "13 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'have' unsounded",
-            "kind": "unsound_final_e",
-            "word": "have",
-            "word_index": 2
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'nede' unsounded",
-            "kind": "unsound_final_e",
-            "word": "nede",
-            "word_index": 3
-          }
-        ]
+        "repairs": []
       },
       "form": "rhyme_royal",
       "kind": null,
@@ -6843,10 +6955,30 @@
       "text": "Receyveth hir with al-so glad a chere"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'moder'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'moder'",
+            "kind": "syncope",
+            "word": "moder",
+            "word_index": 2
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.397",
       "stanza": 38,
       "stanza_line": 5,
@@ -7081,10 +7213,30 @@
       "text": "The fruyt of this matere is that I telle."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'tyme' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'tyme' unsounded",
+            "kind": "unsound_final_e",
+            "word": "tyme",
+            "word_index": 1
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.412",
       "stanza": 40,
       "stanza_line": 6,
@@ -7092,10 +7244,30 @@
       "text": "Whan tyme cam, men thoughte it for the beste"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 6
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.413",
       "stanza": 40,
       "stanza_line": 7,
@@ -7416,10 +7588,30 @@
       "text": "This olde sowdanesse, cursed crone,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'frendes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'frendes'",
+            "kind": "syncope",
+            "word": "frendes",
+            "word_index": 3
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.433",
       "stanza": 43,
       "stanza_line": 6,
@@ -7634,10 +7826,32 @@
       "text": "O my Custance, ful of benignitee,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'yonge' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'yonge' unsounded",
+            "kind": "unsound_final_e",
+            "word": "yonge",
+            "word_index": 2
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.447",
       "stanza": 45,
       "stanza_line": 6,
@@ -7762,10 +7976,30 @@
       "text": "Me fro the feend, and fro his clawes kepe,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'drenchen'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'drenchen'",
+            "kind": "syncope",
+            "word": "drenchen",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.455",
       "stanza": 46,
       "stanza_line": 7,
@@ -8765,21 +8999,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "elision",
+        "cause": "irregular",
         "evidence": [
-          "syncopate an unstressed syllable of 'delivere'"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'delivere'",
-            "kind": "syncope",
-            "word": "delivere",
-            "word_index": 2
-          }
-        ]
+        "repairs": []
       },
       "form": "rhyme_royal",
       "kind": null,
@@ -9312,10 +9537,30 @@
       "text": "To Walis fled the cristianitee"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'olde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'olde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "olde",
+            "word_index": 1
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.545",
       "stanza": 59,
       "stanza_line": 6,
@@ -12673,21 +12918,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "final_e",
+        "cause": "irregular",
         "evidence": [
-          "leave the final -e of 'take' unsounded"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'take' unsounded",
-            "kind": "unsound_final_e",
-            "word": "take",
-            "word_index": 7
-          }
-        ]
+        "repairs": []
       },
       "form": "rhyme_royal",
       "kind": null,
@@ -14040,10 +14276,30 @@
       "text": "As strong as ever he was, he is yet now."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'moder'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'moder'",
+            "kind": "syncope",
+            "word": "moder",
+            "word_index": 7
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.832",
       "stanza": 100,
       "stanza_line": 6,
@@ -15012,10 +15268,30 @@
       "text": "The hand was knowe that the lettre wroot,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'cursed'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'cursed'",
+            "kind": "syncope",
+            "word": "cursed",
+            "word_index": 6
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.891",
       "stanza": 109,
       "stanza_line": 2,
@@ -15045,10 +15321,30 @@
       "text": "Theffect is this, that Alla, out of drede,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'moder'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'moder'",
+            "kind": "syncope",
+            "word": "moder",
+            "word_index": 1
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.894",
       "stanza": 109,
       "stanza_line": 5,
@@ -15514,30 +15810,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "final_e",
+        "cause": "irregular",
         "evidence": [
-          "leave the final -e of 'foule' unsounded",
-          "leave the final -e of 'luxurie' unsounded"
+          "13 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'foule' unsounded",
-            "kind": "unsound_final_e",
-            "word": "foule",
-            "word_index": 1
-          },
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'luxurie' unsounded",
-            "kind": "unsound_final_e",
-            "word": "luxurie",
-            "word_index": 4
-          }
-        ]
+        "repairs": []
       },
       "form": "rhyme_royal",
       "kind": null,
@@ -18254,10 +18532,21 @@
       "text": "As he that is of cristen folk the flour,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.1091",
       "stanza": 137,
       "stanza_line": 6,
@@ -19423,10 +19712,30 @@
       "text": "She herieth god an hundred thousand sythe."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'holy' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'holy' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "holy",
+            "word_index": 4
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MLT.1156",
       "stanza": 147,
       "stanza_line": 1,
@@ -19478,21 +19787,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "elision",
+        "cause": "irregular",
         "evidence": [
-          "syncopate an unstressed syllable of 'fareth'"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'fareth'",
-            "kind": "syncope",
-            "word": "fareth",
-            "word_index": 1
-          }
-        ]
+        "repairs": []
       },
       "form": "rhyme_royal",
       "kind": null,
@@ -19553,21 +19853,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "final_e",
+        "cause": "irregular",
         "evidence": [
-          "leave the final -e of 'alle' unsounded"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'alle' unsounded",
-            "kind": "unsound_final_e",
-            "word": "alle",
-            "word_index": 3
-          }
-        ]
+        "repairs": []
       },
       "form": "rhyme_royal",
       "kind": null,
@@ -19957,13 +20248,13 @@
   ],
   "parts": [
     {
-      "failed": 26,
+      "failed": 28,
       "first": "MLI.1",
       "form": "heroic_couplet",
       "last": "MLI.98",
       "part": "MLI",
-      "pass_rate": 0.7347,
-      "passed": 72,
+      "pass_rate": 0.7143,
+      "passed": 70,
       "total": 98
     },
     {
@@ -19979,15 +20270,15 @@
       "total": 35
     },
     {
-      "failed": 268,
+      "failed": 283,
       "first": "MLT.134",
       "form": "rhyme_royal",
       "last": "MLT.1162",
       "part": "MLT",
-      "pass_rate": 0.7396,
-      "passed": 761,
+      "pass_rate": 0.725,
+      "passed": 746,
       "stanzas": 147,
-      "stanzas_all_pass": 17,
+      "stanzas_all_pass": 15,
       "total": 1029
     },
     {
@@ -20007,13 +20298,13 @@
     "sha256": "1f0b3c2594355e09ba96a84851268682bf2f0c6a1c366ea67eb6d9e24831491e"
   },
   "summary": {
-    "failed": 313,
-    "failed_excluding_recognised": 313,
-    "pass_rate": 0.737,
-    "passed": 877,
+    "failed": 330,
+    "failed_excluding_recognised": 330,
+    "pass_rate": 0.7227,
+    "passed": 860,
     "recognised": 0,
     "total": 1190,
-    "valid": 877,
-    "valid_rate": 0.737
+    "valid": 860,
+    "valid_rate": 0.7227
   }
 }

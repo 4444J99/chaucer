@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 148,
-    "passed": 598,
+    "failed": 161,
+    "passed": 585,
     "total": 746
   },
   "candidates": [
@@ -22,18 +22,31 @@
     },
     {
       "broken": 0,
-      "fixed": 6,
+      "fixed": 5,
       "fixed_refs": [
         "MilP.3172",
         "MilT.3280",
         "MilT.3349",
         "MilT.3679",
-        "MilT.3715"
+        "MilT.3754"
       ],
-      "gain": 6,
+      "gain": 5,
       "in_failing_lines": 9,
       "variant": "no_final_e",
       "word": "love"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "MilP.3128",
+        "MilT.3378",
+        "MilT.3822"
+      ],
+      "gain": 3,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "ale"
     },
     {
       "broken": 1,
@@ -79,6 +92,19 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
+        "MilT.3369",
+        "MilT.3501",
+        "MilT.3662"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "iohn"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
         "MilT.3532",
         "MilT.3541",
         "MilT.3575"
@@ -87,6 +113,20 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "undertake"
+    },
+    {
+      "broken": 2,
+      "fixed": 4,
+      "fixed_refs": [
+        "MilT.3280",
+        "MilT.3638",
+        "MilT.3775",
+        "MilT.3848"
+      ],
+      "gain": 2,
+      "in_failing_lines": 11,
+      "variant": "no_final_e",
+      "word": "seyde"
     },
     {
       "broken": 4,
@@ -102,6 +142,20 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "sholde"
+    },
+    {
+      "broken": 2,
+      "fixed": 4,
+      "fixed_refs": [
+        "MilT.3501",
+        "MilT.3588",
+        "MilT.3617",
+        "MilT.3775"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "dere"
     },
     {
       "broken": 0,
@@ -150,18 +204,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "ialous"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "MilT.3369",
-        "MilT.3662"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iohn"
     },
     {
       "broken": 0,
@@ -308,19 +350,6 @@
       "word": "windowe"
     },
     {
-      "broken": 2,
-      "fixed": 3,
-      "fixed_refs": [
-        "MilT.3280",
-        "MilT.3638",
-        "MilT.3848"
-      ],
-      "gain": 1,
-      "in_failing_lines": 9,
-      "variant": "no_final_e",
-      "word": "seyde"
-    },
-    {
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
@@ -330,6 +359,18 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "here"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "MilP.3128",
+        "MilT.3501"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "hoste"
     },
     {
       "broken": 1,
@@ -387,17 +428,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "aboute"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "MilT.3822"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "ale"
     },
     {
       "broken": 0,
@@ -464,32 +494,9 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "knowe"
-    },
-    {
-      "broken": 1,
-      "fixed": 2,
-      "fixed_refs": [
-        "MilT.3409",
-        "MilT.3596"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "lenger"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "MilT.3578"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "myrie"
     }
   ],
-  "candidates_considered": 355,
+  "candidates_considered": 381,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mil_skeat.txt"

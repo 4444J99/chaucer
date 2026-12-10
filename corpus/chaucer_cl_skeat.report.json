@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 55,
+      "count": 70,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -20,9 +20,11 @@
         "ClT.68",
         "ClT.69",
         "ClT.78",
+        "ClT.112",
         "ClT.134",
         "ClT.175",
         "ClT.187",
+        "ClT.188",
         "ClT.203",
         "ClT.214",
         "ClT.230",
@@ -32,25 +34,35 @@
         "ClT.271",
         "ClT.282",
         "ClT.304",
+        "ClT.308",
         "ClT.320",
+        "ClT.334",
         "ClT.399",
+        "ClT.400",
         "ClT.404",
         "ClT.416",
         "ClT.476",
         "ClT.484",
+        "ClT.489",
         "ClT.511",
         "ClT.561",
         "ClT.571",
+        "ClT.578",
         "ClT.585",
+        "ClT.589",
         "ClT.608",
         "ClT.615",
         "ClT.616",
         "ClT.626",
         "ClT.714",
+        "ClT.718",
+        "ClT.741",
         "ClT.764",
         "ClT.780",
         "ClT.787",
         "ClT.818",
+        "ClT.833",
+        "ClT.846",
         "ClT.869",
         "ClT.914",
         "ClT.934",
@@ -58,23 +70,27 @@
         "ClT.965",
         "ClT.977",
         "ClT.1017",
+        "ClT.1036",
         "ClT.1041",
         "ClT.1050",
         "ClT.1052",
         "ClT.1072",
         "ClT.1081",
+        "ClT.1089",
         "ClT.1104",
         "ClT.1118",
         "ClT.1128",
+        "ClT.1129",
         "ClT.1130",
         "ClEnv.1190"
       ]
     },
     "final_e": {
-      "count": 109,
+      "count": 112,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
+        "ClP.30",
         "ClP.41",
         "ClP.55",
         "ClT.59",
@@ -90,6 +106,7 @@
         "ClT.137",
         "ClT.138",
         "ClT.142",
+        "ClT.143",
         "ClT.144",
         "ClT.149",
         "ClT.165",
@@ -164,6 +181,7 @@
         "ClT.811",
         "ClT.863",
         "ClT.876",
+        "ClT.881",
         "ClT.887",
         "ClT.904",
         "ClT.913",
@@ -176,13 +194,13 @@
         "ClT.1030",
         "ClT.1053",
         "ClT.1062",
-        "ClT.1073",
         "ClT.1106",
         "ClT.1125",
         "ClT.1135",
         "ClT.1168",
         "ClEnv.1185",
         "ClEnv.1194",
+        "ClEnv.1199",
         "ClEnv.1210"
       ]
     },
@@ -193,23 +211,35 @@
       "refs": []
     },
     "irregular": {
-      "count": 3,
+      "count": 14,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
+        "ClT.101",
+        "ClT.133",
+        "ClT.241",
+        "ClT.321",
         "ClT.324",
+        "ClT.360",
         "ClT.407",
-        "ClT.436"
+        "ClT.436",
+        "ClT.479",
+        "ClT.884",
+        "ClT.987",
+        "ClT.1073",
+        "ClT.1121",
+        "ClT.1132"
       ]
     },
     "lexicon": {
-      "count": 32,
+      "count": 33,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "ClP.8",
         "ClP.45",
         "ClT.104",
+        "ClT.160",
         "ClT.208",
         "ClT.312",
         "ClT.390",
@@ -536,9 +566,29 @@
       "text": "He is now deed and nayled in his cheste,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'soule' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'soule' unsounded",
+            "kind": "unsound_final_e",
+            "word": "soule",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClP.30",
       "syllables": 11,
       "text": "I prey to god so yeve his soule reste!"
@@ -1590,10 +1640,21 @@
       "text": "More than another man hath in this place,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.101",
       "stanza": 7,
       "stanza_line": 3,
@@ -1765,10 +1826,30 @@
       "text": "That for to been a wedded man yow leste,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'hertes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'hertes'",
+            "kind": "syncope",
+            "word": "hertes",
+            "word_index": 6
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.112",
       "stanza": 8,
       "stanza_line": 7,
@@ -2016,10 +2097,21 @@
       "text": "Of al this lond, so that it oghte seme"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.133",
       "stanza": 11,
       "stanza_line": 7,
@@ -2206,10 +2298,30 @@
       "text": "Made the markis herte han pitee."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.143",
       "stanza": 13,
       "stanza_line": 3,
@@ -2435,10 +2547,30 @@
       "text": "I truste in goddes bountee, and therfore"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "lexicon",
+        "evidence": [
+          "'mariage': the rules split a vowel sequence into two syllables"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'mariage': the rules split a vowel sequence into two syllables",
+            "kind": "split_vowels",
+            "word": "mariage",
+            "word_index": 1
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.160",
       "stanza": 15,
       "stanza_line": 6,
@@ -2929,10 +3061,30 @@
       "text": "Knelinge up-on her knees ful reverently"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'thanken'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'thanken'",
+            "kind": "syncope",
+            "word": "thanken",
+            "word_index": 1
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.188",
       "stanza": 19,
       "stanza_line": 6,
@@ -3678,10 +3830,21 @@
       "text": "And eek hir vertu, passing any wight"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.241",
       "stanza": 27,
       "stanza_line": 3,
@@ -4651,10 +4814,30 @@
       "text": "Thy doghter wol I take, er that I wende,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.308",
       "stanza": 36,
       "stanza_line": 7,
@@ -4867,10 +5050,21 @@
       "text": "Is as ye wole, ne ayeines your lyking"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.321",
       "stanza": 38,
       "stanza_line": 6,
@@ -5021,10 +5215,30 @@
       "text": "And wondred hem in how honest manere"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'fader'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'fader'",
+            "kind": "syncope",
+            "word": "fader",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.334",
       "stanza": 40,
       "stanza_line": 5,
@@ -5367,10 +5581,21 @@
       "text": "She seyde, 'lord, undigne and unworthy"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.360",
       "stanza": 44,
       "stanza_line": 3,
@@ -5964,10 +6189,30 @@
       "text": "But norished in an emperoures halle."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'To' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'To' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "To",
+            "word_index": 0
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.400",
       "stanza": 50,
       "stanza_line": 1,
@@ -7300,10 +7545,21 @@
       "text": "In-to this hous, it is nat longe ago,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.479",
       "stanza": 61,
       "stanza_line": 3,
@@ -7470,10 +7726,30 @@
       "text": "I may nat in this caas be recchelees."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'doghter'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'doghter'",
+            "kind": "syncope",
+            "word": "doghter",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.489",
       "stanza": 62,
       "stanza_line": 6,
@@ -8891,10 +9167,30 @@
       "text": "He tolde him point for point, in short and playn,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'presenteth'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'presenteth'",
+            "kind": "syncope",
+            "word": "presenteth",
+            "word_index": 2
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.578",
       "stanza": 75,
       "stanza_line": 4,
@@ -9032,10 +9328,33 @@
       "text": "Ne whenne he cam, ne whider that he wente;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "final_e",
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 3
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.589",
       "stanza": 77,
       "stanza_line": 1,
@@ -10847,10 +11166,30 @@
       "text": "The same lust was hir plesance also,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'thanked'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'thanked'",
+            "kind": "syncope",
+            "word": "thanked",
+            "word_index": 3
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.718",
       "stanza": 95,
       "stanza_line": 4,
@@ -11122,10 +11461,30 @@
       "text": "As to his cruel purpos may suffyse,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'peples'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'peples'",
+            "kind": "syncope",
+            "word": "peples",
+            "word_index": 7
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.741",
       "stanza": 98,
       "stanza_line": 6,
@@ -12443,10 +12802,30 @@
       "text": "Un-to my fader gladly wol I wende,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'lyves'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'lyves'",
+            "kind": "syncope",
+            "word": "lyves",
+            "word_index": 7
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.833",
       "stanza": 111,
       "stanza_line": 7,
@@ -12586,10 +12965,30 @@
       "text": "For sith it lyketh yow, my lord,' quod she,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'weren'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'weren'",
+            "kind": "syncope",
+            "word": "weren",
+            "word_index": 2
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.846",
       "stanza": 113,
       "stanza_line": 6,
@@ -13031,10 +13430,30 @@
       "text": "Lat me nat lyk a worm go by the weye."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Remembre' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Remembre' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Remembre",
+            "word_index": 0
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.881",
       "stanza": 118,
       "stanza_line": 6,
@@ -13064,10 +13483,21 @@
       "text": "Wherfor, in guerdon of my maydenhede,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.884",
       "stanza": 119,
       "stanza_line": 2,
@@ -14515,10 +14945,21 @@
       "text": "That Walter was no fool, thogh that him leste"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.987",
       "stanza": 133,
       "stanza_line": 7,
@@ -15181,10 +15622,30 @@
       "text": "And so hope I that he wol to yow sende"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'lyves'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'lyves'",
+            "kind": "syncope",
+            "word": "lyves",
+            "word_index": 6
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.1036",
       "stanza": 140,
       "stanza_line": 7,
@@ -15743,21 +16204,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "final_e",
+        "cause": "irregular",
         "evidence": [
-          "leave the final -e of 'have' unsounded"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'have' unsounded",
-            "kind": "unsound_final_e",
-            "word": "have",
-            "word_index": 6
-          }
-        ]
+        "repairs": []
       },
       "form": "rhyme_royal",
       "kind": null,
@@ -16003,10 +16455,30 @@
       "text": "'Grauntmercy, lord, that thanke I yow,' quod she,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'saved'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'saved'",
+            "kind": "syncope",
+            "word": "saved",
+            "word_index": 3
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.1089",
       "stanza": 148,
       "stanza_line": 4,
@@ -16473,10 +16945,21 @@
       "text": "And ther she was honoured as hir oghte."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.1121",
       "stanza": 153,
       "stanza_line": 1,
@@ -16603,10 +17086,30 @@
       "text": "Ful many a yeer in heigh prosperitee"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'Liven'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'Liven'",
+            "kind": "syncope",
+            "word": "Liven",
+            "word_index": 0
+          }
+        ]
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.1129",
       "stanza": 154,
       "stanza_line": 2,
@@ -16658,10 +17161,21 @@
       "text": "Un-to a lord, oon of the worthieste"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "rhyme_royal",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClT.1132",
       "stanza": 154,
       "stanza_line": 5,
@@ -16928,7 +17442,8 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable",
+          "syncopate an unstressed syllable of 'pistel'"
         ],
         "recognised": false,
         "repairs": [
@@ -16939,6 +17454,14 @@
             "kind": "split_vowels",
             "word": "Iame",
             "word_index": 3
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'pistel'",
+            "kind": "syncope",
+            "word": "pistel",
+            "word_index": 7
           }
         ]
       },
@@ -17542,10 +18065,30 @@
       "text": "And sclendre wyves, feble as in bataille,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'tygre' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'tygre' unsounded",
+            "kind": "unsound_final_e",
+            "word": "tygre",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "sixain",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ClEnv.1199",
       "stanza": 4,
       "stanza_line": 5,
@@ -17720,37 +18263,37 @@
   ],
   "parts": [
     {
-      "failed": 6,
+      "failed": 7,
       "first": "ClP.1",
       "form": "heroic_couplet",
       "last": "ClP.56",
       "part": "ClP",
-      "pass_rate": 0.8929,
-      "passed": 50,
+      "pass_rate": 0.875,
+      "passed": 49,
       "total": 56
     },
     {
-      "failed": 189,
+      "failed": 217,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8313,
-      "passed": 931,
+      "pass_rate": 0.8063,
+      "passed": 903,
       "stanzas": 160,
-      "stanzas_all_pass": 41,
+      "stanzas_all_pass": 32,
       "total": 1120
     },
     {
-      "failed": 5,
+      "failed": 6,
       "first": "ClEnv.1177",
       "form": "sixain",
       "last": "ClEnv.1212",
       "part": "ClEnv",
-      "pass_rate": 0.8611,
-      "passed": 31,
+      "pass_rate": 0.8333,
+      "passed": 30,
       "stanzas": 6,
-      "stanzas_all_pass": 3,
+      "stanzas_all_pass": 2,
       "total": 36
     }
   ],
@@ -17760,13 +18303,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 200,
-    "failed_excluding_recognised": 199,
-    "pass_rate": 0.835,
-    "passed": 1012,
+    "failed": 230,
+    "failed_excluding_recognised": 229,
+    "pass_rate": 0.8102,
+    "passed": 982,
     "recognised": 1,
     "total": 1212,
-    "valid": 1013,
-    "valid_rate": 0.8358
+    "valid": 983,
+    "valid_rate": 0.8111
   }
 }

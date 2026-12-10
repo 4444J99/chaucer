@@ -7,13 +7,14 @@
       "refs": []
     },
     "elision": {
-      "count": 60,
+      "count": 63,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "NPP.3964",
         "NPP.3973",
         "NPP.3974",
+        "NPP.3988",
         "NPP.4005",
         "NPP.4007",
         "NPT.4023",
@@ -37,7 +38,9 @@
         "NPT.4259",
         "NPT.4260",
         "NPT.4261",
+        "NPT.4264",
         "NPT.4281",
+        "NPT.4282",
         "NPT.4283",
         "NPT.4299",
         "NPT.4306",
@@ -74,7 +77,7 @@
       ]
     },
     "final_e": {
-      "count": 76,
+      "count": 79,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -95,20 +98,22 @@
         "NPT.4057",
         "NPT.4059",
         "NPT.4063",
+        "NPT.4079",
         "NPT.4086",
         "NPT.4088",
-        "NPT.4089",
         "NPT.4103",
         "NPT.4108",
+        "NPT.4109",
         "NPT.4110",
         "NPT.4119",
         "NPT.4125",
         "NPT.4126",
-        "NPT.4132",
         "NPT.4135",
         "NPT.4147",
         "NPT.4151",
         "NPT.4152",
+        "NPT.4164",
+        "NPT.4173",
         "NPT.4193",
         "NPT.4203",
         "NPT.4208",
@@ -117,6 +122,7 @@
         "NPT.4235",
         "NPT.4237",
         "NPT.4253",
+        "NPT.4254",
         "NPT.4273",
         "NPT.4276",
         "NPT.4284",
@@ -163,26 +169,32 @@
       "refs": []
     },
     "irregular": {
-      "count": 12,
+      "count": 18,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "NPP.3989",
         "NPT.4067",
+        "NPT.4089",
         "NPT.4111",
         "NPT.4112",
         "NPT.4115",
+        "NPT.4132",
         "NPT.4156",
         "NPT.4157",
         "NPT.4166",
+        "NPT.4174",
+        "NPT.4272",
+        "NPT.4300",
         "NPT.4387",
+        "NPT.4421",
         "NPT.4426",
         "NPT.4549",
         "NPT.4630"
       ]
     },
     "lexicon": {
-      "count": 36,
+      "count": 38,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -216,6 +228,8 @@
         "NPT.4395",
         "NPT.4484",
         "NPT.4496",
+        "NPT.4512",
+        "NPT.4529",
         "NPT.4546",
         "NPT.4548",
         "NPT.4552",
@@ -711,9 +725,29 @@
       "text": "I sholde er this han fallen doun for slepe,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'never'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'never'",
+            "kind": "syncope",
+            "word": "never",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPP.3988",
       "syllables": 11,
       "text": "Although the slough had never been so depe;"
@@ -962,7 +996,8 @@
         "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'serve' unsounded"
+          "leave the final -e of 'serve' unsounded",
+          "leave the final -e of 'rekke' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -973,6 +1008,14 @@
             "kind": "unsound_final_e",
             "word": "serve",
             "word_index": 3
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'rekke' unsounded",
+            "kind": "unsound_final_e",
+            "word": "rekke",
+            "word_index": 5
           }
         ]
       },
@@ -2127,9 +2170,29 @@
       "text": "And whan that Pertelote thus herde him rore,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'herte' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'herte' unsounded",
+            "kind": "unsound_final_e",
+            "word": "herte",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4079",
       "syllables": 11,
       "text": "She was agast, and seyde, 'O herte dere,"
@@ -2253,21 +2316,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "final_e",
+        "cause": "irregular",
         "evidence": [
-          "leave the final -e of 'yerde' unsounded"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'yerde' unsounded",
-            "kind": "unsound_final_e",
-            "word": "yerde",
-            "word_index": 2
-          }
-        ]
+        "repairs": []
       },
       "kind": null,
       "ok": false,
@@ -2513,9 +2567,29 @@
       "text": "How dorste ye seyn for shame unto your love,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'mighte' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'mighte' unsounded",
+            "kind": "unsound_final_e",
+            "word": "mighte",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4109",
       "syllables": 11,
       "text": "That any thing mighte make yow aferd?"
@@ -2905,21 +2979,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "final_e",
+        "cause": "irregular",
         "evidence": [
-          "leave the final -e of 'sire' unsounded"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'sire' unsounded",
-            "kind": "unsound_final_e",
-            "word": "sire",
-            "word_index": 1
-          }
-        ]
+        "repairs": []
       },
       "kind": null,
       "ok": false,
@@ -3456,9 +3521,31 @@
       "text": "Though that he bad no dremes for to drede,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'olde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'olde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "olde",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4164",
       "syllables": 11,
       "text": "By god, men may in olde bokes rede"
@@ -3579,17 +3666,50 @@
       "text": "Ther nedeth make of this noon argument;"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'preve' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'preve' unsounded",
+            "kind": "unsound_final_e",
+            "word": "preve",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4173",
       "syllables": 11,
       "text": "The verray preve sheweth it in dede."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4174",
       "syllables": 11,
       "text": "Oon of the gretteste auctours that men rede"
@@ -4411,9 +4531,31 @@
       "text": "Here may men seen that dremes been to drede."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'same' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'same' unsounded",
+            "kind": "unsound_final_e",
+            "word": "same",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4254",
       "syllables": 11,
       "text": "And certes, in the same book I rede,"
@@ -4575,9 +4717,29 @@
       "text": "The wind gan chaunge, and blew right as hem leste."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4264",
       "syllables": 11,
       "text": "Iolif and glad they wente un-to hir reste,"
@@ -4639,9 +4801,20 @@
       "text": "And seyde him thus, 'if thou to-morwe wende,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4272",
       "syllables": 11,
       "text": "Thou shalt be dreynt; my tale is at an ende.'"
@@ -4781,9 +4954,29 @@
       "text": "For swevenes been but vanitees and Iapes."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'owles'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'owles'",
+            "kind": "syncope",
+            "word": "owles",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4282",
       "syllables": 11,
       "text": "Men dreme al-day of owles or of apes,"
@@ -4978,7 +5171,8 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'Pertelote': proper name with no lexicon entry; its count varies"
+          "'Pertelote': proper name with no lexicon entry; its count varies",
+          "leave the final -e of 'faire' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -4989,6 +5183,14 @@
             "kind": "proper_name",
             "word": "Pertelote",
             "word_index": 3
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'faire' unsounded",
+            "kind": "unsound_final_e",
+            "word": "faire",
+            "word_index": 2
           }
         ]
       },
@@ -5054,9 +5256,20 @@
       "text": "That many a dreem ful sore is for to drede."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4300",
       "syllables": 11,
       "text": "Lo, in the lyf of seint Kenelm, I rede,"
@@ -5373,7 +5586,8 @@
         "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "syncopate an unstressed syllable of 'seken'"
+          "syncopate an unstressed syllable of 'seken'",
+          "syncopate an unstressed syllable of 'actes'"
         ],
         "recognised": false,
         "repairs": [
@@ -5384,6 +5598,14 @@
             "kind": "syncope",
             "word": "seken",
             "word_index": 3
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'actes'",
+            "kind": "syncope",
+            "word": "actes",
+            "word_index": 4
           }
         ]
       },
@@ -6587,9 +6809,20 @@
       "text": "O Chauntecleer, acursed be that morwe,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4421",
       "syllables": 11,
       "text": "That thou into that yerd flough fro the bemes!"
@@ -7912,9 +8145,31 @@
       "text": "Let see, conne ye your fader countrefete?'"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Chauntecleer': proper name with no lexicon entry; its count varies"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Chauntecleer': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Chauntecleer",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4512",
       "syllables": 11,
       "text": "This Chauntecleer his winges gan to bete,"
@@ -8128,9 +8383,31 @@
       "text": "O destinee, that mayst nat been eschewed!"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Chauntecleer': proper name with no lexicon entry; its count varies"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Chauntecleer': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Chauntecleer",
+            "word_index": 2
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "NPT.4529",
       "syllables": 11,
       "text": "Allas, that Chauntecleer fleigh fro the bemes!"
@@ -9724,23 +10001,23 @@
   ],
   "parts": [
     {
-      "failed": 19,
+      "failed": 20,
       "first": "NPP.3957",
       "form": "heroic_couplet",
       "last": "NPP.4010",
       "part": "NPP",
-      "pass_rate": 0.6481,
-      "passed": 35,
+      "pass_rate": 0.6296,
+      "passed": 34,
       "total": 54
     },
     {
-      "failed": 162,
+      "failed": 175,
       "first": "NPT.4011",
       "form": "heroic_couplet",
       "last": "NPT.4636",
       "part": "NPT",
-      "pass_rate": 0.7412,
-      "passed": 464,
+      "pass_rate": 0.7204,
+      "passed": 451,
       "total": 626
     },
     {
@@ -9760,13 +10037,13 @@
     "sha256": "1e69e4ed9fe0055dbbdfce63e0c3163ff78c4416ffde9a7b4a9022b2b1a45013"
   },
   "summary": {
-    "failed": 184,
-    "failed_excluding_recognised": 184,
-    "pass_rate": 0.7356,
-    "passed": 512,
+    "failed": 198,
+    "failed_excluding_recognised": 198,
+    "pass_rate": 0.7155,
+    "passed": 498,
     "recognised": 0,
     "total": 696,
-    "valid": 512,
-    "valid_rate": 0.7356
+    "valid": 498,
+    "valid_rate": 0.7155
   }
 }

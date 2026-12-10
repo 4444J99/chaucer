@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 41,
-    "passed": 215,
+    "failed": 50,
+    "passed": 206,
     "total": 256
   },
   "candidates": [
@@ -21,6 +21,33 @@
       "word": "iewes"
     },
     {
+      "broken": 1,
+      "fixed": 4,
+      "fixed_refs": [
+        "PrT.1700",
+        "PrT.1844",
+        "PrT.1868",
+        "PriW.1641"
+      ],
+      "gain": 3,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "dere"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "PrT.1768",
+        "PrT.1789",
+        "PrT.1875"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "cursed"
+    },
+    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -31,6 +58,19 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "have"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "PrT.1700",
+        "PrT.1733",
+        "PriW.1641"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
+      "variant": "syncope",
+      "word": "lady"
     },
     {
       "broken": 0,
@@ -60,25 +100,13 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "PrT.1789",
-        "PrT.1875"
+        "PrT.1700",
+        "PrT.1868"
       ],
       "gain": 2,
       "in_failing_lines": 2,
       "variant": "syncope",
-      "word": "cursed"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "PrP.1670",
-        "PrT.1795"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "sone"
+      "word": "cristes"
     },
     {
       "broken": 0,
@@ -91,6 +119,31 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "yvel"
+    },
+    {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
+        "PrT.1700",
+        "PrT.1844",
+        "PrT.1868"
+      ],
+      "gain": 1,
+      "in_failing_lines": 4,
+      "variant": "syncope",
+      "word": "moder"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "PrT.1817",
+        "PrT.1870"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "bere"
     },
     {
       "broken": 1,
@@ -114,6 +167,17 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "place"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PrT.1795"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "sone"
     },
     {
       "broken": 0,
@@ -174,6 +238,17 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "PriW.1630"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "ape"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "PrT.1765"
       ],
       "gain": 1,
@@ -196,12 +271,34 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "PrT.1870"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "awey"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "PrT.1834"
       ],
       "gain": 1,
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "bigan"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PrT.1817"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "bringe"
     },
     {
       "broken": 0,
@@ -284,6 +381,17 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "PrT.1768"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "cryeth"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "PrP.1672"
       ],
       "gain": 1,
@@ -301,6 +409,17 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "declare"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PrT.1768"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "dede"
     },
     {
       "broken": 0,
@@ -328,17 +447,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "PrT.1684"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "either"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "PrT.1765"
       ],
       "gain": 1,
@@ -356,108 +464,9 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "entente"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PrT.1763"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "entraille"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PrT.1772"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "evangelist"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PriW.1629"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "felawes"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PrP.1670"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "gyden"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PrT.1808"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "herieth"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PrT.1808"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "heven"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PrT.1733"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "honoure"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PrP.1660"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "no_final_e",
-      "word": "humblesse"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PrP.1660"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "humblesse"
     }
   ],
-  "candidates_considered": 122,
+  "candidates_considered": 142,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_pri_skeat.txt"

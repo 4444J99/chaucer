@@ -7,11 +7,12 @@
       "refs": []
     },
     "elision": {
-      "count": 3,
+      "count": 4,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "ParsP.6",
+        "ParsP.12",
         "ParsP.21",
         "ParsP.26"
       ]
@@ -36,10 +37,13 @@
       "refs": []
     },
     "irregular": {
-      "count": 0,
+      "count": 2,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
-      "refs": []
+      "refs": [
+        "ParsP.1",
+        "ParsP.47"
+      ]
     },
     "lexicon": {
       "count": 3,
@@ -60,9 +64,20 @@
   },
   "lines": [
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ParsP.1",
       "syllables": 11,
       "text": "By that the maunciple hadde his tale al ended,"
@@ -188,9 +203,29 @@
       "text": "I mene Libra, alwey gan ascende,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'thropes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'thropes'",
+            "kind": "syncope",
+            "word": "thropes",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ParsP.12",
       "syllables": 11,
       "text": "As we were entringe at a thropes ende;"
@@ -592,9 +627,20 @@
       "text": "I wol yow telle a mery tale in prose"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ParsP.47",
       "syllables": 11,
       "text": "To knitte up al this feeste, and make an ende."
@@ -902,13 +948,13 @@
   ],
   "parts": [
     {
-      "failed": 12,
+      "failed": 15,
       "first": "ParsP.1",
       "form": "heroic_couplet",
       "last": "ParsP.74",
       "part": "ParsP",
-      "pass_rate": 0.8378,
-      "passed": 62,
+      "pass_rate": 0.7973,
+      "passed": 59,
       "total": 74
     }
   ],
@@ -936,13 +982,13 @@
     "sha256": "1192011e51948075a185f9bca6805550d220f1b4deeea425ae830d2a63a3feb3"
   },
   "summary": {
-    "failed": 12,
-    "failed_excluding_recognised": 12,
-    "pass_rate": 0.8378,
-    "passed": 62,
+    "failed": 15,
+    "failed_excluding_recognised": 15,
+    "pass_rate": 0.7973,
+    "passed": 59,
     "recognised": 0,
     "total": 74,
-    "valid": 62,
-    "valid_rate": 0.8378
+    "valid": 59,
+    "valid_rate": 0.7973
   }
 }

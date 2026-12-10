@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 66,
+      "count": 71,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -23,11 +23,14 @@
         "PardP.416",
         "PardP.422",
         "PardP.447",
+        "PardP.456",
         "PardT.468",
         "PardT.470",
         "PardT.481",
         "PardT.484",
         "PardT.497",
+        "PardT.508",
+        "PardT.526",
         "PardT.529",
         "PardT.530",
         "PardT.533",
@@ -51,8 +54,9 @@
         "PardT.698",
         "PardT.708",
         "PardT.712",
+        "PardT.722",
         "PardT.730",
-        "PardT.741",
+        "PardT.733",
         "PardT.755",
         "PardT.799",
         "PardT.800",
@@ -70,6 +74,7 @@
         "PardT.897",
         "PardT.910",
         "PardT.925",
+        "PardT.928",
         "PardT.931",
         "PardT.937",
         "PardT.938",
@@ -85,6 +90,7 @@
       "recognised": false,
       "refs": [
         "PardW.292",
+        "PardW.301",
         "PardW.304",
         "PardP.360",
         "PardP.383",
@@ -98,7 +104,6 @@
         "PardT.517",
         "PardT.525",
         "PardT.551",
-        "PardT.562",
         "PardT.563",
         "PardT.570",
         "PardT.572",
@@ -162,7 +167,7 @@
       ]
     },
     "irregular": {
-      "count": 12,
+      "count": 16,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -171,13 +176,17 @@
         "PardP.425",
         "PardT.502",
         "PardT.534",
+        "PardT.562",
         "PardT.601",
         "PardT.609",
         "PardT.614",
         "PardT.652",
+        "PardT.741",
+        "PardT.742",
         "PardT.787",
         "PardT.806",
-        "PardT.932"
+        "PardT.932",
+        "PardT.964"
       ]
     },
     "lexicon": {
@@ -411,9 +420,31 @@
       "text": "Men han ful ofte more harm than prow."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PardW.301",
       "syllables": 11,
       "text": "But trewely, myn owene mayster dere,"
@@ -679,7 +710,8 @@
         "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'corny' before the next word's vowel or weak h"
+          "elide the vowel of 'corny' before the next word's vowel or weak h",
+          "syncopate an unstressed syllable of 'elles'"
         ],
         "recognised": false,
         "repairs": [
@@ -690,6 +722,14 @@
             "kind": "hiatus",
             "word": "corny",
             "word_index": 7
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'elles'",
+            "kind": "syncope",
+            "word": "elles",
+            "word_index": 1
           }
         ]
       },
@@ -2291,9 +2331,29 @@
       "text": "Your lyking is that I shal telle a tale."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'corny' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'corny' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "corny",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PardP.456",
       "syllables": 11,
       "text": "Now, have I dronke a draughte of corny ale,"
@@ -3018,9 +3078,29 @@
       "text": "Were driven for that vyce, it is no drede;"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'fasted'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'fasted'",
+            "kind": "syncope",
+            "word": "fasted",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PardT.508",
       "syllables": 11,
       "text": "For whyl that Adam fasted, as I rede,"
@@ -3180,7 +3260,8 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'seye' unsounded"
+          "leave the final -e of 'seye' unsounded",
+          "syncopate an unstressed syllable of 'fouler'"
         ],
         "recognised": false,
         "repairs": [
@@ -3191,6 +3272,14 @@
             "kind": "unsound_final_e",
             "word": "seye",
             "word_index": 1
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'fouler'",
+            "kind": "syncope",
+            "word": "fouler",
+            "word_index": 5
           }
         ]
       },
@@ -3204,9 +3293,29 @@
       "text": "To seye this word, and fouler is the dede,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'drinketh'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'drinketh'",
+            "kind": "syncope",
+            "word": "drinketh",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PardT.526",
       "syllables": 11,
       "text": "Whan man so drinketh of the whyte and rede,"
@@ -3640,21 +3749,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "final_e",
+        "cause": "irregular",
         "evidence": [
-          "leave the final -e of 'kepe' unsounded"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'kepe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "kepe",
-            "word_index": 1
-          }
-        ]
+        "repairs": []
       },
       "kind": null,
       "ok": false,
@@ -5941,9 +6041,29 @@
       "text": "And seyde thus, 'for I ne can nat finde"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'to' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "to",
+            "word_index": 7
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PardT.722",
       "syllables": 11,
       "text": "A man, though that I walked in-to Inde,"
@@ -6071,9 +6191,29 @@
       "text": "Lo, how I vanish, flesh, and blood, and skin!"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'bones'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'bones'",
+            "kind": "syncope",
+            "word": "bones",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PardT.733",
       "syllables": 11,
       "text": "Allas! whan shul my bones been at reste?"
@@ -6137,21 +6277,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "elision",
+        "cause": "irregular",
         "evidence": [
-          "syncopate an unstressed syllable of 'elles'"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'elles'",
-            "kind": "syncope",
-            "word": "elles",
-            "word_index": 6
-          }
-        ]
+        "repairs": []
       },
       "kind": null,
       "ok": false,
@@ -6163,9 +6294,20 @@
       "text": "But he trespasse in worde, or elles in dede."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PardT.742",
       "syllables": 11,
       "text": "In holy writ ye may your-self wel rede,"
@@ -8697,9 +8839,29 @@
       "text": "Or elles, taketh pardon as ye wende,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'tounes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'tounes'",
+            "kind": "syncope",
+            "word": "tounes",
+            "word_index": 6
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PardT.928",
       "syllables": 11,
       "text": "Al newe and fresh, at every tounes ende,"
@@ -9320,9 +9482,20 @@
       "text": "Sir pardoner, be glad and mery of chere;"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "PardT.964",
       "syllables": 11,
       "text": "And ye, sir host, that been to me so dere,"
@@ -9384,33 +9557,33 @@
   ],
   "parts": [
     {
-      "failed": 12,
+      "failed": 13,
       "first": "PardW.287",
       "form": "heroic_couplet",
       "last": "PardW.328",
       "part": "PardW",
-      "pass_rate": 0.7143,
-      "passed": 30,
+      "pass_rate": 0.6905,
+      "passed": 29,
       "total": 42
     },
     {
-      "failed": 25,
+      "failed": 26,
       "first": "PardP.329",
       "form": "heroic_couplet",
       "last": "PardP.462",
       "part": "PardP",
-      "pass_rate": 0.8134,
-      "passed": 109,
+      "pass_rate": 0.806,
+      "passed": 108,
       "total": 134
     },
     {
-      "failed": 140,
+      "failed": 147,
       "first": "PardT.463",
       "form": "heroic_couplet",
       "last": "PardT.968",
       "part": "PardT",
-      "pass_rate": 0.7233,
-      "passed": 366,
+      "pass_rate": 0.7095,
+      "passed": 359,
       "total": 506
     }
   ],
@@ -9420,13 +9593,13 @@
     "sha256": "32464378c7c901f8bcfc8a0ea03dca102f25d7d2ca6da79783be0a1567d9ceeb"
   },
   "summary": {
-    "failed": 177,
-    "failed_excluding_recognised": 176,
-    "pass_rate": 0.7405,
-    "passed": 505,
+    "failed": 186,
+    "failed_excluding_recognised": 185,
+    "pass_rate": 0.7273,
+    "passed": 496,
     "recognised": 1,
     "total": 682,
-    "valid": 506,
-    "valid_rate": 0.7419
+    "valid": 497,
+    "valid_rate": 0.7287
   }
 }

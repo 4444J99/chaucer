@@ -78,40 +78,46 @@
         "text": "A yeman that was hardy, stronge and bold."
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.5",
         "stress": {
           "aligned": true,
-          "allowance": "iambic",
-          "conflicts": [],
-          "detail": "iambic with a feminine ending",
-          "feminine": true,
-          "ok": true,
-          "pattern": "......./x/x",
-          "syllables": 11
+          "allowance": null,
+          "conflicts": [
+            "stressed syllable of 'koude' at off-beat position 3",
+            "unstressed syllable of 'koude' at beat position 4"
+          ],
+          "detail": "stressed syllable of 'koude' at off-beat position 3; unstressed syllable of 'koude' at beat position 4",
+          "feminine": false,
+          "ok": false,
+          "pattern": "../x......",
+          "syllables": 10
         },
-        "syllables": 11,
-        "text": "He bar a bowe, and was to gestes dere,"
+        "syllables": 10,
+        "text": "Wel he koude bende his bowe al the day,"
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.6",
         "stress": {
           "aligned": true,
-          "allowance": "iambic",
-          "conflicts": [],
-          "detail": "iambic with a feminine ending",
-          "feminine": true,
-          "ok": true,
-          "pattern": "...../x/x/x",
-          "syllables": 11
+          "allowance": null,
+          "conflicts": [
+            "stressed syllable of 'sothly' at off-beat position 5",
+            "unstressed syllable of 'sothly' at beat position 6"
+          ],
+          "detail": "stressed syllable of 'sothly' at off-beat position 5; unstressed syllable of 'sothly' at beat position 6",
+          "feminine": false,
+          "ok": false,
+          "pattern": "..../x....",
+          "syllables": 10
         },
-        "syllables": 11,
-        "text": "And to hem alle he made faire chere."
+        "syllables": 10,
+        "text": "And fre was he, sothly as I yow say."
       },
       {
         "kind": "masculine",
@@ -417,12 +423,12 @@
       "allowances": {
         "broken_backed": 0,
         "headless": 0,
-        "iambic": 22,
+        "iambic": 20,
         "initial_inversion": 0
       },
-      "feminine": 6,
-      "fit": 22,
-      "fit_rate": 1.0,
+      "feminine": 4,
+      "fit": 20,
+      "fit_rate": 0.9091,
       "lines": 22,
       "unaligned": 0
     },
@@ -435,7 +441,7 @@
     "teller": "Yeoman (Knight's servant)"
   },
   "date": "2026-12-01",
-  "draft_sha256": "4f45a1973efeaabb821133ee40fb914c233f3a8f8c4cbf0ab9925a0f5b4283e1",
+  "draft_sha256": "3f52fc6046c3888e46b2742d9e872f009117dfd363cb1d6ebbfaad49272013af",
   "label": "machine reconstruction",
   "limits": "The scansion validator checks syllable count and final -e; the stress criterion checks word stress by the transcriber's heuristic, with monosyllables free; rhyme and vocabulary scores measure attestation in the reference corpus, not quality, and no criterion measures authorship.",
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
@@ -452,7 +458,7 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.7965
+          "pass_rate": 0.7826
         },
         "id": "metre",
         "measured": {
@@ -488,18 +494,18 @@
               "syllables": 10
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.5",
-              "syllables": 11
+              "syllables": 10
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.6",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "kind": "masculine",
@@ -627,7 +633,7 @@
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 41,
+          "consistent_tokens": 37,
           "contrary_tokens": [
             {
               "corpus": "the",
@@ -651,17 +657,18 @@
             }
           ],
           "no_corpus_evidence": [
-            "dere"
+            "bende",
+            "koude"
           ],
-          "sounded_e_per_line": 0.7727,
+          "sounded_e_per_line": 0.6364,
           "status_counts": {
             "elided_h": 4,
             "elided_vowel": 13,
-            "line_end": 6,
-            "pronounced": 11
+            "line_end": 4,
+            "pronounced": 10
           }
         },
-        "score": 0.9111,
+        "score": 0.9024,
         "score_definition": "share of -e-relevant tokens whose spelling (with or without final -e) is the one the corpus uses, among tokens for which the corpus has either spelling",
         "title": "Final -e (scansion behaviour and spelling against the corpus)"
       },
@@ -723,8 +730,8 @@
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "ɛrə",
-                "ɛrə"
+                "ai",
+                "ai"
               ],
               "ipa_rhymes": true,
               "pair_attested": false,
@@ -733,12 +740,12 @@
                 "MR.6"
               ],
               "words": [
-                "dere",
-                "chere"
+                "day",
+                "say"
               ],
               "words_in_rhyme_position": [
-                false,
-                true
+                true,
+                false
               ]
             },
             {
@@ -925,13 +932,13 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 171,
-          "tokens": 189,
-          "types": 113,
+          "attested_tokens": 169,
+          "tokens": 190,
+          "types": 112,
           "unattested_types": [
             {
               "count": 1,
-              "form": "dere"
+              "form": "bende"
             },
             {
               "count": 1,
@@ -943,6 +950,10 @@
             },
             {
               "count": 1,
+              "form": "fre"
+            },
+            {
+              "count": 1,
               "form": "fully"
             },
             {
@@ -951,7 +962,7 @@
             },
             {
               "count": 1,
-              "form": "gestes"
+              "form": "koude"
             },
             {
               "count": 1,
@@ -963,11 +974,19 @@
             },
             {
               "count": 1,
+              "form": "say"
+            },
+            {
+              "count": 1,
               "form": "sent"
             },
             {
               "count": 1,
               "form": "sory"
+            },
+            {
+              "count": 1,
+              "form": "sothly"
             },
             {
               "count": 1,
@@ -1003,7 +1022,7 @@
             }
           ]
         },
-        "score": 0.9048,
+        "score": 0.8895,
         "score_definition": "share of word tokens whose spelling occurs in the corpus",
         "title": "Vocabulary attestation against the corpus"
       },
@@ -1024,13 +1043,13 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.7273,
-            "11": 0.2727
+            "10": 0.8182,
+            "11": 0.1818
           },
-          "total_variation_distance": 0.3575,
-          "words_per_line_mean": 8.5909
+          "total_variation_distance": 0.4484,
+          "words_per_line_mean": 8.6364
         },
-        "score": 0.6425,
+        "score": 0.5516,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -1056,12 +1075,12 @@
           "allowances": {
             "broken_backed": 0,
             "headless": 0,
-            "iambic": 22,
+            "iambic": 20,
             "initial_inversion": 0
           },
-          "feminine": 6,
-          "fit": 22,
-          "fit_rate": 1.0,
+          "feminine": 4,
+          "fit": 20,
+          "fit_rate": 0.9091,
           "lines": 22,
           "per_line": [
             {
@@ -1110,25 +1129,31 @@
             },
             {
               "aligned": true,
-              "allowance": "iambic",
-              "conflicts": [],
-              "detail": "iambic with a feminine ending",
-              "feminine": true,
-              "ok": true,
-              "pattern": "......./x/x",
+              "allowance": null,
+              "conflicts": [
+                "stressed syllable of 'koude' at off-beat position 3",
+                "unstressed syllable of 'koude' at beat position 4"
+              ],
+              "detail": "stressed syllable of 'koude' at off-beat position 3; unstressed syllable of 'koude' at beat position 4",
+              "feminine": false,
+              "ok": false,
+              "pattern": "../x......",
               "ref": "MR.5",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "aligned": true,
-              "allowance": "iambic",
-              "conflicts": [],
-              "detail": "iambic with a feminine ending",
-              "feminine": true,
-              "ok": true,
-              "pattern": "...../x/x/x",
+              "allowance": null,
+              "conflicts": [
+                "stressed syllable of 'sothly' at off-beat position 5",
+                "unstressed syllable of 'sothly' at beat position 6"
+              ],
+              "detail": "stressed syllable of 'sothly' at off-beat position 5; unstressed syllable of 'sothly' at beat position 6",
+              "feminine": false,
+              "ok": false,
+              "pattern": "..../x....",
               "ref": "MR.6",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "aligned": true,
@@ -1309,14 +1334,14 @@
           ],
           "unaligned": 0
         },
-        "score": 1.0,
+        "score": 0.9091,
         "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
         "title": "Stress (alternating pattern against word stress)"
       }
     ],
     "passage": {
       "lines": 22,
-      "sha256": "c4bfaf92bb7047845bda942600304d44ac3502d6b7697d77a2d1ef02314f4462"
+      "sha256": "c86c7ee7f57fc3b3e2c86d889a4a673cf4d482cdfdcfcbc95282f00f1dba191d"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []

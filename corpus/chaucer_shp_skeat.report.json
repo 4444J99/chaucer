@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 23,
+      "count": 28,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -16,17 +16,22 @@
         "ShipT.1233",
         "ShipT.1241",
         "ShipT.1260",
+        "ShipT.1312",
         "ShipT.1329",
         "ShipT.1334",
         "ShipT.1342",
         "ShipT.1355",
         "ShipT.1363",
         "ShipT.1371",
+        "ShipT.1417",
         "ShipT.1452",
         "ShipT.1484",
         "ShipT.1488",
         "ShipT.1500",
         "ShipT.1505",
+        "ShipT.1507",
+        "ShipT.1518",
+        "ShipT.1537",
         "ShipT.1549",
         "ShipT.1559",
         "ShipT.1562",
@@ -37,7 +42,7 @@
       ]
     },
     "final_e": {
-      "count": 41,
+      "count": 43,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -54,6 +59,7 @@
         "ShipT.1336",
         "ShipT.1365",
         "ShipT.1376",
+        "ShipT.1386",
         "ShipT.1387",
         "ShipT.1390",
         "ShipT.1398",
@@ -80,6 +86,7 @@
         "ShipT.1604",
         "ShipT.1610",
         "ShipT.1614",
+        "ShipT.1615",
         "ShipT.1616",
         "ShipT.1621"
       ]
@@ -1531,9 +1538,29 @@
       "text": "Wherfore I thinke out of this land to wende,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'elles'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'elles'",
+            "kind": "syncope",
+            "word": "elles",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ShipT.1312",
       "syllables": 11,
       "text": "Or elles of my-self to make an ende,"
@@ -2476,9 +2503,31 @@
       "text": "This gentil monk answerde in this manere;"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ShipT.1386",
       "syllables": 11,
       "text": "'Now, trewely, myn owene lady dere,"
@@ -2918,9 +2967,29 @@
       "text": "For of us chapmen, al-so god me save,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'cleped'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'cleped'",
+            "kind": "syncope",
+            "word": "cleped",
+            "word_index": 5
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ShipT.1417",
       "syllables": 11,
       "text": "And by that lord that cleped is Seint Yve,"
@@ -3442,7 +3511,8 @@
         "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'fare' unsounded"
+          "leave the final -e of 'fare' unsounded",
+          "leave the final -e of 'owene' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -3453,6 +3523,14 @@
             "kind": "unsound_final_e",
             "word": "fare",
             "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 5
           }
         ]
       },
@@ -4024,9 +4102,29 @@
       "text": "Have hir in his armes bolt-upright;"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'parfourned'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'parfourned'",
+            "kind": "syncope",
+            "word": "parfourned",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ShipT.1507",
       "syllables": 11,
       "text": "And this acord parfourned was in dede."
@@ -4183,9 +4281,29 @@
       "text": "And with his wyf he maketh feste and chere,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'telleth'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'telleth'",
+            "kind": "syncope",
+            "word": "telleth",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ShipT.1518",
       "syllables": 11,
       "text": "And telleth hir that chaffare is so dere,"
@@ -4481,9 +4599,29 @@
       "text": "Save that he moste, in alle maner wyse,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'Maken'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'Maken'",
+            "kind": "syncope",
+            "word": "Maken",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ShipT.1537",
       "syllables": 11,
       "text": "Maken a chevisaunce, as for his beste,"
@@ -4495,7 +4633,8 @@
         ],
         "cause": "lexicon",
         "evidence": [
-          "'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable"
+          "'Ioye': Skeat's initial I for J is read by the rules as a vowel syllable",
+          "leave the final -e of 'sholde' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -4506,6 +4645,14 @@
             "kind": "split_vowels",
             "word": "Ioye",
             "word_index": 6
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sholde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sholde",
+            "word_index": 3
           }
         ]
       },
@@ -5583,9 +5730,29 @@
       "text": "By god, I wol nat paye yow but a-bedde."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'owene' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'owene' unsounded",
+            "kind": "unsound_final_e",
+            "word": "owene",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "ShipT.1615",
       "syllables": 11,
       "text": "Forgive it me, myn owene spouse dere;"
@@ -5701,7 +5868,8 @@
         "alternatives": [],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
+          "elide the vowel of 'to' before the next word's vowel or weak h",
+          "syncopate an unstressed syllable of 'lyves'"
         ],
         "recognised": false,
         "repairs": [
@@ -5712,6 +5880,14 @@
             "kind": "hiatus",
             "word": "to",
             "word_index": 4
+          },
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'lyves'",
+            "kind": "syncope",
+            "word": "lyves",
+            "word_index": 6
           }
         ]
       },
@@ -5727,13 +5903,13 @@
   ],
   "parts": [
     {
-      "failed": 94,
+      "failed": 101,
       "first": "ShipT.1191",
       "form": "heroic_couplet",
       "last": "ShipT.1624",
       "part": "ShipT",
-      "pass_rate": 0.7834,
-      "passed": 340,
+      "pass_rate": 0.7673,
+      "passed": 333,
       "total": 434
     }
   ],
@@ -5743,13 +5919,13 @@
     "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
   },
   "summary": {
-    "failed": 94,
-    "failed_excluding_recognised": 94,
-    "pass_rate": 0.7834,
-    "passed": 340,
+    "failed": 101,
+    "failed_excluding_recognised": 101,
+    "pass_rate": 0.7673,
+    "passed": 333,
     "recognised": 0,
     "total": 434,
-    "valid": 340,
-    "valid_rate": 0.7834
+    "valid": 333,
+    "valid_rate": 0.7673
   }
 }

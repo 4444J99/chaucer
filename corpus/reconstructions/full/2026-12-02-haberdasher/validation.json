@@ -780,9 +780,11 @@
         "text": "The wind him blew; he was of sory chere,"
       },
       {
-        "kind": "feminine",
-        "ok": true,
-        "reasons": [],
+        "kind": null,
+        "ok": false,
+        "reasons": [
+          "11 syllables but the last word has no unstressed schwa ending"
+        ],
         "ref": "MR.44",
         "stress": {
           "aligned": true,
@@ -1248,9 +1250,11 @@
         "text": "A womman cam, and with a sory chere:"
       },
       {
-        "kind": "feminine",
-        "ok": true,
-        "reasons": [],
+        "kind": null,
+        "ok": false,
+        "reasons": [
+          "11 syllables but the last word has no unstressed schwa ending"
+        ],
         "ref": "MR.70",
         "stress": {
           "aligned": true,
@@ -1554,9 +1558,11 @@
         "text": "And of his lyf he took but litel kepe."
       },
       {
-        "kind": "feminine",
-        "ok": true,
-        "reasons": [],
+        "kind": null,
+        "ok": false,
+        "reasons": [
+          "11 syllables but the last word has no unstressed schwa ending"
+        ],
         "ref": "MR.87",
         "stress": {
           "aligned": true,
@@ -2778,9 +2784,11 @@
         "text": "That by his wit for him the cause wan;"
       },
       {
-        "kind": "feminine",
-        "ok": true,
-        "reasons": [],
+        "kind": null,
+        "ok": false,
+        "reasons": [
+          "11 syllables but the last word has no unstressed schwa ending"
+        ],
         "ref": "MR.155",
         "stress": {
           "aligned": true,
@@ -2796,9 +2804,11 @@
         "text": "This yonge man lay ther that night in reste,"
       },
       {
-        "kind": "feminine",
-        "ok": true,
-        "reasons": [],
+        "kind": null,
+        "ok": false,
+        "reasons": [
+          "11 syllables but the last word has no unstressed schwa ending"
+        ],
         "ref": "MR.156",
         "stress": {
           "aligned": true,
@@ -3246,9 +3256,11 @@
         "text": "And he that bye and selle shal his ware,"
       },
       {
-        "kind": "feminine",
-        "ok": true,
-        "reasons": [],
+        "kind": null,
+        "ok": false,
+        "reasons": [
+          "11 syllables but the last word has no unstressed schwa ending"
+        ],
         "ref": "MR.181",
         "stress": {
           "aligned": true,
@@ -3710,9 +3722,9 @@
       "unaligned": 0
     },
     "summary": {
-      "failed": 0,
-      "pass_rate": 1.0,
-      "passed": 204,
+      "failed": 6,
+      "pass_rate": 0.9706,
+      "passed": 198,
       "total": 204
     },
     "teller": "Haberdasher"
@@ -3761,12 +3773,12 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.7637
+          "pass_rate": 0.7476
         },
         "id": "metre",
         "measured": {
           "lines": 204,
-          "passed": 204,
+          "passed": 198,
           "per_line": [
             {
               "kind": "feminine",
@@ -4070,9 +4082,11 @@
               "syllables": 11
             },
             {
-              "kind": "feminine",
-              "ok": true,
-              "reasons": [],
+              "kind": null,
+              "ok": false,
+              "reasons": [
+                "11 syllables but the last word has no unstressed schwa ending"
+              ],
               "ref": "MR.44",
               "syllables": 11
             },
@@ -4252,9 +4266,11 @@
               "syllables": 11
             },
             {
-              "kind": "feminine",
-              "ok": true,
-              "reasons": [],
+              "kind": null,
+              "ok": false,
+              "reasons": [
+                "11 syllables but the last word has no unstressed schwa ending"
+              ],
               "ref": "MR.70",
               "syllables": 11
             },
@@ -4371,9 +4387,11 @@
               "syllables": 11
             },
             {
-              "kind": "feminine",
-              "ok": true,
-              "reasons": [],
+              "kind": null,
+              "ok": false,
+              "reasons": [
+                "11 syllables but the last word has no unstressed schwa ending"
+              ],
               "ref": "MR.87",
               "syllables": 11
             },
@@ -4847,16 +4865,20 @@
               "syllables": 10
             },
             {
-              "kind": "feminine",
-              "ok": true,
-              "reasons": [],
+              "kind": null,
+              "ok": false,
+              "reasons": [
+                "11 syllables but the last word has no unstressed schwa ending"
+              ],
               "ref": "MR.155",
               "syllables": 11
             },
             {
-              "kind": "feminine",
-              "ok": true,
-              "reasons": [],
+              "kind": null,
+              "ok": false,
+              "reasons": [
+                "11 syllables but the last word has no unstressed schwa ending"
+              ],
               "ref": "MR.156",
               "syllables": 11
             },
@@ -5029,9 +5051,11 @@
               "syllables": 11
             },
             {
-              "kind": "feminine",
-              "ok": true,
-              "reasons": [],
+              "kind": null,
+              "ok": false,
+              "reasons": [
+                "11 syllables but the last word has no unstressed schwa ending"
+              ],
               "ref": "MR.181",
               "syllables": 11
             },
@@ -5198,7 +5222,7 @@
             }
           ]
         },
-        "score": 1.0,
+        "score": 0.9706,
         "score_definition": "share of lines the validator accepts (10 syllables, or 11 with a feminine end)",
         "title": "Metre (final -e scansion validator)"
       },
@@ -5230,7 +5254,7 @@
         "cannot_show": "An unattested pair is not a bad rhyme: one prologue of 860 lines holds a small fraction of Chaucer's rhymes. The IPA comparison inherits the transcriber's limits (vowel quality from spelling, so open and close long e and o and the y / i spellings can disagree; no stress shift in Romance words such as bacheler), so it can reject good rhymes; corpus_baseline gives its agreement rate on the corpus couplets. The passage is assumed to be in couplets; other rhyme schemes are not detected.",
         "corpus_baseline": {
           "couplet_pairs": 5104,
-          "ipa_rhyme_agreement": 0.9164
+          "ipa_rhyme_agreement": 0.9162
         },
         "id": "rhyme",
         "measured": {

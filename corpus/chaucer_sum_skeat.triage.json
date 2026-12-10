@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 161,
-    "passed": 469,
+    "failed": 170,
+    "passed": 460,
     "total": 630
   },
   "candidates": [
@@ -75,9 +75,23 @@
         "SumT.2207"
       ],
       "gain": 4,
-      "in_failing_lines": 8,
+      "in_failing_lines": 9,
       "variant": "no_final_e",
       "word": "seye"
+    },
+    {
+      "broken": 0,
+      "fixed": 4,
+      "fixed_refs": [
+        "SumT.1732",
+        "SumT.1762",
+        "SumT.1871",
+        "SumT.1977"
+      ],
+      "gain": 4,
+      "in_failing_lines": 4,
+      "variant": "syncope",
+      "word": "cristes"
     },
     {
       "broken": 0,
@@ -96,6 +110,19 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
+        "SumT.1850",
+        "SumT.2020",
+        "SumT.2113"
+      ],
+      "gain": 3,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "wolde"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
         "SumP.1697",
         "SumP.1703",
         "SumT.2031"
@@ -104,19 +131,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "agayn"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "SumT.1732",
-        "SumT.1871",
-        "SumT.1977"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "cristes"
     },
     {
       "broken": 0,
@@ -143,19 +157,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "thinketh"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "SumT.1850",
-        "SumT.2020",
-        "SumT.2113"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "wolde"
     },
     {
       "broken": 1,
@@ -246,6 +247,18 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
+        "SumT.1852",
+        "SumT.2081"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "inne"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
         "SumT.2204",
         "SumT.2210"
       ],
@@ -313,6 +326,17 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "tyme"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SumT.2274"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "ende"
     },
     {
       "broken": 0,
@@ -441,17 +465,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "SumT.1981"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "lye"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "SumT.1867"
       ],
       "gain": 1,
@@ -471,29 +484,19 @@
       "word": "peny"
     },
     {
-      "broken": 0,
-      "fixed": 1,
+      "broken": 1,
+      "fixed": 2,
       "fixed_refs": [
-        "SumT.1938"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "therfore"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "SumT.1938"
+        "SumT.2263",
+        "SumT.2274"
       ],
       "gain": 1,
       "in_failing_lines": 2,
       "variant": "syncope",
-      "word": "therfore"
+      "word": "spokes"
     }
   ],
-  "candidates_considered": 373,
+  "candidates_considered": 384,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sum_skeat.txt"

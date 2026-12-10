@@ -7,16 +7,19 @@
       "refs": []
     },
     "elision": {
-      "count": 29,
+      "count": 33,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
+        "RvP.3860",
         "RvP.3868",
         "RvP.3873",
+        "RvP.3882",
         "RvP.3889",
         "RvP.3904",
         "RvP.3907",
         "RvT.3925",
+        "RvT.3927",
         "RvT.3944",
         "RvT.3948",
         "RvT.3952",
@@ -30,6 +33,7 @@
         "RvT.4131",
         "RvT.4133",
         "RvT.4160",
+        "RvT.4162",
         "RvT.4189",
         "RvT.4204",
         "RvT.4212",
@@ -43,7 +47,7 @@
       ]
     },
     "final_e": {
-      "count": 44,
+      "count": 49,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -67,6 +71,7 @@
         "RvT.3989",
         "RvT.3995",
         "RvT.4000",
+        "RvT.4011",
         "RvT.4012",
         "RvT.4021",
         "RvT.4023",
@@ -74,6 +79,7 @@
         "RvT.4072",
         "RvT.4076",
         "RvT.4081",
+        "RvT.4095",
         "RvT.4110",
         "RvT.4111",
         "RvT.4112",
@@ -81,7 +87,9 @@
         "RvT.4121",
         "RvT.4123",
         "RvT.4126",
+        "RvT.4148",
         "RvT.4174",
+        "RvT.4175",
         "RvT.4203",
         "RvT.4252",
         "RvT.4255",
@@ -90,6 +98,7 @@
         "RvT.4290",
         "RvT.4303",
         "RvT.4307",
+        "RvT.4313",
         "RvT.4319"
       ]
     },
@@ -100,22 +109,26 @@
       "refs": []
     },
     "irregular": {
-      "count": 5,
+      "count": 8,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "RvT.3961",
+        "RvT.4074",
         "RvT.4119",
         "RvT.4170",
         "RvT.4173",
+        "RvT.4176",
+        "RvT.4202",
         "RvT.4220"
       ]
     },
     "lexicon": {
-      "count": 33,
+      "count": 34,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
+        "RvP.3909",
         "RvT.3929",
         "RvT.3931",
         "RvT.3933",
@@ -200,9 +213,31 @@
       "text": "Ne at this tale I saugh no man him greve,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "lexicon"
+        ],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'only' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'only' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "only",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvP.3860",
       "syllables": 11,
       "text": "But it were only Osewold the Reve,"
@@ -480,9 +515,29 @@
       "text": "For whan we may nat doon, than wol we speke;"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'asshen'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'asshen'",
+            "kind": "syncope",
+            "word": "asshen",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvP.3882",
       "syllables": 11,
       "text": "Yet in our asshen olde is fyr y-reke."
@@ -852,7 +907,8 @@
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'many' before the next word's vowel or weak h"
+          "elide the vowel of 'many' before the next word's vowel or weak h",
+          "'Grenewich': proper name with no lexicon entry; its count varies"
         ],
         "recognised": false,
         "repairs": [
@@ -863,6 +919,14 @@
             "kind": "hiatus",
             "word": "many",
             "word_index": 3
+          },
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Grenewich': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Grenewich",
+            "word_index": 1
           }
         ]
       },
@@ -904,9 +968,31 @@
       "text": "It were al tyme thy tale to biginne.'"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "lexicon",
+        "evidence": [
+          "'Osewold': proper name with no lexicon entry; its count varies"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "lexicon",
+            "delta": -1,
+            "detail": "'Osewold': proper name with no lexicon entry; its count varies",
+            "kind": "proper_name",
+            "word": "Osewold",
+            "word_index": 4
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvP.3909",
       "syllables": 11,
       "text": "'Now, sires,' quod this Osewold the Reve,"
@@ -1090,9 +1176,29 @@
       "text": "As eny pecok he was proud and gay."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'Pypen'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'Pypen'",
+            "kind": "syncope",
+            "word": "Pypen",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.3927",
       "syllables": 11,
       "text": "Pypen he coude and fisshe, and nettes bete,"
@@ -2131,9 +2237,29 @@
       "text": "The miller shold nat stele hem half a pekke"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'sleighte' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'sleighte' unsounded",
+            "kind": "unsound_final_e",
+            "word": "sleighte",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.4011",
       "syllables": 11,
       "text": "Of corn by sleighte, ne by force hem reve;"
@@ -2986,9 +3112,20 @@
       "text": "Our hors is lorn! Alayn, for goddes banes,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.4074",
       "syllables": 11,
       "text": "Step on thy feet, com out, man, al at anes!"
@@ -3267,9 +3404,31 @@
       "text": "And bad his wyf go knede it in a cake."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'trowe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'trowe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "trowe",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.4095",
       "syllables": 11,
       "text": "He seyde, 'I trowe the clerkes were aferd;"
@@ -3890,7 +4049,8 @@
         ],
         "cause": "elision",
         "evidence": [
-          "elide the vowel of 'specially' before the next word's vowel or weak h"
+          "elide the vowel of 'specially' before the next word's vowel or weak h",
+          "leave the final -e of 'hoste' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -3901,6 +4061,14 @@
             "kind": "hiatus",
             "word": "specially",
             "word_index": 1
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'hoste' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hoste",
+            "word_index": 5
           }
         ]
       },
@@ -4064,9 +4232,29 @@
       "text": "And drinken ever strong ale atte beste."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'Aboute' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Aboute' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Aboute",
+            "word_index": 0
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.4148",
       "syllables": 11,
       "text": "Aboute midnight wente they to reste."
@@ -4219,9 +4407,29 @@
       "text": "Ther nas na more, hem nedede no dwale."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'miller'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'miller'",
+            "kind": "syncope",
+            "word": "miller",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.4162",
       "syllables": 11,
       "text": "This miller hath so wisly bibbed ale,"
@@ -4411,17 +4619,50 @@
       "text": "Ye, they sal have the flour of il ending."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'lange' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'lange' unsounded",
+            "kind": "unsound_final_e",
+            "word": "lange",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.4175",
       "syllables": 11,
       "text": "This lange night ther tydes me na reste;"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.4176",
       "syllables": 11,
       "text": "But yet, na fors; al sal be for the beste."
@@ -4731,9 +4972,20 @@
       "text": "'Allas!' quod he, 'this is a wikked Iape;"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.4202",
       "syllables": 11,
       "text": "Now may I seyn that I is but an ape."
@@ -6180,9 +6432,31 @@
       "text": "Of half a busshel flour, ful wel y-bake."
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'proude' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'proude' unsounded",
+            "kind": "unsound_final_e",
+            "word": "proude",
+            "word_index": 3
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "RvT.4313",
       "syllables": 11,
       "text": "Thus is the proude miller wel y-bete,"
@@ -6318,23 +6592,23 @@
   ],
   "parts": [
     {
-      "failed": 16,
+      "failed": 19,
       "first": "RvP.3855",
       "form": "heroic_couplet",
       "last": "RvP.3920",
       "part": "RvP",
-      "pass_rate": 0.7576,
-      "passed": 50,
+      "pass_rate": 0.7121,
+      "passed": 47,
       "total": 66
     },
     {
-      "failed": 95,
+      "failed": 105,
       "first": "RvT.3921",
       "form": "heroic_couplet",
       "last": "RvT.4324",
       "part": "RvT",
-      "pass_rate": 0.7649,
-      "passed": 309,
+      "pass_rate": 0.7401,
+      "passed": 299,
       "total": 404
     }
   ],
@@ -6344,13 +6618,13 @@
     "sha256": "61c06ff89870c9dd10bbd98e222f4529c3a0365c30e0fa0f7b5f0dcb7833a09c"
   },
   "summary": {
-    "failed": 111,
-    "failed_excluding_recognised": 111,
-    "pass_rate": 0.7638,
-    "passed": 359,
+    "failed": 124,
+    "failed_excluding_recognised": 124,
+    "pass_rate": 0.7362,
+    "passed": 346,
     "recognised": 0,
     "total": 470,
-    "valid": 359,
-    "valid_rate": 0.7638
+    "valid": 346,
+    "valid_rate": 0.7362
   }
 }

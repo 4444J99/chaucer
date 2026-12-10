@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 65,
+      "count": 70,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -27,6 +27,7 @@
         "MkT.3315",
         "MkT.3320",
         "MkT.3350",
+        "MkT.3353",
         "MkT.3356",
         "MkT.3365",
         "MkT.3368",
@@ -41,10 +42,11 @@
         "MkT.3454",
         "MkT.3455",
         "MkT.3457",
+        "MkT.3468",
         "MkT.3475",
         "MkT.3498",
         "MkT.3504",
-        "MkT.3509",
+        "MkT.3511",
         "MkT.3512",
         "MkT.3545",
         "MkT.3555",
@@ -59,12 +61,15 @@
         "MkT.3658",
         "MkT.3669",
         "MkT.3672",
+        "MkT.3696",
+        "MkT.3708",
         "MkT.3719",
         "MkT.3747",
         "MkT.3783",
         "MkT.3786",
         "MkT.3794",
         "MkT.3819",
+        "MkT.3828",
         "MkT.3833",
         "MkT.3840",
         "MkT.3852",
@@ -79,10 +84,11 @@
       ]
     },
     "final_e": {
-      "count": 66,
+      "count": 72,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
+        "MkP.3083",
         "MkP.3084",
         "MkP.3087",
         "MkP.3096",
@@ -94,6 +100,8 @@
         "MkP.3154",
         "MkP.3180",
         "MkT.3185",
+        "MkT.3191",
+        "MkT.3193",
         "MkT.3203",
         "MkT.3208",
         "MkT.3223",
@@ -104,6 +112,7 @@
         "MkT.3323",
         "MkT.3330",
         "MkT.3332",
+        "MkT.3355",
         "MkT.3358",
         "MkT.3370",
         "MkT.3379",
@@ -113,6 +122,7 @@
         "MkT.3444",
         "MkT.3446",
         "MkT.3450",
+        "MkT.3474",
         "MkT.3480",
         "MkT.3485",
         "MkT.3486",
@@ -144,6 +154,7 @@
         "MkT.3843",
         "MkT.3850",
         "MkT.3900",
+        "MkT.3911",
         "MkT.3912",
         "MkT.3915",
         "MkT.3916",
@@ -158,14 +169,19 @@
       "refs": []
     },
     "irregular": {
-      "count": 8,
+      "count": 13,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
+        "MkP.3100",
         "MkP.3116",
         "MkP.3130",
+        "MkT.3242",
         "MkT.3281",
+        "MkT.3371",
         "MkT.3386",
+        "MkT.3509",
+        "MkT.3573",
         "MkT.3616",
         "MkT.3753",
         "MkT.3849",
@@ -271,9 +287,31 @@
       "text": "And by the precious _corpus Madrian_,"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'hadde' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'hadde' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hadde",
+            "word_index": 1
+          }
+        ]
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkP.3083",
       "syllables": 11,
       "text": "I hadde lever than a barel ale"
@@ -491,9 +529,20 @@
       "text": "\"Allas!\" she seith, \"that ever I was shape"
     },
     {
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkP.3100",
       "syllables": 11,
       "text": "To wedde a milksop or a coward ape,"
@@ -1601,10 +1650,32 @@
       "text": "And nat a man, at him I wol biginne;"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'fortune' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'fortune' unsounded",
+            "kind": "unsound_final_e",
+            "word": "fortune",
+            "word_index": 2
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3191",
       "stanza": 2,
       "stanza_line": 3,
@@ -1623,10 +1694,30 @@
       "text": "From heigh degree yet fel he for his sinne"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'helle' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'helle' unsounded",
+            "kind": "unsound_final_e",
+            "word": "helle",
+            "word_index": 3
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3193",
       "stanza": 2,
       "stanza_line": 5,
@@ -2308,10 +2399,21 @@
       "text": "Hye on an hille, that men mighte hem see."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3242",
       "stanza": 8,
       "stanza_line": 6,
@@ -3951,10 +4053,30 @@
       "text": "Comaunded he to loute, and have in drede;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'flambes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'flambes'",
+            "kind": "syncope",
+            "word": "flambes",
+            "word_index": 6
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3353",
       "stanza": 22,
       "stanza_line": 5,
@@ -3973,10 +4095,32 @@
       "text": "He shal be brent, that wolde noght obeye."
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'assente' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'assente' unsounded",
+            "kind": "unsound_final_e",
+            "word": "assente",
+            "word_index": 3
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3355",
       "stanza": 22,
       "stanza_line": 7,
@@ -4276,10 +4420,21 @@
       "text": "Was he to doon amis, or more trespace;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3371",
       "stanza": 24,
       "stanza_line": 7,
@@ -5897,10 +6052,30 @@
       "text": "They lived in Ioye and in felicitee;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'other'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'other'",
+            "kind": "syncope",
+            "word": "other",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3468",
       "stanza": 36,
       "stanza_line": 8,
@@ -5963,10 +6138,30 @@
       "text": "And al-so sone as that she mighte espye"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'childe' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'childe' unsounded",
+            "kind": "unsound_final_e",
+            "word": "childe",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3474",
       "stanza": 37,
       "stanza_line": 6,
@@ -6487,21 +6682,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "elision",
+        "cause": "irregular",
         "evidence": [
-          "syncopate an unstressed syllable of 'batailes'"
+          "12 syllables; no set of up to 3 single-syllable repairs scans"
         ],
         "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'batailes'",
-            "kind": "syncope",
-            "word": "batailes",
-            "word_index": 1
-          }
-        ]
+        "repairs": []
       },
       "form": "monk_stanza",
       "kind": null,
@@ -6527,10 +6713,30 @@
       "text": "Agayn Sapor the king and othere mo,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'proces'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'proces'",
+            "kind": "syncope",
+            "word": "proces",
+            "word_index": 5
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3511",
       "stanza": 42,
       "stanza_line": 3,
@@ -7444,10 +7650,21 @@
       "text": "Succeding in thy regne and in thy rente."
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "irregular",
+        "evidence": [
+          "11 syllables; no set of up to 3 single-syllable repairs scans"
+        ],
+        "recognised": false,
+        "repairs": []
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3573",
       "stanza": 50,
       "stanza_line": 1,
@@ -9350,10 +9567,30 @@
       "text": "For he fro vyces wolde him ay chastyse"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "elide the vowel of 'Discreetly' before the next word's vowel or weak h"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'Discreetly' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "Discreetly",
+            "word_index": 0
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3696",
       "stanza": 65,
       "stanza_line": 4,
@@ -9482,10 +9719,30 @@
       "text": "Rather than han another tormentyse;"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'maister'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'maister'",
+            "kind": "syncope",
+            "word": "maister",
+            "word_index": 6
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3708",
       "stanza": 66,
       "stanza_line": 8,
@@ -11226,10 +11483,30 @@
       "text": "The pryde of man and beste he leyde adoun,"
     },
     {
+      "cause": {
+        "alternatives": [],
+        "cause": "elision",
+        "evidence": [
+          "syncopate an unstressed syllable of 'worldes'"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "syncopate an unstressed syllable of 'worldes'",
+            "kind": "syncope",
+            "word": "worldes",
+            "word_index": 7
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3828",
       "stanza": 81,
       "stanza_line": 8,
@@ -12523,10 +12800,32 @@
       "text": "And to Sweton, and to Valerie also,"
     },
     {
+      "cause": {
+        "alternatives": [
+          "elision"
+        ],
+        "cause": "final_e",
+        "evidence": [
+          "leave the final -e of 'storie' unsounded"
+        ],
+        "recognised": false,
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'storie' unsounded",
+            "kind": "unsound_final_e",
+            "word": "storie",
+            "word_index": 3
+          }
+        ]
+      },
       "form": "monk_stanza",
-      "kind": "feminine",
-      "ok": true,
-      "reasons": [],
+      "kind": null,
+      "ok": false,
+      "reasons": [
+        "11 syllables but the last word has no unstressed schwa ending"
+      ],
       "ref": "MkT.3911",
       "stanza": 92,
       "stanza_line": 3,
@@ -13179,25 +13478,25 @@
   ],
   "parts": [
     {
-      "failed": 20,
+      "failed": 22,
       "first": "MkP.3079",
       "form": "heroic_couplet",
       "last": "MkP.3180",
       "part": "MkP",
-      "pass_rate": 0.8039,
-      "passed": 82,
+      "pass_rate": 0.7843,
+      "passed": 80,
       "total": 102
     },
     {
-      "failed": 150,
+      "failed": 164,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.8067,
-      "passed": 626,
+      "pass_rate": 0.7887,
+      "passed": 612,
       "stanzas": 97,
-      "stanzas_all_pass": 20,
+      "stanzas_all_pass": 18,
       "total": 776
     }
   ],
@@ -13207,13 +13506,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 170,
-    "failed_excluding_recognised": 170,
-    "pass_rate": 0.8064,
-    "passed": 708,
+    "failed": 186,
+    "failed_excluding_recognised": 186,
+    "pass_rate": 0.7882,
+    "passed": 692,
     "recognised": 0,
     "total": 878,
-    "valid": 708,
-    "valid_rate": 0.8064
+    "valid": 692,
+    "valid_rate": 0.7882
   }
 }

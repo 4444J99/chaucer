@@ -1,13 +1,13 @@
 {
   "baseline": {
-    "failed": 219,
-    "passed": 709,
+    "failed": 228,
+    "passed": 700,
     "total": 928
   },
   "candidates": [
     {
       "broken": 0,
-      "fixed": 12,
+      "fixed": 11,
       "fixed_refs": [
         "CYT.1004",
         "CYT.1187",
@@ -15,7 +15,7 @@
         "CYT.1244",
         "CYT.1379"
       ],
-      "gain": 12,
+      "gain": 11,
       "in_failing_lines": 14,
       "variant": "no_final_e",
       "word": "have"
@@ -178,14 +178,14 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "CYT.1313",
-        "CYT.801",
-        "CYT.891"
+        "CYT.1120",
+        "CYT.1292",
+        "CYT.881"
       ],
       "gain": 3,
       "in_failing_lines": 3,
       "variant": "no_final_e",
-      "word": "liste"
+      "word": "inne"
     },
     {
       "broken": 0,
@@ -225,18 +225,6 @@
       "word": "aboute"
     },
     {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "CYT.1244",
-        "CYT.859"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "alle"
-    },
-    {
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
@@ -248,6 +236,18 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "ingot"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "CYT.801",
+        "CYT.891"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "liste"
     },
     {
       "broken": 0,
@@ -325,18 +325,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "CYT.1292",
-        "CYT.881"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "inne"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "CYP.579",
         "CYT.746"
       ],
@@ -344,6 +332,18 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "ioye"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "CYT.1008",
+        "CYT.1095"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "rede"
     },
     {
       "broken": 0,
@@ -424,6 +424,17 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
+        "CYT.1244"
+      ],
+      "gain": 1,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "alle"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
         "CYT.1284"
       ],
       "gain": 1,
@@ -492,26 +503,15 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "CYP.579"
+        "CYT.1471"
       ],
       "gain": 1,
       "in_failing_lines": 2,
       "variant": "no_final_e",
-      "word": "ioye"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "CYT.1370"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "love"
+      "word": "ende"
     }
   ],
-  "candidates_considered": 484,
+  "candidates_considered": 497,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cy_skeat.txt"
