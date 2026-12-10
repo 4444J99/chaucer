@@ -428,7 +428,7 @@ def test_a_preferred_template_that_fails_scansion_falls_back_to_the_ordinary_one
 def test_every_couplet_template_ends_on_a_rhyme_pair_the_general_prologue_attests():
     """The daily drafts are scored against the General Prologue (issue #240): each couplet
     template's two end words must form a pair the corpus rhymes as a couplet, or the
-    ``rhyme`` criterion falls to 0.1-0.3 although metre and stress score 1.0."""
+    ``rhyme`` criterion falls to 0.1-0.3 although metre scores 1.0 (stress varies by draft)."""
     from chaucer import validation
 
     profile = validation.profile_corpus(parse_corpus(CORPUS.read_bytes(), CORPUS.stem))

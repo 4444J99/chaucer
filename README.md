@@ -2326,7 +2326,7 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 On 2026-12-10 the daily-reconstruction rhyme score was raised (#240). The composer's drafts are
 scored against the General Prologue only (394 couplet pairs); 55 of the 66 couplet templates ended
 on a pair the General Prologue does not rhyme (*yore/store*, *day/say*, *lyf/stryf* and so on),
-so `rhyme` scored 0.09 to 0.30 while metre and stress scored 1.0. Each of those templates now ends
+so `rhyme` scored 0.09 to 0.30 while metre scored 1.0 (stress varied by draft). Each of those templates now ends
 on a General Prologue pair (*ale/tale*, *be/see*, *knight/wight*, *noon/oon*, ...); the sense of
 some couplets changed with it, and every line remains a labelled machine reconstruction with no
 verbatim corpus line. `rhyme` per slot, before then after: yeoman-knights-servant 0.0909 to 1.0,
