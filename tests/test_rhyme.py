@@ -72,14 +72,14 @@ def test_every_rhyme_pair_of_every_text_is_indexed_with_its_lines(built):
 
 def test_summary_numbers(built):
     s = built["summary"]["all"]
-    assert (s["pairs"], s["sounds"]) == (9031, 477)
-    assert [s[k] for k in rhyme.KINDS] == [4252, 3992, 38, 749]
+    assert (s["pairs"], s["sounds"]) == (9031, 475)
+    assert [s[k] for k in rhyme.KINDS] == [4289, 3990, 38, 714]
     assert s[rhyme.E_SOUNDED] == s[rhyme.E_SILENT] == 38
     # Chaucer's two classes do not meet in rhyme: no -e word rhymes with a word without one
     assert s["rhyming_pairs_by_final_e"] == {
-        "e_with_e": 4290,
+        "e_with_e": 4327,
         "e_with_none": 0,
-        "none_with_none": 3992,
+        "none_with_none": 3990,
     }
     assert sum(built["summary"][t]["pairs"] for t in built["texts"]) == s["pairs"]
     assert built["summary"]["ml"]["pairs"] == 49 + 4 * 152 + 14  # MLI, 152 stanzas, MLE
@@ -157,7 +157,7 @@ def test_word_evidence(built):
 def test_lexicon_check_reports_agreements_and_conflicts(built):
     check = built["lexicon_check"]
     items = {i["word"]: i for i in check["checked"]}
-    assert check["counts"] == {"agrees": 18, "conflicts": 3, "no rhyme evidence": 37}
+    assert check["counts"] == {"agrees": 19, "conflicts": 3, "no rhyme evidence": 37}
     assert items["melodye"]["result"] == rhyme.AGREES
     were, nose = items["were"], items["nose"]
     assert were["result"] == nose["result"] == rhyme.CONFLICTS

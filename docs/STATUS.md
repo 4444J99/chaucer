@@ -121,7 +121,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 | `corpus/reconstructions/daily/2026-12-08` | daily | `tapestry-maker.outbound-1` | 20 | 100.00% | 35.00% | yes |
 | `corpus/reconstructions/daily/2026-12-09` | daily | `plowman.outbound-1` | 20 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-01` | full | `yeoman-knights-servant.outbound-1` | 220 | 100.00% | 100.00% | yes |
-| `corpus/reconstructions/full/2026-12-01-carpenter` | full | `carpenter.outbound-1` | 204 | 99.51% | 100.00% | no |
+| `corpus/reconstructions/full/2026-12-01-carpenter` | full | `carpenter.outbound-1` | 204 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-01-plowman` | full | `plowman.outbound-1` | 202 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-02-haberdasher` | full | `haberdasher.outbound-1` | 204 | 100.00% | 100.00% | yes |
 | `corpus/reconstructions/full/2026-12-02-second-priest` | full | `second-priest-with-prioress.outbound-1` | 200 | 100.00% | 100.00% | yes |
@@ -168,7 +168,7 @@ Has:
 
 - A ledger of 101 missing slots of 124 under the Host's plan (31 tellers, 9 with no tale).
 - A template composer with 17 cited analogues and 66 couplet, 25 rhyme-royal stanza, 12 Monk's-stanza and 12 tail-rhyme stanza templates, with evidence for 9 pilgrims who have no tale and 22 tellers who have one; it serves 101 of the 101 missing slots.
-- 15 labelled machine reconstruction runs so far, 14 accepted by the reconstruction check.
+- 15 labelled machine reconstruction runs so far, 15 accepted by the reconstruction check.
 - 5 full-length reconstruction(s) of at least 200 lines, with evidence, plan, scansion, validation and every failing line: yeoman-knights-servant.outbound-1 (220 lines), carpenter.outbound-1 (204 lines), plowman.outbound-1 (202 lines), haberdasher.outbound-1 (204 lines), second-priest-with-prioress.outbound-1 (200 lines).
 
 Lacks:

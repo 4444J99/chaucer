@@ -281,10 +281,10 @@ def test_committed_reports_classify_every_failing_line(stem):
 EXPECTED_COUNTS = {
     "gp": {
         "broken_backed": 0,
-        "elision": 67,
+        "elision": 66,
         "final_e": 69,
         "headless": 2,
-        "irregular": 4,
+        "irregular": 5,
         "lexicon": 30,
         "variant": 3,
     },
@@ -478,11 +478,11 @@ EXPECTED_COUNTS = {
         "variant": 0,
     },
     "cy": {
-        "broken_backed": 1,
-        "elision": 73,
+        "broken_backed": 0,
+        "elision": 72,
         "final_e": 101,
         "headless": 0,
-        "irregular": 13,
+        "irregular": 15,
         "lexicon": 31,
         "variant": 0,
     },

@@ -119,7 +119,7 @@ spelling-normalised) is a couplet rhyme in the corpus (394 distinct pairs), whet
 used in rhyme position there (649 words), whether the two words are the same word, and whether
 they rhyme by the transcriber's IPA (last full vowel onward, length marks ignored). Score: share
 of pairs attested. Corpus baseline for the IPA comparison: it agrees on 389 of Chaucer's 430
-General Prologue couplets (0.9047); the rest fail on vowel-quality spellings (`aryse` / `servyse`)
+General Prologue couplets (0.9093); the rest fail on vowel-quality spellings (`aryse` / `servyse`)
 and on Romance stress shift (`squyer` / `bacheler`).
 
 *Cannot show.* That an unattested pair is wrong (the corpus holds a small fraction of Chaucer's

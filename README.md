@@ -637,16 +637,16 @@ apart, never forced into a group).
 
 | Text | Pairs | Feminine | Masculine | -e dependent | No IPA rhyme |
 |------|-------|----------|-----------|--------------|--------------|
-| All 25 texts | 9031 | 4252 | 3992 | 38 | 749 |
+| All 25 texts | 9031 | 4289 | 3990 | 38 | 714 |
 
 Pairs follow each part's form: couplets, the rhyme-royal, sixain and Monk's stanza schemes, and
 for Sir Thopas the scheme declared for each tail-rhyme stanza. Prose (Melibee, the Parson's Tale
 and the Retraction) has no rhyme pairs.
 
 Chaucer's rhymes are the standard evidence for his final -e: words that had one rhyme with each
-other, not with words that never did. The index bears that out. Of the 8282 pairs that rhyme (as
-transcribed or with an -e read the other way), 4290 join two words with a final -e, 3992 join two
-words without one, and **none** joins a word with a final -e to a word without. The 749 unmatched
+other, not with words that never did. The index bears that out. Of the 8317 pairs that rhyme (as
+transcribed or with an -e read the other way), 4327 join two words with a final -e, 3990 join two
+words without one, and **none** joins a word with a final -e to a word without. The 714 unmatched
 pairs are mostly vowel length or quality the transcriber guesses differently on the two sides
 (*aryse / servyse*), and a few words whose spelling hides an -e (GP.9-10 *melodye / ye*, "eye").
 
@@ -1329,7 +1329,7 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 |-----------|-------|-----------------|
 | `metre` | share of lines the existing scansion validator accepts | 0.786 |
 | `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8407 sounded or line-final -e per line |
-| `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9047 of the corpus couplets |
+| `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.9093 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
 | `stress` | share of pentameter lines of 9-11 syllables whose word stress fits an allowed template | 0.6814 (509 of 747 aligned lines); 0.642 over the 25 Canterbury texts |

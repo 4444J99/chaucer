@@ -2,7 +2,7 @@
   "check_reconstruction": {
     "counting": "portraits",
     "form": "heroic_couplet",
-    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 638c146c7f2c), 2026-12-01",
+    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 44e2b02b57da), 2026-12-01",
     "label": "machine reconstruction",
     "lines": [
       {
@@ -2382,24 +2382,22 @@
         "text": "And seyden, \"Swich a fool was never born!"
       },
       {
-        "kind": null,
-        "ok": false,
-        "reasons": [
-          "9 syllables; pentameter needs 10 or feminine 11"
-        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
         "ref": "MR.133",
         "stress": {
           "aligned": true,
-          "allowance": "broken_backed",
+          "allowance": "iambic",
           "conflicts": [],
-          "detail": "broken backed",
+          "detail": "iambic",
           "feminine": false,
           "ok": true,
-          "pattern": "./x.../x.",
-          "syllables": 9
+          "pattern": "./x..../x.",
+          "syllables": 10
         },
-        "syllables": 9,
-        "text": "He maketh a ship on drye lond,"
+        "syllables": 10,
+        "text": "He maketh a ship on his drye lond,"
       },
       {
         "kind": "masculine",
@@ -3704,9 +3702,9 @@
     "stress": {
       "aligned": 204,
       "allowances": {
-        "broken_backed": 1,
+        "broken_backed": 0,
         "headless": 0,
-        "iambic": 192,
+        "iambic": 193,
         "initial_inversion": 11
       },
       "feminine": 112,
@@ -3716,9 +3714,9 @@
       "unaligned": 0
     },
     "summary": {
-      "failed": 1,
-      "pass_rate": 0.9951,
-      "passed": 203,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 204,
       "total": 204
     },
     "teller": "Carpenter"
@@ -3772,7 +3770,7 @@
         "id": "metre",
         "measured": {
           "lines": 204,
-          "passed": 203,
+          "passed": 204,
           "per_line": [
             {
               "kind": "feminine",
@@ -4699,13 +4697,11 @@
               "syllables": 10
             },
             {
-              "kind": null,
-              "ok": false,
-              "reasons": [
-                "9 syllables; pentameter needs 10 or feminine 11"
-              ],
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
               "ref": "MR.133",
-              "syllables": 9
+              "syllables": 10
             },
             {
               "kind": "masculine",
@@ -5206,7 +5202,7 @@
             }
           ]
         },
-        "score": 0.9951,
+        "score": 1.0,
         "score_definition": "share of lines the validator accepts (10 syllables, or 11 with a feminine end)",
         "title": "Metre (final -e scansion validator)"
       },
@@ -5218,7 +5214,7 @@
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 740,
+          "consistent_tokens": 741,
           "contrary_tokens": [],
           "no_corpus_evidence": [],
           "sounded_e_per_line": 0.8873,
@@ -7404,8 +7400,8 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 1784,
-          "tokens": 1784,
+          "attested_tokens": 1785,
+          "tokens": 1785,
           "types": 455,
           "unattested_types": []
         },
@@ -7437,14 +7433,13 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.4461,
-            "11": 0.549,
-            "9": 0.0049
+            "10": 0.451,
+            "11": 0.549
           },
-          "total_variation_distance": 0.1467,
-          "words_per_line_mean": 8.7451
+          "total_variation_distance": 0.1516,
+          "words_per_line_mean": 8.75
         },
-        "score": 0.8533,
+        "score": 0.8484,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -7468,9 +7463,9 @@
         "measured": {
           "aligned": 204,
           "allowances": {
-            "broken_backed": 1,
+            "broken_backed": 0,
             "headless": 0,
-            "iambic": 192,
+            "iambic": 193,
             "initial_inversion": 11
           },
           "feminine": 112,
@@ -8932,14 +8927,14 @@
             },
             {
               "aligned": true,
-              "allowance": "broken_backed",
+              "allowance": "iambic",
               "conflicts": [],
-              "detail": "broken backed",
+              "detail": "iambic",
               "feminine": false,
               "ok": true,
-              "pattern": "./x.../x.",
+              "pattern": "./x..../x.",
               "ref": "MR.133",
-              "syllables": 9
+              "syllables": 10
             },
             {
               "aligned": true,
@@ -9732,7 +9727,7 @@
     ],
     "passage": {
       "lines": 204,
-      "sha256": "fd5bf8332c941a834a9377c64f289aabcc6227792abc879798ec92e882dbbb27"
+      "sha256": "7d3a0e039f969e31eb470c8fc6fc385a61637dd926704c1d4c8da28d8a199a79"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []

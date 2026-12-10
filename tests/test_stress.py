@@ -81,14 +81,32 @@ def test_a_syllable_two_away_from_the_stress_is_free():
 
 
 def test_the_transcribers_stress_can_misplace_a_beat():
-    # GP.44 scans that FRO the TYME that HE first bi-GAN; the transcriber stresses bigan on its
-    # first syllable (bi- is not one of its unstressed prefixes), so the line is a misfit
-    check = _check("chaucer_gp_skeat", "GP.44")
+    # GP.582 scans In HON-our DET-te-LEES; the transcriber stresses honour on its first syllable
+    # only (Chaucer also uses the French final stress, honOUR), so the line is a misfit.
+    # (GP.44 bigan misfit until #238 made bi- an unstressed prefix.)
+    check = _check("chaucer_gp_skeat", "GP.582")
     assert check.aligned and not check.ok
     assert check.conflicts == (
-        "stressed syllable of 'bigan' at off-beat position 9",
-        "unstressed syllable of 'bigan' at beat position 10",
+        "unstressed syllable of 'honour' at beat position 2",
+        "stressed syllable of 'honour' at off-beat position 3",
     )
+
+
+def test_bigan_upon_and_namore_take_their_stress_on_the_right_syllable():
+    # #238: bi- is an unstressed prefix (GP.44 bigan), upon and namore are stressed on the last
+    # syllable; the lines that the first-syllable stress rejected now fit
+    assert _check("chaucer_gp_skeat", "GP.44").ok
+    marks = {
+        w.lower(): m
+        for w, m in zip(
+            ("bigan", "upon", "namore"),
+            (stress.word_marks(stress.scan_line(x))[0] for x in ("bigan", "upon", "namore")),
+        )
+    }
+    assert marks["bigan"] == [stress.UNSTRESSED, stress.STRESSED]
+    assert marks["upon"] == [stress.UNSTRESSED, stress.STRESSED]
+    assert marks["namore"][0] == stress.UNSTRESSED and stress.STRESSED in marks["namore"]
+    assert stress.check_line("He maketh a ship upon drye lond,").ok is False
 
 
 def test_a_stressed_eleventh_syllable_is_not_a_feminine_ending():
@@ -108,7 +126,7 @@ def test_lines_outside_nine_to_eleven_syllables_are_unaligned_not_failed():
 
 
 def test_tally_counts_aligned_fit_and_allowances():
-    checks = [_check("chaucer_gp_skeat", r) for r in ("GP.1", "GP.105", "GP.16", "GP.44")]
+    checks = [_check("chaucer_gp_skeat", r) for r in ("GP.1", "GP.105", "GP.16", "GP.582")]
     counts = stress.tally(checks)
     assert counts == {
         "lines": 4,
@@ -160,7 +178,7 @@ def test_the_criterion_in_validate_passage_against_the_general_prologue():
     assert profile.stress["fit_rate"] == 0.7035
     passage = [
         CorpusLine("p:1", _lines("chaucer_gp_skeat")["GP.105"]),
-        CorpusLine("p:2", _lines("chaucer_gp_skeat")["GP.44"]),
+        CorpusLine("p:2", _lines("chaucer_gp_skeat")["GP.582"]),
         CorpusLine("p:3", "And smale fowles"),
     ]
     report = validation.validate_passage(passage, profile)
@@ -171,7 +189,7 @@ def test_the_criterion_in_validate_passage_against_the_general_prologue():
     assert (m["aligned"], m["fit"], m["unaligned"]) == (2, 1, 1)
     rows = {r["ref"]: r for r in m["per_line"]}
     assert rows["p:1"]["allowance"] == stress.INITIAL_INVERSION
-    assert rows["p:2"]["ok"] is False and "bigan" in rows["p:2"]["detail"]
+    assert rows["p:2"]["ok"] is False and "honour" in rows["p:2"]["detail"]
     assert rows["p:3"]["aligned"] is False
     assert report["combined_score"] is None
     text = validation.format_text(report)

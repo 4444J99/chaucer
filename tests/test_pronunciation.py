@@ -225,7 +225,7 @@ def test_spelling_variant_uncovers_no_line(monkeypatch):
 
     before, after = covered(baseline), covered(with_variant)
     assert before <= after
-    assert len(before) == 16069 and len(after) == 16114
+    assert len(before) == 16067 and len(after) == 16112
 
 
 def test_caller_entry_overrides_the_spelling_variant():
