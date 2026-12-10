@@ -29,7 +29,7 @@ def test_packaged_set_loads_and_matches_the_corpus():
     data = variants.load_variants()
     assert data.corpus_id == "chaucer-gp-skeat"
     assert data.corpus_edition == "Skeat"
-    assert len(data.entries) == 32
+    assert len(data.entries) == 39
     variants.verify_against_corpus(data, _lines())
 
 
@@ -41,11 +41,33 @@ def test_every_entry_is_cited_and_graded():
         assert entry.evidence, entry.id
         for ev in entry.evidence:
             assert ev.source_id in data.sources and ev.locator and ev.quote
-        # the first piece of evidence is always Skeat's footnote for that very line
-        assert entry.evidence[0].locator == f"textual footnote to A {entry.ref[3:]}"
-        assert entry.edition("Riverside") is not None
+        if int(entry.ref[3:].rstrip("bc")) <= 803:
+            assert entry.evidence[0].locator == f"textual footnote to A {entry.ref[3:]}"
+            assert entry.edition("Riverside") is not None
     counts = {c: sum(e.confidence == c for e in data.entries) for c in variants.CONFIDENCE_ORDER}
-    assert counts == {"low": 0, "medium": 4, "high": 28}
+    assert counts == {"low": 0, "medium": 4, "high": 35}
+
+
+def test_second_set_quotes_both_pinned_witness_prints():
+    raw = _raw()
+    data = variants.load_variants()
+    late = [entry for entry in data.entries if int(entry.ref[3:]) > 803]
+    assert len(late) == 7
+    assert {entry.ref for entry in late} == {
+        "GP.822",
+        "GP.824",
+        "GP.828",
+        "GP.850",
+        "GP.854",
+        "GP.858",
+    }
+    for entry in late:
+        assert {e.source_id for e in entry.evidence} == {
+            "furnivall-ellesmere-1868",
+            "furnivall-hengwrt-1868",
+        }
+        assert all(e.locator.endswith(entry.ref.replace("GP.", "A ")) for e in entry.evidence)
+    assert raw["uncertain"] == []
 
 
 def test_high_confidence_lemmas_are_unambiguous_in_their_line():
@@ -81,7 +103,7 @@ def test_select_filters():
     }
     medium = variants.select(data, min_confidence="medium")
     high = variants.select(data, min_confidence="high")
-    assert len(medium) == 32 and len(high) == 28
+    assert len(medium) == 39 and len(high) == 35
     differ = variants.select(data, editions_differ=True)
     assert {e.ref for e in differ} >= {"GP.60", "GP.179", "GP.715", "GP.803"}
     assert "GP.1" not in {e.ref for e in differ}

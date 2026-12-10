@@ -25,6 +25,7 @@ import html
 import json
 import re
 import sys
+from pathlib import Path
 
 # (role, pinned SHA-256, encoding of the pinned file), in the order of the command's arguments.
 # A sequence, not a dict keyed on the path, so each role is checked against its own pin even when
@@ -472,6 +473,80 @@ UNITS = [
     ),
 ]
 
+# A second, independently checked set.  Unlike UNITS (Skeat's apparatus), these readings are
+# quoted from Furnivall's diplomatic prints of the two witnesses.  The packaged transcriptions
+# retain those lines verbatim and name the pinned scans in their headers.
+# Fields: line, lemma, E reading, Hn reading (None: Hn lacks the lemma), E line, Hn line.
+FURNIVALL_UNITS = [
+    (
+        822,
+        "bigan to",
+        "gan for to",
+        "bigan to",
+        "Amorwe / whan þat day / gan for to sprynge",
+        "A morwe / whan þat day bigan to sprynge",
+    ),
+    (
+        824,
+        "togidre",
+        "togidre",
+        "togydres",
+        "And gadrede vs togidre / alle in a flok",
+        "And gadred vs / togydres in a flok",
+    ),
+    (
+        824,
+        "alle",
+        "alle",
+        None,
+        "And gadrede vs togidre / alle in a flok",
+        "And gadred vs / togydres in a flok",
+    ),
+    (
+        828,
+        "Lordinges",
+        "lordynges",
+        "lordes",
+        "And seyde lordynges / herkneth if yow leste",
+        "And seyde / lordes / herkneth if yow leste",
+    ),
+    (
+        850,
+        "so",
+        "so",
+        None,
+        "An whan this goode man / saugh þat it was so",
+        "And whan this goode man / sawgh þat it was",
+    ),
+    (
+        854,
+        "a goddes name",
+        "a goddes name",
+        "in goddes name",
+        "What welcome be the cut / a goddes name",
+        "What wel come be the Cut in goddes name",
+    ),
+    (
+        858,
+        "in this manere",
+        "in this manere",
+        "as ye may heere",
+        "His tale anon / and seyde in this manere",
+        "His tale anoon / and seyde as ye may heere",
+    ),
+]
+
+FURNIVALL = {
+    "E": Path(__file__).parents[1] / "src/chaucer/data/witnesses/gp_ellesmere.tsv",
+    "Hn": Path(__file__).parents[1] / "src/chaucer/data/witnesses/gp_hengwrt.tsv",
+}
+
+
+def has_phrase(line, phrase):
+    """Whether ``phrase`` stands in ``line`` as whole words (virgules ignored)."""
+    words = " ".join(line.replace("/", " ").split())
+    return re.search(rf"(?<![\w-]){re.escape(phrase)}(?![\w-])", words, re.I) is not None
+
 
 def main(argv):
     vol4, vol5, riv, corpus_path, out = argv
@@ -558,6 +633,55 @@ def main(argv):
             )
         entries.append(entry)
 
+    witness_text = {sig: read(path) for sig, path in FURNIVALL.items()}
+    for n, lemma, e_reading, hn_reading, e_line, hn_line in FURNIVALL_UNITS:
+        ref = f"GP.{n}"
+        line = CORPUS[ref]
+        assert lemma.lower() in line.lower(), (ref, lemma, line)
+        assert f"{ref}\t{e_line}" in witness_text["E"], (ref, "E", e_line)
+        assert f"{ref}\t{hn_line}" in witness_text["Hn"], (ref, "Hn", hn_line)
+        slug = re.sub(r"[^a-z]+", "-", lemma.lower()).strip("-")
+        readings = [R(e_reading, "E")]
+        assert has_phrase(e_line, e_reading), (ref, "E", e_reading, e_line)
+        if hn_reading is None:
+            assert not has_phrase(hn_line, lemma), (ref, "Hn is said to omit", lemma, hn_line)
+            readings.append(R(lemma, "Hn", kind="omission"))
+        else:
+            assert has_phrase(hn_line, hn_reading), (ref, "Hn", hn_reading, hn_line)
+            readings.append(R(hn_reading, "Hn"))
+        entries.append(
+            {
+                "id": f"{ref}-{slug}",
+                "ref": ref,
+                "lemma": lemma,
+                "readings": readings,
+                "editions": [
+                    {
+                        "witness": "Skeat",
+                        "reading": lemma,
+                        "line": line,
+                        "emendation": False,
+                        "source_id": "skeat-1900-text",
+                        "locator": f"A {n}",
+                    }
+                ],
+                "evidence": [
+                    {
+                        "source_id": "furnivall-ellesmere-1868",
+                        "locator": f"General Prologue, Six-Text line A {n}",
+                        "quote": e_line,
+                    },
+                    {
+                        "source_id": "furnivall-hengwrt-1868",
+                        "locator": f"General Prologue, Six-Text line A {n}",
+                        "quote": hn_line,
+                    },
+                ],
+                "confidence": "high",
+                "note": "Read directly in both pinned Furnivall witness prints; no reading is inferred from another edition.",
+            }
+        )
+
     data = {
         "schema": "chaucer.variants/1",
         "corpus_id": "chaucer-gp-skeat",
@@ -585,6 +709,18 @@ def main(argv):
                 "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue (Fragment I). Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which states 'The Middle English text is from Larry D. Benson., Gen. ed., The Riverside Chaucer, Houghton-Mifflin Company'; Internet Archive capture 20241231204147, retrieved 2026-12-01. Not collated against the printed volume.",
                 "url": "https://web.archive.org/web/20241231204147/https://chaucer.fas.harvard.edu/pages/general-prologue-0",
                 "sha256": "41e44d0b84c6a74162f5dbf1f1fa440909762830e9bc67f68d4fcda2d2e2e774",
+            },
+            {
+                "id": "furnivall-ellesmere-1868",
+                "citation": "F. J. Furnivall (ed.), The Ellesmere MS. of Chaucer's Canterbury Tales, Part I, Chaucer Society, First Series (London: N. Trübner, 1868), General Prologue, Six-Text lines A 1-858. Read in the pinned Internet Archive scan named in src/chaucer/data/witnesses/gp_ellesmere.tsv.",
+                "url": "https://archive.org/details/india.history.resource.106881",
+                "sha256": "45dbf7678376df642b5fd79bc5634d32a83beb8a592784d21c4c95e568cdbff5",
+            },
+            {
+                "id": "furnivall-hengwrt-1868",
+                "citation": "F. J. Furnivall (ed.), The Hengwrt MS. of Chaucer's Canterbury Tales, Part I, Chaucer Society, First Series (London: N. Trübner, 1868), General Prologue, Six-Text lines A 1-858. Read in the pinned Internet Archive scan named in src/chaucer/data/witnesses/gp_hengwrt.tsv.",
+                "url": "https://archive.org/details/india.history.resource.106883",
+                "sha256": "94c02fbb198a955f8fe630c8421ee348f0cec69db538b85a25d513b1a7a38f7e",
             },
         ],
         "witnesses": [
@@ -662,6 +798,7 @@ def main(argv):
             },
         ],
         "entries": entries,
+        "uncertain": [],
     }
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=2, ensure_ascii=False)

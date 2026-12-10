@@ -1,13 +1,15 @@
 {
   "causes": {
     "broken_backed": {
-      "count": 0,
+      "count": 1,
       "description": "broken-backed line: unstressed syllable missing at the caesura (valid)",
       "recognised": true,
-      "refs": []
+      "refs": [
+        "CYT.1317"
+      ]
     },
     "elision": {
-      "count": 71,
+      "count": 73,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -44,6 +46,7 @@
         "CYT.865",
         "CYT.907",
         "CYT.913",
+        "CYT.914",
         "CYT.919",
         "CYT.921",
         "CYT.924",
@@ -77,6 +80,7 @@
         "CYT.1399",
         "CYT.1410",
         "CYT.1431",
+        "CYT.1442",
         "CYT.1465",
         "CYT.1468",
         "CYT.1473",
@@ -85,7 +89,7 @@
       ]
     },
     "final_e": {
-      "count": 102,
+      "count": 101,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -125,7 +129,6 @@
         "CYT.891",
         "CYT.906",
         "CYT.909",
-        "CYT.914",
         "CYT.915",
         "CYT.920",
         "CYT.925",
@@ -200,7 +203,7 @@
       "refs": []
     },
     "irregular": {
-      "count": 15,
+      "count": 13,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
@@ -212,9 +215,7 @@
         "CYT.1122",
         "CYT.1190",
         "CYT.1228",
-        "CYT.1317",
         "CYT.1354",
-        "CYT.1442",
         "CYT.1452",
         "CYT.1455",
         "CYT.1469",
@@ -5047,24 +5048,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "leave the final -e of 'are' unsounded",
           "syncopate an unstressed syllable of 'scatered'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'are' unsounded",
-            "kind": "unsound_final_e",
-            "word": "are",
-            "word_index": 2
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -5078,10 +5068,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "CYT.914",
-      "syllables": 13,
+      "syllables": 12,
       "text": "And somme are scatered al the floor aboute,"
     },
     {
@@ -10105,11 +10095,12 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "broken_backed",
         "evidence": [
-          "9 syllables; no set of up to 3 single-syllable repairs scans"
+          "nine syllables; the stresses of 'sleve' and 'as' meet at punctuation after syllable 4"
         ],
-        "recognised": false,
+        "note": "Valid: a broken-backed line (nine syllables, two stresses meeting at the caesura), a recognised Chaucerian variant; the validator counts only 10 or feminine 11.",
+        "recognised": true,
         "repairs": []
       },
       "kind": null,
@@ -11710,12 +11701,21 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "elision",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "elide the vowel of 'bisy' before the next word's vowel or weak h"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "elision",
+            "delta": -1,
+            "detail": "elide the vowel of 'bisy' before the next word's vowel or weak h",
+            "kind": "hiatus",
+            "word": "bisy",
+            "word_index": 3
+          }
+        ]
       },
       "kind": null,
       "ok": false,
@@ -12305,12 +12305,12 @@
   },
   "summary": {
     "failed": 219,
-    "failed_excluding_recognised": 219,
+    "failed_excluding_recognised": 218,
     "pass_rate": 0.764,
     "passed": 709,
-    "recognised": 0,
+    "recognised": 1,
     "total": 928,
-    "valid": 709,
-    "valid_rate": 0.764
+    "valid": 710,
+    "valid_rate": 0.7651
   }
 }

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 112,
-    "passed": 358,
+    "failed": 111,
+    "passed": 359,
     "total": 470
   },
   "candidates": [
@@ -163,17 +163,6 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "bothe"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "RvT.4045"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "are"
     },
     {
       "broken": 0,
@@ -472,9 +461,20 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "comen"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "RvT.4123"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "conne"
     }
   ],
-  "candidates_considered": 264,
+  "candidates_considered": 262,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_rv_skeat.txt"

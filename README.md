@@ -41,11 +41,11 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
 | Cited language and narrative filters over a tale order (genre, verse form, teller's estate, link evidence, completeness) | `chaucer.order_filters`, `src/chaucer/data/tale_filters.json` | implemented |
 | Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (two entries: GP.60 and GP.252b/c) |
-| Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (32 General Prologue units) |
+| Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (39 General Prologue units) |
 | Passage validation (six separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
 | Stress check (word stress against the iambic line and its cited variations; corpus baseline) | `chaucer.stress` | implemented (transcriber's heuristic stress) |
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
-| Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for any of the 101 missing slots: the nine pilgrims with no tale and the second and homeward slots of the 22 tellers who have one, in couplets or rhyme royal after the surviving tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
+| Reconstruction pipeline, step 2 (evidence dossier, tale plan, composed and scored draft for any of the 101 missing slots: the nine pilgrims with no tale and the second and homeward slots of the 22 tellers who have one, in couplets, rhyme royal, the Monk’s stanza or tail rhyme after the surviving tale) | `chaucer.compose`, `src/chaucer/data/composition.json` | implemented (template composer) |
 | Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
 | Reconstruction scoreboard (every reconstructed line in the repository re-scored by the validation instrument; per pilgrim: lines, passing, failing by named reason; the ten weakest lines with their reasons; every line labelled a modern machine reconstruction) | `chaucer.scoreboard`, `docs/RECONSTRUCTION_SCOREBOARD.md` | implemented (page generated; a test keeps it current) |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key; a word panel with gloss, part of speech, senses, other lines, rhyme and scansion in the line, by mouse, touch or keyboard; report of unglossed words) | `chaucer.reader`, `chaucer.speech`, `corpus/reader/unglossed.tsv` | implemented (mechanical approximation) |
@@ -686,7 +686,7 @@ Introduction § 21); reversing `nose` breaks GP.123, GP.152 (Skeat's § 21 examp
 PardT.553; reversing `hope` breaks 11, among them GP.88 (Skeat's § 21 example), and mends only
 Thop.2010. The rhymes speak for the line end, where Chaucer sounds these -e's; the entries record
 the clipping Skeat describes in medial position, before a consonant. A single global entry cannot
-carry both, as with the context-dependent readings listed under triage. The other thirteen
+carry both, as with the context-dependent readings listed under triage. The other ten
 entries (`aprille`, `aurelie`, `gonne`, `iuste`, `lovede`, `nere`, `othere`, `statue`, `thise`,
 `touchinge`, `welcome`, `yeve`, `yonge`) never stand in rhyme in these texts, and twenty-eight
 entries (`every`, `loved`, `lordinges`, `beautee`, `iupiter`, `stories`, `sovereyn`, `warisshed`,
@@ -1283,7 +1283,7 @@ Counts per cause per text (a test pins every number):
 | Squire | 176 | 74 | 60 | 35 | 0 | 0 | 0 | 7 | 496 of 672 |
 | Franklin | 328 | 150 | 90 | 79 | 0 | 0 | 0 | 9 | 624 of 952 |
 
-`variant` evidence exists only where it has been recorded: `variants.json` covers 32 General
+`variant` evidence exists only where it has been recorded: `variants.json` covers 39 General
 Prologue units, so the tales' variants show up only through Skeat's brackets.
 
 ### Edition-linked apparatus
@@ -1295,9 +1295,12 @@ black-letter editions and Tyrwhitt carry them; the Six-Text edition prints them 
 report is Skeat's wording from the *Notes* volume, with a locator (the one inference is marked); no manuscript image or later
 edition has been collated, and the entry says so. `--corpus corpus/chaucer_gp_skeat.txt` fails if a
 disputed line is missing or reads differently. A second entry records Skeat's *aryve* and the
-Riverside *armee* at GP.60, with Skeat's manuscript reports and each edition's line. The committed
-pages are `corpus/chaucer_apparatus_gp252.html` and
-`corpus/chaucer_apparatus_gp-60-aryve-armee.html`; a test verifies both against fresh renders.
+Riverside *armee* at GP.60, with Skeat's manuscript reports and each edition's line. A third records
+Skeat's *as hethenesse* (Hengwrt and Harleian 7334) against the Riverside *as in hethenesse* (the
+rest) at GP.49, from Skeat's footnote; his vol. 5 note to A. 49 is not consulted and the entry says
+so. The committed pages are `corpus/chaucer_apparatus_gp252.html`,
+`corpus/chaucer_apparatus_gp-60-aryve-armee.html` and
+`corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html`; a test verifies all three against fresh renders.
 Add witnesses only with a source and locator.
 
 ### Variant readings and passage validation
@@ -1305,15 +1308,17 @@ Add witnesses only with a source and locator.
 Methods, references, and what is and is not implemented: [`docs/validation-methods.md`](docs/validation-methods.md).
 
 `chaucer variants` prints the variant readings recorded in `src/chaucer/data/variants.json`
-(schema `chaucer.variants/1`): for 32 variation units in 30 General Prologue lines, the reading of
+(schema `chaucer.variants/1`): for 39 variation units in 36 General Prologue lines, the reading of
 each manuscript as Skeat's textual footnote reports it (sigla `E`, `Hn` (alias `Hg`), `Cm`, `Cp`,
-`Pt`, `Ln`, `Hl`, and Skeat's group `rest`), what Skeat and the Riverside print, whether Skeat
-emends, a verbatim quote and locator for every claim, and a confidence level (28 `high`, 4
+`Pt`, `Ln`, `Hl`, and Skeat's group `rest`), what Skeat prints (and, for the first 32 units, what the Riverside prints), whether Skeat
+emends, a verbatim quote and locator for every claim, and a confidence level (35 `high`, 4
 `medium`; each level is defined in the file). Filters: `--ref`, `--witness` (siglum or alias),
 `--min-confidence`, `--editions-differ`. `--corpus FILE` fails (exit 2) if any entry's Skeat line
-no longer equals the corpus line. `scripts/build_gp_variants.py` rebuilds the file from the pinned,
-checksummed sources and aborts if any quote is not found verbatim. Manuscript readings are
-Skeat's reports; no manuscript was consulted directly.
+no longer equals the corpus line. Seven units after GP.803 quote both of Furnivall's pinned 1868
+diplomatic witness prints directly by Six-Text line; the first 32 report Skeat's apparatus. No
+unverified candidate was admitted, so the data's `uncertain` list is empty.
+`scripts/build_gp_variants.py` rebuilds the file from the pinned, checksummed sources and aborts
+if any quote is not found verbatim.
 
 `chaucer validate-passage FILE` scores a Middle English verse passage (plain lines, or
 `ref<TAB>text` rows; `-` reads stdin) against a reference corpus (default
@@ -1362,11 +1367,11 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,881 aligned, 9,876 fit (0.6637: 9,148
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,899 aligned, 9,882 fit (0.6633: 9,154
 iambic, 630 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 529 of 752
 (0.7035). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
-the first syllable until #238 fixed those three (the fit rose from 9,628 of 14,881, 0.647, and
+the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
 *vertu*). A misfit is not a bad line and a fit is not a good one; judge a passage against the
 baseline. `validate-passage` reports the criterion with each line's pattern (`/` stressed, `x`
@@ -1736,7 +1741,7 @@ them.
 | `rhyme_royal` | the Prioress, the Second Nun, the Clerk, the Man of Law | rhyme royal (ababbcc), one stanza per beat, under a `# form: rhyme_royal MR` row | followed; validation reads the stanza's rhyme pairs |
 | `monk_stanza` | the Monk | the Monk's stanza (ababbcbc), one stanza per beat, under a `# form: monk_stanza MR` row | followed; each template cites every rhyme pair from the committed rhyme index |
 | `prose` | the Parson | heroic couplets | the composer writes verse only |
-| `tail_rhyme` | Chaucer (Sir Thopas, then Melibee) | heroic couplets | no tail-rhyme templates, and the Host stops Sir Thopas (Thop.2108, MelP.2109) |
+| `tail_rhyme` | Chaucer (Sir Thopas, then Melibee) | six-line tail-rhyme stanzas (aabccb), one sourced stanza per beat | followed; four-stress main lines and three-stress tails model Skeat’s Thop.2017–2022 |
 
    The choice for each form is data (`forms` in `composition.json`), with its reason.
    `check-reconstruction` keys its meter gate to the slot's recorded form, so it scans the Monk's
@@ -1755,8 +1760,10 @@ them.
    `compose.verify_template_rhymes` checks every citation against the committed index (a test
    runs it). The b-rhyme runs through four words, so its three pairs chain (`richesse` /
    `worthinesse` / `gentilesse` / `bisinesse`). The rhyme words are attested; the lines are not
-   Chaucer's and copy no corpus line. Sir Thopas's tail-rhyme and the Parson's prose are still
-   written as couplets.
+   Chaucer's and copy no corpus line. Twelve `tail_rhyme` templates likewise cite Skeat's
+   *Sir Thopas* stanza Thop.2017–2022 in `corpus/chaucer_th_skeat.txt`, use its aabccb scheme
+   and 443443 feet, and label every resulting stanza as machine reconstruction. Only the Parson's
+   prose is still written as couplets.
 4. **Score.** As above: `check-reconstruction` (the tale ranges resolve as sources, through the
    same table as the analogue ids) and `validate-passage` against the General Prologue.
 
@@ -2163,6 +2170,7 @@ entry per text, with the pass totals of its report.
 | `chaucer_pars_skeat.practice.html` | `practice-sheet` for ParsP.1–ParsP.12 |
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `chaucer_apparatus_gp-60-aryve-armee.html` | Apparatus page for the disputed *aryve* / *armee* reading at GP.60 |
+| `chaucer_apparatus_gp-49-as-in-hethenesse.html` | Apparatus page for the disputed *as* / *as in* hethenesse reading at GP.49 |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
 | `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt`, `kaluza-1890.txt`, `paris-1875.txt`, `skeat-1900-vol1.txt`, `furnivall-1887-oa.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
 | `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
@@ -2317,9 +2325,36 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 On 2026-12-10 the stress fix (#238) made *bi-* an unstressed prefix (`phonology.UNSTRESSED_PREFIXES`)
 and entered *upon* and *namore* in the lexicon with stress on the last syllable, citing ten Brink on
-word accent (page not checked). Stress fit over the 25 Tales: 9,628 of 14,881 (0.647) before, 9,876
-(0.6637) after; General Prologue 515 of 752 (0.6848) before, 529 (0.7035) after. Ran `chaucer
-regenerate`, `ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q`.
+word accent (page not checked). Stress fit over the 25 Tales: 9,635 of 14,899 (0.6467) before, 9,882
+(0.6633) after; General Prologue 515 of 752 (0.6848) before, 529 (0.7035) after.
+
+On 2026-12-09 the second Hengwrt/Ellesmere variants set (#210) added seven substantive units on
+six lines after GP.803. Every reading was checked in the two pinned Furnivall 1868 diplomatic
+prints recorded under `src/chaucer/data/witnesses/` and cites its Six-Text line; no unverified
+candidate was admitted (`uncertain` is empty). The reader variants page marks these cited units.
+Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
+
+On 2026-12-09 the sourced tail-rhyme composer (#226) added six-line aabccb templates modelled on Skeat's *Sir Thopas* (Thop.2017–2022), with four-stress main lines, three-stress tails, explicit corpus citations and machine-reconstruction labels. Chaucer-pilgrim teller slots now follow tail rhyme; only prose remains unserved. Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
+On 2026-12-09 the Man of Law's and Wife of Bath's lexicon pass (#219) entered ten count-only
+lexicon entries (shulde, fifthe, hise, none, are, yeveth, endeth, spareth, filled, eldres). Each was chosen from the per-text triage after a counterfactual run over every
+verse line of all 27 committed texts: it mends at least one line and breaks none, and the form does not
+end a verse line, so the rhyme pronunciation is untouched. Together they mend 22 lines (Man of Law's
+871 to 877 of 1,190, Wife of Bath's 881 to 887 of 1,264). Skeat's notes were not checked for these forms;
+the entries rest on the printed lines alone, and the IPA readings are the rules' transcription with the
+clipped vowel dropped, not checked against a pronouncing source. The high-ranked forms (have, seye, alle,
+dame, ioye, never, many, hadde, wolde, housbonde, custance, constable) were not entered: each breaks a line
+elsewhere, ends a verse line or has a varying count. Ran `chaucer regenerate`, `ruff check .`,
+`ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
+
+On 2026-12-08 a third apparatus entry (#221) was added: GP.49, *as hethenesse* (Skeat, after Hengwrt and
+Harleian 7334) against *as in hethenesse* (Riverside and the remaining manuscripts), sourced to Skeat's
+textual footnote to A 49 (already quoted in `variants.json`) and the Riverside line as read on
+Harvard's site; Skeat's vol. 5 note to A. 49, manuscript images and the printed Riverside were not
+consulted and the entry's `verification` says so. A test cross-checks it against the variants unit.
+Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
+`PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
 
 On 2026-12-08 the Cook's course (#220) was added: `chaucer course --text ck` writes
 `corpus/course/ck/`, 5 lessons over the Cook's Prologue and Tale's 98 lines, continuing the General
@@ -2328,6 +2363,17 @@ Prologue, Knight's, Miller's and Reeve's courses and completing Fragment I; the 
 glosses are the seed glossary's cited ones and the IPA, verdicts and causes come from the existing
 rules and committed report. Ran `chaucer regenerate`, `ruff check .`, `ruff format --check .`,
 `PYTHONPATH=src python3 -m pytest -q` and `chaucer regenerate --check`.
+
+On 2026-12-09 the glossary citation pass (#225) went through the 326 unsourced seed glosses again against
+the full pinned Skeat vol. 6 (SHA-256 5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773)
+and cited 61 more (1,055 cited, 265 unsourced), each only where the printed entry (read on its line) states
+every sense of the gloss; where the form itself is not the headword the citation names the entry that lists it
+(`ageyn` under Again, `brighte` and `bright` under Bright). Entries that print only a part of speech and a
+reference, a cross-reference or a different sense (manner "kind", gentil "noble", song "sang", hende "hand")
+stay in `glossary_unsettled.tsv`; the 61 forms left it. The seed's part-of-speech label is still the compiler's.
+`chaucer regenerate` rebuilt the glossary artefacts and `docs/STATUS.md`; `scripts/check_printed_sources.py --write`
+rebuilt the excerpt (the other pinned volumes were not downloaded in this run, so the full script's check of
+them was not run). Ran `ruff check .`, `ruff format --check .` and `PYTHONPATH=src python3 -m pytest -q`.
 
 On 2026-12-07 the glossary citation pass (#209) checked the 385 unsourced seed glosses again against
 the full pinned Skeat vol. 6 (SHA-256 5c7115aba3070f9fd24a199d3d61eb5ffb3b5d555a3bf37a846405e8aa44a773)

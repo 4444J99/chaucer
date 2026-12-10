@@ -1,6 +1,6 @@
 {
   "schema": "chaucer.composition/1",
-  "description": "Inputs for the reconstruction composer: public-domain analogues (cited, with what was not checked), per-pilgrim evidence for the pilgrims with no surviving tale and for the tellers who have one (portrait traits, models, and each surviving tale's range in the committed corpus), the verse form written for each form a surviving tale is in, how each analogue is adapted, and the couplet, rhyme-royal stanza and Monk's-stanza templates the composer fills (each Monk's-stanza template cites, for every rhyme pair, an attested pair of the committed rhyme index). The analogue records are claims about sources; the adaptations and templates are machine composition choices and make no claim about Chaucer.",
+  "description": "Inputs for the reconstruction composer: public-domain analogues (cited, with what was not checked), per-pilgrim evidence for the pilgrims with no surviving tale and for the tellers who have one (portrait traits, models, and each surviving tale's range in the committed corpus), the verse form written for each form a surviving tale is in, how each analogue is adapted, and the couplet, rhyme-royal, Monk's-stanza and sourced Sir Thopas tail-rhyme templates the composer fills (each Monk's-stanza template cites, for every rhyme pair, an attested pair of the committed rhyme index). The analogue records are claims about sources; the adaptations and templates are machine composition choices and make no claim about Chaucer.",
   "generator_name": "template composer chaucer.compose/1",
   "frame": {
     "first": "prologue",
@@ -1501,8 +1501,8 @@
       "reason": "the composer writes verse only, so it writes heroic couplets, the form of most surviving tales; the prose of the surviving tale is not followed"
     },
     "tail_rhyme": {
-      "compose": "heroic_couplet",
-      "reason": "the composer has no tail-rhyme templates, and the Host stops Sir Thopas before it ends (Thop.2108; his words open the Prologue to Melibee at MelP.2109), so it writes heroic couplets, the form of most surviving tales; the tail-rhyme is not followed"
+      "compose": "tail_rhyme",
+      "reason": "The composer writes six-line tail-rhyme stanzas (aabccb), with four-stress main lines and three-stress tails, modelled explicitly on Skeat's Sir Thopas at Thop.2017-Thop.2022 in corpus/chaucer_th_skeat.txt."
     }
   },
   "adaptations": [
@@ -4824,6 +4824,714 @@
       "lines": [
         "Now is my tale doon; God yeve us grace",
         "That we may come to his blisful place."
+      ]
+    },
+    {
+      "id": "prologue-tail-rhyme-skeat-2017",
+      "function": "prologue",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2086",
+      "lines": [
+        "[Oure Hoste |The Hoste |Than the Hoste |Than |]bad [the |]{teller} [telle |speke |goon |]faste;",
+        "[And he, |Than he, |He, |]{trait}, [gan his tale to |gan his tale |bigan his tale to |gan |]caste,",
+        "[And |]bad [hem |us ]herkne [his |the ]spelle,",
+        "Of armes and of chivalry,",
+        "Of ladyes and of drury,",
+        "Of whiche he [wolde|gan] telle."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "chivalry",
+            "drury"
+          ],
+          "refs": [
+            "Thop.2084",
+            "Thop.2085"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "spelle",
+            "telle"
+          ],
+          "refs": [
+            "Thop.2083",
+            "Thop.2086"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opening-tail-rhyme-skeat-2017",
+      "function": "opening",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.1908-Thop.2069",
+      "lines": [
+        "{place}, [as I yow seye, |as I seye, |][in |][a |][fair |][ful fair |]contree,",
+        "[Ther |]was {hero}, [as |][men |][may |]see,",
+        "[Ful |]povre [he |]was [in |]that place,",
+        "[He |]hadde [ful |]litel [worldly |]boon,",
+        "[And |]wente [alwey |]in [his |]olde shoon,",
+        "[Yet |]hadde [he |]Goddes grace."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "contree",
+            "see"
+          ],
+          "refs": [
+            "Thop.1908",
+            "Thop.1909"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "boon",
+            "shoon"
+          ],
+          "refs": [
+            "Thop.2068",
+            "Thop.2069"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "place",
+            "grace"
+          ],
+          "refs": [
+            "Thop.1910",
+            "Thop.1913"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hero-tail-rhyme-skeat-2017",
+      "function": "hero",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2026-Thop.2082",
+      "lines": [
+        "[He was |He was ful |]{virtue} [and |]ful of charitee,",
+        "[He |]koude [wel |][ful |][ever |]{deed} [and |][fair and |]free,",
+        "[Ful |]povrely in sherte,",
+        "[His |]wordes [and |]his dedes nat smale,",
+        "[Were |]knowe [in |]toun and eek in dale,",
+        "[With |]ever trewe herte."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "charitee",
+            "free"
+          ],
+          "refs": [
+            "Thop.2081",
+            "Thop.2082"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "smale",
+            "dale"
+          ],
+          "refs": [
+            "Thop.2026",
+            "Thop.2027"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "sherte",
+            "herte"
+          ],
+          "refs": [
+            "Thop.2049",
+            "Thop.2052"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trouble-tail-rhyme-skeat-2017",
+      "function": "trouble",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.1908-Thop.2100",
+      "lines": [
+        "[Than |And |Ther |Sone |]cam {trouble} [thurgh |in |to |][al |]the [fer |]contree,",
+        "[That |]no man [of |]hem [mighte |]it [wel |]see,",
+        "[That |]putte [him |]to fighte,",
+        "[And |][it |]was [ful |]hard and auntrous",
+        "[Un |]to [the |]folk [in |]every hous,",
+        "[Bothe |]day [and |]nyght [so |]brighte."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "contree",
+            "see"
+          ],
+          "refs": [
+            "Thop.1908",
+            "Thop.1909"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "auntrous",
+            "hous"
+          ],
+          "refs": [
+            "Thop.2099",
+            "Thop.2100"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "fighte",
+            "brighte"
+          ],
+          "refs": [
+            "Thop.2031",
+            "Thop.2034"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foe-tail-rhyme-skeat-2017",
+      "function": "foe",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.1914-Thop.2098",
+      "lines": [
+        "[Than |Ful sone |Ther |]cam {foe}, [a |fals |a fals |a ful fals |]swayn,",
+        "[That |]ete [alwey |]his [fyne |]payndemayn,",
+        "[With |]swerd and [eek |]bronde,",
+        "[And |][he |]dwelte [in |]a [stronge |]tour,",
+        "[And |]proud [he |]was [as |]any flour,",
+        "[To |]doon [him |]harm [and |]shonde."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "swayn",
+            "payndemayn"
+          ],
+          "refs": [
+            "Thop.1914",
+            "Thop.1915"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "tour",
+            "flour"
+          ],
+          "refs": [
+            "Thop.2096",
+            "Thop.2097"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "bronde",
+            "shonde"
+          ],
+          "refs": [
+            "Thop.2095",
+            "Thop.2098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helper-tail-rhyme-skeat-2017",
+      "function": "helper",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.1908-Thop.2104",
+      "lines": [
+        "[Ther |]cam {helper} thurgh [the |]contree,",
+        "[And |]bad [him |]goon [the |]world [to |]see,",
+        "[A |]cloke [with |]a hode,",
+        "[And |]yaf [him |][armes |]and aketoun,",
+        "[And |]eek [a |][stronge |]habergeoun,",
+        "[And |]al [that |]was gode."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "contree",
+            "see"
+          ],
+          "refs": [
+            "Thop.1908",
+            "Thop.1909"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "aketoun",
+            "habergeoun"
+          ],
+          "refs": [
+            "Thop.2050",
+            "Thop.2051"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "hode",
+            "gode"
+          ],
+          "refs": [
+            "Thop.2101",
+            "Thop.2104"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speech-tail-rhyme-skeat-2017",
+      "function": "speech",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2023-Thop.2057",
+      "lines": [
+        "[Than |]spak {hero} [his |]tale,",
+        "[As |]clere [as |]a nightingale:",
+        "[I |]seye it [nat |]to roune,",
+        "[Of |]{virtue} [man |]and [of |]trewe armour,",
+        "[And |]he [that |]is [of |]knyghthod flour,",
+        "[But |]openly in toune."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "tale",
+            "nightingale"
+          ],
+          "refs": [
+            "Thop.2023",
+            "Thop.2024"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "armour",
+            "flour"
+          ],
+          "refs": [
+            "Thop.2056",
+            "Thop.2057"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "roune",
+            "toune"
+          ],
+          "refs": [
+            "Thop.2025",
+            "Thop.2028"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-tail-rhyme-skeat-2017",
+      "function": "test",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2017-Thop.2085",
+      "lines": [
+        "[He |]heeld [his |]shelde [and |]spere [ful |]faste,",
+        "[And |]in [his |]herte [this |]thoght [he |]caste,",
+        "[With |And ]harneys [of stele |of gode |and ]plate,",
+        "[And |]{hero} [moste |][wel |][prove |][his |]chivalry,",
+        "[And |]nat [for |]love [ne |]drury,",
+        "[To |]stonde [in |]debate."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "faste",
+            "caste"
+          ],
+          "refs": [
+            "Thop.2017",
+            "Thop.2018"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "chivalry",
+            "drury"
+          ],
+          "refs": [
+            "Thop.2084",
+            "Thop.2085"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "plate",
+            "debate"
+          ],
+          "refs": [
+            "Thop.2055",
+            "Thop.2058"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn-tail-rhyme-skeat-2017",
+      "function": "turn",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2044-Thop.2094",
+      "lines": [
+        "{hero} [sterte |]up [and |]bistrood",
+        "[And |][he |]was [in |]herte [ful |]glood,",
+        "[And |]al [his |]world [was |]bright,",
+        "[And |]they dronke [the |]wyn [ful |]fyn,",
+        "[And |]ete [of |with ][spyces |hem ][and |the ]comyn,",
+        "[And |]al [his |]herte [was |]light."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "bistrood",
+            "glood"
+          ],
+          "refs": [
+            "Thop.2093",
+            "Thop.2094"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "fyn",
+            "comyn"
+          ],
+          "refs": [
+            "Thop.2044",
+            "Thop.2045"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "bright",
+            "light"
+          ],
+          "refs": [
+            "Thop.2067",
+            "Thop.2070"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reward-tail-rhyme-skeat-2017",
+      "function": "reward",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2035-Thop.2057",
+      "lines": [
+        "[Of |]{hero} [made |]minstrales",
+        "[In |Ful ]gode [and |]fair [and |]newe tales,",
+        "[With |]mirthe [and |]spicerye,",
+        "[And |]{reward} [he |]gat [and |]gentil armour,",
+        "[And |]he [was |][ay |]knyghthodes flour,",
+        "[That |]no man [may |]trye."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "minstrales",
+            "tales"
+          ],
+          "refs": [
+            "Thop.2035",
+            "Thop.2036"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "armour",
+            "flour"
+          ],
+          "refs": [
+            "Thop.2056",
+            "Thop.2057"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "spicerye",
+            "trye"
+          ],
+          "refs": [
+            "Thop.2043",
+            "Thop.2046"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moral-tail-rhyme-skeat-2017",
+      "function": "moral",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2044-Thop.2086",
+      "lines": [
+        "[Lordes, |][ye |]han herd [this |]lere,",
+        "[And |]so [as |]I [telle |]yow clere,",
+        "[Lordes, |]herkneth [my |]spelle,",
+        "[Whoso |He |]that [is |][evere |]{virtue} [and |][ful |][right |]fyn",
+        "[Shal |]have grace [of |]God [in |]comyn,",
+        "[The |]moral [I |]telle."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "lere",
+            "clere"
+          ],
+          "refs": [
+            "Thop.2047",
+            "Thop.2048"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "fyn",
+            "comyn"
+          ],
+          "refs": [
+            "Thop.2044",
+            "Thop.2045"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "spelle",
+            "telle"
+          ],
+          "refs": [
+            "Thop.2083",
+            "Thop.2086"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close-tail-rhyme-skeat-2017",
+      "function": "close",
+      "form": "tail_rhyme",
+      "scope": "told",
+      "source": "chaucer_th_skeat:Thop.2019-Thop.2057",
+      "lines": [
+        "[Now |]endeth [heere |][thus |]{hero} [his |]tale,",
+        "[Ful |]swete [as |]is [a |]nightingale,",
+        "[God |]save us [fro |]the slinge,",
+        "[And |]of [his |]gentil [and |]worthy armour,",
+        "[And |]of [the |]fresshe [and |]gentil flour,",
+        "[And |]sende us gode beringe."
+      ],
+      "rhymes": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "words": [
+            "tale",
+            "nightingale"
+          ],
+          "refs": [
+            "Thop.2023",
+            "Thop.2024"
+          ]
+        },
+        {
+          "lines": [
+            4,
+            5
+          ],
+          "words": [
+            "armour",
+            "flour"
+          ],
+          "refs": [
+            "Thop.2056",
+            "Thop.2057"
+          ]
+        },
+        {
+          "lines": [
+            3,
+            6
+          ],
+          "words": [
+            "slinge",
+            "beringe"
+          ],
+          "refs": [
+            "Thop.2019",
+            "Thop.2022"
+          ]
+        }
       ]
     }
   ]

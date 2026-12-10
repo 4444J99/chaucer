@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 66,
+      "count": 65,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -15,7 +15,6 @@
         "MkP.3114",
         "MkP.3136",
         "MkP.3138",
-        "MkP.3167",
         "MkP.3171",
         "MkT.3181",
         "MkT.3183",
@@ -1276,31 +1275,11 @@
       "text": "And is y-fallen out of heigh degree"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'miserie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'miserie': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "miserie",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkP.3167",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Into miserie, and endeth wrecchedly."
     },
     {
@@ -4536,13 +4515,13 @@
     },
     {
       "form": "monk_stanza",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "MkT.3388",
       "stanza": 26,
       "stanza_line": 8,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Of honour, that our eldres with us lafte.'"
     },
     {
@@ -13200,13 +13179,13 @@
   ],
   "parts": [
     {
-      "failed": 21,
+      "failed": 20,
       "first": "MkP.3079",
       "form": "heroic_couplet",
       "last": "MkP.3180",
       "part": "MkP",
-      "pass_rate": 0.7941,
-      "passed": 81,
+      "pass_rate": 0.8039,
+      "passed": 82,
       "total": 102
     },
     {
@@ -13228,13 +13207,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 171,
-    "failed_excluding_recognised": 171,
-    "pass_rate": 0.8052,
-    "passed": 707,
+    "failed": 170,
+    "failed_excluding_recognised": 170,
+    "pass_rate": 0.8064,
+    "passed": 708,
     "recognised": 0,
     "total": 878,
-    "valid": 707,
-    "valid_rate": 0.8052
+    "valid": 708,
+    "valid_rate": 0.8064
   }
 }

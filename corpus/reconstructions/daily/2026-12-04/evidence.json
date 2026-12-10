@@ -1,0 +1,839 @@
+{
+  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "corpus": {
+    "file": "chaucer_gp_skeat.txt",
+    "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
+  },
+  "counting": "portraits",
+  "date": "2026-12-04",
+  "evidence": {
+    "analogue_for_slot": "beryn",
+    "analogues": [
+      {
+        "author": "anonymous",
+        "date": "fifteenth century",
+        "edition": "F. J. Furnivall and W. G. Stone (eds.), The Tale of Beryn, with a Prologue of the Merry Adventure of the Pardoner with a Tapster at Canterbury, Chaucer Society, London, 1876-1887.",
+        "id": "beryn",
+        "locator": "the Tale, after the Prologue",
+        "public_domain": "Fifteenth-century text in an edition published by 1887.",
+        "source_id": "analogue:beryn",
+        "summary": "Beryn, the wasteful son of a Roman burgess, sails to a city of tricksters where the citizens cheat him with false claims at law; a cripple, Geffrey, out-argues them in court, and Beryn comes away with his goods restored.",
+        "title": "The Tale of Beryn",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+          "The years of the Chaucer Society issue were not checked."
+        ]
+      },
+      {
+        "author": "anonymous",
+        "date": "plays recorded in the fifteenth century",
+        "edition": "Lucy Toulmin Smith (ed.), York Plays, Oxford: Clarendon Press, 1885.",
+        "id": "york-ark",
+        "locator": "the pageant of the Building of the Ark",
+        "public_domain": "Fifteenth-century texts in an edition published in 1885.",
+        "source_id": "analogue:york-ark",
+        "summary": "In one of the craft pageants of the York cycle, God bids the aged Noah build a ship; Noah, no craftsman, is taught by God and builds it against the coming flood.",
+        "title": "York Plays: The Building of the Ark",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+          "The craft that played this pageant (recorded as the Shipwrights) and its number in the cycle were not checked."
+        ]
+      }
+    ],
+    "links": "No link between tales in the Ellesmere order gives the five guildsmen a speaking part; they appear only in the General Prologue.",
+    "links_scope": "Only the General Prologue is in the local corpus; the statement about links is recorded in the data, not computed from the text of the links.",
+    "mentions_outside_portrait": [],
+    "portrait": {
+      "lines": [
+        {
+          "ref": "GP.361",
+          "text": "An HABERDASSHER and a CARPENTER,"
+        },
+        {
+          "ref": "GP.362",
+          "text": "A WEBBE, a DYERE, and a TAPICER,"
+        },
+        {
+          "ref": "GP.363",
+          "text": "Were with us eek, clothed in o liveree,"
+        },
+        {
+          "ref": "GP.364",
+          "text": "Of a solempne and greet fraternitee."
+        },
+        {
+          "ref": "GP.365",
+          "text": "Ful fresh and newe hir gere apyked was;"
+        },
+        {
+          "ref": "GP.366",
+          "text": "Hir knyves were y-chaped noght with bras,"
+        },
+        {
+          "ref": "GP.367",
+          "text": "But al with silver, wroght ful clene and weel,"
+        },
+        {
+          "ref": "GP.368",
+          "text": "Hir girdles and hir pouches every-deel."
+        },
+        {
+          "ref": "GP.369",
+          "text": "Wel semed ech of hem a fair burgeys,"
+        },
+        {
+          "ref": "GP.370",
+          "text": "To sitten in a yeldhalle on a deys."
+        },
+        {
+          "ref": "GP.371",
+          "text": "Everich, for the wisdom that he can,"
+        },
+        {
+          "ref": "GP.372",
+          "text": "Was shaply for to been an alderman."
+        },
+        {
+          "ref": "GP.373",
+          "text": "For catel hadde they y-nogh and rente,"
+        },
+        {
+          "ref": "GP.374",
+          "text": "And eek hir wyves wolde it wel assente;"
+        },
+        {
+          "ref": "GP.375",
+          "text": "And elles certein were they to blame."
+        },
+        {
+          "ref": "GP.376",
+          "text": "It is ful fair to been y-clept \"_ma dame_,\""
+        },
+        {
+          "ref": "GP.377",
+          "text": "And goon to vigilyës al bifore,"
+        },
+        {
+          "ref": "GP.378",
+          "text": "And have a mantel royalliche y-bore."
+        }
+      ],
+      "source": "chaucer-gp-skeat:GP.361-GP.378"
+    },
+    "teller": {
+      "gp_order": 15,
+      "key": "haberdasher",
+      "name": "Haberdasher"
+    },
+    "traits": [
+      {
+        "line": "Were with us eek, clothed in o liveree,",
+        "quote": "liveree",
+        "ref": "GP.363",
+        "renderings": [
+          "clad in his liveree",
+          "clothed in liveree"
+        ]
+      },
+      {
+        "line": "Wel semed ech of hem a fair burgeys,",
+        "quote": "burgeys",
+        "ref": "GP.369",
+        "renderings": [
+          "a fair burgeys",
+          "a burgeys fair and wys"
+        ]
+      },
+      {
+        "line": "Was shaply for to been an alderman.",
+        "quote": "alderman",
+        "ref": "GP.372",
+        "renderings": [
+          "shaply to been an alderman",
+          "a wys man and a ryche"
+        ]
+      }
+    ],
+    "verse_form": "heroic_couplet",
+    "verse_form_reason": "the most common verse form among the surviving tales"
+  },
+  "generator": "template composer chaucer.compose/1",
+  "label": "machine reconstruction",
+  "lines": [
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "Haberdassher",
+        "trait": "a burgeys fair and wys"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.1",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "seye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.369"
+      ],
+      "template": "prologue-1",
+      "text": "Than spak this Haberdassher for to seye,"
+    },
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "Haberdassher",
+        "trait": "a burgeys fair and wys"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.2",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "weye"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.369"
+      ],
+      "template": "prologue-1",
+      "text": "A burgeys fair and wys, by the weye:"
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a yong marchant",
+        "place": "in Rome"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.3",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Rome"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "dwelte"
+          },
+          {
+            "status": "line_end",
+            "word": "yore"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "opening-1",
+      "text": "In Rome dwelte a yong marchant of yore,"
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a yong marchant",
+        "place": "in Rome"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.4",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "hadde"
+          },
+          {
+            "status": "line_end",
+            "word": "store"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "opening-1",
+      "text": "That hadde of worldly good but litel store."
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "deed": "spende his good",
+        "virtue": "war"
+      },
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.5",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "koude"
+          },
+          {
+            "status": "elided_h",
+            "word": "spende"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "hero-2",
+      "text": "Wel he koude spende his good by the day,"
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "deed": "spende his good",
+        "virtue": "war"
+      },
+      "function": "hero",
+      "label": "machine reconstruction",
+      "ref": "MR.6",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "hero-2",
+      "text": "And war was he, sothly as I yow say."
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "trouble": "his folye"
+      },
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.7",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "folye"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "trouble-3",
+      "text": "Than cam his folye into that contree,"
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "trouble": "his folye"
+      },
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.8",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "trouble-3",
+      "text": "And grevous was it, as ye may wel see."
+    },
+    {
+      "beat": 5,
+      "fillers": {
+        "foe": "a fals burgeys"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.9",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "mette"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "foe-1",
+      "text": "And on a day a fals burgeys him mette,"
+    },
+    {
+      "beat": 5,
+      "fillers": {
+        "foe": "a fals burgeys"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.10",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "herte"
+          },
+          {
+            "status": "pronounced",
+            "word": "hadde"
+          },
+          {
+            "status": "line_end",
+            "word": "sette"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "foe-1",
+      "text": "That on his harm his herte hadde sette."
+    },
+    {
+      "beat": 6,
+      "fillers": {
+        "helper": "a crepil wys"
+      },
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.11",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "grace"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "helper-2",
+      "text": "By grace of God a crepil wys ther was,"
+    },
+    {
+      "beat": 6,
+      "fillers": {
+        "helper": "a crepil wys"
+      },
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.12",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "sorwe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "helper-2",
+      "text": "That saugh his sorwe and rewed on his cas."
+    },
+    {
+      "beat": 7,
+      "fillers": {},
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.13",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Fortune"
+          },
+          {
+            "status": "line_end",
+            "word": "whele"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "turn-2",
+      "text": "But Fortune tho turned hir whele,"
+    },
+    {
+      "beat": 7,
+      "fillers": {},
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.14",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "wele"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "turn-2",
+      "text": "And chaunged for him al his wo to wele."
+    },
+    {
+      "beat": 8,
+      "fillers": {
+        "reward": "his shippe"
+      },
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.15",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "shippe"
+          },
+          {
+            "status": "line_end",
+            "word": "therfore"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "reward-1",
+      "text": "And his shippe was yeven him therfore,"
+    },
+    {
+      "beat": 8,
+      "fillers": {
+        "reward": "his shippe"
+      },
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.16",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "joye"
+          },
+          {
+            "status": "line_end",
+            "word": "evermore"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "reward-1",
+      "text": "Lyved he in joye for evermore."
+    },
+    {
+      "beat": 9,
+      "fillers": {
+        "virtue": "trewe"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.17",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "preye"
+          },
+          {
+            "status": "line_end",
+            "word": "hede"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "moral-2",
+      "text": "Now, lordinges, I preye yow, taketh hede:"
+    },
+    {
+      "beat": 9,
+      "fillers": {
+        "virtue": "trewe"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.18",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "trewe"
+          },
+          {
+            "status": "line_end",
+            "word": "dede"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:beryn"
+      ],
+      "template": "moral-2",
+      "text": "Beth trewe alwey in word and eek in dede."
+    },
+    {
+      "beat": 10,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.19",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "tale"
+          },
+          {
+            "status": "pronounced",
+            "word": "namore"
+          },
+          {
+            "status": "line_end",
+            "word": "seye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.361-GP.378"
+      ],
+      "template": "close-3",
+      "text": "My tale is doon; I can namore seye;"
+    },
+    {
+      "beat": 10,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.20",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "telle"
+          },
+          {
+            "status": "line_end",
+            "word": "weye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.361-GP.378"
+      ],
+      "template": "close-3",
+      "text": "Now lat another telle upon the weye."
+    }
+  ],
+  "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
+  "order": "ellesmere",
+  "plan_id": "four-tales",
+  "schema": "chaucer.daily-reconstruction/1",
+  "selection": {
+    "cycle": 1,
+    "cycle_length": 101,
+    "date": "2026-12-04",
+    "day": 4,
+    "full_schedule": {
+      "cycle": 1,
+      "served_by_composer": true,
+      "slot_id": "haberdasher.outbound-1",
+      "slot_number": 4,
+      "slots": 101,
+      "teller": "haberdasher"
+    },
+    "pilgrim": "haberdasher",
+    "position_in_cycle": 4,
+    "rule": "Day n of the schedule (counted from start_date) takes the missing slot (n - 1) mod count among the missing slots the composer serves, in schedule order.",
+    "slot_id": "haberdasher.outbound-1",
+    "start_date": "2026-12-01"
+  },
+  "tale_plan": {
+    "analogue": "beryn",
+    "beats": [
+      {
+        "function": "prologue",
+        "gloss": "The Haberdassher is introduced from the portrait (GP.369).",
+        "n": 1,
+        "sources": [
+          "chaucer-gp-skeat:GP.369"
+        ],
+        "trait": "GP.369"
+      },
+      {
+        "function": "opening",
+        "gloss": "A burgess's son in Rome.",
+        "n": 2,
+        "sources": [
+          "analogue:beryn"
+        ]
+      },
+      {
+        "function": "hero",
+        "gloss": "He wastes his goods in play.",
+        "n": 3,
+        "sources": [
+          "analogue:beryn"
+        ]
+      },
+      {
+        "function": "trouble",
+        "gloss": "He sails and is driven to a city of tricksters.",
+        "n": 4,
+        "sources": [
+          "analogue:beryn"
+        ]
+      },
+      {
+        "function": "foe",
+        "gloss": "The citizens cheat him with false claims at law.",
+        "n": 5,
+        "sources": [
+          "analogue:beryn"
+        ]
+      },
+      {
+        "function": "helper",
+        "gloss": "A cripple, Geffrey, offers to plead for him.",
+        "n": 6,
+        "sources": [
+          "analogue:beryn"
+        ]
+      },
+      {
+        "function": "turn",
+        "gloss": "Geffrey out-argues the tricksters in court.",
+        "n": 7,
+        "sources": [
+          "analogue:beryn"
+        ]
+      },
+      {
+        "function": "reward",
+        "gloss": "His goods are restored.",
+        "n": 8,
+        "sources": [
+          "analogue:beryn"
+        ]
+      },
+      {
+        "function": "moral",
+        "gloss": "A wise counsellor is worth more than goods.",
+        "n": 9,
+        "sources": [
+          "analogue:beryn"
+        ]
+      },
+      {
+        "function": "close",
+        "gloss": "The teller ends and hands on to the next tale.",
+        "n": 10,
+        "sources": [
+          "chaucer-gp-skeat:GP.361-GP.378"
+        ]
+      }
+    ],
+    "genre": "comic romance of trickery",
+    "verse_form": "heroic_couplet"
+  }
+}

@@ -1,0 +1,630 @@
+{
+  "composition_sha256": "4c0907bfda538fe0f6f2c69b23db1ca3aa8c898bbde96b06c77444bf25c00cf4",
+  "corpus": {
+    "file": "chaucer_gp_skeat.txt",
+    "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
+  },
+  "counting": "portraits",
+  "date": "2026-12-02",
+  "evidence": {
+    "analogue_for_slot": "handlyng-synne",
+    "analogues": [
+      {
+        "author": "Robert Mannyng of Brunne",
+        "date": "begun 1303",
+        "edition": "F. J. Furnivall (ed.), Robert of Brunne's Handlyng Synne, London: Roxburghe Club, 1862.",
+        "id": "handlyng-synne",
+        "locator": "the tale of the dancers of Colbek",
+        "public_domain": "Fourteenth-century text in an edition published in 1862.",
+        "source_id": "analogue:handlyng-synne",
+        "summary": "A sermon exemplum: carollers dance in a churchyard on Christmas Eve while the priest says mass; he curses them to dance for a year, and they cannot stop until the year is out.",
+        "title": "Handlyng Synne: the dancers of Colbek",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume."
+        ]
+      },
+      {
+        "author": "anonymous",
+        "date": "fifteenth century",
+        "edition": "Sidney J. H. Herrtage (ed.), The Early English Versions of the Gesta Romanorum, Early English Text Society, Extra Series 33, London, 1879.",
+        "id": "gesta-romanorum",
+        "locator": "the form of the collection (tale, then moralisation), not one tale",
+        "public_domain": "Fifteenth-century texts in an edition published in 1879.",
+        "source_id": "analogue:gesta-romanorum",
+        "summary": "A collection of short tales, most set under an emperor of Rome, each followed by a moralisation that reads the story as an allegory for preaching.",
+        "title": "Gesta Romanorum (Middle English versions)",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume."
+        ]
+      }
+    ],
+    "links": "No link names a second priest; GP.164 is the only line that counts him, and its reading is disputed (see the one-priest counting rule).",
+    "links_scope": "Only the General Prologue is in the local corpus; the statement about links is recorded in the data, not computed from the text of the links.",
+    "mentions_outside_portrait": [],
+    "portrait": {
+      "lines": [
+        {
+          "ref": "GP.164",
+          "text": "That was hir chapeleyne, and PREESTES three."
+        }
+      ],
+      "source": "chaucer-gp-skeat:GP.164"
+    },
+    "teller": {
+      "gp_order": 7,
+      "key": "second-priest-with-prioress",
+      "name": "Second Priest (with Prioress)"
+    },
+    "traits": [
+      {
+        "line": "That was hir chapeleyne, and PREESTES three.",
+        "quote": "PREESTES",
+        "ref": "GP.164",
+        "renderings": [
+          "oon of the preestes three",
+          "the seconde preest",
+          "of the preestes three",
+          "a preest of three"
+        ]
+      },
+      {
+        "line": "Another NONNE with hir hadde she,",
+        "quote": "NONNE",
+        "ref": "GP.163",
+        "renderings": [
+          "that rood with the Nonne",
+          "with the Nonne",
+          "of the Prioresses route"
+        ]
+      }
+    ],
+    "verse_form": "heroic_couplet",
+    "verse_form_reason": "the most common verse form among the surviving tales"
+  },
+  "generator": "template composer chaucer.compose/1",
+  "label": "machine reconstruction",
+  "lines": [
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "preest",
+        "trait": "of the preestes three"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.1",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Hoste"
+          },
+          {
+            "status": "line_end",
+            "word": "seye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.164"
+      ],
+      "template": "prologue-3",
+      "text": "Our Hoste tho bad this preest for to seye;"
+    },
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "preest",
+        "trait": "of the preestes three"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.2",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "obeye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.164"
+      ],
+      "template": "prologue-3",
+      "text": "And he, of the preestes three, gan obeye."
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a parisshe preest",
+        "place": "in Saxoyne"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.3",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "Saxoyne"
+          },
+          {
+            "status": "pronounced",
+            "word": "olde"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "opening-3",
+      "text": "In Saxoyne, as thise olde bokes seyn,"
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a parisshe preest",
+        "place": "in Saxoyne"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.4",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "trewe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "opening-3",
+      "text": "Ther lyved a parisshe preest, trewe and pleyn."
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "trouble": "a carole"
+      },
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.5",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "carole"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "trouble-1",
+      "text": "So bifel a carole cam him to,"
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "trouble": "a carole"
+      },
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.6",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "wiste"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "trouble-1",
+      "text": "That he ne wiste what was best to do."
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "foe": "a careller"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.7",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "visage"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "foe-2",
+      "text": "Than cam a careller with fals visage,"
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "foe": "a careller"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.8",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "thoghte"
+          },
+          {
+            "status": "line_end",
+            "word": "damage"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "foe-2",
+      "text": "And thoghte to doon him harm and damage."
+    },
+    {
+      "beat": 5,
+      "fillers": {
+        "virtue": "meke"
+      },
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.9",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "meke"
+          },
+          {
+            "status": "pronounced",
+            "word": "drede"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "speech-1",
+      "text": "\"Be meke,\" quod he, \"and drede thee noght;"
+    },
+    {
+      "beat": 5,
+      "fillers": {
+        "virtue": "meke"
+      },
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.10",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "speech-1",
+      "text": "God quyteth him that trewely hath wroght.\""
+    },
+    {
+      "beat": 6,
+      "fillers": {},
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.11",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Fortune"
+          },
+          {
+            "status": "line_end",
+            "word": "whele"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "turn-2",
+      "text": "But Fortune tho turned hir whele,"
+    },
+    {
+      "beat": 6,
+      "fillers": {},
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.12",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "wele"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "turn-2",
+      "text": "And chaunged for him al his wo to wele."
+    },
+    {
+      "beat": 7,
+      "fillers": {
+        "virtue": "trewe"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.13",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "preye"
+          },
+          {
+            "status": "line_end",
+            "word": "hede"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "moral-2",
+      "text": "Now, lordinges, I preye yow, taketh hede:"
+    },
+    {
+      "beat": 7,
+      "fillers": {
+        "virtue": "trewe"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.14",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "trewe"
+          },
+          {
+            "status": "line_end",
+            "word": "dede"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:handlyng-synne"
+      ],
+      "template": "moral-2",
+      "text": "Beth trewe alwey in word and eek in dede."
+    },
+    {
+      "beat": 8,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.15",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "tale"
+          },
+          {
+            "status": "pronounced",
+            "word": "namore"
+          },
+          {
+            "status": "line_end",
+            "word": "seye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.164"
+      ],
+      "template": "close-3",
+      "text": "My tale is doon; I can namore seye;"
+    },
+    {
+      "beat": 8,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.16",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "telle"
+          },
+          {
+            "status": "line_end",
+            "word": "weye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.164"
+      ],
+      "template": "close-3",
+      "text": "Now lat another telle upon the weye."
+    }
+  ],
+  "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
+  "order": "ellesmere",
+  "plan_id": "four-tales",
+  "schema": "chaucer.daily-reconstruction/1",
+  "selection": {
+    "cycle": 1,
+    "cycle_length": 101,
+    "date": "2026-12-02",
+    "day": 2,
+    "full_schedule": {
+      "cycle": 1,
+      "served_by_composer": true,
+      "slot_id": "second-priest-with-prioress.outbound-1",
+      "slot_number": 2,
+      "slots": 101,
+      "teller": "second-priest-with-prioress"
+    },
+    "pilgrim": "second-priest-with-prioress",
+    "position_in_cycle": 2,
+    "rule": "Day n of the schedule (counted from start_date) takes the missing slot (n - 1) mod count among the missing slots the composer serves, in schedule order.",
+    "slot_id": "second-priest-with-prioress.outbound-1",
+    "start_date": "2026-12-01"
+  },
+  "tale_plan": {
+    "analogue": "handlyng-synne",
+    "beats": [
+      {
+        "function": "prologue",
+        "gloss": "The preest is introduced from the portrait (GP.164).",
+        "n": 1,
+        "sources": [
+          "chaucer-gp-skeat:GP.164"
+        ],
+        "trait": "GP.164"
+      },
+      {
+        "function": "opening",
+        "gloss": "A priest at Christmas Eve mass.",
+        "n": 2,
+        "sources": [
+          "analogue:handlyng-synne"
+        ]
+      },
+      {
+        "function": "trouble",
+        "gloss": "Carollers dance in the churchyard.",
+        "n": 3,
+        "sources": [
+          "analogue:handlyng-synne"
+        ]
+      },
+      {
+        "function": "foe",
+        "gloss": "The dancers will not stop for the mass.",
+        "n": 4,
+        "sources": [
+          "analogue:handlyng-synne"
+        ]
+      },
+      {
+        "function": "speech",
+        "gloss": "The priest curses them to dance a year.",
+        "n": 5,
+        "sources": [
+          "analogue:handlyng-synne"
+        ]
+      },
+      {
+        "function": "turn",
+        "gloss": "They cannot stop until the year is out.",
+        "n": 6,
+        "sources": [
+          "analogue:handlyng-synne"
+        ]
+      },
+      {
+        "function": "moral",
+        "gloss": "Holy time is not for folly.",
+        "n": 7,
+        "sources": [
+          "analogue:handlyng-synne"
+        ]
+      },
+      {
+        "function": "close",
+        "gloss": "The teller ends and hands on to the next tale.",
+        "n": 8,
+        "sources": [
+          "chaucer-gp-skeat:GP.164"
+        ]
+      }
+    ],
+    "genre": "sermon exemplum",
+    "verse_form": "heroic_couplet"
+  }
+}

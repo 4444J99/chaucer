@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 56,
+      "count": 55,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -20,7 +20,6 @@
         "ClT.68",
         "ClT.69",
         "ClT.78",
-        "ClT.93",
         "ClT.134",
         "ClT.175",
         "ClT.187",
@@ -988,13 +987,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ClT.65",
       "stanza": 2,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "As were his worthy eldres him bifore;"
     },
     {
@@ -1439,34 +1438,14 @@
       "text": "'O noble markis, your humanitee"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'Assureth'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Assureth'",
-            "kind": "syncope",
-            "word": "Assureth",
-            "word_index": 0
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.93",
       "stanza": 6,
       "stanza_line": 2,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Assureth us and yeveth us hardinesse,"
     },
     {
@@ -2413,13 +2392,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ClT.156",
       "stanza": 15,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "Unlyk her worthy eldres hem bifore;"
     },
     {
@@ -17751,13 +17730,13 @@
       "total": 56
     },
     {
-      "failed": 190,
+      "failed": 189,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8304,
-      "passed": 930,
+      "pass_rate": 0.8313,
+      "passed": 931,
       "stanzas": 160,
       "stanzas_all_pass": 41,
       "total": 1120
@@ -17781,13 +17760,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 201,
-    "failed_excluding_recognised": 200,
-    "pass_rate": 0.8342,
-    "passed": 1011,
+    "failed": 200,
+    "failed_excluding_recognised": 199,
+    "pass_rate": 0.835,
+    "passed": 1012,
     "recognised": 1,
     "total": 1212,
-    "valid": 1012,
-    "valid_rate": 0.835
+    "valid": 1013,
+    "valid_rate": 0.8358
   }
 }

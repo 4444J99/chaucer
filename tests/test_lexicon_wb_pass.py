@@ -39,9 +39,9 @@ CITED = {
 }
 
 # Lines mended by all the entries together: in every committed text, and in the Wife of Bath.
-FIXED_ALL = 112
+FIXED_ALL = 111
 FIXED_WB = 15
-WB_PASSED = 881
+WB_PASSED = 887
 
 # Wife of Bath lines each entry mends (it scans only with the entry).
 MENDS = {
@@ -64,7 +64,7 @@ LEFT_OUT = {
 RHYME_LEFT_OUT = {
     "housbonde": (
         lex.LexEntry(ipa="ˈhuːs.bɔnd", core=2, final_e=False),
-        ["WBP.453", "WBP.525", "WBP.534", "WBP.745"],
+        ["WBP.453", "WBP.534", "WBP.745"],
         {("WBP.29", "WBP.30"), ("WBP.377", "WBP.378"), ("WBP.451", "WBP.452")}
         | {("WBP.479", "WBP.480"), ("ShipT.1357", "ShipT.1358")},
     ),
