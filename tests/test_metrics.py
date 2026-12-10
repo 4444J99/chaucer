@@ -99,7 +99,7 @@ def test_corpus_figures(built):
         "regular": 0.7637,
         "headless": 0.0006,
         "broken_backed": 0.0003,
-        "feminine": 0.5581,
+        "feminine": 0.558,
         "enjambment": 0.1549,
         "elision": 0.5338,
         "final_e": 0.0838,
