@@ -158,8 +158,8 @@ def test_corpus_baseline_over_the_25_canterbury_texts():
     assert (counts["lines"], counts["aligned"], counts["fit"]) == (17190, 14906, 9921)
     assert counts["fit_rate"] == 0.6656
     assert counts["allowances"] == {
-        stress.IAMBIC: 9174,
-        stress.INITIAL_INVERSION: 636,
+        stress.IAMBIC: 9185,
+        stress.INITIAL_INVERSION: 637,
         stress.HEADLESS: 71,
         stress.BROKEN_BACKED: 28,
     }

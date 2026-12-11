@@ -2,7 +2,8 @@
 
 import pytest
 
-from chaucer.middle_english.scansion import validate_line
+from chaucer.failures import SYNCOPE, candidate_repairs
+from chaucer.middle_english.scansion import scan_line, validate_line
 
 
 @pytest.mark.parametrize(
@@ -37,3 +38,11 @@ def test_no_slur_before_other_words():
         == validate_line("As blody dropes over lee ther ronne,").syllables
     )
     assert validate_line("To fecchen water at a welle is went,").ok
+
+
+def test_a_slurred_word_is_not_offered_a_second_syncope():
+    def syncopes(line):
+        return [r for r in candidate_repairs(scan_line(line)) if r.kind == SYNCOPE]
+
+    assert not [r for r in syncopes("And over al this he was a worthy man.") if r.word == "over"]
+    assert [r for r in syncopes("And over a brook, and so forth on his weye.") if r.word == "over"]
