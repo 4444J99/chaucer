@@ -25,7 +25,7 @@ def test_packaged_catalogue_is_complete_and_sourced():
     assert len(cat.works) == 26
     assert sum(1 for w in cat.works.values() if w.kind == "frame") == 2
     assert sum(1 for w in cat.works.values() if w.kind == "tale") == 24
-    assert len(cat.orders) == 6
+    assert len(cat.orders) == 8
     assert cat.works["general-prologue"].corpus_id == "chaucer-gp-skeat"
     assert len(cat.unassigned_pilgrims) == 10
     for order in cat.orders.values():
@@ -89,6 +89,42 @@ def test_harley_7334_swaps_fragments_and_records_gamelyn():
     assert (ha_ranks["second-nun"], ha_ranks["canons-yeoman"]) == (14, 15)
     assert (ha_ranks["physician"], ha_ranks["pardoner"]) == (16, 17)
     assert cmp_res.pairwise_diffs[0].inversions == 16  # 2 VIII works leap over 8 VI+VII works
+
+
+def test_caxton_and_sloane_differ_at_merchant_and_preserve_witness_gaps():
+    cat = orders.load_catalogue()
+    caxton = cat.orders["caxton-first"]
+    sloane = cat.orders["sloane-1686"]
+    comparison = orders.compare_orders(cat, [caxton.id, sloane.id])
+    diff = comparison.pairwise_diffs[0]
+    assert diff.shared_count == 23
+    assert diff.only_in_first == ("canons-yeoman", "parson", "retraction")
+    assert diff.only_in_second == ()
+    assert diff.inversions == 4
+
+    assert caxton.sequence[6:13] == (
+        "squire",
+        "merchant",
+        "wife-of-bath",
+        "friar",
+        "summoner",
+        "clerk",
+        "franklin",
+    )
+    assert sloane.sequence[6:13] == (
+        "squire",
+        "wife-of-bath",
+        "friar",
+        "summoner",
+        "clerk",
+        "merchant",
+        "franklin",
+    )
+    assert caxton.sequence[-3:] == ("manciple", "parson", "retraction")
+    assert sloane.sequence[-1] == "manciple"
+    assert [(entry.after, entry.work) for entry in sloane.additions] == [
+        ("cook", "The Tale of Gamelyn"),
+    ]
 
 
 def test_linguistic_and_narrative_filters():
