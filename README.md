@@ -1524,7 +1524,7 @@ output lists the works that pass, each with its rank in the full order, its clas
 With two ids each order is filtered on its own and the two filtered sequences are diffed as
 above (positions are within the filtered sequences); works whose link state differs between the
 orders are listed after. `--format json` gives every assignment's evidence. `--format html`
-takes any number of ids (none means all six) and writes a self-contained page with the orders in
+takes any number of ids (none means all eight) and writes a self-contained page with the orders in
 parallel columns, each junction marked with its link and Skeat reference, a classification table
 with the evidence, the link catalogue and the sources. `corpus/tale_order_filters.html` is that
 page for all eight orders without a filter; a test checks it against a fresh render.
@@ -1586,7 +1586,7 @@ as absent from the links is named in one.
 ### Checked against the printed volumes
 
 `src/chaucer/data/printed_checks.json` (schema `chaucer.printed-checks/1`) takes every recorded
-uncertainty in `tale_orders.json` (the six orders and their sources: 14) and in the entries and
+uncertainty in `tale_orders.json` (the first six orders and their sources: 14) and in the entries and
 notes of `sources_analogues.json` (46 entries and one note; the seven entries added later carry no uncertainty), and records what a public-domain
 printed volume says about it. Nine volumes were fetched at a pinned URL, and each one's SHA-256 is
 in the file:

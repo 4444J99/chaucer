@@ -776,7 +776,7 @@ def render_home(
         (
             "orders/index.html",
             "Tale orders",
-            "six scholarly orders with link evidence and cited filters.",
+            "sourced orders with link evidence and cited filters.",
         ),
         (
             "reconstructions/index.html",
