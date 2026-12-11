@@ -38,7 +38,8 @@ def _variant_entry(word: str, base: Lexicon, variant: str) -> LexEntry | None:
         return replace(existing, core=analysis.core, final_e=False)
     if analysis.core < 2:  # a one-syllable core cannot lose a syllable and stay a word
         return None
-    return replace(existing, core=analysis.core - 1, final_e=analysis.final_e)
+    # A syncopated reading already drops a syllable, including before a slur trigger.
+    return replace(existing, core=analysis.core - 1, final_e=analysis.final_e, slurred_before=())
 
 
 def triage(

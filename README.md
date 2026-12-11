@@ -2348,6 +2348,11 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-11 slurring raised the General Prologue syllable-check total from 685 to 694
+(#252). Counterfactual triage counts a syncopated reading only once, including in contexts
+where the baseline reading slurs. The regression test uses Second Nun's Tale SNT.209. Ran
+`chaucer regenerate` and the repository gate.
+
 On 2026-12-10 `chaucer check-couplets` was added (#241): the batch couplet checker described under `reconstruct-full`, with tests in `tests/test_couplets.py` and a fixture in `tests/fixtures/couplet_candidates.txt`. Ran the repository gate and `chaucer regenerate --check`.
 
 On 2026-12-10 the daily-reconstruction rhyme score was raised (#240). The composer's drafts are

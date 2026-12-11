@@ -97,6 +97,17 @@ def test_variant_keeps_the_existing_entry_ipa():
     assert entry is not None and entry.ipa == DEFAULT_LEXICON["every"].ipa
 
 
+def test_syncope_does_not_count_an_already_slurred_word_twice():
+    data = (ROOT / "corpus" / "chaucer_sn_skeat.txt").read_bytes()
+    line = next(row for row in data.splitlines(keepends=True) if row.startswith(b"SNT.209\t"))
+    result = triage.triage(line, "x.txt", "x")
+    assert result["baseline"]["failed"] == 1
+    over = next(
+        c for c in result["candidates"] if c["word"] == "over" and c["variant"] == "syncope"
+    )
+    assert over["fixed_refs"] == []
+
+
 def test_cli_rejects_non_positive_top(tmp_path, capsys):
     src = tmp_path / "v.txt"
     src.write_bytes(WERE_LINE)
