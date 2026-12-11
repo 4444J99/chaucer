@@ -16,7 +16,11 @@ claim to verify the stress pattern.
 
 Scope limits stated plainly: only plain -e is elided. Inflectional -es/-ed/-en/
 -eth are counted as syllables and are not elided; lines whose scansion needs
-syncope or an unusual inflection must carry a lexicon entry (see ``lexicon``).
+syncope or an unusual inflection must carry a lexicon entry (see ``lexicon``). An
+entry with ``slurred_before`` loses one syllable before those words (each opening
+with a vowel or weak ``h``), unless punctuation marks a pause there. Before the line's
+last word the slur also needs a hyphen (Skeat's ``over-al``): a spaced ``over al`` that
+closes a line keeps both syllables of ``over`` (SumT.2084).
 """
 
 from __future__ import annotations
@@ -37,6 +41,9 @@ SILENT_H_WORDS = frozenset(
 )
 
 _WORD = WORD_RE
+
+# Punctuation that marks a pause, across which no light syllable is slurred.
+PAUSES = frozenset(",;:.!?()")
 
 PRONOUNCED = "pronounced"
 ELIDED_VOWEL = "elided_vowel"
@@ -113,11 +120,23 @@ class Validation:
 def scan_line(line: str, lexicon: Lexicon | None = None) -> Scansion:
     """Scan one line, resolving each word's final -e."""
     lex = merge(lexicon)
-    raw_words = _WORD.findall(line)
+    matches = list(_WORD.finditer(line))
+    raw_words = [m.group() for m in matches]
     analyses: list[WordPhonology] = [analyze(w, lex) for w in raw_words]
     scanned: list[WordScan] = []
     last = len(raw_words) - 1
     for i, (raw, a) in enumerate(zip(raw_words, analyses, strict=True)):
+        entry = lex.get(normalize(raw))
+        if (
+            entry is not None
+            and i != last
+            and normalize(raw_words[i + 1]) in entry.slurred_before
+            and begins_with_elidable(raw_words[i + 1], lex)
+        ):
+            gap = line[matches[i].end() : matches[i + 1].start()]
+            if not set(gap) & PAUSES and (i + 1 != last or gap == "-"):
+                scanned.append(WordScan(raw, a.ipa, ABSENT, a.syllables - 1))
+                continue
         if not a.final_e:
             scanned.append(WordScan(raw, a.ipa, ABSENT, a.syllables))
             continue

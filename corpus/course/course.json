@@ -3515,10 +3515,10 @@
     {
      "ref": "GP.57",
      "text": "Of Algezir, and riden in Belmarye.",
-     "ipa": "ɔv ˈal.dʒɛ.zɪr and ˈriː.dən ɪn bɛl.ma.ˈriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ɔv ˈal.dʒɛ.zɪr and ˈriːdn ɪn bɛl.ma.ˈriː.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.58",
@@ -4105,9 +4105,9 @@
    },
    "metre": {
     "lines": 18,
-    "passed": 16,
+    "passed": 17,
     "masculine": 7,
-    "feminine": 9,
+    "feminine": 10,
     "final_e": {
      "sounded": 5,
      "elided_vowel": 6,
@@ -4126,18 +4126,6 @@
       "evidence": [
        "leave the final -e of 'ofte' unsounded"
       ]
-     },
-     {
-      "ref": "GP.57",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'Belmarye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-      ]
      }
     ],
     "rhymes": {
@@ -4147,13 +4135,7 @@
      "no_ipa_rhyme": 0
     },
     "rhymes_to_note": [],
-    "new_features": [
-     {
-      "feature": "fail_elision",
-      "means": "a line that does not scan as printed: an elision or syncope not applied by the validator",
-      "first": "GP.57"
-     }
-    ]
+    "new_features": []
    },
    "questions": [
     {
@@ -5048,7 +5030,13 @@
       ]
      }
     ],
-    "new_features": []
+    "new_features": [
+     {
+      "feature": "fail_elision",
+      "means": "a line that does not scan as printed: an elision or syncope not applied by the validator",
+      "first": "GP.61"
+     }
+    ]
    },
    "questions": [
     {
@@ -11256,10 +11244,10 @@
     {
      "ref": "GP.216",
      "text": "With frankeleyns over-al in his contree,",
-     "ipa": "wɪθ ˈfran.kɛ.lɛins ˈʊ.vər al ɪn hɪs kɔn.ˈtreː",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "wɪθ ˈfran.kɛ.lɛins ˈʊvr al ɪn hɪs kɔn.ˈtreː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.217",
@@ -11853,7 +11841,8 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "syncope"
     ],
     "conflicts": [
      {
@@ -11880,8 +11869,8 @@
    },
    "metre": {
     "lines": 21,
-    "passed": 15,
-    "masculine": 11,
+    "passed": 16,
+    "masculine": 12,
     "feminine": 4,
     "final_e": {
      "sounded": 13,
@@ -11938,18 +11927,6 @@
       "evidence": [
        "'famulier': the rules split a vowel sequence into two syllables",
        "syncopate an unstressed syllable of 'biloved'"
-      ]
-     },
-     {
-      "ref": "GP.216",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'frankeleyns'"
       ]
      },
      {
@@ -12182,10 +12159,10 @@
     {
      "ref": "GP.249",
      "text": "And over-al, ther as profit sholde aryse,",
-     "ipa": "and ˈʊ.vər al θɛr as ˈprɔː.fɪt ˈʃɔld‿a.ˈriː.zə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and ˈʊvr al θɛr as ˈprɔː.fɪt ˈʃɔld‿a.ˈriː.zə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.250",
@@ -12740,7 +12717,8 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "syncope"
     ],
     "conflicts": [
      {
@@ -12752,9 +12730,9 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 16,
+    "passed": 17,
     "masculine": 5,
-    "feminine": 11,
+    "feminine": 12,
     "final_e": {
      "sounded": 6,
      "elided_vowel": 7,
@@ -12820,18 +12798,6 @@
       "recognised": false,
       "evidence": [
        "elide the vowel of 'To' before the next word's vowel or weak h"
-      ]
-     },
-     {
-      "ref": "GP.249",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'over'"
       ]
      }
     ],
@@ -14470,18 +14436,18 @@
     {
      "ref": "GP.290",
      "text": "Ful thredbar was his overest courtepy;",
-     "ipa": "fʊl ˈθrɛd.bar was hɪs ˈʊ.vɛ.rəst ˈkuːr.tɛ.pɪ",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "fʊl ˈθrɛd.bar was hɪs ˈɔːv.rəst ˈkuːr.tɛ.pɪ",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.291",
      "text": "For he had geten him yet no benefyce,",
-     "ipa": "fɔr heː had ˈdʒɛː.tən hɪm jɛt noː bɛ.ˈnɛː.fɪ.sə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "fɔr heː had ˈdʒɛːtn hɪm jɛt noː bɛ.ˈnɛː.fɪ.sə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.292",
@@ -14518,10 +14484,10 @@
     {
      "ref": "GP.296",
      "text": "Than robes riche, or fithele, or gay sautrye.",
-     "ipa": "ðan ˈrɔː.bəs ˈriːtʃ‿ɔr ˈfiː.ðɛl‿ɔr gai sau.ˈtriː.ə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ðan ˈrɔː.bəs ˈriːtʃ‿ɔr ˈfɪðl ɔr gai sau.ˈtriː.ə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.297",
@@ -15183,7 +15149,6 @@
      "y_glide",
      "plain_consonant",
      "short_vowel",
-     "minim_o",
      "open_syllable_lengthening",
      "french_u",
      "open_monosyllable",
@@ -15200,7 +15165,8 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "syncope"
     ],
     "conflicts": [
      {
@@ -15222,40 +15188,16 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 18,
-    "masculine": 4,
-    "feminine": 14,
+    "passed": 21,
+    "masculine": 5,
+    "feminine": 16,
     "final_e": {
      "sounded": 4,
-     "elided_vowel": 12,
+     "elided_vowel": 11,
      "elided_h": 3,
      "line_end": 18
     },
     "failing": [
-     {
-      "ref": "GP.290",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'overest'"
-      ]
-     },
-     {
-      "ref": "GP.291",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'geten'"
-      ]
-     },
      {
       "ref": "GP.293",
       "syllables": 11,
@@ -15278,18 +15220,6 @@
       "recognised": true,
       "evidence": [
        "nine syllables opening on the stressed first syllable of 'Twenty'"
-      ]
-     },
-     {
-      "ref": "GP.296",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "'sautrye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
       ]
      },
      {
@@ -15366,9 +15296,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.290 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'overest'.",
-     "ref": "GP.290",
+     "question": "GP.293 does not scan as printed (11 syllables). What is the diagnosed cause?",
+     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'lever'.",
+     "ref": "GP.293",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -18360,10 +18290,10 @@
     {
      "ref": "GP.394",
      "text": "The hote somer had maad his hewe al broun;",
-     "ipa": "ðə ˈhɔː.t(ə) ˈsɔː.mər had maːd hɪs ˈhɛu‿al bruːn",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ðə ˈhɔː.tə ˈsɔːmr had maːd hɪs ˈhɛu‿al bruːn",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.395",
@@ -18408,10 +18338,10 @@
     {
      "ref": "GP.400",
      "text": "By water he sente hem hoom to every lond.",
-     "ipa": "biː ˈwaː.tər heː ˈsɛnt‿hɛm hoːm toː ˈɛv.rɪ lɔnd",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "biː ˈwaːtr heː ˈsɛnt‿hɛm hoːm toː ˈɛv.rɪ lɔnd",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.401",
@@ -19040,7 +18970,8 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "syncope"
     ],
     "conflicts": [
      {
@@ -19052,11 +18983,6 @@
       "ref": "GP.392",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed: sounded -e in daggere"
-     },
-     {
-      "ref": "GP.394",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in hote"
      },
      {
       "ref": "GP.398",
@@ -19082,8 +19008,8 @@
    },
    "metre": {
     "lines": 23,
-    "passed": 12,
-    "masculine": 2,
+    "passed": 14,
+    "masculine": 4,
     "feminine": 10,
     "final_e": {
      "sounded": 8,
@@ -19115,18 +19041,6 @@
       "evidence": [
        "'laas': the rules split a vowel sequence into two syllables",
        "leave the final -e of 'daggere' unsounded"
-      ]
-     },
-     {
-      "ref": "GP.394",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'hote' unsounded"
       ]
      },
      {
@@ -19163,18 +19077,6 @@
       "recognised": false,
       "evidence": [
        "'hyer': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
-      "ref": "GP.400",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "elide the vowel of 'to' before the next word's vowel or weak h"
       ]
      },
      {
@@ -24467,10 +24369,10 @@
     {
      "ref": "GP.547",
      "text": "That proved wel, for over-al ther he cam,",
-     "ipa": "ðat ˈprʊ.vəd wɛl fɔr ˈʊ.vər al θɛr heː kam",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "ðat ˈprʊ.vəd wɛl fɔr ˈʊvr al θɛr heː kam",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.548",
@@ -25101,7 +25003,8 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "syncope"
     ],
     "conflicts": [
      {
@@ -25118,8 +25021,8 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 18,
-    "masculine": 7,
+    "passed": 19,
+    "masculine": 8,
     "feminine": 11,
     "final_e": {
      "sounded": 5,
@@ -25128,18 +25031,6 @@
      "line_end": 8
     },
     "failing": [
-     {
-      "ref": "GP.547",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'proved'"
-      ]
-     },
      {
       "ref": "GP.550",
       "syllables": 13,
@@ -25220,9 +25111,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.547 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`elision`: an elision or syncope not applied by the validator; syncopate an unstressed syllable of 'proved'.",
-     "ref": "GP.547",
+     "question": "GP.550 does not scan as printed (13 syllables). What is the diagnosed cause?",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'dore' unsounded; leave the final -e of 'nolde' unsounded.",
+     "ref": "GP.550",
      "source": "scansion report (failure causes)"
     }
    ]

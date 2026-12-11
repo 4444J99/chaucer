@@ -1078,6 +1078,15 @@ The first candidate in the refreshed triage is still `many` (9 fixed, 2 broken);
 that fixes two or more lines and breaks none is in the list just given. Candidates that fix a
 single line were not taken up: one line is not evidence for a reading.
 
+Skeat's second general rule (*Works*, vol. VI, General Introduction, pp. lxiii-lxiv) is that
+light syllables "are slurred over and nearly absorbed" before a vowel or certain words in h, and
+that "the caesural pause prevents elision". The scanner takes it up only for the examples he
+gives, each before the word he shows it before: *over* before *al*, *riden* before *in*, *geten*
+before *him*, *somer* before *had*, *water* before *he*, with *overest* and *fithele* clipped
+within the word. Punctuation stops the slur, and before a line's last word it needs a hyphen
+(*over-al*), because SumT.2084 ("That wommen mighte wade it over al.") scans only with both
+syllables of *over*. Together these mend 21 lines and break none (`tests/test_slurring.py`).
+
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
 none lost). Each candidate was tried against every verse line of all 27 committed texts (the 25
@@ -1382,9 +1391,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,899 aligned, 9,909 fit (0.6651: 9,174
-iambic, 636 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 533 of 752
-(0.7088). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,906 aligned, 9,921 fit (0.6656: 9,185
+iambic, 637 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 539 of 756
+(0.7130). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,

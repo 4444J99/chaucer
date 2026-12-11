@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 175,
-    "passed": 685,
+    "failed": 166,
+    "passed": 694,
     "total": 860
   },
   "candidates": [
@@ -19,19 +19,6 @@
       "in_failing_lines": 9,
       "variant": "syncope",
       "word": "many"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "GP.216",
-        "GP.249",
-        "GP.547"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "over"
     },
     {
       "broken": 0,
@@ -78,18 +65,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "GP.450",
-        "GP.648"
-      ],
-      "gain": 2,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "sholde"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "GP.258",
         "GP.672"
       ],
@@ -97,6 +72,18 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "love"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.450",
+        "GP.648"
+      ],
+      "gain": 2,
+      "in_failing_lines": 4,
+      "variant": "no_final_e",
+      "word": "sholde"
     },
     {
       "broken": 1,
@@ -159,18 +146,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "biginne"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.216",
-        "GP.340"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "contree"
     },
     {
       "broken": 0,
@@ -267,18 +242,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "sleves"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "GP.260",
-        "GP.290"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "thredbar"
     },
     {
       "broken": 0,
@@ -432,17 +395,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "GP.57"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "riden"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "GP.465"
       ],
       "gain": 1,
@@ -484,9 +436,54 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "telle"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.792"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "viage"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "GP.313",
+        "GP.40"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "weren"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.774"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "weye"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.801"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "agayn"
     }
   ],
-  "candidates_considered": 470,
+  "candidates_considered": 445,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_gp_skeat.txt"

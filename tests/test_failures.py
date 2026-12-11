@@ -281,8 +281,8 @@ def test_committed_reports_classify_every_failing_line(stem):
 EXPECTED_COUNTS = {
     "gp": {
         "broken_backed": 0,
-        "elision": 67,
-        "final_e": 69,
+        "elision": 59,
+        "final_e": 68,
         "headless": 2,
         "irregular": 4,
         "lexicon": 30,
@@ -290,7 +290,7 @@ EXPECTED_COUNTS = {
     },
     "knt": {
         "broken_backed": 2,
-        "elision": 174,
+        "elision": 169,
         "final_e": 208,
         "headless": 3,
         "irregular": 26,
@@ -335,7 +335,7 @@ EXPECTED_COUNTS = {
     },
     "wb": {
         "broken_backed": 1,
-        "elision": 93,
+        "elision": 91,
         "final_e": 206,
         "headless": 1,
         "irregular": 17,
@@ -353,7 +353,7 @@ EXPECTED_COUNTS = {
     },
     "sum": {
         "broken_backed": 0,
-        "elision": 46,
+        "elision": 45,
         "final_e": 88,
         "headless": 1,
         "irregular": 6,
@@ -380,7 +380,7 @@ EXPECTED_COUNTS = {
     },
     "sq": {
         "broken_backed": 0,
-        "elision": 57,
+        "elision": 56,
         "final_e": 75,
         "headless": 0,
         "irregular": 7,
@@ -407,7 +407,7 @@ EXPECTED_COUNTS = {
     },
     "pard": {
         "broken_backed": 0,
-        "elision": 66,
+        "elision": 65,
         "final_e": 67,
         "headless": 1,
         "irregular": 12,
@@ -515,7 +515,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 175 failing lines fail" in page
+    assert "Why the 166 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -525,7 +525,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 685/860 pass; 175 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 694/860 pass; 166 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 

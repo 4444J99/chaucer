@@ -28,6 +28,9 @@ class LexEntry:
     ipa: str | None = None
     core: int | None = None
     final_e: bool | None = None
+    #: Next words before which a light syllable is slurred (counted one less). Each must
+    #: begin with a vowel or weak h, and no punctuation pause may come between.
+    slurred_before: tuple[str, ...] = ()
 
 
 Lexicon = dict[str, LexEntry]
@@ -43,6 +46,21 @@ DEFAULT_LEXICON: Lexicon = {
     "so": LexEntry(ipa="soː"),
     "to": LexEntry(ipa="toː"),
     "of": LexEntry(ipa="ɔv"),
+    # Slurred light syllables. Skeat, Works, vol. VI, General Introduction, pp. lxiii-lxiv
+    # (the volume pinned in glossary_sources.json): light syllables (chiefly -ed, -en, -er,
+    # -es, -y) "are slurred over and nearly absorbed" before a vowel or certain words in h,
+    # and "the caesural pause prevents elision". His examples include rid'n A.57, ov'ral
+    # A.249, gef'n A.291, som'r A.394 and wat'r A.400. Each entry is held to the following
+    # word he shows it before: slurring "over", "water" or "riden" before any vowel breaks
+    # passing lines. His "many" (A.406) is not entered: "many a" must stay full in GP.60.
+    "over": LexEntry(slurred_before=("al",)),
+    "riden": LexEntry(slurred_before=("in",)),
+    "geten": LexEntry(slurred_before=("him",)),
+    "somer": LexEntry(slurred_before=("had",)),
+    "water": LexEntry(slurred_before=("he",)),
+    # From the same list: ov'rest (A.290) and fith'l (A.296), slurred within the word.
+    "overest": LexEntry(ipa="ˈɔːv.rəst", core=2, final_e=False),
+    "fithele": LexEntry(ipa="ˈfɪðl", core=1, final_e=False),
     # Syncope: an unstressed medial vowel that the spelling keeps but the
     # verse does not count.
     "every": LexEntry(ipa="ˈɛv.rɪ", core=2, final_e=False),

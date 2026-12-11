@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 57,
+      "count": 56,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -22,7 +22,6 @@
         "SqT.129",
         "SqT.131",
         "SqT.134",
-        "SqT.137",
         "SqT.149",
         "SqT.155",
         "SqT.161",
@@ -2043,31 +2042,11 @@
       "text": "And openly who is your freend or foo."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'over'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'over'",
-            "kind": "syncope",
-            "word": "over",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.137",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And over al this, if any lady bright"
     },
     {
@@ -9135,13 +9114,13 @@
       "total": 8
     },
     {
-      "failed": 159,
+      "failed": 158,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.7605,
-      "passed": 505,
+      "pass_rate": 0.762,
+      "passed": 506,
       "total": 664
     }
   ],
@@ -9151,13 +9130,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 163,
-    "failed_excluding_recognised": 163,
-    "pass_rate": 0.7574,
-    "passed": 509,
+    "failed": 162,
+    "failed_excluding_recognised": 162,
+    "pass_rate": 0.7589,
+    "passed": 510,
     "recognised": 0,
     "total": 672,
-    "valid": 509,
-    "valid_rate": 0.7574
+    "valid": 510,
+    "valid_rate": 0.7589
   }
 }

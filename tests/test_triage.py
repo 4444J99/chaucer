@@ -102,3 +102,13 @@ def test_cli_rejects_non_positive_top(tmp_path, capsys):
     src.write_bytes(WERE_LINE)
     assert main(["triage-corpus", str(src), "--top", "0"]) == 2
     assert "--top" in capsys.readouterr().err
+
+
+def test_syncope_variant_drops_the_contextual_slur_so_a_word_never_counts_zero():
+    from chaucer.middle_english.lexicon import merge
+
+    base = merge(None)
+    assert base["over"].slurred_before == ("al",)
+    for variant in triage.VARIANTS:
+        entry = triage._variant_entry("over", base, variant)
+        assert entry is None or entry.slurred_before == ()

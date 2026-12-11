@@ -35,10 +35,11 @@ def _variant_entry(word: str, base: Lexicon, variant: str) -> LexEntry | None:
     if variant == "no_final_e":
         if not analysis.final_e:
             return None
-        return replace(existing, core=analysis.core, final_e=False)
+        return replace(existing, core=analysis.core, final_e=False, slurred_before=())
     if analysis.core < 2:  # a one-syllable core cannot lose a syllable and stay a word
         return None
-    return replace(existing, core=analysis.core - 1, final_e=analysis.final_e)
+    # a trial entry fixes the count outright, so it carries no contextual slur on top
+    return replace(existing, core=analysis.core - 1, final_e=analysis.final_e, slurred_before=())
 
 
 def triage(
