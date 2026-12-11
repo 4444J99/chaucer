@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from chaucer import site
+from chaucer import orders, site
 from chaucer.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -397,3 +397,8 @@ def test_markdown_subset() -> None:
         "[a](x.md) [b](y.md)", lambda t: "x.html" if t == "x.md" else None
     )
     assert linked == '<p><a href="x.html">a</a> b</p>'
+
+
+def test_orders_index_counts_the_catalogue():
+    count = len(orders.load_catalogue().orders)
+    assert f"all {count} orders" in site.render_orders_index()

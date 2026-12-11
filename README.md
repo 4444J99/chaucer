@@ -1438,13 +1438,14 @@ check both, and the variants page, against a fresh build.
 ### Scholarly tale orders and filters
 
 `src/chaucer/data/tale_orders.json` catalogues all 26 surviving *Canterbury Tales* works (General
-Prologue, 24 tales, and Retraction), 10 unassigned General Prologue pilgrims, and 6 orders:
+Prologue, 24 tales, and Retraction), 10 unassigned General Prologue pilgrims, and 8 orders:
 Ellesmere / Tyrwhitt / Riverside (`ellesmere`), Bradshaw / Chaucer Society / Skeat
 (`bradshaw-skeat`), the Bradshaw shift applied alone to Ellesmere (`bradshaw-shift`, kind `derived`),
 Hengwrt as bound (`hengwrt`), Manly & Rickert's reconstructed Hengwrt (`hengwrt-reconstructed`),
-and Harley MS 7334 (`harley-7334`). Orders and sources carry an optional `uncertain` list: claims
+Harley MS 7334 (`harley-7334`), Caxton's first edition (`caxton-first`, about 1476-77) and British
+Library Sloane MS 1686 (`sloane-1686`). Orders and sources carry an optional `uncertain` list: claims
 that were not verified (page numbers, datings, attributions) are recorded there instead of
-being stated as fact. All fourteen were checked against pinned public-domain printed volumes (see
+being stated as fact. The fourteen recorded for the first six orders and their sources were checked against pinned public-domain printed volumes (see
 [Checked against the printed volumes](#checked-against-the-printed-volumes)): five were confirmed
 or corrected and removed, and each of the nine left names the volume that would settle it.
 
@@ -1453,7 +1454,7 @@ or corrected and removed, and each of the nine left names the volume that would 
 `Bobbe-up-and-doun`) for geographic monotonicity, computes Kendall tau and rank shifts between
 every pair, and supports both linguistic filter-sets (`--form`, `--verse-form`, `--linguistic`) and
 narrative filter-sets (`--kind`, `--genre`, `--completion`, `--theme`, `--roadside-only`).
-`corpus/canterbury_tale_orders.html` is the self-contained comparison page for all six orders; a
+`corpus/canterbury_tale_orders.html` is the self-contained comparison page for all eight orders; a
 test verifies it matches a fresh render. The `--genre`, `--verse-form` and `--completion` values
 of `compare-orders` are uncited tags in `tale_orders.json`; the cited filters of `tale-order`
 (below) have their own vocabulary.
@@ -1523,10 +1524,10 @@ output lists the works that pass, each with its rank in the full order, its clas
 With two ids each order is filtered on its own and the two filtered sequences are diffed as
 above (positions are within the filtered sequences); works whose link state differs between the
 orders are listed after. `--format json` gives every assignment's evidence. `--format html`
-takes any number of ids (none means all six) and writes a self-contained page with the orders in
+takes any number of ids (none means all eight) and writes a self-contained page with the orders in
 parallel columns, each junction marked with its link and Skeat reference, a classification table
 with the evidence, the link catalogue and the sources. `corpus/tale_order_filters.html` is that
-page for all six orders without a filter; a test checks it against a fresh render.
+page for all eight orders without a filter; a test checks it against a fresh render.
 
 What was and was not verified: every quotation (74) was found in the pinned Skeat file
 (`22120-8.txt`, SHA-256 in the data file) or, for `GP.` refs, in the committed corpus, by
@@ -1585,7 +1586,7 @@ as absent from the links is named in one.
 ### Checked against the printed volumes
 
 `src/chaucer/data/printed_checks.json` (schema `chaucer.printed-checks/1`) takes every recorded
-uncertainty in `tale_orders.json` (the six orders and their sources: 14) and in the entries and
+uncertainty in `tale_orders.json` (the first six orders and their sources: 14) and in the entries and
 notes of `sources_analogues.json` (46 entries and one note; the seven entries added later carry no uncertainty), and records what a public-domain
 printed volume says about it. Nine volumes were fetched at a pinned URL, and each one's SHA-256 is
 in the file:
@@ -2186,9 +2187,9 @@ entry per text, with the pass totals of its report.
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `chaucer_apparatus_gp-60-aryve-armee.html` | Apparatus page for the disputed *aryve* / *armee* reading at GP.60 |
 | `chaucer_apparatus_gp-49-as-in-hethenesse.html` | Apparatus page for the disputed *as* / *as in* hethenesse reading at GP.49 |
-| `canterbury_tale_orders.html` | Self-contained parallel comparison of six scholarly tale orders |
+| `canterbury_tale_orders.html` | Self-contained parallel comparison of eight sourced tale orders |
 | `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt`, `kaluza-1890.txt`, `paris-1875.txt`, `skeat-1900-vol1.txt`, `furnivall-1887-oa.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
-| `tale_order_filters.html` | `tale-order --format html`: the six orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
+| `tale_order_filters.html` | `tale-order --format html`: the eight orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
 | `missing_tales_ledger.html` | `reconstruct-plan` page: missing slots under each plan and count, the evidence, and the daily schedule |
 | `reconstructions/plowman.outbound-1.txt` | `reconstruct-tale --pilgrim plowman` sample: labelled machine reconstruction, not Chaucer's text |
 | `reconstructions/plowman.outbound-1.json` | The same run with its evidence, plan, per-line sources and verdicts, and score |

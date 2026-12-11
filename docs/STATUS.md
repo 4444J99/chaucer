@@ -90,6 +90,8 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 | `hengwrt` | Hengwrt Manuscript (as bound) | manuscript |
 | `hengwrt-reconstructed` | Hengwrt Presumed Original Order (Hg*) | reconstructed_manuscript |
 | `harley-7334` | Harley MS 7334 (Ha) | manuscript |
+| `caxton-first` | Caxton's first edition | editorial |
+| `sloane-1686` | British Library Sloane MS 1686 (Sl2) | manuscript |
 
 - Works catalogued: 26.
 - Filter dimensions: `genre` (16), `verse_form` (5), `estate` (4), `completeness` (3); link passages: 24.
@@ -153,7 +155,7 @@ Lacks:
 
 Has:
 
-- 6 sourced orders over 26 works: ellesmere, bradshaw-skeat, bradshaw-shift, hengwrt, hengwrt-reconstructed, harley-7334.
+- 8 sourced orders over 26 works: ellesmere, bradshaw-skeat, bradshaw-shift, hengwrt, hengwrt-reconstructed, harley-7334, caxton-first, sloane-1686.
 - Cited filters on genre (16 values), verse_form (5 values), estate (4 values), completeness (3 values), and 24 link passages.
 - Sources and analogues for all 24 tales: 78 cited entries.
 - 75 recorded uncertainties and claims checked against 9 pinned public-domain printed volumes (108 verbatim quotations): 11 confirmed, 5 corrected, 47 kept, 4 added, 8 new-entry.

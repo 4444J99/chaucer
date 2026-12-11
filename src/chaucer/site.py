@@ -39,6 +39,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import quote, unquote, urlsplit
 
+from . import orders as orders_mod
 from . import reader as reader_mod
 from . import render as render_mod
 from . import sources as sources_mod
@@ -618,11 +619,12 @@ def render_markdown_page(title: str, md: str, site_path: str, source: str) -> st
 
 
 def render_orders_index(site_path: str = "orders/index.html") -> str:
+    count = len(orders_mod.load_catalogue().orders)
     body = [
         "<h1>Tale orders</h1>",
-        "<p>Six scholarly orders of the Canterbury Tales, with the manuscript and link evidence "
-        "for each junction.</p><ul>",
-        '<li><a href="comparison.html">Parallel comparison of the six orders</a> '
+        f"<p>{count} sourced orders of the Canterbury Tales, with the manuscript and link "
+        "evidence for each junction.</p><ul>",
+        f'<li><a href="comparison.html">Parallel comparison of all {count} orders</a> '
         "(<code>chaucer compare-orders --format html</code>)</li>",
         '<li><a href="filters.html">The orders with every work\'s cited genre, verse form, '
         "estate, link evidence and completeness</a> (<code>chaucer tale-order --format html"
@@ -774,7 +776,7 @@ def render_home(
         (
             "orders/index.html",
             "Tale orders",
-            "six scholarly orders with link evidence and cited filters.",
+            "sourced orders with link evidence and cited filters.",
         ),
         (
             "reconstructions/index.html",
