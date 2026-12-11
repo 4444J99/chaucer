@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 163,
-    "passed": 509,
+    "failed": 162,
+    "passed": 510,
     "total": 672
   },
   "candidates": [
@@ -102,19 +102,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "ledene"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "SqT.106",
-        "SqT.137",
-        "SqT.411"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "over"
     },
     {
       "broken": 1,
@@ -346,6 +333,18 @@
       "broken": 1,
       "fixed": 2,
       "fixed_refs": [
+        "SqT.106",
+        "SqT.411"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "over"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
         "SqT.646",
         "SqT.647"
       ],
@@ -488,7 +487,7 @@
       "word": "aboute"
     }
   ],
-  "candidates_considered": 390,
+  "candidates_considered": 389,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sq_skeat.txt"

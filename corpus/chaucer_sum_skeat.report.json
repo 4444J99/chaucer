@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 46,
+      "count": 45,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -51,7 +51,6 @@
         "SumT.2188",
         "SumT.2196",
         "SumT.2205",
-        "SumT.2212",
         "SumT.2220",
         "SumT.2246",
         "SumT.2253",
@@ -7788,31 +7787,11 @@
       "text": "But I on other weyes may be wreke,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'over'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'over'",
-            "kind": "syncope",
-            "word": "over",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SumT.2212",
-      "syllables": 12,
+      "syllables": 11,
       "text": "I shal diffame him over-al ther I speke,"
     },
     {
@@ -8838,13 +8817,13 @@
       "total": 44
     },
     {
-      "failed": 149,
+      "failed": 148,
       "first": "SumT.1709",
       "form": "heroic_couplet",
       "last": "SumT.2294",
       "part": "SumT",
-      "pass_rate": 0.7457,
-      "passed": 437,
+      "pass_rate": 0.7474,
+      "passed": 438,
       "total": 586
     }
   ],
@@ -8854,13 +8833,13 @@
     "sha256": "28954211580035867d2530e0ce5c5c57360f22de7faeed21fe9aab0d9e838d64"
   },
   "summary": {
-    "failed": 161,
-    "failed_excluding_recognised": 160,
-    "pass_rate": 0.7444,
-    "passed": 469,
+    "failed": 160,
+    "failed_excluding_recognised": 159,
+    "pass_rate": 0.746,
+    "passed": 470,
     "recognised": 1,
     "total": 630,
-    "valid": 470,
-    "valid_rate": 0.746
+    "valid": 471,
+    "valid_rate": 0.7476
   }
 }

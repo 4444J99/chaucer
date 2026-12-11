@@ -443,7 +443,7 @@ def candidate_repairs(scan: Scansion, lexicon: Lexicon | None = None) -> list[Re
                 elides = False
             if ends_vowel and elides:
                 out.append(Repair(HIATUS, i, w.word, -1))
-        if norm in lex:
+        if norm in lex and not lex[norm].slurred_before:
             continue  # the lexicon has decided this word's count
         a = analyze(w.word, lex)
         unsounded = w.final_e in (LINE_END, ELIDED_VOWEL, ELIDED_H)

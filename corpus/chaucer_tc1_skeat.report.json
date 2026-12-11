@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 44,
+      "count": 42,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -24,7 +24,6 @@
         "TC1.217",
         "TC1.271",
         "TC1.383",
-        "TC1.386",
         "TC1.408",
         "TC1.464",
         "TC1.465",
@@ -50,7 +49,6 @@
         "TC1.884",
         "TC1.885",
         "TC1.893",
-        "TC1.928",
         "TC1.941",
         "TC1.947",
         "TC1.952",
@@ -5724,34 +5722,14 @@
       "text": "Yelt bittre fruyt, though swete seed be sowe."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'over'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'over'",
-            "kind": "syncope",
-            "word": "over",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "TC1.386",
       "stanza": 56,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "And over al this, yet muchel more he thoughte"
     },
     {
@@ -13853,34 +13831,14 @@
       "text": "And thoughten that it was a siker art,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "TC1.928",
       "stanza": 133,
       "stanza_line": 4,
-      "syllables": 11,
+      "syllables": 10,
       "text": "For fayling, for to assayen over-al."
     },
     {
@@ -16107,15 +16065,15 @@
   ],
   "parts": [
     {
-      "failed": 184,
+      "failed": 182,
       "first": "TC1.1",
       "form": "rhyme_royal",
       "last": "TC1.1092",
       "part": "TC1",
-      "pass_rate": 0.8315,
-      "passed": 908,
+      "pass_rate": 0.8333,
+      "passed": 910,
       "stanzas": 156,
-      "stanzas_all_pass": 43,
+      "stanzas_all_pass": 44,
       "total": 1092
     }
   ],
@@ -16125,13 +16083,13 @@
     "sha256": "643a0e96abb6a5d6578a2863570edb1e5a5eb3a7c4cfdf5aa7478f5832b15fa4"
   },
   "summary": {
-    "failed": 184,
-    "failed_excluding_recognised": 183,
-    "pass_rate": 0.8315,
-    "passed": 908,
+    "failed": 182,
+    "failed_excluding_recognised": 181,
+    "pass_rate": 0.8333,
+    "passed": 910,
     "recognised": 1,
     "total": 1092,
-    "valid": 909,
-    "valid_rate": 0.8324
+    "valid": 911,
+    "valid_rate": 0.8342
   }
 }

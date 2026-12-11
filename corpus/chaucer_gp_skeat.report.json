@@ -7,11 +7,10 @@
       "refs": []
     },
     "elision": {
-      "count": 67,
+      "count": 59,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
-        "GP.57",
         "GP.61",
         "GP.107",
         "GP.110",
@@ -28,26 +27,20 @@
         "GP.208",
         "GP.210",
         "GP.212",
-        "GP.216",
         "GP.224",
         "GP.229",
         "GP.237",
         "GP.240",
         "GP.241",
         "GP.245",
-        "GP.249",
         "GP.282",
-        "GP.290",
-        "GP.291",
         "GP.293",
-        "GP.296",
         "GP.313",
         "GP.321",
         "GP.349",
         "GP.350",
         "GP.363",
         "GP.396",
-        "GP.400",
         "GP.403",
         "GP.406",
         "GP.419",
@@ -58,7 +51,6 @@
         "GP.514",
         "GP.525",
         "GP.530",
-        "GP.547",
         "GP.579",
         "GP.600",
         "GP.603",
@@ -81,7 +73,7 @@
       ]
     },
     "final_e": {
-      "count": 69,
+      "count": 68,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -107,7 +99,6 @@
         "GP.354",
         "GP.380",
         "GP.386",
-        "GP.394",
         "GP.401",
         "GP.407",
         "GP.428",
@@ -802,33 +793,11 @@
       "text": "In Gernade at the sege eek hadde he be"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "'Belmarye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'Belmarye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "Belmarye",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.57",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of Algezir, and riden in Belmarye."
     },
     {
@@ -2763,31 +2732,11 @@
       "text": "Ful wel biloved and famulier was he"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'frankeleyns'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'frankeleyns'",
-            "kind": "syncope",
-            "word": "frankeleyns",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.216",
-      "syllables": 11,
+      "syllables": 10,
       "text": "With frankeleyns over-al in his contree,"
     },
     {
@@ -3171,31 +3120,11 @@
       "text": "But al with riche and sellers of vitaille."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'over'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'over'",
-            "kind": "syncope",
-            "word": "over",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.249",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And over-al, ther as profit sholde aryse,"
     },
     {
@@ -3661,59 +3590,19 @@
       "text": "But loked holwe, and ther-to soberly."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'overest'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'overest'",
-            "kind": "syncope",
-            "word": "overest",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.290",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Ful thredbar was his overest courtepy;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'geten'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'geten'",
-            "kind": "syncope",
-            "word": "geten",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.291",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For he had geten him yet no benefyce,"
     },
     {
@@ -3781,31 +3670,11 @@
       "text": "Of Aristotle and his philosophye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "'sautrye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'sautrye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "sautrye",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.296",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Than robes riche, or fithele, or gay sautrye."
     },
     {
@@ -4952,33 +4821,11 @@
       "text": "Aboute his nekke under his arm adoun."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'hote' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'hote' unsounded",
-            "kind": "unsound_final_e",
-            "word": "hote",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.394",
-      "syllables": 11,
+      "syllables": 10,
       "text": "The hote somer had maad his hewe al broun;"
     },
     {
@@ -5087,31 +4934,11 @@
       "text": "If that he faught, and hadde the hyer hond,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.400",
-      "syllables": 11,
+      "syllables": 10,
       "text": "By water he sente hem hoom to every lond."
     },
     {
@@ -7085,31 +6912,11 @@
       "text": "Ful big he was of braun, and eek of bones;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'proved'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'proved'",
-            "kind": "syncope",
-            "word": "proved",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.547",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That proved wel, for over-al ther he cam,"
     },
     {
@@ -10880,13 +10687,13 @@
   ],
   "parts": [
     {
-      "failed": 175,
+      "failed": 166,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.7965,
-      "passed": 685,
+      "pass_rate": 0.807,
+      "passed": 694,
       "total": 860
     }
   ],
@@ -10896,13 +10703,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 175,
-    "failed_excluding_recognised": 173,
-    "pass_rate": 0.7965,
-    "passed": 685,
+    "failed": 166,
+    "failed_excluding_recognised": 164,
+    "pass_rate": 0.807,
+    "passed": 694,
     "recognised": 2,
     "total": 860,
-    "valid": 687,
-    "valid_rate": 0.7988
+    "valid": 696,
+    "valid_rate": 0.8093
   }
 }

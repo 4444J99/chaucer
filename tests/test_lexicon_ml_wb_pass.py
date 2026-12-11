@@ -120,7 +120,7 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 @pytest.mark.parametrize(
     ("stem", "passed", "total"),
-    [("ml", 877, 1190), ("wb", 887, 1264)],
+    [("ml", 877, 1190), ("wb", 889, 1264)],
 )
 def test_reports_count_the_pass(stem, passed, total):
     path = CORPUS / f"chaucer_{stem}_skeat.report.json"

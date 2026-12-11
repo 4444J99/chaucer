@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 177,
-    "passed": 505,
+    "failed": 176,
+    "passed": 506,
     "total": 682
   },
   "candidates": [
@@ -46,20 +46,6 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "alle"
-    },
-    {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
-        "PardT.468",
-        "PardT.583",
-        "PardT.648",
-        "PardT.712"
-      ],
-      "gain": 3,
-      "in_failing_lines": 5,
-      "variant": "syncope",
-      "word": "over"
     },
     {
       "broken": 1,
@@ -482,6 +468,19 @@
       "broken": 2,
       "fixed": 3,
       "fixed_refs": [
+        "PardT.468",
+        "PardT.648",
+        "PardT.712"
+      ],
+      "gain": 1,
+      "in_failing_lines": 4,
+      "variant": "syncope",
+      "word": "over"
+    },
+    {
+      "broken": 2,
+      "fixed": 3,
+      "fixed_refs": [
         "PardT.611",
         "PardT.685",
         "PardT.819"
@@ -504,7 +503,7 @@
       "word": "herte"
     }
   ],
-  "candidates_considered": 421,
+  "candidates_considered": 420,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_pard_skeat.txt"

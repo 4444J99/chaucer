@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 377,
-    "passed": 887,
+    "failed": 375,
+    "passed": 889,
     "total": 1264
   },
   "candidates": [
@@ -362,19 +362,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "WBP.237",
-        "WBP.264",
-        "WBP.656"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "over"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "WBP.141",
         "WBP.92",
         "WBT.1258"
@@ -545,9 +532,21 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "abyde"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "WBT.1029",
+        "WBT.910"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "answere"
     }
   ],
-  "candidates_considered": 752,
+  "candidates_considered": 750,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_wb_skeat.txt"
