@@ -1338,21 +1338,23 @@
         "text": "So God him yaf his strengthe and his corage."
       },
       {
-        "kind": "masculine",
-        "ok": true,
-        "reasons": [],
+        "kind": null,
+        "ok": false,
+        "reasons": [
+          "9 syllables; pentameter needs 10 or feminine 11"
+        ],
         "ref": "MR.75",
         "stress": {
           "aligned": true,
-          "allowance": "iambic",
+          "allowance": "broken_backed",
           "conflicts": [],
-          "detail": "iambic",
+          "detail": "broken backed",
           "feminine": false,
           "ok": true,
-          "pattern": "..x/./x...",
-          "syllables": 10
+          "pattern": "..x/.....",
+          "syllables": 9
         },
-        "syllables": 10,
+        "syllables": 9,
         "text": "He wente into the wode with his might,"
       },
       {
@@ -3702,9 +3704,9 @@
     "stress": {
       "aligned": 204,
       "allowances": {
-        "broken_backed": 0,
+        "broken_backed": 1,
         "headless": 0,
-        "iambic": 193,
+        "iambic": 192,
         "initial_inversion": 11
       },
       "feminine": 112,
@@ -3714,9 +3716,9 @@
       "unaligned": 0
     },
     "summary": {
-      "failed": 0,
-      "pass_rate": 1.0,
-      "passed": 204,
+      "failed": 1,
+      "pass_rate": 0.9951,
+      "passed": 203,
       "total": 204
     },
     "teller": "Carpenter"
@@ -3765,12 +3767,12 @@
         "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
         "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one.",
         "corpus_baseline": {
-          "pass_rate": 0.7648
+          "pass_rate": 0.7658
         },
         "id": "metre",
         "measured": {
           "lines": 204,
-          "passed": 204,
+          "passed": 203,
           "per_line": [
             {
               "kind": "feminine",
@@ -4291,11 +4293,13 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
-              "ok": true,
-              "reasons": [],
+              "kind": null,
+              "ok": false,
+              "reasons": [
+                "9 syllables; pentameter needs 10 or feminine 11"
+              ],
               "ref": "MR.75",
-              "syllables": 10
+              "syllables": 9
             },
             {
               "kind": "masculine",
@@ -5202,7 +5206,7 @@
             }
           ]
         },
-        "score": 1.0,
+        "score": 0.9951,
         "score_definition": "share of lines the validator accepts (10 syllables, or 11 with a feminine end)",
         "title": "Metre (final -e scansion validator)"
       },
@@ -5210,19 +5214,19 @@
         "can_show": "How the validator treats each final -e (sounded, elided before a vowel, elided before weak h, kept at line end), how often a sounded or line-final -e occurs per line against the corpus rate, and which words are spelt with an -e the corpus never gives them, or without one the corpus always gives them.",
         "cannot_show": "It does not check the grammar of -e (weak and plural adjectives, the dative, infinitives, the preterite of weak verbs): it compares spellings, not functions, and Skeat's spelling largely follows one manuscript (Ellesmere). A word that takes -e in one grammatical position and not in another is accepted with either spelling if the corpus has both. Words absent from the corpus give no evidence.",
         "corpus_baseline": {
-          "sounded_e_per_line": 0.901
+          "sounded_e_per_line": 0.9006
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 741,
+          "consistent_tokens": 739,
           "contrary_tokens": [],
           "no_corpus_evidence": [],
-          "sounded_e_per_line": 0.8873,
+          "sounded_e_per_line": 0.8824,
           "status_counts": {
             "elided_h": 23,
-            "elided_vowel": 89,
+            "elided_vowel": 88,
             "line_end": 110,
-            "pronounced": 71
+            "pronounced": 70
           }
         },
         "score": 1.0,
@@ -7414,9 +7418,9 @@
         "cannot_show": "It is a coarse shape statistic: short passages give noisy distributions, it shares every limit of the validator's syllable count, and a passage can match the distribution with no other resemblance to the corpus.",
         "corpus_baseline": {
           "syllables": {
-            "10": 0.3428,
-            "11": 0.5061,
-            "12": 0.1174,
+            "10": 0.3431,
+            "11": 0.5065,
+            "12": 0.1166,
             "13": 0.0127,
             "14": 0.0009,
             "15": 0.0002,
@@ -7433,13 +7437,14 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.451,
-            "11": 0.549
+            "10": 0.4461,
+            "11": 0.549,
+            "9": 0.0049
           },
-          "total_variation_distance": 0.1512,
+          "total_variation_distance": 0.1455,
           "words_per_line_mean": 8.75
         },
-        "score": 0.8488,
+        "score": 0.8545,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
         "title": "Line-length distribution"
       },
@@ -7447,25 +7452,25 @@
         "can_show": "Whether each line's lexical stresses (the transcriber's: lexicon, then unstressed prefix, then Romance ending, else initial; monosyllables free) can sit on the beats of an allowed template with no stressed syllable on an off-beat and no schwa or stress-adjacent syllable on a beat, and which allowance (iambic, initial inversion, headless, broken-backed; Davis in the Riverside Chaucer, ten Brink) it needs.",
         "cannot_show": "The transcriber's stress is a heuristic: it misses unmarked prefixes (bigan) and stresses Romance words one way where Chaucer uses both (honour, vertu). Free monosyllables make the check permissive, and lines the validator counts outside 9 to 11 syllables are unaligned and not scored. About a third of Chaucer's own aligned lines do not fit (see corpus_baseline), so a misfit is not evidence of a bad line and a fit is not evidence of a good one.",
         "corpus_baseline": {
-          "aligned": 14906,
+          "aligned": 14919,
           "allowances": {
             "broken_backed": 28,
             "headless": 71,
-            "iambic": 9185,
-            "initial_inversion": 637
+            "iambic": 9202,
+            "initial_inversion": 638
           },
-          "feminine": 5628,
-          "fit": 9921,
-          "fit_rate": 0.6656,
+          "feminine": 5640,
+          "fit": 9939,
+          "fit_rate": 0.6662,
           "lines": 17190
         },
         "id": "stress",
         "measured": {
           "aligned": 204,
           "allowances": {
-            "broken_backed": 0,
+            "broken_backed": 1,
             "headless": 0,
-            "iambic": 193,
+            "iambic": 192,
             "initial_inversion": 11
           },
           "feminine": 112,
@@ -8289,14 +8294,14 @@
             },
             {
               "aligned": true,
-              "allowance": "iambic",
+              "allowance": "broken_backed",
               "conflicts": [],
-              "detail": "iambic",
+              "detail": "broken backed",
               "feminine": false,
               "ok": true,
-              "pattern": "..x/./x...",
+              "pattern": "..x/.....",
               "ref": "MR.75",
-              "syllables": 10
+              "syllables": 9
             },
             {
               "aligned": true,

@@ -2,9 +2,9 @@
   "counts": {
     "final_e": 0,
     "line_length": 0,
-    "metre": 0,
+    "metre": 1,
     "rhyme": 0,
-    "stress": 0,
+    "stress": 1,
     "vocabulary": 0
   },
   "definitions": {
@@ -17,7 +17,28 @@
   },
   "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments)",
   "label": "machine reconstruction",
-  "lines": [],
+  "lines": [
+    {
+      "fails": [
+        {
+          "criterion": "stress",
+          "reason": "stressed syllable of 'wene' at off-beat position 9; unstressed syllable of 'wene' at beat position 10"
+        }
+      ],
+      "ref": "MR.4",
+      "text": "Of wode-craft telle us som tale, I wene.\""
+    },
+    {
+      "fails": [
+        {
+          "criterion": "metre",
+          "reason": "9 syllables; pentameter needs 10 or feminine 11"
+        }
+      ],
+      "ref": "MR.10",
+      "text": "A yeman bold, that wode-craft wel can;"
+    }
+  ],
   "made_on": "2026-12-01",
   "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
   "schema": "chaucer.full-reconstruction/1",

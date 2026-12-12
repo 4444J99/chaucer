@@ -555,6 +555,27 @@ DEFAULT_LEXICON: Lexicon = {
     "loveres": LexEntry(ipa="ˈlʊv.rəs", core=2, final_e=False),
     "someres": LexEntry(ipa="ˈsɔːm.rəs", core=2, final_e=False),
     "somtyme": LexEntry(ipa="ˈsɔm.tɪm", core=2, final_e=False),
+    # General Prologue third pass (#253). Each entry below sets the syllable count (``core`` and
+    # ``final_e``) of a form Skeat prints whose medial vowel or final -e the rules count one
+    # syllable too long: "bretheren" and "fetheres" lose the vowel between th and r, "rekene" is
+    # sounded rek'ne, and "wode" is clipped before a consonant. The count is the one that makes
+    # the printed verse lines in which the form stands scan (GP.110, GP.252c, GP.107 and GP.401
+    # among them). The corpus-wide triage over all 27 texts gives each entry at least four mended
+    # lines (bretheren six, wode five, rekene and fetheres four) and no broken line, and none of
+    # the four stands at the end of a verse line, so none leaves a rhyme without a reading.
+    # Skeat's notes were not checked for these forms; the entries rest on the printed lines alone
+    # (README, "Verification status"). Each IPA has the declared number of syllables; it is the
+    # rules' transcription with the unsounded vowel dropped and was not checked against a
+    # pronouncing source.
+    #
+    # Not entered: forms that mend fewer than four lines ("maunciple", "studie" without its
+    # final -e, "sleves", "studieth", "pomely"), forms that stand at the end of verse lines
+    # ("sire", "specially", "meschief", "iame", "corage", "swere", "bifalle") and "many", "hadde"
+    # and the other forms the triage ranks highest, which break passing lines (#205, #239).
+    "bretheren": LexEntry(ipa="ˈbrɛːð.rən", core=2, final_e=False),
+    "fetheres": LexEntry(ipa="ˈfɛð.rəs", core=2, final_e=False),
+    "rekene": LexEntry(ipa="ˈrɛk.nə", core=1, final_e=True),
+    "wode": LexEntry(ipa="ˈwɔːd", core=1, final_e=False),
 }
 
 

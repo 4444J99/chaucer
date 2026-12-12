@@ -41,7 +41,7 @@
       ]
     },
     "final_e": {
-      "count": 51,
+      "count": 50,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -82,7 +82,6 @@
         "McT.264",
         "McT.266",
         "McT.284",
-        "McT.296",
         "McT.304",
         "McT.318",
         "McT.319",
@@ -3886,33 +3885,11 @@
       "text": "Now shaltow, false theef, thy song forgon,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'whyte' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'whyte' unsounded",
-            "kind": "unsound_final_e",
-            "word": "whyte",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "McT.296",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And eek thy whyte fetheres everichon,"
     },
     {
@@ -4020,8 +3997,7 @@
         ],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'whyte' unsounded",
-          "syncopate an unstressed syllable of 'pulled'"
+          "leave the final -e of 'whyte' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -4032,24 +4008,16 @@
             "kind": "unsound_final_e",
             "word": "whyte",
             "word_index": 3
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'pulled'",
-            "kind": "syncope",
-            "word": "pulled",
-            "word_index": 1
           }
         ]
       },
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "McT.304",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And pulled his whyte fetheres everichon,"
     },
     {
@@ -4914,13 +4882,13 @@
       "total": 104
     },
     {
-      "failed": 65,
+      "failed": 64,
       "first": "McT.105",
       "form": "heroic_couplet",
       "last": "McT.362",
       "part": "McT",
-      "pass_rate": 0.7481,
-      "passed": 193,
+      "pass_rate": 0.7519,
+      "passed": 194,
       "total": 258
     }
   ],
@@ -4930,13 +4898,13 @@
     "sha256": "5d6683b092fcf1b75818d67692cbece05f519e94bb41d5bf7fa71bbfacbd5441"
   },
   "summary": {
-    "failed": 92,
-    "failed_excluding_recognised": 92,
-    "pass_rate": 0.7459,
-    "passed": 270,
+    "failed": 91,
+    "failed_excluding_recognised": 91,
+    "pass_rate": 0.7486,
+    "passed": 271,
     "recognised": 0,
     "total": 362,
-    "valid": 270,
-    "valid_rate": 0.7459
+    "valid": 271,
+    "valid_rate": 0.7486
   }
 }

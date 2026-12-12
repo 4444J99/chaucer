@@ -186,7 +186,7 @@
       ]
     },
     "final_e": {
-      "count": 208,
+      "count": 206,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -248,7 +248,6 @@
         "KnT.1608",
         "KnT.1610",
         "KnT.1614",
-        "KnT.1618",
         "KnT.1624",
         "KnT.1626",
         "KnT.1631",
@@ -379,7 +378,6 @@
         "KnT.2887",
         "KnT.2895",
         "KnT.2911",
-        "KnT.2930",
         "KnT.2934",
         "KnT.2938",
         "KnT.2943",
@@ -10139,31 +10137,11 @@
       "text": "And, if so be that thou my lady winne,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'wode' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'wode' unsounded",
-            "kind": "unsound_final_e",
-            "word": "wode",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1618",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And slee me in this wode ther I am inne,"
     },
     {
@@ -26751,33 +26729,11 @@
       "text": "Ne how the bestes and the briddes alle"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'fere' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'fere' unsounded",
-            "kind": "unsound_final_e",
-            "word": "fere",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2930",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Fledden for fere, whan the wode was falle;"
     },
     {
@@ -28946,13 +28902,13 @@
   ],
   "parts": [
     {
-      "failed": 492,
+      "failed": 490,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7813,
-      "passed": 1758,
+      "pass_rate": 0.7822,
+      "passed": 1760,
       "total": 2250
     }
   ],
@@ -28962,13 +28918,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 492,
-    "failed_excluding_recognised": 487,
-    "pass_rate": 0.7813,
-    "passed": 1758,
+    "failed": 490,
+    "failed_excluding_recognised": 485,
+    "pass_rate": 0.7822,
+    "passed": 1760,
     "recognised": 5,
     "total": 2250,
-    "valid": 1763,
-    "valid_rate": 0.7836
+    "valid": 1765,
+    "valid_rate": 0.7844
   }
 }
