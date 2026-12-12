@@ -15,6 +15,7 @@ from chaucer import failures
 from chaucer.cli import main
 from chaucer.corpus import parse_corpus
 from chaucer.middle_english import scan_line, validate_line
+from chaucer.middle_english.lexicon import DEFAULT_LEXICON
 from chaucer.variants import load_variants
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,7 +125,7 @@ CITED = [
     ("GP.386", "That on his shine a mormal hadde he;", "final_e", ["sound_final_e"]),
     ("KnT.1607", "And I wol love hir, maugre al thy might!", "final_e", ["sound_final_e"]),
     # elision of a vowel-final word before a vowel (th'usage, many a)
-    ("GP.110", "Of wode-craft wel coude he al the usage.", "elision", ["hiatus"]),
+    ("GP.168", "Ful many a deyntee hors hadde he in stable:", "elision", ["hiatus"]),
     ("CkP.4346", "For many a pastee hastow laten blood,", "elision", ["hiatus"]),
     # an i/y gliding into an unsounded final -e (be-rye)
     ("CkT.4368", "Broun as a berie, a propre short felawe,", "elision", ["glide"]),
@@ -215,7 +216,10 @@ def test_variant_from_editorial_brackets():
     )
 
 
-def test_spurious_bracketed_line_is_a_variant():
+def test_spurious_bracketed_line_is_a_variant(monkeypatch):
+    # GP.252c scans since the third General Prologue pass entered "bretheren" (#253); the
+    # classification is tested with that entry removed, as the line stood when it failed
+    monkeypatch.delitem(DEFAULT_LEXICON, "bretheren")
     assert _diagnose("GP.252c").cause == "variant"
 
 
@@ -281,17 +285,17 @@ def test_committed_reports_classify_every_failing_line(stem):
 EXPECTED_COUNTS = {
     "gp": {
         "broken_backed": 0,
-        "elision": 59,
-        "final_e": 68,
+        "elision": 57,
+        "final_e": 67,
         "headless": 2,
         "irregular": 4,
         "lexicon": 30,
-        "variant": 3,
+        "variant": 2,
     },
     "knt": {
         "broken_backed": 2,
         "elision": 169,
-        "final_e": 208,
+        "final_e": 206,
         "headless": 3,
         "irregular": 26,
         "lexicon": 84,
@@ -299,7 +303,7 @@ EXPECTED_COUNTS = {
     },
     "mil": {
         "broken_backed": 0,
-        "elision": 33,
+        "elision": 32,
         "final_e": 83,
         "headless": 0,
         "irregular": 4,
@@ -345,7 +349,7 @@ EXPECTED_COUNTS = {
     "fr": {
         "broken_backed": 0,
         "elision": 26,
-        "final_e": 59,
+        "final_e": 58,
         "headless": 0,
         "irregular": 6,
         "lexicon": 17,
@@ -353,8 +357,8 @@ EXPECTED_COUNTS = {
     },
     "sum": {
         "broken_backed": 0,
-        "elision": 45,
-        "final_e": 88,
+        "elision": 46,
+        "final_e": 87,
         "headless": 1,
         "irregular": 6,
         "lexicon": 20,
@@ -371,7 +375,7 @@ EXPECTED_COUNTS = {
     },
     "mer": {
         "broken_backed": 1,
-        "elision": 101,
+        "elision": 99,
         "final_e": 155,
         "headless": 2,
         "irregular": 9,
@@ -380,8 +384,8 @@ EXPECTED_COUNTS = {
     },
     "sq": {
         "broken_backed": 0,
-        "elision": 56,
-        "final_e": 75,
+        "elision": 55,
+        "final_e": 74,
         "headless": 0,
         "irregular": 7,
         "lexicon": 24,
@@ -417,7 +421,7 @@ EXPECTED_COUNTS = {
     "shp": {
         "broken_backed": 0,
         "elision": 23,
-        "final_e": 41,
+        "final_e": 39,
         "headless": 0,
         "irregular": 3,
         "lexicon": 27,
@@ -452,8 +456,8 @@ EXPECTED_COUNTS = {
     },
     "mk": {
         "broken_backed": 0,
-        "elision": 65,
-        "final_e": 66,
+        "elision": 64,
+        "final_e": 65,
         "headless": 0,
         "irregular": 8,
         "lexicon": 31,
@@ -489,7 +493,7 @@ EXPECTED_COUNTS = {
     "mcp": {
         "broken_backed": 0,
         "elision": 27,
-        "final_e": 51,
+        "final_e": 50,
         "headless": 0,
         "irregular": 9,
         "lexicon": 5,
@@ -515,7 +519,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 166 failing lines fail" in page
+    assert "Why the 162 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -525,7 +529,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 694/860 pass; 166 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 698/860 pass; 162 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 

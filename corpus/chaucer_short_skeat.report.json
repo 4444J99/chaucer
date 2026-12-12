@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 57,
+      "count": 56,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -33,7 +33,6 @@
         "Pity.93",
         "Pity.98",
         "Pity.104",
-        "FormAge.45",
         "FormAge.48",
         "FormAge.54",
         "Fort.14",
@@ -5864,34 +5863,14 @@
       "text": "On gras or leves in parfit quiete."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'fetheres'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'fetheres'",
-            "kind": "syncope",
-            "word": "fetheres",
-            "word_index": 3
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FormAge.45",
       "stanza": 6,
       "stanza_line": 5,
-      "syllables": 12,
+      "syllables": 11,
       "text": "No doun of fetheres, ne no bleched shete"
     },
     {
@@ -13237,13 +13216,13 @@
       "total": 7
     },
     {
-      "failed": 8,
+      "failed": 7,
       "first": "FormAge.1",
       "form": "monk_stanza",
       "last": "FormAge.64",
       "part": "FormAge",
-      "pass_rate": 0.875,
-      "passed": 56,
+      "pass_rate": 0.8906,
+      "passed": 57,
       "stanzas": 8,
       "stanzas_all_pass": 2,
       "total": 64
@@ -13387,13 +13366,13 @@
     "sha256": "d344fdbad378c7976422dc690f0c61ea9b213ac46df7b24da511a4c415d75f24"
   },
   "summary": {
-    "failed": 190,
-    "failed_excluding_recognised": 190,
-    "pass_rate": 0.7595,
-    "passed": 600,
+    "failed": 189,
+    "failed_excluding_recognised": 189,
+    "pass_rate": 0.7608,
+    "passed": 601,
     "recognised": 0,
     "total": 790,
-    "valid": 600,
-    "valid_rate": 0.7595
+    "valid": 601,
+    "valid_rate": 0.7608
   }
 }

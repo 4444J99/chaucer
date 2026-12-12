@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 42,
+      "count": 41,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -27,7 +27,6 @@
         "TC1.408",
         "TC1.464",
         "TC1.465",
-        "TC1.471",
         "TC1.491",
         "TC1.517",
         "TC1.518",
@@ -5207,13 +5206,10 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
+        "alternatives": [],
         "cause": "final_e",
         "evidence": [
-          "leave the final -e of 'love' unsounded",
-          "syncopate an unstressed syllable of 'fetheres'"
+          "leave the final -e of 'love' unsounded"
         ],
         "recognised": false,
         "repairs": [
@@ -5224,14 +5220,6 @@
             "kind": "unsound_final_e",
             "word": "love",
             "word_index": 1
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'fetheres'",
-            "kind": "syncope",
-            "word": "fetheres",
-            "word_index": 4
           }
         ]
       },
@@ -5239,12 +5227,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "TC1.353",
       "stanza": 51,
       "stanza_line": 3,
-      "syllables": 13,
+      "syllables": 12,
       "text": "For love bigan his fetheres so to lyme,"
     },
     {
@@ -6803,34 +6791,14 @@
       "text": "The sharpe shoures felle of armes preve,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'bretheren'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'bretheren'",
-            "kind": "syncope",
-            "word": "bretheren",
-            "word_index": 5
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "TC1.471",
       "stanza": 68,
       "stanza_line": 2,
-      "syllables": 12,
+      "syllables": 11,
       "text": "That Ector or his othere bretheren diden,"
     },
     {
@@ -16065,15 +16033,15 @@
   ],
   "parts": [
     {
-      "failed": 182,
+      "failed": 181,
       "first": "TC1.1",
       "form": "rhyme_royal",
       "last": "TC1.1092",
       "part": "TC1",
-      "pass_rate": 0.8333,
-      "passed": 910,
+      "pass_rate": 0.8342,
+      "passed": 911,
       "stanzas": 156,
-      "stanzas_all_pass": 44,
+      "stanzas_all_pass": 45,
       "total": 1092
     }
   ],
@@ -16083,13 +16051,13 @@
     "sha256": "643a0e96abb6a5d6578a2863570edb1e5a5eb3a7c4cfdf5aa7478f5832b15fa4"
   },
   "summary": {
-    "failed": 182,
-    "failed_excluding_recognised": 181,
-    "pass_rate": 0.8333,
-    "passed": 910,
+    "failed": 181,
+    "failed_excluding_recognised": 180,
+    "pass_rate": 0.8342,
+    "passed": 911,
     "recognised": 1,
     "total": 1092,
-    "valid": 911,
-    "valid_rate": 0.8342
+    "valid": 912,
+    "valid_rate": 0.8352
   }
 }

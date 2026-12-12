@@ -19,7 +19,7 @@ Passage validation against the reference corpus (each criterion on its own; no c
 | `final_e` | 0.9750 |
 | `rhyme` | 1.0000 |
 | `vocabulary` | 0.8820 |
-| `line_length` | 0.7256 |
+| `line_length` | 0.7267 |
 | `stress` | 0.5500 |
 
 Verbatim corpus lines: 0.
