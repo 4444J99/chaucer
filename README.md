@@ -1087,6 +1087,14 @@ within the word. Punctuation stops the slur, and before a line's last word it ne
 (*over-al*), because SumT.2084 ("That wommen mighte wade it over al.") scans only with both
 syllables of *over*. Together these mend 21 lines and break none (`tests/test_slurring.py`).
 
+The third General Prologue pass (#253) entered four forms: *bretheren* and *fetheres* (the vowel
+between th and r unsounded), *rekene* (rek'ne) and *wode* (clipped before a consonant). Each was
+tried against every verse line of all 27 texts; each mends at least four lines (*bretheren* six,
+*wode* five, *rekene* and *fetheres* four) and breaks none, and none stands at the end of a verse
+line, so no rhyme loses its reading. The General Prologue rises from 694 to 698 of 860 passing
+lines. The entries rest on the printed lines alone: Skeat's notes were not checked for these
+forms (`tests/test_lexicon_gp_pass3.py`).
+
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
 none lost). Each candidate was tried against every verse line of all 27 committed texts (the 25
@@ -1352,7 +1360,7 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 | Criterion | Score | Corpus baseline |
 |-----------|-------|-----------------|
 | `metre` | share of lines the existing scansion validator accepts | 0.786 |
-| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8407 sounded or line-final -e per line |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8395 sounded or line-final -e per line |
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.907 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
@@ -1391,9 +1399,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,906 aligned, 9,921 fit (0.6656: 9,185
-iambic, 637 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 539 of 756
-(0.7130). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,919 aligned, 9,939 fit (0.6662: 9,202
+iambic, 638 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 543 of 759
+(0.7154). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,

@@ -42,7 +42,6 @@ LEFT_OUT = (
     "renoun",
     "audience",
     "cecilie",
-    "bretheren",
     "pertelote",
     "therby",
     "citee",

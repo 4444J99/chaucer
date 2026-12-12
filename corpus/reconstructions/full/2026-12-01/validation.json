@@ -2,7 +2,7 @@
   "check_reconstruction": {
     "counting": "portraits",
     "form": "heroic_couplet",
-    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 44e2b02b57da), 2026-12-01",
+    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 8ebd62f20d5b), 2026-12-01",
     "label": "machine reconstruction",
     "lines": [
       {
@@ -60,25 +60,22 @@
         "text": "Upon this wey, ye that ben clad in grene;"
       },
       {
-        "kind": "masculine",
+        "kind": "feminine",
         "ok": true,
         "reasons": [],
         "ref": "MR.4",
         "stress": {
           "aligned": true,
-          "allowance": null,
-          "conflicts": [
-            "stressed syllable of 'wene' at off-beat position 9",
-            "unstressed syllable of 'wene' at beat position 10"
-          ],
-          "detail": "stressed syllable of 'wene' at off-beat position 9; unstressed syllable of 'wene' at beat position 10",
-          "feminine": false,
-          "ok": false,
-          "pattern": "......../x",
-          "syllables": 10
+          "allowance": "iambic",
+          "conflicts": [],
+          "detail": "iambic with a feminine ending",
+          "feminine": true,
+          "ok": true,
+          "pattern": "........./x",
+          "syllables": 11
         },
-        "syllables": 10,
-        "text": "Of wode-craft telle us som tale, I wene.\""
+        "syllables": 11,
+        "text": "Of wode-craft telle us now som tale, I wene.\""
       },
       {
         "kind": "feminine",
@@ -171,24 +168,22 @@
         "text": "Ther dwelte whilom in a wode a man,"
       },
       {
-        "kind": null,
-        "ok": false,
-        "reasons": [
-          "9 syllables; pentameter needs 10 or feminine 11"
-        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
         "ref": "MR.10",
         "stress": {
           "aligned": true,
-          "allowance": "broken_backed",
+          "allowance": "iambic",
           "conflicts": [],
-          "detail": "broken backed",
+          "detail": "iambic",
           "feminine": false,
           "ok": true,
-          "pattern": "./x......",
-          "syllables": 9
+          "pattern": "./x.......",
+          "syllables": 10
         },
-        "syllables": 9,
-        "text": "A yeman bold, that wode-craft wel can;"
+        "syllables": 10,
+        "text": "A yeman bold, that of wode-craft wel can;"
       },
       {
         "kind": "masculine",
@@ -3995,21 +3990,21 @@
     "stress": {
       "aligned": 220,
       "allowances": {
-        "broken_backed": 1,
+        "broken_backed": 0,
         "headless": 0,
-        "iambic": 198,
+        "iambic": 200,
         "initial_inversion": 20
       },
-      "feminine": 107,
-      "fit": 219,
-      "fit_rate": 0.9955,
+      "feminine": 108,
+      "fit": 220,
+      "fit_rate": 1.0,
       "lines": 220,
       "unaligned": 0
     },
     "summary": {
-      "failed": 1,
-      "pass_rate": 0.9955,
-      "passed": 219,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 220,
       "total": 220
     },
     "teller": "Yeoman (Knight's servant)"
@@ -4063,7 +4058,7 @@
         "id": "metre",
         "measured": {
           "lines": 220,
-          "passed": 219,
+          "passed": 220,
           "per_line": [
             {
               "kind": "feminine",
@@ -4087,11 +4082,11 @@
               "syllables": 11
             },
             {
-              "kind": "masculine",
+              "kind": "feminine",
               "ok": true,
               "reasons": [],
               "ref": "MR.4",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "kind": "feminine",
@@ -4129,13 +4124,11 @@
               "syllables": 10
             },
             {
-              "kind": null,
-              "ok": false,
-              "reasons": [
-                "9 syllables; pentameter needs 10 or feminine 11"
-              ],
+              "kind": "masculine",
+              "ok": true,
+              "reasons": [],
               "ref": "MR.10",
-              "syllables": 9
+              "syllables": 10
             },
             {
               "kind": "masculine",
@@ -5609,7 +5602,7 @@
             }
           ]
         },
-        "score": 0.9955,
+        "score": 1.0,
         "score_definition": "share of lines the validator accepts (10 syllables, or 11 with a feminine end)",
         "title": "Metre (final -e scansion validator)"
       },
@@ -5621,7 +5614,7 @@
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 833,
+          "consistent_tokens": 834,
           "contrary_tokens": [],
           "no_corpus_evidence": [],
           "sounded_e_per_line": 0.8864,
@@ -7975,8 +7968,8 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 1892,
-          "tokens": 1892,
+          "attested_tokens": 1894,
+          "tokens": 1894,
           "types": 517,
           "unattested_types": []
         },
@@ -8009,11 +8002,10 @@
         "measured": {
           "syllables": {
             "10": 0.5091,
-            "11": 0.4864,
-            "9": 0.0045
+            "11": 0.4909
           },
           "total_variation_distance": 0.166,
-          "words_per_line_mean": 8.6
+          "words_per_line_mean": 8.6091
         },
         "score": 0.834,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
@@ -8039,14 +8031,14 @@
         "measured": {
           "aligned": 220,
           "allowances": {
-            "broken_backed": 1,
+            "broken_backed": 0,
             "headless": 0,
-            "iambic": 198,
+            "iambic": 200,
             "initial_inversion": 20
           },
-          "feminine": 107,
-          "fit": 219,
-          "fit_rate": 0.9955,
+          "feminine": 108,
+          "fit": 220,
+          "fit_rate": 1.0,
           "lines": 220,
           "per_line": [
             {
@@ -8084,17 +8076,14 @@
             },
             {
               "aligned": true,
-              "allowance": null,
-              "conflicts": [
-                "stressed syllable of 'wene' at off-beat position 9",
-                "unstressed syllable of 'wene' at beat position 10"
-              ],
-              "detail": "stressed syllable of 'wene' at off-beat position 9; unstressed syllable of 'wene' at beat position 10",
-              "feminine": false,
-              "ok": false,
-              "pattern": "......../x",
+              "allowance": "iambic",
+              "conflicts": [],
+              "detail": "iambic with a feminine ending",
+              "feminine": true,
+              "ok": true,
+              "pattern": "........./x",
               "ref": "MR.4",
-              "syllables": 10
+              "syllables": 11
             },
             {
               "aligned": true,
@@ -8153,14 +8142,14 @@
             },
             {
               "aligned": true,
-              "allowance": "broken_backed",
+              "allowance": "iambic",
               "conflicts": [],
-              "detail": "broken backed",
+              "detail": "iambic",
               "feminine": false,
               "ok": true,
-              "pattern": "./x......",
+              "pattern": "./x.......",
               "ref": "MR.10",
-              "syllables": 9
+              "syllables": 10
             },
             {
               "aligned": true,
@@ -10475,14 +10464,14 @@
           ],
           "unaligned": 0
         },
-        "score": 0.9955,
+        "score": 1.0,
         "score_definition": "share of pentameter lines of 9 to 11 syllables whose word stress fits the iambic line, an initial inversion, a headless or broken-backed line, or a feminine ending",
         "title": "Stress (alternating pattern against word stress)"
       }
     ],
     "passage": {
       "lines": 220,
-      "sha256": "325405d2cc3aa5d558f9548fc9ce98a17e96265703eb367e50f966267a816bdf"
+      "sha256": "a42df063e6c095b243a9da76ede5c614dd15afb50f3d712c6d998dcb4e8ca6a2"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []
