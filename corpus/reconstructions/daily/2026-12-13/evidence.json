@@ -1,0 +1,954 @@
+{
+  "composition_sha256": "23e5c7358438505f414f2d6f68f2a3162e831158639d631bd437b00cfbdc469c",
+  "corpus": {
+    "file": "chaucer_gp_skeat.txt",
+    "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
+  },
+  "counting": "portraits",
+  "date": "2026-12-13",
+  "evidence": {
+    "analogue_choice": "The Cook's Tale breaks off after 58 lines (catalogue genre: fabliau), so Dame Sirith, a short fabliau, is one model; the Tale of Gamelyn is the other, because it is copied after the Cook's Tale in some manuscripts (which ones was not checked; see the analogue's record).",
+    "analogue_for_slot": "gamelyn",
+    "analogues": [
+      {
+        "author": "anonymous",
+        "date": "thirteenth century",
+        "edition": "Thomas Wright (ed.), Anecdota Literaria: A Collection of Short Poems in English, Latin, and French, Illustrative of the Literature and History of England in the Thirteenth Century, London, 1844.",
+        "id": "dame-sirith",
+        "locator": "the whole poem",
+        "public_domain": "Thirteenth-century text in an edition published in 1844.",
+        "source_id": "analogue:dame-sirith",
+        "summary": "A clerk, Wilekin, woos a merchant's wife while her husband is away and is refused; he pays the old woman Dame Sirith, who feeds pepper and mustard to her little dog so that its eyes run, and tells the wife that the dog is her daughter, turned into a bitch for refusing a clerk. The frightened wife yields to the clerk.",
+        "title": "Dame Sirith (Dame Siriz)",
+        "uncertain": [
+          "Edition details (title, series, place and date) were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+          "That Wright prints the poem in this volume, from Oxford, Bodleian Library, MS Digby 86, is recorded from the compiler's knowledge and was not checked."
+        ]
+      },
+      {
+        "author": "anonymous",
+        "date": "c. 1350",
+        "edition": "W. W. Skeat (ed.), The Tale of Gamelyn, Oxford: Clarendon Press, 1884.",
+        "id": "gamelyn",
+        "locator": "whole poem",
+        "public_domain": "Fourteenth-century text in an edition published in 1884.",
+        "source_id": "analogue:gamelyn",
+        "summary": "The youngest son of a knight is cheated of his inheritance by his eldest brother; he wins a wrestling match, is helped by Adam the spencer, becomes king of the outlaws in the forest, and returns to see his brother and the false sheriff hanged.",
+        "title": "The Tale of Gamelyn",
+        "uncertain": [
+          "Edition details were recorded from the compiler's knowledge and were not checked against a copy of the printed volume.",
+          "Some manuscripts of the Canterbury Tales place it after the Cook's Tale; which ones was not checked here."
+        ]
+      }
+    ],
+    "link_parts": [
+      {
+        "first_line": {
+          "ref": "CkP.4325",
+          "text": "The Cook of London, whyl the Reve spak,"
+        },
+        "lines": 40,
+        "part": "CkP",
+        "source": "chaucer_ck_skeat:CkP.4325-CkP.4364",
+        "text": "chaucer_ck_skeat"
+      }
+    ],
+    "links": "The links are read from the committed corpus: every part of the text(s) holding cook other than the tale itself, each cited by its range.",
+    "links_scope": "Computed from the committed corpus text of each surviving tale: its parts other than the tale itself (prologues, links, envoys), each by range.",
+    "mentions_outside_portrait": [
+      {
+        "ref": "GP.351",
+        "text": "Wo was his cook, but-if his sauce were"
+      }
+    ],
+    "model_verse_form": "heroic_couplet",
+    "portrait": {
+      "lines": [
+        {
+          "ref": "GP.379",
+          "text": "A COOK they hadde with hem for the nones,"
+        },
+        {
+          "ref": "GP.380",
+          "text": "To boille the chiknes with the mary-bones,"
+        },
+        {
+          "ref": "GP.381",
+          "text": "And poudre-marchant tart, and galingale."
+        },
+        {
+          "ref": "GP.382",
+          "text": "Wel coude he knowe a draughte of London ale."
+        },
+        {
+          "ref": "GP.383",
+          "text": "He coude roste, and sethe, and broille, and frye,"
+        },
+        {
+          "ref": "GP.384",
+          "text": "Maken mortreux, and wel bake a pye."
+        },
+        {
+          "ref": "GP.385",
+          "text": "But greet harm was it, as it thoughte me,"
+        },
+        {
+          "ref": "GP.386",
+          "text": "That on his shine a mormal hadde he;"
+        },
+        {
+          "ref": "GP.387",
+          "text": "For blankmanger, that made he with the beste."
+        }
+      ],
+      "source": "chaucer-gp-skeat:GP.379-GP.387"
+    },
+    "sources_analogues": [
+      {
+        "entries": [
+          {
+            "author": "Dan Michel of Northgate",
+            "citations": [
+              {
+                "locator": "note to A 4406",
+                "source_id": "skeat-1900-vol5"
+              },
+              {
+                "locator": "An Account of the Sources of the Canterbury Tales, § 77 (the author), and Notes to the Legend of Good Women, Prologue, note to l. 69 (the date)",
+                "source_id": "skeat-1900-vol3"
+              }
+            ],
+            "date": "1340",
+            "id": "ayenbite-rotten-apple",
+            "language": "Middle English (Kentish)",
+            "part": "tale",
+            "relationship": "analogue",
+            "uncertain": [],
+            "work": "Ayenbite of Inwyt (the rotten apple that rots the sound ones)"
+          }
+        ],
+        "notes": [
+          "The tale breaks off after 58 lines and no source or analogue is known for its story; the one entry below bears only on the master's proverb of the rotten apple (CkT.4406-4407).",
+          "Several manuscripts follow the fragment with the Tale of Gamelyn, a Middle English romance not by Chaucer; it is not a source of the Cook's Tale and is not listed as one."
+        ],
+        "title": "The Cook's Tale",
+        "work": "cook"
+      }
+    ],
+    "surviving_tales": [
+      {
+        "first_line": {
+          "ref": "CkT.4365",
+          "text": "A prentis whylom dwelled in our citee,"
+        },
+        "last_line": {
+          "ref": "CkT.4422",
+          "text": "A shoppe, and swyved for hir sustenance."
+        },
+        "lines": 58,
+        "source": "chaucer_ck_skeat:CkT.4365-CkT.4422",
+        "title": "The Cook's Tale",
+        "verse_form": "heroic_couplet",
+        "work": "cook"
+      }
+    ],
+    "teller": {
+      "gp_order": 20,
+      "key": "cook",
+      "name": "Cook"
+    },
+    "traits": [
+      {
+        "line": "He coude roste, and sethe, and broille, and frye,",
+        "quote": "roste",
+        "ref": "GP.383",
+        "renderings": [
+          "a cook that koude roste",
+          "a cook of London"
+        ]
+      },
+      {
+        "line": "Wel coude he knowe a draughte of London ale.",
+        "quote": "London ale",
+        "ref": "GP.382",
+        "renderings": [
+          "of London",
+          "a cook of London"
+        ]
+      }
+    ],
+    "verse_form": "heroic_couplet",
+    "verse_form_reason": "the verse form of The Cook's Tale, which the composer follows"
+  },
+  "generator": "template composer chaucer.compose/1",
+  "label": "machine reconstruction",
+  "lines": [
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "Cook",
+        "trait": "a cook of London"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.1",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "Oure"
+          },
+          {
+            "status": "pronounced",
+            "word": "Hoste"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "speke"
+          },
+          {
+            "status": "line_end",
+            "word": "seye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.382",
+        "chaucer_ck_skeat:CkT.4365-CkT.4422"
+      ],
+      "template": "prologue-told-4",
+      "text": "Oure Hoste bad this Cook speke and seye,"
+    },
+    {
+      "beat": 1,
+      "fillers": {
+        "teller": "Cook",
+        "trait": "a cook of London"
+      },
+      "function": "prologue",
+      "label": "machine reconstruction",
+      "ref": "MR.2",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "weye"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.382",
+        "chaucer_ck_skeat:CkT.4365-CkT.4422"
+      ],
+      "template": "prologue-told-4",
+      "text": "That was a cook of London, by the weye:"
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a yong squyer",
+        "place": "in a toun"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.3",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "dwelte"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "opening-1",
+      "text": "In a toun dwelte a yong squyer in lond,"
+    },
+    {
+      "beat": 2,
+      "fillers": {
+        "hero": "a yong squyer",
+        "place": "in a toun"
+      },
+      "function": "opening",
+      "label": "machine reconstruction",
+      "ref": "MR.4",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "hadde"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "opening-1",
+      "text": "That hadde but litel good in his hond."
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "trouble": "greet wrong"
+      },
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.5",
+      "scansion": {
+        "final_e": [],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "trouble-2",
+      "text": "Allas! greet wrong on him fil so also,"
+    },
+    {
+      "beat": 3,
+      "fillers": {
+        "trouble": "greet wrong"
+      },
+      "function": "trouble",
+      "label": "machine reconstruction",
+      "ref": "MR.6",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "lafte"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "trouble-2",
+      "text": "That of his good ther lafte him nat namo."
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "foe": "his eldere brother"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.7",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "eldere"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "foe-3",
+      "text": "But his eldere brother, a fel man,"
+    },
+    {
+      "beat": 4,
+      "fillers": {
+        "foe": "his eldere brother"
+      },
+      "function": "foe",
+      "label": "machine reconstruction",
+      "ref": "MR.8",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "waite"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "foe-3",
+      "text": "Gan for to waite him harm, whan he bigan."
+    },
+    {
+      "beat": 5,
+      "fillers": {},
+      "function": "test",
+      "label": "machine reconstruction",
+      "ref": "MR.9",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "moste"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "test-1",
+      "text": "Thus was he preved, as it moste be,"
+    },
+    {
+      "beat": 5,
+      "fillers": {},
+      "function": "test",
+      "label": "machine reconstruction",
+      "ref": "MR.10",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "kepte"
+          },
+          {
+            "status": "pronounced",
+            "word": "trewe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "test-1",
+      "text": "And alwey he kepte his trewe degree."
+    },
+    {
+      "beat": 6,
+      "fillers": {
+        "helper": "Adam the spencer"
+      },
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.11",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "grace"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "helper-2",
+      "text": "By grace of God Adam the spencer was,"
+    },
+    {
+      "beat": 6,
+      "fillers": {
+        "helper": "Adam the spencer"
+      },
+      "function": "helper",
+      "label": "machine reconstruction",
+      "ref": "MR.12",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "sorwe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "helper-2",
+      "text": "That saugh his sorwe and rewed on his cas."
+    },
+    {
+      "beat": 7,
+      "fillers": {},
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.13",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "line_end",
+            "word": "untrewe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "speech-3",
+      "text": "\"If thou be sad,\" quod he, \"ne untrewe,"
+    },
+    {
+      "beat": 7,
+      "fillers": {},
+      "function": "speech",
+      "label": "machine reconstruction",
+      "ref": "MR.14",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "sorwe"
+          },
+          {
+            "status": "pronounced",
+            "word": "come"
+          },
+          {
+            "status": "pronounced",
+            "word": "blisse"
+          },
+          {
+            "status": "line_end",
+            "word": "newe"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "speech-3",
+      "text": "After thy sorwe come blisse newe.\""
+    },
+    {
+      "beat": 8,
+      "fillers": {
+        "foe": "his brother"
+      },
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.15",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "atte"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "laste"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "grace"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "turn-1",
+      "text": "But atte laste, as God of grace it were,"
+    },
+    {
+      "beat": 8,
+      "fillers": {
+        "foe": "his brother"
+      },
+      "function": "turn",
+      "label": "machine reconstruction",
+      "ref": "MR.16",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "fledde"
+          },
+          {
+            "status": "line_end",
+            "word": "gere"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "turn-1",
+      "text": "His brother fledde awey with his gere."
+    },
+    {
+      "beat": 9,
+      "fillers": {
+        "reward": "his heritage"
+      },
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.17",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_h",
+            "word": "hadde"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "heritage"
+          },
+          {
+            "status": "line_end",
+            "word": "ende"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "reward-2",
+      "text": "Thus hadde he his heritage at the ende,"
+    },
+    {
+      "beat": 9,
+      "fillers": {
+        "reward": "his heritage"
+      },
+      "function": "reward",
+      "label": "machine reconstruction",
+      "ref": "MR.18",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "alle"
+          },
+          {
+            "status": "pronounced",
+            "word": "trewe"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "have"
+          },
+          {
+            "status": "line_end",
+            "word": "wende"
+          }
+        ],
+        "kind": "feminine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 11
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "reward-2",
+      "text": "As alle trewe men shal have, I wende."
+    },
+    {
+      "beat": 10,
+      "fillers": {
+        "virtue": "bold"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.19",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "sentence"
+          },
+          {
+            "status": "line_end",
+            "word": "sene"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "moral-3",
+      "text": "Lo, this is the sentence, as is sene:"
+    },
+    {
+      "beat": 10,
+      "fillers": {
+        "virtue": "bold"
+      },
+      "function": "moral",
+      "label": "machine reconstruction",
+      "ref": "MR.20",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "kepe"
+          },
+          {
+            "status": "pronounced",
+            "word": "herte"
+          },
+          {
+            "status": "line_end",
+            "word": "clene"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "analogue:gamelyn"
+      ],
+      "template": "moral-3",
+      "text": "Be bold, and kepe thyn herte clene."
+    },
+    {
+      "beat": 11,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.21",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "pronounced",
+            "word": "heere"
+          },
+          {
+            "status": "elided_vowel",
+            "word": "tale"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.379-GP.387"
+      ],
+      "template": "close-1",
+      "text": "And thus endeth heere now my tale aright;"
+    },
+    {
+      "beat": 11,
+      "fillers": {},
+      "function": "close",
+      "label": "machine reconstruction",
+      "ref": "MR.22",
+      "scansion": {
+        "final_e": [
+          {
+            "status": "elided_vowel",
+            "word": "kepe"
+          },
+          {
+            "status": "pronounced",
+            "word": "alle"
+          },
+          {
+            "status": "pronounced",
+            "word": "bothe"
+          }
+        ],
+        "kind": "masculine",
+        "ok": true,
+        "reasons": [],
+        "syllables": 10
+      },
+      "sources": [
+        "chaucer-gp-skeat:GP.379-GP.387"
+      ],
+      "template": "close-1",
+      "text": "God kepe us alle, bothe day and night."
+    }
+  ],
+  "notice": "Machine reconstruction for study. It is not by Geoffrey Chaucer and it is not the project owner's writing. Every claim it makes about the poem must cite the sources listed in its header.",
+  "order": "ellesmere",
+  "plan_id": "four-tales",
+  "schema": "chaucer.daily-reconstruction/1",
+  "selection": {
+    "cycle": 1,
+    "cycle_length": 101,
+    "date": "2026-12-13",
+    "day": 13,
+    "full_schedule": {
+      "cycle": 1,
+      "served_by_composer": true,
+      "slot_id": "cook.outbound-2",
+      "slot_number": 13,
+      "slots": 101,
+      "teller": "cook"
+    },
+    "pilgrim": "cook",
+    "position_in_cycle": 13,
+    "rule": "Day n of the schedule (counted from start_date) takes the missing slot (n - 1) mod count among the missing slots the composer serves, in schedule order.",
+    "slot_id": "cook.outbound-2",
+    "start_date": "2026-12-01"
+  },
+  "tale_plan": {
+    "analogue": "gamelyn",
+    "beats": [
+      {
+        "function": "prologue",
+        "gloss": "The Cook is introduced from the portrait (GP.382) as a teller who has already told The Cook's Tale (chaucer_ck_skeat:CkT.4365-CkT.4422).",
+        "n": 1,
+        "sources": [
+          "chaucer-gp-skeat:GP.382",
+          "chaucer_ck_skeat:CkT.4365-CkT.4422"
+        ],
+        "trait": "GP.382"
+      },
+      {
+        "function": "opening",
+        "gloss": "A knight's youngest son.",
+        "n": 2,
+        "sources": [
+          "analogue:gamelyn"
+        ]
+      },
+      {
+        "function": "trouble",
+        "gloss": "His eldest brother cheats him of his inheritance.",
+        "n": 3,
+        "sources": [
+          "analogue:gamelyn"
+        ]
+      },
+      {
+        "function": "foe",
+        "gloss": "The brother plots against him.",
+        "n": 4,
+        "sources": [
+          "analogue:gamelyn"
+        ]
+      },
+      {
+        "function": "test",
+        "gloss": "He wins a wrestling match.",
+        "n": 5,
+        "sources": [
+          "analogue:gamelyn"
+        ]
+      },
+      {
+        "function": "helper",
+        "gloss": "Adam the spencer helps him escape.",
+        "n": 6,
+        "sources": [
+          "analogue:gamelyn"
+        ]
+      },
+      {
+        "function": "speech",
+        "gloss": "Adam counsels him to go to the forest.",
+        "n": 7,
+        "sources": [
+          "analogue:gamelyn"
+        ]
+      },
+      {
+        "function": "turn",
+        "gloss": "He returns from the outlaws and the brother is judged.",
+        "n": 8,
+        "sources": [
+          "analogue:gamelyn"
+        ]
+      },
+      {
+        "function": "reward",
+        "gloss": "He regains his land.",
+        "n": 9,
+        "sources": [
+          "analogue:gamelyn"
+        ]
+      },
+      {
+        "function": "moral",
+        "gloss": "Wrong done by guile is repaid.",
+        "n": 10,
+        "sources": [
+          "analogue:gamelyn"
+        ]
+      },
+      {
+        "function": "close",
+        "gloss": "The teller ends and hands on to the next tale.",
+        "n": 11,
+        "sources": [
+          "chaucer-gp-skeat:GP.379-GP.387"
+        ]
+      }
+    ],
+    "genre": "outlaw romance",
+    "model_verse_form": "heroic_couplet",
+    "verse_form": "heroic_couplet",
+    "verse_form_reason": "the verse form of The Cook's Tale, which the composer follows"
+  }
+}
