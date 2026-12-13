@@ -1405,7 +1405,7 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,919 aligned, 9,939 fit (0.6662: 9,202
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,921 aligned, 9,941 fit (0.6662: 9,204
 iambic, 638 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 543 of 759
 (0.7154). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on

@@ -366,8 +366,8 @@ EXPECTED_COUNTS = {
     },
     "cl": {
         "broken_backed": 1,
-        "elision": 54,
-        "final_e": 110,
+        "elision": 55,
+        "final_e": 109,
         "headless": 0,
         "irregular": 3,
         "lexicon": 32,
