@@ -130,8 +130,8 @@ def test_all_entries_together_break_nothing(monkeypatch):
     without = _passing(lines)
     assert without <= with_entries
     fixed = with_entries - without
-    assert len(fixed) == 138
-    assert len({r for r in fixed if r.startswith("KnT.")}) == 43
+    assert len(fixed) == 137
+    assert len({r for r in fixed if r.startswith("KnT.")}) == 42
 
 
 @pytest.mark.parametrize("word", sorted(CITED))

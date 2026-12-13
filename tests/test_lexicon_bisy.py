@@ -17,9 +17,7 @@ def _lines():
     out = []
     for path in sorted((ROOT / "corpus").glob("chaucer_*_skeat.txt")):
         out += [ln for ln in parse_corpus(path.read_bytes(), path.stem) if ln.form != "prose"]
-    return [
-        ln for ln in out if "bisy" in {normalize(raw) for raw in WORD_RE.findall(ln.text)}
-    ]
+    return [ln for ln in out if "bisy" in {normalize(raw) for raw in WORD_RE.findall(ln.text)}]
 
 
 LINES = _lines()
