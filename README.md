@@ -1095,6 +1095,12 @@ line, so no rhyme loses its reading. The General Prologue rises from 694 to 698 
 lines. The entries rest on the printed lines alone: Skeat's notes were not checked for these
 forms (`tests/test_lexicon_gp_pass3.py`).
 
+The fourth General Prologue pass (#256) entered *bisy*: two syllables before a consonant, one
+before a vowel or weak h, as Skeat (*Works*, vol. VI, General Introduction, pp. lxiii-lxiv) says of
+the light syllables, -y among them. It mends GP.321, CYT.1442, MerE.2422 and MerT.1560, breaks no
+passing line and never stands at the end of a verse line. The General Prologue rises from 698 to
+699 of 860 passing lines (`tests/test_lexicon_bisy.py`).
+
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
 none lost). Each candidate was tried against every verse line of all 27 committed texts (the 25
@@ -1399,7 +1405,7 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,919 aligned, 9,939 fit (0.6662: 9,202
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,921 aligned, 9,941 fit (0.6662: 9,204
 iambic, 638 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 543 of 759
 (0.7154). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
@@ -2355,6 +2361,9 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-13 the *bisy* lexicon entry (#256) was added; `chaucer regenerate` rewrote the
+artefacts, the pinned counts were updated, and the gate was run (see the pull request).
 
 On 2026-12-13 the 2026-12-11 daily folder was regenerated. It was merged (#250) after the General
 Prologue lexicon passes (#252, #253) with the older corpus baselines, so
