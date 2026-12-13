@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 162,
-    "passed": 510,
+    "failed": 160,
+    "passed": 512,
     "total": 672
   },
   "candidates": [
@@ -442,17 +442,6 @@
       "word": "wiste"
     },
     {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "SqT.413"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "wode"
-    },
-    {
       "broken": 1,
       "fixed": 2,
       "fixed_refs": [
@@ -485,9 +474,20 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "aboute"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SqT.540"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "above"
     }
   ],
-  "candidates_considered": 389,
+  "candidates_considered": 385,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sq_skeat.txt"

@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 45,
+      "count": 46,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -48,6 +48,7 @@
         "SumT.2091",
         "SumT.2100",
         "SumT.2163",
+        "SumT.2173",
         "SumT.2188",
         "SumT.2196",
         "SumT.2205",
@@ -59,7 +60,7 @@
       ]
     },
     "final_e": {
-      "count": 88,
+      "count": 87,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -135,7 +136,6 @@
         "SumT.2159",
         "SumT.2168",
         "SumT.2170",
-        "SumT.2173",
         "SumT.2176",
         "SumT.2180",
         "SumT.2185",
@@ -7128,24 +7128,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "leave the final -e of 'wode' unsounded",
           "syncopate an unstressed syllable of 'loken'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'wode' unsounded",
-            "kind": "unsound_final_e",
-            "word": "wode",
-            "word_index": 4
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -7159,10 +7148,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "SumT.2173",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ye loken as the wode were ful of thevis,"
     },
     {

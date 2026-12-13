@@ -7,13 +7,11 @@
       "refs": []
     },
     "elision": {
-      "count": 59,
+      "count": 57,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
         "GP.61",
-        "GP.107",
-        "GP.110",
         "GP.130",
         "GP.136",
         "GP.166",
@@ -73,7 +71,7 @@
       ]
     },
     "final_e": {
-      "count": 68,
+      "count": 67,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -99,7 +97,6 @@
         "GP.354",
         "GP.380",
         "GP.386",
-        "GP.401",
         "GP.407",
         "GP.428",
         "GP.438",
@@ -205,12 +202,11 @@
       ]
     },
     "variant": {
-      "count": 3,
+      "count": 2,
       "description": "a likely scribal or editorial variant",
       "recognised": false,
       "refs": [
         "GP.84",
-        "GP.252c",
         "GP.340"
       ]
     }
@@ -1356,31 +1352,11 @@
       "text": "(Wel coude he dresse his takel yemanly:"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'arwes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'arwes'",
-            "kind": "syncope",
-            "word": "arwes",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.107",
-      "syllables": 12,
+      "syllables": 11,
       "text": "His arwes drouped noght with fetheres lowe),"
     },
     {
@@ -1400,33 +1376,11 @@
       "text": "A not-heed hadde he, with a broun visage."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "the",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.110",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of wode-craft wel coude he al the usage."
     },
     {
@@ -3160,24 +3114,11 @@
       "text": "[And yaf a certeyn ferme for the graunt;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "variant",
-        "evidence": [
-          "Skeat prints part of the line in square brackets (editorial)"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.252c",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Noon of his bretheren cam ther in his haunt;]"
     },
     {
@@ -4942,33 +4883,11 @@
       "text": "By water he sente hem hoom to every lond."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'rekene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'rekene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "rekene",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.401",
-      "syllables": 12,
+      "syllables": 11,
       "text": "But of his craft to rekene wel his tydes,"
     },
     {
@@ -10687,13 +10606,13 @@
   ],
   "parts": [
     {
-      "failed": 166,
+      "failed": 162,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.807,
-      "passed": 694,
+      "pass_rate": 0.8116,
+      "passed": 698,
       "total": 860
     }
   ],
@@ -10703,13 +10622,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 166,
-    "failed_excluding_recognised": 164,
-    "pass_rate": 0.807,
-    "passed": 694,
+    "failed": 162,
+    "failed_excluding_recognised": 160,
+    "pass_rate": 0.8116,
+    "passed": 698,
     "recognised": 2,
     "total": 860,
-    "valid": 696,
-    "valid_rate": 0.8093
+    "valid": 700,
+    "valid_rate": 0.814
   }
 }

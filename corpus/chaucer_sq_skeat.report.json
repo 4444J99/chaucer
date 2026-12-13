@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 56,
+      "count": 55,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -65,12 +65,11 @@
         "SqT.659",
         "SqT.662",
         "SqT.664",
-        "SqT.666",
-        "SqT.668"
+        "SqT.666"
       ]
     },
     "final_e": {
-      "count": 75,
+      "count": 74,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -114,7 +113,6 @@
         "SqT.370",
         "SqT.378",
         "SqT.382",
-        "SqT.413",
         "SqT.429",
         "SqT.435",
         "SqT.444",
@@ -5712,33 +5710,11 @@
       "text": "That with a pitous voys so gan to crye"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'wode' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'wode' unsounded",
-            "kind": "unsound_final_e",
-            "word": "wode",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.413",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That all the wode resouned of hir cry."
     },
     {
@@ -9042,31 +9018,11 @@
       "text": "And after wol I speke of Cambalo,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'listes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'listes'",
-            "kind": "syncope",
-            "word": "listes",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SqT.668",
-      "syllables": 11,
+      "syllables": 10,
       "text": "That faught in listes with the bretheren two"
     },
     {
@@ -9114,13 +9070,13 @@
       "total": 8
     },
     {
-      "failed": 158,
+      "failed": 156,
       "first": "SqT.9",
       "form": "heroic_couplet",
       "last": "SqT.672",
       "part": "SqT",
-      "pass_rate": 0.762,
-      "passed": 506,
+      "pass_rate": 0.7651,
+      "passed": 508,
       "total": 664
     }
   ],
@@ -9130,13 +9086,13 @@
     "sha256": "6f7784eae3af018006f784c5ff47301d43289929215ad9ddf00028742fddb550"
   },
   "summary": {
-    "failed": 162,
-    "failed_excluding_recognised": 162,
-    "pass_rate": 0.7589,
-    "passed": 510,
+    "failed": 160,
+    "failed_excluding_recognised": 160,
+    "pass_rate": 0.7619,
+    "passed": 512,
     "recognised": 0,
     "total": 672,
-    "valid": 510,
-    "valid_rate": 0.7589
+    "valid": 512,
+    "valid_rate": 0.7619
   }
 }

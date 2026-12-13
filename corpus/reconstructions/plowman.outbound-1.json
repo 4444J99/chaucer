@@ -915,7 +915,7 @@
             ]
           },
           "corpus_baseline": {
-            "pass_rate": 0.807
+            "pass_rate": 0.8116
           },
           "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
           "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one."
@@ -963,7 +963,7 @@
             ]
           },
           "corpus_baseline": {
-            "sounded_e_per_line": 0.8407
+            "sounded_e_per_line": 0.8395
           },
           "can_show": "How the validator treats each final -e (sounded, elided before a vowel, elided before weak h, kept at line end), how often a sounded or line-final -e occurs per line against the corpus rate, and which words are spelt with an -e the corpus never gives them, or without one the corpus always gives them.",
           "cannot_show": "It does not check the grammar of -e (weak and plural adjectives, the dative, infinitives, the preterite of weak verbs): it compares spellings, not functions, and Skeat's spelling largely follows one manuscript (Ellesmere). A word that takes -e in one grammatical position and not in another is accepted with either spelling if the corpus has both. Words absent from the corpus give no evidence."
@@ -1284,22 +1284,22 @@
         {
           "id": "line_length",
           "title": "Line-length distribution",
-          "score": 0.8721,
+          "score": 0.8756,
           "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
           "measured": {
             "syllables": {
               "10": 0.5,
               "11": 0.5
             },
-            "total_variation_distance": 0.1279,
+            "total_variation_distance": 0.1244,
             "words_per_line_mean": 8.85
           },
           "corpus_baseline": {
             "syllables": {
               "9": 0.007,
-              "10": 0.3756,
-              "11": 0.4965,
-              "12": 0.1105,
+              "10": 0.3767,
+              "11": 0.4988,
+              "12": 0.107,
               "13": 0.0105
             },
             "words_per_line_mean": 7.8698,
@@ -1551,12 +1551,12 @@
           },
           "corpus_baseline": {
             "lines": 860,
-            "aligned": 756,
-            "fit": 539,
-            "fit_rate": 0.713,
-            "feminine": 314,
+            "aligned": 759,
+            "fit": 543,
+            "fit_rate": 0.7154,
+            "feminine": 317,
             "allowances": {
-              "iambic": 516,
+              "iambic": 520,
               "initial_inversion": 19,
               "headless": 3,
               "broken_backed": 1

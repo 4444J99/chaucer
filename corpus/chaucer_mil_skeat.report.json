@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 33,
+      "count": 32,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -16,7 +16,6 @@
         "MilP.3147",
         "MilP.3156",
         "MilP.3177",
-        "MilT.3198",
         "MilT.3204",
         "MilT.3212",
         "MilT.3213",
@@ -1280,31 +1279,11 @@
       "text": "Or if men axed him what sholde bifalle"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'rekene'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'rekene'",
-            "kind": "syncope",
-            "word": "rekene",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3198",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of every thing, I may nat rekene hem alle."
     },
     {
@@ -9351,13 +9330,13 @@
       "total": 78
     },
     {
-      "failed": 133,
+      "failed": 132,
       "first": "MilT.3187",
       "form": "heroic_couplet",
       "last": "MilT.3854",
       "part": "MilT",
-      "pass_rate": 0.8009,
-      "passed": 535,
+      "pass_rate": 0.8024,
+      "passed": 536,
       "total": 668
     }
   ],
@@ -9367,13 +9346,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 148,
-    "failed_excluding_recognised": 148,
-    "pass_rate": 0.8016,
-    "passed": 598,
+    "failed": 147,
+    "failed_excluding_recognised": 147,
+    "pass_rate": 0.8029,
+    "passed": 599,
     "recognised": 0,
     "total": 746,
-    "valid": 598,
-    "valid_rate": 0.8016
+    "valid": 599,
+    "valid_rate": 0.8029
   }
 }

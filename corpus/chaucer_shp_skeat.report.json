@@ -37,7 +37,7 @@
       ]
     },
     "final_e": {
-      "count": 41,
+      "count": 39,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -45,7 +45,6 @@
         "ShipT.1220",
         "ShipT.1232",
         "ShipT.1249",
-        "ShipT.1268",
         "ShipT.1276",
         "ShipT.1291",
         "ShipT.1299",
@@ -58,7 +57,6 @@
         "ShipT.1390",
         "ShipT.1398",
         "ShipT.1405",
-        "ShipT.1406",
         "ShipT.1410",
         "ShipT.1427",
         "ShipT.1454",
@@ -1029,33 +1027,11 @@
       "text": "And up in-to his countour-hous goth he"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'rekene' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'rekene' unsounded",
-            "kind": "unsound_final_e",
-            "word": "rekene",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1268",
-      "syllables": 11,
+      "syllables": 10,
       "text": "To rekene with him-self, as wel may be,"
     },
     {
@@ -2731,33 +2707,11 @@
       "text": "Quod she, 'what, sire, how longe wol ye faste?"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'longe' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'longe' unsounded",
-            "kind": "unsound_final_e",
-            "word": "longe",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1406",
-      "syllables": 12,
+      "syllables": 11,
       "text": "How longe tyme wol ye rekene and caste"
     },
     {
@@ -5727,13 +5681,13 @@
   ],
   "parts": [
     {
-      "failed": 94,
+      "failed": 92,
       "first": "ShipT.1191",
       "form": "heroic_couplet",
       "last": "ShipT.1624",
       "part": "ShipT",
-      "pass_rate": 0.7834,
-      "passed": 340,
+      "pass_rate": 0.788,
+      "passed": 342,
       "total": 434
     }
   ],
@@ -5743,13 +5697,13 @@
     "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
   },
   "summary": {
-    "failed": 94,
-    "failed_excluding_recognised": 94,
-    "pass_rate": 0.7834,
-    "passed": 340,
+    "failed": 92,
+    "failed_excluding_recognised": 92,
+    "pass_rate": 0.788,
+    "passed": 342,
     "recognised": 0,
     "total": 434,
-    "valid": 340,
-    "valid_rate": 0.7834
+    "valid": 342,
+    "valid_rate": 0.788
   }
 }
