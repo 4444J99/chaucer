@@ -171,7 +171,7 @@ A metre failure with no final -e at stake is not a pronunciation conflict; the l
 | `e_prose` | a final -e at the end of a prose row, or medial in prose before a consonant | [ə], sounded: the elision rules apply in prose, but no metre tests the count | 0 | minkova1991: final -e outside verse; davis: grammar: final -e |
 | `lexicon_spelling_variant` | Iohn and John, Skeat's two spellings of the same name | [dʒɔːn]: initial I is consonantal J and h is not a separate sound (a model inference: the pages show the spellings and the rhymes, not the initial consonant) (the pinned 1900 volume 4 shows the spellings Iohn and John and the rhymes with anon, gon and on; it does not state the initial consonant, so the consonantal reading is the project's inference (uncertain); the entry is used in every position, not only in the rhymes with anon, gon and on) | 0 | skeat_text: vol. 4, pp. 97, 102 and 117-125: the spellings Iohn and John |
 | `lexicon` | a word with a pronunciation in the project lexicon | the lexicon's IPA (syncope, French stress, homographs, clipped -e) (each entry in middle_english/lexicon.py names its own authority) | 1872 | skeat: Introduction §§ 19-21 and the notes cited at each lexicon entry |
-| `syncope` | a word whose lexicon entry counts fewer syllables than the spelling shows (loved) | the unstressed schwa not counted is not written | 7 | skeat: Introduction § 19: syncope of -ed, -es and medial e; tenbrink: slurring and syncope |
+| `syncope` | a word whose lexicon entry counts fewer syllables than the spelling shows (loved) | the unstressed schwa, or the -i of a slurred -y, not counted is not written | 7 | skeat: Introduction § 19: syncope of -ed, -es and medial e; tenbrink: slurring and syncope |
 
 ## Sources
 

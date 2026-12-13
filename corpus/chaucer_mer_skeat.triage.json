@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 321,
-    "passed": 907,
+    "failed": 319,
+    "passed": 909,
     "total": 1228
   },
   "candidates": [
@@ -94,21 +94,6 @@
       "in_failing_lines": 6,
       "variant": "syncope",
       "word": "ioye"
-    },
-    {
-      "broken": 3,
-      "fixed": 7,
-      "fixed_refs": [
-        "MerE.2422",
-        "MerT.1550",
-        "MerT.1921",
-        "MerT.2204",
-        "MerT.2239"
-      ],
-      "gain": 4,
-      "in_failing_lines": 8,
-      "variant": "syncope",
-      "word": "wommen"
     },
     {
       "broken": 0,
@@ -237,20 +222,6 @@
       "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "bothe"
-    },
-    {
-      "broken": 1,
-      "fixed": 4,
-      "fixed_refs": [
-        "MerT.1549",
-        "MerT.1560",
-        "MerT.1770",
-        "MerT.2041"
-      ],
-      "gain": 3,
-      "in_failing_lines": 6,
-      "variant": "syncope",
-      "word": "aboute"
     },
     {
       "broken": 1,
@@ -480,16 +451,19 @@
       "word": "alle"
     },
     {
-      "broken": 0,
-      "fixed": 2,
+      "broken": 4,
+      "fixed": 6,
       "fixed_refs": [
-        "MerT.1770",
-        "MerT.2041"
+        "MerT.1550",
+        "MerT.1921",
+        "MerT.2204",
+        "MerT.2239",
+        "MerT.2273"
       ],
       "gain": 2,
-      "in_failing_lines": 6,
-      "variant": "no_final_e",
-      "word": "aboute"
+      "in_failing_lines": 7,
+      "variant": "syncope",
+      "word": "wommen"
     },
     {
       "broken": 0,
@@ -543,6 +517,31 @@
       "word": "take"
     },
     {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "MerT.1770",
+        "MerT.2041"
+      ],
+      "gain": 2,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "aboute"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "MerT.1549",
+        "MerT.1770",
+        "MerT.2041"
+      ],
+      "gain": 2,
+      "in_failing_lines": 5,
+      "variant": "syncope",
+      "word": "aboute"
+    },
+    {
       "broken": 1,
       "fixed": 3,
       "fixed_refs": [
@@ -556,7 +555,7 @@
       "word": "coude"
     }
   ],
-  "candidates_considered": 653,
+  "candidates_considered": 651,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_mer_skeat.txt"
