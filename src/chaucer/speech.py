@@ -165,6 +165,7 @@ def spoken_pieces(ipa: str, counted: int, elided: bool = False) -> list[tuple[st
     sylls = ipa.split(".")
     excess = len(sylls) - counted
     silent: set[int] = set()
+    marks: dict[int, str] = {}
     if elided and excess > 0 and sylls[-1].endswith("ə"):
         silent.add(len(sylls) - 1)
         excess -= 1
@@ -173,15 +174,22 @@ def spoken_pieces(ipa: str, counted: int, elided: bool = False) -> list[tuple[st
             break
         if n not in silent and "ə" in sylls[n] and not sylls[n].startswith("ˈ"):
             silent.add(n)
+            marks[n] = "ə"
             excess -= 1
+    if excess > 0 and len(sylls) > 1 and sylls[-1].endswith("i") and not sylls[-1].startswith("ˈ"):
+        # a light -y (``bisy``) slurred before a vowel: the final i is silenced like a schwa
+        silent.add(len(sylls) - 1)
+        marks[len(sylls) - 1] = "i"
+        excess -= 1
     pieces: list[tuple[str, bool]] = []
     for n, syl in enumerate(sylls):
         if n and n not in silent:
             pieces.append((".", False))
         if n in silent:
-            head, _, tail = syl.rpartition("ə")
+            mark = marks.get(n, "ə")
+            head, _, tail = syl.rpartition(mark)
             # the syllable is gone, so its stress mark goes with it
-            pieces += [(head.replace("ˈ", ""), False), ("ə", True), (tail, False)]
+            pieces += [(head.replace("ˈ", ""), False), (mark, True), (tail, False)]
         else:
             pieces.append((syl, False))
     return [(t, quiet) for t, quiet in pieces if t]
