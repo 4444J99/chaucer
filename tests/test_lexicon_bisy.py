@@ -29,7 +29,8 @@ def _passing() -> set[str]:
 
 def test_entry_reading_and_ipa():
     entry = lex.DEFAULT_LEXICON["bisy"]
-    assert (entry.core, entry.final_e) == (1, True)
+    assert entry.final_e is None  # the word has no final -e: its light -y is slurred
+    assert entry.slurred_before == ("a", "as", "him", "y")
     assert entry.ipa is not None
     assert len(entry.ipa.split(".")) == 2
     assert entry.ipa.count("ˈ") == 1
@@ -53,3 +54,24 @@ def test_the_entry_cites_skeat():
     source = Path(lex.__file__).read_text("utf-8")
     assert "General Prologue fourth pass (#256)" in source
     assert "pp. lxiii-lxiv" in source
+
+
+def test_the_slur_is_realised_in_the_spoken_ipa_and_playback():
+    from chaucer.middle_english.scansion import scan_line
+    from chaucer.speech import plan_line, spoken_ipa
+
+    text = "No-wher so bisy a man as he ther nas,"
+    word = next(w for w in scan_line(text).words if w.word == "bisy")
+    assert word.syllables == 1
+    assert spoken_ipa(word.ipa, word.syllables) == "ˈbɪz"
+    # the plan synthesizes one vowel nucleus for bisy, so playback matches the scansion
+    assert len(plan_line(text)) < len(plan_line(text.replace("bisy a", "bisy ther")))
+    # before a consonant the word keeps both syllables
+    assert spoken_ipa("ˈbɪ.zi", 2) == "ˈbɪ.zi"
+
+
+def test_a_pause_keeps_both_syllables():
+    from chaucer.middle_english.scansion import scan_line
+
+    assert scan_line("bisy, a man").words[0].syllables == 2
+    assert scan_line("bisy as he").words[0].syllables == 1
