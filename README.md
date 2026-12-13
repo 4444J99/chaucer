@@ -2356,6 +2356,11 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-13 the 2026-12-11 daily folder was regenerated. It was merged (#250) after the General
+Prologue lexicon passes (#252, #253) with the older corpus baselines, so
+`test_check_passes_on_the_committed_tree` failed on main. Only that folder's `README.md` and
+`validation.json` changed; the draft itself did not.
+
 On 2026-12-10 `chaucer check-couplets` was added (#241): the batch couplet checker described under `reconstruct-full`, with tests in `tests/test_couplets.py` and a fixture in `tests/fixtures/couplet_candidates.txt`. Ran the repository gate and `chaucer regenerate --check`.
 
 On 2026-12-10 the daily-reconstruction rhyme score was raised (#240). The composer's drafts are
