@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 99,
+      "count": 97,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -34,7 +34,6 @@
         "MerT.1549",
         "MerT.1550",
         "MerT.1557",
-        "MerT.1560",
         "MerT.1564",
         "MerT.1565",
         "MerT.1577",
@@ -110,8 +109,7 @@
         "MerT.2397",
         "MerT.2406",
         "MerT.2408",
-        "MerT.2418",
-        "MerE.2422"
+        "MerT.2418"
       ]
     },
     "final_e": {
@@ -5060,31 +5058,11 @@
       "text": "The yongest man that is in al this route"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'bisy' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'bisy' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "bisy",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1560",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Is bisy y-nogh to bringen it aboute"
     },
     {
@@ -16851,31 +16829,11 @@
       "text": "Lo, whiche sleightes and subtilitees"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'bisy' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'bisy' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "bisy",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerE.2422",
-      "syllables": 11,
+      "syllables": 10,
       "text": "In wommen been! for ay as bisy as bees"
     },
     {
@@ -17141,23 +17099,23 @@
       "total": 32
     },
     {
-      "failed": 309,
+      "failed": 308,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.7368,
-      "passed": 865,
+      "pass_rate": 0.7376,
+      "passed": 866,
       "total": 1174
     },
     {
-      "failed": 7,
+      "failed": 6,
       "first": "MerE.2419",
       "form": "heroic_couplet",
       "last": "MerE.2440",
       "part": "MerE",
-      "pass_rate": 0.6818,
-      "passed": 15,
+      "pass_rate": 0.7273,
+      "passed": 16,
       "total": 22
     }
   ],
@@ -17167,13 +17125,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 321,
-    "failed_excluding_recognised": 318,
-    "pass_rate": 0.7386,
-    "passed": 907,
+    "failed": 319,
+    "failed_excluding_recognised": 316,
+    "pass_rate": 0.7402,
+    "passed": 909,
     "recognised": 3,
     "total": 1228,
-    "valid": 910,
-    "valid_rate": 0.741
+    "valid": 912,
+    "valid_rate": 0.7427
   }
 }

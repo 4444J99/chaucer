@@ -576,6 +576,14 @@ DEFAULT_LEXICON: Lexicon = {
     "fetheres": LexEntry(ipa="ˈfɛð.rəs", core=2, final_e=False),
     "rekene": LexEntry(ipa="ˈrɛk.nə", core=1, final_e=True),
     "wode": LexEntry(ipa="ˈwɔːd", core=1, final_e=False),
+    # General Prologue fourth pass (#256). "bisy" keeps two syllables before a consonant and is
+    # slurred to one before a vowel or weak h, as Skeat, Works vol. VI, General Introduction
+    # pp. lxiii-lxiv, says of the light syllables, -y among them. The entry mends GP.321,
+    # CYT.1442, MerE.2422 and MerT.1560, breaks no passing line and never stands at the end of a
+    # verse line. It uses `slurred_before`, not `final_e`, since the word has no final -e, so a
+    # pause blocks the slur. Its IPA has two syllables and was not checked against a pronouncing
+    # source.
+    "bisy": LexEntry(ipa="ˈbɪ.zi", slurred_before=("a", "as", "him", "y")),
 }
 
 

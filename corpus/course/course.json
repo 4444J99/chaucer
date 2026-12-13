@@ -4039,7 +4039,7 @@
       "id": "syncope",
       "category": "word",
       "reads": "a word whose lexicon entry counts fewer syllables than the spelling shows (loved)",
-      "writes": "the unstressed schwa not counted is not written",
+      "writes": "the unstressed schwa, or the -i of a slurred -y, not counted is not written",
       "cites": [
        {
         "source": "skeat",
@@ -4164,7 +4164,7 @@
     },
     {
      "question": "How is *loved* in GP.45 pronounced? Which rule does it show?",
-     "answer": "[ˈlʊvd]. Rule `syncope`: a word whose lexicon entry counts fewer syllables than the spelling shows (loved) gives the unstressed schwa not counted is not written.",
+     "answer": "[ˈlʊvd]. Rule `syncope`: a word whose lexicon entry counts fewer syllables than the spelling shows (loved) gives the unstressed schwa, or the -i of a slurred -y, not counted is not written.",
      "ref": "GP.45",
      "source": "pronunciation rules"
     },
@@ -15367,10 +15367,10 @@
     {
      "ref": "GP.321",
      "text": "No-wher so bisy a man as he ther nas,",
-     "ipa": "noː hwɛr soː ˈbiː.zɪ aː man as heː θɛr nas",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "noː hwɛr soː ˈbɪz aː man as heː θɛr nas",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.322",
@@ -15906,7 +15906,8 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "syncope"
     ],
     "conflicts": [
      {
@@ -15923,8 +15924,8 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 17,
-    "masculine": 10,
+    "passed": 18,
+    "masculine": 11,
     "feminine": 7,
     "final_e": {
      "sounded": 5,
@@ -15955,18 +15956,6 @@
       "recognised": false,
       "evidence": [
        "'Iustyce': Skeat's initial I for J is read by the rules as a vowel syllable"
-      ]
-     },
-     {
-      "ref": "GP.321",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "elide the vowel of 'bisy' before the next word's vowel or weak h"
       ]
      },
      {
