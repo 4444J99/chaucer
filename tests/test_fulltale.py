@@ -233,6 +233,14 @@ NEW_TALES = {
         "portrait": "chaucer-gp-skeat:GP.361",
         "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
     },
+    "third-priest-with-prioress.outbound-1.full": {
+        "pilgrim": "third-priest-with-prioress",
+        "folder": "2026-12-13-third-priest",
+        "lines": 210,
+        "analogues": {"analogue:gesta-romanorum"},
+        "portrait": "chaucer-gp-skeat:GP.164",
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+    },
 }
 
 # the tales of #103: every line passes check-reconstruction and fails no validate-passage criterion
@@ -244,6 +252,7 @@ CLEAN_TALES = (
     "carpenter.outbound-1.full",
     "second-priest-with-prioress.outbound-1.full",
     "haberdasher.outbound-1.full",
+    "third-priest-with-prioress.outbound-1.full",
 )
 
 

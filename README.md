@@ -2356,6 +2356,8 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-13 workforce #211 added a sixth full-length machine reconstruction, *The Tale of the Third Priest (with the Prioress)* (210 lines in 105 heroic couplets, after the *Gesta Romanorum*), to `src/chaucer/data/full_tales.json`, with its committed folder under `corpus/reconstructions/full/2026-12-13-third-priest/`. Every line passes metre, final -e, rhyme, vocabulary, line length and stress with no failing line, and no line copies a committed corpus text; `tests/test_fulltale.py` gains `NEW_TALES`/`CLEAN_TALES` coverage for it. `src/chaucer/data/full_tales.json`, the five existing tales' headers, the Reconstruction scoreboard and the Project status page were regenerated. Ran `ruff check .`, `ruff format --check .`, `PYTHONPATH=src python3 -m pytest -q` (1961 passed) and `PYTHONPATH=src python3 -m chaucer regenerate --check`.
+
 On 2026-12-13 the 2026-12-11 daily folder was regenerated. It was merged (#250) after the General
 Prologue lexicon passes (#252, #253) with the older corpus baselines, so
 `test_check_passes_on_the_committed_tree` failed on main. Only that folder's `README.md` and
