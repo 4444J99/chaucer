@@ -2379,6 +2379,11 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 ## Verification status
 
+On 2026-12-14 the reconstruction dossiers for pilgrims without a surviving tale were
+updated to identify the passages covered by the separate link check. `chaucer regenerate`
+updated 16 JSON evidence files, and the only change in each was its link-scope field.
+Both Ruff checks and all 1,981 tests passed locally on Python 3.11.
+
 On 2026-12-14 the Third Priest's full-length reconstruction (#211) was added: one *Gesta
 Romanorum* exemplum, 266 lines. Ran `chaucer regenerate`, `ruff check .`,
 `ruff format --check .` and `PYTHONPATH=src python3 -m pytest -q` (results in the pull request).

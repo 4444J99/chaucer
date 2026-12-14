@@ -91,7 +91,11 @@ def test_evidence_quotes_the_portrait_and_cites_public_domain_analogues():
     assert ev["portrait"]["lines"][0]["text"].startswith("With him ther was a PLOWMAN")
     assert {t["ref"] for t in ev["traits"]} == {"GP.529", "GP.531", "GP.532"}
     assert ev["mentions_outside_portrait"] == []
-    assert "not computed" in ev["links_scope"]
+    assert "recorded in the composition data" in ev["links_scope"]
+    assert "separate source check" in ev["links_scope"]
+    assert "Miller's, Reeve's and Cook's Prologues" in ev["links_scope"]
+    assert "Man of Law's Introduction and Epilogue" in ev["links_scope"]
+    assert "link_parts" not in ev
     for a in ev["analogues"]:
         assert a["edition"] and a["public_domain"] and a["uncertain"]
     assert ev["analogue_for_slot"] == "piers-plowman-b"
