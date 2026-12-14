@@ -46,6 +46,7 @@ import html
 import json
 import re
 import statistics
+from collections import Counter
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
@@ -79,6 +80,8 @@ from .sources import SourcesData
 SCHEMA = "chaucer.full-tale/1"
 RESULT_SCHEMA = "chaucer.full-reconstruction/1"
 MIN_LINES = 200
+#: Lines of one tale that may share every word but the last (the committed tales reach two).
+MAX_LINES_PER_OPENING = 2
 DRAFT_FILE = "draft.txt"
 EVIDENCE_FILE = "evidence.json"
 PLAN_FILE = "plan.json"
@@ -117,6 +120,10 @@ class FullTale:
     choice: str
     episodes: tuple[Episode, ...]
     folder: str = ""
+    #: Where in its analogue this tale's story stands, and what about that was not checked, for
+    #: an analogue whose composition record covers more than the one story (both or neither).
+    locator: str = ""
+    uncertain: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -147,6 +154,12 @@ def _couplet_key(couplet: tuple[str, str]) -> tuple[str, str]:
     """A couplet's words alone, so that a change of case or punctuation hides no copy."""
     first, second = (" ".join(re.findall(r"\w+", line.casefold())) for line in couplet)
     return first, second
+
+
+def _opening_key(line: str) -> str:
+    """A line's words but the last, so that swapping the rhyme word hides no repeat."""
+    words = re.findall(r"\w+", line.casefold())
+    return " ".join(words[:-1] or words)
 
 
 def validate_full_tales(raw: Any, comp: CompositionData, text: str = "") -> FullTaleData:
@@ -191,6 +204,13 @@ def validate_full_tales(raw: Any, comp: CompositionData, text: str = "") -> Full
                     tuple(couplets),
                 )
             )
+        openings = Counter(_opening_key(x) for e in episodes for c in e.couplets for x in c)
+        for opening, count in openings.most_common(1):
+            if count > MAX_LINES_PER_OPENING:
+                raise FullTaleError(
+                    f"{where}: {count} lines differ only in their last word ({opening!r}); "
+                    f"at most {MAX_LINES_PER_OPENING} may"
+                )
         if len({e.id for e in episodes}) != len(episodes):
             raise FullTaleError(f"{where}: episode ids repeat")
         tale = FullTale(
@@ -205,6 +225,13 @@ def validate_full_tales(raw: Any, comp: CompositionData, text: str = "") -> Full
             tuple(episodes),
             t.get("folder", t.get("made_on")) if isinstance(t, dict) else "",
         )
+        if "locator" in t or "uncertain" in t:
+            unchecked = _list(t, "uncertain", where)
+            if not all(isinstance(x, str) and x.strip() for x in unchecked):
+                raise FullTaleError(f"{where}.uncertain must be non-empty strings")
+            tale = dataclasses.replace(
+                tale, locator=_s(t, "locator", where), uncertain=tuple(unchecked)
+            )
         if not isinstance(tale.folder, str) or not _FOLDER.match(tale.folder):
             raise FullTaleError(f"{where}.folder must be the date, optionally with a -suffix")
         if not tale.folder.startswith(tale.made_on):
@@ -455,6 +482,13 @@ def build(
         raise FullTaleError(f"{tale.slot} is not a missing slot of {tale.pilgrim}")
     evidence = dossier(catalogue, data, comp, ledger, slot, gp_lines)
     evidence["sources_analogues"] = _pilgrim_evidence(sources, slot.teller.gp_order)  # type: ignore[arg-type]
+    if tale.locator:
+        record = next((a for a in evidence["analogues"] if a["id"] == tale.analogue), None)
+        if record is None:
+            raise FullTaleError(f"{tale.id}: locator given for an analogue not the teller's")
+        record["cited_here"] = True
+        record["locator"] = tale.locator
+        record["uncertain"] = list(tale.uncertain)
     evidence["choice"] = {
         "reason": tale.choice,
         "pilgrims": choice_table(data, comp, ledger, sources, gp_lines),
@@ -642,9 +676,10 @@ def render_html(result: dict[str, Any]) -> str:
     out.append(f"<p>Links: {esc(ev['links'])}</p>")
     out.append("<h3>Analogues</h3><ul>")
     for a in ev["analogues"]:
+        here = f"Cited here: {esc(a['locator'])}. " if a.get("cited_here") else ""
         out.append(
             f"<li><b>{esc(a['title'])}</b> ({esc(a['date'])}). {esc(a['edition'])} "
-            f'{esc(a["summary"])} <span class="muted">Not checked: '
+            f'{esc(a["summary"])} {here}<span class="muted">Not checked: '
             f"{esc('; '.join(a['uncertain']) or 'nothing recorded')}</span></li>"
         )
     out += ["</ul>", "<h2>Plan</h2>", '<div class="scroll"><table>']
