@@ -233,6 +233,14 @@ NEW_TALES = {
         "portrait": "chaucer-gp-skeat:GP.361",
         "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
     },
+    "third-priest-with-prioress.outbound-1.full": {
+        "pilgrim": "third-priest-with-prioress",
+        "folder": "2026-12-14-third-priest",
+        "lines": 266,
+        "analogues": {"analogue:gesta-romanorum"},
+        "portrait": "chaucer-gp-skeat:GP.164",
+        "failure_counts": dict.fromkeys(fulltale.CRITERIA_ORDER, 0),
+    },
 }
 
 # the tales of #103: every line passes check-reconstruction and fails no validate-passage criterion
@@ -244,6 +252,7 @@ CLEAN_TALES = (
     "carpenter.outbound-1.full",
     "second-priest-with-prioress.outbound-1.full",
     "haberdasher.outbound-1.full",
+    "third-priest-with-prioress.outbound-1.full",
 )
 
 
@@ -397,6 +406,29 @@ def test_the_second_priests_tale_cites_its_portrait_and_its_unchecked_details():
         "analogue:gesta-romanorum",
         "GP.164",
     }
+
+
+def test_the_third_priests_tale_cites_its_exemplum_and_what_was_not_checked():
+    tale = next(
+        t
+        for t in json.loads(DATA.read_text("utf-8"))["tales"]
+        if t["pilgrim"] == "third-priest-with-prioress"
+    )
+    choice = tale["choice"]
+    assert "GP.163-164" in choice and "default count of three priests" in choice
+    assert "number XXIII" in choice and "pages 75-86" in choice
+    assert "Extra Series 33, London, 1879" in choice
+    assert "were not checked against page images" in choice
+    assert tale["analogue"] == "gesta-romanorum"
+    assert {s for e in tale["episodes"] for s in e["sources"]} == {
+        "analogue:gesta-romanorum",
+        "GP.163",
+        "GP.164",
+    }
+    # every episode is glossed for itself, and the exemplum ends in its moralisation
+    glosses = [e["gloss"] for e in tale["episodes"]]
+    assert len(set(glosses)) == len(glosses)
+    assert [e["function"] for e in tale["episodes"]][-4:] == ["moral", "moral", "moral", "close"]
 
 
 def test_the_haberdasher_is_chosen_from_outside_the_shared_portrait():
