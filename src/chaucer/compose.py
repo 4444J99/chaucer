@@ -817,8 +817,9 @@ def dossier(
         "mentions_outside_portrait": mentions,
         "links": profile.links,
         "links_scope": (
-            "Only the General Prologue is in the local corpus; the statement about links is "
-            "recorded in the data, not computed from the text of the links."
+            "This dossier reports the link claim recorded in the composition data. The separate "
+            "source check covers the Miller's, Reeve's and Cook's Prologues and the Man of Law's "
+            "Introduction and Epilogue in the committed corpus."
         ),
         "verse_form": form,
         "verse_form_reason": form_reason,

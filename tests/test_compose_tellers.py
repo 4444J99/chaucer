@@ -106,6 +106,7 @@ def test_the_dossier_quotes_the_portrait_cites_the_tale_its_links_and_its_source
     assert ev["portrait"]["lines"][0]["text"].startswith("A CLERK ther was of Oxenford")
     [tale] = ev["surviving_tales"]
     assert tale["source"] == "chaucer_cl_skeat:ClT.57-ClT.1176" and tale["lines"] == 1120
+    assert ev["links_scope"].startswith("Computed from the committed corpus text")
     assert [x["source"] for x in ev["link_parts"]] == [
         "chaucer_cl_skeat:ClP.1-ClP.56",
         "chaucer_cl_skeat:ClEnv.1177-ClEnv.1212",
