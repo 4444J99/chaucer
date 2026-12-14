@@ -2,7 +2,7 @@
   "check_reconstruction": {
     "counting": "portraits",
     "form": "heroic_couplet",
-    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 2d9b6873e1d3), 2026-12-14",
+    "generator": "full-tale writer chaucer.fulltale/1 (machine-written couplets, validated by the project's instruments) (full-tale data sha256 a16d33d7ce9d), 2026-12-14",
     "label": "machine reconstruction",
     "lines": [
       {
@@ -4254,7 +4254,7 @@
         "text": "That brenneth in the herte of man with-inne."
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.237",
@@ -4262,17 +4262,17 @@
           "aligned": true,
           "allowance": "iambic",
           "conflicts": [],
-          "detail": "iambic with a feminine ending",
-          "feminine": true,
+          "detail": "iambic",
+          "feminine": false,
           "ok": true,
-          "pattern": "./x....../x",
-          "syllables": 11
+          "pattern": "./x.......",
+          "syllables": 10
         },
-        "syllables": 11,
-        "text": "The clothes that he dide of in his hye"
+        "syllables": 10,
+        "text": "The clothes that he dide of, seith the book,"
       },
       {
-        "kind": "feminine",
+        "kind": "masculine",
         "ok": true,
         "reasons": [],
         "ref": "MR.238",
@@ -4280,14 +4280,14 @@
           "aligned": true,
           "allowance": "iambic",
           "conflicts": [],
-          "detail": "iambic with a feminine ending",
-          "feminine": true,
+          "detail": "iambic",
+          "feminine": false,
           "ok": true,
-          "pattern": "./x/x...x/x",
-          "syllables": 11
+          "pattern": "x/........",
+          "syllables": 10
         },
-        "syllables": 11,
-        "text": "Is goddes grace, lost for his folye;"
+        "syllables": 10,
+        "text": "Vertu it is, the which at font he took;"
       },
       {
         "kind": "feminine",
@@ -4355,11 +4355,11 @@
           "detail": "iambic with a feminine ending",
           "feminine": true,
           "ok": true,
-          "pattern": ".../x..../x",
+          "pattern": "./x.x/.../x",
           "syllables": 11
         },
         "syllables": 11,
-        "text": "He fynt no grace for to wrappe him inne."
+        "text": "He findeth no vertu to wrappe him inne."
       },
       {
         "kind": "feminine",
@@ -4812,7 +4812,7 @@
         "iambic": 256,
         "initial_inversion": 10
       },
-      "feminine": 142,
+      "feminine": 140,
       "fit": 266,
       "fit_rate": 1.0,
       "lines": 266,
@@ -6530,18 +6530,18 @@
               "syllables": 11
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.237",
-              "syllables": 11
+              "syllables": 10
             },
             {
-              "kind": "feminine",
+              "kind": "masculine",
               "ok": true,
               "reasons": [],
               "ref": "MR.238",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "kind": "feminine",
@@ -6753,15 +6753,15 @@
         },
         "id": "final_e",
         "measured": {
-          "consistent_tokens": 945,
+          "consistent_tokens": 937,
           "contrary_tokens": [],
           "no_corpus_evidence": [],
-          "sounded_e_per_line": 0.8308,
+          "sounded_e_per_line": 0.8158,
           "status_counts": {
             "elided_h": 47,
             "elided_vowel": 96,
-            "line_end": 140,
-            "pronounced": 81
+            "line_end": 138,
+            "pronounced": 79
           }
         },
         "score": 1.0,
@@ -9262,8 +9262,8 @@
             {
               "identical_word": false,
               "ipa_rhyme": [
-                "iə",
-                "iə"
+                "ok",
+                "ok"
               ],
               "ipa_rhymes": true,
               "pair_attested": true,
@@ -9272,8 +9272,8 @@
                 "MR.238"
               ],
               "words": [
-                "hye",
-                "folye"
+                "book",
+                "took"
               ],
               "words_in_rhyme_position": [
                 true,
@@ -9590,9 +9590,9 @@
         },
         "id": "vocabulary",
         "measured": {
-          "attested_tokens": 2293,
-          "tokens": 2293,
-          "types": 577,
+          "attested_tokens": 2294,
+          "tokens": 2294,
+          "types": 580,
           "unattested_types": []
         },
         "score": 1.0,
@@ -9623,11 +9623,11 @@
         "id": "line_length",
         "measured": {
           "syllables": {
-            "10": 0.4662,
-            "11": 0.5338
+            "10": 0.4737,
+            "11": 0.5263
           },
           "total_variation_distance": 0.1503,
-          "words_per_line_mean": 8.6203
+          "words_per_line_mean": 8.6241
         },
         "score": 0.8497,
         "score_definition": "1 minus the total variation distance between the passage's and the corpus's distributions of syllables per line",
@@ -9658,7 +9658,7 @@
             "iambic": 256,
             "initial_inversion": 10
           },
-          "feminine": 142,
+          "feminine": 140,
           "fit": 266,
           "fit_rate": 1.0,
           "lines": 266,
@@ -12263,23 +12263,23 @@
               "aligned": true,
               "allowance": "iambic",
               "conflicts": [],
-              "detail": "iambic with a feminine ending",
-              "feminine": true,
+              "detail": "iambic",
+              "feminine": false,
               "ok": true,
-              "pattern": "./x....../x",
+              "pattern": "./x.......",
               "ref": "MR.237",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "aligned": true,
               "allowance": "iambic",
               "conflicts": [],
-              "detail": "iambic with a feminine ending",
-              "feminine": true,
+              "detail": "iambic",
+              "feminine": false,
               "ok": true,
-              "pattern": "./x/x...x/x",
+              "pattern": "x/........",
               "ref": "MR.238",
-              "syllables": 11
+              "syllables": 10
             },
             {
               "aligned": true,
@@ -12321,7 +12321,7 @@
               "detail": "iambic with a feminine ending",
               "feminine": true,
               "ok": true,
-              "pattern": ".../x..../x",
+              "pattern": "./x.x/.../x",
               "ref": "MR.242",
               "syllables": 11
             },
@@ -12599,7 +12599,7 @@
     ],
     "passage": {
       "lines": 266,
-      "sha256": "c8431ffcd5c159d6181395dde704c2dd5b4fa8f560ff99e9a9b6684d0d617e76"
+      "sha256": "f6d4e18b3fa026ed830798bf090a3a73f594830a3afc354d2dc7e205052e81ec"
     },
     "schema": "chaucer.passage-validation/1",
     "verbatim_corpus_lines": []

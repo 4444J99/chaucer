@@ -2011,13 +2011,14 @@ folders' draft headers and `validation.json` were regenerated, with nothing else
 
 The tale of the third of the Prioress's three priests (#211; `third-priest-with-prioress.outbound-1`,
 folder `2026-12-14-third-priest/`, 266 lines) is one exemplum of the *Gesta Romanorum*, "Jovinian
-the Proud" (number XXIII, pages 75-86 of Herrtage's edition, Early English Text Society, Extra
+the Proud" (number XXIII, pages 75-87 of Herrtage's edition, Early English Text Society, Extra
 Series 33, 1879), told as one story and then moralised. A proud emperor asks what god there is but
 he; while he bathes, a stranger in his likeness takes his clothes and horse; his knight, his earl,
 his hound and his palace reject him; a holy man hears his confession; the stranger, an angel, gives
 him back his place. The number, pages and manuscripts were read in the machine text of an Internet
-Archive scan and not checked against page images; the tale's `choice` says so, and the analogue
-record in the composition data is unchanged (it records the collection, not one tale). A prologue,
+Archive scan and not checked against page images; the tale says so in its `choice` and in its own
+`locator` and `uncertain` fields, which its evidence cites in place of the collection-wide note.
+The analogue record in the composition data is unchanged (it records the collection, not one tale). A prologue,
 18 episodes and a close; every line of both scans, no copied corpus line, and no line failing any
 `validate-passage` criterion. The stress criterion and the attested rhymes are what they are for the
 other tales: instruments, not a judgement of the verse.
