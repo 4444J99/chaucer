@@ -46,6 +46,7 @@ import html
 import json
 import re
 import statistics
+from collections import Counter
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
@@ -79,6 +80,8 @@ from .sources import SourcesData
 SCHEMA = "chaucer.full-tale/1"
 RESULT_SCHEMA = "chaucer.full-reconstruction/1"
 MIN_LINES = 200
+#: Lines of one tale that may share every word but the last (the committed tales reach two).
+MAX_LINES_PER_OPENING = 2
 DRAFT_FILE = "draft.txt"
 EVIDENCE_FILE = "evidence.json"
 PLAN_FILE = "plan.json"
@@ -149,6 +152,12 @@ def _couplet_key(couplet: tuple[str, str]) -> tuple[str, str]:
     return first, second
 
 
+def _opening_key(line: str) -> str:
+    """A line's words but the last, so that swapping the rhyme word hides no repeat."""
+    words = re.findall(r"\w+", line.casefold())
+    return " ".join(words[:-1] or words)
+
+
 def validate_full_tales(raw: Any, comp: CompositionData, text: str = "") -> FullTaleData:
     """Validate ``full_tales.json`` against itself and the composition data."""
     if not isinstance(raw, dict) or raw.get("schema") != SCHEMA:
@@ -191,6 +200,13 @@ def validate_full_tales(raw: Any, comp: CompositionData, text: str = "") -> Full
                     tuple(couplets),
                 )
             )
+        openings = Counter(_opening_key(x) for e in episodes for c in e.couplets for x in c)
+        for opening, count in openings.most_common(1):
+            if count > MAX_LINES_PER_OPENING:
+                raise FullTaleError(
+                    f"{where}: {count} lines differ only in their last word ({opening!r}); "
+                    f"at most {MAX_LINES_PER_OPENING} may"
+                )
         if len({e.id for e in episodes}) != len(episodes):
             raise FullTaleError(f"{where}: episode ids repeat")
         tale = FullTale(
