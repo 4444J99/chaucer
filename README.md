@@ -2382,6 +2382,10 @@ On 2026-12-14 the Third Priest's full-length reconstruction (#211) was added: on
 Romanorum* exemplum, 266 lines. Ran `chaucer regenerate`, `ruff check .`,
 `ruff format --check .` and `PYTHONPATH=src python3 -m pytest -q` (results in the pull request).
 
+On 2026-12-14 full-tale loading began refusing more than two lines that differ only in their last
+word (the Third Priest draft in #260 passed every metrical check with 66 distinct lines in 210); the
+five committed tales load, and the gate was run (see the pull request).
+
 On 2026-12-13 the *bisy* lexicon entry (#256) was added; `chaucer regenerate` rewrote the
 artefacts, the pinned counts were updated, and the gate was run (see the pull request).
 

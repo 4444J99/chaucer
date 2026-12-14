@@ -159,6 +159,14 @@ def _raw():
         (lambda d: d["tales"][0]["episodes"][0]["sources"].append("analogue:x"), "unknown"),
         (lambda d: d["tales"][0]["episodes"][0]["couplets"].append(["one"]), "two non-empty"),
         (lambda d: d["tales"][0]["episodes"][1].update(id="prologue"), "repeat"),
+        (
+            # a filled-in template: three lines that differ only in the rhyme word
+            lambda d: d["tales"][0]["episodes"][0]["couplets"].extend(
+                [f"Ther was a man of {word}", f"And {word} was his name"]
+                for word in ("oon", "two", "three")
+            ),
+            "differ only in their last word",
+        ),
     ],
 )
 def test_bad_data_is_refused(comp, mutate, message):
