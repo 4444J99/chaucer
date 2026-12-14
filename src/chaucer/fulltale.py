@@ -120,6 +120,10 @@ class FullTale:
     choice: str
     episodes: tuple[Episode, ...]
     folder: str = ""
+    #: Where in its analogue this tale's story stands, and what about that was not checked, for
+    #: an analogue whose composition record covers more than the one story (both or neither).
+    locator: str = ""
+    uncertain: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -221,6 +225,13 @@ def validate_full_tales(raw: Any, comp: CompositionData, text: str = "") -> Full
             tuple(episodes),
             t.get("folder", t.get("made_on")) if isinstance(t, dict) else "",
         )
+        if "locator" in t or "uncertain" in t:
+            unchecked = _list(t, "uncertain", where)
+            if not all(isinstance(x, str) and x.strip() for x in unchecked):
+                raise FullTaleError(f"{where}.uncertain must be non-empty strings")
+            tale = dataclasses.replace(
+                tale, locator=_s(t, "locator", where), uncertain=tuple(unchecked)
+            )
         if not isinstance(tale.folder, str) or not _FOLDER.match(tale.folder):
             raise FullTaleError(f"{where}.folder must be the date, optionally with a -suffix")
         if not tale.folder.startswith(tale.made_on):
@@ -471,6 +482,13 @@ def build(
         raise FullTaleError(f"{tale.slot} is not a missing slot of {tale.pilgrim}")
     evidence = dossier(catalogue, data, comp, ledger, slot, gp_lines)
     evidence["sources_analogues"] = _pilgrim_evidence(sources, slot.teller.gp_order)  # type: ignore[arg-type]
+    if tale.locator:
+        record = next((a for a in evidence["analogues"] if a["id"] == tale.analogue), None)
+        if record is None:
+            raise FullTaleError(f"{tale.id}: locator given for an analogue not the teller's")
+        record["cited_here"] = True
+        record["locator"] = tale.locator
+        record["uncertain"] = list(tale.uncertain)
     evidence["choice"] = {
         "reason": tale.choice,
         "pilgrims": choice_table(data, comp, ledger, sources, gp_lines),
@@ -658,9 +676,10 @@ def render_html(result: dict[str, Any]) -> str:
     out.append(f"<p>Links: {esc(ev['links'])}</p>")
     out.append("<h3>Analogues</h3><ul>")
     for a in ev["analogues"]:
+        here = f"Cited here: {esc(a['locator'])}. " if a.get("cited_here") else ""
         out.append(
             f"<li><b>{esc(a['title'])}</b> ({esc(a['date'])}). {esc(a['edition'])} "
-            f'{esc(a["summary"])} <span class="muted">Not checked: '
+            f'{esc(a["summary"])} {here}<span class="muted">Not checked: '
             f"{esc('; '.join(a['uncertain']) or 'nothing recorded')}</span></li>"
         )
     out += ["</ul>", "<h2>Plan</h2>", '<div class="scroll"><table>']

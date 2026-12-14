@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- A sixth full-length machine reconstruction (#211): the third of the Prioress's three priests tells the *Gesta Romanorum* exemplum of the proud emperor Jovinian and its moralisation, 266 labelled lines in `corpus/reconstructions/full/2026-12-14-third-priest/`, none failing a `validate-passage` criterion.
 - Full-tale data is rejected when more than two lines of one tale differ only in their last word. A 210-line draft built from four filled-in sentence templates (66 distinct lines) passed every metrical check (#260); loading it now fails.
 - A fourth General Prologue lexicon entry (#256), *bisy* (slurred before a vowel or weak h, after Skeat, *Works*, vol. VI, pp. lxiii-lxiv): the General Prologue rises from 698 to 699 passing lines, and GP.321, CYT.1442, MerE.2422 and MerT.1560 scan; no passing line is lost.
 - A third General Prologue lexicon pass (#253) enters *bretheren*, *fetheres*, *rekene* and *wode*: the General Prologue rises from 694 to 698 passing lines; each entry mends at least four lines across the 27 committed texts, none breaks a passing line, and none stands at the end of a verse line. Three machine-written lines that held *wode* are revised so the full-length reconstructions still scan.

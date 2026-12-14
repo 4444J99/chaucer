@@ -1819,7 +1819,7 @@ The daily composer fills one template couplet per beat, so its drafts are about 
 makes one complete tale and writes it, with everything that supports and scores it, to a dated
 folder under `corpus/reconstructions/full/`. `--tale ID` picks the tale (default the Knight's
 Yeoman's); each tale names its folder in the data (`folder`, the date it was made, with a suffix
-when more than one tale was made that day), and `--out-dir` overrides it. Five tales have been
+when more than one tale was made that day), and `--out-dir` overrides it. Six tales have been
 made, each by the same pipeline and instruments:
 
 | Tale | Pilgrim | Folder | Lines | Scan | Fail any criterion |
@@ -1829,11 +1829,12 @@ made, each by the same pipeline and instruments:
 | `carpenter.outbound-1.full` | the Carpenter (a guildsman) | `2026-12-01-carpenter/` | 204 | 204 | 0 |
 | `second-priest-with-prioress.outbound-1.full` | the second of the Prioress's three priests | `2026-12-02-second-priest/` | 200 | 200 | 0 |
 | `haberdasher.outbound-1.full` | the Haberdasher (a guildsman) | `2026-12-02-haberdasher/` | 204 | 204 | 0 |
+| `third-priest-with-prioress.outbound-1.full` | the third of the Prioress's three priests | `2026-12-14-third-priest/` | 266 | 266 | 0 |
 
-No line in the five folders fails any criterion. The `stress` criterion (see "Validation:
+No line in the six folders fails any criterion. The `stress` criterion (see "Validation:
 stress") was added after the first three tales were written, and 189 of their lines misfit it
 (Yeoman 65, Plowman 68, Carpenter 56). The 158 couplets that held those lines were rewritten
-against it (#102), keeping each episode's plot, analogue and sources. The last two tales were
+against it (#102), keeping each episode's plot, analogue and sources. The last three tales were
 written against every criterion, stress included.
 
 #### The Knight's Yeoman
@@ -2005,6 +2006,22 @@ polysyllable whose first syllable the transcriber stresses (*answerde*, *bigan*,
 *carolinge*, *felawes*) off the weak positions, which is a property of the heuristic, not of
 Chaucer's verse. Adding the two tales changed the SHA-256 of `full_tales.json`, so the earlier
 folders' draft headers and `validation.json` were regenerated, with nothing else in them changed.
+
+#### The Third Priest
+
+The tale of the third of the Prioress's three priests (#211; `third-priest-with-prioress.outbound-1`,
+folder `2026-12-14-third-priest/`, 266 lines) is one exemplum of the *Gesta Romanorum*, "Jovinian
+the Proud" (number XXIII, pages 75-87 of Herrtage's edition, Early English Text Society, Extra
+Series 33, 1879), told as one story and then moralised. A proud emperor asks what god there is but
+he; while he bathes, a stranger in his likeness takes his clothes and horse; his knight, his earl,
+his hound and his palace reject him; a holy man hears his confession; the stranger, an angel, gives
+him back his place. The number, pages and manuscripts were read in the machine text of an Internet
+Archive scan and not checked against page images; the tale says so in its `choice` and in its own
+`locator` and `uncertain` fields, which its evidence cites in place of the collection-wide note.
+The analogue record in the composition data is unchanged (it records the collection, not one tale). A prologue,
+18 episodes and a close; every line of both scans, no copied corpus line, and no line failing any
+`validate-passage` criterion. The stress criterion and the attested rhymes are what they are for the
+other tales: instruments, not a judgement of the verse.
 
 ### The daily run
 
@@ -2361,6 +2378,10 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-14 the Third Priest's full-length reconstruction (#211) was added: one *Gesta
+Romanorum* exemplum, 266 lines. Ran `chaucer regenerate`, `ruff check .`,
+`ruff format --check .` and `PYTHONPATH=src python3 -m pytest -q` (results in the pull request).
 
 On 2026-12-14 full-tale loading began refusing more than two lines that differ only in their last
 word (the Third Priest draft in #260 passed every metrical check with 66 distinct lines in 210); the
