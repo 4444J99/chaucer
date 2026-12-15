@@ -190,7 +190,10 @@ def test_broken_backed_lines_are_recognised_as_valid(ref, text, after):
     assert d.to_dict()["note"].startswith("Valid: a broken-backed line")
 
 
-def test_variant_from_a_manuscript_reading():
+def test_variant_from_a_manuscript_reading(monkeypatch):
+    # GP.84 scans since the fifth General Prologue pass entered "deliver"; test the
+    # manuscript-variant classification with that entry removed, as it stood when failing
+    monkeypatch.delitem(DEFAULT_LEXICON, "deliver")
     # Skeat reports E. Hn. "of greet" for "greet of"; that reading scans
     d = _diagnose("GP.84")
     assert _corpus_line("GP.84") == "And wonderly deliver, and greet of strengthe."
@@ -198,7 +201,10 @@ def test_variant_from_a_manuscript_reading():
     assert any("E, Hn read 'of greet'" in e and "which scans" in e for e in d.evidence)
 
 
-def test_variant_from_another_edition():
+def test_variant_from_another_edition(monkeypatch):
+    # GP.340 scans since the fifth General Prologue pass entered "iulian"; test the
+    # edition-variant classification with that entry removed, as it stood when failing
+    monkeypatch.delitem(DEFAULT_LEXICON, "iulian")
     # Riverside prints "Julian" where Skeat prints "Iulian"
     d = _diagnose("GP.340")
     assert d.cause == "variant"
@@ -252,7 +258,8 @@ def test_alternatives_show_the_tie_break():
     assert d.alternatives == ("lexicon",)
 
 
-def test_without_variants_the_line_falls_back_to_its_own_evidence():
+def test_without_variants_the_line_falls_back_to_its_own_evidence(monkeypatch):
+    monkeypatch.delitem(DEFAULT_LEXICON, "iulian")
     text = _corpus_line("GP.340")
     assert failures.diagnose(text, "GP.340", variants=None).cause != "variant"
 
@@ -289,8 +296,8 @@ EXPECTED_COUNTS = {
         "final_e": 67,
         "headless": 2,
         "irregular": 4,
-        "lexicon": 30,
-        "variant": 2,
+        "lexicon": 27,
+        "variant": 0,
     },
     "knt": {
         "broken_backed": 2,
@@ -366,7 +373,7 @@ EXPECTED_COUNTS = {
     },
     "cl": {
         "broken_backed": 1,
-        "elision": 55,
+        "elision": 54,
         "final_e": 109,
         "headless": 0,
         "irregular": 3,
@@ -519,7 +526,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 161 failing lines fail" in page
+    assert "Why the 156 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -529,7 +536,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 699/860 pass; 161 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 704/860 pass; 156 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 

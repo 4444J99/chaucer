@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 55,
+      "count": 54,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -20,7 +20,6 @@
         "ClT.68",
         "ClT.69",
         "ClT.78",
-        "ClT.134",
         "ClT.175",
         "ClT.187",
         "ClT.203",
@@ -2027,34 +2026,14 @@
       "text": "Honour to god and yow, as we can deme."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'Deliver'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'Deliver'",
-            "kind": "syncope",
-            "word": "Deliver",
-            "word_index": 0
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.134",
       "stanza": 12,
       "stanza_line": 1,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Deliver us out of al this bisy drede,"
     },
     {
@@ -17730,13 +17709,13 @@
       "total": 56
     },
     {
-      "failed": 189,
+      "failed": 188,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.8313,
-      "passed": 931,
+      "pass_rate": 0.8321,
+      "passed": 932,
       "stanzas": 160,
       "stanzas_all_pass": 41,
       "total": 1120
@@ -17760,13 +17739,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 200,
-    "failed_excluding_recognised": 199,
-    "pass_rate": 0.835,
-    "passed": 1012,
+    "failed": 199,
+    "failed_excluding_recognised": 198,
+    "pass_rate": 0.8358,
+    "passed": 1013,
     "recognised": 1,
     "total": 1212,
-    "valid": 1013,
-    "valid_rate": 0.8358
+    "valid": 1014,
+    "valid_rate": 0.8366
   }
 }
