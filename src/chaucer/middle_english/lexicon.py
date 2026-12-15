@@ -584,6 +584,38 @@ DEFAULT_LEXICON: Lexicon = {
     # pause blocks the slur. Its IPA has two syllables and was not checked against a pronouncing
     # source.
     "bisy": LexEntry(ipa="ˈbɪ.zi", slurred_before=("a", "as", "him", "y")),
+    # General Prologue fifth pass (Skeat Notes). Each entry below is backed by Skeat's
+    # Notes to the Canterbury Tales (Works vol. 5, 2nd ed., 1900, pinned in
+    # printed_checks.json as skeat-1900-vol5) or extends an already-documented spelling
+    # family in this lexicon (I for consonant J, -chief as one syllable). Checked against
+    # every verse line of all 27 committed texts: together they mend 6 lines (5 in the
+    # General Prologue: GP.84, GP.314, GP.340, GP.453, GP.646; plus ClT.134), break none,
+    # never stand at a verse-line end, and add zero rhyme-pronunciation conflicts. Each
+    # IPA merges the rules' transcription to the counted syllables (not checked against a
+    # pronouncing source).
+    #
+    # - deliver: Skeat vol. 5, note to A.84: "_deliver_, active. Cotgrave gives:
+    #   '_delivre de sa personne_, an active, nimble wight.'" (two syllables; mends GP.84,
+    #   ClT.134).
+    # - iustyce: spelling variant of "iustice" above (Skeat's I for J; mends GP.314).
+    # - iulian: Skeat vol. 5, note to A.340 ("_St. Julian_"; I for J; mends GP.340).
+    # - coverchiefs: Skeat vol. 5, note to A.453 ("_coverchief_ (_keverchef_, or
+    #   _kerchere_, _kerché_)"), matching "chief" above (mends GP.453).
+    # - iuris: Skeat vol. 5, note to A.646 ("_Questio quid iuris_ ... _quid juris_";
+    #   Latin consonantal i; mends GP.646).
+    #
+    # Not entered: "iugement" (I for J; mends GP.805, MLT.688 and PhyT.198, but stands at
+    # verse-line end in GP.778/818/833, ClP.53, MLI.36, MLT.1038 and WBP.68, where a
+    # lexicon entry disables the rhyme-stress correction and introduces twelve
+    # rhyme_vs_vowel_rules conflicts); "povre" (Skeat vol. 5, note to A.260: "povr'",
+    # breaks 15 passing lines across the corpus); "sëynt" (Skeat vol. 5, notes to A.120
+    # and A.509: dissyllabic, but shares normalized spelling with monosyllabic "seynt"
+    # and breaks GP.509/697).
+    "deliver": LexEntry(ipa="dɛ.ˈlɪvr", core=2, final_e=False),
+    "iustyce": LexEntry(ipa="ˈdʒʊs.tɪs", core=2, final_e=False),
+    "iulian": LexEntry(ipa="ˈdʒyː.lɪ.an", core=3, final_e=False),
+    "coverchiefs": LexEntry(ipa="ˈkʊv.ər.tʃiːfs", core=3, final_e=False),
+    "iuris": LexEntry(ipa="ˈjuː.rɪs", core=2, final_e=False),
 }
 
 

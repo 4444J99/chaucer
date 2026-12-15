@@ -1101,6 +1101,15 @@ the light syllables, -y among them. It mends GP.321, CYT.1442, MerE.2422 and Mer
 passing line and never stands at the end of a verse line. The General Prologue rises from 698 to
 699 of 860 passing lines (`tests/test_lexicon_bisy.py`).
 
+The fifth General Prologue pass (Skeat Notes) entered five forms backed by Skeat's *Notes to the
+Canterbury Tales* (*Works*, vol. V, 2nd ed., 1900, pinned as `skeat-1900-vol5`) or extending an
+existing spelling family in the lexicon: *deliver* (note to A.84, Old French *delivre*, two
+syllables; GP.84 and ClT.134), *iustyce* (I-for-J variant of *iustice*; GP.314), *iulian* (note to
+A.340, *St. Julian*; GP.340), *coverchiefs* (note to A.453, *keverchef*, matching *chief*; GP.453),
+and *iuris* (note to A.646, *quid juris*; GP.646). None breaks a passing line, none stands at the
+end of a verse line, and zero rhyme conflicts are added. The General Prologue rises from 699 to 704
+of 860 passing lines (`tests/test_lexicon_gp_pass5.py`).
+
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
 none lost). Each candidate was tried against every verse line of all 27 committed texts (the 25
@@ -1405,9 +1414,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,921 aligned, 9,941 fit (0.6662: 9,204
-iambic, 638 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 543 of 759
-(0.7154). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,925 aligned, 9,946 fit (0.6664: 9,209
+iambic, 638 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 547 of 762
+(0.7178). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
@@ -3196,6 +3205,13 @@ named problem toward the `0 problems` total the release checklist requires. Ever
 passes, fixes went in the reader and course renderers, and `tests/test_site.py` covers each rule
 with a page that breaks it and a page that passes. It is not a full WCAG audit: contrast is not
 measured.
+
+On 2026-12-14 the fifth General Prologue lexicon pass (*deliver*, *iustyce*, *iulian*, *coverchiefs*,
+*iuris*, backed by Skeat's pinned vol. V Notes, SHA-256 `2469b508…bab`: GP 699 -> 704 of 860; ClT
+931 -> 932 of 1,120; 0 broken, 0 new rhyme conflicts) regenerated all committed artefacts via
+`PYTHONPATH=src python3 -m chaucer regenerate` and passed `ruff check .`, `ruff format --check .`,
+and all 1,994 tests via `PYTHONPATH=src python3 -m pytest -q` (including `tests/test_regenerate.py`
+and `tests/test_lexicon_gp_pass5.py`).
 
 ## Owner decisions open
 
