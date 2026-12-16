@@ -270,7 +270,7 @@ def test_pass_rates_per_text():
         for c in manifest.load().data["corpora"]
     }
     assert rates == {
-        "chaucer-gp-skeat": (699, 860),
+        "chaucer-gp-skeat": (704, 860),
         "chaucer-knt-skeat": (1760, 2250),
         "chaucer-mil-skeat": (599, 746),
         "chaucer-rv-skeat": (359, 470),
@@ -279,7 +279,7 @@ def test_pass_rates_per_text():
         "chaucer-wb-skeat": (889, 1264),
         "chaucer-fr-skeat": (292, 400),
         "chaucer-sum-skeat": (470, 630),
-        "chaucer-cl-skeat": (1012, 1212),
+        "chaucer-cl-skeat": (1013, 1212),
         "chaucer-mer-skeat": (909, 1228),
         "chaucer-sq-skeat": (512, 672),
         "chaucer-fkl-skeat": (660, 952),
@@ -300,7 +300,7 @@ def test_pass_rates_per_text():
 
 # part -> (form, passed, total) and, for a stanzaic part, (stanzas, stanzas passing in every line)
 PARTS = {
-    "chaucer_gp_skeat": {"GP": ("heroic_couplet", 699, 860)},
+    "chaucer_gp_skeat": {"GP": ("heroic_couplet", 704, 860)},
     "chaucer_knt_skeat": {"KnT": ("heroic_couplet", 1760, 2250)},
     "chaucer_mil_skeat": {
         "MilP": ("heroic_couplet", 63, 78),
@@ -334,7 +334,7 @@ PARTS = {
     },
     "chaucer_cl_skeat": {
         "ClP": ("heroic_couplet", 50, 56),
-        "ClT": ("rhyme_royal", 931, 1120, 160, 41),
+        "ClT": ("rhyme_royal", 932, 1120, 160, 41),
         "ClEnv": ("sixain", 31, 36, 6, 3),
     },
     "chaucer_mer_skeat": {

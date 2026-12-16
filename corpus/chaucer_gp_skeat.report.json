@@ -164,7 +164,7 @@
       ]
     },
     "lexicon": {
-      "count": 30,
+      "count": 27,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -175,7 +175,6 @@
         "GP.120",
         "GP.196",
         "GP.215",
-        "GP.314",
         "GP.322",
         "GP.324",
         "GP.392",
@@ -185,14 +184,12 @@
         "GP.426",
         "GP.433",
         "GP.435",
-        "GP.453",
         "GP.463",
         "GP.465",
         "GP.466",
         "GP.475",
         "GP.493",
         "GP.560",
-        "GP.646",
         "GP.792",
         "GP.801",
         "GP.805",
@@ -201,13 +198,10 @@
       ]
     },
     "variant": {
-      "count": 2,
+      "count": 0,
       "description": "a likely scribal or editorial variant",
       "recognised": false,
-      "refs": [
-        "GP.84",
-        "GP.340"
-      ]
+      "refs": []
     }
   },
   "lines": [
@@ -1090,26 +1084,11 @@
       "text": "Of his stature he was of evene lengthe,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "variant",
-        "evidence": [
-          "GP.84-greet-of-strengthe: E, Hn read 'of greet' for 'greet of strengthe', which scans",
-          "GP.84-greet-of-strengthe: Cm read 'of gret' for 'greet of strengthe', which scans",
-          "GP.84-greet-of-strengthe: rest read 'gret of' for 'greet of strengthe', which scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.84",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And wonderly deliver, and greet of strengthe."
     },
     {
@@ -3794,33 +3773,11 @@
       "text": "He semed swich, his wordes weren so wyse."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iustyce': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iustyce': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iustyce",
-            "word_index": 0
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.314",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Iustyce he was ful often in assyse,"
     },
     {
@@ -4066,24 +4023,11 @@
       "text": "An housholdere, and that a greet, was he;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "lexicon"
-        ],
-        "cause": "variant",
-        "evidence": [
-          "GP.340-he-was: Riverside prints 'Seint Julian he was in his contree.', which scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.340",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Seint Iulian he was in his contree."
     },
     {
@@ -5552,33 +5496,11 @@
       "text": "That she was out of alle charitee."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'coverchiefs': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'coverchiefs': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "coverchiefs",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.453",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Hir coverchiefs ful fyne were of ground;"
     },
     {
@@ -7982,31 +7904,11 @@
       "text": "Thanne hadde he spent al his philosophye;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Questio': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Questio': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Questio",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.646",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ay '_Questio quid iuris_' wolde he crye."
     },
     {
@@ -10585,13 +10487,13 @@
   ],
   "parts": [
     {
-      "failed": 161,
+      "failed": 156,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8128,
-      "passed": 699,
+      "pass_rate": 0.8186,
+      "passed": 704,
       "total": 860
     }
   ],
@@ -10601,13 +10503,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 161,
-    "failed_excluding_recognised": 159,
-    "pass_rate": 0.8128,
-    "passed": 699,
+    "failed": 156,
+    "failed_excluding_recognised": 154,
+    "pass_rate": 0.8186,
+    "passed": 704,
     "recognised": 2,
     "total": 860,
-    "valid": 701,
-    "valid_rate": 0.8151
+    "valid": 706,
+    "valid_rate": 0.8209
   }
 }
