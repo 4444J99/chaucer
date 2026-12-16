@@ -158,7 +158,9 @@ def spoken_pieces(ipa: str, counted: int, elided: bool = False) -> list[tuple[st
     The scansion may count fewer syllables than the IPA shows: an elided final -e, or a lexicon
     entry that sets a count without a pronunciation (``loved`` as one syllable). Unstressed schwas
     are silenced from the end of the word until the counts agree; the consonants around a silenced
-    schwa join the syllable before it. A word with no schwa to silence is left as it is. When the
+    schwa join the syllable before it. Where the counts still disagree and the word ends in an
+    unstressed ``i`` or ``ɪ`` (a slurred -y), that vowel is silenced and its consonant joins the syllable
+    before it. Any other word with no schwa to silence is left as it is. When the
     scansion ``elided`` the final -e, the final schwa is silenced even if the transcriber marked
     it stressed (``Reve`` as ``rɛ.ˈvə``).
     """
@@ -174,14 +176,18 @@ def spoken_pieces(ipa: str, counted: int, elided: bool = False) -> list[tuple[st
         if n not in silent and "ə" in sylls[n] and not sylls[n].startswith("ˈ"):
             silent.add(n)
             excess -= 1
+    # a slurred light -y ("bisy a man") has no schwa: its final vowel is the one not sounded
+    glide = excess > 0 and len(sylls) > 1 and sylls[-1].endswith(("i", "ɪ"))
     pieces: list[tuple[str, bool]] = []
     for n, syl in enumerate(sylls):
-        if n and n not in silent:
+        if n and n not in silent and not (glide and n == len(sylls) - 1):
             pieces.append((".", False))
         if n in silent:
             head, _, tail = syl.rpartition("ə")
             # the syllable is gone, so its stress mark goes with it
             pieces += [(head.replace("ˈ", ""), False), ("ə", True), (tail, False)]
+        elif glide and n == len(sylls) - 1:
+            pieces += [(syl[:-1], False), (syl[-1], True)]
         else:
             pieces.append((syl, False))
     return [(t, quiet) for t, quiet in pieces if t]

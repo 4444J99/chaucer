@@ -1095,9 +1095,9 @@ line, so no rhyme loses its reading. The General Prologue rises from 694 to 698 
 lines. The entries rest on the printed lines alone: Skeat's notes were not checked for these
 forms (`tests/test_lexicon_gp_pass3.py`).
 
-The fourth General Prologue pass (#256) entered *bisy*: two syllables before a consonant, one
-before a vowel or weak h, as Skeat (*Works*, vol. VI, General Introduction, pp. lxiii-lxiv) says of
-the light syllables, -y among them. It mends GP.321, CYT.1442, MerE.2422 and MerT.1560, breaks no
+The fourth General Prologue pass (#256) entered *bisy* with the slurred light syllables that
+Skeat (*Works*, vol. VI, General Introduction, pp. lxiii-lxiv) describes, -y among them: one
+syllable before *a*, *as*, *him* or *y*, with no pause between, and two elsewhere. It mends GP.321, CYT.1442, MerE.2422 and MerT.1560, breaks no
 passing line and never stands at the end of a verse line. The General Prologue rises from 698 to
 699 of 860 passing lines (`tests/test_lexicon_bisy.py`).
 

@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 54,
+      "count": 55,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -20,6 +20,7 @@
         "ClT.68",
         "ClT.69",
         "ClT.78",
+        "ClT.134",
         "ClT.175",
         "ClT.187",
         "ClT.203",
@@ -70,7 +71,7 @@
       ]
     },
     "final_e": {
-      "count": 110,
+      "count": 109,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -86,7 +87,6 @@
         "ClT.100",
         "ClT.109",
         "ClT.130",
-        "ClT.134",
         "ClT.137",
         "ClT.138",
         "ClT.142",
@@ -2028,22 +2028,20 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "leave the final -e of 'bisy' unsounded"
+          "syncopate an unstressed syllable of 'Deliver'"
         ],
         "recognised": false,
         "repairs": [
           {
-            "cause": "final_e",
+            "cause": "elision",
             "delta": -1,
-            "detail": "leave the final -e of 'bisy' unsounded",
-            "kind": "unsound_final_e",
-            "word": "bisy",
-            "word_index": 6
+            "detail": "syncopate an unstressed syllable of 'Deliver'",
+            "kind": "syncope",
+            "word": "Deliver",
+            "word_index": 0
           }
         ]
       },
@@ -9211,13 +9209,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "masculine",
+      "kind": "feminine",
       "ok": true,
       "reasons": [],
       "ref": "ClT.603",
       "stanza": 79,
       "stanza_line": 1,
-      "syllables": 10,
+      "syllables": 11,
       "text": "As glad, as humble, as bisy in servyse,"
     },
     {
@@ -15087,13 +15085,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "masculine",
+      "kind": "feminine",
       "ok": true,
       "reasons": [],
       "ref": "ClT.1029",
       "stanza": 139,
       "stanza_line": 7,
-      "syllables": 10,
+      "syllables": 11,
       "text": "Grisilde, as she was bisy in his halle."
     },
     {

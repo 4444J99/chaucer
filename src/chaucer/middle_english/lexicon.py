@@ -58,6 +58,11 @@ DEFAULT_LEXICON: Lexicon = {
     "geten": LexEntry(slurred_before=("him",)),
     "somer": LexEntry(slurred_before=("had",)),
     "water": LexEntry(slurred_before=("he",)),
+    # His -y among the light syllables (#256). Held to the four words before which the slur
+    # mends a printed line (GP.321, CYT.1442, MerT.1560, MerE.2422): before "in", "it" and
+    # "ever" (ClT.603, ClT.1029, KnT.2442, SNP.116) "bisy" keeps both syllables, so the -e
+    # that ends each of those lines still sounds.
+    "bisy": LexEntry(slurred_before=("a", "as", "him", "y")),
     # From the same list: ov'rest (A.290) and fith'l (A.296), slurred within the word.
     "overest": LexEntry(ipa="ˈɔːv.rəst", core=2, final_e=False),
     "fithele": LexEntry(ipa="ˈfɪðl", core=1, final_e=False),
@@ -576,12 +581,6 @@ DEFAULT_LEXICON: Lexicon = {
     "fetheres": LexEntry(ipa="ˈfɛð.rəs", core=2, final_e=False),
     "rekene": LexEntry(ipa="ˈrɛk.nə", core=1, final_e=True),
     "wode": LexEntry(ipa="ˈwɔːd", core=1, final_e=False),
-    # General Prologue fourth pass (#256). "bisy" keeps two syllables before a consonant and is
-    # slurred to one before a vowel or weak h, as Skeat, Works vol. VI, General Introduction
-    # pp. lxiii-lxiv, says of the light syllables, -y among them. The entry mends GP.321,
-    # CYT.1442, MerE.2422 and MerT.1560, breaks no passing line and never stands at the end of a
-    # verse line. Its IPA has two syllables and was not checked against a pronouncing source.
-    "bisy": LexEntry(ipa="ˈbɪ.zi", core=1, final_e=True),
 }
 
 
