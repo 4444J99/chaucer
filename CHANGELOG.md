@@ -8,6 +8,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 ## 0.1.0
 
 - Daily composition now refuses an analogue's narrative beat unless its exact passage is reviewed for that story, beat and form; the workflow reports the missing beat without pushing a branch. Two St Eustace passages are reviewed, but no complete story is currently served. Previously committed daily folders and the Plowman sample remain unchanged and are reproduced by a limited historical replay.
+- Follow Skeat’s reading of *so* before *estatly* in GP.281. The General Prologue now passes 705 of 860 lines.
 - A fifth General Prologue lexicon pass (Skeat Notes) enters *deliver*, *iustyce*, *iulian*, *coverchiefs* and *iuris*, each backed by Skeat's *Notes to the Canterbury Tales* (*Works*, vol. V, pinned `skeat-1900-vol5`) or an existing lexicon family: the General Prologue rises from 699 to 704 of 860 passing lines (GP.84, GP.314, GP.340, GP.453, GP.646) and ClT.134 scans too; no passing line is lost and none stands at the end of a verse line.
 - Reconstruction dossiers for pilgrims without a surviving tale identify the recorded link claim and the five passages covered by the separate source check.
 - A sixth full-length machine reconstruction (#211): the third of the Prioress's three priests tells the *Gesta Romanorum* exemplum of the proud emperor Jovinian and its moralisation, 266 labelled lines in `corpus/reconstructions/full/2026-12-14-third-priest/`, none failing a `validate-passage` criterion.
