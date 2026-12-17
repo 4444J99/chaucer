@@ -1110,6 +1110,12 @@ and *iuris* (note to A.646, *quid juris*; GP.646). None breaks a passing line, n
 end of a verse line, and zero rhyme conflicts are added. The General Prologue rises from 699 to 704
 of 860 passing lines (`tests/test_lexicon_gp_pass5.py`).
 
+In GP.281 the unstressed vowel in *so* blends into the first vowel of *estatly* and
+does not count separately, following [Skeat, *Works*, vol. VI, General Introduction,
+§112](https://www.gutenberg.org/ebooks/43097). The rule applies only to this pairing.
+The General Prologue rises from 704 to 705 of 860 passing lines. The corpus regression
+test checks that all other occurrences of *so* keep their scansion (`tests/test_slurring.py`).
+
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
 none lost). Each candidate was tried against every verse line of all 27 committed texts (the 25
@@ -1414,9 +1420,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,925 aligned, 9,946 fit (0.6664: 9,209
-iambic, 638 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 547 of 762
-(0.7178). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,926 aligned, 9,947 fit (0.6664: 9,209
+iambic, 639 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 548 of 763
+(0.7182). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
@@ -3212,6 +3218,11 @@ On 2026-12-14 the fifth General Prologue lexicon pass (*deliver*, *iustyce*, *iu
 `PYTHONPATH=src python3 -m chaucer regenerate` and passed `ruff check .`, `ruff format --check .`,
 and all 1,994 tests via `PYTHONPATH=src python3 -m pytest -q` (including `tests/test_regenerate.py`
 and `tests/test_lexicon_gp_pass5.py`).
+
+On 2026-12-17 the reading at GP.281 was checked against Skeat, vol. VI, §112, and
+the committed artefacts were rebuilt with `PYTHONPATH=src python3 -m chaucer regenerate`.
+The verification commands were `ruff check .`, `ruff format --check .`, and
+`PYTHONPATH=src python3.11 -m pytest -q`.
 
 ## Owner decisions open
 
