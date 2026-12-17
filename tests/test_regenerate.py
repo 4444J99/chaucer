@@ -154,6 +154,24 @@ def test_daily_and_full_steps_follow_the_committed_folders(steps):
     assert len(full.commands) == len(list((ROOT / "corpus/reconstructions/full").iterdir()))
 
 
+def test_older_target_without_historical_replay_uses_its_own_commands(tmp_path):
+    daily = tmp_path / "corpus/reconstructions/daily/2026-12-01"
+    daily.mkdir(parents=True)
+    data = tmp_path / "src/chaucer/data"
+    data.mkdir(parents=True)
+    (data / "full_tales.json").write_text('{"tales": []}', "utf-8")
+    steps = regenerate.steps(tmp_path)
+    sample = next(step for step in steps if step.name.startswith("Reconstruction sample"))
+    daily_step = next(step for step in steps if step.name.startswith("Daily"))
+    assert [command[0] for command in sample.commands] == ["reconstruct-tale"] * 2
+    assert daily_step.commands == (("reconstruct", "--daily", "--date", "2026-12-01"),)
+
+    package = data.parent
+    (package / "__init__.py").write_text("", "utf-8")
+    (package / "cli.py").write_text("def main(argv):\n    return 0\n", "utf-8")
+    regenerate._run_command(("some-old-command",), tmp_path)
+
+
 # ------------------------------------------------------------------ compare and apply
 
 

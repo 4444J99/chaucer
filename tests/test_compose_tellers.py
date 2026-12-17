@@ -11,9 +11,8 @@ import pytest
 
 from chaucer import compose, orders, reconstruct, sources
 from chaucer.cli import main
-from chaucer.corpus import parse_corpus, part_of, rhyme_pairs
-from chaucer.reader import SHORT_NAMES
-from chaucer.validation import rhyme_key, words
+from chaucer.corpus import parse_corpus, part_of
+from chaucer.validation import rhyme_key
 
 ROOT = Path(__file__).parent.parent
 CORPUS = ROOT / "corpus" / "chaucer_gp_skeat.txt"
@@ -33,47 +32,30 @@ def inputs():
 
 @pytest.fixture(scope="module")
 def every_slot(inputs):
-    """Every missing slot under the default plan, composed once."""
-    cat, data, comp, ledger, gp, texts = inputs
-    return {
-        s.id: compose.reconstruct_tale(cat, data, comp, ledger, gp, s.teller.key, s.id, texts=texts)
-        for s in ledger.missing
-    }
+    """Every missing slot under the default plan, planned once."""
+    ledger = inputs[3]
+    return {s.id: _tale(inputs, s.id) for s in ledger.missing}
 
 
 def _tale(inputs, slot_id: str) -> dict:
     cat, data, comp, ledger, gp, texts = inputs
     slot = next(s for s in ledger.missing if s.id == slot_id)
-    return compose.reconstruct_tale(
-        cat, data, comp, ledger, gp, slot.teller.key, slot_id, texts=texts
-    )
+    evidence = compose.dossier(cat, data, comp, ledger, slot, gp, texts)
+    return {"evidence": evidence, "tale_plan": compose.plan_tale(data, comp, slot, evidence)}
 
 
 def _raw() -> dict:
     return json.loads(COMPOSITION.read_text("utf-8"))
 
 
-def test_all_101_missing_slots_compose_scan_and_copy_no_corpus_line(inputs, every_slot):
-    cat, data, comp, ledger, gp, _ = inputs
+def test_all_101_missing_slots_refuse_unreviewed_narrative(inputs, every_slot):
+    cat, data, comp, ledger, gp, texts = inputs
     assert len(every_slot) == len(ledger.missing) == 101
-    known = {}
-    for stem in SHORT_NAMES:  # every committed text, the Tales and the others
-        for line in parse_corpus((ROOT / "corpus" / f"{stem}.txt").read_bytes(), stem):
-            known[compose._normalise(line.text)] = f"{stem}:{line.ref}"
-    for slot_id, result in every_slot.items():
-        assert result["score"]["accepted"], slot_id
-        assert len(result["lines"]) >= 14, slot_id
-        for line in result["lines"]:
-            assert line["label"] == "machine reconstruction", slot_id
-            assert line["sources"], slot_id
-            assert line["scansion"]["ok"], (slot_id, line["text"])
-            assert compose._normalise(line["text"]) not in known, (slot_id, line["text"])
-        # The file as written passes the gate, with the tale ranges resolved as sources.
-        report = reconstruct.check_reconstruction(
-            result["file"], cat, data, gp, extra_sources=compose.analogue_sources(comp)
-        )
-        if report["summary"] is not None:
-            assert report["summary"]["passed"] == report["summary"]["total"], slot_id
+    for slot in ledger.missing:
+        with pytest.raises(compose.CompositionError, match=r"no reviewed .* beat"):
+            compose.reconstruct_tale(
+                cat, data, comp, ledger, gp, slot.teller.key, slot.id, texts=texts
+            )
 
 
 def test_every_teller_with_a_surviving_tale_has_a_profile(inputs):
@@ -160,24 +142,18 @@ def test_the_verse_form_follows_the_surviving_tale_and_the_plan_says_which(
     assert plan["verse_form"] == composed
     assert plan["model_verse_form"] == recorded
     assert reason in plan["verse_form_reason"]
-    header = next(r for r in result["file"].splitlines() if r.startswith("# model:"))
-    assert header.endswith(f"verse form {composed}") or f"surviving tale is in {recorded}" in header
-    if composed != "heroic_couplet":
-        size = compose.COMPOSED_FORMS[composed]
-        assert f"# form: {composed} MR" in result["file"]
-        assert len(result["lines"]) % size == 0
-        for beat in plan["beats"]:
-            assert sum(1 for x in result["lines"] if x["beat"] == beat["n"]) == size
-    else:
-        assert "# form:" not in result["file"]
-        assert len(result["lines"]) % 2 == 0
 
 
 def test_rhyme_royal_drafts_are_read_by_their_stanzas(inputs):
-    result = _tale(inputs, "second-nun.outbound-2")
-    lines = parse_corpus(result["file"].encode(), "draft")
+    from chaucer import fidelity, validation
+
+    text = "# form: rhyme_royal MR\n" + "\n".join(
+        f"MR.{n}\t{line}" for n, line in enumerate(fidelity.REVIEWED[0].lines, 1)
+    )
+    lines = parse_corpus(text.encode(), "draft")
     assert {x.form for x in lines} == {"rhyme_royal"}
-    rhyme = next(c for c in result["score"]["passage_validation"]["criteria"] if c["id"] == "rhyme")
+    report = validation.validate_passage(lines, validation.profile_corpus(inputs[4]), None, "gp")
+    rhyme = next(c for c in report["criteria"] if c["id"] == "rhyme")
     # ababbcc: four rhyme pairs per stanza (1-3, 2-4, 4-5, 6-7), not three couplets and a line
     assert rhyme["measured"]["couplets"] == len(lines) // 7 * 4
     assert rhyme["measured"]["unpaired_line"] is None
@@ -186,14 +162,17 @@ def test_rhyme_royal_drafts_are_read_by_their_stanzas(inputs):
 def test_tellers_with_a_tale_open_with_a_told_prologue_and_taleless_pilgrims_never_do(
     inputs, every_slot
 ):
-    _, _, comp, _, _, _ = inputs
-    scope = {t.id: t.scope for t in comp.templates}
-    for slot_id, result in every_slot.items():
-        told = result["evidence"]["teller"]["gp_order"] in comp.tellers
-        first = result["lines"][0]
-        assert (scope[first["template"]] == "told") is told, slot_id
-        if not told:
-            assert {scope[x["template"]] for x in result["lines"]} == {"any"}, slot_id
+    _, _, comp, ledger, _, _ = inputs
+    for slot in ledger.missing:
+        profile = comp.profile(slot.teller.gp_order)
+        form = every_slot[slot.id]["tale_plan"]["verse_form"]
+        applicable = [
+            t
+            for t in comp.templates
+            if t.function == "prologue" and t.form == form and compose._serves(t, profile)
+        ]
+        assert applicable, slot.id
+        assert all((t.scope == "told") == (profile.gp_order in comp.tellers) for t in applicable)
 
 
 def test_the_two_analogues_alternate_over_a_tellers_slots(inputs):
@@ -304,8 +283,10 @@ def test_every_analogue_is_cited_and_used(inputs):
 
 
 def test_the_checker_resolves_a_tale_range_only_when_told_it(inputs):
+    from chaucer import _legacy_artifacts
+
     cat, data, comp, _, gp, _ = inputs
-    text = _tale(inputs, "knight.outbound-2")["file"]
+    text = _legacy_artifacts.daily_files("2026-12-10")["draft.txt"]
     extra = {k: v for k, v in compose.analogue_sources(comp).items() if k.startswith("analogue:")}
     with pytest.raises(reconstruct.ReconstructionError, match="chaucer_knt_skeat"):
         reconstruct.check_reconstruction(text, cat, data, gp, extra_sources=extra)
@@ -318,24 +299,20 @@ def test_the_checker_resolves_a_tale_range_only_when_told_it(inputs):
 def test_cli_composes_and_checks_a_teller_with_a_tale(tmp_path, capsys, monkeypatch):
     monkeypatch.chdir(ROOT)
     out = tmp_path / "monk.txt"
-    assert main(["reconstruct-tale", "--pilgrim", "monk", "-o", str(out)]) == 0
+    assert main(["reconstruct-tale", "--pilgrim", "monk", "-o", str(out)]) == 2
     err = capsys.readouterr().err
-    assert "monk.outbound-2: 72/72 lines scan" in err and "check-reconstruction: 72/72" in err
-    assert main(["check-reconstruction", str(out), "--min-pass-rate", "1"]) == 0
-    assert "form: monk_stanza" in capsys.readouterr().out
+    assert "no reviewed monk_stanza" in err
+    assert not out.exists()
 
-    assert main(["reconstruct-tale", "--pilgrim", "parson", "--slot", "parson.homeward-2"]) == 0
+    assert main(["reconstruct-tale", "--pilgrim", "parson", "--slot", "parson.homeward-2"]) == 2
     err = capsys.readouterr().err
-    assert "parson.homeward-2" in err and "no meter gate for prose" in err
+    assert "no reviewed" in err
 
-    assert main(["reconstruct-tale", "--pilgrim", "clerk", "--format", "text"]) == 0
-    text = capsys.readouterr().out
-    assert "Surviving tale: The Clerk's Tale, chaucer_cl_skeat:ClT.57-ClT.1176" in text
-    assert "Sources and analogues of The Clerk's Tale (data/sources_analogues.json):" in text
-    assert "Verse form: the verse form of The Clerk's Tale, which the composer follows" in text
+    assert main(["reconstruct-tale", "--pilgrim", "clerk", "--format", "text"]) == 2
+    assert "no reviewed" in capsys.readouterr().err
 
-    assert main(["reconstruct-tale", "--pilgrim", "parson", "--format", "text"]) == 0
-    assert "no meter gate for the slot's recorded form (prose)" in capsys.readouterr().out
+    assert main(["reconstruct-tale", "--pilgrim", "parson", "--format", "text"]) == 2
+    assert "no reviewed" in capsys.readouterr().err
 
 
 # --------------------------------------------------------------------------- the Monk's stanza
@@ -347,43 +324,27 @@ def _rhyme_index() -> dict:
     return json.loads((ROOT / "corpus" / "rhyme" / "rhyme_index.json").read_text("utf-8"))
 
 
-def test_every_monk_slot_is_drafted_in_the_monks_stanza(inputs):
+def test_every_monk_slot_plans_the_monks_stanza_and_refuses_unreviewed_beats(inputs):
     ledger = inputs[3]
     assert sorted(s.id for s in ledger.missing if s.teller.key == "monk") == sorted(MONK_SLOTS)
     for slot_id in MONK_SLOTS:
         result = _tale(inputs, slot_id)
         assert result["tale_plan"]["verse_form"] == "monk_stanza", slot_id
-        assert "# form: monk_stanza MR" in result["file"]
-        assert result["score"]["form"] == "monk_stanza"
-        assert result["score"]["meter"]["passed"] == result["score"]["meter"]["total"]
-        # every beat is one stanza from its own template: none is used twice in one draft
-        by_beat = {}
-        for x in result["lines"]:
-            by_beat.setdefault(x["beat"], []).append(x)
-        assert all(len(rows) == 8 for rows in by_beat.values()), slot_id
-        templates = [rows[0]["template"] for rows in by_beat.values()]
-        assert len(templates) == len(set(templates)), slot_id
-        assert all(t.endswith(tuple(f"-mk-{n}" for n in range(1, 10))) for t in templates)
-        # the validator reads the draft by the Monk's eight-line stanzas
-        parsed = parse_corpus(result["file"].encode(), "draft")
-        assert {x.form for x in parsed} == {"monk_stanza"}
-        assert len(rhyme_pairs(parsed)) == 5 * len(by_beat)
-        # deterministic byte for byte
-        assert _tale(inputs, slot_id)["file"] == result["file"]
+        cat, data, comp, ledger, gp, texts = inputs
+        with pytest.raises(compose.CompositionError, match="no reviewed monk_stanza"):
+            compose.reconstruct_tale(cat, data, comp, ledger, gp, "monk", slot_id, texts=texts)
 
 
 @pytest.mark.parametrize("slot_id", MONK_SLOTS)
 def test_each_monk_stanza_rhymes_ababbcbc_line_by_line(inputs, slot_id):
-    result = _tale(inputs, slot_id)
-    lines = [x["text"] for x in result["lines"]]
-    for start in range(0, len(lines), 8):
-        stanza = lines[start : start + 8]
-        ends = [words(line)[-1].lower() for line in stanza]
+    assert _tale(inputs, slot_id)["tale_plan"]["verse_form"] == "monk_stanza"
+    for template in (t for t in inputs[2].templates if t.form == "monk_stanza"):
+        ends = [compose.rhyme_word(line) for line in template.lines]
         keys = [rhyme_key(word) for word in ends]
         for letter in "abc":
             rows = [n for n, x in enumerate("ababbcbc") if x == letter]
-            assert len({keys[n] for n in rows}) == 1, (slot_id, start, letter, ends)
-            assert len({ends[n] for n in rows}) == len(rows), (slot_id, start, letter, ends)
+            assert len({keys[n] for n in rows}) == 1, (slot_id, template.id, letter, ends)
+            assert len({ends[n] for n in rows}) == len(rows), (slot_id, template.id, letter, ends)
         assert keys[0] != keys[1] and keys[1] != keys[5] and keys[0] != keys[5], (slot_id, ends)
 
 

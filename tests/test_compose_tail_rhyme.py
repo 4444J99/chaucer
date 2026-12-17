@@ -6,23 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from chaucer import compose, orders, reconstruct
+from chaucer import compose, orders, reconstruct, validation
 from chaucer.corpus import parse_corpus, rhyme_pairs
 
 ROOT = Path(__file__).parent.parent
 
 
 def test_chaucer_slot_composes_sourced_aabccb_stanzas_with_443443_feet():
-    catalogue = orders.load_catalogue()
-    data = reconstruct.load_data(catalogue)
-    composition = compose.load_composition(catalogue, data)
-    ledger = reconstruct.build_ledger(catalogue, data)
-    gp = parse_corpus((ROOT / "corpus/chaucer_gp_skeat.txt").read_bytes(), "chaucer_gp_skeat")
-    texts = compose.load_texts(ROOT / "corpus", ["chaucer_th_skeat", "chaucer_mel_skeat"])
-
-    result = compose.reconstruct_tale(
-        catalogue, data, composition, ledger, gp, "chaucer-pilgrim", texts=texts
-    )
+    _, _, _, _, result = _draft_inputs()
     drafted = parse_corpus(result["file"].encode(), "draft")
 
     assert result["tale_plan"]["verse_form"] == "tail_rhyme"
@@ -72,15 +63,7 @@ def test_tail_rhyme_templates_are_distinct_and_carry_the_beat_fillers():
 
 
 def test_a_tail_rhyme_draft_does_not_repeat_one_stanza_for_every_beat():
-    catalogue = orders.load_catalogue()
-    data = reconstruct.load_data(catalogue)
-    composition = compose.load_composition(catalogue, data)
-    ledger = reconstruct.build_ledger(catalogue, data)
-    gp = parse_corpus((ROOT / "corpus/chaucer_gp_skeat.txt").read_bytes(), "chaucer_gp_skeat")
-    texts = compose.load_texts(ROOT / "corpus", ["chaucer_th_skeat", "chaucer_mel_skeat"])
-    result = compose.reconstruct_tale(
-        catalogue, data, composition, ledger, gp, "chaucer-pilgrim", texts=texts
-    )
+    _, _, _, _, result = _draft_inputs()
     lines = [line["text"] for line in result["lines"]]
     stanzas = {tuple(lines[i : i + 6]) for i in range(0, len(lines), 6)}
     assert len(stanzas) == len(lines) // 6
@@ -88,15 +71,52 @@ def test_a_tail_rhyme_draft_does_not_repeat_one_stanza_for_every_beat():
 
 
 def _draft_inputs():
+    """Build an in-memory synthetic template fixture, never a live narrative draft."""
     catalogue = orders.load_catalogue()
     data = reconstruct.load_data(catalogue)
     composition = compose.load_composition(catalogue, data)
     ledger = reconstruct.build_ledger(catalogue, data)
     gp = parse_corpus((ROOT / "corpus/chaucer_gp_skeat.txt").read_bytes(), "chaucer_gp_skeat")
     texts = compose.load_texts(ROOT / "corpus", ["chaucer_th_skeat", "chaucer_mel_skeat"])
-    result = compose.reconstruct_tale(
-        catalogue, data, composition, ledger, gp, "chaucer-pilgrim", texts=texts
-    )
+    slot = compose.choose_slot(ledger, composition, "chaucer-pilgrim", None)
+    evidence = compose.dossier(catalogue, data, composition, ledger, slot, gp, texts)
+    plan = compose.plan_tale(data, composition, slot, evidence)
+    profile = composition.profile(slot.teller.gp_order)
+    adaptation = composition.adaptations[plan["analogue"]]
+    lines = []
+    for beat in plan["beats"]:
+        fields = dict(adaptation.fillers)
+        if beat["function"] == "prologue":
+            trait = next(t for t in profile.traits if t.ref == beat["trait"])
+            fields = {"teller": (profile.teller,), "trait": trait.fill}
+        template = next(
+            t
+            for t in composition.templates
+            if t.form == "tail_rhyme" and t.function == beat["function"]
+        )
+        made, _ = compose._couplet(
+            template, fields, compose._seed(slot.id) + beat["n"], None, set()
+        )
+        for text, feet in zip(made, (4, 4, 3, 4, 4, 3), strict=True):
+            lines.append(
+                {
+                    "ref": f"MR.{len(lines) + 1}",
+                    "text": text,
+                    "label": "machine reconstruction",
+                    "beat": beat["n"],
+                    "sources": [*beat["sources"], template.source],
+                    "scansion": compose._scan(text, None, feet),
+                }
+            )
+    text = compose.render_file(data, composition, ledger, slot, plan, lines, data.start_date)
+    parsed = parse_corpus(text.encode(), "draft")
+    passage = validation.validate_passage(parsed, validation.profile_corpus(gp), None, "gp")
+    result = {
+        "file": text,
+        "lines": lines,
+        "tale_plan": plan,
+        "score": {"passage_validation": passage},
+    }
     return catalogue, data, composition, gp, result
 
 

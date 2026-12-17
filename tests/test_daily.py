@@ -105,19 +105,8 @@ def test_a_day_of_a_teller_with_a_surviving_tale_takes_that_slot():
 
 
 def test_a_daily_run_for_a_teller_with_a_tale_cites_it_and_says_which_form():
-    files = _run(dt.date(2026, 12, 18))  # clerk.outbound-2, rhyme royal
-    evidence = json.loads(files["evidence.json"])
-    assert evidence["selection"]["slot_id"] == "clerk.outbound-2"
-    assert evidence["tale_plan"]["verse_form"] == "rhyme_royal"
-    assert "# form: rhyme_royal MR" in files["draft.txt"]
-    assert (
-        "- Surviving tale: The Clerk's Tale, `chaucer_cl_skeat:ClT.57-ClT.1176`"
-        in (files["README.md"])
-    )
-    assert "- Verse form: the verse form of The Clerk's Tale" in files["README.md"]
-    report = json.loads(files["validation.json"])
-    assert report["check"]["summary"]["passed"] == report["check"]["summary"]["total"] == 77
-    assert "chaucer_cl_skeat:ClT.57-ClT.1176" in report["check"]["sources"]
+    with pytest.raises(compose.CompositionError, match=r"no reviewed .* beat"):
+        _run(dt.date(2026, 12, 18))
 
 
 def test_a_date_before_the_schedule_is_refused():
@@ -127,8 +116,10 @@ def test_a_date_before_the_schedule_is_refused():
 
 
 def test_the_run_is_deterministic_and_every_file_carries_the_label():
-    date = dt.date(2026, 12, 9)
-    first, second = _run(date), _run(date)
+    from chaucer import _legacy_artifacts
+
+    first = _legacy_artifacts.daily_files("2026-12-09")
+    second = _legacy_artifacts.daily_files("2026-12-09")
     assert first == second
     assert set(first) == FILES
     for name, content in first.items():
@@ -139,7 +130,9 @@ def test_the_run_is_deterministic_and_every_file_carries_the_label():
 
 
 def test_every_draft_line_is_labelled_sourced_and_validated_from_the_written_file():
-    files = _run(dt.date(2026, 12, 3))
+    from chaucer import _legacy_artifacts
+
+    files = _legacy_artifacts.daily_files("2026-12-03")
     evidence = json.loads(files["evidence.json"])
     report = json.loads(files["validation.json"])
     lines = evidence["lines"]
@@ -163,7 +156,9 @@ def test_every_draft_line_is_labelled_sourced_and_validated_from_the_written_fil
 
 
 def test_nothing_is_attributed_to_chaucer_or_the_owner():
-    files = _run(dt.date(2026, 12, 20))
+    from chaucer import _legacy_artifacts
+
+    files = _legacy_artifacts.daily_files("2026-12-01")
     header = [r for r in files["draft.txt"].splitlines() if r.startswith("# generator:")]
     assert header == [
         r for r in header if r.startswith("# generator: template composer chaucer.compose/1")
@@ -173,21 +168,20 @@ def test_nothing_is_attributed_to_chaucer_or_the_owner():
 
 
 def test_committed_sample_folder_equals_a_fresh_run():
-    files = _run(dt.date(2026, 12, 1))
+    from chaucer import _legacy_artifacts
+
+    files = _legacy_artifacts.daily_files("2026-12-01")
     assert {p.name for p in SAMPLE.iterdir()} == FILES
     for name, content in files.items():
         assert (SAMPLE / name).read_text("utf-8") == content, name
 
 
-def test_cli_writes_the_dated_folder(tmp_path, capsys):
+def test_cli_refuses_to_write_an_unreviewed_dated_folder(tmp_path, capsys):
     code = main(["reconstruct", "--daily", "--date", "2026-12-01", "--out-dir", str(tmp_path)])
-    assert code == 0
-    folder = tmp_path / "2026-12-01"
-    assert {p.name for p in folder.iterdir()} == FILES
-    for p in folder.iterdir():
-        assert p.read_text("utf-8") == (SAMPLE / p.name).read_text("utf-8")
+    assert code == 2
+    assert not any(tmp_path.iterdir())
     err = capsys.readouterr().err
-    assert "yeoman-knights-servant.outbound-1" in err and "machine reconstruction" in err
+    assert "no reviewed" in err and "beat" in err
 
 
 def test_cli_requires_daily_and_refuses_bad_dates(tmp_path, capsys):

@@ -44,7 +44,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from . import validation
+from . import fidelity, validation
 from .corpus import SCHEMES, CorpusLine, parse_corpus, part_of, runs
 from .corpus import _parse as _parse_rows
 from .middle_english import Lexicon, scan_line, validate
@@ -899,6 +899,18 @@ def plan_tale(
         {"function": b.function, "gloss": b.gloss, "sources": [analogue_src]}
         for b in adaptation.beats
     ]
+    if adaptation.analogue == "golden-legend-eustace":
+        # Caxton's Life ends with the reunited family refusing sacrifice and dying in
+        # the heated brazen ox. Reunion alone would give a materially false ending.
+        moral = next((i for i, beat in enumerate(beats) if beat["function"] == "moral"), len(beats))
+        beats.insert(
+            moral,
+            {
+                "function": "test",
+                "gloss": "The family refuses sacrifice and is martyred in a heated brazen ox.",
+                "sources": [analogue_src],
+            },
+        )
     beats.append(
         {
             "function": "close",
@@ -1031,7 +1043,23 @@ def compose(
     seed = _seed(slot.id)
     used: set[str] = set()
     out: list[dict[str, Any]] = []
+    # Fail before making any draft: every narrative beat needs an individually reviewed,
+    # literal passage. A function match or an analogue citation alone proves nothing.
     for beat in plan["beats"]:
+        if beat["function"] in {"prologue", "moral", "close"}:
+            continue
+        if (
+            fidelity.reviewed_passage(adaptation.analogue, beat["n"] - 1, beat["gloss"], form)
+            is None
+        ):
+            raise CompositionError(
+                f"no reviewed {form} passage for {adaptation.analogue} beat "
+                f"{beat['n']} ({beat['function']}): {beat['gloss']}"
+            )
+    for beat in plan["beats"]:
+        reviewed = fidelity.reviewed_passage(
+            adaptation.analogue, beat["n"] - 1, beat["gloss"], form
+        )
         fields: dict[str, tuple[str, ...]] = dict(adaptation.fillers)
         if beat["function"] == "prologue":
             trait = next(t for t in profile.traits if t.ref == beat["trait"])
@@ -1043,6 +1071,16 @@ def compose(
             and t.form == form
             and _serves(t, profile, adaptation.analogue)
         ]
+        if beat["function"] not in {"prologue", "moral", "close"}:
+            assert reviewed is not None
+            candidates = [
+                Template(
+                    f"reviewed-{adaptation.analogue}-{reviewed.beat}",
+                    beat["function"],
+                    reviewed.lines,
+                    form,
+                )
+            ]
         fresh = [t for t in candidates if t.id not in used] or candidates
         # Templates suffixed ``-validated`` are composed couplets already shown by the full
         # reconstruction instrument to pass every passage criterion.  Prefer them for the short
@@ -1063,6 +1101,10 @@ def compose(
                 f"that scan with the {adaptation.analogue} fillers"
             )
         template, couplet, values = chosen
+        if beat["function"] not in {"prologue", "moral", "close"} and not fidelity.tells_beat(
+            adaptation.analogue, beat["n"] - 1, beat["gloss"], form, couplet
+        ):
+            raise CompositionError(f"draft lines do not tell beat {beat['n']}: {beat['gloss']}")
         used.add(template.id)
         feet = (4, 4, 3, 4, 4, 3) if form == "tail_rhyme" else (5,) * len(couplet)
         for text, line_feet in zip(couplet, feet, strict=True):
@@ -1190,6 +1232,10 @@ def reconstruct_tale(
     plan = plan_tale(data, comp, slot, evidence)
     lines = compose(comp, slot, plan, corpus_lines, lexicon, texts)
     text = render_file(data, comp, ledger, slot, plan, lines, made_on)
+    written = parse_corpus(text.encode("utf-8"), "draft")
+    if [(x.ref, x.text) for x in written] != [(x["ref"], x["text"]) for x in lines]:
+        raise CompositionError("the written draft does not hold the composed lines")
+    fidelity.check_draft(plan, lines)
     check = check_reconstruction(
         text, catalogue, data, corpus_lines, lexicon, extra_sources=analogue_sources(comp)
     )
