@@ -2394,7 +2394,7 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 
 On 2026-12-17 the source-fidelity gate passed `ruff check .` ("All checks passed!"),
 `ruff format --check .` ("150 files already formatted"), `PYTHONPATH=src python3 -m pytest -q`
-("2018 passed in 596.03s (0:09:56)") and `PYTHONPATH=src python3 -m chaucer regenerate --check`
+("2020 passed in 616.29s (0:10:16)") and `PYTHONPATH=src python3 -m chaucer regenerate --check`
 ("regenerate --check: 0 file(s) differ from a fresh build"). The committed daily folders and
 Plowman sample reproduce through the explicitly limited historical replay. No complete new story
 is served yet; the Eustace vision and later beats remain unreviewed and are refused.

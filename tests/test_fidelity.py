@@ -75,3 +75,31 @@ def test_daily_eustace_refuses_before_writing_any_files(tmp_path, capsys):
     assert "golden-legend-eustace beat 4 (helper)" in error
     assert "crucified Christ" in error
     assert not any(tmp_path.iterdir())
+
+
+def test_eustace_custom_adaptation_without_moral_refuses_cleanly(tmp_path, capsys):
+    raw = json.loads(
+        (Path(__file__).parent.parent / "src/chaucer/data/composition.json").read_text("utf-8")
+    )
+    eustace = next(a for a in raw["adaptations"] if a["analogue"] == "golden-legend-eustace")
+    eustace["beats"] = [b for b in eustace["beats"] if b["function"] != "moral"]
+    composition = tmp_path / "composition.json"
+    composition.write_text(json.dumps(raw), "utf-8")
+    output = tmp_path / "out"
+    code = main(
+        [
+            "reconstruct",
+            "--daily",
+            "--date",
+            "2026-12-14",
+            "--composition",
+            str(composition),
+            "--out-dir",
+            str(output),
+        ]
+    )
+    error = capsys.readouterr().err
+    assert code == 2
+    assert "golden-legend-eustace beat 4 (helper)" in error
+    assert "Traceback" not in error
+    assert not output.exists()

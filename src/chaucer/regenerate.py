@@ -106,6 +106,7 @@ def steps(root: Path | str = ".") -> list[Step]:
     full-length tales are those in ``src/chaucer/data/full_tales.json``.
     """
     root = Path(root)
+    has_historical_replay = (root / "src/chaucer/_legacy_artifacts.py").is_file()
 
     def c(stem: str, suffix: str = ".txt") -> str:
         return f"corpus/{stem}{suffix}"
@@ -345,7 +346,26 @@ def steps(root: Path | str = ".") -> list[Step]:
         Step(
             "Reconstruction sample (Plowman, outbound slot)",
             "historical replay of the committed Plowman sample",
-            (("_historical-plowman",),),
+            (("_historical-plowman",),)
+            if has_historical_replay
+            else (
+                (
+                    "reconstruct-tale",
+                    "--pilgrim",
+                    "plowman",
+                    "-o",
+                    "corpus/reconstructions/plowman.outbound-1.txt",
+                ),
+                (
+                    "reconstruct-tale",
+                    "--pilgrim",
+                    "plowman",
+                    "--format",
+                    "json",
+                    "-o",
+                    "corpus/reconstructions/plowman.outbound-1.json",
+                ),
+            ),
             (
                 "corpus/reconstructions/plowman.outbound-1.txt",
                 "corpus/reconstructions/plowman.outbound-1.json",
@@ -360,7 +380,7 @@ def steps(root: Path | str = ".") -> list[Step]:
             "chaucer reconstruct --daily --date <YYYY-MM-DD> for new dates",
             tuple(
                 ("_historical-daily", d)
-                if d in HISTORICAL_DATES
+                if has_historical_replay and d in HISTORICAL_DATES
                 else ("reconstruct", "--daily", "--date", d)
                 for d in _daily_dates(root)
             ),
@@ -426,15 +446,16 @@ def _cwd(path: Path) -> Iterator[None]:
 _RUNNER = """
 import contextlib, io, json, sys
 from chaucer.cli import main
-from chaucer import _legacy_artifacts
 for argv in json.loads(sys.argv[1]):
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         try:
             if argv[0] == "_historical-plowman":
+                from chaucer import _legacy_artifacts
                 _legacy_artifacts.write_plowman()
                 code = 0
             elif argv[0] == "_historical-daily":
+                from chaucer import _legacy_artifacts
                 _legacy_artifacts.write_daily(argv[1])
                 code = 0
             else:

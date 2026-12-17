@@ -902,7 +902,7 @@ def plan_tale(
     if adaptation.analogue == "golden-legend-eustace":
         # Caxton's Life ends with the reunited family refusing sacrifice and dying in
         # the heated brazen ox. Reunion alone would give a materially false ending.
-        moral = next(i for i, beat in enumerate(beats) if beat["function"] == "moral")
+        moral = next((i for i, beat in enumerate(beats) if beat["function"] == "moral"), len(beats))
         beats.insert(
             moral,
             {
