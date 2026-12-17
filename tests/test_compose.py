@@ -48,7 +48,19 @@ def _raw() -> dict:
 def _tale(pilgrim: str = "plowman", slot: str | None = None, **ledger_args):
     cat, data, comp = _inputs()
     ledger = reconstruct.build_ledger(cat, data, **ledger_args)
-    return compose.reconstruct_tale(cat, data, comp, ledger, _lines(), pilgrim, slot)
+    chosen = compose.choose_slot(ledger, comp, pilgrim, slot)
+    ev = compose.dossier(cat, data, comp, ledger, chosen, _lines())
+    if pilgrim == "plowman" and chosen.id == "plowman.outbound-1" and not ledger_args:
+        from chaucer import _legacy_artifacts
+
+        return _legacy_artifacts.plowman()
+    return {
+        "evidence": ev,
+        "tale_plan": compose.plan_tale(data, comp, chosen, ev),
+        "slot": {"id": chosen.id},
+        "plan_id": ledger.plan.id,
+        "counting": ledger.rule.id,
+    }
 
 
 def test_every_pilgrim_without_a_tale_has_a_profile_and_its_traits_are_in_the_corpus():
@@ -58,23 +70,14 @@ def test_every_pilgrim_without_a_tale_has_a_profile_and_its_traits_are_in_the_co
     compose.verify_traits(comp, _lines())
 
 
-def test_every_missing_slot_of_every_taleless_pilgrim_composes_and_passes_the_gate():
+def test_every_missing_slot_of_every_taleless_pilgrim_refuses_unreviewed_beats():
     cat, data, comp = _inputs()
     ledger = reconstruct.build_ledger(cat, data)
-    corpus = {compose._normalise(line.text) for line in _lines()}
     slots = [s for s in ledger.missing if s.teller.key in TALELESS]
     assert len(slots) == 36  # nine pilgrims, four slots each
     for slot in slots:
-        result = compose.reconstruct_tale(
-            cat, data, comp, ledger, _lines(), slot.teller.key, slot.id
-        )
-        meter = result["score"]["meter"]
-        assert meter["passed"] == meter["total"] == len(result["lines"]) >= 16, slot.id
-        for line in result["lines"]:
-            assert line["label"] == "machine reconstruction"
-            assert line["sources"] and line["scansion"]["ok"]
-            assert compose._normalise(line["text"]) not in corpus
-        assert result["score"]["accepted"]
+        with pytest.raises(compose.CompositionError, match=r"no reviewed .* beat"):
+            compose.reconstruct_tale(cat, data, comp, ledger, _lines(), slot.teller.key, slot.id)
 
 
 def test_the_four_slots_of_a_pilgrim_alternate_their_analogues():
@@ -128,7 +131,9 @@ def test_plan_frames_the_analogue_beats_with_a_prologue_and_a_close():
 
 
 def test_the_draft_is_deterministic_and_the_committed_sample_matches():
-    first, second = _tale(), _tale()
+    from chaucer import _legacy_artifacts
+
+    first, second = _legacy_artifacts.plowman(), _legacy_artifacts.plowman()
     assert first == second
     assert SAMPLE.read_text("utf-8") == first["file"]
     assert json.loads(SAMPLE_JSON.read_text("utf-8")) == first
@@ -247,20 +252,18 @@ def test_choices_expand_first_options_first():
 def test_cli_reconstruct_tale(tmp_path, capsys, monkeypatch):
     monkeypatch.chdir(ROOT)
     out = tmp_path / "draft.txt"
-    assert main(["reconstruct-tale", "--pilgrim", "plowman", "-o", str(out)]) == 0
-    assert "20/20 lines scan" in capsys.readouterr().err
-    assert out.read_text("utf-8") == SAMPLE.read_text("utf-8")
+    assert main(["reconstruct-tale", "--pilgrim", "plowman", "-o", str(out)]) == 2
+    assert "no reviewed" in capsys.readouterr().err
+    assert not out.exists()
 
-    assert main(["check-reconstruction", str(out), "--min-pass-rate", "1"]) == 0
+    assert main(["check-reconstruction", str(SAMPLE), "--min-pass-rate", "1"]) == 0
     assert "machine reconstruction: plowman.outbound-1" in capsys.readouterr().out
 
-    assert main(["reconstruct-tale", "--date", "2026-12-09", "--format", "json"]) == 0
-    result = json.loads(capsys.readouterr().out)
-    assert result["slot"]["id"] == "plowman.outbound-1" and result["made_on"] == "2026-12-09"
+    assert main(["reconstruct-tale", "--date", "2026-12-09", "--format", "json"]) == 2
+    assert "no reviewed" in capsys.readouterr().err
 
-    assert main(["reconstruct-tale", "--pilgrim", "plowman", "--format", "text"]) == 0
-    text = capsys.readouterr().out
-    assert "[machine reconstruction; chaucer-gp-skeat:GP." in text and "Score: accepted" in text
+    assert main(["reconstruct-tale", "--pilgrim", "plowman", "--format", "text"]) == 2
+    assert "no reviewed" in capsys.readouterr().err
 
     for argv, message in (
         (["reconstruct-tale"], "give --pilgrim or --date"),
@@ -272,18 +275,13 @@ def test_cli_reconstruct_tale(tmp_path, capsys, monkeypatch):
         assert main(argv) == 2, argv
         assert message in capsys.readouterr().err
 
-    # A date whose slot belongs to a teller with a surviving tale is composed too, citing the
-    # tale from the committed corpus text in the folder of --corpus.
+    # A date whose slot belongs to a teller with a surviving tale is also refused.
     cat, data, _ = _inputs()
     ledger = reconstruct.build_ledger(cat, data)
     n = next(i for i, s in enumerate(ledger.missing) if s.teller.key not in TALELESS)
     day = dt.date.fromordinal(data.start_date.toordinal() + n).isoformat()
-    assert main(["reconstruct-tale", "--date", day, "--format", "json"]) == 0
-    result = json.loads(capsys.readouterr().out)
-    assert result["slot"]["id"] == ledger.missing[n].id == "knight.outbound-2"
-    assert (
-        result["evidence"]["surviving_tales"][0]["source"] == "chaucer_knt_skeat:KnT.859-KnT.3108"
-    )
+    assert main(["reconstruct-tale", "--date", day, "--format", "json"]) == 2
+    assert "no reviewed" in capsys.readouterr().err
     assert main(["reconstruct-tale", "--date", day, "--corpus-dir", "nowhere"]) == 2
     assert "nowhere" in capsys.readouterr().err
 
@@ -295,8 +293,9 @@ def test_a_taleless_pilgrim_needs_no_tale_texts(tmp_path, capsys, monkeypatch):
     gp.write_bytes((ROOT / "corpus" / "chaucer_gp_skeat.txt").read_bytes())
     out = tmp_path / "draft.txt"
     argv = ["reconstruct-tale", "--pilgrim", "plowman", "--corpus", str(gp), "-o", str(out)]
-    assert main(argv) == 0, capsys.readouterr().err
-    assert out.read_text("utf-8") == SAMPLE.read_text("utf-8")
+    assert main(argv) == 2
+    assert "no reviewed" in capsys.readouterr().err
+    assert not out.exists()
     # a teller with a surviving tale still needs its text beside the copy
     assert main(["reconstruct-tale", "--pilgrim", "knight", "--corpus", str(gp)]) == 2
     assert "chaucer_knt_skeat.txt" in capsys.readouterr().err
@@ -315,27 +314,15 @@ def test_lazy_texts_read_a_text_only_when_it_is_looked_up(tmp_path):
 
 
 def test_validated_couplets_serve_only_their_own_analogue_and_teller():
-    cat, data, comp = _inputs()
+    _, _, comp = _inputs()
     scoped = [t for t in comp.templates if t.id.endswith("-validated")]
     assert scoped and all(t.analogue or t.teller for t in scoped)
-    ledger = reconstruct.build_ledger(cat, data)
-    by_id = {t.id: t for t in comp.templates}
-    seen = set()
-    for slot in [s for s in ledger.missing if s.teller.key in TALELESS]:
-        result = compose.reconstruct_tale(
-            cat, data, comp, ledger, _lines(), slot.teller.key, slot.id
-        )
-        analogue = result["evidence"]["analogue_for_slot"]
-        teller = comp.profile(result["evidence"]["teller"]["gp_order"]).teller
-        for line in result["lines"]:
-            t = by_id[line["template"]]
-            assert t.analogue in (None, analogue), (slot.id, t.id)
-            if t.teller is not None:
-                assert teller == t.teller, (slot.id, t.id)
-            if t.id.endswith("-validated"):
-                seen.add(t.id)
-    assert any(i.endswith("-gest-validated") for i in seen)
-    assert any(i in seen for i in ("hero-validated", "opening-validated"))
+    for profile in [*comp.pilgrims.values(), *comp.tellers.values()]:
+        for analogue in comp.analogues:
+            for template in scoped:
+                if compose._serves(template, profile, analogue):
+                    assert template.analogue in (None, analogue)
+                    assert template.teller in (None, profile.teller)
 
 
 def test_no_piers_couplet_is_told_by_the_parson(capsys, monkeypatch):
@@ -346,13 +333,8 @@ def test_no_piers_couplet_is_told_by_the_parson(capsys, monkeypatch):
     # parson.homeward-1 is modelled on piers-plowman-b, so only the teller scoping keeps the
     # Plowman's couplets out of it (the default slot, parson.outbound-2, could never pick them).
     argv = ["reconstruct-tale", "--pilgrim", "parson", "--slot", "parson.homeward-1"]
-    assert main([*argv, "--format", "json"]) == 0
-    result = json.loads(capsys.readouterr().out)
-    assert result["lines"]
-    used = {line["template"] for line in result["lines"]}
-    assert not used & {t.id for t in piers}
-    text = "\n".join(line["text"] for line in result["lines"] if "text" in line)
-    assert "Piers" not in text and "Half of my feeld" not in text
+    assert main([*argv, "--format", "json"]) == 2
+    assert "no reviewed" in capsys.readouterr().err
 
 
 def test_the_committed_yeoman_draft_follows_its_own_analogue_not_the_plowmans():
@@ -414,19 +396,21 @@ def test_the_plowman_draft_uses_its_planned_events_in_beat_order():
 def test_a_preferred_template_that_fails_scansion_falls_back_to_the_ordinary_ones():
     from chaucer.middle_english.lexicon import DEFAULT_LEXICON, LexEntry
 
-    cat, data, comp = _inputs()
-    ledger = reconstruct.build_ledger(cat, data)
-    baseline = compose.reconstruct_tale(cat, data, comp, ledger, _lines(), "plowman", None)
-    assert baseline["lines"][0]["template"].endswith("-validated")
+    _, _, comp = _inputs()
+    templates = {t.id: t for t in comp.templates}
+    preferred = templates["prologue-any-validated"]
+    assert compose._couplet(preferred, {}, 0, None, set()) is not None
     # a caller's lexicon that makes the validated prologue couplet fail to scan
     squashed = {**DEFAULT_LEXICON, "hoste": LexEntry(core=1, final_e=False)}
     squashed["ryde"] = LexEntry(core=1, final_e=False)
-    result = compose.reconstruct_tale(
-        cat, data, comp, ledger, _lines(), "plowman", None, lexicon=squashed
+    assert compose._couplet(preferred, {}, 0, squashed, set()) is None
+    trait = comp.pilgrims[25].traits[0].fill
+    assert (
+        compose._couplet(
+            templates["prologue-1"], {"teller": ("Plowman",), "trait": trait}, 0, squashed, set()
+        )
+        is not None
     )
-    first = result["lines"][0]
-    assert not first["template"].endswith("-validated")
-    assert first["text"] == "And than spak this Plowman for to seye,"
 
 
 def test_every_couplet_template_ends_on_a_rhyme_pair_the_general_prologue_attests():

@@ -43,7 +43,21 @@ jobs:
       - name: Reconstruct and validate
         env:
           DAY: ${{ steps.day.outputs.date }}
-        run: chaucer reconstruct --daily --date "$DAY" --min-pass-rate 1.0
+        run: |
+          if chaucer reconstruct --daily --date "$DAY" --min-pass-rate 1.0 \
+              2>"$RUNNER_TEMP/reconstruction.err"; then
+            cat "$RUNNER_TEMP/reconstruction.err" >&2
+          else
+            cat "$RUNNER_TEMP/reconstruction.err" >&2
+            {
+              echo "## Daily reconstruction refused"
+              echo
+              echo '```'
+              cat "$RUNNER_TEMP/reconstruction.err"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
       - name: Regenerate every committed artefact
         # A new daily folder changes docs/STATUS.md and docs/RECONSTRUCTION_SCOREBOARD.md, and
         # the regenerate tests require every artefact to be committed and equal to a fresh build.

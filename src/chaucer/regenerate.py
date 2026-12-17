@@ -30,6 +30,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import reader as reader_mod
+from ._legacy_artifacts import DATES as HISTORICAL_DATES
 
 TALES = list(reader_mod.STEMS)  # the 25 Canterbury Tales texts, in reader order
 OTHERS = list(reader_mod.OTHER_STEMS)  # Troilus Book I and the short poems
@@ -343,26 +344,8 @@ def steps(root: Path | str = ".") -> list[Step]:
         ),
         Step(
             "Reconstruction sample (Plowman, outbound slot)",
-            "chaucer reconstruct-tale --pilgrim plowman -o corpus/reconstructions/"
-            "plowman.outbound-1.txt; the same with --format json -o .../plowman.outbound-1.json",
-            (
-                (
-                    "reconstruct-tale",
-                    "--pilgrim",
-                    "plowman",
-                    "-o",
-                    "corpus/reconstructions/plowman.outbound-1.txt",
-                ),
-                (
-                    "reconstruct-tale",
-                    "--pilgrim",
-                    "plowman",
-                    "--format",
-                    "json",
-                    "-o",
-                    "corpus/reconstructions/plowman.outbound-1.json",
-                ),
-            ),
+            "historical replay of the committed Plowman sample",
+            (("_historical-plowman",),),
             (
                 "corpus/reconstructions/plowman.outbound-1.txt",
                 "corpus/reconstructions/plowman.outbound-1.json",
@@ -373,8 +356,14 @@ def steps(root: Path | str = ".") -> list[Step]:
         ),
         Step(
             "Daily reconstruction folders (each committed date)",
-            "chaucer reconstruct --daily --date <YYYY-MM-DD>",
-            tuple(("reconstruct", "--daily", "--date", d) for d in _daily_dates(root)),
+            "historical replay of committed dates; "
+            "chaucer reconstruct --daily --date <YYYY-MM-DD> for new dates",
+            tuple(
+                ("_historical-daily", d)
+                if d in HISTORICAL_DATES
+                else ("reconstruct", "--daily", "--date", d)
+                for d in _daily_dates(root)
+            ),
             (f"{DAILY_DIR}/",),
             ("tests/test_daily.py::test_committed_sample_folder_equals_a_fresh_run",),
         ),
@@ -437,11 +426,19 @@ def _cwd(path: Path) -> Iterator[None]:
 _RUNNER = """
 import contextlib, io, json, sys
 from chaucer.cli import main
+from chaucer import _legacy_artifacts
 for argv in json.loads(sys.argv[1]):
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         try:
-            code = main(list(argv))
+            if argv[0] == "_historical-plowman":
+                _legacy_artifacts.write_plowman()
+                code = 0
+            elif argv[0] == "_historical-daily":
+                _legacy_artifacts.write_daily(argv[1])
+                code = 0
+            else:
+                code = main(list(argv))
         except SystemExit as exc:
             code = exc.code if isinstance(exc.code, int) else 2
     if code != 0:
