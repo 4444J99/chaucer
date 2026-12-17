@@ -11,6 +11,7 @@ from chaucer.compose import _normalise
 from chaucer.corpus import parse_corpus
 from chaucer.middle_english import scan_line, validate
 from chaucer.reader import SHORT_NAMES
+from chaucer.validation import rhyme_key
 
 FIXTURES = Path(__file__).parent / "fixtures" / "fidelity_regressions.json"
 CASES = json.loads(FIXTURES.read_text("utf-8"))
@@ -46,6 +47,18 @@ def test_reviewed_passages_copy_no_surviving_corpus_line():
         known.update(_normalise(row.text) for row in parse_corpus(path.read_bytes(), stem))
     for reviewed in fidelity.REVIEWED:
         assert all(_normalise(line) not in known for line in reviewed.lines)
+
+
+def test_reviewed_rhyme_royal_passages_follow_ababbcc():
+    for reviewed in fidelity.REVIEWED:
+        assert reviewed.form == "rhyme_royal"
+        ends = [line.split()[-1].lower() for line in reviewed.lines]
+        keys = [rhyme_key(end) for end in ends]
+        for letter in "abc":
+            positions = [n for n, value in enumerate("ababbcc") if value == letter]
+            assert len({keys[n] for n in positions}) == 1
+            assert len({ends[n] for n in positions}) == len(positions)
+        assert len({keys[0], keys[1], keys[5]}) == 3
 
 
 def test_binding_cannot_be_transferred_to_a_changed_beat_or_story():

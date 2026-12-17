@@ -50,7 +50,7 @@ REVIEWED = (
             "His wyf and sones held the same old lay",
             "To poore folk he shewed gentilnesse",
             "He had nat yit yfound the Cristen way",
-            "And mercy wrought he after his noblesse",
+            "In mercy passed he his worldly day",
             "His almesse was a ful goodly deed",
             "And helped hem that stood in greetest need",
         ),
