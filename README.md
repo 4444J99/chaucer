@@ -3235,6 +3235,11 @@ the committed artefacts were rebuilt with `PYTHONPATH=src python3 -m chaucer reg
 The verification commands were `ruff check .`, `ruff format --check .`, and
 `PYTHONPATH=src python3.11 -m pytest -q`.
 
+Later the same day, on main after #271, playback was made to drop the slurred vowel
+of *so* (`tests/test_slurring.py`). The commands were `PYTHONPATH=src python3 -m chaucer
+regenerate`, then `regenerate --check`, `ruff check .`, `ruff format --check .` and pytest
+on the affected test files only.
+
 ## Owner decisions open
 
 - **LICENSE**: not chosen. No license file is shipped and `pyproject.toml` declares

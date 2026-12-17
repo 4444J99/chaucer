@@ -94,6 +94,7 @@ CODE = {p.symbol: n for n, p in enumerate(PHONES)}
 ALIASES = {"c": "k", "ɡ": "g"}
 AFFRICATES = {"tʃ": ("t", "ʃ"), "dʒ": ("d", "ʒ")}
 VOWELS = frozenset(p.symbol for p in PHONES if p.kind == "vowel")
+_LONG_VOWEL = re.compile(f"[{''.join(sorted(VOWELS))}]+ː")
 
 # Durations in 10 ms units.
 _DURATION = {
@@ -160,7 +161,8 @@ def spoken_pieces(ipa: str, counted: int, elided: bool = False) -> list[tuple[st
     are silenced from the end of the word until the counts agree; the consonants around a silenced
     schwa join the syllable before it. A word with no schwa to silence is left as it is. When the
     scansion ``elided`` the final -e, the final schwa is silenced even if the transcriber marked
-    it stressed (``Reve`` as ``rɛ.ˈvə``).
+    it stressed (``Reve`` as ``rɛ.ˈvə``). A one-syllable word counted as none (``so`` slurred into
+    the next word's vowel) has its long vowel silenced.
     """
     sylls = ipa.split(".")
     excess = len(sylls) - counted
@@ -180,6 +182,11 @@ def spoken_pieces(ipa: str, counted: int, elided: bool = False) -> list[tuple[st
         # a light -y (``bisy``) slurred before a vowel: the final i is silenced like a schwa
         silent.add(len(sylls) - 1)
         marks[len(sylls) - 1] = "i"
+        excess -= 1
+    if excess > 0 and counted == 0 and len(sylls) == 1 and (long := _LONG_VOWEL.search(ipa)):
+        # a monosyllable (``so``) blended into the next word's vowel: only its consonants remain
+        silent.add(0)
+        marks[0] = long.group()
         excess -= 1
     pieces: list[tuple[str, bool]] = []
     for n, syl in enumerate(sylls):

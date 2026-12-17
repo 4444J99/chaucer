@@ -10,6 +10,7 @@ from chaucer.failures import SYNCOPE, candidate_repairs
 from chaucer.middle_english.lexicon import DEFAULT_LEXICON
 from chaucer.middle_english.phonology import WORD_RE, normalize
 from chaucer.middle_english.scansion import scan_line, validate_line
+from chaucer.speech import PHONES, plan_line, spoken_ipa, spoken_pieces
 
 
 @pytest.mark.parametrize(
@@ -69,3 +70,20 @@ def test_so_blends_into_estatly_and_preserves_other_occurrences():
             if before != after:
                 changes[line.ref] = (before.syllables, before.ok, after.syllables, after.ok)
     assert changes == {"GP.281": (12, False, 11, True)}
+
+
+def test_the_so_slur_is_realised_in_the_spoken_ipa_and_playback():
+    text = "So estatly was he of his governaunce,"
+    word = scan_line(text).words[0]
+    assert word.syllables == 0
+    assert spoken_pieces(word.ipa, word.syllables) == [("s", False), ("oː", True)]
+    assert spoken_ipa(word.ipa, word.syllables) == "s"
+    # the plan keeps the consonant and drops only the vowel segment of so
+    unblended = {"so": replace(DEFAULT_LEXICON["so"], slurred_before=())}
+    full = plan_line(text, unblended)
+    assert plan_line(text) == full[:3] + full[6:]
+    assert [PHONES[code].symbol for code in full[:6:3]] == ["s", "o"]
+    # counted as one syllable (before a consonant) so keeps its full vowel
+    other = scan_line("So was he").words[0]
+    assert other.syllables == 1
+    assert spoken_pieces(other.ipa, other.syllables) == [("soː", False)]
