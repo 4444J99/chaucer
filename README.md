@@ -2076,8 +2076,8 @@ generator is the template composer, and nothing is attributed to Chaucer or to t
 for byte. `corpus/reconstructions/daily/2026-12-01/` is the first historical folder; a test checks
 it against the explicitly limited historical replay.
 
-`.github/workflows/daily-reconstruction.yml` runs it every day at 05:23 UTC (and on manual
-dispatch, with an optional date): it installs the package, runs
+`.github/workflows/daily-reconstruction.yml` runs it on manual dispatch, with an optional date.
+The daily 05:23 UTC schedule is paused until the first fully reviewed story. A run installs the package, runs
 `chaucer reconstruct --daily --date <UTC today> --min-pass-rate 1.0`, runs the gate (`ruff check`,
 `ruff format --check`, `pytest`), then commits the new folder to `reconstruction/daily-<date>` and
 opens a pull request against the default branch. It never merges: a person reviews the draft and

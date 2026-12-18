@@ -7,6 +7,7 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- The daily reconstruction workflow no longer runs on a schedule; it runs on manual dispatch only until the first fully reviewed story.
 - Daily composition now refuses an analogue's narrative beat unless its exact passage is reviewed for that story, beat and form; the workflow reports the missing beat without pushing a branch. Two St Eustace passages are reviewed, but no complete story is currently served. Previously committed daily folders and the Plowman sample remain unchanged and are reproduced by a limited historical replay.
 - A fifth General Prologue lexicon pass (Skeat Notes) enters *deliver*, *iustyce*, *iulian*, *coverchiefs* and *iuris*, each backed by Skeat's *Notes to the Canterbury Tales* (*Works*, vol. V, pinned `skeat-1900-vol5`) or an existing lexicon family: the General Prologue rises from 699 to 704 of 860 passing lines (GP.84, GP.314, GP.340, GP.453, GP.646) and ClT.134 scans too; no passing line is lost and none stands at the end of a verse line.
 - Reconstruction dossiers for pilgrims without a surviving tale identify the recorded link claim and the five passages covered by the separate source check.
