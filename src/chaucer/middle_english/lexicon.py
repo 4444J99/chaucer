@@ -43,7 +43,9 @@ DEFAULT_LEXICON: Lexicon = {
     "we": LexEntry(ipa="weː"),
     "she": LexEntry(ipa="ʃeː"),
     "thee": LexEntry(ipa="ðeː"),
-    "so": LexEntry(ipa="soː"),
+    # Skeat, Works, vol. VI, General Introduction, §112 (A.281): the unstressed
+    # vowel of "so" blends into the following vowel without counting separately.
+    "so": LexEntry(ipa="soː", slurred_before=("estatly",)),
     "to": LexEntry(ipa="toː"),
     "of": LexEntry(ipa="ɔv"),
     # Slurred light syllables. Skeat, Works, vol. VI, General Introduction, pp. lxiii-lxiv

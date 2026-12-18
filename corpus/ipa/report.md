@@ -187,7 +187,7 @@ Words whose final -e is left open most often: `have` (216), `wolde` (88), `more`
 
 | Text | Lines | Verse | Prose | Covered | Share | final -e vs metre | rhyme vs vowel rules | no rule | Metre fails |
 |------|------:|------:|------:|--------:|------:|------:|------:|------:|------:|
-| The General Prologue (`gp`) | 860 | 860 | 0 | 732 | 85.12% | 93 | 42 | 0 | 156 |
+| The General Prologue (`gp`) | 860 | 860 | 0 | 732 | 85.12% | 93 | 42 | 0 | 155 |
 | The Knight's Tale (`knt`) | 2250 | 2250 | 0 | 1865 | 82.89% | 305 | 88 | 0 | 490 |
 | The Miller's Prologue and Tale (`mil`) | 746 | 746 | 0 | 609 | 81.64% | 107 | 34 | 0 | 145 |
 | The Reeve's Prologue and Tale (`rv`) | 470 | 470 | 0 | 400 | 85.11% | 57 | 14 | 0 | 89 |
@@ -212,7 +212,7 @@ Words whose final -e is left open most often: `have` (216), `wolde` (88), `more`
 | The Canon's Yeoman's Prologue and Tale (`cy`) | 928 | 928 | 0 | 753 | 81.14% | 132 | 52 | 0 | 218 |
 | The Manciple's Prologue and Tale (`mcp`) | 362 | 362 | 0 | 290 | 80.11% | 63 | 10 | 0 | 91 |
 | The Parson's Prologue and Tale and the Retraction (`pars`) | 1092 | 74 | 1018 | 1076 | 98.53% | 9 | 2 | 5 | 12 |
-| **All** | 19337 | 17397 | 1940 | 16127 | 83.40% | 2602 | 710 | 6 | 4011 |
+| **All** | 19337 | 17397 | 1940 | 16127 | 83.40% | 2602 | 710 | 6 | 4010 |
 
 A metre failure with no final -e at stake is not a pronunciation conflict; the line keeps its transcription and is marked `fail` in the metre column.
 

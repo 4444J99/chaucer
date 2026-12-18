@@ -295,7 +295,7 @@ EXPECTED_COUNTS = {
         "elision": 56,
         "final_e": 67,
         "headless": 2,
-        "irregular": 4,
+        "irregular": 3,
         "lexicon": 27,
         "variant": 0,
     },
@@ -526,7 +526,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 156 failing lines fail" in page
+    assert "Why the 155 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -536,7 +536,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 704/860 pass; 156 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 705/860 pass; 155 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 

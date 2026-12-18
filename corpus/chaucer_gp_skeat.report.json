@@ -153,11 +153,10 @@
       ]
     },
     "irregular": {
-      "count": 4,
+      "count": 3,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
-        "GP.281",
         "GP.430",
         "GP.662",
         "GP.829"
@@ -3406,22 +3405,11 @@
       "text": "Ther wiste no wight that he was in dette,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "irregular",
-        "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
-        ],
-        "recognised": false,
-        "repairs": []
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.281",
-      "syllables": 12,
+      "syllables": 11,
       "text": "So estatly was he of his governaunce,"
     },
     {
@@ -10487,13 +10475,13 @@
   ],
   "parts": [
     {
-      "failed": 156,
+      "failed": 155,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8186,
-      "passed": 704,
+      "pass_rate": 0.8198,
+      "passed": 705,
       "total": 860
     }
   ],
@@ -10503,13 +10491,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 156,
-    "failed_excluding_recognised": 154,
-    "pass_rate": 0.8186,
-    "passed": 704,
+    "failed": 155,
+    "failed_excluding_recognised": 153,
+    "pass_rate": 0.8198,
+    "passed": 705,
     "recognised": 2,
     "total": 860,
-    "valid": 706,
-    "valid_rate": 0.8209
+    "valid": 707,
+    "valid_rate": 0.8221
   }
 }
