@@ -68,6 +68,15 @@ def test_binding_cannot_be_transferred_to_a_changed_beat_or_story():
     assert not fidelity.tells_beat("other", r.beat, r.gloss, r.form, r.lines)
 
 
+def test_eustace_opening_does_not_anticipate_the_hunting_vision():
+    opening = fidelity.reviewed_passage(
+        "golden-legend-eustace", 1, "A Roman captain lives in honour.", "rhyme_royal"
+    )
+    assert opening is not None
+    assert not any("hert" in line.lower().split() for line in opening.lines)
+    assert not any("folwed" in line.lower().split() for line in opening.lines)
+
+
 def test_daily_eustace_refuses_before_writing_any_files(tmp_path, capsys):
     code = main(["reconstruct", "--daily", "--date", "2026-12-14", "--out-dir", str(tmp_path)])
     error = capsys.readouterr().err

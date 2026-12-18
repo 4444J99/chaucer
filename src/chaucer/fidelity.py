@@ -20,9 +20,10 @@ class ReviewedBeat:
     source: str
 
 
-# The opening of the Life of St Eustace, Golden Legend, Caxton translation, vol. 6.
+# The opening of the Life of St Eustace, Golden Legend, Caxton translation, vol. 6, p. 40.
+# Beat 1 retains its opening five lines, followed by the existing MR.13-14 couplet of
+# the 2026-12-14 machine draft (d6ce22e). The hunt belongs to beat 3, with the vision.
 # These are only the first two beats; the remaining beats have no reviewed passages yet.
-# They are not enough to permit the composer to output an Eustace draft.
 REVIEWED = (
     ReviewedBeat(
         analogue="golden-legend-eustace",
@@ -35,8 +36,8 @@ REVIEWED = (
             "He was ful kind and merciful to most",
             "His wyf and bothe sones with hym stood",
             "And mercy was the werk he understood",
-            "A myghty hert he folwed forth that day",
-            "And fro his knyghtes rode he on his way",
+            "And as the bokes olde of him recorde",
+            "He was a man of good and trewe acorde",
         ),
         source="https://sourcebooks.web.fordham.edu/basis/goldenlegend/GoldenLegend-Volume6.asp",
     ),
