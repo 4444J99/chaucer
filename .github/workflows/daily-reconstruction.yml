@@ -1,12 +1,11 @@
 name: daily-reconstruction
-# Runs `chaucer reconstruct --daily` once a day and opens a pull request with the day's folder.
+# Runs `chaucer reconstruct --daily` on manual dispatch and opens a pull request with that day's folder.
+# The daily cron is paused until the first fully reviewed story; restore `schedule:` with it.
 # Where the repository does not let Actions open pull requests, it pushes the branch and files
 # (or adds to) one `workforce` issue so a worker opens it; the day's draft is never stranded.
 # Every file in that folder is labelled machine reconstruction. The pull request is never
 # merged by this workflow: a person reviews and merges it (or closes it).
 on:
-  schedule:
-    - cron: "23 5 * * *"
   workflow_dispatch:
     inputs:
       date:

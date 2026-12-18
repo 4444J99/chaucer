@@ -46,7 +46,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Stress check (word stress against the iambic line and its cited variations; corpus baseline) | `chaucer.stress` | implemented (transcriber's heuristic stress) |
 | Reconstruction pipeline, step 1 (missing-tale ledger, daily brief, labelled-reconstruction check) | `chaucer.reconstruct`, `src/chaucer/data/reconstruction.json` | implemented |
 | Reconstruction pipeline, step 2 (evidence dossier, tale plan and source-bound composition) | `chaucer.compose`, `chaucer.fidelity`, `src/chaucer/data/composition.json` | plans 101 slots; drafts refused until every narrative beat has a reviewed passage |
-| Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; scheduled workflow opens a PR) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
+| Daily reconstruction run (date picks the pilgrim; draft, evidence and validation in a dated folder; manually dispatched workflow opens a PR; daily schedule paused) | `chaucer.daily`, `.github/workflows/daily-reconstruction.yml` | implemented |
 | Reconstruction scoreboard (every reconstructed line in the repository re-scored by the validation instrument; per pilgrim: lines, passing, failing by named reason; the ten weakest lines with their reasons; every line labelled a modern machine reconstruction) | `chaucer.scoreboard`, `docs/RECONSTRUCTION_SCOREBOARD.md` | implemented (page generated; a test keeps it current) |
 | Read-aloud reader (per-line IPA, final -e, syllable pattern, verdict, optional literal gloss line, synthesised playback, phoneme key; a word panel with gloss, part of speech, senses, other lines, rhyme and scansion in the line, by mouse, touch or keyboard; report of unglossed words) | `chaucer.reader`, `chaucer.speech`, `corpus/reader/unglossed.tsv` | implemented (mechanical approximation) |
 | Glossary (every corpus form with its lines; gloss only where sure; lookup, printable pages, reader hover/tap) | `chaucer.glossary`, `src/chaucer/data/glossary_seed.tsv` | implemented (seed covers 85.92% of tokens; 661 glosses cited to Skeat's Glossarial Index) |
@@ -2076,8 +2076,8 @@ generator is the template composer, and nothing is attributed to Chaucer or to t
 for byte. `corpus/reconstructions/daily/2026-12-01/` is the first historical folder; a test checks
 it against the explicitly limited historical replay.
 
-`.github/workflows/daily-reconstruction.yml` runs it every day at 05:23 UTC (and on manual
-dispatch, with an optional date): it installs the package, runs
+`.github/workflows/daily-reconstruction.yml` runs it on manual dispatch, with an optional date.
+The daily 05:23 UTC schedule is paused until the first fully reviewed story. A run installs the package, runs
 `chaucer reconstruct --daily --date <UTC today> --min-pass-rate 1.0`, runs the gate (`ruff check`,
 `ruff format --check`, `pytest`), then commits the new folder to `reconstruction/daily-<date>` and
 opens a pull request against the default branch. It never merges: a person reviews the draft and

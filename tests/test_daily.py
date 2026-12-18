@@ -193,9 +193,12 @@ def test_cli_requires_daily_and_refuses_bad_dates(tmp_path, capsys):
     assert not any(tmp_path.iterdir())
 
 
-def test_workflow_runs_daily_opens_a_pull_request_and_never_merges():
+def test_workflow_is_manual_only_opens_a_pull_request_and_never_merges():
     text = WORKFLOW.read_text("utf-8")
-    assert "schedule:" in text and "cron:" in text
+    # the daily cron is paused until the first fully reviewed story
+    assert "workflow_dispatch:" in text
+    assert "schedule:" not in [r.strip() for r in text.splitlines()]
+    assert "cron:" not in text
     assert 'chaucer reconstruct --daily --date "$DAY"' in text
     assert "gh pr create" in text
     assert "pull-requests: write" in text
