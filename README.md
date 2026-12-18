@@ -1744,8 +1744,11 @@ carries the label notice; in `--format json`/`text`, each line carries the label
 The generator is named `template composer chaucer.compose/1` with the SHA-256 of the composition
 data and a date (the slot's first scheduled day unless `--date` is given); nothing is attributed
 to Chaucer or to the owner. No complete story currently has reviewed passages for all its narrative
-beats; all slots are refused. The two reviewed St Eustace passages cover only its opening. The
-remaining beats, including the hunting vision and the family's martyrdom, need reviewed verse.
+beats; all slots are refused. The two reviewed St Eustace passages cover only the captain's station
+and his life before conversion. The first passage uses the existing MR.13–14 couplet of the
+December 14 machine draft, keeping the hunt with the vision in the third narrative beat
+(Caxton's *Golden Legend*, vol. 6, p. 40). The vision and later beats, including the family's
+martyrdom, need reviewed verse.
 The committed Plowman sample and daily folders through 2026-12-11 are unchanged historical
 records, reproduced by a date-limited replay of the old composer, not by the live composer. They
 have not thereby been established as faithful to their sources.
@@ -2397,6 +2400,10 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-18 the first St Eustace passage was corrected after checking the opening and hunting
+episodes of [Caxton’s *Golden Legend*, vol. 6, p. 40](https://sourcebooks.web.fordham.edu/basis/goldenlegend/GoldenLegend-Volume6.asp). The regression tests pin the refusal at the unreviewed hunting vision and verify that no output folder is written. Both Ruff checks and all 2,023 tests passed;
+`chaucer regenerate --check` reported zero differing files.
 
 On 2026-12-17 the source-fidelity gate passed `ruff check .` ("All checks passed!"),
 `ruff format --check .` ("150 files already formatted"), `PYTHONPATH=src python3 -m pytest -q`

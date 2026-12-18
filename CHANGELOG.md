@@ -7,6 +7,8 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- Correct the first St Eustace passage using an existing couplet from the December 14 machine draft. The hunt belongs with the vision in the third narrative beat; new daily compositions still refuse incomplete stories.
+
 - The daily reconstruction workflow no longer runs on a schedule; it runs on manual dispatch only until the first fully reviewed story.
 - Daily composition now refuses an analogue's narrative beat unless its exact passage is reviewed for that story, beat and form; the workflow reports the missing beat without pushing a branch. Two St Eustace passages are reviewed, but no complete story is currently served. Previously committed daily folders and the Plowman sample remain unchanged and are reproduced by a limited historical replay.
 - Follow Skeat’s reading of *so* before *estatly* in GP.281. The General Prologue now passes 705 of 860 lines, and playback drops the slurred vowel.
