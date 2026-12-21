@@ -382,7 +382,7 @@ EXPECTED_COUNTS = {
     },
     "mer": {
         "broken_backed": 1,
-        "elision": 97,
+        "elision": 96,
         "final_e": 155,
         "headless": 2,
         "irregular": 9,

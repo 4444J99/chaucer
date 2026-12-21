@@ -10,6 +10,7 @@ from chaucer.failures import SYNCOPE, candidate_repairs
 from chaucer.middle_english.lexicon import DEFAULT_LEXICON
 from chaucer.middle_english.phonology import WORD_RE, normalize
 from chaucer.middle_english.scansion import scan_line, validate_line
+from chaucer.pronunciation import rhyme_conflicts
 from chaucer.speech import PHONES, plan_line, spoken_ipa, spoken_pieces
 
 
@@ -87,3 +88,32 @@ def test_the_so_slur_is_realised_in_the_spoken_ipa_and_playback():
     other = scan_line("So was he").words[0]
     assert other.syllables == 1
     assert spoken_pieces(other.ipa, other.syllables) == [("soː", False)]
+
+
+def test_skeat_amorously_preserves_other_lines_and_rhymes(monkeypatch):
+    corpus = Path(__file__).resolve().parents[1] / "corpus"
+    affected = []
+    for path in sorted(corpus.glob("chaucer_*_skeat.txt")):
+        verse = [
+            line for line in parse_corpus(path.read_bytes(), path.stem) if line.form != "prose"
+        ]
+        lines = [
+            line
+            for line in verse
+            if "amorously" in {normalize(word) for word in WORD_RE.findall(line.text)}
+        ]
+        if lines:
+            affected.append((verse, lines))
+    assert [line.ref for _, lines in affected for line in lines] == ["MerT.1680"]
+    verse, lines = affected[0]
+    text = lines[0].text
+    assert validate_line(text).syllables == 10
+    assert validate_line(text).ok
+    word = next(word for word in scan_line(text).words if normalize(word.word) == "amorously")
+    assert word.syllables == 3
+    assert len(spoken_ipa(word.ipa, word.syllables).split(".")) == 3
+    with_entry = rhyme_conflicts(verse)
+    monkeypatch.delitem(DEFAULT_LEXICON, "amorously")
+    assert not validate_line(text).ok
+    assert validate_line(text).syllables == 11
+    assert rhyme_conflicts(verse) == with_entry

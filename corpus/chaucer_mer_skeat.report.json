@@ -9,7 +9,7 @@
       ]
     },
     "elision": {
-      "count": 97,
+      "count": 96,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -46,7 +46,6 @@
         "MerT.1648",
         "MerT.1655",
         "MerT.1656",
-        "MerT.1680",
         "MerT.1696",
         "MerT.1708",
         "MerT.1731",
@@ -6692,31 +6691,11 @@
       "text": "The lustes of your wyf attemprely,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'to' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'to' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "to",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1680",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And that ye plese hir nat to amorously,"
     },
     {
@@ -17099,13 +17078,13 @@
       "total": 32
     },
     {
-      "failed": 308,
+      "failed": 307,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.7376,
-      "passed": 866,
+      "pass_rate": 0.7385,
+      "passed": 867,
       "total": 1174
     },
     {
@@ -17125,13 +17104,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 319,
-    "failed_excluding_recognised": 316,
-    "pass_rate": 0.7402,
-    "passed": 909,
+    "failed": 318,
+    "failed_excluding_recognised": 315,
+    "pass_rate": 0.741,
+    "passed": 910,
     "recognised": 3,
     "total": 1228,
-    "valid": 912,
-    "valid_rate": 0.7427
+    "valid": 913,
+    "valid_rate": 0.7435
   }
 }
