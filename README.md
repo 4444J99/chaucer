@@ -1116,6 +1116,10 @@ does not count separately, following [Skeat, *Works*, vol. VI, General Introduct
 The General Prologue rises from 704 to 705 of 860 passing lines. The corpus regression
 test checks that all other occurrences of *so* keep their scansion (`tests/test_slurring.py`).
 
+Skeat, *Works*, vol. VI, General Introduction, §113 also marks a weak vowel in
+*amorously* at E.1680. The three-syllable reading mends MerT.1680; the Merchant’s
+text rises from 909 to 910 of 1,228 passing lines and the existing rhyme remains intact.
+
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
 none lost). Each candidate was tried against every verse line of all 27 committed texts (the 25

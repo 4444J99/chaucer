@@ -506,6 +506,10 @@ DEFAULT_LEXICON: Lexicon = {
     "iangling": LexEntry(ipa="ˈdʒaŋ.glɪŋg", core=2, final_e=False),
     "iewels": LexEntry(ipa="ˈdʒuː.ɛls", core=2, final_e=False),
     "furial": LexEntry(ipa="ˈfyr.jal", core=2, final_e=False),
+    # Skeat, Works, vol. VI, §113 (E.1680): slurring the weak o in ámorously
+    # gives three syllables. The IPA approximates that reading with the rules
+    # and keeps the final unstressed vowel in the rhyme with attemprely.
+    "amorously": LexEntry(ipa="ˈam.ruː.slɪ", core=3, final_e=False),
     "novelryes": LexEntry(ipa="ˈnɔ.vəl.rjəs", core=3, final_e=False),
     "veluettes": LexEntry(ipa="ˈvɛl.vɛ.təs", core=3, final_e=False),
     "mercurius": LexEntry(ipa="ˈmɛr.kyː.rjʊs", core=3, final_e=False),
