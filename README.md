@@ -1120,6 +1120,12 @@ Skeat, *Works*, vol. VI, General Introduction, §113 also marks a weak vowel in
 *amorously* at E.1680. The three-syllable reading mends MerT.1680; the Merchant’s
 text rises from 909 to 910 of 1,228 passing lines and the existing rhyme remains intact.
 
+Three General Prologue lines carry a reading of their own (`middle_english/readings.py`): the
+three-syllable *specially* at A.15 (§113) and the three-syllable *Caunterbury* at A.16 and A.22
+(§114, which reads the name in full at A.27). A line reading applies only to a line with exactly
+those words, so no other line changes. GP rises from 705 to 708 of 860 passing lines
+(`tests/test_line_readings.py`). The reduced IPA was not checked against a pronouncing source.
+
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
 none lost). Each candidate was tried against every verse line of all 27 committed texts (the 25
@@ -1424,9 +1430,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,926 aligned, 9,947 fit (0.6664: 9,209
-iambic, 639 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 548 of 763
-(0.7182). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,929 aligned, 9,951 fit (0.6666: 9,213
+iambic, 639 initial inversion, 71 headless, 28 broken-backed); in the General Prologue 551 of 766
+(0.7193). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,

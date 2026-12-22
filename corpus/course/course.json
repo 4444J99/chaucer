@@ -12,9 +12,9 @@
   "lines": 860,
   "forms": 1798,
   "glossed_forms": 597,
-  "rules_used": 46,
-  "rules": 50,
-  "questions": 247
+  "rules_used": 47,
+  "rules": 51,
+  "questions": 246
  },
  "features": {
   "masculine": "a masculine ending: ten syllables, the line ending on a stressed syllable",
@@ -164,18 +164,18 @@
     {
      "ref": "GP.15",
      "text": "And specially, from every shires ende",
-     "ipa": "and ˈspɛː.sɪ.al.lɪ frɔm ˈɛv.rɪ ˈʃiː.rəs ɛn.ˈdə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "and ˈspɛː.sjal.lɪ frɔm ˈɛv.rɪ ˈʃiː.rəs ɛn.ˈdə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.16",
      "text": "Of Engelond, to Caunterbury they wende,",
-     "ipa": "ɔv ˈɛŋ.gɛ.lɔnd toː ˈkaun.tɛr.bʊ.rɪ ðɛi ˈwɛn.də",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "ɔv ˈɛŋ.gɛ.lɔnd toː ˈkaun.tɛr.brɪ ðɛi ˈwɛn.də",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.17",
@@ -1945,6 +1945,24 @@
        "ref": "GP.1",
        "ipa": "a.ˈprɪl.lə"
       }
+     },
+     {
+      "id": "line_reading",
+      "category": "word",
+      "reads": "a shorter reading Skeat cites for this line only (Caunterbury at A.16 and A.22)",
+      "writes": "the line's own IPA and count; other lines keep the full word",
+      "cites": [
+       {
+        "source": "skeat",
+        "locator": "Works vol. VI, General Introduction §§ 113-114"
+       }
+      ],
+      "example": {
+       "word": "specially",
+       "form": "specially",
+       "ref": "GP.15",
+       "ipa": "ˈspɛː.sjal.lɪ"
+      }
      }
     ],
     "rules_again": [],
@@ -1963,41 +1981,16 @@
    },
    "metre": {
     "lines": 18,
-    "passed": 16,
+    "passed": 18,
     "masculine": 5,
-    "feminine": 11,
+    "feminine": 13,
     "final_e": {
      "sounded": 8,
      "elided_vowel": 4,
      "elided_h": 1,
      "line_end": 9
     },
-    "failing": [
-     {
-      "ref": "GP.15",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'specially': the rules split a vowel sequence into two syllables"
-      ]
-     },
-     {
-      "ref": "GP.16",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Engelond': proper name with no lexicon entry; its count varies"
-      ]
-     }
-    ],
+    "failing": [],
     "rhymes": {
      "feminine": 4,
      "masculine": 4,
@@ -2044,11 +2037,6 @@
       "feature": "e_elided_h",
       "means": "a final -e elided before h in a weak word (he, his, hath, have...) or a French word with a silent h",
       "first": "GP.2 Marche"
-     },
-     {
-      "feature": "fail_lexicon",
-      "means": "a line that does not scan as printed: a word missing from the lexicon (rule-split vowel sequence or proper name)",
-      "first": "GP.15"
      }
     ]
    },
@@ -2088,12 +2076,6 @@
      "answer": "*rote* (GP.2), on [ɔtə]: a feminine rhyme: both words end in a sounded final -e.",
      "ref": "GP.1",
      "source": "rhyme index"
-    },
-    {
-     "question": "GP.15 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'specially': the rules split a vowel sequence into two syllables.",
-     "ref": "GP.15",
-     "source": "scansion report (failure causes)"
     }
    ]
   },
@@ -2130,10 +2112,10 @@
     {
      "ref": "GP.22",
      "text": "To Caunterbury with ful devout corage,",
-     "ipa": "toː ˈkaun.tɛr.bʊ.rɪ wɪθ fʊl dɛ.ˈvuːt kɔ.ˈraː.dʒə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "toː ˈkaun.tɛr.brɪ wɪθ fʊl dɛ.ˈvuːt kɔ.ˈraː.dʒə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.23",
@@ -3270,7 +3252,8 @@
      "e_sounded",
      "e_elided_vowel",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "line_reading"
     ],
     "conflicts": [
      {
@@ -3287,9 +3270,9 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 21,
+    "passed": 22,
     "masculine": 7,
-    "feminine": 14,
+    "feminine": 15,
     "final_e": {
      "sounded": 7,
      "elided_vowel": 8,
@@ -3297,18 +3280,6 @@
      "line_end": 16
     },
     "failing": [
-     {
-      "ref": "GP.22",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'Caunterbury': proper name with no lexicon entry; its count varies"
-      ]
-     },
      {
       "ref": "GP.35",
       "syllables": 12,
@@ -3387,9 +3358,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.22 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'Caunterbury': proper name with no lexicon entry; its count varies.",
-     "ref": "GP.22",
+     "question": "GP.35 does not scan as printed (12 syllables). What is the diagnosed cause?",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'have' unsounded.",
+     "ref": "GP.35",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -5035,6 +5006,11 @@
       "feature": "fail_elision",
       "means": "a line that does not scan as printed: an elision or syncope not applied by the validator",
       "first": "GP.61"
+     },
+     {
+      "feature": "fail_lexicon",
+      "means": "a line that does not scan as printed: a word missing from the lexicon (rule-split vowel sequence or proper name)",
+      "first": "GP.77"
      }
     ]
    },

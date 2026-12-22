@@ -21,6 +21,9 @@ entry with ``slurred_before`` loses one syllable before those words (each openin
 with a vowel or weak ``h``), unless punctuation marks a pause there. Before the line's
 last word the slur also needs a hyphen (Skeat's ``over-al``): a spaced ``over al`` that
 closes a line keeps both syllables of ``over`` (SumT.2084).
+
+A reading Skeat cites for one line only (``readings``) sets that word's IPA and count in a
+line with the same words. A caller's own lexicon entry for the word takes precedence.
 """
 
 from __future__ import annotations
@@ -29,6 +32,7 @@ from dataclasses import dataclass
 
 from .lexicon import Lexicon, merge
 from .phonology import WORD_RE, WordPhonology, analyze, normalize, tokenize
+from .readings import readings_for
 
 # Words in which an initial h elides (weak h): pronouns and auxiliaries.
 WEAK_H_WORDS = frozenset(
@@ -91,6 +95,7 @@ class WordScan:
     ipa: str
     final_e: str  # one of PRONOUNCED, ELIDED_VOWEL, ELIDED_H, LINE_END, ABSENT
     syllables: int
+    line_reading: bool = False
 
 
 @dataclass(frozen=True)
@@ -125,8 +130,15 @@ def scan_line(line: str, lexicon: Lexicon | None = None) -> Scansion:
     analyses: list[WordPhonology] = [analyze(w, lex) for w in raw_words]
     scanned: list[WordScan] = []
     last = len(raw_words) - 1
+    readings = readings_for(raw_words)
+    own = {key.lower() for key in lexicon or ()}  # as ``merge`` keys them
     for i, (raw, a) in enumerate(zip(raw_words, analyses, strict=True)):
-        entry = lex.get(normalize(raw))
+        norm = normalize(raw)
+        reading = readings.get(norm)
+        if reading is not None and norm not in own:
+            scanned.append(WordScan(raw, reading.ipa, ABSENT, reading.syllables, line_reading=True))
+            continue
+        entry = lex.get(norm)
         if (
             entry is not None
             and i != last

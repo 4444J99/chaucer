@@ -73,6 +73,12 @@ LINE_RULES = {
     "lexicon": ("And bathed every veyne in swich licour,", "every", "ˈɛv.rɪ", None),
     "lexicon_spelling_variant": ("Iohn and John", "iohn", "dʒɔːn", "prose"),
     "syncope": ("Ful wel she loved hir felawes alle", "loved", "ˈlʊvd", None),
+    "line_reading": (
+        "To Caunterbury with ful devout corage,",
+        "caunterbury",
+        "ˈkaun.tɛr.brɪ",
+        None,
+    ),
 }
 
 
@@ -175,7 +181,7 @@ def test_short_line_opens_its_elided_e():
 
 
 def test_metre_failure_without_final_e_is_not_a_conflict():
-    line = pron.transcribe_line("Of Engelond, to Caunterbury they wende")
+    line = pron.transcribe_line("Whan that we come agayn fro Caunterbury")
     assert line.metre == pron.FAIL
     assert line.conflicts == [] and line.status == pron.OK
 

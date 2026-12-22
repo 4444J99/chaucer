@@ -163,13 +163,10 @@
       ]
     },
     "lexicon": {
-      "count": 27,
+      "count": 24,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "GP.15",
-        "GP.16",
-        "GP.22",
         "GP.77",
         "GP.120",
         "GP.196",
@@ -317,63 +314,19 @@
       "text": "To ferne halwes, couthe in sondry londes;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'specially': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'specially': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "specially",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.15",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And specially, from every shires ende"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Engelond': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Engelond': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Engelond",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.16",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Of Engelond, to Caunterbury they wende,"
     },
     {
@@ -417,31 +370,11 @@
       "text": "Redy to wenden on my pilgrimage"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Caunterbury': proper name with no lexicon entry; its count varies"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Caunterbury': proper name with no lexicon entry; its count varies",
-            "kind": "proper_name",
-            "word": "Caunterbury",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.22",
-      "syllables": 12,
+      "syllables": 11,
       "text": "To Caunterbury with ful devout corage,"
     },
     {
@@ -10475,13 +10408,13 @@
   ],
   "parts": [
     {
-      "failed": 155,
+      "failed": 152,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8198,
-      "passed": 705,
+      "pass_rate": 0.8233,
+      "passed": 708,
       "total": 860
     }
   ],
@@ -10491,13 +10424,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 155,
-    "failed_excluding_recognised": 153,
-    "pass_rate": 0.8198,
-    "passed": 705,
+    "failed": 152,
+    "failed_excluding_recognised": 150,
+    "pass_rate": 0.8233,
+    "passed": 708,
     "recognised": 2,
     "total": 860,
-    "valid": 707,
-    "valid_rate": 0.8221
+    "valid": 710,
+    "valid_rate": 0.8256
   }
 }

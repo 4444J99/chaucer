@@ -38,6 +38,7 @@
         "kn": 15,
         "lexicon": 744,
         "lexicon_spelling_variant": 0,
+        "line_reading": 0,
         "minim_o": 47,
         "monosyllable": 3301,
         "ng": 76,
@@ -110,6 +111,7 @@
         "kn": 21,
         "lexicon": 1128,
         "lexicon_spelling_variant": 0,
+        "line_reading": 0,
         "minim_o": 117,
         "monosyllable": 4956,
         "ng": 130,
@@ -435,6 +437,7 @@
       "kn": 36,
       "lexicon": 1872,
       "lexicon_spelling_variant": 0,
+      "line_reading": 0,
       "minim_o": 164,
       "monosyllable": 8257,
       "ng": 206,
@@ -1341,6 +1344,19 @@
       "id": "syncope",
       "reads": "a word whose lexicon entry counts fewer syllables than the spelling shows (loved)",
       "writes": "the unstressed schwa, or the -i of a slurred -y, not counted is not written"
+    },
+    {
+      "category": "word",
+      "cites": [
+        {
+          "locator": "Works vol. VI, General Introduction §§ 113-114",
+          "source": "skeat"
+        }
+      ],
+      "id": "line_reading",
+      "note": "each reading in middle_english/readings.py names its line; the IPA approximates the reduced reading and was not checked against a pronouncing source",
+      "reads": "a shorter reading Skeat cites for this line only (Caunterbury at A.16 and A.22)",
+      "writes": "the line's own IPA and count; other lines keep the full word"
     }
   ],
   "schema": "chaucer.pronunciation/1",
