@@ -95,6 +95,7 @@ class WordScan:
     ipa: str
     final_e: str  # one of PRONOUNCED, ELIDED_VOWEL, ELIDED_H, LINE_END, ABSENT
     syllables: int
+    line_reading: bool = False
 
 
 @dataclass(frozen=True)
@@ -135,7 +136,7 @@ def scan_line(line: str, lexicon: Lexicon | None = None) -> Scansion:
         norm = normalize(raw)
         reading = readings.get(norm)
         if reading is not None and norm not in own:
-            scanned.append(WordScan(raw, reading.ipa, ABSENT, reading.syllables))
+            scanned.append(WordScan(raw, reading.ipa, ABSENT, reading.syllables, line_reading=True))
             continue
         entry = lex.get(norm)
         if (

@@ -79,7 +79,6 @@ from .middle_english.phonology import (
     syllabify,
     tokenize,
 )
-from .middle_english.readings import readings_for
 from .middle_english.scansion import (
     ABSENT,
     ELIDED_H,
@@ -1202,7 +1201,6 @@ def transcribe_line(
     raw = WORD_RE.findall(text)
     out: list[WordLine] = []
     conflicts: list[tuple[str, str]] = []
-    readings = readings_for(raw)
     rhyme_index = max((n for n, token in enumerate(raw) if normalize(token)), default=None)
     for n, (token, ws) in enumerate(zip(raw, scan.words, strict=True)):
         tr = trace_word(token, lex)
@@ -1212,8 +1210,7 @@ def transcribe_line(
             out.append(WordLine(tr.word, f"⟨{tr.word}⟩", (), ABSENT))
             continue
         ipa = ws.ipa
-        reading = readings.get(tr.word)
-        if reading is not None and ipa == reading.ipa:
+        if ws.line_reading:
             rules = [*rules, "line_reading"]
         if rhyme_stress is not None and n == rhyme_index:
             if rhyme_stress not in rhyme_stress_readings(token, lex):
