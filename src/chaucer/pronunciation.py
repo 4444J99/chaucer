@@ -79,6 +79,7 @@ from .middle_english.phonology import (
     syllabify,
     tokenize,
 )
+from .middle_english.readings import readings_for
 from .middle_english.scansion import (
     ABSENT,
     ELIDED_H,
@@ -929,6 +930,15 @@ RULES: tuple[Rule, ...] = (
             ("tenbrink", "slurring and syncope"),
         ],
     ),
+    _r(
+        "line_reading",
+        "word",
+        "a shorter reading Skeat cites for this line only (Caunterbury at A.16 and A.22)",
+        "the line's own IPA and count; other lines keep the full word",
+        [("skeat", "Works vol. VI, General Introduction §§ 113-114")],
+        note="each reading in middle_english/readings.py names its line; the IPA "
+        "approximates the reduced reading and was not checked against a pronouncing source",
+    ),
 )
 RULE_BY_ID = {r.id: r for r in RULES}
 if len(RULE_BY_ID) != len(RULES):  # pragma: no cover - guarded by a test as well
@@ -1192,6 +1202,7 @@ def transcribe_line(
     raw = WORD_RE.findall(text)
     out: list[WordLine] = []
     conflicts: list[tuple[str, str]] = []
+    readings = readings_for(raw)
     rhyme_index = max((n for n, token in enumerate(raw) if normalize(token)), default=None)
     for n, (token, ws) in enumerate(zip(raw, scan.words, strict=True)):
         tr = trace_word(token, lex)
@@ -1201,6 +1212,9 @@ def transcribe_line(
             out.append(WordLine(tr.word, f"⟨{tr.word}⟩", (), ABSENT))
             continue
         ipa = ws.ipa
+        reading = readings.get(tr.word)
+        if reading is not None and ipa == reading.ipa:
+            rules = [*rules, "line_reading"]
         if rhyme_stress is not None and n == rhyme_index:
             if rhyme_stress not in rhyme_stress_readings(token, lex):
                 raise PronunciationError(f"rhyme_stress cannot read {token!r} as {rhyme_stress}")

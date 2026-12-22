@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 155,
-    "passed": 705,
+    "failed": 152,
+    "passed": 708,
     "total": 860
   },
   "candidates": [
@@ -84,19 +84,6 @@
       "in_failing_lines": 4,
       "variant": "no_final_e",
       "word": "sholde"
-    },
-    {
-      "broken": 1,
-      "fixed": 3,
-      "fixed_refs": [
-        "GP.16",
-        "GP.22",
-        "GP.801"
-      ],
-      "gain": 2,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "caunterbury"
     },
     {
       "broken": 0,
@@ -481,9 +468,20 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "agayn"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.425"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "apothecaries"
     }
   ],
-  "candidates_considered": 416,
+  "candidates_considered": 409,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_gp_skeat.txt"

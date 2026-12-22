@@ -533,6 +533,7 @@ DEFAULT_LEXICON: Lexicon = {
     # reconstruction line); forms whose count the printed line cannot settle (famulier, delivere,
     # cantebregge, graciously, naturelly, malvesye, tokenes); and common words whose reading varies
     # (sire, there, mery, hevene, neither). They stay listed.
+    # Skeat's shorter "specially" at A.15 is a line reading (``readings.py``), not an entry.
     "iay": LexEntry(ipa="ˈdʒai", core=1, final_e=False),
     "outrageously": LexEntry(ipa="ˈuː.tra.dʒjʊs.lɪ", core=4, final_e=False),
     "salutaciouns": LexEntry(ipa="sa.lyː.ˈtaː.sjuːns", core=4, final_e=False),

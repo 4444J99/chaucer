@@ -187,7 +187,7 @@ Words whose final -e is left open most often: `have` (216), `wolde` (88), `more`
 
 | Text | Lines | Verse | Prose | Covered | Share | final -e vs metre | rhyme vs vowel rules | no rule | Metre fails |
 |------|------:|------:|------:|--------:|------:|------:|------:|------:|------:|
-| The General Prologue (`gp`) | 860 | 860 | 0 | 732 | 85.12% | 93 | 42 | 0 | 155 |
+| The General Prologue (`gp`) | 860 | 860 | 0 | 732 | 85.12% | 93 | 42 | 0 | 152 |
 | The Knight's Tale (`knt`) | 2250 | 2250 | 0 | 1865 | 82.89% | 305 | 88 | 0 | 490 |
 | The Miller's Prologue and Tale (`mil`) | 746 | 746 | 0 | 609 | 81.64% | 107 | 34 | 0 | 145 |
 | The Reeve's Prologue and Tale (`rv`) | 470 | 470 | 0 | 400 | 85.11% | 57 | 14 | 0 | 89 |
@@ -212,7 +212,7 @@ Words whose final -e is left open most often: `have` (216), `wolde` (88), `more`
 | The Canon's Yeoman's Prologue and Tale (`cy`) | 928 | 928 | 0 | 753 | 81.14% | 132 | 52 | 0 | 218 |
 | The Manciple's Prologue and Tale (`mcp`) | 362 | 362 | 0 | 290 | 80.11% | 63 | 10 | 0 | 91 |
 | The Parson's Prologue and Tale and the Retraction (`pars`) | 1092 | 74 | 1018 | 1076 | 98.53% | 9 | 2 | 5 | 12 |
-| **All** | 19337 | 17397 | 1940 | 16127 | 83.40% | 2602 | 710 | 6 | 4009 |
+| **All** | 19337 | 17397 | 1940 | 16127 | 83.40% | 2602 | 710 | 6 | 4006 |
 
 A metre failure with no final -e at stake is not a pronunciation conflict; the line keeps its transcription and is marked `fail` in the metre column.
 
@@ -270,6 +270,7 @@ A metre failure with no final -e at stake is not a pronunciation conflict; the l
 | `lexicon_spelling_variant` | Iohn and John, Skeat's two spellings of the same name | [dʒɔːn]: initial I is consonantal J and h is not a separate sound (a model inference: the pages show the spellings and the rhymes, not the initial consonant) (the pinned 1900 volume 4 shows the spellings Iohn and John and the rhymes with anon, gon and on; it does not state the initial consonant, so the consonantal reading is the project's inference (uncertain); the entry is used in every position, not only in the rhymes with anon, gon and on) | 79 | skeat_text: vol. 4, pp. 97, 102 and 117-125: the spellings Iohn and John |
 | `lexicon` | a word with a pronunciation in the project lexicon | the lexicon's IPA (syncope, French stress, homographs, clipped -e) (each entry in middle_english/lexicon.py names its own authority) | 25359 | skeat: Introduction §§ 19-21 and the notes cited at each lexicon entry |
 | `syncope` | a word whose lexicon entry counts fewer syllables than the spelling shows (loved) | the unstressed schwa, or the -i of a slurred -y, not counted is not written | 107 | skeat: Introduction § 19: syncope of -ed, -es and medial e; tenbrink: slurring and syncope |
+| `line_reading` | a shorter reading Skeat cites for this line only (Caunterbury at A.16 and A.22) | the line's own IPA and count; other lines keep the full word (each reading in middle_english/readings.py names its line; the IPA approximates the reduced reading and was not checked against a pronouncing source) | 3 | skeat: Works vol. VI, General Introduction §§ 113-114 |
 
 ## Sources
 
