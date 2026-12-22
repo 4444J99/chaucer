@@ -130,10 +130,11 @@ def scan_line(line: str, lexicon: Lexicon | None = None) -> Scansion:
     scanned: list[WordScan] = []
     last = len(raw_words) - 1
     readings = readings_for(raw_words)
+    own = {key.lower() for key in lexicon or ()}  # as ``merge`` keys them
     for i, (raw, a) in enumerate(zip(raw_words, analyses, strict=True)):
         norm = normalize(raw)
         reading = readings.get(norm)
-        if reading is not None and not (lexicon and norm in lexicon):
+        if reading is not None and norm not in own:
             scanned.append(WordScan(raw, reading.ipa, ABSENT, reading.syllables))
             continue
         entry = lex.get(norm)

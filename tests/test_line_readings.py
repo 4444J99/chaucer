@@ -36,7 +36,8 @@ def test_other_lines_keep_the_full_word(line, passes):
     assert validate_line(line).ok is passes
 
 
-def test_a_caller_lexicon_entry_wins_over_the_line_reading():
+@pytest.mark.parametrize("key", ["specially", "Specially"])
+def test_a_caller_lexicon_entry_wins_over_the_line_reading(key):
     line = LINE_READINGS[0].line
-    scan = scan_line(line, {"specially": LexEntry(core=4, final_e=False)})
+    scan = scan_line(line, {key: LexEntry(core=4, final_e=False)})
     assert next(w for w in scan.words if w.word == "specially").syllables == 4
