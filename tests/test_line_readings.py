@@ -66,3 +66,20 @@ def test_transcription_attributes_only_an_applied_line_reading(reading):
     word = next(w for w in overridden.words if normalize(w.word) == reading.word)
     assert "lexicon" in word.rules
     assert "line_reading" not in word.rules
+
+
+@pytest.mark.parametrize(
+    ("ref", "final_e", "kept", "dropped"),
+    [
+        ("GP.102", "absent", (), ("e_sounded",)),
+        ("GP.120", "absent", (), ("monosyllable", "diphthong")),
+        ("GP.260", "absent", (), ("e_sounded",)),
+        ("GP.386", "pronounced", ("e_sounded",), ()),
+    ],
+)
+def test_the_trace_and_final_e_status_agree_with_the_reading(ref, final_e, kept, dropped):
+    reading = next(r for r in LINE_READINGS if r.ref == ref)
+    word = next(w for w in transcribe_line(reading.line).words if normalize(w.word) == reading.word)
+    assert word.final_e == _word(reading.line, reading.word).final_e == final_e
+    assert {"line_reading", *kept} <= set(word.rules)
+    assert not set(dropped) & set(word.rules)

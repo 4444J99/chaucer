@@ -15,7 +15,10 @@ from .phonology import normalize
 
 @dataclass(frozen=True)
 class LineReading:
-    """One word as read in one line: its transcription, syllable count and authority."""
+    """One word as read in one line: its transcription, syllable count and authority.
+
+    ``final_e`` is true where the reading sounds the word's final -e.
+    """
 
     ref: str
     line: str
@@ -23,6 +26,7 @@ class LineReading:
     ipa: str
     syllables: int
     source: str
+    final_e: bool = False
 
 
 _SKEAT = "Skeat, Works, vol. VI, General Introduction, "
@@ -87,6 +91,7 @@ LINE_READINGS: tuple[LineReading, ...] = (
         "ˈhad.də",
         2,
         _SKEAT + "§114 (A.386)",
+        final_e=True,
     ),
 )
 

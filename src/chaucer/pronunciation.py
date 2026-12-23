@@ -1211,7 +1211,13 @@ def transcribe_line(
             continue
         ipa = ws.ipa
         if ws.line_reading:
-            rules = [*rules, "line_reading"]
+            # the trace reads the spelling; drop what the cited reading contradicts
+            dropped = set()
+            if ws.final_e == ABSENT:
+                dropped.add("e_sounded")
+            if ws.syllables > 1 and "monosyllable" in rules:
+                dropped.update(("monosyllable", "diphthong"))
+            rules = [*(r for r in rules if r not in dropped), "line_reading"]
         if rhyme_stress is not None and n == rhyme_index:
             if rhyme_stress not in rhyme_stress_readings(token, lex):
                 raise PronunciationError(f"rhyme_stress cannot read {token!r} as {rhyme_stress}")
