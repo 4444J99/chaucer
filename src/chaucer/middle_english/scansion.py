@@ -136,7 +136,8 @@ def scan_line(line: str, lexicon: Lexicon | None = None) -> Scansion:
         norm = normalize(raw)
         reading = readings.get(norm)
         if reading is not None and norm not in own:
-            scanned.append(WordScan(raw, reading.ipa, ABSENT, reading.syllables, line_reading=True))
+            status = PRONOUNCED if reading.final_e else ABSENT
+            scanned.append(WordScan(raw, reading.ipa, status, reading.syllables, line_reading=True))
             continue
         entry = lex.get(norm)
         if (

@@ -615,9 +615,9 @@ DEFAULT_LEXICON: Lexicon = {
     # verse-line end in GP.778/818/833, ClP.53, MLI.36, MLT.1038 and WBP.68, where a
     # lexicon entry disables the rhyme-stress correction and introduces twelve
     # rhyme_vs_vowel_rules conflicts); "povre" (Skeat vol. 5, note to A.260: "povr'",
-    # breaks 15 passing lines across the corpus); "sëynt" (Skeat vol. 5, notes to A.120
-    # and A.509: dissyllabic, but shares normalized spelling with monosyllabic "seynt"
-    # and breaks GP.509/697).
+    # breaks 15 passing lines as a lexicon entry; recorded for A.260 in ``readings.py``);
+    # "sëynt" (Skeat vol. 5, notes to A.120 and A.509: dissyllabic, breaks GP.509/697 as
+    # a lexicon entry; recorded for A.120 in ``readings.py``).
     "deliver": LexEntry(ipa="dɛ.ˈlɪvr", core=2, final_e=False),
     "iustyce": LexEntry(ipa="ˈdʒʊs.tɪs", core=2, final_e=False),
     "iulian": LexEntry(ipa="ˈdʒyː.lɪ.an", core=3, final_e=False),

@@ -14,7 +14,7 @@
   "glossed_forms": 597,
   "rules_used": 47,
   "rules": 51,
-  "questions": 246
+  "questions": 245
  },
  "features": {
   "masculine": "a masculine ending: ten syllables, the line ending on a stressed syllable",
@@ -1949,12 +1949,12 @@
      {
       "id": "line_reading",
       "category": "word",
-      "reads": "a shorter reading Skeat cites for this line only (Caunterbury at A.16 and A.22)",
-      "writes": "the line's own IPA and count; other lines keep the full word",
+      "reads": "a reading Skeat cites for this line only (Caunterbury at A.16/A.22, sëynt at A.120)",
+      "writes": "the line's own IPA and count; other lines keep the general reading",
       "cites": [
        {
         "source": "skeat",
-        "locator": "Works vol. VI, General Introduction §§ 113-114"
+        "locator": "Works vol. VI, General Introduction §§ 113-114; vol. V, Notes"
        }
       ],
       "example": {
@@ -6206,10 +6206,10 @@
     {
      "ref": "GP.102",
      "text": "At that tyme, for him liste ryde so;",
-     "ipa": "at ðat ˈtiː.m(ə) fɔr hɪm ˈliː.st(ə) ˈriː.d(ə) soː",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "at ðat tiːm fɔr hɪm ˈliː.stə ˈriː.də soː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.103",
@@ -6924,18 +6924,14 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "line_reading"
     ],
     "conflicts": [
      {
       "ref": "GP.101",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "GP.101 namo /ɔ/ against GP.102 so /o/"
-     },
-     {
-      "ref": "GP.102",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in tyme, liste, ryde"
      },
      {
       "ref": "GP.102",
@@ -6956,29 +6952,16 @@
    },
    "metre": {
     "lines": 17,
-    "passed": 16,
-    "masculine": 5,
+    "passed": 17,
+    "masculine": 6,
     "feminine": 11,
     "final_e": {
-     "sounded": 3,
+     "sounded": 2,
      "elided_vowel": 5,
      "elided_h": 5,
      "line_end": 11
     },
-    "failing": [
-     {
-      "ref": "GP.102",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'tyme' unsounded"
-      ]
-     }
-    ],
+    "failing": [],
     "rhymes": {
      "feminine": 6,
      "masculine": 1,
@@ -7029,8 +7012,8 @@
      "source": "scansion"
     },
     {
-     "question": "In GP.102, is the final -e of *tyme* sounded or not?",
-     "answer": "As the validator reads it, sounded: it counts as a syllable (before *for*); *tyme* has 2 syllables here.",
+     "question": "In GP.102, is the final -e of *liste* sounded or not?",
+     "answer": "As the validator reads it, sounded: it counts as a syllable (before *ryde*); *liste* has 2 syllables here.",
      "ref": "GP.102",
      "source": "scansion"
     },
@@ -7045,12 +7028,6 @@
      "answer": "*so* (GP.102), on [None]: the transcription does not make the two words rhyme.",
      "ref": "GP.101",
      "source": "rhyme index"
-    },
-    {
-     "question": "GP.102 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'tyme' unsounded.",
-     "ref": "GP.102",
-     "source": "scansion report (failure causes)"
     }
    ]
   },
@@ -7079,10 +7056,10 @@
     {
      "ref": "GP.120",
      "text": "Hir gretteste ooth was but by sëynt Loy;",
-     "ipa": "hɪr ˈgrɛt.tɛ.st(ə) oːθ was bʊt biː sɛint lɔi",
-     "syllables": 9,
-     "ok": false,
-     "kind": null
+     "ipa": "hɪr ˈgrɛt.tɛst‿oːθ was bʊt biː ˈsɛ.ɪnt lɔi",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.121",
@@ -7940,14 +7917,10 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "line_reading"
     ],
     "conflicts": [
-     {
-      "ref": "GP.120",
-      "kind": "final_e_vs_metre",
-      "detail": "9 syllables, 10 needed: elided -e in gretteste"
-     },
      {
       "ref": "GP.130",
       "kind": "final_e_vs_metre",
@@ -7967,8 +7940,8 @@
    },
    "metre": {
     "lines": 23,
-    "passed": 19,
-    "masculine": 6,
+    "passed": 20,
+    "masculine": 7,
     "feminine": 13,
     "final_e": {
      "sounded": 12,
@@ -7977,18 +7950,6 @@
      "line_end": 15
     },
     "failing": [
-     {
-      "ref": "GP.120",
-      "syllables": 9,
-      "reasons": [
-       "9 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'sëynt': Skeat's diaeresis marks a vowel the rules do not sound"
-      ]
-     },
      {
       "ref": "GP.130",
       "syllables": 13,
@@ -8068,9 +8029,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.120 does not scan as printed (9 syllables). What is the diagnosed cause?",
-     "answer": "`lexicon`: a word missing from the lexicon (rule-split vowel sequence or proper name); 'sëynt': Skeat's diaeresis marks a vowel the rules do not sound.",
-     "ref": "GP.120",
+     "question": "GP.130 does not scan as printed (13 syllables). What is the diagnosed cause?",
+     "answer": "`elision`: an elision or syncope not applied by the validator; 'carie': its i/y is a glide before the unsounded final -e (be-rye, car-ye); leave the final -e of 'coude' unsounded.",
+     "ref": "GP.130",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -12893,10 +12854,10 @@
     {
      "ref": "GP.260",
      "text": "With a thredbar cope, as is a povre scoler,",
-     "ipa": "wɪθ aː ˈθrɛd.bar ˈkɔːp‿as ɪs aː ˈpʊv.r(ə) ˈskɔː.lər",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "wɪθ aː ˈθrɛd.bar ˈkɔːp‿as ɪs aː pʊvr ˈskɔː.lər",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.261",
@@ -13480,7 +13441,8 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "line_reading"
     ],
     "conflicts": [
      {
@@ -13510,11 +13472,6 @@
      },
      {
       "ref": "GP.260",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in povre"
-     },
-     {
-      "ref": "GP.260",
       "kind": "rhyme_vs_vowel_rules",
       "detail": "GP.259 cloisterer /ɛrər/ against GP.260 scoler /ɔlər/"
      }
@@ -13522,11 +13479,11 @@
    },
    "metre": {
     "lines": 21,
-    "passed": 18,
+    "passed": 19,
     "masculine": 8,
-    "feminine": 10,
+    "feminine": 11,
     "final_e": {
-     "sounded": 7,
+     "sounded": 6,
      "elided_vowel": 6,
      "elided_h": 6,
      "line_end": 10
@@ -13554,18 +13511,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'love' unsounded"
-      ]
-     },
-     {
-      "ref": "GP.260",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'povre' unsounded"
       ]
      }
     ],
@@ -17729,10 +17674,10 @@
     {
      "ref": "GP.386",
      "text": "That on his shine a mormal hadde he;",
-     "ipa": "ðat ɔn hɪs ˈʃiː.n(ə) aː ˈmɔr.mal ˈhad.d(ə) heː",
-     "syllables": 9,
-     "ok": false,
-     "kind": null
+     "ipa": "ðat ɔn hɪs ˈʃiːn‿aː ˈmɔr.mal ˈhad.də heː",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.387",
@@ -17995,30 +17940,26 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "line_reading"
     ],
     "conflicts": [
      {
       "ref": "GP.380",
       "kind": "final_e_vs_metre",
       "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in boille"
-     },
-     {
-      "ref": "GP.386",
-      "kind": "final_e_vs_metre",
-      "detail": "9 syllables, 10 needed: elided -e in shine, hadde"
      }
     ]
    },
    "metre": {
     "lines": 9,
-    "passed": 7,
-    "masculine": 2,
+    "passed": 8,
+    "masculine": 3,
     "feminine": 5,
     "final_e": {
-     "sounded": 5,
+     "sounded": 6,
      "elided_vowel": 7,
-     "elided_h": 3,
+     "elided_h": 2,
      "line_end": 5
     },
     "failing": [
@@ -18032,18 +17973,6 @@
       "recognised": false,
       "evidence": [
        "leave the final -e of 'boille' unsounded"
-      ]
-     },
-     {
-      "ref": "GP.386",
-      "syllables": 9,
-      "reasons": [
-       "9 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "sound the final -e of 'hadde' (elided before h by the rules)"
       ]
      }
     ],

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 152,
-    "passed": 708,
+    "failed": 148,
+    "passed": 712,
     "total": 860
   },
   "candidates": [
@@ -32,21 +32,6 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "studie"
-    },
-    {
-      "broken": 4,
-      "fixed": 6,
-      "fixed_refs": [
-        "GP.212",
-        "GP.399",
-        "GP.464",
-        "GP.465",
-        "GP.52"
-      ],
-      "gain": 2,
-      "in_failing_lines": 21,
-      "variant": "no_final_e",
-      "word": "hadde"
     },
     {
       "broken": 1,
@@ -210,18 +195,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "GP.102",
-        "GP.774"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "ryde"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "GP.193",
         "GP.93"
       ],
@@ -241,6 +214,21 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "viage"
+    },
+    {
+      "broken": 5,
+      "fixed": 6,
+      "fixed_refs": [
+        "GP.212",
+        "GP.399",
+        "GP.464",
+        "GP.465",
+        "GP.52"
+      ],
+      "gain": 1,
+      "in_failing_lines": 20,
+      "variant": "no_final_e",
+      "word": "hadde"
     },
     {
       "broken": 1,
@@ -479,9 +467,20 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "apothecaries"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.245"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "aqueyntaunce"
     }
   ],
-  "candidates_considered": 409,
+  "candidates_considered": 401,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_gp_skeat.txt"

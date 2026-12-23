@@ -70,7 +70,7 @@
       ]
     },
     "final_e": {
-      "count": 67,
+      "count": 64,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -81,21 +81,18 @@
         "GP.83",
         "GP.93",
         "GP.98",
-        "GP.102",
         "GP.132",
         "GP.148",
         "GP.174",
         "GP.197",
         "GP.253",
         "GP.258",
-        "GP.260",
         "GP.276",
         "GP.303",
         "GP.341",
         "GP.343",
         "GP.354",
         "GP.380",
-        "GP.386",
         "GP.407",
         "GP.428",
         "GP.438",
@@ -163,12 +160,11 @@
       ]
     },
     "lexicon": {
-      "count": 24,
+      "count": 23,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "GP.77",
-        "GP.120",
         "GP.196",
         "GP.215",
         "GP.322",
@@ -1202,31 +1198,11 @@
       "text": "A YEMAN hadde he, and servaunts namo"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'tyme' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'tyme' unsounded",
-            "kind": "unsound_final_e",
-            "word": "tyme",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.102",
-      "syllables": 11,
+      "syllables": 10,
       "text": "At that tyme, for him liste ryde so;"
     },
     {
@@ -1366,31 +1342,11 @@
       "text": "That of hir smyling was ful simple and coy;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'sëynt': Skeat's diaeresis marks a vowel the rules do not sound"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": 1,
-            "detail": "'sëynt': Skeat's diaeresis marks a vowel the rules do not sound",
-            "kind": "diaeresis",
-            "word": "sëynt",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "9 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.120",
-      "syllables": 9,
+      "syllables": 10,
       "text": "Hir gretteste ooth was but by sëynt Loy;"
     },
     {
@@ -3130,31 +3086,11 @@
       "text": "For there he was nat lyk a cloisterer,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'povre' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'povre' unsounded",
-            "kind": "unsound_final_e",
-            "word": "povre",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.260",
-      "syllables": 12,
+      "syllables": 11,
       "text": "With a thredbar cope, as is a povre scoler,"
     },
     {
@@ -4478,31 +4414,11 @@
       "text": "But greet harm was it, as it thoughte me,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "sound the final -e of 'hadde' (elided before h by the rules)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": 1,
-            "detail": "sound the final -e of 'hadde' (elided before h by the rules)",
-            "kind": "sound_final_e",
-            "word": "hadde",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "9 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.386",
-      "syllables": 9,
+      "syllables": 10,
       "text": "That on his shine a mormal hadde he;"
     },
     {
@@ -10408,13 +10324,13 @@
   ],
   "parts": [
     {
-      "failed": 152,
+      "failed": 148,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8233,
-      "passed": 708,
+      "pass_rate": 0.8279,
+      "passed": 712,
       "total": 860
     }
   ],
@@ -10424,13 +10340,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 152,
-    "failed_excluding_recognised": 150,
-    "pass_rate": 0.8233,
-    "passed": 708,
+    "failed": 148,
+    "failed_excluding_recognised": 146,
+    "pass_rate": 0.8279,
+    "passed": 712,
     "recognised": 2,
     "total": 860,
-    "valid": 710,
-    "valid_rate": 0.8256
+    "valid": 714,
+    "valid_rate": 0.8302
   }
 }

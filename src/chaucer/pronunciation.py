@@ -932,11 +932,11 @@ RULES: tuple[Rule, ...] = (
     _r(
         "line_reading",
         "word",
-        "a shorter reading Skeat cites for this line only (Caunterbury at A.16 and A.22)",
-        "the line's own IPA and count; other lines keep the full word",
-        [("skeat", "Works vol. VI, General Introduction §§ 113-114")],
+        "a reading Skeat cites for this line only (Caunterbury at A.16/A.22, sëynt at A.120)",
+        "the line's own IPA and count; other lines keep the general reading",
+        [("skeat", "Works vol. VI, General Introduction §§ 113-114; vol. V, Notes")],
         note="each reading in middle_english/readings.py names its line; the IPA "
-        "approximates the reduced reading and was not checked against a pronouncing source",
+        "approximates that reading and was not checked against a pronouncing source",
     ),
 )
 RULE_BY_ID = {r.id: r for r in RULES}
@@ -1211,7 +1211,13 @@ def transcribe_line(
             continue
         ipa = ws.ipa
         if ws.line_reading:
-            rules = [*rules, "line_reading"]
+            # the trace reads the spelling; drop what the cited reading contradicts
+            dropped = set()
+            if ws.final_e == ABSENT:
+                dropped.add("e_sounded")
+            if ws.syllables > 1 and "monosyllable" in rules:
+                dropped.update(("monosyllable", "diphthong"))
+            rules = [*(r for r in rules if r not in dropped), "line_reading"]
         if rhyme_stress is not None and n == rhyme_index:
             if rhyme_stress not in rhyme_stress_readings(token, lex):
                 raise PronunciationError(f"rhyme_stress cannot read {token!r} as {rhyme_stress}")
