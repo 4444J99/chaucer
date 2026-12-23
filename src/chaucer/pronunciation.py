@@ -932,11 +932,11 @@ RULES: tuple[Rule, ...] = (
     _r(
         "line_reading",
         "word",
-        "a shorter reading Skeat cites for this line only (Caunterbury at A.16 and A.22)",
-        "the line's own IPA and count; other lines keep the full word",
-        [("skeat", "Works vol. VI, General Introduction §§ 113-114")],
+        "a reading Skeat cites for this line only (Caunterbury at A.16/A.22, sëynt at A.120)",
+        "the line's own IPA and count; other lines keep the general reading",
+        [("skeat", "Works vol. VI, General Introduction §§ 113-114; vol. V, Notes")],
         note="each reading in middle_english/readings.py names its line; the IPA "
-        "approximates the reduced reading and was not checked against a pronouncing source",
+        "approximates that reading and was not checked against a pronouncing source",
     ),
 )
 RULE_BY_ID = {r.id: r for r in RULES}

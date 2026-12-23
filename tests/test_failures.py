@@ -122,7 +122,7 @@ CITED = [
     ("GP.35", "But natheles, whyl I have tyme and space,", "final_e", ["unsound_final_e"]),
     ("CkP.4350", "For of thy persly yet they fare the wors,", "final_e", ["unsound_final_e"]),
     # ... or, in a short line, an -e the rules elide before h sounded
-    ("GP.386", "That on his shine a mormal hadde he;", "final_e", ["sound_final_e"]),
+    ("GP.253", "For thogh a widwe hadde noght a sho,", "final_e", ["sound_final_e"]),
     ("KnT.1607", "And I wol love hir, maugre al thy might!", "final_e", ["sound_final_e"]),
     # elision of a vowel-final word before a vowel (th'usage, many a)
     ("GP.168", "Ful many a deyntee hors hadde he in stable:", "elision", ["hiatus"]),
@@ -136,7 +136,7 @@ CITED = [
     ("GP.77", "For he was late y-come from his viage,", "lexicon", ["split_vowels"]),
     ("CkT.4408", "So fareth it by a riotous servaunt;", "lexicon", ["split_vowels"]),
     # ... a diaeresis the rules fold away (seint as two syllables) ...
-    ("GP.120", "Hir gretteste ooth was but by sëynt Loy;", "lexicon", ["diaeresis"]),
+    ("FrT.1564", "I pray god save thee and sëynt Loy!", "lexicon", ["diaeresis"]),
     ("MilT.3582", "Of al the world, as Noë and his wyf.", "lexicon", ["diaeresis"]),
     # ... a Greek name's vowel pair read as one syllable (The-se-us) ...
     ("KnT.860", "Ther was a duk that highte Theseus;", "lexicon", ["merged_vowels"]),
@@ -293,10 +293,10 @@ EXPECTED_COUNTS = {
     "gp": {
         "broken_backed": 0,
         "elision": 56,
-        "final_e": 67,
+        "final_e": 64,
         "headless": 2,
         "irregular": 3,
-        "lexicon": 24,
+        "lexicon": 23,
         "variant": 0,
     },
     "knt": {
@@ -526,7 +526,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 152 failing lines fail" in page
+    assert "Why the 148 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -536,7 +536,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 708/860 pass; 152 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 712/860 pass; 148 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 

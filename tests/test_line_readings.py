@@ -1,39 +1,48 @@
-"""Readings Skeat cites for one line only: General Prologue lines 15, 16 and 22."""
+"""Readings Skeat cites for one line only (GP 15, 16, 22, 102, 120, 260, 386)."""
 
 import pytest
 
 from chaucer.middle_english import LexEntry, scan_line, validate_line
+from chaucer.middle_english.phonology import normalize
 from chaucer.middle_english.readings import LINE_READINGS
 from chaucer.pronunciation import transcribe_line
 from chaucer.speech import spoken_ipa
 
 
 def _word(line, word):
-    return next(w for w in scan_line(line).words if w.word.lower() == word)
+    return next(w for w in scan_line(line).words if normalize(w.word) == word)
 
 
 @pytest.mark.parametrize("reading", LINE_READINGS, ids=lambda r: r.ref)
 def test_the_cited_line_scans_with_its_reading(reading):
     w = _word(reading.line, reading.word)
-    assert (w.syllables, w.ipa) == (3, reading.ipa)
-    assert spoken_ipa(w.ipa, w.syllables).count(".") == 2
+    assert (w.syllables, w.ipa) == (reading.syllables, reading.ipa)
+    assert spoken_ipa(w.ipa, w.syllables).count(".") == reading.syllables - 1
     assert validate_line(reading.line).ok
     assert "Skeat" in reading.source and reading.ref.replace("GP.", "A.") in reading.source
 
 
 @pytest.mark.parametrize(
-    ("line", "passes"),
+    ("line", "word", "expected_syllables", "passes"),
     [
         # A.27, which Skeat reads in full
-        ("That toward Caunterbury wolden ryde;", True),
-        ("Ye goon to Caunterbury; God yow spede,", True),
-        ("To Caunterbury-ward, I mene it so,", True),
+        ("That toward Caunterbury wolden ryde;", "caunterbury", 4, True),
+        ("Ye goon to Caunterbury; God yow spede,", "caunterbury", 4, True),
+        ("To Caunterbury-ward, I mene it so,", "caunterbury", 4, True),
         # A.801 has no cited shorter reading, so it stays failing
-        ("Whan that we come agayn fro Caunterbury.", False),
+        ("Whan that we come agayn fro Caunterbury.", "caunterbury", 4, False),
+        # A.509 and A.697 already pass under the general rules and keep monosyllabic seynt
+        ("And ran to London, un-to sëynt Poules,", "seynt", 1, True),
+        ("That sëynt Peter hadde, whan that he wente", "seynt", 1, True),
+        # A.298 already passes under the general rules and keeps elided hadde
+        ("Yet hadde he but litel gold in cofre;", "hadde", 1, True),
+        # Other lines with tyme and povre keep their general counts
+        ("He was a povre persoun of a toun,", "povre", 2, True),
+        ("At every tyme that he moste ryde,", "tyme", 2, True),
     ],
 )
-def test_other_lines_keep_the_full_word(line, passes):
-    assert _word(line, "caunterbury").syllables == 4
+def test_other_lines_keep_the_general_reading(line, word, expected_syllables, passes):
+    assert _word(line, word).syllables == expected_syllables
     assert validate_line(line).ok is passes
 
 
@@ -47,9 +56,13 @@ def test_a_caller_lexicon_entry_wins_over_the_line_reading(key):
 @pytest.mark.parametrize("reading", LINE_READINGS, ids=lambda r: r.ref)
 def test_transcription_attributes_only_an_applied_line_reading(reading):
     baseline = transcribe_line(reading.line)
-    assert "line_reading" in next(w for w in baseline.words if w.word == reading.word).rules
-    own = {reading.word.capitalize(): LexEntry(ipa=reading.ipa, core=3, final_e=False)}
+    assert (
+        "line_reading" in next(w for w in baseline.words if normalize(w.word) == reading.word).rules
+    )
+    own = {
+        reading.word.capitalize(): LexEntry(ipa=reading.ipa, core=reading.syllables, final_e=False)
+    }
     overridden = transcribe_line(reading.line, own)
-    word = next(w for w in overridden.words if w.word == reading.word)
+    word = next(w for w in overridden.words if normalize(w.word) == reading.word)
     assert "lexicon" in word.rules
     assert "line_reading" not in word.rules

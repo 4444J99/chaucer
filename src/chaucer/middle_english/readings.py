@@ -1,7 +1,7 @@
 """Readings that hold in one verse line only.
 
-A lexicon entry fixes a word's count wherever the word stands. Where Skeat cites a shorter
-reading of a word at a particular line, and keeps the full word elsewhere, the reading is
+A lexicon entry fixes a word's count wherever the word stands. Where Skeat cites a reading
+of a word at a particular line that differs from its usual count elsewhere, the reading is
 recorded here against that line's words. No rule is drawn from it for any other line.
 """
 
@@ -26,9 +26,11 @@ class LineReading:
 
 
 _SKEAT = "Skeat, Works, vol. VI, General Introduction, "
+_SKEAT_V = "Skeat, Works, vol. V, Notes, "
 
-# The IPA approximates each reduced reading with the rules; it was not checked against a
-# pronouncing source. Skeat reads "Caunterbury" in full at A.27.
+# The IPA approximates each cited reading with the rules; it was not checked against a
+# pronouncing source. Skeat reads "Caunterbury" in full at A.27; GP.509, GP.697 and GP.298
+# already pass under the general rules and stay unchanged.
 LINE_READINGS: tuple[LineReading, ...] = (
     LineReading(
         "GP.15",
@@ -53,6 +55,38 @@ LINE_READINGS: tuple[LineReading, ...] = (
         "ˈkaun.tɛr.brɪ",
         3,
         _SKEAT + "§114 (A.22)",
+    ),
+    LineReading(
+        "GP.102",
+        "At that tyme, for him liste ryde so;",
+        "tyme",
+        "tiːm",
+        1,
+        _SKEAT + "§114 (A.102)",
+    ),
+    LineReading(
+        "GP.120",
+        "Hir gretteste ooth was but by sëynt Loy;",
+        "seynt",
+        "ˈsɛ.ɪnt",
+        2,
+        _SKEAT_V + "note to A.120",
+    ),
+    LineReading(
+        "GP.260",
+        "With a thredbar cope, as is a povre scoler,",
+        "povre",
+        "pʊvr",
+        1,
+        _SKEAT_V + "note to A.260",
+    ),
+    LineReading(
+        "GP.386",
+        "That on his shine a mormal hadde he;",
+        "hadde",
+        "ˈhad.də",
+        2,
+        _SKEAT + "§114 (A.386)",
     ),
 )
 
