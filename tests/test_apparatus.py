@@ -195,8 +195,21 @@ def test_gp179_entry_matches_the_corpus_the_variants_unit_and_the_transcriptions
     data_dir = Path(apparatus.__file__).parent / "data"
     variants = json.loads((data_dir / "variants.json").read_text("utf-8"))
     unit = next(u for u in variants["entries"] if u["id"] == "GP.179-cloisterlees")
-    readings = {w.reading for w in entry.witnesses}
-    assert {r["text"] for r in unit["readings"]} <= readings
+    assert {w.id: w.reading for w in entry.witnesses} == {
+        "skeat-text": "cloisterlees",
+        "riverside": "recchelees",
+        "harley": "cloysterles",
+        "ellesmere-hengwrt": "recchelees",
+        "corpus-petworth-lansdowne": "recheles",
+        "cambridge": "rekeles",
+    }
+    # each manuscript reading is the one the collated variants unit gives those sigla
+    assert {r["text"]: set(r["witnesses"]) for r in unit["readings"]} == {
+        "cloysterles": {"Hl"},
+        "recchelees": {"E", "Hn"},
+        "recheles": {"Cp", "Pt", "Ln"},
+        "rekeles": {"Cm"},
+    }
     for name in ("gp_ellesmere.tsv", "gp_hengwrt.tsv"):
         rows = (data_dir / "witnesses" / name).read_text("utf-8").splitlines()
         row = next(r for r in rows if r.startswith("GP.179\t"))

@@ -346,7 +346,10 @@ def steps(root: Path | str = ".") -> list[Step]:
                 "corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html",
                 "corpus/chaucer_apparatus_gp-179-cloisterlees-recchelees.html",
             ),
-            ("tests/test_apparatus.py::test_committed_page_matches_fresh_render",),
+            (
+                "tests/test_apparatus.py::test_committed_page_matches_fresh_render",
+                "tests/test_apparatus.py::test_gp179_entry_matches_the_corpus_the_variants_unit_and_the_transcriptions",
+            ),
         ),
         Step(
             "Missing-tales ledger",
