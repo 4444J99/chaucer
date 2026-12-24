@@ -77,7 +77,7 @@ Causes recognised as valid metre (not errors): `broken_backed`, `headless`.
 - Pronunciation (IPA) tables for 27 texts: the Tales 16,129 of 19,337 lines covered (83.41%), Troilus Book I and the short poems 1,581 of 1,882 (84.01%).
 - Vocabulary study lists for 27 texts: the 25 Tales texts in the ellesmere order (9,657 forms), then Troilus Book I and the short poems after them (673 forms).
 - Glossary: 1320 seed glosses; 1,320 of 9,657 forms glossed; 117,291 of 136,519 tokens (85.92%); 1,055 glosses cited (1,216 citations of skeat-1894-vol6); 304 forms checked and left unsettled (265 seed glosses without a printed source, 39 unglossed forms).
-- Apparatus: 3 entries (gp-252b-c-friar-ferme, gp-49-as-in-hethenesse, gp-60-aryve-armee).
+- Apparatus: 4 entries (gp-179-cloisterlees-recchelees, gp-252b-c-friar-ferme, gp-49-as-in-hethenesse, gp-60-aryve-armee).
 - Variant readings: 39 units, GP.1 to GP.858.
 
 ## Tale orders and filters
@@ -189,7 +189,7 @@ Has:
 - Passage validation on 6 separate criteria (metre, final_e, rhyme, vocabulary, line_length, stress), each against a corpus baseline.
 - Scansion of every corpus line: 13,341 of 17,397 pass the final -e validator.
 - A stress check (iambic, initial inversion, headless, broken-backed, feminine ending; monosyllables free): 9,953 of 14,930 aligned corpus pentameter lines fit (66.66%), the corpus baseline.
-- An apparatus (3 entries) and 39 variant-reading units.
+- An apparatus (4 entries) and 39 variant-reading units.
 
 Lacks:
 

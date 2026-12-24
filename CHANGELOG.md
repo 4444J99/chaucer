@@ -7,6 +7,8 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- Add an edition-linked apparatus page for GP.179, *cloisterlees* (Skeat, after Harley 7334) against *recchelees* (Riverside, with Ellesmere and Hengwrt), citing Skeat’s note, vol. 5, p. 22.
+
 - Follow Skeat’s three-syllable reading of *amorously* at MerT.1680; the Merchant’s text gains one passing line.
 
 - Correct the first St Eustace passage using an existing couplet from the December 14 machine draft. The hunt belongs with the vision in the third narrative beat; new daily compositions still refuse incomplete stories.
