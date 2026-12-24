@@ -98,6 +98,10 @@ COPIED_PAGES: tuple[tuple[str, str], ...] = (
         "chaucer_apparatus_gp-49-as-in-hethenesse.html",
         "variants/apparatus_gp-49-as-in-hethenesse.html",
     ),
+    (
+        "chaucer_apparatus_gp-179-cloisterlees-recchelees.html",
+        "variants/apparatus_gp-179-cloisterlees-recchelees.html",
+    ),
     ("missing_tales_ledger.html", "reconstructions/ledger.html"),
 )
 
@@ -539,7 +543,8 @@ def render_variants(
         "the line in the reader. Data: <code>src/chaucer/data/variants.json</code>; the same "
         "listing is <code>chaucer variants</code>. The disputed readings have apparatus pages "
         'for <a href="apparatus_gp-49-as-in-hethenesse.html">GP.49</a>, '
-        '<a href="apparatus_gp-60-aryve-armee.html">GP.60</a> and '
+        '<a href="apparatus_gp-60-aryve-armee.html">GP.60</a>, '
+        '<a href="apparatus_gp-179-cloisterlees-recchelees.html">GP.179</a> and '
         '<a href="apparatus_gp252.html">GP.252b/c</a>.</p>',
         '<h2>Confidence levels</h2><dl class="entry">',
     ]

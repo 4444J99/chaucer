@@ -183,3 +183,24 @@ def test_gp49_entry_is_sourced_matches_the_corpus_and_agrees_with_the_variants_u
         "Skeat": "as hethenesse",
         "Riverside": "as in hethenesse",
     }
+
+
+def test_gp179_entry_matches_the_corpus_the_variants_unit_and_the_transcriptions():
+    app = apparatus.load_apparatus()
+    entry = app.entries["gp-179-cloisterlees-recchelees"]
+    assert all(w.source_id in app.sources and w.locator and w.report for w in entry.witnesses)
+    assert all(d.source_id in app.sources for d in entry.decisions)
+    assert "p. 22" in app.sources["skeat-1900-notes-a179"]
+    apparatus.verify_against_corpus(entry, _lines())
+    data_dir = Path(apparatus.__file__).parent / "data"
+    variants = json.loads((data_dir / "variants.json").read_text("utf-8"))
+    unit = next(u for u in variants["entries"] if u["id"] == "GP.179-cloisterlees")
+    readings = {w.reading for w in entry.witnesses}
+    assert {r["text"] for r in unit["readings"]} <= readings
+    for name in ("gp_ellesmere.tsv", "gp_hengwrt.tsv"):
+        rows = (data_dir / "witnesses" / name).read_text("utf-8").splitlines()
+        row = next(r for r in rows if r.startswith("GP.179\t"))
+        assert row.endswith("recchelees")
+    page = ROOT / "corpus" / "chaucer_apparatus_gp-179-cloisterlees-recchelees.html"
+    fresh = apparatus.render_html(app, apparatus.select(app, entry.id))
+    assert page.read_text("utf-8") == fresh

@@ -24,6 +24,18 @@
     {
       "id": "riverside-1987-via-harvard-a49",
       "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue, line 49. Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which identifies its Middle English text as from The Riverside Chaucer; Internet Archive capture 20241231204147. Not collated against the printed volume."
+    },
+    {
+      "id": "skeat-1900-text-a179",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 4, The Canterbury Tales: Text, 2nd ed., Oxford: Clarendon Press, 1900, text and textual footnote to A 179 (Project Gutenberg #22120, GITenberg commit 1e7f4c2ef672531d0676159202f2f9e2520e174c, file 22120-8.txt); the footnote reads '179. Hl. cloysterles; E. Hn. recchelees; Cp. Pt. Ln. recheles; Cm. rekeles (Ten Brink _proposes_ recetlees).'"
+    },
+    {
+      "id": "skeat-1900-notes-a179",
+      "citation": "W. W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. 5, Notes to the Canterbury Tales, 2nd ed., Oxford: Clarendon Press, 1900, note to A. 179, p. 22 (words from Project Gutenberg #43016, GITenberg commit f26c9e1470597a788ea77a3cd0d0cd1a5becdbb5, file 43016-8.txt; page number and wording checked against the page image in the Internet Archive scan completeworksofg05chau, whose impression date was not checked, retrieved 2026-12-24)."
+    },
+    {
+      "id": "riverside-1987-via-harvard-a179",
+      "citation": "Larry D. Benson (gen. ed.), The Riverside Chaucer, 3rd ed., Boston: Houghton Mifflin, 1987, General Prologue, line 179. Read from Harvard's Geoffrey Chaucer Website, page '1.1 General Prologue', which identifies its Middle English text as from The Riverside Chaucer; Internet Archive capture 20241231204147. Not collated against the printed volume."
     }
   ],
   "entries": [
@@ -311,6 +323,113 @@
       },
       "gloss": "No gloss is needed: both readings mean 'as well in Christendom as in heathen lands'; they differ only by the preposition 'in' before 'hethenesse'.",
       "verification": "Witness reports are Skeat's footnote to A 49 (via the collated variants data) and the Riverside line as read on Harvard's site. Skeat's vol. 5 note to A. 49, individual manuscript images, and the printed Riverside volume have not been consulted; 'rest' is not resolved into named manuscripts."
+    },
+    {
+      "id": "gp-179-cloisterlees-recchelees",
+      "title": "The Monk 'cloisterlees' or 'recchelees' (GP.179)",
+      "corpus_id": "chaucer-gp-skeat",
+      "context_refs": [
+        "GP.178",
+        "GP.180",
+        "GP.181"
+      ],
+      "disputed_lines": [
+        {
+          "ref": "GP.179",
+          "text": "Ne that a monk, whan he is cloisterlees,"
+        }
+      ],
+      "question": "At GP.179, is the monk in the proverb 'cloisterlees' (without a cloister) or 'recchelees' (careless of rule)?",
+      "witnesses": [
+        {
+          "id": "skeat-text",
+          "label": "Skeat's text (1900)",
+          "kind": "critical-edition",
+          "attests": true,
+          "reading": "cloisterlees",
+          "counted_in_numbering": true,
+          "source_id": "skeat-1900-text-a179",
+          "locator": "A 179",
+          "report": "Skeat prints: 'Ne that a monk, whan he is cloisterlees,'."
+        },
+        {
+          "id": "riverside",
+          "label": "The Riverside Chaucer (Benson, 1987)",
+          "kind": "critical-edition",
+          "attests": true,
+          "reading": "recchelees",
+          "counted_in_numbering": true,
+          "source_id": "riverside-1987-via-harvard-a179",
+          "locator": "Fragment I, General Prologue, l. 179",
+          "report": "Riverside prints: 'Ne that a monk, whan he is recchelees,'."
+        },
+        {
+          "id": "harley",
+          "label": "Harleian MS. 7334",
+          "kind": "manuscript",
+          "attests": true,
+          "reading": "cloysterles",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text-a179",
+          "locator": "textual footnote to A 179",
+          "report": "Skeat's footnote reports 'Hl. cloysterles'."
+        },
+        {
+          "id": "ellesmere-hengwrt",
+          "label": "Ellesmere and Hengwrt manuscripts",
+          "kind": "manuscript-group",
+          "attests": true,
+          "reading": "recchelees",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text-a179",
+          "locator": "textual footnote to A 179",
+          "report": "Skeat's footnote reports 'E. Hn. recchelees'."
+        },
+        {
+          "id": "corpus-petworth-lansdowne",
+          "label": "Corpus, Petworth and Lansdowne manuscripts",
+          "kind": "manuscript-group",
+          "attests": true,
+          "reading": "recheles",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text-a179",
+          "locator": "textual footnote to A 179",
+          "report": "Skeat's footnote reports 'Cp. Pt. Ln. recheles'."
+        },
+        {
+          "id": "cambridge",
+          "label": "Cambridge University Library MS. Gg. 4. 27",
+          "kind": "manuscript",
+          "attests": true,
+          "reading": "rekeles",
+          "counted_in_numbering": null,
+          "source_id": "skeat-1900-text-a179",
+          "locator": "textual footnote to A 179",
+          "report": "Skeat's footnote reports 'Cm. rekeles'."
+        }
+      ],
+      "editorial_decisions": [
+        {
+          "editor": "Skeat (1900)",
+          "treatment": "prints 'cloisterlees', the reading of Harleian 7334",
+          "judgement": "Skeat says 'recchelees' means careless, regardless of rule, but that 'a careless monk' is not necessarily 'a monk out of his cloister'; in his view 'cloisterless' solves the difficulty, being a coined word that Chaucer goes on to explain in line 181.",
+          "source_id": "skeat-1900-notes-a179"
+        },
+        {
+          "editor": "Benson (1987), Riverside Chaucer",
+          "treatment": "prints 'recchelees', with Ellesmere and Hengwrt",
+          "judgement": "The edition's line supplies this reading; no editorial rationale is claimed here.",
+          "source_id": "riverside-1987-via-harvard-a179"
+        }
+      ],
+      "meter": {
+        "note": "The line is copied verbatim from the Skeat-based corpus and scanned like any other row; its ingest result is a property of the lexicon and scansion rules, not evidence for either reading.",
+        "ingest_refs": [
+          "GP.179"
+        ]
+      },
+      "gloss": "Skeat's note glosses 'recchelees' as 'careless, regardless of rule'. Line 181 of his text explains the monk meant as 'a monk out of his cloistre'.",
+      "verification": "Manuscript readings are Skeat's footnote to A 179. The Ellesmere and Hengwrt readings agree with this repository's transcriptions (src/chaucer/data/witnesses/gp_ellesmere.tsv and gp_hengwrt.tsv, line GP.179); no other manuscript was checked. Skeat's note was checked against the vol. 5 page image. Ten Brink's 'recetlees', reported in the same footnote, is a proposal and not a manuscript reading, so it is not listed as a witness. The printed Riverside volume was not consulted."
     }
   ]
 }

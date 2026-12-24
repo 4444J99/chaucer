@@ -40,7 +40,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Printable handwriting-practice sheet (ruled rows, tracing model) | `chaucer.practice` | implemented |
 | Scholarly tale-order catalogue and comparator | `chaucer.orders` | implemented |
 | Cited language and narrative filters over a tale order (genre, verse form, teller's estate, link evidence, completeness) | `chaucer.order_filters`, `src/chaucer/data/tale_filters.json` | implemented |
-| Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (two entries: GP.60 and GP.252b/c) |
+| Edition-linked apparatus (witnesses and editorial decisions for a disputed reading) | `chaucer.apparatus`, `src/chaucer/data/apparatus.json` | implemented (four entries: GP.49, GP.60, GP.179 and GP.252b/c) |
 | Variant readings per line (manuscript sigla, editions, quoted evidence, confidence) | `chaucer.variants`, `src/chaucer/data/variants.json` | implemented (39 General Prologue units) |
 | Passage validation (six separate evidence criteria, no combined score) | `chaucer.validation` | implemented |
 | Stress check (word stress against the iambic line and its cited variations; corpus baseline) | `chaucer.stress` | implemented (transcriber's heuristic stress) |
@@ -1366,7 +1366,8 @@ Skeat's *as hethenesse* (Hengwrt and Harleian 7334) against the Riverside *as in
 rest) at GP.49, from Skeat's footnote; his vol. 5 note to A. 49 is not consulted and the entry says
 so. The committed pages are `corpus/chaucer_apparatus_gp252.html`,
 `corpus/chaucer_apparatus_gp-60-aryve-armee.html` and
-`corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html`; a test verifies all three against fresh renders.
+`corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html` and
+`corpus/chaucer_apparatus_gp-179-cloisterlees-recchelees.html`; tests verify all four against fresh renders.
 Add witnesses only with a source and locator.
 
 ### Variant readings and passage validation
@@ -2262,6 +2263,7 @@ entry per text, with the pass totals of its report.
 | `chaucer_apparatus_gp252.html` | Apparatus page for the disputed Friar lines GP.252b/c |
 | `chaucer_apparatus_gp-60-aryve-armee.html` | Apparatus page for the disputed *aryve* / *armee* reading at GP.60 |
 | `chaucer_apparatus_gp-49-as-in-hethenesse.html` | Apparatus page for the disputed *as* / *as in* hethenesse reading at GP.49 |
+| `chaucer_apparatus_gp-179-cloisterlees-recchelees.html` | Apparatus page for the disputed *cloisterlees* / *recchelees* reading at GP.179 |
 | `canterbury_tale_orders.html` | Self-contained parallel comparison of eight sourced tale orders |
 | `printed/skeat-1900-vol3.txt`, `skeat-1900-vol4.txt`, `skeat-1900-vol5.txt`, `furnivall-1868.txt`, `macaulay-1900.txt`, `kaluza-1890.txt`, `paris-1875.txt`, `skeat-1900-vol1.txt`, `furnivall-1887-oa.txt` | The lines of each pinned printed volume that `src/chaucer/data/printed_checks.json` quotes, numbered as in the pinned file, under its URL and SHA-256 (`scripts/check_printed_sources.py --write`) |
 | `tale_order_filters.html` | `tale-order --format html`: the eight orders in parallel with link evidence at every junction, and each work's cited genre, verse form, estate and completeness |
@@ -2413,6 +2415,10 @@ python scripts/extract_skeat_minor.py 43089-8.txt short
 ```
 
 ## Verification status
+
+On 2026-12-24 a fourth apparatus entry was added for GP.179. Skeat’s note to A. 179 was read on
+p. 22 of the Internet Archive scan `completeworksofg05chau`; the manuscript readings are his
+footnote’s, and the Ellesmere and Hengwrt ones agree with the committed transcriptions.
 
 On 2026-12-18 the first St Eustace passage was corrected after checking the opening and hunting
 episodes of [Caxton’s *Golden Legend*, vol. 6, p. 40](https://sourcebooks.web.fordham.edu/basis/goldenlegend/GoldenLegend-Volume6.asp). The regression tests pin the refusal at the unreviewed hunting vision and verify that no output folder is written. Both Ruff checks and all 2,023 tests passed;

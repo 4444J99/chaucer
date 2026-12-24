@@ -293,13 +293,15 @@ def steps(root: Path | str = ".") -> list[Step]:
             ),
         ),
         Step(
-            "Apparatus pages (GP.49, GP.60 and GP.252b/c)",
+            "Apparatus pages (GP.49, GP.60, GP.179 and GP.252b/c)",
             "chaucer apparatus --entry gp-252b-c-friar-ferme --format html -o "
             "corpus/chaucer_apparatus_gp252.html; chaucer apparatus --entry "
             "gp-60-aryve-armee --format html -o "
             "corpus/chaucer_apparatus_gp-60-aryve-armee.html; chaucer apparatus --entry "
             "gp-49-as-in-hethenesse --format html -o "
-            "corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html",
+            "corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html; chaucer apparatus --entry "
+            "gp-179-cloisterlees-recchelees --format html -o "
+            "corpus/chaucer_apparatus_gp-179-cloisterlees-recchelees.html",
             (
                 (
                     "apparatus",
@@ -328,11 +330,21 @@ def steps(root: Path | str = ".") -> list[Step]:
                     "-o",
                     "corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html",
                 ),
+                (
+                    "apparatus",
+                    "--entry",
+                    "gp-179-cloisterlees-recchelees",
+                    "--format",
+                    "html",
+                    "-o",
+                    "corpus/chaucer_apparatus_gp-179-cloisterlees-recchelees.html",
+                ),
             ),
             (
                 "corpus/chaucer_apparatus_gp252.html",
                 "corpus/chaucer_apparatus_gp-60-aryve-armee.html",
                 "corpus/chaucer_apparatus_gp-49-as-in-hethenesse.html",
+                "corpus/chaucer_apparatus_gp-179-cloisterlees-recchelees.html",
             ),
             ("tests/test_apparatus.py::test_committed_page_matches_fresh_render",),
         ),
