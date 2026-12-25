@@ -7,6 +7,8 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- `chaucer transcribe` and `transcribe_text` now drop the schwa a count-only lexicon entry leaves out (*buried* is `ˈbyː.rɪd`, two syllables), as the line transcription already does. Words with no schwa to drop (*fruyt*) or with a counted final -e are unchanged.
+
 - Read Skeat's shorter forms at GP.35 (*have*) and GP.463 (*hadde*, *J'rusalem*), vol. VI, General Introduction, §112 and §114, each for its own line only; the General Prologue passes 714 of 860 lines.
 
 - Give *loved* its one-syllable IPA pronunciation (`ˈlʊvd`) in `middle_english/lexicon.py` so standalone transcription matches its one-syllable count, update the count-only syncope test and doc examples to use *buried*, and regenerate the affected reader, IPA, and course outputs.

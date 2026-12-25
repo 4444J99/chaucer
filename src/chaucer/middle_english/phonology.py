@@ -423,8 +423,24 @@ def analyze(word: str, lexicon: Lexicon | None = None) -> WordPhonology:
 
 
 def transcribe(word: str, lexicon: Lexicon | None = None) -> str:
-    """IPA for one word."""
-    return analyze(word, lexicon).ipa
+    """IPA for one word, as spoken.
+
+    A lexicon entry may set a syllable count without a pronunciation (``buried`` as two
+    syllables). Schwas the count leaves out are then dropped from the rules' transcription
+    (:func:`chaucer.speech.spoken_ipa`), as the line transcription does. A word without enough
+    unstressed schwas to reach the count, or whose count includes a final -e, is returned as the
+    rules read it: no other vowel is dropped here.
+    """
+    from ..speech import spoken_ipa  # speech imports this package
+
+    phon = analyze(word, lexicon)
+    if phon.from_lexicon and not phon.final_e:
+        entry = merge(lexicon)[phon.word]
+        sylls = phon.ipa.split(".")
+        schwas = sum("ə" in syl and not syl.startswith("ˈ") for syl in sylls)
+        if entry.ipa is None and len(sylls) - phon.syllables <= schwas:
+            return spoken_ipa(phon.ipa, phon.syllables)
+    return phon.ipa
 
 
 def transcribe_text(text: str, lexicon: Lexicon | None = None) -> list[tuple[str, str]]:

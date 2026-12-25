@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from chaucer.middle_english import analyze, transcribe, transcribe_text
+from chaucer.middle_english.lexicon import LexEntry
 from chaucer.middle_english.phonology import normalize, syllabify, tokenize
 
 
@@ -83,3 +84,25 @@ def test_transcribe_text_returns_pairs_and_skips_punctuation():
     pairs = transcribe_text("Whan that, Aprille!")
     assert [p[0] for p in pairs] == ["Whan", "that", "Aprille"]
     assert pairs[0][1] == "hwan"
+
+
+@pytest.mark.parametrize(
+    ("word", "ipa"),
+    [("buried", "ˈbyː.rɪd"), ("fiers", "ˈfiːrs"), ("carieden", "ˈkaː.rɪ.ɛdn")],
+)
+def test_transcribe_drops_the_schwa_a_count_only_entry_leaves_out(word, ipa):
+    assert transcribe(word) == ipa
+    assert transcribe_text(word) == [(word, ipa)]
+    assert ipa.count(".") + 1 == analyze(word).syllables
+
+
+def test_transcribe_keeps_a_counted_final_e():
+    # fierse counts a final -e and has no other schwa to drop, so the rules' reading stands
+    assert transcribe("fierse") == analyze("fierse").ipa
+    assert transcribe("fierse").endswith("ə")
+
+
+def test_transcribe_drops_only_schwas_to_reach_a_count():
+    # no schwa to drop: the -i of the diphthong must not be silenced instead
+    custom = {"monday": LexEntry(core=1, final_e=False)}
+    assert transcribe("monday", custom) == analyze("monday", custom).ipa
