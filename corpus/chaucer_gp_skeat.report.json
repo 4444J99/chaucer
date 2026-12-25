@@ -70,11 +70,10 @@
       ]
     },
     "final_e": {
-      "count": 64,
+      "count": 63,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
-        "GP.35",
         "GP.40",
         "GP.52",
         "GP.70",
@@ -160,7 +159,7 @@
       ]
     },
     "lexicon": {
-      "count": 23,
+      "count": 22,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -176,7 +175,6 @@
         "GP.426",
         "GP.433",
         "GP.435",
-        "GP.463",
         "GP.465",
         "GP.466",
         "GP.475",
@@ -470,33 +468,11 @@
       "text": "To take our wey, ther as I yow devyse."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'have' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'have' unsounded",
-            "kind": "unsound_final_e",
-            "word": "have",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.35",
-      "syllables": 12,
+      "syllables": 11,
       "text": "But natheles, whyl I have tyme and space,"
     },
     {
@@ -5466,43 +5442,11 @@
       "text": "But therof nedeth nat to speke as nouthe."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'thryes': the rules split a vowel sequence into two syllables",
-          "'Ierusalem': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'thryes': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "thryes",
-            "word_index": 1
-          },
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Ierusalem': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Ierusalem",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.463",
-      "syllables": 13,
+      "syllables": 10,
       "text": "And thryes hadde she been at Ierusalem;"
     },
     {
@@ -10324,13 +10268,13 @@
   ],
   "parts": [
     {
-      "failed": 148,
+      "failed": 146,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8279,
-      "passed": 712,
+      "pass_rate": 0.8302,
+      "passed": 714,
       "total": 860
     }
   ],
@@ -10340,13 +10284,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 148,
-    "failed_excluding_recognised": 146,
-    "pass_rate": 0.8279,
-    "passed": 712,
+    "failed": 146,
+    "failed_excluding_recognised": 144,
+    "pass_rate": 0.8302,
+    "passed": 714,
     "recognised": 2,
     "total": 860,
-    "valid": 714,
-    "valid_rate": 0.8302
+    "valid": 716,
+    "valid_rate": 0.8326
   }
 }
