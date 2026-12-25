@@ -111,7 +111,7 @@ LINE_READINGS: tuple[LineReading, ...] = (
         "hadde",
         "had",
         1,
-        _SKEAT + "§114 (final -e of hadde)",
+        _SKEAT + "§114 (final -e of hadde; applied at A.463)",
     ),
     LineReading(
         "GP.463",

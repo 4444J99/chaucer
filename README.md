@@ -1120,14 +1120,15 @@ Skeat, *Works*, vol. VI, General Introduction, §113 also marks a weak vowel in
 *amorously* at E.1680. The three-syllable reading mends MerT.1680; the Merchant’s
 text rises from 909 to 910 of 1,228 passing lines and the existing rhyme remains intact.
 
-Seven General Prologue lines carry a reading of their own (`middle_english/readings.py`): the
+Nine General Prologue lines carry a reading of their own (`middle_english/readings.py`): the
 three-syllable *specially* at A.15 (§113), the three-syllable *Caunterbury* at A.16 and A.22
-(§114, which reads the name in full at A.27), enclitic monosyllabic *tyme* at A.102 (§114),
-dissyllabic *sëynt* at A.120 (vol. V, note to A.120), monosyllabic *povre* (*povr'*) at A.260
-(vol. V, note to A.260) and emphatic dissyllabic *hadde* (*had-dë he*) at A.386 (§114). A line
-reading applies only to a line with exactly those words, so no other line changes. GP rises from
-705 to 708 (#278) and then to 712 of 860 passing lines (`tests/test_line_readings.py`). The cited
-IPA was not checked against a pronouncing source.
+(§114, which reads the name in full at A.27), monosyllabic *have* at A.35 (§114, with §112 on
+*tym'*), enclitic monosyllabic *tyme* at A.102 (§114), dissyllabic *sëynt* at A.120 (vol. V, note
+to A.120), monosyllabic *povre* (*povr'*) at A.260 (vol. V, note to A.260), emphatic dissyllabic
+*hadde* (*had-dë he*) at A.386 (§114), and monosyllabic *hadde* with three-syllable *J'rusalem*
+at A.463 (§114 and footnote). A line reading applies only to a line with exactly those words, so
+no other line changes. GP rises from 705 to 708 (#278), 712 (#279) and then to 714 of 860 passing
+lines (`tests/test_line_readings.py`). The cited IPA was not checked against a pronouncing source.
 
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
@@ -1395,7 +1396,7 @@ with its score, counts, the same measurement on the corpus, and what it can and 
 | Criterion | Score | Corpus baseline |
 |-----------|-------|-----------------|
 | `metre` | share of lines the existing scansion validator accepts | 0.786 |
-| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.8384 sounded or line-final -e per line |
+| `final_e` | share of -e-relevant tokens spelt as the corpus spells them (with sounded or line-final -e per line) | 0.836 sounded or line-final -e per line |
 | `rhyme` | share of couplet rhyme pairs attested as couplets in the corpus (with an IPA rhyme check) | IPA check agrees on 0.907 of the corpus couplets |
 | `vocabulary` | share of word tokens attested in the corpus | 1,798 forms |
 | `line_length` | 1 minus the total variation distance of syllables-per-line distributions | 10: 36%, 11: 50%, 12: 12% |
@@ -1434,9 +1435,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,930 aligned, 9,953 fit (0.6666: 9,216
-iambic, 639 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 553 of 767
-(0.7210). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,932 aligned, 9,953 fit (0.6666: 9,216
+iambic, 639 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 553 of 769
+(0.7191). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
