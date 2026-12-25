@@ -7,7 +7,7 @@ which syllables are counted, where a final -e is sounded or elided, long against
 * :func:`parse_ipa` splits an IPA word into phones (``ː`` lengthens, ``ˈ`` marks the stressed
   syllable, ``.`` is a syllable break; ``tʃ`` and ``dʒ`` are affricates).
 * :func:`spoken_ipa` silences schwas the scansion does not count (an elided final -e, or a
-  lexicon count such as ``loved`` as one syllable).
+  lexicon count such as ``buried`` as two syllables).
 * :func:`plan_line` turns a scanned line into a *plan*: a flat list of integers, three per segment
   (phone code, duration in 10 ms units, stress flag). The plan is the whole interface between the
   rules and the sound.
@@ -157,7 +157,7 @@ def spoken_pieces(ipa: str, counted: int, elided: bool = False) -> list[tuple[st
     """Split ``ipa`` into ``(text, silent)`` pieces so it has ``counted`` syllables.
 
     The scansion may count fewer syllables than the IPA shows: an elided final -e, or a lexicon
-    entry that sets a count without a pronunciation (``loved`` as one syllable). Unstressed schwas
+    entry that sets a count without a pronunciation (``buried`` as two syllables). Unstressed schwas
     are silenced from the end of the word until the counts agree; the consonants around a silenced
     schwa join the syllable before it. A word with no schwa to silence is left as it is. When the
     scansion ``elided`` the final -e, the final schwa is silenced even if the transcriber marked

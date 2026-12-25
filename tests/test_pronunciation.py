@@ -72,7 +72,7 @@ LINE_RULES = {
     "e_prose": ("This is the tale of a wyse womman and hir sone", "wyse", "ˈwiː.zə", "prose"),
     "lexicon": ("And bathed every veyne in swich licour,", "every", "ˈɛv.rɪ", None),
     "lexicon_spelling_variant": ("Iohn and John", "iohn", "dʒɔːn", "prose"),
-    "syncope": ("Ful wel she loved hir felawes alle", "loved", "ˈlʊvd", None),
+    "syncope": ("He buried him", "buried", "ˈbyː.rɪd", None),
     "line_reading": (
         "To Caunterbury with ful devout corage,",
         "caunterbury",
