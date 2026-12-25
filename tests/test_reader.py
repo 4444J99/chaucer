@@ -109,13 +109,13 @@ def test_index_links_are_url_encoded(tmp_path):
 
 
 def test_playback_follows_a_count_only_lexicon_entry():
-    scan = scan_line("And loved him")
-    assert [w.syllables for w in scan.words] == [1, 1, 1]
+    scan = scan_line("He buried him")
+    assert [w.syllables for w in scan.words] == [1, 2, 1]
     vowels = [
-        c for c in speech.plan_line("And loved him")[0::3] if speech.PHONES[c].kind == "vowel"
+        c for c in speech.plan_line("He buried him")[0::3] if speech.PHONES[c].kind == "vowel"
     ]
-    assert len(vowels) == 3
-    assert "ˈlʊv<s>ə</s>d" in reader.spoken_ipa_html(scan)
+    assert len(vowels) == 4
+    assert "ˈbyː.rɪ<s>ə</s>d" in reader.spoken_ipa_html(scan)
 
 
 def test_voiced_stops_are_voiced_during_closure():

@@ -74,7 +74,7 @@ DEFAULT_LEXICON: Lexicon = {
     # Skeat prints the disyllabic preterite as "lovede" (GP.97, 166, 444) and the
     # syncopated one as "loved"; the four lines GP.206, 334, 533 and 634 only
     # make ten syllables with "loved" as one.
-    "loved": LexEntry(core=1, final_e=False),
+    "loved": LexEntry(ipa="ˈlʊvd", core=1, final_e=False),
     # Syncope of the weak preterite: "lovede" is "lov-de", its -e elidable like
     # any final -e (Skeat, Notes, Introduction § 19, rule 3). GP.97 and GP.444
     # need two syllables; across Skeat's whole text the entry fixes 13 lines and

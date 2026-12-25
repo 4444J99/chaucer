@@ -46,7 +46,8 @@ def test_each_word_carries_its_scansion_in_this_line():
     ]
     assert reader.word_scan_field(scan_line("The droghte made").words[1]) == "ˈdrɔx.tə~/x~P"
     assert reader.word_scan_field(scan_line("The droghte hath").words[1]).endswith("~H")
-    assert reader.word_scan_field(scan_line("And loved him").words[1]) == "ˈlʊv{ə}d~·~A"
+    assert reader.word_scan_field(scan_line("And loved him").words[1]) == "ˈlʊvd~·~A"
+    assert reader.word_scan_field(scan_line("He buried him").words[1]) == "ˈbyː.rɪ{ə}d~/x~A"
     # the word marks are exactly the line's syllable pattern
     for line in parse_corpus(TEXTS[0].read_bytes(), TEXTS[0].stem)[:200]:
         s = scan_line(line.text)

@@ -922,7 +922,7 @@ RULES: tuple[Rule, ...] = (
     _r(
         "syncope",
         "word",
-        "a word whose lexicon entry counts fewer syllables than the spelling shows (loved)",
+        "a word whose lexicon entry counts fewer syllables than the spelling shows (buried)",
         "the unstressed schwa, or the -i of a slurred -y, not counted is not written",
         [
             ("skeat", "Introduction § 19: syncope of -ed, -es and medial e"),
