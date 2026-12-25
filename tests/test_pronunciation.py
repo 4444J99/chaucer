@@ -162,14 +162,14 @@ def test_silent_h_is_dropped_in_the_line():
 
 
 def test_final_e_against_metre_is_listed_and_left_open():
-    line = pron.transcribe_line("But natheles, whyl I have tyme and space,")
+    line = pron.transcribe_line("He never yet no vileinye ne sayde")
     assert line.metre == pron.FAIL
     assert [k for k, _ in line.conflicts] == [pron.FINAL_E_VS_METRE]
-    assert "have" in line.conflicts[0][1]
-    w = _word(line, "have")
-    assert w.open_e and w.ipa == "ˈhaː.v(ə)"
+    assert "vileinye" in line.conflicts[0][1]
+    w = _word(line, "vileinye")
+    assert w.open_e and w.ipa == "vɪ.lɛi.ˈniː.(ə)"
     # the open -e is not joined as if elided
-    assert "ˈhaː.v(ə) " in line.ipa
+    assert "vɪ.lɛi.ˈniː.(ə) " in line.ipa
 
 
 def test_short_line_opens_its_elided_e():
@@ -187,9 +187,9 @@ def test_metre_failure_without_final_e_is_not_a_conflict():
 
 
 def test_prose_has_no_metre_conflict():
-    line = pron.transcribe_line("But natheles, whyl I have tyme and space,", form="prose")
+    line = pron.transcribe_line("He never yet no vileinye ne sayde", form="prose")
     assert line.metre == "prose" and line.status == pron.OK
-    assert "e_prose" in _word(line, "have").rules
+    assert "e_prose" in _word(line, "vileinye").rules
 
 
 def test_token_with_no_vowel_is_listed():
@@ -231,7 +231,7 @@ def test_spelling_variant_uncovers_no_line(monkeypatch):
 
     before, after = covered(baseline), covered(with_variant)
     assert before <= after
-    assert len(before) == 16084 and len(after) == 16129
+    assert len(before) == 16085 and len(after) == 16130
 
 
 def test_caller_entry_overrides_the_spelling_variant():
@@ -334,7 +334,7 @@ def test_committed_files_match_a_fresh_build():
     assert all(li.ipa for lines in built["lines"].values() for li in lines)
     # the spelling-variant and rhyme_stress rules raise coverage and lower the rhyme conflicts
     # (1,425 rhyme lines and 15,407 covered before rhyme_stress)
-    assert report["corpus"]["covered"] == 16129
+    assert report["corpus"]["covered"] == 16130
     assert report["corpus"]["conflicts"][pron.RHYME_VS_VOWEL_RULES] == 710
     # each text's checksum is its committed file's
     assert set(report["by_text"]) == set(reader.STEMS.values())
@@ -505,7 +505,7 @@ def test_uncovered_causes_account_for_every_uncovered_line():
 
 
 def test_uncovered_causes_on_small_input():
-    short = pron.transcribe_line("But natheles, whyl I have tyme and space,", ref="X.1")
+    short = pron.transcribe_line("He never yet no vileinye ne sayde", ref="X.1")
     prose = pron.transcribe_line("Hello xx world", ref="X.2", form="prose")
     out = pron.uncovered_causes([short, prose])
     assert out["causes"] == {

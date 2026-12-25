@@ -2216,10 +2216,10 @@
     {
      "ref": "GP.35",
      "text": "But natheles, whyl I have tyme and space,",
-     "ipa": "bʊt ˈnaː.ðɛ.ləs hwɪl iː ˈhaː.v(ə) ˈtiːm‿and ˈspaː.sə",
-     "syllables": 12,
-     "ok": false,
-     "kind": null
+     "ipa": "bʊt ˈnaː.ðɛ.ləs hwɪl iː haːv ˈtiːm‿and ˈspaː.sə",
+     "syllables": 11,
+     "ok": true,
+     "kind": "feminine"
     },
     {
      "ref": "GP.36",
@@ -3257,11 +3257,6 @@
     ],
     "conflicts": [
      {
-      "ref": "GP.35",
-      "kind": "final_e_vs_metre",
-      "detail": "12 syllables, 10 needed (or 11 with its feminine ending): sounded -e in have"
-     },
-     {
       "ref": "GP.40",
       "kind": "final_e_vs_metre",
       "detail": "11 syllables, 10 needed: sounded -e in whiche"
@@ -3270,28 +3265,16 @@
    },
    "metre": {
     "lines": 24,
-    "passed": 22,
+    "passed": 23,
     "masculine": 7,
-    "feminine": 15,
+    "feminine": 16,
     "final_e": {
-     "sounded": 7,
+     "sounded": 6,
      "elided_vowel": 8,
      "elided_h": 0,
      "line_end": 16
     },
     "failing": [
-     {
-      "ref": "GP.35",
-      "syllables": 12,
-      "reasons": [
-       "12 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'have' unsounded"
-      ]
-     },
      {
       "ref": "GP.40",
       "syllables": 11,
@@ -3316,7 +3299,7 @@
      {
       "feature": "fail_final_e",
       "means": "a line that does not scan as printed: a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
-      "first": "GP.35"
+      "first": "GP.40"
      }
     ]
    },
@@ -3358,9 +3341,9 @@
      "source": "rhyme index"
     },
     {
-     "question": "GP.35 does not scan as printed (12 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'have' unsounded.",
-     "ref": "GP.35",
+     "question": "GP.40 does not scan as printed (11 syllables). What is the diagnosed cause?",
+     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'whiche' unsounded.",
+     "ref": "GP.40",
      "source": "scansion report (failure causes)"
     }
    ]
@@ -20899,10 +20882,10 @@
     {
      "ref": "GP.463",
      "text": "And thryes hadde she been at Ierusalem;",
-     "ipa": "and ˈθriː.əs ˈhad.d(ə) ʃeː beːn at ˈiː.ɛ.rʊ.za.ləm",
-     "syllables": 13,
-     "ok": false,
-     "kind": null
+     "ipa": "and ˈθriː.əs had ʃeː beːn at ˈdʒrʊ.za.ləm",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.464",
@@ -21466,18 +21449,14 @@
      "e_elided_vowel",
      "e_elided_h",
      "e_line_end",
-     "lexicon"
+     "lexicon",
+     "line_reading"
     ],
     "conflicts": [
      {
       "ref": "GP.460",
       "kind": "final_e_vs_metre",
       "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in chirche, dore, hadde"
-     },
-     {
-      "ref": "GP.463",
-      "kind": "final_e_vs_metre",
-      "detail": "13 syllables, 10 needed (or 11 with its feminine ending): sounded -e in hadde"
      },
      {
       "ref": "GP.463",
@@ -21513,11 +21492,11 @@
    },
    "metre": {
     "lines": 18,
-    "passed": 11,
-    "masculine": 2,
+    "passed": 12,
+    "masculine": 3,
     "feminine": 9,
     "final_e": {
-     "sounded": 12,
+     "sounded": 11,
      "elided_vowel": 9,
      "elided_h": 1,
      "line_end": 14
@@ -21534,19 +21513,6 @@
       "evidence": [
        "leave the final -e of 'chirche' unsounded",
        "leave the final -e of 'dore' unsounded"
-      ]
-     },
-     {
-      "ref": "GP.463",
-      "syllables": 13,
-      "reasons": [
-       "13 syllables; pentameter needs 10 or feminine 11"
-      ],
-      "cause": "lexicon",
-      "recognised": false,
-      "evidence": [
-       "'thryes': the rules split a vowel sequence into two syllables",
-       "'Ierusalem': Skeat's initial I for J is read by the rules as a vowel syllable"
       ]
      },
      {

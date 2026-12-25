@@ -119,7 +119,7 @@ def _diagnose(ref: str) -> failures.Diagnosis:
 # (ref, text as committed, cause, repair kinds of the chosen repair set)
 CITED = [
     # final -e decisions: a counted medial -e unsounded ...
-    ("GP.35", "But natheles, whyl I have tyme and space,", "final_e", ["unsound_final_e"]),
+    ("GP.70", "He never yet no vileinye ne sayde", "final_e", ["unsound_final_e"]),
     ("CkP.4350", "For of thy persly yet they fare the wors,", "final_e", ["unsound_final_e"]),
     # ... or, in a short line, an -e the rules elide before h sounded
     ("GP.253", "For thogh a widwe hadde noght a sho,", "final_e", ["sound_final_e"]),
@@ -293,10 +293,10 @@ EXPECTED_COUNTS = {
     "gp": {
         "broken_backed": 0,
         "elision": 56,
-        "final_e": 64,
+        "final_e": 63,
         "headless": 2,
         "irregular": 3,
-        "lexicon": 23,
+        "lexicon": 22,
         "variant": 0,
     },
     "knt": {
@@ -526,7 +526,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 148 failing lines fail" in page
+    assert "Why the 146 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -536,7 +536,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 712/860 pass; 148 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 714/860 pass; 146 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 

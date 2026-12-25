@@ -1,4 +1,4 @@
-"""Readings Skeat cites for one line only (GP 15, 16, 22, 102, 120, 260, 386)."""
+"""Readings Skeat cites for one line only (GP 15, 16, 22, 35, 102, 120, 260, 386, 463)."""
 
 import pytest
 
@@ -13,7 +13,7 @@ def _word(line, word):
     return next(w for w in scan_line(line).words if normalize(w.word) == word)
 
 
-@pytest.mark.parametrize("reading", LINE_READINGS, ids=lambda r: r.ref)
+@pytest.mark.parametrize("reading", LINE_READINGS, ids=lambda r: f"{r.ref}:{r.word}")
 def test_the_cited_line_scans_with_its_reading(reading):
     w = _word(reading.line, reading.word)
     assert (w.syllables, w.ipa) == (reading.syllables, reading.ipa)
@@ -36,9 +36,11 @@ def test_the_cited_line_scans_with_its_reading(reading):
         ("That sëynt Peter hadde, whan that he wente", "seynt", 1, True),
         # A.298 already passes under the general rules and keeps elided hadde
         ("Yet hadde he but litel gold in cofre;", "hadde", 1, True),
-        # Other lines with tyme and povre keep their general counts
+        # Other lines with tyme, povre, have and Ierusalem keep their general counts
         ("He was a povre persoun of a toun,", "povre", 2, True),
         ("At every tyme that he moste ryde,", "tyme", 2, True),
+        ("Though in this world he have care and wo:", "have", 2, True),
+        ("He deyde whan I cam fro Ierusalem,", "ierusalem", 5, False),
     ],
 )
 def test_other_lines_keep_the_general_reading(line, word, expected_syllables, passes):
@@ -53,7 +55,7 @@ def test_a_caller_lexicon_entry_wins_over_the_line_reading(key):
     assert next(w for w in scan.words if w.word == "specially").syllables == 4
 
 
-@pytest.mark.parametrize("reading", LINE_READINGS, ids=lambda r: r.ref)
+@pytest.mark.parametrize("reading", LINE_READINGS, ids=lambda r: f"{r.ref}:{r.word}")
 def test_transcription_attributes_only_an_applied_line_reading(reading):
     baseline = transcribe_line(reading.line)
     assert (
@@ -69,17 +71,22 @@ def test_transcription_attributes_only_an_applied_line_reading(reading):
 
 
 @pytest.mark.parametrize(
-    ("ref", "final_e", "kept", "dropped"),
+    ("ref", "word", "final_e", "kept", "dropped"),
     [
-        ("GP.102", "absent", (), ("e_sounded",)),
-        ("GP.120", "absent", (), ("monosyllable", "diphthong")),
-        ("GP.260", "absent", (), ("e_sounded",)),
-        ("GP.386", "pronounced", ("e_sounded",), ()),
+        ("GP.35", "have", "absent", (), ("e_sounded",)),
+        ("GP.102", "tyme", "absent", (), ("e_sounded",)),
+        ("GP.120", "seynt", "absent", (), ("monosyllable", "diphthong")),
+        ("GP.260", "povre", "absent", (), ("e_sounded",)),
+        ("GP.386", "hadde", "pronounced", ("e_sounded",), ()),
+        ("GP.463", "hadde", "absent", (), ("e_sounded",)),
+        ("GP.463", "ierusalem", "absent", (), ()),
     ],
 )
-def test_the_trace_and_final_e_status_agree_with_the_reading(ref, final_e, kept, dropped):
-    reading = next(r for r in LINE_READINGS if r.ref == ref)
-    word = next(w for w in transcribe_line(reading.line).words if normalize(w.word) == reading.word)
-    assert word.final_e == _word(reading.line, reading.word).final_e == final_e
-    assert {"line_reading", *kept} <= set(word.rules)
-    assert not set(dropped) & set(word.rules)
+def test_the_trace_and_final_e_status_agree_with_the_reading(ref, word, final_e, kept, dropped):
+    reading = next(r for r in LINE_READINGS if r.ref == ref and r.word == word)
+    transcribed = next(
+        w for w in transcribe_line(reading.line).words if normalize(w.word) == reading.word
+    )
+    assert transcribed.final_e == _word(reading.line, reading.word).final_e == final_e
+    assert {"line_reading", *kept} <= set(transcribed.rules)
+    assert not set(dropped) & set(transcribed.rules)

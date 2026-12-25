@@ -93,6 +93,34 @@ LINE_READINGS: tuple[LineReading, ...] = (
         _SKEAT + "§114 (A.386)",
         final_e=True,
     ),
+    # §112 cites tym' at A.35, which the rules already give before "and"; §114 lists "have"
+    # among the common words whose final -e is usually suppressed.
+    LineReading(
+        "GP.35",
+        "But natheles, whyl I have tyme and space,",
+        "have",
+        "haːv",
+        1,
+        _SKEAT + "§114 (final -e of have) with §112 (A.35)",
+    ),
+    # §114: J'rusalem at A.463 (footnote), and "hadde" loses its -e unless it means
+    # "he possessed".
+    LineReading(
+        "GP.463",
+        "And thryes hadde she been at Ierusalem;",
+        "hadde",
+        "had",
+        1,
+        _SKEAT + "§114 (final -e of hadde; applied at A.463)",
+    ),
+    LineReading(
+        "GP.463",
+        "And thryes hadde she been at Ierusalem;",
+        "ierusalem",
+        "ˈdʒrʊ.za.ləm",
+        3,
+        _SKEAT + "§114, footnote (A.463)",
+    ),
 )
 
 
