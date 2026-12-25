@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from chaucer.middle_english import analyze, transcribe, transcribe_text
+from chaucer.middle_english.lexicon import LexEntry
 from chaucer.middle_english.phonology import normalize, syllabify, tokenize
 
 
@@ -99,3 +100,9 @@ def test_transcribe_keeps_a_counted_final_e():
     # fierse counts a final -e and has no other schwa to drop, so the rules' reading stands
     assert transcribe("fierse") == analyze("fierse").ipa
     assert transcribe("fierse").endswith("ə")
+
+
+def test_transcribe_drops_only_schwas_to_reach_a_count():
+    # no schwa to drop: the -i of the diphthong must not be silenced instead
+    custom = {"monday": LexEntry(core=1, final_e=False)}
+    assert transcribe("monday", custom) == analyze("monday", custom).ipa
