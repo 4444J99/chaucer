@@ -84,7 +84,7 @@ def test_counts_match_their_sources(built):
 
 def test_the_general_prologue_by_hand(built):
     m = built["by_text"]["gp"]["metrics"]
-    assert (m["regular"]["count"], m["regular"]["of"]) == (714, 860)
+    assert (m["regular"]["count"], m["regular"]["of"]) == (715, 860)
     assert m["headless"]["count"] == 2
     # GP.1 runs on; GP.858 is the last line of its part and is not counted
     assert m["enjambment"]["of"] == 859

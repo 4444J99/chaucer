@@ -934,7 +934,7 @@ RULES: tuple[Rule, ...] = (
         "word",
         "a reading Skeat cites for this line only (Caunterbury at A.16/A.22, sëynt at A.120)",
         "the line's own IPA and count; other lines keep the general reading",
-        [("skeat", "Works vol. VI, General Introduction §§ 113-114; vol. V, Notes")],
+        [("skeat", "Works vol. VI, General Introduction § 67, §§ 113-115; vol. V, Notes")],
         note="each reading in middle_english/readings.py names its line; the IPA "
         "approximates that reading and was not checked against a pronouncing source",
     ),
@@ -1215,6 +1215,16 @@ def transcribe_line(
             dropped = set()
             if ws.final_e == ABSENT:
                 dropped.add("e_sounded")
+            # GP.764 slurs the final y and leaves the first syllable intact.
+            if tr.steps and tr.steps[-1].graph == "y" and ws.syllables == 1:
+                last = tr.steps[-1]
+                if tr.ipa.replace(".", "").lstrip("ˈ") == ipa + last.ipa:
+                    if tr.stress:
+                        dropped.add(tr.stress)
+                    if all(s.rule != last.rule for s in tr.steps[:-1]):
+                        dropped.add(last.rule)
+            if ws.syllables == 0:
+                dropped.update(("monosyllable", "open_monosyllable"))
             if ws.syllables > 1 and "monosyllable" in rules:
                 dropped.update(("monosyllable", "diphthong"))
             rules = [*(r for r in rules if r not in dropped), "line_reading"]

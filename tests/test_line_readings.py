@@ -1,4 +1,4 @@
-"""Readings Skeat cites for one line only (GP 15, 16, 22, 35, 102, 120, 260, 386, 463)."""
+"""Readings Skeat cites for one line only (GP 15, 16, 22, 35, 102, 120, 260, 386, 463, 764)."""
 
 import pytest
 
@@ -6,7 +6,9 @@ from chaucer.middle_english import LexEntry, scan_line, validate_line
 from chaucer.middle_english.phonology import normalize
 from chaucer.middle_english.readings import LINE_READINGS
 from chaucer.pronunciation import transcribe_line
-from chaucer.speech import spoken_ipa
+from chaucer.rhyme import classify, ending
+from chaucer.speech import VOWELS, parse_ipa, spoken_ipa
+from chaucer.stress import IAMBIC, check_line
 
 
 def _word(line, word):
@@ -17,7 +19,12 @@ def _word(line, word):
 def test_the_cited_line_scans_with_its_reading(reading):
     w = _word(reading.line, reading.word)
     assert (w.syllables, w.ipa) == (reading.syllables, reading.ipa)
-    assert spoken_ipa(w.ipa, w.syllables).count(".") == reading.syllables - 1
+    spoken = spoken_ipa(w.ipa, w.syllables)
+    if reading.syllables == 0:
+        assert "." not in spoken
+        assert not any(seg.symbol in VOWELS for seg in parse_ipa(spoken))
+    else:
+        assert spoken.count(".") == reading.syllables - 1
     assert validate_line(reading.line).ok
     assert "Skeat" in reading.source and reading.ref.replace("GP.", "A.") in reading.source
 
@@ -41,6 +48,10 @@ def test_the_cited_line_scans_with_its_reading(reading):
         ("At every tyme that he moste ryde,", "tyme", 2, True),
         ("Though in this world he have care and wo:", "have", 2, True),
         ("He deyde whan I cam fro Ierusalem,", "ierusalem", 5, False),
+        # Other lines with ne and mery keep their general counts
+        ("I ne wol nat been out of your presence,", "ne", 1, True),
+        ("And he bigan with right a mery chere", "mery", 2, True),
+        ("And I shal clinken yow so mery a belle,", "mery", 2, False),
     ],
 )
 def test_other_lines_keep_the_general_reading(line, word, expected_syllables, passes):
@@ -80,6 +91,14 @@ def test_transcription_attributes_only_an_applied_line_reading(reading):
         ("GP.386", "hadde", "pronounced", ("e_sounded",), ()),
         ("GP.463", "hadde", "absent", (), ("e_sounded",)),
         ("GP.463", "ierusalem", "absent", (), ()),
+        ("GP.764", "ne", "absent", (), ("monosyllable", "open_monosyllable")),
+        (
+            "GP.764",
+            "mery",
+            "absent",
+            ("open_syllable_lengthening", "r", "plain_consonant"),
+            ("e_sounded", "short_vowel", "stress_initial"),
+        ),
     ],
 )
 def test_the_trace_and_final_e_status_agree_with_the_reading(ref, word, final_e, kept, dropped):
@@ -90,3 +109,21 @@ def test_the_trace_and_final_e_status_agree_with_the_reading(ref, word, final_e,
     assert transcribed.final_e == _word(reading.line, reading.word).final_e == final_e
     assert {"line_reading", *kept} <= set(transcribed.rules)
     assert not set(dropped) & set(transcribed.rules)
+
+
+def test_gp_764_metre_stress_rhyme_and_witness_substitutions():
+    gp764 = "I ne saugh this yeer so mery a companye"
+    verdict = validate_line(gp764)
+    assert verdict.ok and verdict.syllables == 11 and verdict.kind == "feminine"
+    stress = check_line(gp764)
+    assert stress.ok and stress.allowance == IAMBIC and stress.feminine
+    rhyme = classify(ending("lye"), ending("companye"))
+    assert rhyme["kind"] == "feminine"
+    # Direct witness substitutions (Ellesmere "saugh nat", Hengwrt "seigh noght") do not match
+    # GP.764's line reading and fail pentameter at 13 syllables.
+    for witness_line in (
+        "I saugh nat this yeer so mery a companye",
+        "I seigh noght this yeer so mery a companye",
+    ):
+        wv = validate_line(witness_line)
+        assert not wv.ok and wv.syllables == 13

@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 56,
+      "count": 55,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -62,7 +62,6 @@
         "GP.724",
         "GP.733",
         "GP.734",
-        "GP.764",
         "GP.782",
         "GP.795",
         "GP.796",
@@ -9100,40 +9099,11 @@
       "text": "For by my trouthe, if that I shal nat lye,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'mery' before the next word's vowel or weak h",
-          "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'mery' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "mery",
-            "word_index": 6
-          },
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "'companye': its i/y is a glide before the unsounded final -e (be-rye, car-ye)",
-            "kind": "glide",
-            "word": "companye",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.764",
-      "syllables": 13,
+      "syllables": 11,
       "text": "I ne saugh this yeer so mery a companye"
     },
     {
@@ -10268,13 +10238,13 @@
   ],
   "parts": [
     {
-      "failed": 146,
+      "failed": 145,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8302,
-      "passed": 714,
+      "pass_rate": 0.8314,
+      "passed": 715,
       "total": 860
     }
   ],
@@ -10284,13 +10254,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 146,
-    "failed_excluding_recognised": 144,
-    "pass_rate": 0.8302,
-    "passed": 714,
+    "failed": 145,
+    "failed_excluding_recognised": 143,
+    "pass_rate": 0.8314,
+    "passed": 715,
     "recognised": 2,
     "total": 860,
-    "valid": 716,
-    "valid_rate": 0.8326
+    "valid": 717,
+    "valid_rate": 0.8337
   }
 }
