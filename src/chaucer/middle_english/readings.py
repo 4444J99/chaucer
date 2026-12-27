@@ -121,6 +121,26 @@ LINE_READINGS: tuple[LineReading, ...] = (
         3,
         _SKEAT + "§114, footnote (A.463)",
     ),
+    # §115 (p. xcvi) and vol. V, note to A.764: "read I n' saugh, dropping the e in ne",
+    # paired with §67, rule 2 (pp. lxiii-lxiv): light final -y slurred before a vowel
+    # ("mery a"). Both hold for GP.764 only; Ellesmere ("I saugh nat") and Hengwrt
+    # ("I seigh noght") do not scan without the contraction.
+    LineReading(
+        "GP.764",
+        "I ne saugh this yeer so mery a companye",
+        "ne",
+        "n",
+        0,
+        _SKEAT + "§115 (A.764); " + _SKEAT_V + "note to A.764",
+    ),
+    LineReading(
+        "GP.764",
+        "I ne saugh this yeer so mery a companye",
+        "mery",
+        "mɛːr",
+        1,
+        _SKEAT + "§67, rule 2 (light -y before vowel; applied at A.764)",
+    ),
 )
 
 
