@@ -1120,17 +1120,18 @@ Skeat, *Works*, vol. VI, General Introduction, §113 also marks a weak vowel in
 *amorously* at E.1680. The three-syllable reading mends MerT.1680; the Merchant’s
 text rises from 909 to 910 of 1,228 passing lines and the existing rhyme remains intact.
 
-Ten General Prologue lines carry a reading of their own (`middle_english/readings.py`): the
+Eleven General Prologue lines carry a reading of their own (`middle_english/readings.py`): the
 three-syllable *specially* at A.15 (§113), the three-syllable *Caunterbury* at A.16 and A.22
 (§114, which reads the name in full at A.27), monosyllabic *have* at A.35 (§114, with §112 on
 *tym'*), enclitic monosyllabic *tyme* at A.102 (§114), dissyllabic *sëynt* at A.120 (vol. V, note
 to A.120), monosyllabic *povre* (*povr'*) at A.260 (vol. V, note to A.260), emphatic dissyllabic
-*hadde* (*had-dë he*) at A.386 (§114), monosyllabic *hadde* with three-syllable *J'rusalem*
-at A.463 (§114 and footnote), and contracted *I n' saugh* (§115 and vol. V, note to A.764) with
-slurred *mery* before *a* (§67, rule 2) at A.764. A line reading applies only to a line with
-exactly those words, so no other line changes. GP rises from 705 to 708 (#278), 712 (#279), 714
-(#282) and then to 715 of 860 passing lines (`tests/test_line_readings.py`). The cited IPA was not
-checked against a pronouncing source.
+*hadde* (*had-dë he*) at A.386 (§114), slurred *many* before *a* at A.406 (§67, rule 2, leaving
+*many a* full in GP.60 and all other lines), monosyllabic *hadde* with three-syllable
+*J'rusalem* at A.463 (§114 and footnote), and contracted *I n' saugh* (§115 and vol. V, note to
+A.764) with slurred *mery* before *a* (§67, rule 2) at A.764. A line reading applies only to a
+line with exactly those words, so no other line changes. GP rises from 705 to 708 (#278), 712
+(#279), 714 (#282), 715 (#284) and then to 716 of 860 passing lines (`tests/test_line_readings.py`).
+The cited IPA was not checked against a pronouncing source.
 
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
@@ -1437,9 +1438,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,933 aligned, 9,954 fit (0.6666: 9,217
-iambic, 639 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 554 of 770
-(0.7195). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,934 aligned, 9,955 fit (0.6666: 9,218
+iambic, 639 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 555 of 771
+(0.7198). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
@@ -3281,6 +3282,20 @@ preserved, zero regressions across all 27 texts) and verified locally with `ruff
 `test_failures`, `test_metrics`, `test_stress`, `test_collation`, `test_status`, `test_manifest`,
 `test_release`, `test_group_a_corpora` plus 117 passed across `test_course`, `test_pronunciation`,
 `test_consistency`).
+
+On 2026-12-27 the reading at GP.406 (*With many a tempest hadde his berd been shake.*) was checked
+against Skeat's pinned volumes 4 and 6 (`skeat-1900-vol4` line 1908, `skeat-1894-vol6` General
+Introduction §67 rule 2 pp. lxiii–lxiv, SHA-256 verified), which explicitly cites slurred *many*
+at A.406 before the vowel *a*. Both Ellesmere and Hengwrt agree word-for-word at GP.406, and
+*many a* remains dissyllabic in GP.60 and all other lines. All committed artefacts were
+regenerated via `PYTHONPATH=src python3 -m chaucer regenerate` (GP 715 -> 716 of 860, GP stress
+fit 554/770 -> 555/771, 25-text stress aligned 14,933 -> 14,934 and fit 9,954 -> 9,955, feminine
+rhyme `undertake` / `shake` preserved, zero regressions across all 27 texts) and verified locally
+with `ruff check .`, `ruff format --check .`, and targeted `pytest` suites (326 passed across
+`test_line_readings`, `test_failures`, `test_metrics`, `test_stress`, `test_collation`,
+`test_status`, `test_manifest`, `test_release`, `test_readme`, `test_slurring`,
+`test_scansion_gp`; 136 passed in `test_course`, `test_pronunciation`, `test_consistency`
+filtered to GP; 33 passed in `test_group_a_corpora` filtered to GP/pass-rates/parts).
 
 ## Owner decisions open
 

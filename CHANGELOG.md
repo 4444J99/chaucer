@@ -7,6 +7,8 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- Read Skeat's slurred *many* before *a* (vol. VI, General Introduction, §67, rule 2, citing A.406) at GP.406 only (leaving *many a* full in GP.60 and all other lines); the General Prologue passes 716 of 860 lines with feminine rhyme (`undertake` / `shake`) and iambic stress preserved.
+
 - Read Skeat's contracted *I n' saugh* (vol. VI, General Introduction, §115; vol. V, note to A.764) and slurred *mery* before *a* (vol. VI, §67, rule 2) at GP.764 only; the General Prologue passes 715 of 860 lines with feminine rhyme (`companye` / `lye`) and iambic stress preserved.
 
 - `chaucer transcribe` and `transcribe_text` now drop the schwa a count-only lexicon entry leaves out (*buried* is `ˈbyː.rɪd`, two syllables), as the line transcription already does. Words with no schwa to drop (*fruyt*) or with a counted final -e are unchanged.

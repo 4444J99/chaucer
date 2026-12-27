@@ -54,7 +54,8 @@ DEFAULT_LEXICON: Lexicon = {
     # and "the caesural pause prevents elision". His examples include rid'n A.57, ov'ral
     # A.249, gef'n A.291, som'r A.394 and wat'r A.400. Each entry is held to the following
     # word he shows it before: slurring "over", "water" or "riden" before any vowel breaks
-    # passing lines. His "many" (A.406) is not entered: "many a" must stay full in GP.60.
+    # passing lines. His "many" (A.406) is a line reading in readings.py so "many a" stays
+    # full in GP.60 and every other line.
     "over": LexEntry(slurred_before=("al",)),
     "riden": LexEntry(slurred_before=("in",)),
     "geten": LexEntry(slurred_before=("him",)),
