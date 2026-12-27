@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 136,
-    "passed": 417,
+    "failed": 133,
+    "passed": 420,
     "total": 553
   },
   "candidates": [
@@ -147,32 +147,6 @@
       "in_failing_lines": 4,
       "variant": "syncope",
       "word": "lilie"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "SNT.389",
-        "SNT.462",
-        "SNT.463"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "iuge"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
-        "SNT.389",
-        "SNT.462",
-        "SNT.463"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "iuge"
     },
     {
       "broken": 0,
@@ -344,7 +318,7 @@
         "SNT.382"
       ],
       "gain": 1,
-      "in_failing_lines": 8,
+      "in_failing_lines": 7,
       "variant": "no_final_e",
       "word": "seyde"
     },
@@ -505,9 +479,31 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "wolde"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SNT.209"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "aboven"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "SNT.467"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "advertence"
     }
   ],
-  "candidates_considered": 347,
+  "candidates_considered": 340,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sn_skeat.txt"

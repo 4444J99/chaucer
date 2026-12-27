@@ -130,7 +130,7 @@ def test_all_entries_together_break_nothing(monkeypatch):
     without = _passing(lines)
     assert without <= with_entries
     fixed = with_entries - without
-    assert len(fixed) == 138
+    assert len(fixed) == 140
     assert len({r for r in fixed if r.startswith("KnT.")}) == 43
 
 
@@ -152,4 +152,4 @@ def test_every_orie_word_in_the_corpus_has_an_entry():
 
 def test_knights_tale_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_knt_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (1760, 2250)
+    assert (summary["passed"], summary["total"]) == (1763, 2250)

@@ -55,7 +55,7 @@ curriculum and moved to Middle English on 2026-11-10; only the Middle English ha
 | Vocabulary study lists (per tale, the forms no earlier tale in a chosen order used, by frequency, with gloss and first line; printable pages, JSON and TSV; Troilus Book I and the short poems read after the Tales) | `chaucer.vocabulary`, `corpus/vocabulary/`, `corpus/other/vocabulary/` | implemented (Ellesmere order committed; 27 texts) |
 | Rhyme index (every rhyme pair by rhyme sound; rhyme evidence for final -e checked against the lexicon) | `chaucer.rhyme` | implemented |
 | Consistency suite (corpus, glossary, rhyme index and scansion reports agree; numbering continuous and as the headers cite it; no duplicate lines except Chaucer's listed refrains and repetitions) | `chaucer.consistency`, `src/chaucer/data/repeated_lines.json`, `corpus/glossary/unglossed.json` | implemented (no problems found in the committed data) |
-| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 83.32% covered; Troilus I and the short poems 1,882 lines, 80.34%) |
+| Pronunciation (an IPA line for every corpus line by cited rules: pre-Great-Vowel-Shift vowels, consonant clusters, final -e as the scansion decides; conflicting lines listed, not guessed; coverage per text) | `chaucer.pronunciation`, `corpus/ipa/`, `corpus/other/ipa/` | implemented (Tales 19,337 lines, 83.45% covered; Troilus I and the short poems 1,882 lines, 84.01%) |
 | Troilus and Criseyde Book I and the short poems (Skeat's vols. 2 and 1, in the corpus format; reports, rhyme index, glossary; the `lyric` form for stanzas declared one by one; a reader with each stanza's form and rhyme scheme marked from the rhyme index) | `scripts/extract_skeat_minor.py`, `corpus/chaucer_tc1_skeat.txt`, `corpus/chaucer_short_skeat.txt`, `corpus/other/` | implemented (1,092 + 790 lines) |
 | Metrical profile by form (the Tales by form, Troilus I and the short poems against the couplets) | `chaucer.forms`, `corpus/forms/` | implemented (measurements only) |
 | Metrical profile (per text: regular, headless and broken-backed lines, feminine endings, enjambment, elision and final -e rates, rhyme-word repetition; how each text differs) | `chaucer.metrics`, `docs/metrical-profile-methods.md` | implemented (measurements only) |
@@ -652,16 +652,16 @@ apart, never forced into a group).
 
 | Text | Pairs | Feminine | Masculine | -e dependent | No IPA rhyme |
 |------|-------|----------|-----------|--------------|--------------|
-| All 25 texts | 9031 | 4285 | 3993 | 38 | 715 |
+| All 25 texts | 9031 | 4286 | 3993 | 38 | 714 |
 
 Pairs follow each part's form: couplets, the rhyme-royal, sixain and Monk's stanza schemes, and
 for Sir Thopas the scheme declared for each tail-rhyme stanza. Prose (Melibee, the Parson's Tale
 and the Retraction) has no rhyme pairs.
 
 Chaucer's rhymes are the standard evidence for his final -e: words that had one rhyme with each
-other, not with words that never did. The index bears that out. Of the 8316 pairs that rhyme (as
-transcribed or with an -e read the other way), 4323 join two words with a final -e, 3993 join two
-words without one, and **none** joins a word with a final -e to a word without. The 715 unmatched
+other, not with words that never did. The index bears that out. Of the 8317 pairs that rhyme (as
+transcribed or with an -e read the other way), 4324 join two words with a final -e, 3993 join two
+words without one, and **none** joins a word with a final -e to a word without. The 714 unmatched
 pairs are mostly vowel length or quality the transcriber guesses differently on the two sides
 (*aryse / servyse*), and a few words whose spelling hides an -e (GP.9-10 *melodye / ye*, "eye").
 
@@ -1131,7 +1131,12 @@ to A.120), monosyllabic *povre* (*povr'*) at A.260 (vol. V, note to A.260), emph
 A.764) with slurred *mery* before *a* (§67, rule 2) at A.764. A line reading applies only to a
 line with exactly those words, so no other line changes. GP rises from 705 to 708 (#278), 712
 (#279), 714 (#282), 715 (#284) and then to 716 of 860 passing lines (`tests/test_line_readings.py`).
-The cited IPA was not checked against a pronouncing source.
+The cited IPA was not checked against a pronouncing source. A sixth General Prologue lexicon pass
+adds Skeat's consonantal I-for-J forms *iuge* (`ˈdʒyː.dʒə`, vol. VI, Glossarial Index, p. 138,
+`Iuge (Jyjə)`) and *iame* (`ˈdʒaː.mə`, vol. V, note to A.466, and vol. VI, Index of Proper Names)
+with full IPA, raising GP from 716 to 718 of 860 (GP.466 and GP.814), mending 23 lines across 11
+committed texts, and resolving `Iuge` / `refuge` (KnT.1719–1720) to feminine rhyme (`ydʒə`)
+(`tests/test_lexicon_gp_pass6.py`).
 
 The Knight's Tale pass (#87) worked down `chaucer_knt_skeat.triage.json` and the same ranking
 recomputed over every committed text (KnT 1643 -> 1687 of 2250; 137 lines across the 27 texts,
@@ -1438,9 +1443,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,934 aligned, 9,955 fit (0.6666: 9,218
-iambic, 639 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 555 of 771
-(0.7198). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,953 aligned, 9,976 fit (0.6672: 9,239
+iambic, 639 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 556 of 772
+(0.7202). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
@@ -3296,6 +3301,19 @@ with `ruff check .`, `ruff format --check .`, and targeted `pytest` suites (326 
 `test_status`, `test_manifest`, `test_release`, `test_readme`, `test_slurring`,
 `test_scansion_gp`; 136 passed in `test_course`, `test_pronunciation`, `test_consistency`
 filtered to GP; 33 passed in `test_group_a_corpora` filtered to GP/pass-rates/parts).
+
+On 2026-12-27 a sixth General Prologue lexicon pass entered Skeat's consonantal I-for-J forms
+*iuge* (`ˈdʒyː.dʒə`, pinned `skeat-1894-vol6` Glossarial Index p. 138 lines 27581–27591 `Iuge
+(Jyjə)`) and *iame* (`ˈdʒaː.mə`, pinned `skeat-1900-vol5` note to A.466 and `skeat-1894-vol6`
+Index of Proper Names lines 65172–65176, all three volumes SHA-256 verified) with full IPA.
+All committed artefacts were regenerated via `PYTHONPATH=src python3 -m chaucer regenerate`
+(GP 716 -> 718 of 860, 25-text Tales 13,345 -> 13,367 of 17,397 plus `ABC.134` = 23 mended lines
+across 11 texts, GP stress fit 555/771 -> 556/772, 25-text stress aligned 14,934 -> 14,953 and
+fit 9,955 -> 9,976, `Iuge` / `refuge` at KnT.1719–1720 resolved from `no_ipa_rhyme` to feminine
+`ydʒə`, all four *Iame* feminine rhymes preserved, 7 `final_e_vs_metre` conflicts resolved, 0 new
+`rhyme_vs_vowel_rules` conflicts, collation `metre_differs` unchanged at 25, zero regressions across
+all 27 texts) and verified locally with `ruff check .`, `ruff format --check .`, and targeted
+`pytest` suites.
 
 ## Owner decisions open
 

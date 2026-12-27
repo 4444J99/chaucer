@@ -112,7 +112,7 @@
       ]
     },
     "lexicon": {
-      "count": 33,
+      "count": 32,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -144,7 +144,6 @@
         "RvT.4199",
         "RvT.4228",
         "RvT.4262",
-        "RvT.4264",
         "RvT.4265",
         "RvT.4284",
         "RvT.4292",
@@ -5527,33 +5526,11 @@
       "text": "For Cristes saule, and heer a noble game."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iame",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "RvT.4264",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For by that lord that called is seint Iame,"
     },
     {
@@ -6328,13 +6305,13 @@
       "total": 66
     },
     {
-      "failed": 95,
+      "failed": 94,
       "first": "RvT.3921",
       "form": "heroic_couplet",
       "last": "RvT.4324",
       "part": "RvT",
-      "pass_rate": 0.7649,
-      "passed": 309,
+      "pass_rate": 0.7673,
+      "passed": 310,
       "total": 404
     }
   ],
@@ -6344,13 +6321,13 @@
     "sha256": "61c06ff89870c9dd10bbd98e222f4529c3a0365c30e0fa0f7b5f0dcb7833a09c"
   },
   "summary": {
-    "failed": 111,
-    "failed_excluding_recognised": 111,
-    "pass_rate": 0.7638,
-    "passed": 359,
+    "failed": 110,
+    "failed_excluding_recognised": 110,
+    "pass_rate": 0.766,
+    "passed": 360,
     "recognised": 0,
     "total": 470,
-    "valid": 359,
-    "valid_rate": 0.7638
+    "valid": 360,
+    "valid_rate": 0.766
   }
 }

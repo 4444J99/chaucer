@@ -319,9 +319,10 @@ DEFAULT_LEXICON: Lexicon = {
     # Philostrate, KnT.1327 turne / Saturne), "theseus" (as three
     # syllables, 7 lines), "arcite" (5), "palamon" (19), "athenes" (4), "perotheus" (2), "emelye"
     # (1), "ioye" (KnT.3072, PhyT.222), "ladyes", "bodyes", "special", "cruel", "dyen", "diane",
-    # "cryed", "pacience", "duetee", "iuge", "iuno", "arcita", "questioun", "possessioun",
+    # "cryed", "pacience", "duetee", "iuno", "arcita", "questioun", "possessioun",
     # "conclusioun", "destruccioun", "habitacioun" and "disposicioun". Their counts vary in
-    # Chaucer's verse and stay listed as lexicon failures.
+    # Chaucer's verse and stay listed as lexicon failures. ("iuge", left out of this count-only
+    # pass because it ends KnT.1719 against "refuge", is entered with Skeat's IPA below.)
     "egeus": LexEntry(core=3, final_e=False),
     "ladies": LexEntry(core=2, final_e=False),
     "rubies": LexEntry(core=2, final_e=False),
@@ -578,7 +579,8 @@ DEFAULT_LEXICON: Lexicon = {
     #
     # Not entered: forms that mend fewer than four lines ("maunciple", "studie" without its
     # final -e, "sleves", "studieth", "pomely"), forms that stand at the end of verse lines
-    # ("sire", "specially", "meschief", "iame", "corage", "swere", "bifalle") and "many", "hadde"
+    # ("sire", "specially", "meschief", "corage", "swere", "bifalle"; "iame" is entered with
+    # IPA below after checking its four rhyme pairs) and "many", "hadde"
     # and the other forms the triage ranks highest, which break passing lines (#205, #239).
     "bretheren": LexEntry(ipa="ˈbrɛːð.rən", core=2, final_e=False),
     "fetheres": LexEntry(ipa="ˈfɛð.rəs", core=2, final_e=False),
@@ -624,6 +626,25 @@ DEFAULT_LEXICON: Lexicon = {
     "iulian": LexEntry(ipa="ˈdʒyː.lɪ.an", core=3, final_e=False),
     "coverchiefs": LexEntry(ipa="ˈkʊv.ər.tʃiːfs", core=3, final_e=False),
     "iuris": LexEntry(ipa="ˈjuː.rɪs", core=2, final_e=False),
+    # General Prologue sixth pass (Skeat I-for-J with full IPA). Both forms were omitted from
+    # earlier count-only or non-line-end passes because they stand at verse-line ends, where a
+    # lexicon entry must supply an IPA that agrees with every rhyme partner. Checked against
+    # every verse line of all 27 committed texts: together they mend 23 lines (GP.466 and GP.814
+    # in the General Prologue, raising GP 716 -> 718 / 860, plus 21 lines across KnT, MkT, PhyT,
+    # SNT, SumT, ClT, FrT, RvT, ShipT, WBP, and ABC), break 0 passing lines, add 0
+    # rhyme_vs_vowel_rules conflicts, and resolve 7 final_e_vs_metre conflicts.
+    #
+    # - iuge: Skeat, Works vol. 6 (skeat-1894-vol6), Glossarial Index, p. 138, lines 27581-27591:
+    #   "Iuge (Jyjə), s. judge, ... A 814, B 814, 3266, C 123, G 462; umpire, A 1712, 1864".
+    #   Mends 17 lines (GP.814, KnT.1712/1719/1864, MkT.3266, PhyT.123/125/142/147/171/256/258,
+    #   ABC.134, SNT.389/462/463, SumT.2031) and resolves KnT.1719/1720 (Iuge / refuge) from
+    #   no_ipa_rhyme to feminine (ydʒə).
+    # - iame: Skeat, Works vol. 5 (skeat-1900-vol5), note to A.466 ("St. James of Compostella"),
+    #   and vol. 6, Index of Proper Names, lines 65172-65176 ("Iame, St. James ... A 466, A 4264,
+    #   B 1545, D 312, 1443, E 1154"). Mends all 6 occurrences (GP.466, ClT.1154, FrT.1443,
+    #   RvT.4264, ShipT.1545, WBP.312) and preserves all four feminine rhymes (name, game, dame).
+    "iuge": LexEntry(ipa="ˈdʒyː.dʒə", core=1, final_e=True),
+    "iame": LexEntry(ipa="ˈdʒaː.mə", core=1, final_e=True),
 }
 
 

@@ -55,7 +55,7 @@ LEFT_OUT = (
     "taried",
     "glorious",
     "fruit",
-    "iuge",
+    # "iuge" was left out of this count-only pass (ends KnT.1719); entered with IPA in GP pass 6.
     "iason",
     "iohn",
     "ioye",
@@ -144,7 +144,7 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 @pytest.mark.parametrize(
     ("stem", "passed", "total"),
-    [("sn", 417, 553), ("sq", 512, 672)],
+    [("sn", 420, 553), ("sq", 512, 672)],
 )
 def test_reports_count_the_pass(stem, passed, total):
     path = CORPUS / f"chaucer_{stem}_skeat.report.json"
