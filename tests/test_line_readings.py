@@ -92,7 +92,13 @@ def test_transcription_attributes_only_an_applied_line_reading(reading):
         ("GP.463", "hadde", "absent", (), ("e_sounded",)),
         ("GP.463", "ierusalem", "absent", (), ()),
         ("GP.764", "ne", "absent", (), ("monosyllable", "open_monosyllable")),
-        ("GP.764", "mery", "absent", (), ("e_sounded",)),
+        (
+            "GP.764",
+            "mery",
+            "absent",
+            ("open_syllable_lengthening", "r", "plain_consonant"),
+            ("e_sounded", "short_vowel", "stress_initial"),
+        ),
     ],
 )
 def test_the_trace_and_final_e_status_agree_with_the_reading(ref, word, final_e, kept, dropped):
