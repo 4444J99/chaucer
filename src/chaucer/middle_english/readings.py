@@ -141,6 +141,16 @@ LINE_READINGS: tuple[LineReading, ...] = (
         1,
         _SKEAT + "§67, rule 2 (light -y before vowel; applied at A.764)",
     ),
+    # §67, rule 2 (pp. lxiii-lxiv): light final -y is slurred before a vowel ("Ex. ...
+    # many, 406"). Other lines with "many a" (including GP.60) stay untouched.
+    LineReading(
+        "GP.406",
+        "With many a tempest hadde his berd been shake.",
+        "many",
+        "maːn",
+        1,
+        _SKEAT + "§67, rule 2 (many, A.406)",
+    ),
 )
 
 

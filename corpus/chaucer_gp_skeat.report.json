@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 55,
+      "count": 54,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -39,7 +39,6 @@
         "GP.363",
         "GP.396",
         "GP.403",
-        "GP.406",
         "GP.419",
         "GP.450",
         "GP.464",
@@ -4678,31 +4677,11 @@
       "text": "Hardy he was, and wys to undertake;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'many' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'many' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "many",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.406",
-      "syllables": 12,
+      "syllables": 11,
       "text": "With many a tempest hadde his berd been shake."
     },
     {
@@ -10238,13 +10217,13 @@
   ],
   "parts": [
     {
-      "failed": 145,
+      "failed": 144,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8314,
-      "passed": 715,
+      "pass_rate": 0.8326,
+      "passed": 716,
       "total": 860
     }
   ],
@@ -10254,13 +10233,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 145,
-    "failed_excluding_recognised": 143,
-    "pass_rate": 0.8314,
-    "passed": 715,
+    "failed": 144,
+    "failed_excluding_recognised": 142,
+    "pass_rate": 0.8326,
+    "passed": 716,
     "recognised": 2,
     "total": 860,
-    "valid": 717,
-    "valid_rate": 0.8337
+    "valid": 718,
+    "valid_rate": 0.8349
   }
 }

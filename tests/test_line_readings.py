@@ -1,4 +1,4 @@
-"""Readings Skeat cites for one line only (GP 15, 16, 22, 35, 102, 120, 260, 386, 463, 764)."""
+"""Readings Skeat cites for one line only (GP 15, 16, 22, 35, 102, 120, 260, 386, 406, 463, 764)."""
 
 import pytest
 
@@ -48,10 +48,11 @@ def test_the_cited_line_scans_with_its_reading(reading):
         ("At every tyme that he moste ryde,", "tyme", 2, True),
         ("Though in this world he have care and wo:", "have", 2, True),
         ("He deyde whan I cam fro Ierusalem,", "ierusalem", 5, False),
-        # Other lines with ne and mery keep their general counts
+        # Other lines with ne, mery and many keep their general counts
         ("I ne wol nat been out of your presence,", "ne", 1, True),
         ("And he bigan with right a mery chere", "mery", 2, True),
         ("And I shal clinken yow so mery a belle,", "mery", 2, False),
+        ("At many a noble armee hadde he be.", "many", 2, True),
     ],
 )
 def test_other_lines_keep_the_general_reading(line, word, expected_syllables, passes):
@@ -99,6 +100,13 @@ def test_transcription_attributes_only_an_applied_line_reading(reading):
             ("open_syllable_lengthening", "r", "plain_consonant"),
             ("e_sounded", "short_vowel", "stress_initial"),
         ),
+        (
+            "GP.406",
+            "many",
+            "absent",
+            ("plain_consonant", "open_syllable_lengthening"),
+            ("e_sounded", "short_vowel", "stress_initial"),
+        ),
     ],
 )
 def test_the_trace_and_final_e_status_agree_with_the_reading(ref, word, final_e, kept, dropped):
@@ -127,3 +135,17 @@ def test_gp_764_metre_stress_rhyme_and_witness_substitutions():
     ):
         wv = validate_line(witness_line)
         assert not wv.ok and wv.syllables == 13
+
+
+def test_gp_406_metre_stress_rhyme_and_isolation():
+    gp406 = "With many a tempest hadde his berd been shake."
+    v406 = validate_line(gp406)
+    assert v406.ok and v406.syllables == 11 and v406.kind == "feminine"
+    s406 = check_line(gp406)
+    assert s406.ok and s406.allowance == IAMBIC and s406.feminine
+    assert classify(ending("undertake"), ending("shake"))["kind"] == "feminine"
+    # Other "many a" lines (e.g. GP.60 passing, GP.168 failing) keep dissyllabic many.
+    gp60 = "At many a noble armee hadde he be."
+    assert _word(gp60, "many").syllables == 2 and validate_line(gp60).ok
+    gp168 = "Ful many a deyntee hors hadde he in stable:"
+    assert _word(gp168, "many").syllables == 2 and not validate_line(gp168).ok

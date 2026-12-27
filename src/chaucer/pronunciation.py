@@ -1215,7 +1215,7 @@ def transcribe_line(
             dropped = set()
             if ws.final_e == ABSENT:
                 dropped.add("e_sounded")
-            # GP.764 slurs the final y and leaves the first syllable intact.
+            # Slurred final y (mery at GP.764, many at GP.406) leaves the first syllable intact.
             if tr.steps and tr.steps[-1].graph == "y" and ws.syllables == 1:
                 last = tr.steps[-1]
                 if tr.ipa.replace(".", "").lstrip("ˈ") == ipa + last.ipa:

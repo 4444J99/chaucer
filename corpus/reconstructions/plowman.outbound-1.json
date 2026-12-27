@@ -915,7 +915,7 @@
             ]
           },
           "corpus_baseline": {
-            "pass_rate": 0.8314
+            "pass_rate": 0.8326
           },
           "can_show": "Whether each line can be counted as a decasyllable under the validator's rules for final -e (elision before a vowel or weak h, retention at line end). A line it rejects is a line whose syllable count needs a reading the rules do not make.",
           "cannot_show": "It does not check stress or the iambic pattern (the separate stress criterion does), caesura, or headless and broken-backed lines. It counts syllables from spelling, so a line can pass with an ungrammatical -e and fail on a word that needs syncope or a lexicon entry. More than a fifth of Skeat's own General Prologue fails it (see corpus_baseline), so a failure is not evidence of a bad line and a pass is not evidence of a good one."
@@ -1298,8 +1298,8 @@
             "syllables": {
               "9": 0.0047,
               "10": 0.3849,
-              "11": 0.5058,
-              "12": 0.0965,
+              "11": 0.507,
+              "12": 0.0953,
               "13": 0.0081
             },
             "words_per_line_mean": 7.8698,
@@ -1551,12 +1551,12 @@
           },
           "corpus_baseline": {
             "lines": 860,
-            "aligned": 770,
-            "fit": 554,
-            "fit_rate": 0.7195,
-            "feminine": 323,
+            "aligned": 771,
+            "fit": 555,
+            "fit_rate": 0.7198,
+            "feminine": 324,
             "allowances": {
-              "iambic": 531,
+              "iambic": 532,
               "initial_inversion": 20,
               "headless": 3,
               "broken_backed": 0
