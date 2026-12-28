@@ -180,7 +180,7 @@
       ]
     },
     "lexicon": {
-      "count": 31,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -210,7 +210,6 @@
         "PardT.768",
         "PardT.775",
         "PardT.782",
-        "PardT.866",
         "PardT.875",
         "PardT.902",
         "PardT.923",
@@ -7719,31 +7718,11 @@
       "text": "Ye, sterve he shal, and that in lasse whyle"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'paas': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'paas': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "paas",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "PardT.866",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Than thou wolt goon a paas nat but a myle;"
     },
     {
@@ -9383,13 +9362,13 @@
       "total": 134
     },
     {
-      "failed": 139,
+      "failed": 138,
       "first": "PardT.463",
       "form": "heroic_couplet",
       "last": "PardT.968",
       "part": "PardT",
-      "pass_rate": 0.7253,
-      "passed": 367,
+      "pass_rate": 0.7273,
+      "passed": 368,
       "total": 506
     }
   ],
@@ -9399,13 +9378,13 @@
     "sha256": "32464378c7c901f8bcfc8a0ea03dca102f25d7d2ca6da79783be0a1567d9ceeb"
   },
   "summary": {
-    "failed": 176,
-    "failed_excluding_recognised": 175,
-    "pass_rate": 0.7419,
-    "passed": 506,
+    "failed": 175,
+    "failed_excluding_recognised": 174,
+    "pass_rate": 0.7434,
+    "passed": 507,
     "recognised": 1,
     "total": 682,
-    "valid": 507,
-    "valid_rate": 0.7434
+    "valid": 508,
+    "valid_rate": 0.7449
   }
 }

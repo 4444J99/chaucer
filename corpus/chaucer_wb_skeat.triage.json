@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 374,
-    "passed": 890,
+    "failed": 373,
+    "passed": 891,
     "total": 1264
   },
   "candidates": [
@@ -31,7 +31,7 @@
         "WBP.564"
       ],
       "gain": 15,
-      "in_failing_lines": 20,
+      "in_failing_lines": 19,
       "variant": "no_final_e",
       "word": "seye"
     },
@@ -198,20 +198,6 @@
       "word": "mercurie"
     },
     {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "WBP.191",
-        "WBP.321",
-        "WBT.1072",
-        "WBT.918"
-      ],
-      "gain": 4,
-      "in_failing_lines": 4,
-      "variant": "syncope",
-      "word": "taketh"
-    },
-    {
       "broken": 1,
       "fixed": 4,
       "fixed_refs": [
@@ -370,6 +356,19 @@
       "in_failing_lines": 3,
       "variant": "syncope",
       "word": "parfit"
+    },
+    {
+      "broken": 0,
+      "fixed": 3,
+      "fixed_refs": [
+        "WBP.321",
+        "WBT.1072",
+        "WBT.918"
+      ],
+      "gain": 3,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "taketh"
     },
     {
       "broken": 2,
@@ -546,7 +545,7 @@
       "word": "answere"
     }
   ],
-  "candidates_considered": 747,
+  "candidates_considered": 746,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_wb_skeat.txt"

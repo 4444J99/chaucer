@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 218,
-    "passed": 710,
+    "failed": 216,
+    "passed": 712,
     "total": 928
   },
   "candidates": [
@@ -69,6 +69,21 @@
       "broken": 0,
       "fixed": 5,
       "fixed_refs": [
+        "CYP.575",
+        "CYT.1091",
+        "CYT.1291",
+        "CYT.919",
+        "CYT.932"
+      ],
+      "gain": 5,
+      "in_failing_lines": 5,
+      "variant": "no_final_e",
+      "word": "more"
+    },
+    {
+      "broken": 0,
+      "fixed": 5,
+      "fixed_refs": [
         "CYP.620",
         "CYP.662",
         "CYT.1005",
@@ -79,20 +94,6 @@
       "in_failing_lines": 5,
       "variant": "no_final_e",
       "word": "seye"
-    },
-    {
-      "broken": 0,
-      "fixed": 4,
-      "fixed_refs": [
-        "CYT.1091",
-        "CYT.1291",
-        "CYT.919",
-        "CYT.932"
-      ],
-      "gain": 4,
-      "in_failing_lines": 5,
-      "variant": "no_final_e",
-      "word": "more"
     },
     {
       "broken": 0,
@@ -511,7 +512,7 @@
       "word": "love"
     }
   ],
-  "candidates_considered": 482,
+  "candidates_considered": 477,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_cy_skeat.txt"

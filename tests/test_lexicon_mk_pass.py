@@ -56,7 +56,7 @@ LEFT_OUT = (
     "cruelly",
     "science",
     "fantasyes",
-    "meschief",
+    # "meschief" was left out of this count-only pass (ends CYP.713); entered with IPA in GP pass 7.
     "iohn",
     "religious",
     # "iuge" was left out of this count-only pass (ends KnT.1719); entered with IPA in GP pass 6.
@@ -131,7 +131,7 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 def test_monks_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_mk_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (711, 878)
+    assert (summary["passed"], summary["total"]) == (713, 878)
 
 
 @pytest.mark.parametrize("word", sorted(ENTRIES))

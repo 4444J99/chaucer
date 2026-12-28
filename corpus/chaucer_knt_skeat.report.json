@@ -442,7 +442,7 @@
       ]
     },
     "lexicon": {
-      "count": 81,
+      "count": 80,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -513,7 +513,6 @@
         "KnT.2421",
         "KnT.2528",
         "KnT.2538",
-        "KnT.2551",
         "KnT.2597",
         "KnT.2661",
         "KnT.2673",
@@ -22212,31 +22211,11 @@
       "text": "Foyne, if him list, on fote, him-self to were."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'meschief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'meschief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "meschief",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.2551",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And he that is at meschief, shal be take,"
     },
     {
@@ -28834,13 +28813,13 @@
   ],
   "parts": [
     {
-      "failed": 487,
+      "failed": 486,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7836,
-      "passed": 1763,
+      "pass_rate": 0.784,
+      "passed": 1764,
       "total": 2250
     }
   ],
@@ -28850,13 +28829,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 487,
-    "failed_excluding_recognised": 482,
-    "pass_rate": 0.7836,
-    "passed": 1763,
+    "failed": 486,
+    "failed_excluding_recognised": 481,
+    "pass_rate": 0.784,
+    "passed": 1764,
     "recognised": 5,
     "total": 2250,
-    "valid": 1768,
-    "valid_rate": 0.7858
+    "valid": 1769,
+    "valid_rate": 0.7862
   }
 }

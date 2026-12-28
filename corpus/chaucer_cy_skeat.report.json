@@ -86,11 +86,12 @@
       ]
     },
     "final_e": {
-      "count": 101,
+      "count": 102,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "CYP.564",
+        "CYP.575",
         "CYP.588",
         "CYP.594",
         "CYP.599",
@@ -221,12 +222,10 @@
       ]
     },
     "lexicon": {
-      "count": 31,
+      "count": 28,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
-        "CYP.574",
-        "CYP.575",
         "CYP.579",
         "CYP.596",
         "CYP.624",
@@ -243,7 +242,6 @@
         "CYT.856",
         "CYT.967",
         "CYT.1012",
-        "CYT.1072",
         "CYT.1146",
         "CYT.1175",
         "CYT.1178",
@@ -491,54 +489,24 @@
       "text": "I demed him som chanon for to be."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'laas': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'laas': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "laas",
-            "word_index": 9
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYP.574",
-      "syllables": 11,
+      "syllables": 10,
       "text": "His hat heng at his bak doun by a laas,"
     },
     {
       "cause": {
         "alternatives": [
-          "final_e",
           "elision"
         ],
-        "cause": "lexicon",
+        "cause": "final_e",
         "evidence": [
-          "'paas': the rules split a vowel sequence into two syllables",
           "leave the final -e of 'more' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'paas': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "paas",
-            "word_index": 8
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -552,10 +520,10 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "CYP.575",
-      "syllables": 12,
+      "syllables": 11,
       "text": "For he had riden more than trot or paas;"
     },
     {
@@ -2238,19 +2206,19 @@
       "text": "That fele I wel, what so any man seith."
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "CYP.712",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And yet, for al my smert and al my grief,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "CYP.713",
-      "syllables": 11,
+      "syllables": 10,
       "text": "For al my sorwe, labour, and meschief,"
     },
     {
@@ -7101,33 +7069,11 @@
       "text": "Swich feendly thoughtes in his herte impresse--"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'meschief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'meschief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "meschief",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "CYT.1072",
-      "syllables": 12,
+      "syllables": 11,
       "text": "How Cristes peple he may to meschief bringe;"
     },
     {
@@ -12255,23 +12201,23 @@
   ],
   "parts": [
     {
-      "failed": 34,
+      "failed": 33,
       "first": "CYP.554",
       "form": "heroic_couplet",
       "last": "CYP.719",
       "part": "CYP",
-      "pass_rate": 0.7952,
-      "passed": 132,
+      "pass_rate": 0.8012,
+      "passed": 133,
       "total": 166
     },
     {
-      "failed": 184,
+      "failed": 183,
       "first": "CYT.720",
       "form": "heroic_couplet",
       "last": "CYT.1481",
       "part": "CYT",
-      "pass_rate": 0.7585,
-      "passed": 578,
+      "pass_rate": 0.7598,
+      "passed": 579,
       "total": 762
     }
   ],
@@ -12281,13 +12227,13 @@
     "sha256": "3810c0833c548c42e40cb73e71671f342f9d6b427a5cd5a0807352cab0111e41"
   },
   "summary": {
-    "failed": 218,
-    "failed_excluding_recognised": 218,
-    "pass_rate": 0.7651,
-    "passed": 710,
+    "failed": 216,
+    "failed_excluding_recognised": 216,
+    "pass_rate": 0.7672,
+    "passed": 712,
     "recognised": 0,
     "total": 928,
-    "valid": 710,
-    "valid_rate": 0.7651
+    "valid": 712,
+    "valid_rate": 0.7672
   }
 }

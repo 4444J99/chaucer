@@ -645,6 +645,43 @@ DEFAULT_LEXICON: Lexicon = {
     #   RvT.4264, ShipT.1545, WBP.312) and preserves all four feminine rhymes (name, game, dame).
     "iuge": LexEntry(ipa="ˈdʒyː.dʒə", core=1, final_e=True),
     "iame": LexEntry(ipa="ˈdʒaː.mə", core=1, final_e=True),
+    # General Prologue seventh pass (Skeat §22 ie/aa digraphs and GP.560 with full IPA).
+    # Each entry supplies full IPA backed by Skeat's General Introduction (vol. VI,
+    # skeat-1894-vol6), Glossarial Index (vol. VI), and Notes (vol. V, skeat-1900-vol5),
+    # matching every rhyme partner across all 27 committed texts with zero broken passing
+    # lines:
+    #
+    # - meschief & grief: Skeat vol. VI, General Introduction §22, p. xxviii, lines
+    #   1275-1276: "ie (ee); the same as ee, long and close. Not common. Ex. mischief,
+    #   also written mischeef (mischeef)." Glossarial Index lines 31652-31658 ("Meschief,
+    #   s. misfortune, A 493 ... Mescheef ... See Mischeef"), 32028-32030, 5985-5988
+    #   ("A-greef ... A-grief"), 23974 ("Greef, s. grievance, D 2174"); vol. V note to
+    #   A.493 (line 3414). Close long eː agrees with all five line-end rhymes (grief 4x:
+    #   CYP.712-713, NPT.4083-4084, ShipT.1317-1318, SumT.2189-2190; preef at WBP.247-248),
+    #   resolving the two existing rhyme_vs_vowel_rules conflicts at WBP.247-248 and four
+    #   no_ipa_rhyme pairs. Together they mend 9 lines (meschief: GP.493, CYT.1072,
+    #   KnT.2551, MerT.1454, MkT.3513, MkT.3811; grief: ShipT.1346, SumT.2198, WBP.191)
+    #   and break 0.
+    # - laas & paas: Skeat vol. VI, General Introduction §22, p. xxvi, lines 1146-1147
+    #   ("a long, or aa; (aa) ... before s or ce, as caas or cas (kaas)"), Glossarial
+    #   Index lines 28475-28479 ("Las ... Laas, lace, i.e. thick string, A 392; band,
+    #   G 574") and 35237-35240 ("Paas ... foot-pace, G 575 ... goon a paas ... C 866.
+    #   See Pas"), vol. V note to A.392 (line 3037). Matching "caas" above, they rhyme
+    #   cleanly at CYP.574-575 (masculine as), mend 3 lines (CYP.574, MilT.3760,
+    #   PardT.866), remove laas from GP.392's lexicon failure, and break 0.
+    # - ianglere & goliardeys: Skeat vol. VI, Glossarial Index p. 137 lines 27359-27369
+    #   ("Ianglere (Janglerə), s. story-teller, jester, babbler, A 560") and lines
+    #   23576-23577 ("Goliardeys, s. buffoon, scurrilous talker, A 560"), vol. V note to
+    #   A.560 (lines 3571-3575), with Skeat vol. VI §113 p. xciv lines 4735-4743 (the
+    #   vowel i blending with a following vowel; Hengwrt spells "Golyardeys"). Extending
+    #   iangle/iangleth/iangling above, they rhyme goliardeys with forneys (masculine ɛis)
+    #   at GP.559-560, mend GP.560, and break 0.
+    "meschief": LexEntry(ipa="mɛs.ˈtʃeːf", core=2, final_e=False),
+    "grief": LexEntry(ipa="greːf", core=1, final_e=False),
+    "laas": LexEntry(ipa="laːs", core=1, final_e=False),
+    "paas": LexEntry(ipa="paːs", core=1, final_e=False),
+    "ianglere": LexEntry(ipa="ˈdʒaŋ.glɛ.rə", core=2, final_e=True),
+    "goliardeys": LexEntry(ipa="gɔl.jar.ˈdɛis", core=3, final_e=False),
 }
 
 

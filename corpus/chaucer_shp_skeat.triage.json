@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 91,
-    "passed": 343,
+    "failed": 90,
+    "passed": 344,
     "total": 434
   },
   "candidates": [
@@ -201,24 +201,12 @@
     },
     {
       "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
-        "ShipT.1319",
-        "ShipT.1346"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "telleth"
-    },
-    {
-      "broken": 0,
       "fixed": 1,
       "fixed_refs": [
         "ShipT.1410"
       ],
       "gain": 1,
-      "in_failing_lines": 4,
+      "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "come"
     },
@@ -409,17 +397,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "ShipT.1346"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "adoun"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "ShipT.1329"
       ],
       "gain": 1,
@@ -481,9 +458,31 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "ashamed"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ShipT.1452"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "atemprely"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "ShipT.1616"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "bettre"
     }
   ],
-  "candidates_considered": 209,
+  "candidates_considered": 207,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_shp_skeat.txt"

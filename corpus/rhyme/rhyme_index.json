@@ -353,6 +353,15 @@
    },
    {
     "decision": "sounded",
+    "result": "no rhyme evidence",
+    "unusable": [],
+    "verdict": "no rhyme evidence",
+    "with_e": [],
+    "without_e": [],
+    "word": "ianglere"
+   },
+   {
+    "decision": "sounded",
     "result": "agrees",
     "unusable": [],
     "verdict": "rhymes with -e words",
@@ -1442,7 +1451,7 @@
   "counts": {
    "agrees": 21,
    "conflicts": 3,
-   "no rhyme evidence": 41
+   "no rhyme evidence": 42
   },
   "not_applicable": [
    "amorously",
@@ -1490,6 +1499,8 @@
    "foweles",
    "fruyt",
    "furial",
+   "goliardeys",
+   "grief",
    "guerdon",
    "habergeoun",
    "haried",
@@ -1530,6 +1541,7 @@
    "iustes",
    "iusteth",
    "iusting",
+   "laas",
    "ladies",
    "leouns",
    "licour",
@@ -1543,6 +1555,7 @@
    "mansions",
    "mercurius",
    "merier",
+   "meschief",
    "moebles",
    "novelryes",
    "obsequies",
@@ -1550,6 +1563,7 @@
    "oratories",
    "outrageously",
    "overest",
+   "paas",
    "perpetuelly",
    "porcia",
    "progressiouns",
@@ -6005,14 +6019,19 @@
    ]
   },
   {
-   "pairs": 10,
+   "pairs": 15,
    "refs": [
     "KnT.1325",
     "KnT.1837",
     "MilT.3791",
+    "WBP.247",
     "WBP.635",
     "WBP.667",
+    "SumT.2189",
     "PardT.759",
+    "ShipT.1317",
+    "NPT.4083",
+    "CYP.712",
     "CYT.968",
     "CYT.1378",
     "McP.75",
@@ -6021,8 +6040,10 @@
    "sound": "ef",
    "words": [
     "deef",
+    "grief",
     "leef",
     "mescheef",
+    "meschief",
     "preef",
     "theef"
    ]
@@ -17493,15 +17514,15 @@
   "all": {
    "e_dependent": 38,
    "feminine": 4286,
-   "masculine": 3993,
-   "no_ipa_rhyme": 714,
+   "masculine": 3998,
+   "no_ipa_rhyme": 709,
    "pairs": 9031,
    "rhymes_if_e_silent": 38,
    "rhymes_if_e_sounded": 38,
    "rhyming_pairs_by_final_e": {
     "e_with_e": 4324,
     "e_with_none": 0,
-    "none_with_none": 3993
+    "none_with_none": 3998
    },
    "sounds": 477
   },
@@ -17538,15 +17559,15 @@
   "cy": {
    "e_dependent": 3,
    "feminine": 204,
-   "masculine": 215,
-   "no_ipa_rhyme": 42,
+   "masculine": 216,
+   "no_ipa_rhyme": 41,
    "pairs": 464,
    "rhymes_if_e_silent": 3,
    "rhymes_if_e_sounded": 3,
    "rhyming_pairs_by_final_e": {
     "e_with_e": 207,
     "e_with_none": 0,
-    "none_with_none": 215
+    "none_with_none": 216
    },
    "sounds": 139
   },
@@ -17703,17 +17724,17 @@
   "npt": {
    "e_dependent": 0,
    "feminine": 146,
-   "masculine": 169,
-   "no_ipa_rhyme": 33,
+   "masculine": 170,
+   "no_ipa_rhyme": 32,
    "pairs": 348,
    "rhymes_if_e_silent": 0,
    "rhymes_if_e_sounded": 0,
    "rhyming_pairs_by_final_e": {
     "e_with_e": 146,
     "e_with_none": 0,
-    "none_with_none": 169
+    "none_with_none": 170
    },
-   "sounds": 121
+   "sounds": 122
   },
   "pard": {
    "e_dependent": 1,
@@ -17793,17 +17814,17 @@
   "shp": {
    "e_dependent": 0,
    "feminine": 105,
-   "masculine": 88,
-   "no_ipa_rhyme": 24,
+   "masculine": 89,
+   "no_ipa_rhyme": 23,
    "pairs": 217,
    "rhymes_if_e_silent": 0,
    "rhymes_if_e_sounded": 0,
    "rhyming_pairs_by_final_e": {
     "e_with_e": 105,
     "e_with_none": 0,
-    "none_with_none": 88
+    "none_with_none": 89
    },
-   "sounds": 83
+   "sounds": 84
   },
   "sn": {
    "e_dependent": 2,
@@ -17838,17 +17859,17 @@
   "sum": {
    "e_dependent": 1,
    "feminine": 117,
-   "masculine": 170,
-   "no_ipa_rhyme": 27,
+   "masculine": 171,
+   "no_ipa_rhyme": 26,
    "pairs": 315,
    "rhymes_if_e_silent": 1,
    "rhymes_if_e_sounded": 1,
    "rhyming_pairs_by_final_e": {
     "e_with_e": 118,
     "e_with_none": 0,
-    "none_with_none": 170
+    "none_with_none": 171
    },
-   "sounds": 111
+   "sounds": 112
   },
   "th": {
    "e_dependent": 1,
@@ -17868,15 +17889,15 @@
   "wb": {
    "e_dependent": 2,
    "feminine": 279,
-   "masculine": 305,
-   "no_ipa_rhyme": 46,
+   "masculine": 306,
+   "no_ipa_rhyme": 45,
    "pairs": 632,
    "rhymes_if_e_silent": 2,
    "rhymes_if_e_sounded": 2,
    "rhyming_pairs_by_final_e": {
     "e_with_e": 281,
     "e_with_none": 0,
-    "none_with_none": 305
+    "none_with_none": 306
    },
    "sounds": 168
   }
@@ -85864,7 +85885,7 @@
 {"text":"wb","form":"heroic_couplet","a":{"ref":"WBP.241","line":"What rowne ye with our mayde? _benedicite_!","word":"benedicite","final_e":"sounded"},"b":{"ref":"WBP.242","line":"Sir olde lechour, lat thy Iapes be!","word":"be","final_e":"none"},"endings":["ɪtə","e"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
 {"text":"wb","form":"heroic_couplet","a":{"ref":"WBP.243","line":"And if I have a gossib or a freend,","word":"freend","final_e":"none"},"b":{"ref":"WBP.244","line":"With-outen gilt, thou chydest as a feend,","word":"feend","final_e":"none"},"endings":["end","end"],"kind":"masculine","sound":"end","flags":[],"repairs":[]},
 {"text":"wb","form":"heroic_couplet","a":{"ref":"WBP.245","line":"If that I walke or pleye un-to his hous!","word":"hous","final_e":"none"},"b":{"ref":"WBP.246","line":"Thou comest hoom as dronken as a mous,","word":"mous","final_e":"none"},"endings":["us","us"],"kind":"masculine","sound":"us","flags":[],"repairs":[]},
-{"text":"wb","form":"heroic_couplet","a":{"ref":"WBP.247","line":"And prechest on thy bench, with yvel preef!","word":"preef","final_e":"none"},"b":{"ref":"WBP.248","line":"Thou seist to me, it is a greet meschief","word":"meschief","final_e":"none"},"endings":["ef","ɪəf"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"wb","form":"heroic_couplet","a":{"ref":"WBP.247","line":"And prechest on thy bench, with yvel preef!","word":"preef","final_e":"none"},"b":{"ref":"WBP.248","line":"Thou seist to me, it is a greet meschief","word":"meschief","final_e":"none"},"endings":["ef","ef"],"kind":"masculine","sound":"ef","flags":[],"repairs":[]},
 {"text":"wb","form":"heroic_couplet","a":{"ref":"WBP.249","line":"To wedde a povre womman, for costage;","word":"costage","final_e":"sounded"},"b":{"ref":"WBP.250","line":"And if that she be riche, of heigh parage,","word":"parage","final_e":"sounded"},"endings":["adʒə","adʒə"],"kind":"feminine","sound":"adʒə","flags":[],"repairs":[]},
 {"text":"wb","form":"heroic_couplet","a":{"ref":"WBP.251","line":"Than seistow that it is a tormentrye","word":"tormentrye","final_e":"sounded"},"b":{"ref":"WBP.252","line":"To suffre hir pryde and hir malencolye.","word":"malencolye","final_e":"sounded"},"endings":["iə","iə"],"kind":"feminine","sound":"iə","flags":[],"repairs":[]},
 {"text":"wb","form":"heroic_couplet","a":{"ref":"WBP.253","line":"And if that she be fair, thou verray knave,","word":"knave","final_e":"sounded"},"b":{"ref":"WBP.254","line":"Thou seyst that every holour wol hir have;","word":"have","final_e":"sounded"},"endings":["avə","avə"],"kind":"feminine","sound":"avə","flags":[],"repairs":[]},
@@ -86835,7 +86856,7 @@
 {"text":"sum","form":"heroic_couplet","a":{"ref":"SumT.2183","line":"Blasphemed hath our holy covent eke.'","word":"eke","final_e":"sounded"},"b":{"ref":"SumT.2184","line":"'Now, maister,' quod this lord, 'I yow biseke.'","word":"biseke","final_e":"sounded"},"endings":["ɛkə","ɛkə"],"kind":"feminine","sound":"ɛkə","flags":[],"repairs":[]},
 {"text":"sum","form":"heroic_couplet","a":{"ref":"SumT.2185","line":"'No maister, sire,' quod he, 'but servitour,","word":"servitour","final_e":"none"},"b":{"ref":"SumT.2186","line":"Thogh I have had in scole swich honour.","word":"honour","final_e":"none"},"endings":["ur","ur"],"kind":"masculine","sound":"ur","flags":[],"repairs":[]},
 {"text":"sum","form":"heroic_couplet","a":{"ref":"SumT.2187","line":"God lyketh nat that \"Raby\" men us calle,","word":"calle","final_e":"sounded"},"b":{"ref":"SumT.2188","line":"Neither in market ne in your large halle.'","word":"halle","final_e":"sounded"},"endings":["allə","allə"],"kind":"feminine","sound":"allə","flags":[],"repairs":[]},
-{"text":"sum","form":"heroic_couplet","a":{"ref":"SumT.2189","line":"'No fors,' quod he, 'but tel me al your grief.'","word":"grief","final_e":"none"},"b":{"ref":"SumT.2190","line":"'Sire,' quod this frere, 'an odious meschief","word":"meschief","final_e":"none"},"endings":["iəf","ɪəf"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"sum","form":"heroic_couplet","a":{"ref":"SumT.2189","line":"'No fors,' quod he, 'but tel me al your grief.'","word":"grief","final_e":"none"},"b":{"ref":"SumT.2190","line":"'Sire,' quod this frere, 'an odious meschief","word":"meschief","final_e":"none"},"endings":["ef","ef"],"kind":"masculine","sound":"ef","flags":[],"repairs":[]},
 {"text":"sum","form":"heroic_couplet","a":{"ref":"SumT.2191","line":"This day bitid is to myn ordre and me,","word":"me","final_e":"none"},"b":{"ref":"SumT.2192","line":"And so _per consequens_ to ech degree","word":"degree","final_e":"none"},"endings":["e","e"],"kind":"masculine","sound":"e","flags":[],"repairs":[]},
 {"text":"sum","form":"heroic_couplet","a":{"ref":"SumT.2193","line":"Of holy chirche, god amende it sone!'","word":"sone","final_e":"sounded"},"b":{"ref":"SumT.2194","line":"'Sir,' quod the lord, 'ye woot what is to done.","word":"done","final_e":"sounded"},"endings":["ɔnə","ɔnə"],"kind":"feminine","sound":"ɔnə","flags":[],"repairs":[]},
 {"text":"sum","form":"heroic_couplet","a":{"ref":"SumT.2195","line":"Distempre yow noght, ye be my confessour;","word":"confessour","final_e":"none"},"b":{"ref":"SumT.2196","line":"Ye been the salt of the erthe and the savour.","word":"savour","final_e":"none"},"endings":["ur","ur"],"kind":"masculine","sound":"ur","flags":[],"repairs":[]},
@@ -89547,7 +89568,7 @@
 {"text":"shp","form":"heroic_couplet","a":{"ref":"ShipT.1311","line":"Wherfore I thinke out of this land to wende,","word":"wende","final_e":"sounded"},"b":{"ref":"ShipT.1312","line":"Or elles of my-self to make an ende,","word":"ende","final_e":"sounded"},"endings":["ɛndə","ɛndə"],"kind":"feminine","sound":"ɛndə","flags":[],"repairs":[]},
 {"text":"shp","form":"heroic_couplet","a":{"ref":"ShipT.1313","line":"So ful am I of drede and eek of care.'","word":"care","final_e":"sounded"},"b":{"ref":"ShipT.1314","line":"This monk bigan up-on this wyf to stare,","word":"stare","final_e":"sounded"},"endings":["arə","arə"],"kind":"feminine","sound":"arə","flags":[],"repairs":[]},
 {"text":"shp","form":"heroic_couplet","a":{"ref":"ShipT.1315","line":"And seyde, 'allas, my nece, god forbede","word":"forbede","final_e":"sounded"},"b":{"ref":"ShipT.1316","line":"That ye, for any sorwe or any drede,","word":"drede","final_e":"sounded"},"endings":["ɛdə","ɛdə"],"kind":"feminine","sound":"ɛdə","flags":[],"repairs":[]},
-{"text":"shp","form":"heroic_couplet","a":{"ref":"ShipT.1317","line":"Fordo your-self; but telleth me your grief;","word":"grief","final_e":"none"},"b":{"ref":"ShipT.1318","line":"Paraventure I may, in your meschief,","word":"meschief","final_e":"none"},"endings":["iəf","ɪəf"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"shp","form":"heroic_couplet","a":{"ref":"ShipT.1317","line":"Fordo your-self; but telleth me your grief;","word":"grief","final_e":"none"},"b":{"ref":"ShipT.1318","line":"Paraventure I may, in your meschief,","word":"meschief","final_e":"none"},"endings":["ef","ef"],"kind":"masculine","sound":"ef","flags":[],"repairs":[]},
 {"text":"shp","form":"heroic_couplet","a":{"ref":"ShipT.1319","line":"Conseille or helpe, and therfore telleth me","word":"me","final_e":"none"},"b":{"ref":"ShipT.1320","line":"Al your anoy, for it shal been secree;","word":"secree","final_e":"none"},"endings":["e","e"],"kind":"masculine","sound":"e","flags":[],"repairs":[]},
 {"text":"shp","form":"heroic_couplet","a":{"ref":"ShipT.1321","line":"For on my porthors here I make an ooth,","word":"ooth","final_e":"none"},"b":{"ref":"ShipT.1322","line":"That never in my lyf, for lief ne looth,","word":"looth","final_e":"none"},"endings":["oθ","oθ"],"kind":"masculine","sound":"oθ","flags":[],"repairs":[]},
 {"text":"shp","form":"heroic_couplet","a":{"ref":"ShipT.1323","line":"Ne shal I of no conseil yow biwreye.'","word":"biwreye","final_e":"sounded"},"b":{"ref":"ShipT.1324","line":"'The same agayn to yow,' quod she, 'I seye;","word":"seye","final_e":"sounded"},"endings":["ɛiə","ɛiə"],"kind":"feminine","sound":"ɛiə","flags":[],"repairs":[]},
@@ -90606,7 +90627,7 @@
 {"text":"npt","form":"heroic_couplet","a":{"ref":"NPT.4077","line":"As man that in his dreem is drecched sore.","word":"sore","final_e":"sounded"},"b":{"ref":"NPT.4078","line":"And whan that Pertelote thus herde him rore,","word":"rore","final_e":"sounded"},"endings":["ɔrə","ɔrə"],"kind":"feminine","sound":"ɔrə","flags":[],"repairs":[]},
 {"text":"npt","form":"heroic_couplet","a":{"ref":"NPT.4079","line":"She was agast, and seyde, 'O herte dere,","word":"dere","final_e":"sounded"},"b":{"ref":"NPT.4080","line":"What eyleth yow, to grone in this manere?","word":"manere","final_e":"sounded"},"endings":["ɛrə","ɛrə"],"kind":"feminine","sound":"ɛrə","flags":[],"repairs":[]},
 {"text":"npt","form":"heroic_couplet","a":{"ref":"NPT.4081","line":"Ye been a verray sleper, fy for shame!'","word":"shame","final_e":"sounded"},"b":{"ref":"NPT.4082","line":"And he answerde and seyde thus, 'madame,","word":"madame","final_e":"sounded"},"endings":["amə","amə"],"kind":"feminine","sound":"amə","flags":[],"repairs":[]},
-{"text":"npt","form":"heroic_couplet","a":{"ref":"NPT.4083","line":"I pray yow, that ye take it nat a-grief:","word":"grief","final_e":"none"},"b":{"ref":"NPT.4084","line":"By god, me mette I was in swich meschief","word":"meschief","final_e":"none"},"endings":["iəf","ɪəf"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"npt","form":"heroic_couplet","a":{"ref":"NPT.4083","line":"I pray yow, that ye take it nat a-grief:","word":"grief","final_e":"none"},"b":{"ref":"NPT.4084","line":"By god, me mette I was in swich meschief","word":"meschief","final_e":"none"},"endings":["ef","ef"],"kind":"masculine","sound":"ef","flags":[],"repairs":[]},
 {"text":"npt","form":"heroic_couplet","a":{"ref":"NPT.4085","line":"Right now, that yet myn herte is sore afright.","word":"afright","final_e":"none"},"b":{"ref":"NPT.4086","line":"Now god,' quod he, 'my swevene recche aright,","word":"aright","final_e":"none"},"endings":["ɪçt","ɪçt"],"kind":"masculine","sound":"ɪçt","flags":[],"repairs":[]},
 {"text":"npt","form":"heroic_couplet","a":{"ref":"NPT.4087","line":"And keep my body out of foul prisoun!","word":"prisoun","final_e":"none"},"b":{"ref":"NPT.4088","line":"Me mette, how that I romed up and doun","word":"doun","final_e":"none"},"endings":["un","un"],"kind":"masculine","sound":"un","flags":[],"repairs":[]},
 {"text":"npt","form":"heroic_couplet","a":{"ref":"NPT.4089","line":"Withinne our yerde, wher-as I saugh a beste,","word":"beste","final_e":"sounded"},"b":{"ref":"NPT.4090","line":"Was lyk an hound, and wolde han maad areste","word":"areste","final_e":"sounded"},"endings":["ɛstə","ɛstə"],"kind":"feminine","sound":"ɛstə","flags":[],"repairs":[]},
@@ -91286,7 +91307,7 @@
 {"text":"cy","form":"heroic_couplet","a":{"ref":"CYP.706","line":"For never her-after wol I with him mete","word":"mete","final_e":"sounded"},"b":{"ref":"CYP.707","line":"For peny ne for pound, I yow bihete!","word":"bihete","final_e":"sounded"},"endings":["ɛtə","ɛtə"],"kind":"feminine","sound":"ɛtə","flags":[],"repairs":[]},
 {"text":"cy","form":"heroic_couplet","a":{"ref":"CYP.708","line":"He that me broghte first unto that game,","word":"game","final_e":"sounded"},"b":{"ref":"CYP.709","line":"Er that he dye, sorwe have he and shame!","word":"shame","final_e":"sounded"},"endings":["amə","amə"],"kind":"feminine","sound":"amə","flags":[],"repairs":[]},
 {"text":"cy","form":"heroic_couplet","a":{"ref":"CYP.710","line":"For it is ernest to me, by my feith;","word":"feith","final_e":"none"},"b":{"ref":"CYP.711","line":"That fele I wel, what so any man seith.","word":"seith","final_e":"none"},"endings":["ɛiθ","ɛiθ"],"kind":"masculine","sound":"ɛiθ","flags":[],"repairs":[]},
-{"text":"cy","form":"heroic_couplet","a":{"ref":"CYP.712","line":"And yet, for al my smert and al my grief,","word":"grief","final_e":"none"},"b":{"ref":"CYP.713","line":"For al my sorwe, labour, and meschief,","word":"meschief","final_e":"none"},"endings":["iəf","ɪəf"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"cy","form":"heroic_couplet","a":{"ref":"CYP.712","line":"And yet, for al my smert and al my grief,","word":"grief","final_e":"none"},"b":{"ref":"CYP.713","line":"For al my sorwe, labour, and meschief,","word":"meschief","final_e":"none"},"endings":["ef","ef"],"kind":"masculine","sound":"ef","flags":[],"repairs":[]},
 {"text":"cy","form":"heroic_couplet","a":{"ref":"CYP.714","line":"I coude never leve it in no wyse.","word":"wyse","final_e":"sounded"},"b":{"ref":"CYP.715","line":"Now wolde god my wit mighte suffyse","word":"suffyse","final_e":"sounded"},"endings":["izə","ɪzə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
 {"text":"cy","form":"heroic_couplet","a":{"ref":"CYP.716","line":"To tellen al that longeth to that art!","word":"art","final_e":"none"},"b":{"ref":"CYP.717","line":"But natheles yow wol I tellen part;","word":"part","final_e":"none"},"endings":["art","art"],"kind":"masculine","sound":"art","flags":[],"repairs":[]},
 {"text":"cy","form":"heroic_couplet","a":{"ref":"CYP.718","line":"Sin that my lord is gon, I wol nat spare;","word":"spare","final_e":"sounded"},"b":{"ref":"CYP.719","line":"Swich thing as that I knowe, I wol declare.--","word":"declare","final_e":"sounded"},"endings":["arə","arə"],"kind":"feminine","sound":"arə","flags":[],"repairs":[]},
