@@ -63,7 +63,7 @@ ENTRIES = {
 # forms tried and left out: one breaks a passing line, or changes a rhyme classification
 LEFT_OUT = (
     "philostrate",
-    "meschief",
+    # "meschief" was left out of this count-only pass (ends CYP.713); entered with IPA in GP pass 7.
     "iuwyse",
     "saturne",
     "theseus",
@@ -159,4 +159,4 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 def test_knights_tale_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_knt_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (1763, 2250)
+    assert (summary["passed"], summary["total"]) == (1764, 2250)

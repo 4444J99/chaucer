@@ -99,7 +99,7 @@
       ]
     },
     "lexicon": {
-      "count": 26,
+      "count": 25,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -109,7 +109,6 @@
         "ShipT.1279",
         "ShipT.1288",
         "ShipT.1343",
-        "ShipT.1346",
         "ShipT.1348",
         "ShipT.1377",
         "ShipT.1411",
@@ -1546,19 +1545,19 @@
       "text": "That ye, for any sorwe or any drede,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ShipT.1317",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Fordo your-self; but telleth me your grief;"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ShipT.1318",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Paraventure I may, in your meschief,"
     },
     {
@@ -1920,33 +1919,11 @@
       "text": "This swere I yow on my professioun."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'grief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'grief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "grief",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1346",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Telleth your grief, lest that he come adoun,"
     },
     {
@@ -5658,13 +5635,13 @@
   ],
   "parts": [
     {
-      "failed": 91,
+      "failed": 90,
       "first": "ShipT.1191",
       "form": "heroic_couplet",
       "last": "ShipT.1624",
       "part": "ShipT",
-      "pass_rate": 0.7903,
-      "passed": 343,
+      "pass_rate": 0.7926,
+      "passed": 344,
       "total": 434
     }
   ],
@@ -5674,13 +5651,13 @@
     "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
   },
   "summary": {
-    "failed": 91,
-    "failed_excluding_recognised": 91,
-    "pass_rate": 0.7903,
-    "passed": 343,
+    "failed": 90,
+    "failed_excluding_recognised": 90,
+    "pass_rate": 0.7926,
+    "passed": 344,
     "recognised": 0,
     "total": 434,
-    "valid": 343,
-    "valid_rate": 0.7903
+    "valid": 344,
+    "valid_rate": 0.7926
   }
 }

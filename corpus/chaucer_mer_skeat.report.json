@@ -299,7 +299,7 @@
       ]
     },
     "lexicon": {
-      "count": 55,
+      "count": 54,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -313,7 +313,6 @@
         "MerT.1337",
         "MerT.1410",
         "MerT.1420",
-        "MerT.1454",
         "MerT.1476",
         "MerT.1477",
         "MerT.1496",
@@ -3478,33 +3477,11 @@
       "text": "Or for that ech of hem sholde helpen other"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'meschief': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'meschief': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "meschief",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MerT.1454",
-      "syllables": 12,
+      "syllables": 11,
       "text": "In meschief, as a suster shal the brother;"
     },
     {
@@ -17078,13 +17055,13 @@
       "total": 32
     },
     {
-      "failed": 307,
+      "failed": 306,
       "first": "MerT.1245",
       "form": "heroic_couplet",
       "last": "MerT.2418",
       "part": "MerT",
-      "pass_rate": 0.7385,
-      "passed": 867,
+      "pass_rate": 0.7394,
+      "passed": 868,
       "total": 1174
     },
     {
@@ -17104,13 +17081,13 @@
     "sha256": "f228b975e9f5b72a97394e2c39d8a55e05ac25a07402ed87193d8fc45a758043"
   },
   "summary": {
-    "failed": 318,
-    "failed_excluding_recognised": 315,
-    "pass_rate": 0.741,
-    "passed": 910,
+    "failed": 317,
+    "failed_excluding_recognised": 314,
+    "pass_rate": 0.7419,
+    "passed": 911,
     "recognised": 3,
     "total": 1228,
-    "valid": 913,
-    "valid_rate": 0.7435
+    "valid": 914,
+    "valid_rate": 0.7443
   }
 }

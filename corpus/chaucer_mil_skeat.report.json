@@ -153,7 +153,7 @@
       ]
     },
     "lexicon": {
-      "count": 28,
+      "count": 27,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -182,7 +182,6 @@
         "MilT.3708",
         "MilT.3717",
         "MilT.3750",
-        "MilT.3760",
         "MilT.3763",
         "MilT.3817"
       ]
@@ -8220,34 +8219,11 @@
       "text": "And weep as dooth a child that is y-bete."
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'paas': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'paas': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "paas",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MilT.3760",
-      "syllables": 12,
+      "syllables": 11,
       "text": "A softe paas he wente over the strete"
     },
     {
@@ -9330,13 +9306,13 @@
       "total": 78
     },
     {
-      "failed": 132,
+      "failed": 131,
       "first": "MilT.3187",
       "form": "heroic_couplet",
       "last": "MilT.3854",
       "part": "MilT",
-      "pass_rate": 0.8024,
-      "passed": 536,
+      "pass_rate": 0.8039,
+      "passed": 537,
       "total": 668
     }
   ],
@@ -9346,13 +9322,13 @@
     "sha256": "9a67138e3908e88021e479b22f274e185231e01d47b7dc7d22e14f7be72ef5c7"
   },
   "summary": {
-    "failed": 147,
-    "failed_excluding_recognised": 147,
-    "pass_rate": 0.8029,
-    "passed": 599,
+    "failed": 146,
+    "failed_excluding_recognised": 146,
+    "pass_rate": 0.8043,
+    "passed": 600,
     "recognised": 0,
     "total": 746,
-    "valid": 599,
-    "valid_rate": 0.8029
+    "valid": 600,
+    "valid_rate": 0.8043
   }
 }
