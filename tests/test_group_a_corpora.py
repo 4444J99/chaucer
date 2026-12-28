@@ -270,28 +270,28 @@ def test_pass_rates_per_text():
         for c in manifest.load().data["corpora"]
     }
     assert rates == {
-        "chaucer-gp-skeat": (716, 860),
-        "chaucer-knt-skeat": (1760, 2250),
+        "chaucer-gp-skeat": (718, 860),
+        "chaucer-knt-skeat": (1763, 2250),
         "chaucer-mil-skeat": (599, 746),
-        "chaucer-rv-skeat": (359, 470),
+        "chaucer-rv-skeat": (360, 470),
         "chaucer-ck-skeat": (75, 98),
         "chaucer-ml-skeat": (877, 1190),
-        "chaucer-wb-skeat": (889, 1264),
-        "chaucer-fr-skeat": (292, 400),
-        "chaucer-sum-skeat": (470, 630),
-        "chaucer-cl-skeat": (1013, 1212),
+        "chaucer-wb-skeat": (890, 1264),
+        "chaucer-fr-skeat": (293, 400),
+        "chaucer-sum-skeat": (471, 630),
+        "chaucer-cl-skeat": (1014, 1212),
         "chaucer-mer-skeat": (910, 1228),
         "chaucer-sq-skeat": (512, 672),
         "chaucer-fkl-skeat": (660, 952),
-        "chaucer-phy-skeat": (235, 286),
+        "chaucer-phy-skeat": (242, 286),
         "chaucer-pard-skeat": (506, 682),
-        "chaucer-shp-skeat": (342, 434),
+        "chaucer-shp-skeat": (343, 434),
         "chaucer-pri-skeat": (215, 256),
         "chaucer-th-skeat": (191, 228),
         "chaucer-mel-skeat": (42, 48),
-        "chaucer-mk-skeat": (710, 878),
+        "chaucer-mk-skeat": (711, 878),
         "chaucer-npt-skeat": (512, 696),
-        "chaucer-sn-skeat": (417, 553),
+        "chaucer-sn-skeat": (420, 553),
         "chaucer-cy-skeat": (710, 928),
         "chaucer-mcp-skeat": (271, 362),
         "chaucer-pars-skeat": (62, 74),
@@ -300,15 +300,15 @@ def test_pass_rates_per_text():
 
 # part -> (form, passed, total) and, for a stanzaic part, (stanzas, stanzas passing in every line)
 PARTS = {
-    "chaucer_gp_skeat": {"GP": ("heroic_couplet", 716, 860)},
-    "chaucer_knt_skeat": {"KnT": ("heroic_couplet", 1760, 2250)},
+    "chaucer_gp_skeat": {"GP": ("heroic_couplet", 718, 860)},
+    "chaucer_knt_skeat": {"KnT": ("heroic_couplet", 1763, 2250)},
     "chaucer_mil_skeat": {
         "MilP": ("heroic_couplet", 63, 78),
         "MilT": ("heroic_couplet", 536, 668),
     },
     "chaucer_rv_skeat": {
         "RvP": ("heroic_couplet", 50, 66),
-        "RvT": ("heroic_couplet", 309, 404),
+        "RvT": ("heroic_couplet", 310, 404),
     },
     "chaucer_ck_skeat": {
         "CkP": ("heroic_couplet", 27, 40),
@@ -321,20 +321,20 @@ PARTS = {
         "MLE": ("heroic_couplet", 21, 28),
     },
     "chaucer_wb_skeat": {
-        "WBP": ("heroic_couplet", 596, 856),
+        "WBP": ("heroic_couplet", 597, 856),
         "WBT": ("heroic_couplet", 293, 408),
     },
     "chaucer_fr_skeat": {
         "FrP": ("heroic_couplet", 27, 34),
-        "FrT": ("heroic_couplet", 265, 366),
+        "FrT": ("heroic_couplet", 266, 366),
     },
     "chaucer_sum_skeat": {
         "SumP": ("heroic_couplet", 32, 44),
-        "SumT": ("heroic_couplet", 438, 586),
+        "SumT": ("heroic_couplet", 439, 586),
     },
     "chaucer_cl_skeat": {
         "ClP": ("heroic_couplet", 50, 56),
-        "ClT": ("rhyme_royal", 932, 1120, 160, 41),
+        "ClT": ("rhyme_royal", 933, 1120, 160, 42),
         "ClEnv": ("sixain", 31, 36, 6, 3),
     },
     "chaucer_mer_skeat": {
@@ -351,13 +351,13 @@ PARTS = {
         "FranP": ("heroic_couplet", 15, 20),
         "FranT": ("heroic_couplet", 616, 896),
     },
-    "chaucer_phy_skeat": {"PhyT": ("heroic_couplet", 235, 286)},
+    "chaucer_phy_skeat": {"PhyT": ("heroic_couplet", 242, 286)},
     "chaucer_pard_skeat": {
         "PardW": ("heroic_couplet", 30, 42),
         "PardP": ("heroic_couplet", 109, 134),
         "PardT": ("heroic_couplet", 367, 506),
     },
-    "chaucer_shp_skeat": {"ShipT": ("heroic_couplet", 342, 434)},
+    "chaucer_shp_skeat": {"ShipT": ("heroic_couplet", 343, 434)},
     "chaucer_pri_skeat": {
         "PriW": ("heroic_couplet", 15, 18),
         "PrP": ("rhyme_royal", 29, 35, 5, 1),
@@ -370,7 +370,7 @@ PARTS = {
     "chaucer_mel_skeat": {"MelP": ("heroic_couplet", 42, 48)},
     "chaucer_mk_skeat": {
         "MkP": ("heroic_couplet", 82, 102),
-        "MkT": ("monk_stanza", 628, 776, 97, 20),
+        "MkT": ("monk_stanza", 629, 776, 97, 21),
     },
     "chaucer_npt_skeat": {
         "NPP": ("heroic_couplet", 35, 54),
@@ -379,7 +379,7 @@ PARTS = {
     },
     "chaucer_sn_skeat": {
         "SNP": ("rhyme_royal", 85, 119, 17, 4),
-        "SNT": ("rhyme_royal", 332, 434, 62, 11),
+        "SNT": ("rhyme_royal", 335, 434, 62, 11),
     },
     "chaucer_cy_skeat": {
         "CYP": ("heroic_couplet", 132, 166),

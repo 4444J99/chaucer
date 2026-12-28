@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 160,
-    "passed": 470,
+    "failed": 159,
+    "passed": 471,
     "total": 630
   },
   "candidates": [
@@ -96,19 +96,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "SumP.1697",
-        "SumP.1703",
-        "SumT.2031"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "agayn"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "SumT.1732",
         "SumT.1871",
         "SumT.1977"
@@ -198,13 +185,13 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "SumT.2013",
-        "SumT.2031"
+        "SumT.2022",
+        "SumT.2065"
       ],
       "gain": 2,
       "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "bothe"
+      "variant": "syncope",
+      "word": "bifore"
     },
     {
       "broken": 0,
@@ -338,6 +325,18 @@
       "word": "never"
     },
     {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "SumP.1697",
+        "SumP.1703"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "agayn"
+    },
+    {
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
@@ -352,11 +351,11 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "SumT.2065"
+        "SumT.2022"
       ],
       "gain": 1,
       "in_failing_lines": 2,
-      "variant": "syncope",
+      "variant": "no_final_e",
       "word": "bifore"
     },
     {
@@ -414,17 +413,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "grete"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "SumT.2031"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "iuge"
     },
     {
       "broken": 0,
@@ -491,9 +479,21 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "therfore"
+    },
+    {
+      "broken": 1,
+      "fixed": 2,
+      "fixed_refs": [
+        "SumT.1985",
+        "SumT.2221"
+      ],
+      "gain": 1,
+      "in_failing_lines": 2,
+      "variant": "no_final_e",
+      "word": "trowe"
     }
   ],
-  "candidates_considered": 369,
+  "candidates_considered": 367,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_sum_skeat.txt"

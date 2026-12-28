@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 490,
-    "passed": 1760,
+    "failed": 487,
+    "passed": 1763,
     "total": 2250
   },
   "candidates": [
@@ -382,19 +382,6 @@
       "broken": 0,
       "fixed": 3,
       "fixed_refs": [
-        "KnT.1712",
-        "KnT.1719",
-        "KnT.1864"
-      ],
-      "gain": 3,
-      "in_failing_lines": 3,
-      "variant": "syncope",
-      "word": "iuge"
-    },
-    {
-      "broken": 0,
-      "fixed": 3,
-      "fixed_refs": [
         "KnT.1268",
         "KnT.1675",
         "KnT.2709"
@@ -560,9 +547,22 @@
       "in_failing_lines": 3,
       "variant": "no_final_e",
       "word": "drawe"
+    },
+    {
+      "broken": 1,
+      "fixed": 3,
+      "fixed_refs": [
+        "KnT.1109",
+        "KnT.1990",
+        "KnT.3004"
+      ],
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "syncope",
+      "word": "eterne"
     }
   ],
-  "candidates_considered": 984,
+  "candidates_considered": 978,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_knt_skeat.txt"

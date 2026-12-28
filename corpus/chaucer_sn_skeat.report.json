@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 50,
+      "count": 49,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -55,7 +55,6 @@
         "SNT.369",
         "SNT.404",
         "SNT.429",
-        "SNT.462",
         "SNT.467",
         "SNT.488",
         "SNT.507",
@@ -138,7 +137,7 @@
       ]
     },
     "lexicon": {
-      "count": 32,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -161,14 +160,12 @@
         "SNT.277",
         "SNT.350",
         "SNT.359",
-        "SNT.389",
         "SNT.405",
         "SNT.408",
         "SNT.410",
         "SNT.422",
         "SNT.427",
         "SNT.435",
-        "SNT.463",
         "SNT.466",
         "SNT.487",
         "SNT.497",
@@ -6595,36 +6592,14 @@
       "text": "Goth to the corone of lyf that may nat faille;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuge",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNT.389",
       "stanza": 39,
       "stanza_line": 4,
-      "syllables": 12,
+      "syllables": 11,
       "text": "The rightful Iuge, which that ye han served,"
     },
     {
@@ -7745,71 +7720,25 @@
       "text": "At which the holy blisful fayre mayde"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "lexicon"
-        ],
-        "cause": "elision",
-        "evidence": [
-          "elide the vowel of 'the' before the next word's vowel or weak h"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "elide the vowel of 'the' before the next word's vowel or weak h",
-            "kind": "hiatus",
-            "word": "the",
-            "word_index": 6
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNT.462",
       "stanza": 49,
       "stanza_line": 7,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Gan for to laughe, and to the Iuge seyde,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuge",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "SNT.463",
       "stanza": 50,
       "stanza_line": 1,
-      "syllables": 11,
+      "syllables": 10,
       "text": "'O Iuge, confus in thy nycetee,"
     },
     {
@@ -9215,13 +9144,13 @@
       "total": 119
     },
     {
-      "failed": 102,
+      "failed": 99,
       "first": "SNT.120",
       "form": "rhyme_royal",
       "last": "SNT.553",
       "part": "SNT",
-      "pass_rate": 0.765,
-      "passed": 332,
+      "pass_rate": 0.7719,
+      "passed": 335,
       "stanzas": 62,
       "stanzas_all_pass": 11,
       "total": 434
@@ -9233,13 +9162,13 @@
     "sha256": "524197ea794af7da989d06eae7882ab134b5702d17907b6bfd58d90f1a6c99b5"
   },
   "summary": {
-    "failed": 136,
-    "failed_excluding_recognised": 136,
-    "pass_rate": 0.7541,
-    "passed": 417,
+    "failed": 133,
+    "failed_excluding_recognised": 133,
+    "pass_rate": 0.7595,
+    "passed": 420,
     "recognised": 0,
     "total": 553,
-    "valid": 417,
-    "valid_rate": 0.7541
+    "valid": 420,
+    "valid_rate": 0.7595
   }
 }

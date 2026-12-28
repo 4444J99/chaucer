@@ -124,7 +124,7 @@
       ]
     },
     "lexicon": {
-      "count": 17,
+      "count": 16,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -141,7 +141,6 @@
         "FrT.1429",
         "FrT.1439",
         "FrT.1441",
-        "FrT.1443",
         "FrT.1491",
         "FrT.1510",
         "FrT.1564"
@@ -2487,31 +2486,11 @@
       "text": "I shrewe thise shrifte-fadres everichoon."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iame",
-            "word_index": 9
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "FrT.1443",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Wel be we met, by god and by seint Iame!"
     },
     {
@@ -5711,13 +5690,13 @@
       "total": 34
     },
     {
-      "failed": 101,
+      "failed": 100,
       "first": "FrT.1299",
       "form": "heroic_couplet",
       "last": "FrT.1664",
       "part": "FrT",
-      "pass_rate": 0.724,
-      "passed": 265,
+      "pass_rate": 0.7268,
+      "passed": 266,
       "total": 366
     }
   ],
@@ -5727,13 +5706,13 @@
     "sha256": "a96a111b3da7cc38f872929bbcd936953841dbb2e5f71067f32cdcca2a5b42a5"
   },
   "summary": {
-    "failed": 108,
-    "failed_excluding_recognised": 108,
-    "pass_rate": 0.73,
-    "passed": 292,
+    "failed": 107,
+    "failed_excluding_recognised": 107,
+    "pass_rate": 0.7325,
+    "passed": 293,
     "recognised": 0,
     "total": 400,
-    "valid": 292,
-    "valid_rate": 0.73
+    "valid": 293,
+    "valid_rate": 0.7325
   }
 }

@@ -41,7 +41,7 @@ CITED = {
 # Lines mended by all the entries together: in every committed text, and in the Wife of Bath.
 FIXED_ALL = 111
 FIXED_WB = 15
-WB_PASSED = 889
+WB_PASSED = 890
 
 # Wife of Bath lines each entry mends (it scans only with the entry).
 MENDS = {

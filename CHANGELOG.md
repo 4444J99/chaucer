@@ -7,6 +7,8 @@ artifacts, until the owner decides where (and under what license) to publish.
 
 ## 0.1.0
 
+- Sixth General Prologue lexicon pass (Skeat I-for-J with full IPA): enter *iuge* (`ˈdʒyː.dʒə`, backed by Skeat, *Works*, vol. VI, Glossarial Index, p. 138, `Iuge (Jyjə)`) and *iame* (`ˈdʒaː.mə`, backed by Skeat, *Works*, vol. V, note to A.466, and vol. VI, Index of Proper Names). Together they mend 23 lines across 11 committed texts (GP 716 -> 718 of 860 at GP.466 and GP.814, KnT +3, PhyT +7, SNT +3, plus ClT, FrT, MkT, RvT, ShipT, SumT, WBP, and ABC +1 each), break 0 passing lines, turn `Iuge` / `refuge` (KnT.1719–1720) from `no_ipa_rhyme` into feminine rhyme (`ydʒə`), preserve all four *Iame* feminine rhymes (`name`, `game`, `dame`), resolve 7 `final_e_vs_metre` conflicts, and add 0 `rhyme_vs_vowel_rules` conflicts.
+
 - Read Skeat's slurred *many* before *a* (vol. VI, General Introduction, §67, rule 2, citing A.406) at GP.406 only (leaving *many a* full in GP.60 and all other lines); the General Prologue passes 716 of 860 lines with feminine rhyme (`undertake` / `shake`) and iambic stress preserved.
 
 - Read Skeat's contracted *I n' saugh* (vol. VI, General Introduction, §115; vol. V, note to A.764) and slurred *mery* before *a* (vol. VI, §67, rule 2) at GP.764 only; the General Prologue passes 715 of 860 lines with feminine rhyme (`companye` / `lye`) and iambic stress preserved.

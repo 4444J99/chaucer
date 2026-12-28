@@ -171,14 +171,13 @@
       ]
     },
     "lexicon": {
-      "count": 31,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
         "MkP.3082",
         "MkP.3119",
         "MkP.3150",
-        "MkT.3266",
         "MkT.3288",
         "MkT.3309",
         "MkT.3333",
@@ -2634,34 +2633,14 @@
       "text": "O noble Sampson, strongest of mankinde,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuge",
-            "word_index": 2
-          }
-        ]
-      },
       "form": "monk_stanza",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "MkT.3266",
       "stanza": 11,
       "stanza_line": 6,
-      "syllables": 12,
+      "syllables": 11,
       "text": "O whylom Iuge in glorie and in richesse,"
     },
     {
@@ -13145,15 +13124,15 @@
       "total": 102
     },
     {
-      "failed": 148,
+      "failed": 147,
       "first": "MkT.3181",
       "form": "monk_stanza",
       "last": "MkT.3956",
       "part": "MkT",
-      "pass_rate": 0.8093,
-      "passed": 628,
+      "pass_rate": 0.8106,
+      "passed": 629,
       "stanzas": 97,
-      "stanzas_all_pass": 20,
+      "stanzas_all_pass": 21,
       "total": 776
     }
   ],
@@ -13163,13 +13142,13 @@
     "sha256": "68639bba271c5d05c2ad7b3f79d699b4e9b531220385451766832189a5ec429f"
   },
   "summary": {
-    "failed": 168,
-    "failed_excluding_recognised": 168,
-    "pass_rate": 0.8087,
-    "passed": 710,
+    "failed": 167,
+    "failed_excluding_recognised": 167,
+    "pass_rate": 0.8098,
+    "passed": 711,
     "recognised": 0,
     "total": 878,
-    "valid": 710,
-    "valid_rate": 0.8087
+    "valid": 711,
+    "valid_rate": 0.8098
   }
 }

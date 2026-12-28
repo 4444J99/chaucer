@@ -442,7 +442,7 @@
       ]
     },
     "lexicon": {
-      "count": 84,
+      "count": 81,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -489,13 +489,10 @@
         "KnT.1673",
         "KnT.1680",
         "KnT.1684",
-        "KnT.1712",
-        "KnT.1719",
         "KnT.1737",
         "KnT.1739",
         "KnT.1743",
         "KnT.1820",
-        "KnT.1864",
         "KnT.1871",
         "KnT.1882",
         "KnT.1883",
@@ -11351,33 +11348,11 @@
       "text": "That been so hardy for to fighten here"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuge",
-            "word_index": 2
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1712",
-      "syllables": 12,
+      "syllables": 11,
       "text": "With-outen Iuge or other officere,"
     },
     {
@@ -11473,31 +11448,11 @@
       "text": "That been encombred of our owne lyves;"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuge",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1719",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And as thou art a rightful lord and Iuge,"
     },
     {
@@ -13350,34 +13305,11 @@
       "text": "And God so wisly on my soule rewe,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuge",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "KnT.1864",
-      "syllables": 12,
+      "syllables": 11,
       "text": "As I shal even Iuge been and trewe."
     },
     {
@@ -28902,13 +28834,13 @@
   ],
   "parts": [
     {
-      "failed": 490,
+      "failed": 487,
       "first": "KnT.859",
       "form": "heroic_couplet",
       "last": "KnT.3108",
       "part": "KnT",
-      "pass_rate": 0.7822,
-      "passed": 1760,
+      "pass_rate": 0.7836,
+      "passed": 1763,
       "total": 2250
     }
   ],
@@ -28918,13 +28850,13 @@
     "sha256": "027df07caf73da8721e0622db539e6bfbfad71215b0cc2a5796ab48a1d38ee2b"
   },
   "summary": {
-    "failed": 490,
-    "failed_excluding_recognised": 485,
-    "pass_rate": 0.7822,
-    "passed": 1760,
+    "failed": 487,
+    "failed_excluding_recognised": 482,
+    "pass_rate": 0.7836,
+    "passed": 1763,
     "recognised": 5,
     "total": 2250,
-    "valid": 1765,
-    "valid_rate": 0.7844
+    "valid": 1768,
+    "valid_rate": 0.7858
   }
 }

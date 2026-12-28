@@ -99,7 +99,7 @@
       ]
     },
     "lexicon": {
-      "count": 27,
+      "count": 26,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -128,7 +128,6 @@
         "ShipT.1534",
         "ShipT.1538",
         "ShipT.1539",
-        "ShipT.1545",
         "ShipT.1577"
       ]
     },
@@ -4544,33 +4543,11 @@
       "text": "Lente me gold; and as I can and may,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iame",
-            "word_index": 8
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "ShipT.1545",
-      "syllables": 12,
+      "syllables": 11,
       "text": "I thanke yow, by god and by seint Iame!"
     },
     {
@@ -5681,13 +5658,13 @@
   ],
   "parts": [
     {
-      "failed": 92,
+      "failed": 91,
       "first": "ShipT.1191",
       "form": "heroic_couplet",
       "last": "ShipT.1624",
       "part": "ShipT",
-      "pass_rate": 0.788,
-      "passed": 342,
+      "pass_rate": 0.7903,
+      "passed": 343,
       "total": 434
     }
   ],
@@ -5697,13 +5674,13 @@
     "sha256": "c352e10d4220ed831f7d2aa2d0048d4b680225d9197b45f8b9917cccdf2c6298"
   },
   "summary": {
-    "failed": 92,
-    "failed_excluding_recognised": 92,
-    "pass_rate": 0.788,
-    "passed": 342,
+    "failed": 91,
+    "failed_excluding_recognised": 91,
+    "pass_rate": 0.7903,
+    "passed": 343,
     "recognised": 0,
     "total": 434,
-    "valid": 342,
-    "valid_rate": 0.788
+    "valid": 343,
+    "valid_rate": 0.7903
   }
 }

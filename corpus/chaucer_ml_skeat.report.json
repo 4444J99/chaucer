@@ -100,7 +100,7 @@
       ]
     },
     "final_e": {
-      "count": 136,
+      "count": 137,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -205,6 +205,7 @@
         "MLT.776",
         "MLT.784",
         "MLT.802",
+        "MLT.814",
         "MLT.820",
         "MLT.829",
         "MLT.848",
@@ -249,15 +250,14 @@
       "refs": []
     },
     "irregular": {
-      "count": 5,
+      "count": 4,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
         "MLI.91",
         "MLT.404",
         "MLT.505",
-        "MLT.621",
-        "MLT.814"
+        "MLT.621"
       ]
     },
     "lexicon": {
@@ -13749,23 +13749,32 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "12 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'Iuge' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'Iuge' unsounded",
+            "kind": "unsound_final_e",
+            "word": "Iuge",
+            "word_index": 4
+          }
+        ]
       },
       "form": "rhyme_royal",
       "kind": null,
       "ok": false,
       "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
+        "11 syllables but the last word has no unstressed schwa ending"
       ],
       "ref": "MLT.814",
       "stanza": 98,
       "stanza_line": 2,
-      "syllables": 12,
+      "syllables": 11,
       "text": "Sith thou art rightful Iuge, how may it be"
     },
     {

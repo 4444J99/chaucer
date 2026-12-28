@@ -82,7 +82,7 @@ LEFT_OUT = (
     "cryed",
     "pacience",
     "duetee",
-    "iuge",
+    # "iuge" was left out of this count-only pass (ends KnT.1719); entered with IPA in GP pass 6.
     "iuno",
     "arcita",
     "questioun",
@@ -159,4 +159,4 @@ def test_all_entries_together_break_nothing(monkeypatch):
 
 def test_knights_tale_report_counts_the_pass():
     summary = json.loads((CORPUS / "chaucer_knt_skeat.report.json").read_text("utf-8"))["summary"]
-    assert (summary["passed"], summary["total"]) == (1760, 2250)
+    assert (summary["passed"], summary["total"]) == (1763, 2250)

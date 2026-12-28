@@ -1,24 +1,21 @@
 {
   "baseline": {
-    "failed": 51,
-    "passed": 235,
+    "failed": 44,
+    "passed": 242,
     "total": 286
   },
   "candidates": [
     {
-      "broken": 1,
-      "fixed": 7,
+      "broken": 0,
+      "fixed": 2,
       "fixed_refs": [
-        "PhyT.123",
-        "PhyT.125",
-        "PhyT.142",
-        "PhyT.147",
-        "PhyT.171"
+        "PhyT.196",
+        "PhyT.29"
       ],
-      "gain": 6,
-      "in_failing_lines": 10,
-      "variant": "syncope",
-      "word": "iuge"
+      "gain": 2,
+      "in_failing_lines": 3,
+      "variant": "no_final_e",
+      "word": "wolde"
     },
     {
       "broken": 0,
@@ -48,18 +45,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "PhyT.147",
-        "PhyT.20"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "maked"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "PhyT.102",
         "PhyT.194"
       ],
@@ -67,17 +52,6 @@
       "in_failing_lines": 2,
       "variant": "syncope",
       "word": "many"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.29"
-      ],
-      "gain": 1,
-      "in_failing_lines": 3,
-      "variant": "no_final_e",
-      "word": "wolde"
     },
     {
       "broken": 0,
@@ -100,17 +74,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "seyde"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.171"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "absence"
     },
     {
       "broken": 0,
@@ -166,17 +129,6 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "anhanged"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.171"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "answerde"
     },
     {
       "broken": 0,
@@ -336,17 +288,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "PhyT.125"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "forby"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "PhyT.133"
       ],
       "gain": 1,
@@ -452,9 +393,64 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "iugement"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.86"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "kepeth"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.206"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "lecherye"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.206"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "lecherye"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.238"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "leyser"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.84"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "likerousnesse"
     }
   ],
-  "candidates_considered": 140,
+  "candidates_considered": 126,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_phy_skeat.txt"

@@ -157,7 +157,7 @@
       ]
     },
     "lexicon": {
-      "count": 22,
+      "count": 20,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -174,14 +174,12 @@
         "GP.433",
         "GP.435",
         "GP.465",
-        "GP.466",
         "GP.475",
         "GP.493",
         "GP.560",
         "GP.792",
         "GP.801",
         "GP.805",
-        "GP.814",
         "GP.839"
       ]
     },
@@ -5488,31 +5486,11 @@
       "text": "At Rome she hadde been, and at Boloigne,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iame': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iame",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.466",
-      "syllables": 12,
+      "syllables": 11,
       "text": "In Galice at seint Iame, and at Coloigne."
     },
     {
@@ -9665,33 +9643,11 @@
       "text": "And that he wolde been our governour,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iuge': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iuge",
-            "word_index": 4
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.814",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And of our tales Iuge and reportour,"
     },
     {
@@ -10217,13 +10173,13 @@
   ],
   "parts": [
     {
-      "failed": 144,
+      "failed": 142,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8326,
-      "passed": 716,
+      "pass_rate": 0.8349,
+      "passed": 718,
       "total": 860
     }
   ],
@@ -10233,13 +10189,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 144,
-    "failed_excluding_recognised": 142,
-    "pass_rate": 0.8326,
-    "passed": 716,
+    "failed": 142,
+    "failed_excluding_recognised": 140,
+    "pass_rate": 0.8349,
+    "passed": 718,
     "recognised": 2,
     "total": 860,
-    "valid": 718,
-    "valid_rate": 0.8349
+    "valid": 720,
+    "valid_rate": 0.8372
   }
 }
