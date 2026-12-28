@@ -1,6 +1,7 @@
 """Sourced six-line tail-rhyme composition for Chaucer's teller slot."""
 
 import copy
+import itertools
 import json
 from pathlib import Path
 
@@ -10,10 +11,12 @@ from chaucer import compose, orders, reconstruct, validation
 from chaucer.corpus import parse_corpus, rhyme_pairs
 
 ROOT = Path(__file__).parent.parent
+CHAUCER_SLOTS = ("chaucer-pilgrim.homeward-1", "chaucer-pilgrim.homeward-2")
 
 
-def test_chaucer_slot_composes_sourced_aabccb_stanzas_with_443443_feet():
-    _, _, _, _, result = _draft_inputs()
+@pytest.mark.parametrize("slot_id", CHAUCER_SLOTS)
+def test_chaucer_slot_composes_sourced_aabccb_stanzas_with_443443_feet(slot_id):
+    _, _, _, _, result = _draft_inputs(slot_id)
     drafted = parse_corpus(result["file"].encode(), "draft")
 
     assert result["tale_plan"]["verse_form"] == "tail_rhyme"
@@ -62,15 +65,87 @@ def test_tail_rhyme_templates_are_distinct_and_carry_the_beat_fillers():
     assert all(compose.template_fields(t) for t in templates)
 
 
-def test_a_tail_rhyme_draft_does_not_repeat_one_stanza_for_every_beat():
-    _, _, _, _, result = _draft_inputs()
+@pytest.mark.parametrize("slot_id", CHAUCER_SLOTS)
+def test_a_tail_rhyme_draft_does_not_repeat_one_stanza_for_every_beat(slot_id):
+    _, _, _, _, result = _draft_inputs(slot_id)
     lines = [line["text"] for line in result["lines"]]
     stanzas = {tuple(lines[i : i + 6]) for i in range(0, len(lines), 6)}
     assert len(stanzas) == len(lines) // 6
     assert len(set(lines)) > len(lines) // 2
 
 
-def _draft_inputs():
+def test_chaucer_slots_list_covers_every_missing_chaucer_pilgrim_slot():
+    catalogue = orders.load_catalogue()
+    ledger = reconstruct.build_ledger(catalogue, reconstruct.load_data(catalogue))
+    missing = tuple(s.id for s in ledger.missing if s.teller.key == "chaucer-pilgrim")
+    assert missing == CHAUCER_SLOTS
+
+
+def test_every_tail_rhyme_template_composes_for_every_filler():
+    catalogue = orders.load_catalogue()
+    data = reconstruct.load_data(catalogue)
+    composition = compose.load_composition(catalogue, data)
+    gp = parse_corpus((ROOT / "corpus/chaucer_gp_skeat.txt").read_bytes(), "chaucer_gp_skeat")
+    texts = compose.load_texts(ROOT / "corpus", ["chaucer_th_skeat", "chaucer_mel_skeat"])
+    profile = next(p for p in composition.tellers.values() if p.teller == "pilgrim")
+    known = {compose._normalise(line.text) for line in gp}
+    for tale in profile.tales:
+        known |= {compose._normalise(line.text) for line in texts[tale.text]}
+    gp_profile = validation.profile_corpus(gp)
+
+    for template in (t for t in composition.templates if t.form == "tail_rhyme"):
+        if template.function == "prologue":
+            for trait in profile.traits:
+                made = compose._couplet(
+                    template, {"teller": (profile.teller,), "trait": trait.fill}, 0, None, known
+                )
+                assert made is not None, (template.id, trait.ref)
+                for fill in trait.fill:
+                    if compose.scan_line(fill).syllables > 7:
+                        continue  # longer than a 4-foot tetrameter line can hold with a rhyme word
+                    one = compose._couplet(
+                        template, {"teller": (profile.teller,), "trait": (fill,)}, 0, None, known
+                    )
+                    assert one is not None, (template.id, trait.ref, fill)
+                    _assert_valid_stanza(one[0], gp_profile, known, (template.id, fill))
+                    assert f"bad {profile.teller}" not in one[0][0]
+            continue
+
+        field_names = sorted(compose.template_fields(template))
+        for analogue_id in profile.analogues:
+            adaptation = composition.adaptations[analogue_id]
+            for combo in itertools.product(*(adaptation.fillers[name] for name in field_names)):
+                fields = {name: (val,) for name, val in zip(field_names, combo, strict=True)}
+                made = compose._couplet(template, fields, 0, None, known)
+                assert made is not None, (template.id, analogue_id, fields)
+                _assert_valid_stanza(made[0], gp_profile, known, (template.id, analogue_id, combo))
+                if template.function == "opening":
+                    assert "in that place" in made[0][2]
+
+
+def _assert_valid_stanza(
+    stanza_lines: tuple[str, ...],
+    gp_profile: dict,
+    known: set[str],
+    context: tuple,
+) -> None:
+    assert len(stanza_lines) == 6, context
+    for line, feet in zip(stanza_lines, (4, 4, 3, 4, 4, 3), strict=True):
+        assert compose._normalise(line) not in known, (context, line)
+        assert compose.validate(compose.scan_line(line), feet).ok, (context, line)
+    raw = "# form: tail_rhyme MR\n# stanza: MR.1 aabccb 443443\n" + "\n".join(
+        f"MR.{i}\t{line}" for i, line in enumerate(stanza_lines, 1)
+    )
+    parsed = parse_corpus(raw.encode(), "draft")
+    report = validation.validate_passage(parsed, gp_profile, None, "gp")
+    rhyme = next(c for c in report["criteria"] if c["id"] == "rhyme")
+    assert rhyme["measured"]["ipa_rhymes"] == rhyme["measured"]["couplets"] == 3, (
+        context,
+        stanza_lines,
+    )
+
+
+def _draft_inputs(slot_id: str | None = None):
     """Build an in-memory synthetic template fixture, never a live narrative draft."""
     catalogue = orders.load_catalogue()
     data = reconstruct.load_data(catalogue)
@@ -78,7 +153,7 @@ def _draft_inputs():
     ledger = reconstruct.build_ledger(catalogue, data)
     gp = parse_corpus((ROOT / "corpus/chaucer_gp_skeat.txt").read_bytes(), "chaucer_gp_skeat")
     texts = compose.load_texts(ROOT / "corpus", ["chaucer_th_skeat", "chaucer_mel_skeat"])
-    slot = compose.choose_slot(ledger, composition, "chaucer-pilgrim", None)
+    slot = compose.choose_slot(ledger, composition, "chaucer-pilgrim", slot_id)
     evidence = compose.dossier(catalogue, data, composition, ledger, slot, gp, texts)
     plan = compose.plan_tale(data, composition, slot, evidence)
     profile = composition.profile(slot.teller.gp_order)
@@ -147,14 +222,18 @@ def test_a_template_source_that_does_not_cover_its_cited_lines_is_refused():
         compose.validate_composition(worse, catalogue, data, json.dumps(worse))
 
 
-def test_check_reconstruction_scans_a_tail_rhyme_draft_at_4_4_3_4_4_3():
-    catalogue, data, composition, gp, result = _draft_inputs()
+@pytest.mark.parametrize(
+    ("slot_id", "expected_lines"),
+    [("chaucer-pilgrim.homeward-1", 60), ("chaucer-pilgrim.homeward-2", 54)],
+)
+def test_check_reconstruction_scans_a_tail_rhyme_draft_at_4_4_3_4_4_3(slot_id, expected_lines):
+    catalogue, data, composition, gp, result = _draft_inputs(slot_id)
     extra = compose.analogue_sources(composition)
     report = reconstruct.check_reconstruction(
         result["file"], catalogue, data, gp, extra_sources=extra
     )
     assert report["form"] == "tail_rhyme"
-    assert report["summary"]["total"] == report["lines_checked"] == 60
+    assert report["summary"]["total"] == report["lines_checked"] == expected_lines
     assert report["summary"]["failed"] == 0
 
 
