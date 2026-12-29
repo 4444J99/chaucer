@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 54,
+      "count": 53,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -28,7 +28,6 @@
         "GP.224",
         "GP.229",
         "GP.237",
-        "GP.240",
         "GP.241",
         "GP.245",
         "GP.282",
@@ -68,7 +67,7 @@
       ]
     },
     "final_e": {
-      "count": 64,
+      "count": 63,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -79,7 +78,6 @@
         "GP.93",
         "GP.98",
         "GP.132",
-        "GP.148",
         "GP.174",
         "GP.197",
         "GP.253",
@@ -1609,31 +1607,11 @@
       "text": "With rosted flesh, or milk and wastel-breed."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "final_e",
-        "evidence": [
-          "leave the final -e of 'sore' unsounded"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "final_e",
-            "delta": -1,
-            "detail": "leave the final -e of 'sore' unsounded",
-            "kind": "unsound_final_e",
-            "word": "sore",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.148",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But sore weep she if oon of hem were deed,"
     },
     {
@@ -2776,31 +2754,11 @@
       "text": "Ther-to he strong was as a champioun."
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "elision",
-        "evidence": [
-          "syncopate an unstressed syllable of 'tavernes'"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "elision",
-            "delta": -1,
-            "detail": "syncopate an unstressed syllable of 'tavernes'",
-            "kind": "syncope",
-            "word": "tavernes",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.240",
-      "syllables": 11,
+      "syllables": 10,
       "text": "He knew the tavernes wel in every toun,"
     },
     {
@@ -10108,13 +10066,13 @@
   ],
   "parts": [
     {
-      "failed": 140,
+      "failed": 138,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8372,
-      "passed": 720,
+      "pass_rate": 0.8395,
+      "passed": 722,
       "total": 860
     }
   ],
@@ -10124,13 +10082,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 140,
-    "failed_excluding_recognised": 138,
-    "pass_rate": 0.8372,
-    "passed": 720,
+    "failed": 138,
+    "failed_excluding_recognised": 136,
+    "pass_rate": 0.8395,
+    "passed": 722,
     "recognised": 2,
     "total": 860,
-    "valid": 722,
-    "valid_rate": 0.8395
+    "valid": 724,
+    "valid_rate": 0.8419
   }
 }

@@ -270,7 +270,7 @@ def test_pass_rates_per_text():
         for c in manifest.load().data["corpora"]
     }
     assert rates == {
-        "chaucer-gp-skeat": (720, 860),
+        "chaucer-gp-skeat": (722, 860),
         "chaucer-knt-skeat": (1764, 2250),
         "chaucer-mil-skeat": (600, 746),
         "chaucer-rv-skeat": (360, 470),
@@ -300,7 +300,7 @@ def test_pass_rates_per_text():
 
 # part -> (form, passed, total) and, for a stanzaic part, (stanzas, stanzas passing in every line)
 PARTS = {
-    "chaucer_gp_skeat": {"GP": ("heroic_couplet", 720, 860)},
+    "chaucer_gp_skeat": {"GP": ("heroic_couplet", 722, 860)},
     "chaucer_knt_skeat": {"KnT": ("heroic_couplet", 1764, 2250)},
     "chaucer_mil_skeat": {
         "MilP": ("heroic_couplet", 63, 78),

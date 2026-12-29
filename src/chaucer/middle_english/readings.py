@@ -151,6 +151,17 @@ LINE_READINGS: tuple[LineReading, ...] = (
         1,
         _SKEAT + "§67, rule 2 (many, A.406)",
     ),
+    # §67, rule 3 (p. lxiv): "the second e is dropped in tavernes (tavernz), when the accent is
+    # on the first syllable." A.240 stresses it so ("He knew the tavernes wel"). PardT.465 and
+    # every other line stay untouched, since a global entry would also clip line-end tavernes.
+    LineReading(
+        "GP.240",
+        "He knew the tavernes wel in every toun,",
+        "tavernes",
+        "ˈtav.ərnz",
+        2,
+        _SKEAT + "§67, rule 3 (tavernes, accent on the first syllable; applied at A.240)",
+    ),
 )
 
 

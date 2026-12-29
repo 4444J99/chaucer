@@ -14,7 +14,7 @@
   "glossed_forms": 597,
   "rules_used": 47,
   "rules": 51,
-  "questions": 245
+  "questions": 244
  },
  "features": {
   "masculine": "a masculine ending: ten syllables, the line ending on a stressed syllable",
@@ -8084,10 +8084,10 @@
     {
      "ref": "GP.148",
      "text": "But sore weep she if oon of hem were deed,",
-     "ipa": "bʊt ˈsɔː.r(ə) weːp ʃeː ɪf oːn ɔv hɛm ˈwɛːr deːd",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "bʊt ˈsɔː.rə weːp ʃ ɪf oːn ɔv hɛm ˈwɛːr deːd",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.149",
@@ -8955,18 +8955,12 @@
      "e_line_end",
      "lexicon"
     ],
-    "conflicts": [
-     {
-      "ref": "GP.148",
-      "kind": "final_e_vs_metre",
-      "detail": "11 syllables, 10 needed: sounded -e in sore"
-     }
-    ]
+    "conflicts": []
    },
    "metre": {
     "lines": 24,
-    "passed": 23,
-    "masculine": 13,
+    "passed": 24,
+    "masculine": 14,
     "feminine": 10,
     "final_e": {
      "sounded": 8,
@@ -8974,20 +8968,7 @@
      "elided_h": 1,
      "line_end": 10
     },
-    "failing": [
-     {
-      "ref": "GP.148",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "final_e",
-      "recognised": false,
-      "evidence": [
-       "leave the final -e of 'sore' unsounded"
-      ]
-     }
-    ],
+    "failing": [],
     "rhymes": {
      "feminine": 5,
      "masculine": 7,
@@ -9027,12 +9008,6 @@
      "answer": "*conscience* (GP.142), on [ɛnsə]: a feminine rhyme: both words end in a sounded final -e.",
      "ref": "GP.141",
      "source": "rhyme index"
-    },
-    {
-     "question": "GP.148 does not scan as printed (11 syllables). What is the diagnosed cause?",
-     "answer": "`final_e`: a final -e decision (a counted -e unsounded, or an -e elided before h sounded); leave the final -e of 'sore' unsounded.",
-     "ref": "GP.148",
-     "source": "scansion report (failure causes)"
     }
    ]
   },
@@ -11957,10 +11932,10 @@
     {
      "ref": "GP.240",
      "text": "He knew the tavernes wel in every toun,",
-     "ipa": "heː knɛu ðə ˈtaː.vɛr.nəs wɛl ɪn ˈɛv.rɪ tuːn",
-     "syllables": 11,
-     "ok": false,
-     "kind": null
+     "ipa": "heː knɛu ðə ˈtav.ərnz wɛl ɪn ˈɛv.rɪ tuːn",
+     "syllables": 10,
+     "ok": true,
+     "kind": "masculine"
     },
     {
      "ref": "GP.241",
@@ -12588,7 +12563,8 @@
      "e_elided_h",
      "e_line_end",
      "lexicon",
-     "syncope"
+     "syncope",
+     "line_reading"
     ],
     "conflicts": [
      {
@@ -12600,8 +12576,8 @@
    },
    "metre": {
     "lines": 22,
-    "passed": 17,
-    "masculine": 5,
+    "passed": 18,
+    "masculine": 6,
     "feminine": 12,
     "final_e": {
      "sounded": 6,
@@ -12632,18 +12608,6 @@
       "recognised": false,
       "evidence": [
        "syncopate an unstressed syllable of 'yeddinges'"
-      ]
-     },
-     {
-      "ref": "GP.240",
-      "syllables": 11,
-      "reasons": [
-       "11 syllables but the last word has no unstressed schwa ending"
-      ],
-      "cause": "elision",
-      "recognised": false,
-      "evidence": [
-       "syncopate an unstressed syllable of 'tavernes'"
       ]
      },
      {

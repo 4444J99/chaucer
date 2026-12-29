@@ -1443,9 +1443,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,966 aligned, 9,986 fit (0.6672: 9,248
-iambic, 640 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 557 of 775
-(0.7187). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,966 aligned, 9,987 fit (0.6673: 9,249
+iambic, 640 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 558 of 775
+(0.72). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
@@ -3333,6 +3333,19 @@ collation `metre_differs` 25 -> 26 as Ellesmere GP.560 now scans 10 syllables ag
 9 without `and`; 25-text stress aligned 14,953 -> 14,966 and fit 9,976 -> 9,986) and verified
 locally with `chaucer consistency`, `ruff check .`, `ruff format --check .`, and targeted `pytest`
 suites.
+
+The eighth General Prologue pass (GP 720 -> 722 of 860; collation `metre_differs` 26 -> 28;
+GP stress fit 557 -> 558 of 775) enters two readings, each from a pinned
+Skeat passage (SHA-256 as in `printed_checks.json`). GP.148: the lexicon entry `she` is slurred
+before "if" (`skeat-1900-vol5` note to A.148: "The syllable _she_ is here very light; _she if
+oon_ constitutes the third foot in the line"); no other line of the 27 texts has "she if". GP.240:
+*tavernes* is read `ˈtav.ərnz` in that line only (`skeat-1894-vol6` §67 rule 3, p. lxiv: "the second
+e is dropped in tavernes (tavernz), when the accent is on the first syllable"); a global entry would
+also clip the line-end *tavernes* of PardT.465, where §67 rule 1 keeps -es. Left deferred, with no
+new evidence: the medial-pause lines Skeat names in §116 (A.84, 130, 184, 198, 224, 343, 491; the
+validator has no rule for the redundant syllable), `everich` (GP.241), `semely` (GP.136, where Skeat
+cites the medial e of A.136 but nothing on the slurred -y), and `havenes` (§67 rule 3 gives
+`haavnez`, but GP.407 still fails on *alle* and clipped *were*, so no line is mended).
 
 ## Owner decisions open
 
