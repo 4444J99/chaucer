@@ -1,4 +1,4 @@
-"""Readings Skeat cites for one line only (GP 15, 16, 22, 35, 102, 120, 260, 386, 406, 463, 764)."""
+"""Readings Skeat cites for one line only (GP 15 to 764, listed in readings.py)."""
 
 import pytest
 
@@ -53,6 +53,8 @@ def test_the_cited_line_scans_with_its_reading(reading):
         ("And he bigan with right a mery chere", "mery", 2, True),
         ("And I shal clinken yow so mery a belle,", "mery", 2, False),
         ("At many a noble armee hadde he be.", "many", 2, True),
+        # A.240 tavernes (accent on the first syllable) is line-only
+        ("As ryot, hasard, stewes, and tavernes,", "tavernes", 3, True),
     ],
 )
 def test_other_lines_keep_the_general_reading(line, word, expected_syllables, passes):
@@ -149,3 +151,11 @@ def test_gp_406_metre_stress_rhyme_and_isolation():
     assert _word(gp60, "many").syllables == 2 and validate_line(gp60).ok
     gp168 = "Ful many a deyntee hors hadde he in stable:"
     assert _word(gp168, "many").syllables == 2 and not validate_line(gp168).ok
+
+
+def test_gp_240_fails_without_its_cited_reading_and_passes_with_it(monkeypatch):
+    line = "He knew the tavernes wel in every toun,"
+    assert validate_line(line).ok
+    assert _word(line, "tavernes").syllables == 2
+    monkeypatch.setattr("chaucer.middle_english.scansion.readings_for", lambda _words: {})
+    assert not validate_line(line).ok

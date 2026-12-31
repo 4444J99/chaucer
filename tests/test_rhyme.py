@@ -212,7 +212,7 @@ def test_lexicon_check_reports_agreements_and_conflicts(built):
     # cites for the clipped -e (Notes, Introduction § 21: were 59, 68, 74, 81; nose 152).
     assert not were["unambiguous"] and not nose["unambiguous"]
     assert {"GP.59", "GP.68", "GP.74", "GP.81"} <= set(were["breaks"])
-    assert len(were["breaks"]) == 162
+    assert len(were["breaks"]) == 163
     assert were["fixes"] == ["KnT.1703", "MLI.91", "MerT.2294", "PardT.787"]
     assert nose["breaks"] == ["GP.123", "GP.152", "KnT.2167", "PardT.553"] and nose["fixes"] == []
     assert "every" in check["not_applicable"] and "lordinges" in check["not_applicable"]

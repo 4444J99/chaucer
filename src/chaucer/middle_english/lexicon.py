@@ -41,7 +41,10 @@ DEFAULT_LEXICON: Lexicon = {
     "he": LexEntry(ipa="heː"),
     "me": LexEntry(ipa="meː"),
     "we": LexEntry(ipa="weː"),
-    "she": LexEntry(ipa="ʃeː"),
+    # Skeat, Notes to the Canterbury Tales, note to A.148 ("But sore weep she if oon of hem were
+    # deed"): "The syllable she is here very light; she if oon constitutes the third foot in the
+    # line." The light syllable is held to the word he shows it before, "if".
+    "she": LexEntry(ipa="ʃeː", slurred_before=("if",)),
     "thee": LexEntry(ipa="ðeː"),
     # Skeat, Works, vol. VI, General Introduction, §112 (A.281): the unstressed
     # vowel of "so" blends into the following vowel without counting separately.
