@@ -352,7 +352,7 @@
       ]
     },
     "lexicon": {
-      "count": 57,
+      "count": 56,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -402,7 +402,6 @@
         "WBT.943",
         "WBT.983",
         "WBT.1018",
-        "WBT.1028",
         "WBT.1032",
         "WBT.1044",
         "WBT.1067",
@@ -15249,31 +15248,11 @@
       "text": "And many a widwe, for that they ben wyse,"
     },
     {
-      "cause": {
-        "alternatives": [],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iustyse': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iustyse': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iustyse",
-            "word_index": 7
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "WBT.1028",
-      "syllables": 12,
+      "syllables": 11,
       "text": "The quene hir-self sittinge as a Iustyse,"
     },
     {
@@ -18666,13 +18645,13 @@
       "total": 856
     },
     {
-      "failed": 115,
+      "failed": 114,
       "first": "WBT.857",
       "form": "heroic_couplet",
       "last": "WBT.1264",
       "part": "WBT",
-      "pass_rate": 0.7181,
-      "passed": 293,
+      "pass_rate": 0.7206,
+      "passed": 294,
       "total": 408
     }
   ],
@@ -18682,13 +18661,13 @@
     "sha256": "228b25ae8c0f804ac05181879021157a1c8546268c92b0dfcdf8345b151f71f2"
   },
   "summary": {
-    "failed": 373,
-    "failed_excluding_recognised": 371,
-    "pass_rate": 0.7049,
-    "passed": 891,
+    "failed": 372,
+    "failed_excluding_recognised": 370,
+    "pass_rate": 0.7057,
+    "passed": 892,
     "recognised": 2,
     "total": 1264,
-    "valid": 893,
-    "valid_rate": 0.7065
+    "valid": 894,
+    "valid_rate": 0.7073
   }
 }

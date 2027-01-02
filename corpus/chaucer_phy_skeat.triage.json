@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 44,
-    "passed": 242,
+    "failed": 43,
+    "passed": 243,
     "total": 286
   },
   "candidates": [
@@ -63,17 +63,6 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "more"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
-        "PhyT.198"
-      ],
-      "gain": 1,
-      "in_failing_lines": 2,
-      "variant": "no_final_e",
-      "word": "seyde"
     },
     {
       "broken": 0,
@@ -387,17 +376,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "PhyT.198"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "iugement"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "PhyT.86"
       ],
       "gain": 1,
@@ -448,9 +426,31 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "likerousnesse"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.32"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "lilie"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "PhyT.32"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "lilie"
     }
   ],
-  "candidates_considered": 126,
+  "candidates_considered": 125,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_phy_skeat.txt"

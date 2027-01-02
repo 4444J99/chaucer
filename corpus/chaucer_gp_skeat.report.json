@@ -156,7 +156,7 @@
       ]
     },
     "lexicon": {
-      "count": 17,
+      "count": 13,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -167,15 +167,11 @@
         "GP.324",
         "GP.398",
         "GP.399",
-        "GP.425",
-        "GP.426",
-        "GP.433",
         "GP.435",
         "GP.465",
         "GP.475",
         "GP.792",
         "GP.801",
-        "GP.805",
         "GP.839"
       ]
     },
@@ -4824,63 +4820,19 @@
       "text": "Anon he yaf the seke man his bote."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'apothecaries': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'apothecaries': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "apothecaries",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.425",
-      "syllables": 12,
+      "syllables": 11,
       "text": "Ful redy hadde he his apothecaries,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'letuaries': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'letuaries': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "letuaries",
-            "word_index": 6
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.426",
-      "syllables": 12,
+      "syllables": 11,
       "text": "To sende him drogges and his letuaries,"
     },
     {
@@ -4963,33 +4915,11 @@
       "text": "Serapion, Razis, and Avicen;"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Damascien': the rules split a vowel sequence into two syllables"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Damascien': the rules split a vowel sequence into two syllables",
-            "kind": "split_vowels",
-            "word": "Damascien",
-            "word_index": 1
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.433",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Averrois, Damascien, and Constantyn;"
     },
     {
@@ -9103,11 +9033,11 @@
       "text": "And if yow lyketh alle, by oon assent,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "GP.778",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Now for to stonden at my Iugement,"
     },
     {
@@ -9442,33 +9372,11 @@
       "text": "Right at myn owne cost, and be your gyde."
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iugement': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iugement': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iugement",
-            "word_index": 5
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "12 syllables; pentameter needs 10 or feminine 11"
-      ],
+      "kind": "feminine",
+      "ok": true,
+      "reasons": [],
       "ref": "GP.805",
-      "syllables": 12,
+      "syllables": 11,
       "text": "And who-so wol my Iugement withseye"
     },
     {
@@ -9568,11 +9476,11 @@
       "text": "In heigh and lowe; and thus, by oon assent,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "GP.818",
-      "syllables": 11,
+      "syllables": 10,
       "text": "We been acorded to his Iugement."
     },
     {
@@ -9750,11 +9658,11 @@
       "text": "As ever mote I drinke wyn or ale,"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "GP.833",
-      "syllables": 11,
+      "syllables": 10,
       "text": "Who-so be rebel to my Iugement"
     },
     {
@@ -10066,13 +9974,13 @@
   ],
   "parts": [
     {
-      "failed": 138,
+      "failed": 134,
       "first": "GP.1",
       "form": "heroic_couplet",
       "last": "GP.858",
       "part": "GP",
-      "pass_rate": 0.8395,
-      "passed": 722,
+      "pass_rate": 0.8442,
+      "passed": 726,
       "total": 860
     }
   ],
@@ -10082,13 +9990,13 @@
     "sha256": "9003d7e77eaad561fdfa5e0d5770ee4235e5bcf4c17ffefa7edc5c48cbcd27ac"
   },
   "summary": {
-    "failed": 138,
-    "failed_excluding_recognised": 136,
-    "pass_rate": 0.8395,
-    "passed": 722,
+    "failed": 134,
+    "failed_excluding_recognised": 132,
+    "pass_rate": 0.8442,
+    "passed": 726,
     "recognised": 2,
     "total": 860,
-    "valid": 724,
-    "valid_rate": 0.8419
+    "valid": 728,
+    "valid_rate": 0.8465
   }
 }

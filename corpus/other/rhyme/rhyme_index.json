@@ -291,6 +291,32 @@
    },
    {
     "decision": "sounded",
+    "result": "agrees",
+    "unusable": [
+     {
+      "partner": "assyse",
+      "partner_ref": "ABC.36",
+      "ref": "ABC.37"
+     },
+     {
+      "partner": "chastyse",
+      "partner_ref": "ABC.39",
+      "ref": "ABC.37"
+     }
+    ],
+    "verdict": "rhymes with -e words",
+    "with_e": [
+     {
+      "partner": "wyse",
+      "partner_ref": "ABC.144",
+      "ref": "ABC.142"
+     }
+    ],
+    "without_e": [],
+    "word": "iustyse"
+   },
+   {
+    "decision": "sounded",
     "result": "no rhyme evidence",
     "unusable": [],
     "verdict": "no rhyme evidence",
@@ -658,12 +684,13 @@
    }
   ],
   "counts": {
-   "agrees": 2,
+   "agrees": 3,
    "conflicts": 2,
    "no rhyme evidence": 62
   },
   "not_applicable": [
    "amorously",
+   "apothecaries",
    "aries",
    "arpies",
    "beautee",
@@ -684,6 +711,7 @@
    "continuelly",
    "contrarien",
    "coverchiefs",
+   "damascien",
    "deduyt",
    "deliver",
    "descensories",
@@ -740,6 +768,8 @@
    "iudas",
    "iudicum",
    "iudith",
+   "iugement",
+   "iugements",
    "iulian",
    "iulius",
    "iupiter",
@@ -753,6 +783,7 @@
    "laas",
    "ladies",
    "leouns",
+   "letuaries",
    "licour",
    "lief",
    "lilies",
@@ -1846,7 +1877,7 @@
    ]
   },
   {
-   "pairs": 8,
+   "pairs": 9,
    "refs": [
     "TC1.79",
     "TC1.275",
@@ -1855,12 +1886,14 @@
     "TC1.695",
     "TC1.697",
     "TC1.991",
+    "ABC.142",
     "Buk.18"
    ],
    "sound": "izə",
    "words": [
     "avyse",
     "devyse",
+    "iustyse",
     "ryse",
     "wyse"
    ]
@@ -4036,19 +4069,6 @@
    ]
   },
   {
-   "pairs": 2,
-   "refs": [
-    "ABC.36",
-    "ABC.37"
-   ],
-   "sound": "ɪzə",
-   "words": [
-    "assyse",
-    "chastyse",
-    "iustyse"
-   ]
-  },
-  {
    "pairs": 9,
    "refs": [
     "TC1.99",
@@ -4228,33 +4248,33 @@
  "summary": {
   "all": {
    "e_dependent": 5,
-   "feminine": 695,
+   "feminine": 694,
    "masculine": 339,
-   "no_ipa_rhyme": 74,
+   "no_ipa_rhyme": 75,
    "pairs": 1113,
    "rhymes_if_e_silent": 5,
    "rhymes_if_e_sounded": 4,
    "rhyming_pairs_by_final_e": {
-    "e_with_e": 699,
+    "e_with_e": 698,
     "e_with_none": 1,
     "none_with_none": 339
    },
-   "sounds": 176
+   "sounds": 175
   },
   "short": {
    "e_dependent": 1,
-   "feminine": 311,
+   "feminine": 310,
    "masculine": 138,
-   "no_ipa_rhyme": 39,
+   "no_ipa_rhyme": 40,
    "pairs": 489,
    "rhymes_if_e_silent": 1,
    "rhymes_if_e_sounded": 0,
    "rhyming_pairs_by_final_e": {
-    "e_with_e": 311,
+    "e_with_e": 310,
     "e_with_none": 1,
     "none_with_none": 138
    },
-   "sounds": 89
+   "sounds": 88
   },
   "tc1": {
    "e_dependent": 4,
@@ -4825,23 +4845,22 @@
    "word": "assure"
   },
   {
-   "partners": 1,
+   "partners": 0,
    "transcribed": "sounded",
    "unusable": [
     {
      "partner": "wyse",
      "partner_ref": "ABC.34",
      "ref": "ABC.36"
-    }
-   ],
-   "verdict": "rhymes with -e words",
-   "with_e": [
+    },
     {
      "partner": "iustyse",
      "partner_ref": "ABC.37",
      "ref": "ABC.36"
     }
    ],
+   "verdict": "no rhyme evidence",
+   "with_e": [],
    "without_e": [],
    "word": "assyse"
   },
@@ -6264,23 +6283,22 @@
    "word": "chastisinge"
   },
   {
-   "partners": 1,
+   "partners": 0,
    "transcribed": "sounded",
    "unusable": [
+    {
+     "partner": "iustyse",
+     "partner_ref": "ABC.37",
+     "ref": "ABC.39"
+    },
     {
      "partner": "wyse",
      "partner_ref": "ABC.131",
      "ref": "ABC.129"
     }
    ],
-   "verdict": "rhymes with -e words",
-   "with_e": [
-    {
-     "partner": "iustyse",
-     "partner_ref": "ABC.37",
-     "ref": "ABC.39"
-    }
-   ],
+   "verdict": "no rhyme evidence",
+   "with_e": [],
    "without_e": [],
    "word": "chastyse"
   },
@@ -10641,17 +10659,9 @@
    "word": "ioye"
   },
   {
-   "partners": 2,
+   "partners": 1,
    "transcribed": "sounded",
    "unusable": [
-    {
-     "partner": "wyse",
-     "partner_ref": "ABC.144",
-     "ref": "ABC.142"
-    }
-   ],
-   "verdict": "rhymes with -e words",
-   "with_e": [
     {
      "partner": "assyse",
      "partner_ref": "ABC.36",
@@ -10661,6 +10671,14 @@
      "partner": "chastyse",
      "partner_ref": "ABC.39",
      "ref": "ABC.37"
+    }
+   ],
+   "verdict": "rhymes with -e words",
+   "with_e": [
+    {
+     "partner": "wyse",
+     "partner_ref": "ABC.144",
+     "ref": "ABC.142"
     }
    ],
    "without_e": [],
@@ -18077,7 +18095,7 @@
    "word": "wyle"
   },
   {
-   "partners": 3,
+   "partners": 4,
    "transcribed": "sounded",
    "unusable": [
     {
@@ -18156,11 +18174,6 @@
      "ref": "ABC.131"
     },
     {
-     "partner": "iustyse",
-     "partner_ref": "ABC.142",
-     "ref": "ABC.144"
-    },
-    {
      "partner": "covetyse",
      "partner_ref": "FormAge.62",
      "ref": "FormAge.64"
@@ -18207,6 +18220,11 @@
      "partner": "ryse",
      "partner_ref": "TC1.695",
      "ref": "TC1.697"
+    },
+    {
+     "partner": "iustyse",
+     "partner_ref": "ABC.142",
+     "ref": "ABC.144"
     }
    ],
    "without_e": [],
@@ -18955,8 +18973,8 @@
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.30","line":"As it was first, of Iustice and of yre,","word":"yre","final_e":"sounded"},"b":{"ref":"ABC.32","line":"But thurgh thee han we grace, as we desyre.","word":"desyre","final_e":"sounded"},"endings":["ɪrə","irə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.33","line":"Ever hath myn hope of refut been in thee,","word":"thee","final_e":"none"},"b":{"ref":"ABC.35","line":"Hast thou to misericorde receyved me.","word":"me","final_e":"none"},"endings":["e","e"],"kind":"masculine","sound":"e","flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.34","line":"For heer-biforn ful ofte, in many a wyse,","word":"wyse","final_e":"sounded"},"b":{"ref":"ABC.36","line":"But mercy, lady, at the grete assyse,","word":"assyse","final_e":"sounded"},"endings":["izə","ɪzə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
-{"text":"short","form":"monk_stanza","a":{"ref":"ABC.36","line":"But mercy, lady, at the grete assyse,","word":"assyse","final_e":"sounded"},"b":{"ref":"ABC.37","line":"Whan we shul come bifore the hye Iustyse!","word":"iustyse","final_e":"sounded"},"endings":["ɪzə","ɪzə"],"kind":"feminine","sound":"ɪzə","flags":[],"repairs":[]},
-{"text":"short","form":"monk_stanza","a":{"ref":"ABC.37","line":"Whan we shul come bifore the hye Iustyse!","word":"iustyse","final_e":"sounded"},"b":{"ref":"ABC.39","line":"That, but thou er that day me wel chastyse,","word":"chastyse","final_e":"sounded"},"endings":["ɪzə","ɪzə"],"kind":"feminine","sound":"ɪzə","flags":[],"repairs":[]},
+{"text":"short","form":"monk_stanza","a":{"ref":"ABC.36","line":"But mercy, lady, at the grete assyse,","word":"assyse","final_e":"sounded"},"b":{"ref":"ABC.37","line":"Whan we shul come bifore the hye Iustyse!","word":"iustyse","final_e":"sounded"},"endings":["ɪzə","izə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"short","form":"monk_stanza","a":{"ref":"ABC.37","line":"Whan we shul come bifore the hye Iustyse!","word":"iustyse","final_e":"sounded"},"b":{"ref":"ABC.39","line":"That, but thou er that day me wel chastyse,","word":"chastyse","final_e":"sounded"},"endings":["izə","ɪzə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.38","line":"So litel fruit shal thanne in me be founde,","word":"founde","final_e":"sounded"},"b":{"ref":"ABC.40","line":"Of verrey right my werk me wol confounde.","word":"confounde","final_e":"sounded"},"endings":["undə","undə"],"kind":"feminine","sound":"undə","flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.41","line":"Fleeing, I flee for socour to thy tente","word":"tente","final_e":"sounded"},"b":{"ref":"ABC.43","line":"Biseching you that ye you not absente,","word":"absente","final_e":"sounded"},"endings":["ɛntə","ɛntə"],"kind":"feminine","sound":"ɛntə","flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.42","line":"Me for to hyde from tempest ful of drede,","word":"drede","final_e":"sounded"},"b":{"ref":"ABC.44","line":"Though I be wikke. O help yit at this nede!","word":"nede","final_e":"sounded"},"endings":["ɛdə","ɛdə"],"kind":"feminine","sound":"ɛdə","flags":[],"repairs":[]},
@@ -19022,7 +19040,7 @@
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.138","line":"With-oute thee; for God, of his goodnesse,","word":"goodnesse","final_e":"sounded"},"b":{"ref":"ABC.140","line":"He hath thee maked vicaire and maistresse","word":"maistresse","final_e":"sounded"},"endings":["ɛssə","ɛssə"],"kind":"feminine","sound":"ɛssə","flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.140","line":"He hath thee maked vicaire and maistresse","word":"maistresse","final_e":"sounded"},"b":{"ref":"ABC.141","line":"Of al the world, and eek governeresse","word":"governeresse","final_e":"sounded"},"endings":["ɛssə","ɛssə"],"kind":"feminine","sound":"ɛssə","flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.141","line":"Of al the world, and eek governeresse","word":"governeresse","final_e":"sounded"},"b":{"ref":"ABC.143","line":"After thy wille, and therefore in witnesse","word":"witnesse","final_e":"sounded"},"endings":["ɛssə","ɛssə"],"kind":"feminine","sound":"ɛssə","flags":[],"repairs":[]},
-{"text":"short","form":"monk_stanza","a":{"ref":"ABC.142","line":"Of hevene, and he represseth his Iustyse","word":"iustyse","final_e":"sounded"},"b":{"ref":"ABC.144","line":"He hath thee crouned in so ryal wyse.","word":"wyse","final_e":"sounded"},"endings":["ɪzə","izə"],"kind":"no_ipa_rhyme","sound":null,"flags":[],"repairs":[]},
+{"text":"short","form":"monk_stanza","a":{"ref":"ABC.142","line":"Of hevene, and he represseth his Iustyse","word":"iustyse","final_e":"sounded"},"b":{"ref":"ABC.144","line":"He hath thee crouned in so ryal wyse.","word":"wyse","final_e":"sounded"},"endings":["izə","izə"],"kind":"feminine","sound":"izə","flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.145","line":"Temple devout, ther god hath his woninge.","word":"woninge","final_e":"sounded"},"b":{"ref":"ABC.147","line":"To you my soule penitent I bringe.","word":"bringe","final_e":"sounded"},"endings":["ɪŋgə","ɪŋgə"],"kind":"feminine","sound":"ɪŋgə","flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.146","line":"Fro which these misbileved pryved been,","word":"been","final_e":"none"},"b":{"ref":"ABC.148","line":"Receyve me! I can no ferther fleen!","word":"fleen","final_e":"none"},"endings":["en","en"],"kind":"masculine","sound":"en","flags":[],"repairs":[]},
 {"text":"short","form":"monk_stanza","a":{"ref":"ABC.148","line":"Receyve me! I can no ferther fleen!","word":"fleen","final_e":"none"},"b":{"ref":"ABC.149","line":"With thornes venimous, O hevene queen,","word":"queen","final_e":"none"},"endings":["en","en"],"kind":"masculine","sound":"en","flags":[],"repairs":[]},

@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 138,
-    "passed": 722,
+    "failed": 134,
+    "passed": 726,
     "total": 860
   },
   "candidates": [
@@ -170,18 +170,6 @@
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
-        "GP.354",
-        "GP.425"
-      ],
-      "gain": 2,
-      "in_failing_lines": 2,
-      "variant": "syncope",
-      "word": "redy"
-    },
-    {
-      "broken": 0,
-      "fixed": 2,
-      "fixed_refs": [
         "GP.193",
         "GP.93"
       ],
@@ -213,7 +201,7 @@
         "GP.52"
       ],
       "gain": 1,
-      "in_failing_lines": 18,
+      "in_failing_lines": 17,
       "variant": "no_final_e",
       "word": "hadde"
     },
@@ -448,17 +436,6 @@
       "broken": 0,
       "fixed": 1,
       "fixed_refs": [
-        "GP.425"
-      ],
-      "gain": 1,
-      "in_failing_lines": 1,
-      "variant": "syncope",
-      "word": "apothecaries"
-    },
-    {
-      "broken": 0,
-      "fixed": 1,
-      "fixed_refs": [
         "GP.245"
       ],
       "gain": 1,
@@ -476,9 +453,31 @@
       "in_failing_lines": 1,
       "variant": "syncope",
       "word": "arrerage"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.795"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "syncope",
+      "word": "aventures"
+    },
+    {
+      "broken": 0,
+      "fixed": 1,
+      "fixed_refs": [
+        "GP.565"
+      ],
+      "gain": 1,
+      "in_failing_lines": 1,
+      "variant": "no_final_e",
+      "word": "baggepype"
     }
   ],
-  "candidates_considered": 374,
+  "candidates_considered": 364,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_gp_skeat.txt"

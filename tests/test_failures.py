@@ -296,7 +296,7 @@ EXPECTED_COUNTS = {
         "final_e": 63,
         "headless": 2,
         "irregular": 3,
-        "lexicon": 17,
+        "lexicon": 13,
         "variant": 0,
     },
     "knt": {
@@ -338,10 +338,10 @@ EXPECTED_COUNTS = {
     "ml": {
         "broken_backed": 0,
         "elision": 86,
-        "final_e": 137,
+        "final_e": 138,
         "headless": 0,
         "irregular": 4,
-        "lexicon": 85,
+        "lexicon": 83,
         "variant": 1,
     },
     "wb": {
@@ -350,7 +350,7 @@ EXPECTED_COUNTS = {
         "final_e": 206,
         "headless": 1,
         "irregular": 17,
-        "lexicon": 57,
+        "lexicon": 56,
         "variant": 0,
     },
     "fr": {
@@ -377,7 +377,7 @@ EXPECTED_COUNTS = {
         "final_e": 109,
         "headless": 0,
         "irregular": 3,
-        "lexicon": 31,
+        "lexicon": 30,
         "variant": 0,
     },
     "mer": {
@@ -413,16 +413,16 @@ EXPECTED_COUNTS = {
         "final_e": 21,
         "headless": 0,
         "irregular": 2,
-        "lexicon": 8,
+        "lexicon": 7,
         "variant": 0,
     },
     "pard": {
         "broken_backed": 0,
-        "elision": 65,
+        "elision": 64,
         "final_e": 67,
         "headless": 1,
         "irregular": 12,
-        "lexicon": 30,
+        "lexicon": 29,
         "variant": 0,
     },
     "shp": {
@@ -481,11 +481,11 @@ EXPECTED_COUNTS = {
     },
     "sn": {
         "broken_backed": 0,
-        "elision": 49,
+        "elision": 50,
         "final_e": 49,
         "headless": 0,
         "irregular": 5,
-        "lexicon": 30,
+        "lexicon": 29,
         "variant": 0,
     },
     "cy": {
@@ -526,7 +526,7 @@ def test_counts_per_cause_per_text(stem):
 
 def test_report_page_shows_causes_and_valid_badges():
     page = (CORPUS / "chaucer_gp_skeat.report.html").read_text("utf-8")
-    assert "Why the 138 failing lines fail" in page
+    assert "Why the 134 failing lines fail" in page
     assert "valid headless" in page
     assert "Valid: a headless line" in page
     assert "cause: <b>final e</b>" in page
@@ -536,7 +536,7 @@ def test_cli_failure_causes_lists_lines(capsys):
     path = CORPUS / "chaucer_gp_skeat.txt"
     assert main(["failure-causes", str(path), "--cause", "headless", "--list"]) == 0
     out = capsys.readouterr().out
-    assert "chaucer_gp_skeat.txt: 722/860 pass; 138 fail, of which 2 headless" in out
+    assert "chaucer_gp_skeat.txt: 726/860 pass; 134 fail, of which 2 headless" in out
     assert "GP.294" in out and "Twenty bokes, clad in blak or reed," in out
     assert "final_e" not in out
 

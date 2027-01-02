@@ -39,9 +39,12 @@ CITED = {
 }
 
 # Lines mended by all the entries together: in every committed text, and in the Wife of Bath.
-FIXED_ALL = 111
-FIXED_WB = 15
-WB_PASSED = 891
+# GP pass 9 enters iugement (dʒyː.dʒə.ˈmɛnt, consonantal initial and masculine ending), so
+# WBP.68 ("He putte it in our owene Iugement.") no longer falsely passes as an 11-syllable
+# feminine line without owene: FIXED_ALL 111 -> 112, FIXED_WB 15 -> 16.
+FIXED_ALL = 112
+FIXED_WB = 16
+WB_PASSED = 892
 
 # Wife of Bath lines each entry mends (it scans only with the entry).
 MENDS = {

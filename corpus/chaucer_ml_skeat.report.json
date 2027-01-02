@@ -100,7 +100,7 @@
       ]
     },
     "final_e": {
-      "count": 137,
+      "count": 138,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
@@ -190,6 +190,7 @@
         "MLT.649",
         "MLT.650",
         "MLT.664",
+        "MLT.665",
         "MLT.674",
         "MLT.679",
         "MLT.698",
@@ -261,7 +262,7 @@
       ]
     },
     "lexicon": {
-      "count": 85,
+      "count": 83,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -309,9 +310,7 @@
         "MLT.631",
         "MLT.642",
         "MLT.661",
-        "MLT.665",
         "MLT.673",
-        "MLT.688",
         "MLT.690",
         "MLT.695",
         "MLT.706",
@@ -885,11 +884,11 @@
       "text": "Ye been submitted thurgh your free assent"
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "MLI.36",
-      "syllables": 11,
+      "syllables": 10,
       "text": "To stonde in this cas at my Iugement."
     },
     {
@@ -11318,24 +11317,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "final_e"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "final_e",
         "evidence": [
-          "'Iustyse': Skeat's initial I for J is read by the rules as a vowel syllable",
           "leave the final -e of 'wole' unsounded"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iustyse': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iustyse",
-            "word_index": 8
-          },
           {
             "cause": "final_e",
             "delta": -1,
@@ -11350,12 +11338,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "MLT.665",
       "stanza": 76,
       "stanza_line": 7,
-      "syllables": 13,
+      "syllables": 12,
       "text": "Whom that we wole that shal ben our Iustyse.'"
     },
     {
@@ -11705,36 +11693,14 @@
       "text": "This false knight was slayn for his untrouthe"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iugement': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iugement': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iugement",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "MLT.688",
       "stanza": 80,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "By Iugement of Alla hastifly;"
     },
     {
@@ -17490,13 +17456,13 @@
     },
     {
       "form": "rhyme_royal",
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "MLT.1038",
       "stanza": 130,
       "stanza_line": 2,
-      "syllables": 11,
+      "syllables": 10,
       "text": "I oghte deme, of skilful Iugement,"
     },
     {
@@ -19988,13 +19954,13 @@
       "total": 35
     },
     {
-      "failed": 268,
+      "failed": 267,
       "first": "MLT.134",
       "form": "rhyme_royal",
       "last": "MLT.1162",
       "part": "MLT",
-      "pass_rate": 0.7396,
-      "passed": 761,
+      "pass_rate": 0.7405,
+      "passed": 762,
       "stanzas": 147,
       "stanzas_all_pass": 17,
       "total": 1029
@@ -20016,13 +19982,13 @@
     "sha256": "1f0b3c2594355e09ba96a84851268682bf2f0c6a1c366ea67eb6d9e24831491e"
   },
   "summary": {
-    "failed": 313,
-    "failed_excluding_recognised": 313,
-    "pass_rate": 0.737,
-    "passed": 877,
+    "failed": 312,
+    "failed_excluding_recognised": 312,
+    "pass_rate": 0.7378,
+    "passed": 878,
     "recognised": 0,
     "total": 1190,
-    "valid": 877,
-    "valid_rate": 0.737
+    "valid": 878,
+    "valid_rate": 0.7378
   }
 }
