@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "failed": 373,
-    "passed": 891,
+    "failed": 372,
+    "passed": 892,
     "total": 1264
   },
   "candidates": [
@@ -397,20 +397,6 @@
       "word": "knowe"
     },
     {
-      "broken": 2,
-      "fixed": 4,
-      "fixed_refs": [
-        "WBP.280",
-        "WBP.421",
-        "WBP.819",
-        "WBT.964"
-      ],
-      "gain": 2,
-      "in_failing_lines": 4,
-      "variant": "no_final_e",
-      "word": "owene"
-    },
-    {
       "broken": 0,
       "fixed": 2,
       "fixed_refs": [
@@ -543,9 +529,21 @@
       "in_failing_lines": 2,
       "variant": "no_final_e",
       "word": "answere"
+    },
+    {
+      "broken": 0,
+      "fixed": 2,
+      "fixed_refs": [
+        "WBP.1",
+        "WBT.1208"
+      ],
+      "gain": 2,
+      "in_failing_lines": 2,
+      "variant": "syncope",
+      "word": "auctoritee"
     }
   ],
-  "candidates_considered": 746,
+  "candidates_considered": 742,
   "schema": "chaucer.triage/1",
   "source": {
     "file": "chaucer_wb_skeat.txt"

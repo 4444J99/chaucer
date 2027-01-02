@@ -202,7 +202,7 @@
       ]
     },
     "lexicon": {
-      "count": 31,
+      "count": 30,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -213,7 +213,6 @@
         "ClT.312",
         "ClT.390",
         "ClT.405",
-        "ClT.439",
         "ClT.462",
         "ClT.472",
         "ClT.495",
@@ -782,11 +781,11 @@
       "text": "The which a long thing were to devyse."
     },
     {
-      "kind": "feminine",
+      "kind": "masculine",
       "ok": true,
       "reasons": [],
       "ref": "ClP.53",
-      "syllables": 11,
+      "syllables": 10,
       "text": "And trewely, as to my Iugement,"
     },
     {
@@ -6554,36 +6553,14 @@
       "text": "So wyse and rype wordes hadde she,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iugements': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iugements': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iugements",
-            "word_index": 1
-          }
-        ]
-      },
       "form": "rhyme_royal",
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "ClT.439",
       "stanza": 55,
       "stanza_line": 5,
-      "syllables": 11,
+      "syllables": 10,
       "text": "And Iugements of so greet equitee,"
     },
     {
@@ -17686,13 +17663,13 @@
       "total": 56
     },
     {
-      "failed": 187,
+      "failed": 186,
       "first": "ClT.57",
       "form": "rhyme_royal",
       "last": "ClT.1176",
       "part": "ClT",
-      "pass_rate": 0.833,
-      "passed": 933,
+      "pass_rate": 0.8339,
+      "passed": 934,
       "stanzas": 160,
       "stanzas_all_pass": 42,
       "total": 1120
@@ -17716,13 +17693,13 @@
     "sha256": "02549839eed816150ec6426b2953f6e5d33ffc226325bbe4ca04e24278476c8e"
   },
   "summary": {
-    "failed": 198,
-    "failed_excluding_recognised": 197,
-    "pass_rate": 0.8366,
-    "passed": 1014,
+    "failed": 197,
+    "failed_excluding_recognised": 196,
+    "pass_rate": 0.8375,
+    "passed": 1015,
     "recognised": 1,
     "total": 1212,
-    "valid": 1015,
-    "valid_rate": 0.8375
+    "valid": 1016,
+    "valid_rate": 0.8383
   }
 }

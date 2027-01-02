@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 56,
+      "count": 57,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -24,6 +24,7 @@
         "ABC.104",
         "ABC.110",
         "ABC.118",
+        "ABC.142",
         "ABC.143",
         "ABC.177",
         "ABC.184",
@@ -70,12 +71,13 @@
       ]
     },
     "final_e": {
-      "count": 90,
+      "count": 91,
       "description": "a final -e decision (a counted -e unsounded, or an -e elided before h sounded)",
       "recognised": false,
       "refs": [
         "ABC.6",
         "ABC.35",
+        "ABC.37",
         "ABC.42",
         "ABC.50",
         "ABC.79",
@@ -173,11 +175,10 @@
       "refs": []
     },
     "irregular": {
-      "count": 7,
+      "count": 6,
       "description": "genuinely irregular: no small set of changes makes it scan",
       "recognised": false,
       "refs": [
-        "ABC.37",
         "Pity.22",
         "Scog.17",
         "Ven.37",
@@ -187,7 +188,7 @@
       ]
     },
     "lexicon": {
-      "count": 34,
+      "count": 33,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -197,7 +198,6 @@
         "ABC.38",
         "ABC.59",
         "ABC.139",
-        "ABC.142",
         "ABC.169",
         "Pity.11",
         "Pity.42",
@@ -860,12 +860,39 @@
     {
       "cause": {
         "alternatives": [],
-        "cause": "irregular",
+        "cause": "final_e",
         "evidence": [
-          "14 syllables; no set of up to 3 single-syllable repairs scans"
+          "leave the final -e of 'come' unsounded",
+          "leave the final -e of 'bifore' unsounded",
+          "leave the final -e of 'hye' unsounded"
         ],
         "recognised": false,
-        "repairs": []
+        "repairs": [
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'come' unsounded",
+            "kind": "unsound_final_e",
+            "word": "come",
+            "word_index": 3
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'bifore' unsounded",
+            "kind": "unsound_final_e",
+            "word": "bifore",
+            "word_index": 4
+          },
+          {
+            "cause": "final_e",
+            "delta": -1,
+            "detail": "leave the final -e of 'hye' unsounded",
+            "kind": "unsound_final_e",
+            "word": "hye",
+            "word_index": 6
+          }
+        ]
       },
       "form": "monk_stanza",
       "kind": null,
@@ -2419,24 +2446,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Iustyse': Skeat's initial I for J is read by the rules as a vowel syllable",
           "syncopate an unstressed syllable of 'hevene'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iustyse': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iustyse",
-            "word_index": 6
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -2451,12 +2467,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "ABC.142",
       "stanza": 18,
       "stanza_line": 6,
-      "syllables": 13,
+      "syllables": 12,
       "text": "Of hevene, and he represseth his Iustyse"
     },
     {

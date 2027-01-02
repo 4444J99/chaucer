@@ -617,10 +617,9 @@ DEFAULT_LEXICON: Lexicon = {
     # - iuris: Skeat vol. 5, note to A.646 ("_Questio quid iuris_ ... _quid juris_";
     #   Latin consonantal i; mends GP.646).
     #
-    # Not entered: "iugement" (I for J; mends GP.805, MLT.688 and PhyT.198, but stands at
-    # verse-line end in GP.778/818/833, ClP.53, MLI.36, MLT.1038 and WBP.68, where a
-    # lexicon entry disables the rhyme-stress correction and introduces twelve
-    # rhyme_vs_vowel_rules conflicts); "povre" (Skeat vol. 5, note to A.260: "povr'",
+    # Not entered in this count-only pass: "iugement" (I for J; stood at verse-line ends
+    # where an un-stressed entry disabled rhyme-stress; entered with full final-stressed IPA
+    # in GP pass 9 below); "povre" (Skeat vol. 5, note to A.260: "povr'",
     # breaks 15 passing lines as a lexicon entry; recorded for A.260 in ``readings.py``);
     # "sëynt" (Skeat vol. 5, notes to A.120 and A.509: dissyllabic, breaks GP.509/697 as
     # a lexicon entry; recorded for A.120 in ``readings.py``).
@@ -685,6 +684,37 @@ DEFAULT_LEXICON: Lexicon = {
     "paas": LexEntry(ipa="paːs", core=1, final_e=False),
     "ianglere": LexEntry(ipa="ˈdʒaŋ.glɛ.rə", core=2, final_e=True),
     "goliardeys": LexEntry(ipa="gɔl.jar.ˈdɛis", core=3, final_e=False),
+    # General Prologue ninth pass (Skeat I-for-J and §113 prevocalic i-glide with full IPA).
+    # Each entry supplies full IPA backed by Skeat's General Introduction (vol. VI,
+    # skeat-1894-vol6), Glossarial Index (vol. VI), and Index of Proper Names (vol. VI),
+    # matching every rhyme partner across all 27 committed texts with zero broken passing
+    # lines and zero new rhyme_vs_vowel_rules conflicts:
+    #
+    # - iugement & iugements: Skeat vol. VI (skeat-1894-vol6), Glossarial Index p. 138,
+    #   lines 27594-27604 ("Iugement (Jyjəment), s. judgement, decision, A 778, 805, 818,
+    #   B 36 ... B 688, C 198; opinion, B 1038, E 53 ... Iugements, pl. decisions, E 439").
+    #   Omitted from pass 5 when count-only; final-stressed dʒyː.dʒə.ˈmɛnt matches spent
+    #   (GP.833-834, masculine ɛnt) and every rhyme-stressed -ent/-ment partner (assent,
+    #   impertinent, argument, comandement) with zero rhyme_vs_vowel_rules conflicts and
+    #   resolves one final_e_vs_metre conflict. Mends GP.805, MLT.688, PhyT.198, and ClT.439.
+    # - iustyse: Skeat vol. VI (skeat-1894-vol6), Glossarial Index p. 139, lines 27652-27662
+    #   ("Iustyse (Jystiizə), s. judge, 1. 37; B 665, C 289, D 1028, G 497 ... (In the form
+    #   Iustyse the s is pronounced as z.)"). Omitted from the count-only SN/Sq pass (#206);
+    #   full IPA dʒyːs.ˈtiː.zə resolves devyse/wyse rhymes to feminine izə, adds 0 conflicts,
+    #   and mends PardW.289, PardT.587, and WBT.1028.
+    # - apothecaries & letuaries: Skeat vol. VI §113 p. xciv lines 4735-4743 (the vowel i
+    #   blending with a following vowel) and Glossarial Index lines 7032-7034 ("Apothecaries,
+    #   preparers of medicines, A 425") and 29297-29302 ("Letuaries, pl. electuaries, A 426").
+    #   They rhyme directly at GP.425-426 (arjəs) and mend both lines.
+    # - damascien: Skeat vol. VI §113 p. xciv lines 4735-4743 (i blending with following vowel)
+    #   and Index of Proper Names lines 64485-64487 ("Damascien, Johannes Damascenus, A 433").
+    #   Mends GP.433 and breaks 0 lines.
+    "iugement": LexEntry(ipa="dʒyː.dʒə.ˈmɛnt", core=3, final_e=False),
+    "iugements": LexEntry(ipa="dʒyː.dʒə.ˈmɛnts", core=3, final_e=False),
+    "iustyse": LexEntry(ipa="dʒyːs.ˈtiː.zə", core=2, final_e=True),
+    "apothecaries": LexEntry(ipa="a.pɔ.ðɛ.ˈkaːr.jəs", core=5, final_e=False),
+    "letuaries": LexEntry(ipa="lɛ.tʊ.ˈaːr.jəs", core=4, final_e=False),
+    "damascien": LexEntry(ipa="da.mas.ˈjɛn", core=3, final_e=False),
 }
 
 

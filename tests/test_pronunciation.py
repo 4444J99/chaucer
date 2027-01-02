@@ -231,7 +231,7 @@ def test_spelling_variant_uncovers_no_line(monkeypatch):
 
     before, after = covered(baseline), covered(with_variant)
     assert before <= after
-    assert len(before) == 16095 and len(after) == 16140
+    assert len(before) == 16096 and len(after) == 16141
 
 
 def test_caller_entry_overrides_the_spelling_variant():
@@ -334,7 +334,7 @@ def test_committed_files_match_a_fresh_build():
     assert all(li.ipa for lines in built["lines"].values() for li in lines)
     # the spelling-variant and rhyme_stress rules raise coverage and lower the rhyme conflicts
     # (1,425 rhyme lines and 15,407 covered before rhyme_stress)
-    assert report["corpus"]["covered"] == 16140
+    assert report["corpus"]["covered"] == 16141
     assert report["corpus"]["conflicts"][pron.RHYME_VS_VOWEL_RULES] == 708
     # each text's checksum is its committed file's
     assert set(report["by_text"]) == set(reader.STEMS.values())
@@ -375,18 +375,22 @@ def test_rhyme_stress_readings():
     assert pron.rhyme_stress_readings("fortune") == ("fɔr.ˈtyː.nə",)
     # a Romance -ent / -ment read with a full, stressed e
     assert pron.rhyme_stress_readings("assent") == ("as.ˈsɛnt",)
-    assert "ɪ.ʊ.dʒɛ.ˈmɛnt" in pron.rhyme_stress_readings("Iugement")
+    assert "kɔ.man.dɛ.ˈmɛnt" in pron.rhyme_stress_readings("comandement")
     # never an inflexion (-en, -ed, -eth, -es), never a monosyllable or a lexicon word
     assert pron.rhyme_stress_readings("espyen") == ("ɛ.ˈspiː.ən",)
     assert pron.rhyme_stress_readings("I") == ()
     assert pron.rhyme_stress_readings("ever") == ()
+    assert pron.rhyme_stress_readings("Iugement") == ()
 
 
 def test_rhyme_stress_settles_a_pair_only_with_the_partner():
     conflicts, moved = pron.rhyme_analysis(_pair("chaucer_knt_skeat", "KnT.1267", "KnT.1268"))
     assert conflicts == {} and moved == {"KnT.1267": "trɛu.ɛ.ˈliː"}
+    # assent moves to meet lexicon-stressed Iugement; assent / parlement moves both -ent/-ment sides
     conflicts, moved = pron.rhyme_analysis(_pair("chaucer_gp_skeat", "GP.777", "GP.778"))
-    assert conflicts == {} and set(moved) == {"GP.777", "GP.778"}  # assent / Iugement
+    assert conflicts == {} and set(moved) == {"GP.777"}
+    conflicts, moved = pron.rhyme_analysis(_pair("chaucer_knt_skeat", "KnT.2969", "KnT.2970"))
+    assert conflicts == {} and set(moved) == {"KnT.2969", "KnT.2970"}  # assent / parlement
     conflicts, moved = pron.rhyme_analysis(_pair("chaucer_gp_skeat", "GP.627", "GP.628"))
     assert conflicts == {} and moved == {"GP.628": "a.ˈfɛrd"}  # berd / aferd
     # two native -el words are not made to rhyme by giving both schwas full value

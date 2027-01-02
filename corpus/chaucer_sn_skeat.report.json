@@ -7,7 +7,7 @@
       "refs": []
     },
     "elision": {
-      "count": 49,
+      "count": 50,
       "description": "an elision or syncope not applied by the validator",
       "recognised": false,
       "refs": [
@@ -57,6 +57,7 @@
         "SNT.429",
         "SNT.467",
         "SNT.488",
+        "SNT.497",
         "SNT.507",
         "SNT.508",
         "SNT.510"
@@ -137,7 +138,7 @@
       ]
     },
     "lexicon": {
-      "count": 30,
+      "count": 29,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -168,7 +169,6 @@
         "SNT.435",
         "SNT.466",
         "SNT.487",
-        "SNT.497",
         "SNT.524",
         "SNT.550"
       ]
@@ -8263,24 +8263,13 @@
     },
     {
       "cause": {
-        "alternatives": [
-          "elision"
-        ],
-        "cause": "lexicon",
+        "alternatives": [],
+        "cause": "elision",
         "evidence": [
-          "'Iustyse': Skeat's initial I for J is read by the rules as a vowel syllable",
           "syncopate an unstressed syllable of 'lewed'"
         ],
         "recognised": false,
         "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iustyse': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iustyse",
-            "word_index": 6
-          },
           {
             "cause": "elision",
             "delta": -1,
@@ -8295,12 +8284,12 @@
       "kind": null,
       "ok": false,
       "reasons": [
-        "13 syllables; pentameter needs 10 or feminine 11"
+        "12 syllables; pentameter needs 10 or feminine 11"
       ],
       "ref": "SNT.497",
       "stanza": 54,
       "stanza_line": 7,
-      "syllables": 13,
+      "syllables": 12,
       "text": "A lewed officer and a veyn Iustyse."
     },
     {

@@ -50,7 +50,7 @@ LEFT_OUT = (
     "reflexiouns",
     "cambinskan",
     "conioininge",
-    "iustyse",
+    # "iustyse" was left out of this count-only pass (ends SNT.497); entered with IPA in GP pass 9.
     "iolynesse",
     "taried",
     "glorious",

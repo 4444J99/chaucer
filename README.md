@@ -1443,9 +1443,9 @@ Halle and Keyser were not checked against the printed volumes (`stress.UNCERTAIN
 Lines the validator counts outside 9 to 11 syllables have no template to align to: they are
 reported `unaligned` and left out of the score, so `stress` does not repeat what `metre` already
 judges. Tail-rhyme and bob lines are not checked. The corpus baseline is the point of the score:
-over the 25 Canterbury texts, 17,190 pentameter lines, 14,966 aligned, 9,987 fit (0.6673: 9,249
-iambic, 640 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 558 of 775
-(0.72). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
+over the 25 Canterbury texts, 17,190 pentameter lines, 14,972 aligned, 9,993 fit (0.6674: 9,255
+iambic, 640 initial inversion, 71 headless, 27 broken-backed); in the General Prologue 559 of 778
+(0.7185). A third of Chaucer's own aligned lines misfit, mostly because the transcriber's stress
 is a heuristic: it did not know *bi-* as a prefix (GP.44 *bigan*) and stressed *upon* and *namore* on
 the first syllable until #238 fixed those three (the fit rose from 9,635 of 14,899, 0.6467, and
 from 515 of 752, 0.6848), and still gives Romance words one stress where Chaucer uses both (*honour*,
@@ -3346,6 +3346,23 @@ new evidence: the medial-pause lines Skeat names in §116 (A.84, 130, 184, 198, 
 validator has no rule for the redundant syllable), `everich` (GP.241), `semely` (GP.136, where Skeat
 cites the medial e of A.136 but nothing on the slurred -y), and `havenes` (§67 rule 3 gives
 `haavnez`, but GP.407 still fails on *alle* and clipped *were*, so no line is mended).
+
+The ninth General Prologue lexicon pass (GP 722 -> 726 of 860 at GP.425, GP.426, GP.433, and
+GP.805; 25-text Tales 13,382 -> 13,392 of 17,397; 0 broken across all 27 texts) enters six
+Skeat-evidenced full-IPA forms (`skeat-1894-vol6`, SHA-256 `5c7115aba307`): *iugement*
+(`dʒyː.dʒə.ˈmɛnt`) and *iugements* (`dʒyː.dʒə.ˈmɛnts`, Glossarial Index p. 138, lines 27594–27604:
+`Iugement (Jyjəment) ... A 778, 805, 818 ... Iugements, pl. decisions, E 439`; supersedes pass 5's
+count-only omission), *iustyse* (`dʒyːs.ˈtiː.zə`, Glossarial Index p. 139, lines 27652–27662:
+`Iustyse (Jystiizə)` with voiced `z`; supersedes the count-only SN/Sq omission), *apothecaries*
+(`a.pɔ.ðɛ.ˈkaːr.jəs`, Glossarial Index lines 7032–7034, A.425) and *letuaries* (`lɛ.tʊ.ˈaːr.jəs`,
+Glossarial Index lines 29297–29302, A.426), and *damascien* (`da.mas.ˈjɛn`, Index of Proper Names
+lines 64485–64487, A.433), the last three under Skeat §113 (p. xciv, lines 4735–4743, prevocalic
+*i*-glide). Across the 25 Tales texts: `rhyme_index` feminine rhymes 4,286 -> 4,289 and
+`no_ipa_rhyme` 709 -> 706 (`lexicon_check` agrees 21 -> 22); `final_e_vs_metre` conflicts
+2,587 -> 2,586 with 0 new `rhyme_vs_vowel_rules` conflicts (708); Tales IPA coverage
+16,140 -> 16,141 / 19,337 (83.47%); GP collation `metre_differs` 28 -> 29 (Ellesmere GP.426 now
+scans 11 against Hengwrt's 12 with extra `his`); 25-text stress aligned 14,966 -> 14,972 and fit
+9,987 -> 9,993 (GP 559 of 778, 0.7185).
 
 ## Owner decisions open
 

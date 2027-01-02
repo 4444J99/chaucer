@@ -70,7 +70,7 @@
       ]
     },
     "lexicon": {
-      "count": 8,
+      "count": 7,
       "description": "a word missing from the lexicon (rule-split vowel sequence or proper name)",
       "recognised": false,
       "refs": [
@@ -79,7 +79,6 @@
         "PhyT.40",
         "PhyT.156",
         "PhyT.191",
-        "PhyT.198",
         "PhyT.213",
         "PhyT.240"
       ]
@@ -2282,34 +2281,11 @@
       "text": "Ne here a word more of Virginius,"
     },
     {
-      "cause": {
-        "alternatives": [
-          "final_e",
-          "elision"
-        ],
-        "cause": "lexicon",
-        "evidence": [
-          "'Iugement': Skeat's initial I for J is read by the rules as a vowel syllable"
-        ],
-        "recognised": false,
-        "repairs": [
-          {
-            "cause": "lexicon",
-            "delta": -1,
-            "detail": "'Iugement': Skeat's initial I for J is read by the rules as a vowel syllable",
-            "kind": "split_vowels",
-            "word": "Iugement",
-            "word_index": 3
-          }
-        ]
-      },
-      "kind": null,
-      "ok": false,
-      "reasons": [
-        "11 syllables but the last word has no unstressed schwa ending"
-      ],
+      "kind": "masculine",
+      "ok": true,
+      "reasons": [],
       "ref": "PhyT.198",
-      "syllables": 11,
+      "syllables": 10,
       "text": "But yaf his Iugement, and seyde thus:--"
     },
     {
@@ -3307,13 +3283,13 @@
   ],
   "parts": [
     {
-      "failed": 44,
+      "failed": 43,
       "first": "PhyT.1",
       "form": "heroic_couplet",
       "last": "PhyT.286",
       "part": "PhyT",
-      "pass_rate": 0.8462,
-      "passed": 242,
+      "pass_rate": 0.8497,
+      "passed": 243,
       "total": 286
     }
   ],
@@ -3323,13 +3299,13 @@
     "sha256": "9062a793b9ff9079b341ec86bcaa1e2c76ca3c4e3db941d65759842fc41f7257"
   },
   "summary": {
-    "failed": 44,
-    "failed_excluding_recognised": 44,
-    "pass_rate": 0.8462,
-    "passed": 242,
+    "failed": 43,
+    "failed_excluding_recognised": 43,
+    "pass_rate": 0.8497,
+    "passed": 243,
     "recognised": 0,
     "total": 286,
-    "valid": 242,
-    "valid_rate": 0.8462
+    "valid": 243,
+    "valid_rate": 0.8497
   }
 }
